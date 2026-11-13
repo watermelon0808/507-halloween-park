@@ -1,0 +1,1278 @@
+{
+  "createdAt": "2026-11-13T19:04:23.598Z",
+  "status": "passed",
+  "method": "Real shared authoritative walk integration at 50ms steps with actual old and new collision/surface arrays. No browser/FPS claim.",
+  "checks": [
+    {
+      "name": "Original bytes preserved: assets/production/world-v1/terrain/shared-terrain.json",
+      "pass": true,
+      "evidence": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe"
+    },
+    {
+      "name": "Original bytes preserved: src/world-v1/terrain-rules.js",
+      "pass": true,
+      "evidence": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7"
+    },
+    {
+      "name": "Original bytes preserved: assets/production/world-v1/regions/ocean/editable.blend",
+      "pass": true,
+      "evidence": "86ba10eb6f6665f40e3be79d56581a949bbefe95f2d4eaa185afc500cfbad868"
+    },
+    {
+      "name": "Original bytes preserved: assets/world-v1/regions/ocean.glb",
+      "pass": true,
+      "evidence": "9da2c2bacaf4d81f257353f8edfe4c1af9a56345a6ff86a08e45745db3673348"
+    },
+    {
+      "name": "Original bytes preserved: assets/production/world-v1/regions/ocean/redwood-basecolor.png",
+      "pass": true,
+      "evidence": "fa132f63cc68a17a5034166bfd97c3cd4795d3a8e96b84a0333af1437b9bec3c"
+    },
+    {
+      "name": "Original bytes preserved: assets/production/world-v1/regions/academy/editable.blend",
+      "pass": true,
+      "evidence": "8574628cd6d219a76a42c809c1e8ce4f1d5f8ef3d6f75ac412582496c639ae67"
+    },
+    {
+      "name": "Original bytes preserved: assets/world-v1/regions/academy.glb",
+      "pass": true,
+      "evidence": "fcc80f3d2a7d4f67847fa4e9b869edc5bca60293b0629060f16c6335e25fa8a7"
+    },
+    {
+      "name": "Original bytes preserved: assets/production/world-v1/regions/academy/redwood-basecolor.png",
+      "pass": true,
+      "evidence": "fa132f63cc68a17a5034166bfd97c3cd4795d3a8e96b84a0333af1437b9bec3c"
+    },
+    {
+      "name": "Original bytes preserved: assets/production/world-v1/regions/ancient/editable.blend",
+      "pass": true,
+      "evidence": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f"
+    },
+    {
+      "name": "Original bytes preserved: assets/world-v1/regions/ancient.glb",
+      "pass": true,
+      "evidence": "d873f8d41db29f9a4544079f66dc72b8a47d661bae4af99d8f9c1ebc0f347015"
+    },
+    {
+      "name": "Original bytes preserved: assets/production/world-v1/regions/ancient/redwood-basecolor.png",
+      "pass": true,
+      "evidence": "fa132f63cc68a17a5034166bfd97c3cd4795d3a8e96b84a0333af1437b9bec3c"
+    },
+    {
+      "name": "Original bytes preserved: assets/production/world-v1/seasonal/editable.blend",
+      "pass": true,
+      "evidence": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93"
+    },
+    {
+      "name": "Original bytes preserved: assets/world-v1/seasonal.glb",
+      "pass": true,
+      "evidence": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49"
+    },
+    {
+      "name": "ocean source/runtime/layout hashes",
+      "pass": true,
+      "evidence": {
+        "source": "bcce7c28aa84cf91ab85865fea46292aa85f59f2944324b7dea0eef628a36cfe",
+        "runtime": "b06217c94471d7e25347266a321264f594826f4f46f9b86113e9c26ad4374626"
+      }
+    },
+    {
+      "name": "ocean GLB PBR, UV, normals and modes",
+      "pass": true,
+      "evidence": {
+        "id": "ocean",
+        "bytes": 14286136,
+        "triangles": 73390,
+        "batches": 38,
+        "embeddedImages": 15,
+        "sourceObjects": 885,
+        "uvObjects": 885,
+        "bounds": {
+          "XMin": 340,
+          "XMax": 380,
+          "NMin": 37,
+          "NMax": 90.85435485839844,
+          "HMin": -38.220001220703125,
+          "HMax": -13.350000381469727
+        }
+      }
+    },
+    {
+      "name": "ocean day accessible old arrival to new portal/interior",
+      "pass": true,
+      "evidence": {
+        "name": "ocean-day-arrival-interior",
+        "pass": true,
+        "seconds": 11.350000000000026,
+        "steps": 227,
+        "distance": 43.01634531003549,
+        "start": {
+          "x": 350,
+          "y": -38,
+          "z": -90
+        },
+        "end": {
+          "x": 360,
+          "y": -37.939998626708984,
+          "z": -49
+        },
+        "lowest": -38,
+        "highest": -37.93999862670898,
+        "issues": []
+      }
+    },
+    {
+      "name": "ocean day visitor frontage reachable on foot",
+      "pass": true,
+      "evidence": {
+        "name": "ocean-day-visitor-frontage",
+        "pass": true,
+        "seconds": 3.4999999999999956,
+        "steps": 70,
+        "distance": 13.190611226708766,
+        "start": {
+          "x": 360,
+          "y": -37.94,
+          "z": -49
+        },
+        "end": {
+          "x": 348.3,
+          "y": -37.939998626708984,
+          "z": -46.3
+        },
+        "lowest": -37.94,
+        "highest": -37.939998626708984,
+        "issues": []
+      }
+    },
+    {
+      "name": "ocean day all guide/photo markers have real support and clearance",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "landmark-arrival",
+          "role": "arrival",
+          "position": {
+            "x": 360,
+            "y": -37.939998626708984,
+            "z": -63
+          },
+          "floor": "Ocean palace bearing forecourt",
+          "height": -37.939998626708984
+        },
+        {
+          "id": "landmark-photo",
+          "role": "photo",
+          "position": {
+            "x": 360,
+            "y": -37.939998626708984,
+            "z": -68
+          },
+          "floor": "Ocean palace bearing forecourt",
+          "height": -37.939998626708984
+        },
+        {
+          "id": "landmark-host",
+          "role": "npc",
+          "position": {
+            "x": 356,
+            "y": -37.939998626708984,
+            "z": -67
+          },
+          "floor": "Ocean palace bearing forecourt",
+          "height": -37.939998626708984
+        }
+      ]
+    },
+    {
+      "name": "ocean night accessible old arrival to new portal/interior",
+      "pass": true,
+      "evidence": {
+        "name": "ocean-night-arrival-interior",
+        "pass": true,
+        "seconds": 11.350000000000026,
+        "steps": 227,
+        "distance": 43.01634531003549,
+        "start": {
+          "x": 350,
+          "y": -38,
+          "z": -90
+        },
+        "end": {
+          "x": 360,
+          "y": -37.939998626708984,
+          "z": -49
+        },
+        "lowest": -38,
+        "highest": -37.93999862670898,
+        "issues": []
+      }
+    },
+    {
+      "name": "ocean night visitor frontage reachable on foot",
+      "pass": true,
+      "evidence": {
+        "name": "ocean-night-visitor-frontage",
+        "pass": true,
+        "seconds": 3.4999999999999956,
+        "steps": 70,
+        "distance": 13.190611226708766,
+        "start": {
+          "x": 360,
+          "y": -37.94,
+          "z": -49
+        },
+        "end": {
+          "x": 348.3,
+          "y": -37.939998626708984,
+          "z": -46.3
+        },
+        "lowest": -37.94,
+        "highest": -37.939998626708984,
+        "issues": []
+      }
+    },
+    {
+      "name": "ocean night all guide/photo markers have real support and clearance",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "landmark-arrival",
+          "role": "arrival",
+          "position": {
+            "x": 360,
+            "y": -37.939998626708984,
+            "z": -63
+          },
+          "floor": "Ocean palace bearing forecourt",
+          "height": -37.939998626708984
+        },
+        {
+          "id": "landmark-photo",
+          "role": "photo",
+          "position": {
+            "x": 360,
+            "y": -37.939998626708984,
+            "z": -68
+          },
+          "floor": "Ocean palace bearing forecourt",
+          "height": -37.939998626708984
+        },
+        {
+          "id": "landmark-host",
+          "role": "npc",
+          "position": {
+            "x": 356,
+            "y": -37.939998626708984,
+            "z": -67
+          },
+          "floor": "Ocean palace bearing forecourt",
+          "height": -37.939998626708984
+        }
+      ]
+    },
+    {
+      "name": "academy source/runtime/layout hashes",
+      "pass": true,
+      "evidence": {
+        "source": "b02ddbb82bca3da7faed361aaba549c4f2374c259a28b07904251f01f034e112",
+        "runtime": "76dc47b1112463bcbbdab08b9b022ee7b2fc7de863641002a91f454e7c62eca4"
+      }
+    },
+    {
+      "name": "academy GLB PBR, UV, normals and modes",
+      "pass": true,
+      "evidence": {
+        "id": "academy",
+        "bytes": 62159240,
+        "triangles": 662772,
+        "batches": 106,
+        "embeddedImages": 21,
+        "sourceObjects": 9013,
+        "uvObjects": 9013,
+        "bounds": {
+          "XMin": -256.1229248046875,
+          "XMax": -129.27239990234375,
+          "NMin": 672.089599609375,
+          "NMax": 857.7849731445312,
+          "HMin": 3.75,
+          "HMax": 50.810001373291016
+        }
+      }
+    },
+    {
+      "name": "academy day accessible old arrival to new portal/interior",
+      "pass": true,
+      "evidence": {
+        "name": "academy-day-arrival-interior",
+        "pass": true,
+        "seconds": 43.29999999999968,
+        "steps": 866,
+        "distance": 164.4650133719258,
+        "start": {
+          "x": -130,
+          "y": 10,
+          "z": -675
+        },
+        "end": {
+          "x": -231.99999999163182,
+          "y": 6.259999752044678,
+          "z": -776.9586079645
+        },
+        "lowest": 6.199999809265136,
+        "highest": 10.045000076293947,
+        "issues": []
+      }
+    },
+    {
+      "name": "academy day tangible old-loop reservation connection",
+      "pass": true,
+      "evidence": {
+        "name": "academy-day-rail",
+        "pass": true,
+        "seconds": 25.00000000000022,
+        "steps": 500,
+        "distance": 94.93750699808828,
+        "start": {
+          "x": -232,
+          "y": 6.26,
+          "z": -774
+        },
+        "end": {
+          "x": -190.07343156289576,
+          "y": 4.360000133514404,
+          "z": -843.9732266489276
+        },
+        "lowest": 4.0999999046325675,
+        "highest": 6.26,
+        "issues": []
+      }
+    },
+    {
+      "name": "academy day visitor frontage reachable on foot",
+      "pass": true,
+      "evidence": {
+        "name": "academy-day-visitor-frontage",
+        "pass": true,
+        "seconds": 4.149999999999993,
+        "steps": 83,
+        "distance": 15.696383925166542,
+        "start": {
+          "x": -232,
+          "y": 6.26,
+          "z": -739
+        },
+        "end": {
+          "x": -244,
+          "y": 6.259999752044678,
+          "z": -749
+        },
+        "lowest": 6.259999752044677,
+        "highest": 6.26,
+        "issues": []
+      }
+    },
+    {
+      "name": "academy day all guide/photo markers have real support and clearance",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "landmark-arrival",
+          "role": "arrival",
+          "position": {
+            "x": -232,
+            "y": 6.259999752044678,
+            "z": -739
+          },
+          "floor": "Academy castle and station court",
+          "height": 6.259999752044678
+        },
+        {
+          "id": "landmark-photo",
+          "role": "photo",
+          "position": {
+            "x": -232,
+            "y": 6.259999752044678,
+            "z": -741
+          },
+          "floor": "Academy castle and station court",
+          "height": 6.259999752044678
+        },
+        {
+          "id": "landmark-host",
+          "role": "npc",
+          "position": {
+            "x": -239,
+            "y": 6.259999752044678,
+            "z": -738
+          },
+          "floor": "Academy castle and station court",
+          "height": 6.259999752044678
+        },
+        {
+          "id": "civic-academy-rail-connection",
+          "role": "transport-connection",
+          "position": {
+            "x": -190,
+            "y": 4.360000133514404,
+            "z": -842
+          },
+          "floor": "Academy reserved-loop station platform",
+          "height": 4.360000133514404
+        }
+      ]
+    },
+    {
+      "name": "academy night accessible old arrival to new portal/interior",
+      "pass": true,
+      "evidence": {
+        "name": "academy-night-arrival-interior",
+        "pass": true,
+        "seconds": 43.29999999999968,
+        "steps": 866,
+        "distance": 164.4650133719258,
+        "start": {
+          "x": -130,
+          "y": 10,
+          "z": -675
+        },
+        "end": {
+          "x": -231.99999999163182,
+          "y": 6.259999752044678,
+          "z": -776.9586079645
+        },
+        "lowest": 6.199999809265136,
+        "highest": 10.045000076293947,
+        "issues": []
+      }
+    },
+    {
+      "name": "academy night tangible old-loop reservation connection",
+      "pass": true,
+      "evidence": {
+        "name": "academy-night-rail",
+        "pass": true,
+        "seconds": 25.00000000000022,
+        "steps": 500,
+        "distance": 94.93750699808828,
+        "start": {
+          "x": -232,
+          "y": 6.26,
+          "z": -774
+        },
+        "end": {
+          "x": -190.07343156289576,
+          "y": 4.360000133514404,
+          "z": -843.9732266489276
+        },
+        "lowest": 4.0999999046325675,
+        "highest": 6.26,
+        "issues": []
+      }
+    },
+    {
+      "name": "academy night visitor frontage reachable on foot",
+      "pass": true,
+      "evidence": {
+        "name": "academy-night-visitor-frontage",
+        "pass": true,
+        "seconds": 4.149999999999993,
+        "steps": 83,
+        "distance": 15.696383925166542,
+        "start": {
+          "x": -232,
+          "y": 6.26,
+          "z": -739
+        },
+        "end": {
+          "x": -244,
+          "y": 6.259999752044678,
+          "z": -749
+        },
+        "lowest": 6.259999752044677,
+        "highest": 6.26,
+        "issues": []
+      }
+    },
+    {
+      "name": "academy night all guide/photo markers have real support and clearance",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "landmark-arrival",
+          "role": "arrival",
+          "position": {
+            "x": -232,
+            "y": 6.259999752044678,
+            "z": -739
+          },
+          "floor": "Academy castle and station court",
+          "height": 6.259999752044678
+        },
+        {
+          "id": "landmark-photo",
+          "role": "photo",
+          "position": {
+            "x": -232,
+            "y": 6.259999752044678,
+            "z": -741
+          },
+          "floor": "Academy castle and station court",
+          "height": 6.259999752044678
+        },
+        {
+          "id": "landmark-host",
+          "role": "npc",
+          "position": {
+            "x": -239,
+            "y": 6.259999752044678,
+            "z": -738
+          },
+          "floor": "Academy castle and station court",
+          "height": 6.259999752044678
+        },
+        {
+          "id": "civic-academy-rail-connection",
+          "role": "transport-connection",
+          "position": {
+            "x": -190,
+            "y": 4.360000133514404,
+            "z": -842
+          },
+          "floor": "Academy reserved-loop station platform",
+          "height": 4.360000133514404
+        }
+      ]
+    },
+    {
+      "name": "ancient source/runtime/layout hashes",
+      "pass": true,
+      "evidence": {
+        "source": "82de57acc20e1d68f63a878e23e9f8f7a023f1520e101584d5f362ad565c9bff",
+        "runtime": "f3293f2f759189574d7e08c49af2017c0f0a67ad68789b2e810b088e632941ab"
+      }
+    },
+    {
+      "name": "ancient GLB PBR, UV, normals and modes",
+      "pass": true,
+      "evidence": {
+        "id": "ancient",
+        "bytes": 23994524,
+        "triangles": 183260,
+        "batches": 79,
+        "embeddedImages": 21,
+        "sourceObjects": 4497,
+        "uvObjects": 4497,
+        "bounds": {
+          "XMin": 300,
+          "XMax": 431.6925964355469,
+          "NMin": 367.3063659667969,
+          "NMax": 416.6936340332031,
+          "HMin": -1.850000023841858,
+          "HMax": 45.50912857055664
+        }
+      }
+    },
+    {
+      "name": "ancient day accessible old arrival to new portal/interior",
+      "pass": true,
+      "evidence": {
+        "name": "ancient-day-arrival-interior",
+        "pass": true,
+        "seconds": 31.100000000000307,
+        "steps": 622,
+        "distance": 117.99000624394048,
+        "start": {
+          "x": 300,
+          "y": 4,
+          "z": -380
+        },
+        "end": {
+          "x": 414,
+          "y": 6.059999942779541,
+          "z": -392
+        },
+        "lowest": 4,
+        "highest": 6.059999942779542,
+        "issues": []
+      }
+    },
+    {
+      "name": "ancient day visitor frontage reachable on foot",
+      "pass": true,
+      "evidence": {
+        "name": "ancient-day-visitor-frontage",
+        "pass": true,
+        "seconds": 2.1000000000000005,
+        "steps": 42,
+        "distance": 7.899999999999977,
+        "start": {
+          "x": 414,
+          "y": 6.06,
+          "z": -392
+        },
+        "end": {
+          "x": 421.9,
+          "y": 7.050000190734863,
+          "z": -392
+        },
+        "lowest": 6.059999942779541,
+        "highest": 7.110000133514404,
+        "issues": []
+      }
+    },
+    {
+      "name": "ancient day all guide/photo markers have real support and clearance",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "landmark-arrival",
+          "role": "arrival",
+          "position": {
+            "x": 397,
+            "y": 6.059999942779541,
+            "z": -392
+          },
+          "floor": "Ancient audience photo forecourt",
+          "height": 6.059999942779541
+        },
+        {
+          "id": "landmark-photo",
+          "role": "photo",
+          "position": {
+            "x": 391,
+            "y": 6.059999942779541,
+            "z": -392
+          },
+          "floor": "Ancient audience photo forecourt",
+          "height": 6.059999942779541
+        },
+        {
+          "id": "landmark-host",
+          "role": "npc",
+          "position": {
+            "x": 401,
+            "y": 6.059999942779541,
+            "z": -395
+          },
+          "floor": "Ancient real raised stone citygate foundation",
+          "height": 6.059999942779541
+        }
+      ]
+    },
+    {
+      "name": "ancient night accessible old arrival to new portal/interior",
+      "pass": true,
+      "evidence": {
+        "name": "ancient-night-arrival-interior",
+        "pass": true,
+        "seconds": 31.100000000000307,
+        "steps": 622,
+        "distance": 117.99000624394048,
+        "start": {
+          "x": 300,
+          "y": 4,
+          "z": -380
+        },
+        "end": {
+          "x": 414,
+          "y": 6.059999942779541,
+          "z": -392
+        },
+        "lowest": 4,
+        "highest": 6.059999942779542,
+        "issues": []
+      }
+    },
+    {
+      "name": "ancient night visitor frontage reachable on foot",
+      "pass": true,
+      "evidence": {
+        "name": "ancient-night-visitor-frontage",
+        "pass": true,
+        "seconds": 2.1000000000000005,
+        "steps": 42,
+        "distance": 7.899999999999977,
+        "start": {
+          "x": 414,
+          "y": 6.06,
+          "z": -392
+        },
+        "end": {
+          "x": 421.9,
+          "y": 7.050000190734863,
+          "z": -392
+        },
+        "lowest": 6.059999942779541,
+        "highest": 7.110000133514404,
+        "issues": []
+      }
+    },
+    {
+      "name": "ancient night all guide/photo markers have real support and clearance",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "landmark-arrival",
+          "role": "arrival",
+          "position": {
+            "x": 397,
+            "y": 6.059999942779541,
+            "z": -392
+          },
+          "floor": "Ancient audience photo forecourt",
+          "height": 6.059999942779541
+        },
+        {
+          "id": "landmark-photo",
+          "role": "photo",
+          "position": {
+            "x": 391,
+            "y": 6.059999942779541,
+            "z": -392
+          },
+          "floor": "Ancient audience photo forecourt",
+          "height": 6.059999942779541
+        },
+        {
+          "id": "landmark-host",
+          "role": "npc",
+          "position": {
+            "x": 401,
+            "y": 6.059999942779541,
+            "z": -395
+          },
+          "floor": "Ancient real raised stone citygate foundation",
+          "height": 6.059999942779541
+        }
+      ]
+    },
+    {
+      "name": "Old regional NPC and arrival targets remain clear of every new solid",
+      "pass": true,
+      "evidence": [
+        {
+          "region": "ocean",
+          "id": "region-arrival",
+          "role": "arrival",
+          "position": {
+            "x": 350,
+            "y": -38,
+            "z": -90
+          }
+        },
+        {
+          "region": "ocean",
+          "id": "region-host",
+          "role": "npc",
+          "position": {
+            "x": 350,
+            "y": -38,
+            "z": -86
+          }
+        },
+        {
+          "region": "academy",
+          "id": "region-arrival",
+          "role": "arrival",
+          "position": {
+            "x": -130,
+            "y": 10,
+            "z": -675
+          }
+        },
+        {
+          "region": "academy",
+          "id": "region-host",
+          "role": "npc",
+          "position": {
+            "x": -130,
+            "y": 10,
+            "z": -671
+          }
+        },
+        {
+          "region": "ancient",
+          "id": "region-arrival",
+          "role": "arrival",
+          "position": {
+            "x": 300,
+            "y": 4,
+            "z": -380
+          }
+        },
+        {
+          "region": "ancient",
+          "id": "region-host",
+          "role": "npc",
+          "position": {
+            "x": 300,
+            "y": 4,
+            "z": -376
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ancient actual new bridge solids leave swimming channel open",
+      "pass": true,
+      "evidence": {
+        "sampledCrossings": 3,
+        "samples": 423,
+        "centerlineNative": [
+          [
+            348,
+            382
+          ],
+          [
+            350,
+            390
+          ],
+          [
+            335,
+            402
+          ]
+        ],
+        "parallelOffsetsMetres": [
+          -2,
+          0,
+          2
+        ],
+        "maximumStep": 0.2,
+        "actualWaterId": "ancient-loop",
+        "bodyHeight": 1.8,
+        "bodyRadius": 0.35,
+        "newSolidCount": 163,
+        "minimumNewSolidUnderside": 2.821898937225342,
+        "centralDeckUnderside": 5.76,
+        "noChannelFillBox": true
+      }
+    }
+  ],
+  "walks": [
+    {
+      "name": "ocean-day-arrival-interior",
+      "pass": true,
+      "seconds": 11.350000000000026,
+      "steps": 227,
+      "distance": 43.01634531003549,
+      "start": {
+        "x": 350,
+        "y": -38,
+        "z": -90
+      },
+      "end": {
+        "x": 360,
+        "y": -37.939998626708984,
+        "z": -49
+      },
+      "lowest": -38,
+      "highest": -37.93999862670898,
+      "issues": []
+    },
+    {
+      "name": "ocean-day-visitor-frontage",
+      "pass": true,
+      "seconds": 3.4999999999999956,
+      "steps": 70,
+      "distance": 13.190611226708766,
+      "start": {
+        "x": 360,
+        "y": -37.94,
+        "z": -49
+      },
+      "end": {
+        "x": 348.3,
+        "y": -37.939998626708984,
+        "z": -46.3
+      },
+      "lowest": -37.94,
+      "highest": -37.939998626708984,
+      "issues": []
+    },
+    {
+      "name": "ocean-night-arrival-interior",
+      "pass": true,
+      "seconds": 11.350000000000026,
+      "steps": 227,
+      "distance": 43.01634531003549,
+      "start": {
+        "x": 350,
+        "y": -38,
+        "z": -90
+      },
+      "end": {
+        "x": 360,
+        "y": -37.939998626708984,
+        "z": -49
+      },
+      "lowest": -38,
+      "highest": -37.93999862670898,
+      "issues": []
+    },
+    {
+      "name": "ocean-night-visitor-frontage",
+      "pass": true,
+      "seconds": 3.4999999999999956,
+      "steps": 70,
+      "distance": 13.190611226708766,
+      "start": {
+        "x": 360,
+        "y": -37.94,
+        "z": -49
+      },
+      "end": {
+        "x": 348.3,
+        "y": -37.939998626708984,
+        "z": -46.3
+      },
+      "lowest": -37.94,
+      "highest": -37.939998626708984,
+      "issues": []
+    },
+    {
+      "name": "academy-day-arrival-interior",
+      "pass": true,
+      "seconds": 43.29999999999968,
+      "steps": 866,
+      "distance": 164.4650133719258,
+      "start": {
+        "x": -130,
+        "y": 10,
+        "z": -675
+      },
+      "end": {
+        "x": -231.99999999163182,
+        "y": 6.259999752044678,
+        "z": -776.9586079645
+      },
+      "lowest": 6.199999809265136,
+      "highest": 10.045000076293947,
+      "issues": []
+    },
+    {
+      "name": "academy-day-rail",
+      "pass": true,
+      "seconds": 25.00000000000022,
+      "steps": 500,
+      "distance": 94.93750699808828,
+      "start": {
+        "x": -232,
+        "y": 6.26,
+        "z": -774
+      },
+      "end": {
+        "x": -190.07343156289576,
+        "y": 4.360000133514404,
+        "z": -843.9732266489276
+      },
+      "lowest": 4.0999999046325675,
+      "highest": 6.26,
+      "issues": []
+    },
+    {
+      "name": "academy-day-visitor-frontage",
+      "pass": true,
+      "seconds": 4.149999999999993,
+      "steps": 83,
+      "distance": 15.696383925166542,
+      "start": {
+        "x": -232,
+        "y": 6.26,
+        "z": -739
+      },
+      "end": {
+        "x": -244,
+        "y": 6.259999752044678,
+        "z": -749
+      },
+      "lowest": 6.259999752044677,
+      "highest": 6.26,
+      "issues": []
+    },
+    {
+      "name": "academy-night-arrival-interior",
+      "pass": true,
+      "seconds": 43.29999999999968,
+      "steps": 866,
+      "distance": 164.4650133719258,
+      "start": {
+        "x": -130,
+        "y": 10,
+        "z": -675
+      },
+      "end": {
+        "x": -231.99999999163182,
+        "y": 6.259999752044678,
+        "z": -776.9586079645
+      },
+      "lowest": 6.199999809265136,
+      "highest": 10.045000076293947,
+      "issues": []
+    },
+    {
+      "name": "academy-night-rail",
+      "pass": true,
+      "seconds": 25.00000000000022,
+      "steps": 500,
+      "distance": 94.93750699808828,
+      "start": {
+        "x": -232,
+        "y": 6.26,
+        "z": -774
+      },
+      "end": {
+        "x": -190.07343156289576,
+        "y": 4.360000133514404,
+        "z": -843.9732266489276
+      },
+      "lowest": 4.0999999046325675,
+      "highest": 6.26,
+      "issues": []
+    },
+    {
+      "name": "academy-night-visitor-frontage",
+      "pass": true,
+      "seconds": 4.149999999999993,
+      "steps": 83,
+      "distance": 15.696383925166542,
+      "start": {
+        "x": -232,
+        "y": 6.26,
+        "z": -739
+      },
+      "end": {
+        "x": -244,
+        "y": 6.259999752044678,
+        "z": -749
+      },
+      "lowest": 6.259999752044677,
+      "highest": 6.26,
+      "issues": []
+    },
+    {
+      "name": "ancient-day-arrival-interior",
+      "pass": true,
+      "seconds": 31.100000000000307,
+      "steps": 622,
+      "distance": 117.99000624394048,
+      "start": {
+        "x": 300,
+        "y": 4,
+        "z": -380
+      },
+      "end": {
+        "x": 414,
+        "y": 6.059999942779541,
+        "z": -392
+      },
+      "lowest": 4,
+      "highest": 6.059999942779542,
+      "issues": []
+    },
+    {
+      "name": "ancient-day-visitor-frontage",
+      "pass": true,
+      "seconds": 2.1000000000000005,
+      "steps": 42,
+      "distance": 7.899999999999977,
+      "start": {
+        "x": 414,
+        "y": 6.06,
+        "z": -392
+      },
+      "end": {
+        "x": 421.9,
+        "y": 7.050000190734863,
+        "z": -392
+      },
+      "lowest": 6.059999942779541,
+      "highest": 7.110000133514404,
+      "issues": []
+    },
+    {
+      "name": "ancient-night-arrival-interior",
+      "pass": true,
+      "seconds": 31.100000000000307,
+      "steps": 622,
+      "distance": 117.99000624394048,
+      "start": {
+        "x": 300,
+        "y": 4,
+        "z": -380
+      },
+      "end": {
+        "x": 414,
+        "y": 6.059999942779541,
+        "z": -392
+      },
+      "lowest": 4,
+      "highest": 6.059999942779542,
+      "issues": []
+    },
+    {
+      "name": "ancient-night-visitor-frontage",
+      "pass": true,
+      "seconds": 2.1000000000000005,
+      "steps": 42,
+      "distance": 7.899999999999977,
+      "start": {
+        "x": 414,
+        "y": 6.06,
+        "z": -392
+      },
+      "end": {
+        "x": 421.9,
+        "y": 7.050000190734863,
+        "z": -392
+      },
+      "lowest": 6.059999942779541,
+      "highest": 7.110000133514404,
+      "issues": []
+    }
+  ],
+  "assets": [
+    {
+      "id": "ocean",
+      "bytes": 14286136,
+      "triangles": 73390,
+      "batches": 38,
+      "embeddedImages": 15,
+      "sourceObjects": 885,
+      "uvObjects": 885,
+      "bounds": {
+        "XMin": 340,
+        "XMax": 380,
+        "NMin": 37,
+        "NMax": 90.85435485839844,
+        "HMin": -38.220001220703125,
+        "HMax": -13.350000381469727
+      }
+    },
+    {
+      "id": "academy",
+      "bytes": 62159240,
+      "triangles": 662772,
+      "batches": 106,
+      "embeddedImages": 21,
+      "sourceObjects": 9013,
+      "uvObjects": 9013,
+      "bounds": {
+        "XMin": -256.1229248046875,
+        "XMax": -129.27239990234375,
+        "NMin": 672.089599609375,
+        "NMax": 857.7849731445312,
+        "HMin": 3.75,
+        "HMax": 50.810001373291016
+      }
+    },
+    {
+      "id": "ancient",
+      "bytes": 23994524,
+      "triangles": 183260,
+      "batches": 79,
+      "embeddedImages": 21,
+      "sourceObjects": 4497,
+      "uvObjects": 4497,
+      "bounds": {
+        "XMin": 300,
+        "XMax": 431.6925964355469,
+        "NMin": 367.3063659667969,
+        "NMax": 416.6936340332031,
+        "HMin": -1.850000023841858,
+        "HMax": 45.50912857055664
+      }
+    }
+  ],
+  "originalSources": [
+    {
+      "file": "assets/production/world-v1/terrain/shared-terrain.json",
+      "sha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe"
+    },
+    {
+      "file": "src/world-v1/terrain-rules.js",
+      "sha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7"
+    },
+    {
+      "file": "assets/production/world-v1/regions/ocean/editable.blend",
+      "sha256": "86ba10eb6f6665f40e3be79d56581a949bbefe95f2d4eaa185afc500cfbad868"
+    },
+    {
+      "file": "assets/world-v1/regions/ocean.glb",
+      "sha256": "9da2c2bacaf4d81f257353f8edfe4c1af9a56345a6ff86a08e45745db3673348"
+    },
+    {
+      "file": "assets/production/world-v1/regions/ocean/redwood-basecolor.png",
+      "sha256": "fa132f63cc68a17a5034166bfd97c3cd4795d3a8e96b84a0333af1437b9bec3c"
+    },
+    {
+      "file": "assets/production/world-v1/regions/academy/editable.blend",
+      "sha256": "8574628cd6d219a76a42c809c1e8ce4f1d5f8ef3d6f75ac412582496c639ae67"
+    },
+    {
+      "file": "assets/world-v1/regions/academy.glb",
+      "sha256": "fcc80f3d2a7d4f67847fa4e9b869edc5bca60293b0629060f16c6335e25fa8a7"
+    },
+    {
+      "file": "assets/production/world-v1/regions/academy/redwood-basecolor.png",
+      "sha256": "fa132f63cc68a17a5034166bfd97c3cd4795d3a8e96b84a0333af1437b9bec3c"
+    },
+    {
+      "file": "assets/production/world-v1/regions/ancient/editable.blend",
+      "sha256": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f"
+    },
+    {
+      "file": "assets/world-v1/regions/ancient.glb",
+      "sha256": "d873f8d41db29f9a4544079f66dc72b8a47d661bae4af99d8f9c1ebc0f347015"
+    },
+    {
+      "file": "assets/production/world-v1/regions/ancient/redwood-basecolor.png",
+      "sha256": "fa132f63cc68a17a5034166bfd97c3cd4795d3a8e96b84a0333af1437b9bec3c"
+    },
+    {
+      "file": "assets/production/world-v1/seasonal/editable.blend",
+      "sha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93"
+    },
+    {
+      "file": "assets/world-v1/seasonal.glb",
+      "sha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49"
+    }
+  ],
+  "waterClearance": [
+    {
+      "sampledCrossings": 3,
+      "samples": 423,
+      "centerlineNative": [
+        [
+          348,
+          382
+        ],
+        [
+          350,
+          390
+        ],
+        [
+          335,
+          402
+        ]
+      ],
+      "parallelOffsetsMetres": [
+        -2,
+        0,
+        2
+      ],
+      "maximumStep": 0.2,
+      "actualWaterId": "ancient-loop",
+      "bodyHeight": 1.8,
+      "bodyRadius": 0.35,
+      "newSolidCount": 163,
+      "minimumNewSolidUnderside": 2.821898937225342,
+      "centralDeckUnderside": 5.76,
+      "noChannelFillBox": true
+    }
+  ],
+  "runtimeIntegrated": false,
+  "userApproved": false,
+  "passed": 41,
+  "failed": 0
+}

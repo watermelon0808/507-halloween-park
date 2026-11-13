@@ -34,18 +34,28 @@ export function getSkillHudState({player=null,time,dayMode='night',canCastByDay}
 
 export function createSkillHud(root){
  if(!root)return{update(){return false;}};
- const nodes=new Map([...root.querySelectorAll('button')].map(button=>[button.dataset.element||button.dataset.action,{button,timing:button.querySelector('.skill-timing'),status:button.querySelector('.skill-state')}])) ;
+ const nodes=new Map([...root.querySelectorAll('button')].map(button=>[button.dataset.element||button.dataset.action,{button,cooldown:button.querySelector('.skill-cooldown')}])) ;
+ const countdown=root.ownerDocument?.querySelector('#skill-countdown');
  let last=-Infinity;
  return{update(state){
   if(!Number.isFinite(state?.time)||state.time>=last&&state.time-last<.1-1e-6)return false;last=state.time;
-  for(const row of getSkillHudState(state)){
+  const rows=getSkillHudState(state);
+  for(const row of rows){
    const node=nodes.get(row.id);if(!node)continue;
-   for(const[key,value]of[['timing',row.timing],['status',row.status]])if(node[key]&&node[key].textContent!==value)node[key].textContent=value;
+   if(node.cooldown){const value=row.cooldownRemaining>0?seconds(row.cooldownRemaining):'';if(node.cooldown.textContent!==value)node.cooldown.textContent=value;if(node.cooldown.hidden!==!value)node.cooldown.hidden=!value;}
    const label=`${row.name}，快捷键 ${row.key}。${row.title} 当前：${row.status}`;
    if(node.button.title!==row.title)node.button.title=row.title;
    if(node.button.getAttribute('aria-label')!==label)node.button.setAttribute('aria-label',label);
    if(node.button.dataset.phase!==row.phase)node.button.dataset.phase=row.phase;
   }
+  if(countdown){const text=getSkillCountdown(state,rows);if(countdown.textContent!==text)countdown.textContent=text;if(countdown.hidden!==!text)countdown.hidden=!text;}
   return true;
  }};
+}
+
+export function getSkillCountdown(state,rows=getSkillHudState(state)){
+ const {player,time}=state??{};if(!player||!Number.isFinite(time))return'';
+ const phase=skillActionPhase(player.action,time);
+ if(phase){const id=player.action.kind.startsWith('element-')?player.action.kind.slice(8):player.action.kind.startsWith('broom-')?'broom':player.action.kind,row=rows.find(row=>row.id===id);if(row)return row.name+' · '+row.status.split('\n')[0];}
+ return remaining(player.giantUntil,time)>0?'巨化剩余 '+seconds(player.giantUntil-time):'';
 }

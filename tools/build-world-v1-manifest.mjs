@@ -32,5 +32,44 @@ if(fs.existsSync(photoLayout)){
  for(const model of document.photoProps.models)asset(model.id,model.url.replace(/^\//,''),'user-photo');
  document.coordinateContract+=' User-photo GLBs retain source local coordinates and use their explicit placement metadata.';
 }
+const architectureIds=['arrival-landmarks',...ids.filter(id=>id!=='common').map(id=>'landmark-'+id)];
+const architectureLayouts=architectureIds.map(id=>path.join(root,`assets/world-v1/${id}/layout.json`));
+const arrivalFile=path.join(root,'assets/world-v1/park-arrivals.json'),scenicArrivals=fs.existsSync(arrivalFile)?JSON.parse(fs.readFileSync(arrivalFile,'utf8')):{};
+if(architectureLayouts.some(file=>fs.existsSync(file))){
+ if(!architectureLayouts.every(file=>fs.existsSync(file)))throw new Error('The arrival and all seven regional landmark layouts must be ready before registration.');
+ const marker=(layout,id,role)=>layout.markers?.find(m=>m.id===id)||layout.markers?.find(m=>m.role===role);
+ const point=m=>Array.isArray(m?.game)&&m.game.length===3&&m.game.every(Number.isFinite)?m.game:null;
+ for(let i=0;i<architectureIds.length;i++){
+  const id=architectureIds[i],layout=JSON.parse(fs.readFileSync(architectureLayouts[i],'utf8'));
+  if(layout.id!==id)throw new Error('Architectural layout id differs: '+id);
+  const art=asset(id,`assets/world-v1/${id}.glb`,'park-architecture');
+  if(layout.runtimeSha256!==art.sha256)throw new Error('Architectural export hash differs: '+id);
+  document[id]=layout;
+ }
+ const entrance=document['arrival-landmarks'],spawn=point(marker(entrance,'grand-arrival-spawn','arrival'));
+ if(!spawn)throw new Error('The external arrival spawn is missing.');
+ const destinations=[{id:'arrival',name:'入园广场 · 月蚀迎宾城堡',assetId:'arrival-landmarks',position:spawn,regionId:'common',yaw:0},
+  {id:'wardrobe',name:'入口换装室',assetId:'arrival-landmarks',position:point(marker(entrance,'wardrobe-npc','npc')),regionId:'common',yaw:1.03},
+  {id:'landmark:lake',name:'湖畔天象剧场 · 大型合照',assetId:'arrival-landmarks',position:point(marker(entrance,'lake-observatory-arrival','arrival')),regionId:'common',yaw:-.72}];
+ const landmarks=ids.filter(id=>id!=='common').map(regionId=>{
+  const assetId='landmark-'+regionId,layout=document[assetId],scenic=scenicArrivals[assetId],arrival=scenic?.position??point(marker(layout,'landmark-arrival','arrival')),host=point(marker(layout,'landmark-host','npc'));
+  if(!arrival||!host)throw new Error('Landmark arrival or host marker missing: '+regionId);
+  if(!Array.isArray(arrival)||arrival.length!==3||!arrival.every(Number.isFinite))throw new Error('Invalid scenic arrival: '+regionId);
+  const yaw=scenic?.yaw??layout.arrivalYaw??marker(layout,'landmark-arrival','arrival')?.yaw??0;
+  if(!Number.isFinite(yaw))throw new Error('Landmark arrival heading is invalid: '+regionId);
+  const landmark={id:'landmark:'+regionId,regionId,name:layout.name,assetId,position:arrival,host,photo:point(marker(layout,'landmark-photo','photo')),yaw};destinations.push(landmark);return landmark;
+ });
+ if(destinations.some(d=>!d.position))throw new Error('A park destination has no authored arrival.');
+ document.park={components:architectureIds,arrivalSpawn:spawn,destinations,landmarks,
+  wardrobe:{position:point(marker(entrance,'wardrobe-npc','npc')),door:point(marker(entrance,'wardrobe-door','entrance')),customizationReady:false},
+  entranceGuide:{position:[7,4,40]},originalPhotoModelsPreserved:true,userArtApproved:false};
+}
+if(fs.existsSync(path.join(root,'assets/world-v1/spirits/layout.json'))){
+ const layout=JSON.parse(fs.readFileSync(path.join(root,'assets/world-v1/spirits/layout.json'),'utf8'));
+ const art=asset('spirits','assets/world-v1/spirits.glb','ghost-templates');
+ if(layout.runtimeSha256!==art.sha256||layout.templates?.length!==8)throw new Error('Spirit templates are incomplete or their export differs.');
+ document.spirits=layout;
+ document.coordinateContract+=' Spirit templates use local Y-up coordinates and are positioned by absolute-time choreography.';
+}
 fs.writeFileSync(path.join(root,'assets/world-v1/world.json'),JSON.stringify(document,null,2)+'\n');
 console.log(JSON.stringify({regions:regions.length,assets:assets.length,totalBytes:assets.reduce((s,a)=>s+a.bytes,0)}));

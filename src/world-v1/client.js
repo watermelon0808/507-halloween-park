@@ -18,6 +18,7 @@ import { createRideAudio } from '../ride-audio.js';
 import { WORLD_V1_DATA } from './terrain-data.js';
 import { WORLD_REGION_TASKS } from './npcs.js';
 import { isActionBusy } from '../action-rules.js';
+import {getParadeState} from './parade-rules.js';
 
 const elements=new Map(),$=s=>{let node=elements.get(s);if(!node){node=document.querySelector(s);if(node)elements.set(s,node);}return node;},params=new URLSearchParams(location.search);
 const cpu=createClientProfiler({enabled:params.has('review')||params.has('profile')});
@@ -40,7 +41,8 @@ let yaw=0,pitch=-.12,firstPerson=false,playing=false,ready=false,ws=null,network
 let dayMode='day',inputSeq=0,sendAt=0,pingAt=0,nearest=null,noticeTimer=null,hostId=null,frameAt=performance.now(),fps=0,frameCount=0,fpsAt=0;
 let reviewCamera=null,lastCamera=false,previousSelfPosition=null,fireworkRacks=[],fishingView=null,rideVehicle=null,rideVehicleKey=null;
 let cameraSampleTime=0,cameraSampleSeat=null,cameraSampleRide=null;
-let recallCoverFrame=false,recallOpacityDrawn=0;
+let recallCoverFrame=false,recallOpacityDrawn=0,lastArrivalAction=null;
+let paradeStatusAt=0;
 const rideCamera=createRideCamera();
 let lookDrag=null,suppressLookClick=false,pointerLockFailed=false,frameInput=null;
 const room=(params.get('room')||'CLASS507').slice(0,32);
@@ -49,7 +51,7 @@ const now=()=>worldClock.now(performance.now());
 let baseEnvironment={colliders:[],walkSurfaces:[],rides:{}};
 const environment=()=>getWorldEnvironment(baseEnvironment,dayMode);
 const send=message=>{if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify(message));};
-const label=id=>({common:'暮光大街',sky:'坠月天域',ocean:'沉冠海国',underground:'灰烬深城',forest:'噬影密林',academy:'黑月学院',ancient:'灯尽古都',anime:'结界之都',landscape:'水岸绿化',practicals:'园区灯具',corrections:'建筑与候乘铺装',festival:'万圣节街景布置',icons:'七域主题地标',seasonal:'昼夜主题布景',vfx:'烟花与元素','terrain-base':'山体与河床','terrain-structures':'道路、桥梁与港口','terrain-water':'连续湖河水系','ride-ferris':'月蚀摩天轮','ride-carousel':'幻夜旋转木马','ride-pirate':'幽灵海盗船','ride-coaster':'暗林过山车'})[id]||id;
+const label=id=>id==='arrival-landmarks'?'迎宾城堡与湖畔天象剧场':id==='spirits'?'百鬼巡游角色':id.startsWith('landmark-')?(api?.world?.[id]?.name||'区域地标建筑'):({common:'暮光大街',sky:'坠月天域',ocean:'沉冠海国',underground:'灰烬深城',forest:'噬影密林',academy:'黑月学院',ancient:'灯尽古都',anime:'结界之都',landscape:'水岸绿化',practicals:'园区灯具',corrections:'建筑与候乘铺装',festival:'万圣节街景布置',icons:'七域主题地标',seasonal:'昼夜主题布景',vfx:'烟花与元素','terrain-base':'山体与河床','terrain-structures':'道路、桥梁与港口','terrain-water':'连续湖河水系','ride-ferris':'月蚀摩天轮','ride-carousel':'幻夜旋转木马','ride-pirate':'幽灵海盗船','ride-coaster':'暗林过山车'})[id]||id;
 function notify(message,duration=4200){$('#notice').textContent=message;$('#notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').hidden=true,duration);}
 function endLookDrag(){if(lookDrag&&$('#game').hasPointerCapture?.(lookDrag.id))$('#game').releasePointerCapture(lookDrag.id);lookDrag=null;$('#game').classList.remove('looking');}
 function stopControls(){keys.clear();endLookDrag();if(playing){const stopped=input();prediction.setInput(stopped);send(stopped);}}
@@ -137,14 +139,14 @@ function connect(){
     if(m.id&&!self)self={id:m.id};
     const players=Array.isArray(m.players)?m.players:Object.values(m.players||{});
     const p=players.find(p=>p.id===self?.id);
-    if(p){const start=cpu.start();self=p;predicted=prediction.receive(p,environment());cpu.end('replay',start);}
+    if(p){const start=cpu.start();if(p.action?.kind==='zone-transit'&&p.action.applied&&p.action.id!==lastArrivalAction){lastArrivalAction=p.action.id;if(Number.isFinite(p.action.targetYaw)){yaw=p.action.targetYaw;pitch=.08;lastCamera=false;}}self=p;predicted=prediction.receive(p,environment());cpu.end('replay',start);}
     for(const player of players)updateNetworkActor(player);
     const active=new Set(players.map(p=>p.id));for(const [id,a]of actors)if(!active.has(id)){a.avatar.dispose();a.label?.remove();actors.delete(id);effects.cancelActor(id);}
     const shows=Array.isArray(m.fireworks)?m.fireworks:m.fireworks?[m.fireworks]:[];
     for(const show of shows)if(!seenShows.has(show.id)){seenShows.add(show.id);effects.fireworks(show);for(const rack of fireworkRacks)rack.removeFromParent();fireworkRacks=effects.getLaunchSites().map(p=>effects.placeLauncher(p)).filter(Boolean);}
     $('#host-controls').hidden=self?.id!==hostId;
     $('#connection').textContent=`${room} · ${players.length} / 20 人${self?.id===hostId?' · 房主':''}`;
-    if(m.type==='welcome'&&!welcomed){welcomed=true;const joinedSocket=ws;for(const delay of[0,250,750])setTimeout(()=>{if(ws===joinedSocket&&ws.readyState===WebSocket.OPEN)send({type:'ping',echo:performance.now()});},delay);resolve(m);}
+    if(m.type==='welcome'&&!welcomed){welcomed=true;if(api.world.park?.arrivalSpawn){yaw=p?.yaw??0;pitch=.12;}const joinedSocket=ws;for(const delay of[0,250,750])setTimeout(()=>{if(ws===joinedSocket&&ws.readyState===WebSocket.OPEN)send({type:'ping',echo:performance.now()});},delay);resolve(m);}
    }
   };
   ws.onerror=()=>{if(!welcomed)reject(new Error('无法连接试玩服务器'));};
@@ -152,7 +154,7 @@ function connect(){
  });
 }
 function updateNetworkActor(player){
- let a=actors.get(player.id);if(!a){const avatar=createSkeleton({accent:player.accent||0xd8a06e});avatar.group.userData.playerId=player.id;stage.scene.add(avatar.group);let label=null;if(player.id!==self?.id){label=document.createElement('div');label.className='npc-label player-label';label.textContent=player.name;label.style.color='#bdd9ed';label.style.borderColor='#7096b3';label.hidden=true;$('#npc-labels').append(label);}a={avatar,label,target:player,display:new THREE.Vector3(player.position.x,player.position.y,player.position.z),yaw:player.yaw||0};actors.set(player.id,a);}a.target=player;
+ let a=actors.get(player.id);if(!a){const avatar=createSkeleton({accent:player.accent||0xd8a06e});avatar.group.userData.playerId=player.id;stage.scene.add(avatar.group);let label=null;if(player.id!==self?.id){label=document.createElement('div');label.className='npc-label player-label';label.textContent=player.name;label.style.color='#bdd9ed';label.style.borderColor='#7096b3';label.hidden=true;$('#npc-labels').append(label);}a={avatar,label,target:player,display:new THREE.Vector3(player.position.x,player.position.y,player.position.z),yaw:player.yaw||0};actors.set(player.id,a);}else if(a.target?.travelEpoch!==player.travelEpoch)a.yaw=player.yaw||0;a.target=player;
  const action=player.action,element=action?.element||action?.kind?.replace('element-','');
  if(a.castId&&action?.id!==a.castId){effects.cancelActor(player.id,a.castId);a.castId=null;}
  if(action?.kind==='fishing-reel'&&action.success&&!seenActions.has(action.id)){seenActions.add(action.id);fishingView?.handle({type:'catch',id:player.id,startAt:action.effectAt,endAt:action.recoverAt,fish:{id:'silver'}});}
@@ -173,7 +175,7 @@ function isSeated(p,time){return !!p.ride&&(['seated','running'].includes(p.ride
 function showDialogue(message){
  audio.feedback('talk');
  const npc=api.npcs.find(n=>n.id===message.npcId)||{};
- $('#npc-name').textContent=message.name||npc.name||'园区工作人员';$('#npc-role').textContent=message.role||npc.role||'';
+ $('#npc-name').textContent=message.name||npc.name||'园区工作人员';const role=message.role||npc.role||'';$('#npc-role').textContent=({'park-guide':'入园服务','wardrobe-host':'换装服务','landmark-host':'地标向导','region-host':'区域项目',guide:'游园导览',lesson:'元素教学','ride-ticket':'设施售票',fishing:'湖畔垂钓',arena:'试炼裁判',delivery:'水街委托',mechanism:'机关互动'})[role]||'园区服务';
  $('#npc-line').textContent=message.line||message.message||'';$('#npc-choices').replaceChildren();
  for(const c of message.choices||[]){const b=document.createElement('button');b.textContent=c.label||c.text||c.id;b.onclick=()=>{send({type:'interact',npcId:message.npcId,choice:c.id});$('#dialogue').close();};$('#npc-choices').append(b);}openDialog('#dialogue');
 }
@@ -183,16 +185,21 @@ function buildMap(){
  for(const w of WORLD_V1_DATA.waters.filter(w=>w.layer==='ground'))append('ellipse',{cx:w.center.x,cy:w.center.z,rx:w.radii.x,ry:w.radii.z,fill:'#254b5a',stroke:'#508593','stroke-width':2});
  for(const c of WORLD_V1_DATA.channels)append('polyline',{points:c.points.map(p=>p.x+','+p.z).join(' '),fill:'none',stroke:'#254b5a','stroke-width':c.width,'stroke-linecap':'round'});
  for(const r of WORLD_V1_DATA.roads)append('polyline',{points:r.points.map(p=>p.x+','+p.z).join(' '),fill:'none',stroke:r.layer==='sky'?'#778797':r.layer==='cave'?'#9c685a':'#b3a280','stroke-width':6,'stroke-dasharray':r.layer==='ground'?'none':'9 6'});
+ for(const id of api.world.park?.components||[])for(const route of api.world[id]?.authoredPaths||[]){const points=route.nativePoints;if(!Array.isArray(points)||points.length<2)continue;const line=append('polyline',{points:points.map(p=>p[0]+','+(-p[1])).join(' '),fill:'none',stroke:route.kind==='water-under-architecture'?'#77b6cb':'#b99bcf','stroke-width':Math.max(2,route.pavingWidth||route.clearWidth||3),'stroke-linejoin':'round'});line.style.pointerEvents='none';}
  for(const r of api.world.regions){const x=r.nativeOrigin[0],z=-r.nativeOrigin[1];const b=document.createElement('button');b.textContent=r.name||label(r.id);b.onclick=()=>travel(r.id);$('#destinations').append(b);const c=append('circle',{cx:x,cy:z,r:15,fill:r.id==='ocean'?'#68afbb':r.id==='sky'?'#b7c9df':'#d6a45e',stroke:'#f2ebdd','stroke-width':2,class:'map-node',tabindex:0});c.addEventListener('click',()=>travel(r.id));c.addEventListener('keydown',e=>{if(e.key==='Enter')travel(r.id);});const t=append('text',{x:x+21,y:z+6});t.textContent=label(r.id);}
  for(const [id,r]of Object.entries(api.rideDefs||{})){if(!r.boarding?.entrance)continue;const b=document.createElement('button');b.textContent=label('ride-'+id);b.onclick=()=>travel('ride:'+id);$('#destinations').append(b);const p=r.boarding.entrance;const c=append('circle',{cx:p.x,cy:p.z,r:9,fill:'#d19380',stroke:'#f2ebdd','stroke-width':2,class:'map-node',tabindex:0});c.addEventListener('click',()=>travel('ride:'+id));c.addEventListener('keydown',e=>{if(e.key==='Enter')travel('ride:'+id);});}
  const photo=api.world.photoProps;if(photo?.models?.length&&Array.isArray(photo.arrival)){
   const name=photo.name||'湖畔合照打卡区',[x,,z]=photo.arrival,b=document.createElement('button');b.textContent=name;b.onclick=()=>travel('photo');$('#destinations').append(b);
   const marker=append('rect',{id:'map-photo',x:x-9,y:z-9,width:18,height:18,rx:4,fill:'#68afbb',stroke:'#f2ebdd','stroke-width':2,class:'map-node',role:'button',tabindex:0,'aria-label':name});marker.addEventListener('click',()=>travel('photo'));marker.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();travel('photo');}});const text=append('text',{x:x+15,y:z+6});text.textContent='湖畔合照';text.style.pointerEvents='none';
  }
- for(const icon of api.world.seasonal?.landmarks||api.world.icons?.landmarks||[]){const[x,,z]=icon.position;const diamond=append('path',{d:`M ${x} ${z-9} l 9 9 -9 9 -9 -9 Z`,fill:icon.color||'#d6a45e',stroke:'#f2ebdd','stroke-width':2,role:'img','aria-label':icon.name});const title=document.createElementNS(ns,'title');title.textContent=icon.name;diamond.append(title);}
+ if(!api.world.park)for(const icon of api.world.seasonal?.landmarks||api.world.icons?.landmarks||[]){const[x,,z]=icon.position;const diamond=append('path',{d:`M ${x} ${z-9} l 9 9 -9 9 -9 -9 Z`,fill:icon.color||'#d6a45e',stroke:'#f2ebdd','stroke-width':2,role:'img','aria-label':icon.name});const title=document.createElementNS(ns,'title');title.textContent=icon.name;diamond.append(title);}
+ for(const destination of api.world.park?.destinations||[]){
+  const[x,,z]=destination.position,b=document.createElement('button');b.textContent=destination.name;b.dataset.destination=destination.id;b.onclick=()=>travel(destination.id);$('#destinations').append(b);
+  const pin=append('path',{d:`M ${x} ${z-13} l 13 13 -13 13 -13 -13 Z`,fill:'#b993db',stroke:'#f2ebdd','stroke-width':2,class:'map-node',role:'button',tabindex:0,'aria-label':destination.name,'data-destination':destination.id});pin.addEventListener('click',()=>travel(destination.id));pin.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();travel(destination.id);}});const title=document.createElementNS(ns,'title');title.textContent=destination.name;pin.append(title);
+ }
  const p=append('circle',{id:'map-player',cx:0,cy:0,r:8,fill:'#fff',stroke:'#10151d','stroke-width':3});p.style.pointerEvents='none';
 }
-async function travel(id){$('#map').close();notify('正在准备目的地……');try{if(id==='photo'){if(!api.world.photoProps?.models?.length)throw new Error('合照区尚未就绪');await Promise.all(api.world.photoProps.models.map(m=>stage.load(m.id)));}else await stage.load(id.startsWith('ride:')?'ride-'+id.slice(5):id);send({type:'travel',destination:id==='common'?'entry':id});lastCamera=false;}catch{notify('目的地载入失败，暂时无法传送。');}}
+async function travel(id){$('#map').close();notify('正在准备目的地……');try{const park=api.world.park?.destinations?.find(d=>d.id===id);if(park){await Promise.all([stage.load(park.assetId),...(park.regionId&&park.regionId!=='common'?[stage.load(park.regionId)]:[])]);}else if(id==='photo'){if(!api.world.photoProps?.models?.length)throw new Error('合照区尚未就绪');await Promise.all(api.world.photoProps.models.map(m=>stage.load(m.id)));}else await stage.load(id.startsWith('ride:')?'ride-'+id.slice(5):id);send({type:'travel',destination:id==='common'?'entry':id});lastCamera=false;}catch{notify('目的地载入失败，暂时无法传送。');}}
 function input(){const blocked=anyDialog()||!playing;return{type:'input',seq:++inputSeq,forward:blocked?0:Number(keys.has('KeyW'))-Number(keys.has('KeyS')),strafe:blocked?0:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),lift:blocked?0:Number(keys.has('Space'))-Number(keys.has('ControlLeft')||keys.has('ControlRight')||keys.has('KeyT')),yaw,pitch,sprint:!blocked&&(keys.has('ShiftLeft')||keys.has('ShiftRight'))};}
 function getSeat(p,time){if(!p.ride||['boarding','exiting'].includes(p.ride.phase))return null;const id=typeof p.ride==='string'?p.ride:p.ride.id||p.ride.rideId;const def=api.rideDefs?.[id]||api.world.rides?.[id];const state=network?.rides?.[id];return def&&getBoundedRideSeat(def,p.ride.seatIndex??p.ride.seat??0,time-(p.ride.startAt??state?.startAt??time));}
 function updateRideView(dt,time){
@@ -260,8 +267,9 @@ function frame(t){
   frameInput=i;predicted=prediction.advance(i,time,dt,environment());
   skillHud.update({player:predicted,time,dayMode,canCastByDay:dayMode==='night'||!!predicted.arena||api.npcs.some(n=>(n.role==='lesson'||predicted.quest?.active?.regionId==='anime'&&n.id==='anime-core')&&Math.hypot(predicted.position.x-n.position.x,predicted.position.y-n.position.y,predicted.position.z-n.position.z)<=n.interactionRadius)});
   cpu.end('prediction',segment);segment=cpu.start();stage.sampleRides(time,network?.rides||{});updateRideView(dt,time);cpu.end('rides',segment);segment=cpu.start();updateActors(dt,time);cpu.end('actors',segment);segment=cpu.start();updateCamera(dt,time);cpu.end('camera',segment);segment=cpu.start();updateNPCs(dt,time);cpu.end('npcs',segment);segment=cpu.start();
-  const region=stage.getRegion(predicted.position);writeText($('#region'),label(region));writeText($('#time-label'),dayMode==='night'?'万圣夜 · 百鬼巡游':'白昼 · 自由游园');
-  const quest=predicted.quest,q=quest?.active,task=q&&WORLD_REGION_TASKS[q.regionId];writeText($('#objective-text'),task?`${task.name} ${q.stage}/${q.total} · ${q.stage===q.total?'返回向导交回记录':task.brief}`:'靠近工作人员，按 E 交谈与参加项目');
+  const region=stage.getRegion(predicted.position);writeText($('#region'),api.world.park&&region==='common'&&predicted.position.z>0?'入园广场':label(region));writeText($('#time-label'),dayMode==='night'?'万圣夜 · 奇幻夜游':'白昼 · 自由游园');
+  if(time>=paradeStatusAt){paradeStatusAt=time+.25;const event=dayMode==='night'&&getParadeState(network?.parade,time),node=$('#parade-status');node.hidden=!event||event.phase==='finished';if(!node.hidden){const text=event.phase==='announcement'?`百鬼夜行 · ${Math.ceil(event.secondsUntilStart)} 秒后开场`:`百鬼夜行 · ${event.phase==='finale'?'谢幕':'主街巡游中'}`;writeText(node,text);}}
+  const quest=predicted.quest,q=quest?.active,task=q&&WORLD_REGION_TASKS[q.regionId];writeText($('#objective-text'),task?`${task.name} ${q.stage}/${q.total} · ${q.stage===q.total?'返回向导交回记录':task.brief}`:api.world.park&&region==='common'&&predicted.position.z>0?'左侧换装室，前方双塔城门 · 走近迎宾员按 E 交谈':'靠近工作人员，按 E 交谈与参加项目');
   const r=predicted.ride,remaining=r?Math.max(0,Math.ceil((r.startAt||time)+(api.rideDefs?.[r.id]?.duration||0)-time)):0;writeText($('#ride-state'),r?(r.phase==='boarding'?'正在沿入口登乘':r.phase==='exiting'?'起身与离场':r.phase==='seated'?`等待发车 · ${Math.max(0,Math.ceil(r.startAt-time))} 秒`:`运行中 · 剩余 ${remaining} 秒 · V 切换视角`):predicted.mode==='fly'?'扫帚飞行 · Shift 加速 · Space 上升 / Ctrl 下降':predicted.mode==='dive'?'水下探索 · Shift 加速 · Space 上游 / Ctrl 下潜':'');
   $('#ride-exit').hidden=!r;$('#ride-exit').disabled=predicted.action?.kind==='ride-recall';recallOpacityDrawn=recallCoverFrame?1:rideRecallOpacity(predicted.action,time);$('#ride-recall-screen').style.opacity=recallOpacityDrawn;
   const shown=prediction.presentation(),currentPosition=audioPosition.set(shown.x,shown.y,shown.z),speed=previousSelfPosition?currentPosition.distanceTo(previousSelfPosition)/Math.max(.001,dt):0,dy=previousSelfPosition?currentPosition.y-previousSelfPosition.y:0;if(!previousSelfPosition)previousSelfPosition=new THREE.Vector3();previousSelfPosition.copy(currentPosition);
@@ -270,7 +278,7 @@ function frame(t){
   const dot=$('#map-player');if(dot&&$('#map').open){dot.setAttribute('cx',predicted.position.x);dot.setAttribute('cy',predicted.position.z);}
   cpu.end('hudAudio',segment);
  }
- segment=cpu.start();if(predicted)stagePlayer.position.copy(predicted.position);stagePlayer.active=playing;stage.update(dt,time,dayMode,stagePlayer,network?.rides||{});cpu.end('stage',segment);segment=cpu.start();effects.update(time,{camera:stage.camera});cpu.end('effects',segment);
+ segment=cpu.start();if(predicted)stagePlayer.position.copy(predicted.position);stagePlayer.active=playing;stage.update(dt,time,dayMode,stagePlayer,network?.rides||{},network?.parade);cpu.end('stage',segment);segment=cpu.start();effects.update(time,{camera:stage.camera});cpu.end('effects',segment);
  segment=cpu.start();fishingPlayers.length=0;if(fishingView){for(const[id,a]of actors){const p=id===self?.id?predicted:a.target;if(p&&(id===self?.id||hasFishingPose(p,time)))fishingPlayers.push(p);}fishingView.update(dt,time,fishingPlayers);}cpu.end('fishing',segment);
  segment=cpu.start();stage.render(dt);cpu.end('renderSubmit',segment);cpu.end('frameCpu',frameStart);
  cpu.setCounts({players:actors.size,playerPosed:posedPlayers,npcs:npcActors.size,npcNearby:nearbyNPCs,npcPosed:posedNPCs,fishingPlayers:fishingPlayers.length,frameDeltaMs:frameDelta*1000,prediction:prediction.stats()});
@@ -282,7 +290,7 @@ async function boot(){
   const response=await fetch('/api/world');if(!response.ok)throw new Error('场景目录不可用');api=await response.json();if(!api.world?.regions?.length)throw new Error('场景清单不完整');api.npcs||=[];
   if(api.rideDefs)api.world.rides=api.rideDefs;
   baseEnvironment={colliders:api.worldColliders||[],dayColliders:api.dayColliders||[],nightColliders:api.nightColliders||[],walkSurfaces:api.walkSurfaces||[],dayWalkSurfaces:api.dayWalkSurfaces||[],nightWalkSurfaces:api.nightWalkSurfaces||[],rides:api.rideDefs||api.world.rides||{}};
-  stage.camera.position.set(0,9,17);stage.camera.lookAt(0,8,-35);
+  if(api.world.park?.arrivalSpawn){const[x,y,z]=api.world.park.arrivalSpawn;stage.camera.position.set(x,y+12,z+25);stage.camera.lookAt(0,19,18);}else{stage.camera.position.set(0,9,17);stage.camera.lookAt(0,8,-35);}
   await Promise.all([stage.init(api.world),loadSkeletonArt({renderer:stage.renderer}),loadBroomArt({renderer:stage.renderer}),effects.loadArt()]);
   createNPCs();
   await effects.prewarm(stage.renderer,stage.camera);

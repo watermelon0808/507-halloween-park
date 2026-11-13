@@ -1,0 +1,9 @@
+import fs from 'node:fs';import {createHash}from'node:crypto';
+const raw=fs.readFileSync('.git/spiritsD-browser-result.txt','utf8'),match=raw.match(/### Result\s*\r?\n([\s\S]*?)\r?\n### Ran/);if(!match)throw Error('No real browser result');
+const report=JSON.parse(match[1]);report.checks.push(...report.checksAdditional);delete report.checksAdditional;
+report.checks.push({id:'actual-3d-instances-change-over-real-time',passed:report.second.time-report.first.time>5&&JSON.stringify(report.first.instances)!==JSON.stringify(report.second.instances)});
+for(const view of report.finalViews)report.checks.push({id:'trusted-final-arrival:'+view.id,passed:view.blocked===null&&view.loaded.includes(view.id==='landmark:lake'?'arrival-landmarks':view.id.replace(':','-'))});
+const paths=['world-v1-D-final-arrival-day.png','world-v1-D-final-arrival-night.png','world-v1-D-parade-opening.png','world-v1-D-parade-full.png','world-v1-D-compact-skill-countdown.png',...report.finalViews.flatMap(v=>v.images.map(i=>i.path.split('/').at(-1)))];
+report.screenshots=paths.map(file=>{const path='output/playwright/'+file,bytes=fs.readFileSync(path);return{path,bytes:bytes.length,sha256:createHash('sha256').update(bytes).digest('hex')};});
+report.scopeLimitations=['One local 1440x900 browser; no 20-device or stable-60FPS claim.','Day/night source art and complete project gameplay are separately reviewed.','These screenshots precede the additional all-region ordinary-lamp calibration, which is verified in the later A/B/browser report.','Initial harness selector and early sample attempts were corrected; only the final complete native-UI run is accepted.'];
+report.passed=report.checks.every(c=>c.passed);fs.writeFileSync('output/world-v1-spirits-browser-verification.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,checks:report.checks.length,screenshots:report.screenshots.length}));if(!report.passed)process.exitCode=1;

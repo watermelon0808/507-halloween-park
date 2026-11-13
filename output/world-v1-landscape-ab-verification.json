@@ -1,0 +1,316 @@
+{
+  "createdAt": "2026-11-13T20:02:18.678Z",
+  "decision": "Keep production landscape cellSize=64 for this release; preserve 128 as an isolated follow-up candidate.",
+  "productionChanged": false,
+  "browserClosed": "landscape-d-ab only; no other session or service touched",
+  "fixture": {
+    "before": {
+      "url": "http://127.0.0.1:8796/public/world-v1.html?room=LANDSCAPE_D_AB_64&review=1",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114D",
+      "quality": "medium"
+    },
+    "after": {
+      "url": "http://127.0.0.1:8796/public/world-v1.html?room=LANDSCAPE_D_AB_128&review=1",
+      "viewport": [
+        1440,
+        900,
+        1
+      ],
+      "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114D",
+      "quality": "medium"
+    },
+    "interceptionBefore": {
+      "cellSize": 64,
+      "changed": false,
+      "originalBytes": 22777,
+      "responseStatus": 200
+    },
+    "interceptionAfter": {
+      "cellSize": 128,
+      "changed": true,
+      "originalBytes": 22777,
+      "responseStatus": 200
+    },
+    "originalSceneByteLengthMatched": true,
+    "sameCameraAndAmbientCounts": true,
+    "noParadeDuringSamples": true
+  },
+  "timingLimitation": "Baseline 64 samples overlapped the parent final test-suite window. Their timing cannot establish a causal FPS or CPU improvement against the subsequent 128 samples. No repeated runs were used to seek a favorable result.",
+  "comparison": [
+    {
+      "destination": "arrival",
+      "mode": "day",
+      "cameraPosition": [
+        0,
+        5.556582726396539,
+        73.46044749719627
+      ],
+      "cameraRotation": [
+        0.0099260286468194,
+        0,
+        0,
+        0.9999507357641688
+      ],
+      "ambientVisible": 0,
+      "calls": {
+        "before": 8208,
+        "after": 7134,
+        "change": -1074
+      },
+      "triangles": {
+        "before": 37623783,
+        "after": 37696503,
+        "change": 72720,
+        "percentChange": 0.19328199931409884
+      },
+      "observedFrameMeanMs": {
+        "before": 30.05952380952381,
+        "after": 17.00821917808217
+      },
+      "observedFrameP95Ms": {
+        "before": 33.400000000001455,
+        "after": 20.799999999999272
+      },
+      "observedFps": {
+        "before": 33,
+        "after": 57
+      },
+      "observedSubmitMeanMs": {
+        "before": 27.926190484137763,
+        "after": 15.413698629157183
+      },
+      "timingComparisonReliable": false
+    },
+    {
+      "destination": "arrival",
+      "mode": "night",
+      "cameraPosition": [
+        0,
+        5.556582726396539,
+        73.46044749719627
+      ],
+      "cameraRotation": [
+        0.0099260286468194,
+        0,
+        0,
+        0.9999507357641688
+      ],
+      "ambientVisible": 10,
+      "calls": {
+        "before": 8913,
+        "after": 7815,
+        "change": -1098
+      },
+      "triangles": {
+        "before": 34898249,
+        "after": 34966345,
+        "change": 68096,
+        "percentChange": 0.19512726841968142
+      },
+      "observedFrameMeanMs": {
+        "before": 32.69487179487176,
+        "after": 20.971666666666653
+      },
+      "observedFrameP95Ms": {
+        "before": 37.5,
+        "after": 25.099999999998545
+      },
+      "observedFps": {
+        "before": 31,
+        "after": 48
+      },
+      "observedSubmitMeanMs": {
+        "before": 30.36923076250614,
+        "after": 19.216666668653488
+      },
+      "timingComparisonReliable": false
+    },
+    {
+      "destination": "landmark:lake",
+      "mode": "day",
+      "cameraPosition": [
+        -51.615016713720266,
+        5.76046918316955,
+        -210.8782932151135
+      ],
+      "cameraRotation": [
+        -0.009427608670471798,
+        -0.35225635979800307,
+        -0.0035485787877306903,
+        0.9358493387106728
+      ],
+      "ambientVisible": 0,
+      "calls": {
+        "before": 3140,
+        "after": 2602,
+        "change": -538
+      },
+      "triangles": {
+        "before": 31754917,
+        "after": 32721277,
+        "change": 966360,
+        "percentChange": 3.0431822574122913
+      },
+      "observedFrameMeanMs": {
+        "before": 15.716455696202512,
+        "after": 11.036036036036036
+      },
+      "observedFrameP95Ms": {
+        "before": 16.70000000001164,
+        "after": 12.60000000000582
+      },
+      "observedFps": {
+        "before": 64,
+        "after": 87
+      },
+      "observedSubmitMeanMs": {
+        "before": 13.539240505121931,
+        "after": 9.04324323851783
+      },
+      "timingComparisonReliable": false
+    },
+    {
+      "destination": "landmark:lake",
+      "mode": "night",
+      "cameraPosition": [
+        -51.615016713720266,
+        5.76046918316955,
+        -210.8782932151135
+      ],
+      "cameraRotation": [
+        -0.009427608670471798,
+        -0.35225635979800307,
+        -0.0035485787877306903,
+        0.9358493387106728
+      ],
+      "ambientVisible": 14,
+      "calls": {
+        "before": 3375,
+        "after": 2835,
+        "change": -540
+      },
+      "triangles": {
+        "before": 31020487,
+        "after": 31986847,
+        "change": 966360,
+        "percentChange": 3.1152315564871635
+      },
+      "observedFrameMeanMs": {
+        "before": 18.198529411764707,
+        "after": 11.667619047618965
+      },
+      "observedFrameP95Ms": {
+        "before": 20.89999999999418,
+        "after": 12.60000000000582
+      },
+      "observedFps": {
+        "before": 55,
+        "after": 86
+      },
+      "observedSubmitMeanMs": {
+        "before": 15.910294120802599,
+        "after": 9.800952378908793
+      },
+      "timingComparisonReliable": false
+    }
+  ],
+  "lightingFindings": [
+    {
+      "id": "academy",
+      "image": "output/playwright/landscape-d-calibrated-academy-night.png",
+      "result": "improved",
+      "observation": "The window frames remain legible and the previous broad white bloom is gone; the windows retain a uniform warm glow."
+    },
+    {
+      "id": "ocean",
+      "image": "output/playwright/landscape-d-calibrated-ocean-night.png",
+      "result": "exterior-visible-with-open-lighting-issue",
+      "observation": "The revised destination [350,-38,-90] presents the whole palace exterior. Overall facade visibility is dark; the left street fixture still has a white hotspot."
+    },
+    {
+      "id": "underground",
+      "image": "output/playwright/landscape-d-calibrated-underground-night.png",
+      "result": "open-highlight",
+      "observation": "The new furnace details are legible. The large round luminous object at the right still produces broad yellow-white bloom; the screenshot alone cannot distinguish point-light intensity from emissive material."
+    },
+    {
+      "id": "lake",
+      "image": "output/playwright/landscape-d-ab-64-landmark-lake-night.png",
+      "result": "open-highlight",
+      "observation": "The left colonnade/fixture retains a white hotspot. The large moon ring still extends beyond the top of the default frame."
+    }
+  ],
+  "images": [
+    {
+      "path": "output/playwright/landscape-d-calibrated-academy-night.png",
+      "bytes": 1582481,
+      "sha256": "85bcb1ed82cca18ceb2b223ed760536828cae03019c9bd8af8298ee0b81bec7b"
+    },
+    {
+      "path": "output/playwright/landscape-d-calibrated-ocean-night.png",
+      "bytes": 1004941,
+      "sha256": "3fddf68d199d4b9e9e77aa841e33fd7d464a4dded95d592e157c267efacbef3a"
+    },
+    {
+      "path": "output/playwright/landscape-d-calibrated-underground-night.png",
+      "bytes": 1261863,
+      "sha256": "60355d803df1ce3b532c9b156681e3b4a201c5ef904a7b3cdc464efd64223323"
+    },
+    {
+      "path": "output/playwright/landscape-d-ab-64-landmark-lake-night.png",
+      "bytes": 1157436,
+      "sha256": "a8f6271f00346d4d36ad80b680495e4bd63a087abb225a3d1665c02e6ef4cb1a"
+    },
+    {
+      "path": "output/playwright/landscape-d-ab-64-arrival-day.png",
+      "bytes": 1659199,
+      "sha256": "c3b6b2b0041562662c9fae6a3537ca44564d8f6135e0dae5df70603bd2b1e5d2"
+    },
+    {
+      "path": "output/playwright/landscape-d-ab-128-arrival-day.png",
+      "bytes": 1662149,
+      "sha256": "0b0cdbcf95a887150fc88c9d903e6fb61c44dbcb7be3c5ca5a53c89b44eaf9ef"
+    },
+    {
+      "path": "output/playwright/landscape-d-ab-64-arrival-night.png",
+      "bytes": 1386947,
+      "sha256": "df4f01f63bf1792a815d08ee730430525de5a237665a9690ae8ad45097578379"
+    },
+    {
+      "path": "output/playwright/landscape-d-ab-128-arrival-night.png",
+      "bytes": 1398644,
+      "sha256": "c8aec5d90450ef6bee88265c07f628e91e7bc787c0fc67b181696218d2d34493"
+    },
+    {
+      "path": "output/playwright/landscape-d-ab-64-landmark-lake-day.png",
+      "bytes": 1418189,
+      "sha256": "7adc36ce317056d26d87ec325324cc7b9980024b3c82ba931e0edb4367d4fa10"
+    },
+    {
+      "path": "output/playwright/landscape-d-ab-128-landmark-lake-day.png",
+      "bytes": 1416218,
+      "sha256": "14701c00b83a937264013a18753ed7b452947ce47d6a85cffc35ff2691bd1189"
+    },
+    {
+      "path": "output/playwright/landscape-d-ab-128-landmark-lake-night.png",
+      "bytes": 1155859,
+      "sha256": "f999f903563bd98e05f8954493070bc09107a01922b19a9bc70e51c01a252ab2"
+    }
+  ],
+  "rawReports": [
+    "output/world-v1-landscape-ab-64-verification.json",
+    "output/world-v1-landscape-ab-128-verification.json"
+  ],
+  "CPUReference": "output/world-v1-common-static-batch-audit-verification.json",
+  "claims": [
+    "The 128 route-only fixture reduces actual renderer draw counters at the matched entry and lake views.",
+    "Lake full-frame submitted triangles increase by about 3.1%; CPU landscape-only reflection candidates increase by up to 21% in that view.",
+    "No FPS increase is accepted as a validated release improvement.",
+    "No model geometry, texture, shader quality, production scene code, server, or public service was changed."
+  ]
+}

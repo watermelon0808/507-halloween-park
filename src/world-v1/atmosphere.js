@@ -5,7 +5,8 @@ const AXES={x:new THREE.Vector3(1,0,0),y:new THREE.Vector3(0,1,0),z:new THREE.Ve
 
 // Meshes and pivots come from Blender. Only their motion and night transition
 // are evaluated here; absolute server time keeps visitors on the same beat.
-export function createAuthoredAtmosphere(root,layout,{reducedMotion=false}={}){
+export function createAuthoredAtmosphere(root,layout,{reducedMotion=false,hiddenAnimationTypes=[],nightEmissionMultiplier=2.1}={}){
+ const hiddenTypes=new Set(hiddenAnimationTypes);
  const node=name=>{
   const found=root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name));
   if(!found)throw new Error('主题布置缺少建模节点：'+name);
@@ -47,7 +48,7 @@ export function createAuthoredAtmosphere(root,layout,{reducedMotion=false}={}){
   if(!Number.isFinite(time))return;
   lastTime=time;
   const raw=THREE.MathUtils.clamp(nightBlend,0,1),blend=raw<.001?0:raw>.999?1:raw;
-  for(const [m,base]of materialStates){m.opacity=base.opacity*(base.mode==='day'?1-blend:blend);if(m.emissive)m.emissiveIntensity=base.emissive*(.15+1.95*blend);}
+  for(const [m,base]of materialStates){m.opacity=base.opacity*(base.mode==='day'?1-blend:blend);if(m.emissive)m.emissiveIntensity=base.emissive*(.15+(nightEmissionMultiplier-.15)*blend);}
   visibleNightNodes=0;
   visibleDayNodes=0;
   for(const target of dayRoots){target.visible=blend<.999;if(target.visible)visibleDayNodes++;}
@@ -55,6 +56,7 @@ export function createAuthoredAtmosphere(root,layout,{reducedMotion=false}={}){
   // that would hide every far-region decoration. Only individual actors cull.
   for(const target of nightRoots){target.visible=blend>.001;if(target.visible)visibleNightNodes++;}
   for(const {def,target,position,quaternion,wings}of entries){
+   if(hiddenTypes.has(def.type)){target.visible=false;continue;}
    if(def.nightOnly||def.dayOnly){const nearby=!cameraPosition||target.getWorldPosition(point).distanceToSquared(cameraPosition)<400*400;target.visible=nearby&&(def.nightOnly?blend>.001:blend<.999);}
    if((def.nightOnly||def.dayOnly)&&!target.visible)continue;
    const phase=((reducedMotion?reducedAt:time)*(def.speed??.7)+(def.phase??0))%TAU;

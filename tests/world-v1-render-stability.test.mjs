@@ -50,7 +50,19 @@ test('only the four actual coaster platform sockets receive the canopy calibrati
  }
 });
 
+test('authored inner-gate lamps retain stone detail without changing unrelated spell or architectural light contracts',()=>{
+ for(const [source,expected]of [['E2_ticket_house_east front opening interior light_socket',35],['E2_ticket_house_west front opening interior light_socket',35],['E2 E2_ticket_house_east wall lantern light_socket',28],['E2 E2_shop_APOTHECARY wall lantern light_socket',28],['E2 gate lantern light_socket.001',55]]){
+  const marker={id:'socket-common-4',sourceObject:source,candela:450,dayCandela:30,range:18},result=calibrateOrdinaryLampMarker(marker);assert.equal(result.candela,expected);assert.equal(result.dayCandela,4);assert.equal(result.range,18);assert.equal(marker.candela,450);
+  assert.equal(calibrateOrdinaryLampMarker({...marker,id:'fire-skill'}).candela,450);
+ }
+});
+
 test('queue/stair calibration preserves festival, ghost, skill and unrelated regional light strengths',()=>{
  for(const suffix of ['queue-left','queue-right','stair-side']){const marker={id:'fixture-coaster-'+suffix,sourceObject:'W1_PRACTICAL_coaster-'+suffix,candela:450,dayCandela:30};const result=calibrateOrdinaryLampMarker(marker);assert.equal(result.candela,45);assert.equal(result.dayCandela,5);assert.equal(marker.candela,450);assert.equal(calibrateOrdinaryLampMarker({...marker,candela:12,dayCandela:1}).candela,12);}
  for(const marker of [{id:'festival-coaster-246',candela:45},{id:'ghost-light',candela:500},{id:'fire-skill',candela:900},{id:'fixture-sky-platform-0',sourceObject:'W1_PRACTICAL_sky-platform-0',candela:250},{id:'fixture-coaster-queue-left',sourceObject:'wrong source',candela:450}])assert.equal(calibrateOrdinaryLampMarker(marker),marker);
+});
+
+test('all authored regional ordinary fixtures use the WebGL calibration while effects retain their intended powers',()=>{
+ const examples=[['socket-ocean-2','R4 M2_socket-ocean-2 transmitting downward glass-X.001',75,18],['socket-underground-1','R4 M2_socket-underground-1 transmitting downward glass-X.001',90,25],['fixture-ocean-palace-west','R4 M2_fixture-ocean-palace-west transmitting downward glass-X.001',75,18],['socket-academy-2','Academy shielded courtyard lamp',35,5],['fixture-sky-observatory-east','W1_PRACTICAL_sky-observatory-east',65,5]];
+ for(const[id,sourceObject,power,day]of examples){const marker={id,sourceObject,candela:4000,dayCandela:30},result=calibrateOrdinaryLampMarker(marker);assert.equal(result.candela,power);assert.equal(result.dayCandela,day);assert.equal(marker.candela,4000);assert.equal(calibrateOrdinaryLampMarker({...marker,sourceObject:'different magical fixture'}).candela,4000);}
 });

@@ -1,0 +1,285 @@
+{
+  "createdAt": "2026-11-13T19:20:46.094Z",
+  "status": "Geometry and four actual Blender atmosphere review renders frozen; root runtime integration and game verification remain separate",
+  "models": [
+    {
+      "id": "arrival-landmarks",
+      "regionId": "common",
+      "name": "迎宾月蚀城堡门廊与湖畔月蚀天象观景剧场",
+      "containsLandmarkIds": [
+        "arrival-gate",
+        "arrival-lake"
+      ],
+      "source": "assets/production/world-v1/arrival-landmarks/editable.blend",
+      "sourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+      "stagedRuntime": "assets/production/world-v1/arrival-landmarks/staging/arrival-landmarks.glb",
+      "runtimeSha256": "a86d94f83d362a67ae2e851c997112a4d66f779432e1eeaf7e3551902f7b6b1a",
+      "runtimeBytes": 62100268,
+      "layout": "assets/production/world-v1/arrival-landmarks/layout.json",
+      "layoutSha256": "3bf100d826d3632a31d4b261ea087354a596e1823f675383ef416010d30d7d53",
+      "stagedLayout": "assets/production/world-v1/arrival-landmarks/staging/layout.json",
+      "triangles": 656369,
+      "runtimeBatches": 139,
+      "markers": [
+        {
+          "id": "grand-arrival-spawn",
+          "role": "arrival",
+          "native": [
+            0,
+            -68,
+            4.014999866485596
+          ],
+          "game": [
+            0,
+            4.014999866485596,
+            68
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "grand-gate-photo",
+          "role": "photo",
+          "native": [
+            0,
+            -48,
+            4
+          ],
+          "game": [
+            0,
+            4,
+            48
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "arrival-park-map",
+          "role": "information",
+          "native": [
+            -12,
+            -59.5,
+            4.014999866485596
+          ],
+          "game": [
+            -12,
+            4.014999866485596,
+            59.5
+          ],
+          "clearRadius": 1.8
+        },
+        {
+          "id": "wardrobe-npc",
+          "role": "npc",
+          "native": [
+            -36,
+            -40,
+            4
+          ],
+          "game": [
+            -36,
+            4,
+            40
+          ],
+          "clearRadius": 2.4
+        },
+        {
+          "id": "wardrobe-door",
+          "role": "entrance",
+          "native": [
+            -39,
+            -38.20000076293945,
+            4.025000095367432
+          ],
+          "game": [
+            -39,
+            4.025000095367432,
+            38.20000076293945
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "lake-observatory-arrival",
+          "role": "arrival",
+          "native": [
+            -48,
+            215,
+            4
+          ],
+          "game": [
+            -48,
+            4,
+            -215
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "lake-observatory-view",
+          "role": "viewpoint",
+          "native": [
+            -25,
+            249.1999969482422,
+            6
+          ],
+          "game": [
+            -25,
+            6,
+            -249.1999969482422
+          ],
+          "clearRadius": 2
+        }
+      ],
+      "sharedNodes": [
+        "ARRIVAL_SHARED_ROOT"
+      ],
+      "dayNodes": [
+        "ARRIVAL_DAY_ROOT"
+      ],
+      "nightNodes": [
+        "ARRIVAL_NIGHT_ROOT"
+      ],
+      "arrival": {
+        "native": [
+          0,
+          -68,
+          4.015
+        ],
+        "game": [
+          0,
+          4.015,
+          68
+        ]
+      }
+    }
+  ],
+  "images": [
+    {
+      "view": "gate",
+      "mode": "day",
+      "path": "assets/production/world-v1/arrival-landmarks/gate-day.png",
+      "sha256": "4b6d04c9774f137c0c3ee9c79bb53a5068962f235e246e50891175954416af1e",
+      "width": 1280,
+      "height": 720,
+      "actualBlenderRender": true,
+      "captureSourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+      "context": "Existing common, Ferris/carousel, distant sky and authored terrain temporarily imported for context only; not a full-world game screenshot",
+      "contextSources": {
+        "assets/world-v1/regions/common.glb": "f371aa7c59bc9b87b5bdc8f48a3239934c39207159a1e3de1f2c1e3dc2bd77a0",
+        "assets/world-v1/rides/ferris.glb": "2579e35a10238d167f30f7da9dd975581c3a1093110eab21be400842f5ebfe89",
+        "assets/world-v1/rides/carousel.glb": "7de5acc8e4e5836af59b99d203246de5f54c831b1f25b42879b2d2a6369736fc",
+        "assets/world-v1/regions/sky.glb": "a6dbc62487bc34cecc6320a539c09758edb93bde15dcc06555ac94f3fceded7a",
+        "assets/production/world-v1/terrain/editable-visual-v2.blend": "f8663cfa05c565e5a6241577046086b7964ec79dc462b29b3690d7cca9e521a4"
+      },
+      "internalVisualReviewComplete": true,
+      "regionId": "common",
+      "componentId": "arrival-landmarks",
+      "landmarkId": "arrival-gate",
+      "title": "迎宾月蚀城堡与运营前庭 · 日景",
+      "reviewLighting": {
+        "renderer": "Blender Cycles / AgX",
+        "samples": 16,
+        "supplementalPhotographicAreaFillWatts": 0,
+        "runtimePixelMatchClaim": false
+      }
+    },
+    {
+      "view": "gate",
+      "mode": "night",
+      "path": "assets/production/world-v1/arrival-landmarks/gate-night.png",
+      "sha256": "1a5d4d6ab34a220de385217e3c631ee5485ae1bd2574fcbc71d355b17e171292",
+      "width": 1280,
+      "height": 720,
+      "actualBlenderRender": true,
+      "captureSourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+      "context": "Existing common, Ferris/carousel, distant sky and authored terrain temporarily imported for context only; not a full-world game screenshot",
+      "contextSources": {
+        "assets/world-v1/regions/common.glb": "f371aa7c59bc9b87b5bdc8f48a3239934c39207159a1e3de1f2c1e3dc2bd77a0",
+        "assets/world-v1/rides/ferris.glb": "2579e35a10238d167f30f7da9dd975581c3a1093110eab21be400842f5ebfe89",
+        "assets/world-v1/rides/carousel.glb": "7de5acc8e4e5836af59b99d203246de5f54c831b1f25b42879b2d2a6369736fc",
+        "assets/world-v1/regions/sky.glb": "a6dbc62487bc34cecc6320a539c09758edb93bde15dcc06555ac94f3fceded7a",
+        "assets/production/world-v1/terrain/editable-visual-v2.blend": "f8663cfa05c565e5a6241577046086b7964ec79dc462b29b3690d7cca9e521a4"
+      },
+      "internalVisualReviewComplete": true,
+      "regionId": "common",
+      "componentId": "arrival-landmarks",
+      "landmarkId": "arrival-gate",
+      "title": "迎宾月蚀城堡与运营前庭 · 夜景",
+      "reviewLighting": {
+        "renderer": "Blender Cycles / AgX",
+        "samples": 16,
+        "supplementalPhotographicAreaFillWatts": 850,
+        "runtimePixelMatchClaim": false
+      }
+    },
+    {
+      "view": "lake",
+      "mode": "day",
+      "path": "assets/production/world-v1/arrival-landmarks/lake-day.png",
+      "sha256": "347bbdcc2eab6ad568dbda1b67ee920dc62b9239e7e354363f64aef95d0d5e4d",
+      "width": 1280,
+      "height": 720,
+      "actualBlenderRender": true,
+      "captureSourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+      "context": "Existing common, Ferris/carousel, distant sky and authored terrain temporarily imported for context only; not a full-world game screenshot",
+      "contextSources": {
+        "assets/world-v1/regions/common.glb": "f371aa7c59bc9b87b5bdc8f48a3239934c39207159a1e3de1f2c1e3dc2bd77a0",
+        "assets/world-v1/rides/ferris.glb": "2579e35a10238d167f30f7da9dd975581c3a1093110eab21be400842f5ebfe89",
+        "assets/world-v1/rides/carousel.glb": "7de5acc8e4e5836af59b99d203246de5f54c831b1f25b42879b2d2a6369736fc",
+        "assets/world-v1/regions/sky.glb": "a6dbc62487bc34cecc6320a539c09758edb93bde15dcc06555ac94f3fceded7a",
+        "assets/production/world-v1/terrain/editable-visual-v2.blend": "f8663cfa05c565e5a6241577046086b7964ec79dc462b29b3690d7cca9e521a4"
+      },
+      "internalVisualReviewComplete": true,
+      "regionId": "common",
+      "componentId": "arrival-landmarks",
+      "landmarkId": "arrival-lake",
+      "title": "湖畔月蚀观景合照剧场 · 日景",
+      "reviewLighting": {
+        "renderer": "Blender Cycles / AgX",
+        "samples": 16,
+        "supplementalPhotographicAreaFillWatts": 0,
+        "runtimePixelMatchClaim": false
+      }
+    },
+    {
+      "view": "lake",
+      "mode": "night",
+      "path": "assets/production/world-v1/arrival-landmarks/lake-night.png",
+      "sha256": "9ca357d31eb6140eb77d46b257c1572548c8946d9be2f3ccb680a204a72b54b3",
+      "width": 1280,
+      "height": 720,
+      "actualBlenderRender": true,
+      "captureSourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+      "context": "Existing common, Ferris/carousel, distant sky and authored terrain temporarily imported for context only; not a full-world game screenshot",
+      "contextSources": {
+        "assets/world-v1/regions/common.glb": "f371aa7c59bc9b87b5bdc8f48a3239934c39207159a1e3de1f2c1e3dc2bd77a0",
+        "assets/world-v1/rides/ferris.glb": "2579e35a10238d167f30f7da9dd975581c3a1093110eab21be400842f5ebfe89",
+        "assets/world-v1/rides/carousel.glb": "7de5acc8e4e5836af59b99d203246de5f54c831b1f25b42879b2d2a6369736fc",
+        "assets/world-v1/regions/sky.glb": "a6dbc62487bc34cecc6320a539c09758edb93bde15dcc06555ac94f3fceded7a",
+        "assets/production/world-v1/terrain/editable-visual-v2.blend": "f8663cfa05c565e5a6241577046086b7964ec79dc462b29b3690d7cca9e521a4"
+      },
+      "internalVisualReviewComplete": true,
+      "regionId": "common",
+      "componentId": "arrival-landmarks",
+      "landmarkId": "arrival-lake",
+      "title": "湖畔月蚀观景合照剧场 · 夜景",
+      "reviewLighting": {
+        "renderer": "Blender Cycles / AgX",
+        "samples": 16,
+        "supplementalPhotographicAreaFillWatts": 850,
+        "runtimePixelMatchClaim": false
+      }
+    }
+  ],
+  "verification": {
+    "file": "output/world-v1-arrival-landmarks-verification.json",
+    "passed": true,
+    "walkSteps": 577,
+    "waterSamples": 63,
+    "existingEnvironment": "output/world-v1-arrival-existing-environment-verification.json",
+    "metadata": "output/world-v1-arrival-landmarks-hygiene-verification.json"
+  },
+  "userApproved": false,
+  "runtimeIntegrated": false,
+  "sourceCredits": [
+    "assets/production/entrance-lake-v2/textures/sources.json",
+    "assets/production/entrance-lake-v2/textures/baked/material-bake-report.json"
+  ]
+}

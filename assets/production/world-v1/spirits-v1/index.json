@@ -1,0 +1,59 @@
+{
+  "createdAt": "2026-11-13T19:45:57.959597+00:00",
+  "status": "Eight original model templates and actual two-angle Blender contact sheet internally reviewed; gameplay flight, parade and user approval remain separate",
+  "models": [
+    {
+      "id": "spirits-v1",
+      "source": "assets/production/world-v1/spirits-v1/editable.blend",
+      "sourceSha256": "1399ef111f4b1a22a060f167e964fe97b6c73e071d8d935800f50ab60578dc0d",
+      "stagedRuntime": "assets/production/world-v1/spirits-v1/staging/spirits.glb",
+      "runtimeSha256": "ecac02fc28cce1f275b5450d7761bce4311659ce1de5e095bb77b2bd5442a8b0",
+      "runtimeBytes": 945788,
+      "layout": "assets/production/world-v1/spirits-v1/layout.json",
+      "layoutSha256": "f5544def008a083de8c03cabe651fdfd617a6980f792787be22fb1e0a7c39b2b",
+      "stagedLayout": "assets/production/world-v1/spirits-v1/staging/layout.json",
+      "templateIds": [
+        "veil",
+        "lantern-warden",
+        "paper-mask",
+        "antler",
+        "tide",
+        "ash",
+        "bell",
+        "wisp"
+      ],
+      "triangles": 11958
+    }
+  ],
+  "images": [
+    {
+      "path": "assets/production/world-v1/spirits-v1/spirits-contact-sheet.png",
+      "sha256": "0758156d29bca0ccfa0c3248eead825ce49b07750ab0c008daeac65bbe2a4651",
+      "actualBlenderRender": true,
+      "captureSourceSha256": "1399ef111f4b1a22a060f167e964fe97b6c73e071d8d935800f50ab60578dc0d",
+      "width": 2400,
+      "height": 900,
+      "anglesDegrees": [
+        0,
+        42
+      ],
+      "caption": "Eight original Blender templates, two review angles on neutral moon-lit background; not a game screenshot",
+      "internalVisualReviewComplete": true
+    }
+  ],
+  "verification": "output/world-v1-spirits-verification.json",
+  "hygieneVerification": "output/world-v1-spirits-hygiene-verification.json",
+  "localCoordinates": "X/Y-up/Z; roots at zero; front -Z; lowest tail/foot Y=0",
+  "runtimeMaterialPolicy": {
+    "bodyTransparent": true,
+    "bodyDepthWrite": false,
+    "castShadow": false,
+    "noExtraPointLights": true,
+    "vertexCloth": "Only lower BODY positions below tailAnchorY bend; accessory/eyes remain attached to the rigid upper silhouette"
+  },
+  "reservedLeaderSlot": {
+    "status": "Future user-authored leader NPC; current park guide is not replaced by this asset pack"
+  },
+  "userApproved": false,
+  "runtimeIntegratedByThisAgent": false
+}

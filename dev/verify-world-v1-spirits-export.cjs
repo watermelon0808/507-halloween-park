@@ -1,0 +1,1 @@
+async page=>page.evaluate(()=>({...window.spiritsDVerification,fixture:{url:location.href,viewport:[innerWidth,innerHeight],nativeUI:true,forcedCoordinates:false,realManualParade:true,scheduledBoundaries:'Verified separately with injected server clocks'},finishedAt:new Date().toISOString()}))

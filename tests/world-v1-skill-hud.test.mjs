@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorldPlayer,startWorldAction,advanceWorldPlayer,WORLD_ELEMENTS} from '../src/world-v1/game-rules.js';
-import {getSkillHudState,skillActionPhase,createSkillHud} from '../src/world-v1/skill-hud.js';
+import {getSkillHudState,skillActionPhase,createSkillHud,getSkillCountdown} from '../src/world-v1/skill-hud.js';
+import fs from 'node:fs';
 
 const epoch=1.79e9,row=(state,id)=>getSkillHudState(state).find(row=>row.id===id),input={seq:1,forward:0,strafe:0,lift:0,yaw:0,pitch:0,sprint:false};
 test('all five skills show their actual release duration and one shared cooldown, with exact action boundaries',()=>{
@@ -37,4 +38,18 @@ test('DOM updates are capped at ten per second, dirty-only, and preserve clicks 
  assert.equal(hud.update({player,time:epoch}),true);const previous=writes;for(let n=1;n<6;n++)assert.equal(hud.update({player,time:epoch+n/60}),false);assert.equal(writes,previous);
  assert.equal(hud.update({player,time:epoch+.2}),true);assert.equal(writes,previous);assert.equal(button.disabled,false);assert.equal(button.onclick,onClick);
  assert.equal(hud.update({player,time:epoch-1}),true,'A clock correction must not freeze HUD updates');
+});
+test('compact HUD shows only the current phase, never a cooldown-only central card or permanent timing row',()=>{
+ const player=startWorldAction(createWorldPlayer('compact','HUD',epoch),{kind:'cast',element:'fire'},epoch).player,a=player.action;
+ assert.equal(getSkillCountdown({player,time:a.effectAt+.4}),'火焰 · 释放 1.1秒');
+ assert.match(getSkillCountdown({player,time:a.recoverAt+.1}),/^火焰 · 收招/);
+ assert.equal(getSkillCountdown({player,time:a.endAt+.05}),'');assert.ok(player.cooldowns.cast>a.endAt+.05);
+ assert.equal(getSkillCountdown({player:{...player,action:null,giantUntil:epoch+15},time:epoch+1}),'巨化剩余 14.0秒');
+ const html=fs.readFileSync(new URL('../public/world-v1.html',import.meta.url),'utf8');assert.ok(!/class="skill-(?:timing|state)"|id="skill-help"/.test(html));assert.match(html,/id="skill-countdown"/);
+});
+test('tiny button cooldown and the single action countdown both disappear at their own real endpoints',()=>{
+ const cooldown={textContent:'',hidden:true},countdown={textContent:'',hidden:true},attrs=new Map(),button={dataset:{element:'fire'},title:'',disabled:false,onclick:()=>{},querySelector:()=>cooldown,getAttribute:k=>attrs.get(k),setAttribute:(k,v)=>attrs.set(k,v)},hud=createSkillHud({querySelectorAll:()=>[button],ownerDocument:{querySelector:()=>countdown}}),player=startWorldAction(createWorldPlayer('cd','HUD',epoch),{kind:'cast',element:'fire'},epoch).player;
+ hud.update({player,time:epoch});assert.equal(cooldown.hidden,false);assert.equal(countdown.hidden,false);
+ hud.update({player,time:player.action.endAt+.05});assert.equal(countdown.hidden,true);assert.equal(cooldown.hidden,false);
+ hud.update({player,time:player.cooldowns.cast+.2});assert.equal(cooldown.textContent,'');assert.equal(cooldown.hidden,true);assert.equal(countdown.hidden,true);assert.equal(button.disabled,false);
 });

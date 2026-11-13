@@ -14,7 +14,7 @@ const names={sky:'观风师',forest:'守林人',underground:'矿站站长',ocean
 const rideNames={ferris:'月蚀摩天轮售票员',carousel:'幻夜旋转木马售票员',pirate:'幽灵海盗船售票员',coaster:'暗林过山车售票员'};
 const choice=(id,label)=>({id,label});
 const position=m=>Array.isArray(m.game)?{x:m.game[0],y:m.game[1],z:m.game[2]}:m.position;
-export function createWorldNPCs({layouts={},rides={}}={}){
+export function createWorldNPCs({layouts={},rides={},park=null}={}){
   const commonHost=layouts.common?.markers?.find(m=>m.id==='region-host');
   const list=[{id:'entry-guide',regionId:'common',name:'园区引路人',role:'guide',position:commonHost?position(commonHost):{x:6,y:4,z:-84},interactionRadius:4,visibleNPC:true,choices:[choice('travel-menu','查看区域传送'),choice('return','回入口'),...Object.keys(WORLD_REGION_TASKS).map(id=>choice('travel:'+id,names[id]+'所在区域'))]}];
   for(const[id,task]of Object.entries(WORLD_REGION_TASKS)){
@@ -30,12 +30,20 @@ export function createWorldNPCs({layouts={},rides={}}={}){
   const arenaPosition={x:-224,y:10,z:-675};arenaPosition.y=getWorldSurface(arenaPosition)?.height??arenaPosition.y;
   list.push({id:'academy-arena',regionId:'academy',name:'三对三试炼裁判',role:'arena',position:arenaPosition,interactionRadius:4,visibleNPC:true,choices:[choice('arena-join','加入三对三排队'),choice('arena-leave','退出试炼'),choice('status','查看排队'),choice('return','返回入口')]});
   for(const[id,ride]of Object.entries(rides)){const entrance=ride.boarding?.entrance??ride.entrance;if(!isWorldPoint(entrance))continue;list.push({id:'ride:'+id,regionId:'common',name:rideNames[id]??ride.name??'游乐设施售票员',role:'ride-ticket',rideId:id,position:{...entrance},interactionRadius:4,visibleNPC:true,choices:[choice('ride-board','排队登乘'),choice('ride-leave','下车')]});}
+  if(park){
+    const point=a=>({x:a[0],y:a[1],z:a[2]});
+    if(park.entranceGuide?.position)list.push({id:'park-arrival-host',regionId:'common',name:'月蚀迎宾员',role:'park-guide',position:point(park.entranceGuide.position),interactionRadius:4,visibleNPC:true,accent:0xb993db,brief:'欢迎来到暮光乐园。你现在在入口外广场，左侧是换装室；穿过双塔城门与内闸，就是暮光大街。沿主街抵达湖畔天象剧场，再走水岸和支路进入七个主题区。',choices:[choice('park-info','查看游园说明'),choice('travel-menu','查看区域交通'),choice('return','前往暮光大街')],details:'扫帚已随身配备，按F取出，Shift加速。各区的大建筑前有向导，可领取本区项目；地图可直接选择地标、设施和合照区。'});
+    if(park.wardrobe?.position)list.push({id:'park-wardrobe-host',regionId:'common',name:'月影裁缝',role:'wardrobe-host',position:point(park.wardrobe.position),interactionRadius:4,visibleNPC:true,accent:0xa47cc7,brief:'这里是入口换装室，可以进屋看看陈列和试装空间。当前试玩统一使用骷髅兵，正式角色与自由搭配会在角色资源完成后开放。',choices:[choice('park-info','了解换装室'),choice('return','前往暮光大街')],details:'已建好换装室建筑与入口。当前尚未开放角色器官、颜色及服饰自定义，暂不提供不能生效的换装按钮。'});
+    const colors={sky:0x9acbdf,ocean:0x62b9b0,underground:0xd99753,forest:0x83ad72,academy:0xb7a0df,ancient:0xdba477,anime:0xd67baf};
+    for(const landmark of park.landmarks??[]){const task=WORLD_REGION_TASKS[landmark.regionId];if(!task||!landmark.host)continue;list.push({id:'landmark-host:'+landmark.regionId,regionId:landmark.regionId,name:landmark.name+'向导',role:'landmark-host',position:point(landmark.host),interactionRadius:4,visibleNPC:true,accent:colors[landmark.regionId],brief:'这里是'+landmark.name+'。前场和建筑入口可步行探索、合影；本区项目：'+task.brief,details:'建筑支路连接原区域主路。可在这里领取或交回本区记录，按M查看项目与其他地标的位置。',choices:[choice('park-info','查看地标与游园说明'),choice('start','开始：'+task.name),choice('status','查看任务进度'),choice('finish','交回记录'),choice('return','返回暮光大街')]});}
+  }
   return list;
 }
 export function interactWorldNPC(state,npc,choiceId,time,{environment={}}={}){
   const error=message=>({player:state,error:message});if(!npc||worldDistance(state.position,npc.position)>npc.interactionRadius)return error('请走到交互点附近。');
   if(!choiceId)return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:npc.brief??'请选择服务。',choices:npc.choices}};
   if(!npc.choices.some(c=>c.id===choiceId))return error('无效的选项。');
+  if(choiceId==='park-info')return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:npc.details??npc.brief,choices:npc.choices}};
   if(choiceId==='status')return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:questStatus(state),choices:npc.choices}};
   if(choiceId==='travel-menu')return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:'区域传送包含三秒准备与两秒过渡；抵达会中止当前动作。',choices:npc.choices}};
   if(state.ride||state.action&&time<state.action.endAt)return error('当前动作尚未结束。');
@@ -45,7 +53,7 @@ export function interactWorldNPC(state,npc,choiceId,time,{environment={}}={}){
     p.fishing=null;p.action=createWorldAction('zone-transit',time,{windup:3,active:2,recovery:.7},{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...target},zoneId:id});return{player:p,event:{type:'action',playerId:p.id,action:p.action}};
   }
   const task=WORLD_REGION_TASKS[npc.regionId];
-  if(choiceId==='start'&&npc.role==='region-host'){p.quest.active={regionId:npc.regionId,stage:0,total:task.type==='rings'?6:task.sequence.length,startedAt:time,lastAt:time};return{player:p,notice:task.brief};}
+  if(choiceId==='start'&&['region-host','landmark-host'].includes(npc.role)){p.quest.active={regionId:npc.regionId,stage:0,total:task.type==='rings'?6:task.sequence.length,startedAt:time,lastAt:time};return{player:p,notice:task.brief};}
   if(choiceId==='finish'){
     const q=p.quest.active;if(!q||q.regionId!==npc.regionId||q.stage<q.total)return error('请先完成本区目标，再返回交回记录。');if(!p.quest.completed.includes(npc.regionId))p.quest.completed.push(npc.regionId);p.quest.active=null;return{player:p,notice:task.name+'完成，区域印记已记录。'};
   }
@@ -72,4 +80,4 @@ export function advanceWorldQuest(state,time,npcs){
   if(advance||reset){if(p===state){p=structuredClone(p);q=p.quest.active;}q.stage=reset?0:Math.min(q.total,q.stage+1);q.lastAt=time;if(q.stage===q.total)q.objectivesCompletedAt=time;}
   return p;
 }
-export function applyWorldTransit(state,time){const a=state.action;if(a?.kind!=='zone-transit'||time<a.recoverAt||a.applied)return state;const p=forceWorldTravel(state,a.target,time);p.action={...a,applied:true};p.travelEpoch=(state.travelEpoch??0)+1;return p;}
+export function applyWorldTransit(state,time){const a=state.action;if(a?.kind!=='zone-transit'||time<a.recoverAt||a.applied)return state;const p=forceWorldTravel(state,a.target,time);if(Number.isFinite(a.targetYaw))p.yaw=a.targetYaw;p.action={...a,applied:true};p.travelEpoch=(state.travelEpoch??0)+1;return p;}

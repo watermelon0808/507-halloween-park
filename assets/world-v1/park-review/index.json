@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 1,
+  "title": "暮光乐园 · 九处建筑日夜审阅",
+  "status": "Actual source-matched Blender renders; game lighting and real-time effects reviewed separately; user approval pending",
+  "images": 19,
+  "pairedImages": 18,
+  "views": [
+    {
+      "id": "arrival-gate",
+      "name": "迎宾月蚀城堡门廊",
+      "group": "公共入口与湖畔",
+      "description": "双塔高拱与门外前庭，结合节庆幡、串灯、园图和换装室，查看抵达乐园的完整门面。",
+      "actualBlenderRender": true,
+      "sourceModelId": "arrival-landmarks",
+      "sourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 720
+        },
+        "night": {
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "reviewLighting": {
+        "day": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 16,
+          "supplementalPhotographicAreaFillWatts": 0,
+          "runtimePixelMatchClaim": false
+        },
+        "night": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 16,
+          "supplementalPhotographicAreaFillWatts": 850,
+          "runtimePixelMatchClaim": false
+        }
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 审阅补光：白天 0 W，夜晚 850 W；这些补光不代表游戏实时照明。",
+      "day": "/assets/world-v1/park-review/arrival-gate-day.png",
+      "night": "/assets/world-v1/park-review/arrival-gate-night.png"
+    },
+    {
+      "id": "arrival-lake",
+      "name": "湖畔月蚀观景剧场",
+      "group": "公共入口与湖畔",
+      "description": "架空观景回廊、月相冠顶与合照背景；水道从建筑下方穿过，两侧保留步行坡道。",
+      "actualBlenderRender": true,
+      "sourceModelId": "arrival-landmarks",
+      "sourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 720
+        },
+        "night": {
+          "width": 1280,
+          "height": 720
+        }
+      },
+      "reviewLighting": {
+        "day": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 16,
+          "supplementalPhotographicAreaFillWatts": 0,
+          "runtimePixelMatchClaim": false
+        },
+        "night": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 16,
+          "supplementalPhotographicAreaFillWatts": 850,
+          "runtimePixelMatchClaim": false
+        }
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 审阅补光：白天 0 W，夜晚 850 W；这些补光不代表游戏实时照明。",
+      "day": "/assets/world-v1/park-review/arrival-lake-day.png",
+      "night": "/assets/world-v1/park-review/arrival-lake-night.png"
+    },
+    {
+      "id": "sky",
+      "name": "天空城 · 跨云双翼空港",
+      "group": "七大主题园区",
+      "description": "高空双翼大厅与空港前庭，查看天空城的立体飞行入口。",
+      "actualBlenderRender": true,
+      "sourceModelId": "landmark-sky",
+      "sourceSha256": "92d86ae84fe0f821f6edfd4a63137890fe9e569e338e62923556e121374a921a",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "reviewLighting": {
+        "day": null,
+        "night": null
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 画面包含 Blender 审阅柔光，不能作为实时游戏照明的逐像素对照。",
+      "day": "/assets/world-v1/park-review/sky-day.png",
+      "night": "/assets/world-v1/park-review/sky-night.png"
+    },
+    {
+      "id": "ocean",
+      "name": "海洋世界 · 海底王冠神殿",
+      "group": "七大主题园区",
+      "description": "穹顶里的王冠石殿、贝壳曲面与珍珠灯，形成海底王国的公共地标。",
+      "actualBlenderRender": true,
+      "sourceModelId": "landmark-ocean",
+      "sourceSha256": "bcce7c28aa84cf91ab85865fea46292aa85f59f2944324b7dea0eef628a36cfe",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "reviewLighting": {
+        "day": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 16,
+          "supplementalPhotographicAreaFillWatts": 60000,
+          "runtimePixelMatchClaim": false
+        },
+        "night": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 16,
+          "supplementalPhotographicAreaFillWatts": 12000,
+          "runtimePixelMatchClaim": false
+        }
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 审阅补光：白天 60,000 W，夜晚 12,000 W；这些补光不代表游戏实时照明。",
+      "day": "/assets/world-v1/park-review/ocean-day.png",
+      "night": "/assets/world-v1/park-review/ocean-night.png"
+    },
+    {
+      "id": "underground",
+      "name": "地心迷城 · 黑曜熔心炉堡",
+      "group": "七大主题园区",
+      "description": "黑曜炉堡、熔心装置与矿车主题前庭，以厚重工业结构区分地下世界。",
+      "actualBlenderRender": true,
+      "sourceModelId": "landmark-underground",
+      "sourceSha256": "787fa600a84f54e3486aff706bf2c96a6bc31996824c5e4ea97c653b54e67739",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "reviewLighting": {
+        "day": null,
+        "night": null
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 画面包含 Blender 审阅柔光，不能作为实时游戏照明的逐像素对照。",
+      "day": "/assets/world-v1/park-review/underground-day.png",
+      "night": "/assets/world-v1/park-review/underground-night.png"
+    },
+    {
+      "id": "forest",
+      "name": "幻兽森林 · 鹿冠古树宫",
+      "group": "七大主题园区",
+      "description": "树根拱门、鹿冠与古树宫殿，查看森林里可穿行的立体建筑。",
+      "actualBlenderRender": true,
+      "sourceModelId": "landmark-forest",
+      "sourceSha256": "9c33c52bd877726f69ea57c6320711380a106788593d572e60179609dae40a0e",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "reviewLighting": {
+        "day": null,
+        "night": null
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 画面包含 Blender 审阅柔光，不能作为实时游戏照明的逐像素对照。",
+      "day": "/assets/world-v1/park-review/forest-day.png",
+      "night": "/assets/world-v1/park-review/forest-night.png"
+    },
+    {
+      "id": "academy",
+      "name": "魔法学院 · 黑月列车城堡",
+      "group": "七大主题园区",
+      "description": "列车抵达的高塔城堡与学院庭院，保留门廊、车站和探险的空间层次。",
+      "actualBlenderRender": true,
+      "sourceModelId": "landmark-academy",
+      "sourceSha256": "b02ddbb82bca3da7faed361aaba549c4f2374c259a28b07904251f01f034e112",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "reviewLighting": {
+        "day": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 24,
+          "supplementalPhotographicAreaFillWatts": 0,
+          "runtimePixelMatchClaim": false
+        },
+        "night": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 24,
+          "supplementalPhotographicAreaFillWatts": 12000,
+          "runtimePixelMatchClaim": false
+        }
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 审阅补光：白天 0 W，夜晚 12,000 W；这些补光不代表游戏实时照明。",
+      "day": "/assets/world-v1/park-review/academy-day.png",
+      "night": "/assets/world-v1/park-review/academy-night.png"
+    },
+    {
+      "id": "ancient",
+      "name": "百鬼古都 · 百鬼照夜楼",
+      "group": "七大主题园区",
+      "description": "层叠檐口与照夜楼的日夜气氛，作为百鬼古都的街区门面。",
+      "actualBlenderRender": true,
+      "sourceModelId": "landmark-ancient",
+      "sourceSha256": "82de57acc20e1d68f63a878e23e9f8f7a023f1520e101584d5f362ad565c9bff",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "reviewLighting": {
+        "day": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 24,
+          "supplementalPhotographicAreaFillWatts": 0,
+          "runtimePixelMatchClaim": false
+        },
+        "night": {
+          "renderer": "Blender Cycles / AgX",
+          "samples": 24,
+          "supplementalPhotographicAreaFillWatts": 12000,
+          "runtimePixelMatchClaim": false
+        }
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 审阅补光：白天 0 W，夜晚 12,000 W；这些补光不代表游戏实时照明。",
+      "day": "/assets/world-v1/park-review/ancient-day.png",
+      "night": "/assets/world-v1/park-review/ancient-night.png"
+    },
+    {
+      "id": "anime",
+      "name": "动漫主城 · 裂界悬街会馆",
+      "group": "七大主题园区",
+      "description": "悬街、错层屋檐与裂界入口，为可扩展的结界地图池提供常驻主城。",
+      "actualBlenderRender": true,
+      "sourceModelId": "landmark-anime",
+      "sourceSha256": "620756760b438e79ed5590f16ab46d25ebaab799cedc2b6979414bda16711caa",
+      "dimensions": {
+        "day": {
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "width": 1280,
+          "height": 800
+        }
+      },
+      "reviewLighting": {
+        "day": null,
+        "night": null
+      },
+      "context": "实际 Blender 建筑渲染，附加现有园区和地形作为背景；游戏灯光与实时效果另行验收。 画面包含 Blender 审阅柔光，不能作为实时游戏照明的逐像素对照。",
+      "day": "/assets/world-v1/park-review/anime-day.png",
+      "night": "/assets/world-v1/park-review/anime-night.png"
+    }
+  ],
+  "contact": {
+    "name": "八类夜游幽灵模型",
+    "image": "/assets/world-v1/park-review/spirits-contact-sheet.png",
+    "description": "实际 Blender 模型审阅图：上排正面，下排 42° 侧面。展示八类原创三维轮廓、面具、灯笼与渐隐衣摆；飞行动画和巡游的游戏实景另行验收。",
+    "actualBlenderRender": true,
+    "sourceSha256": "1399ef111f4b1a22a060f167e964fe97b6c73e071d8d935800f50ab60578dc0d"
+  },
+  "sources": [
+    {
+      "id": "arrival-landmarks",
+      "source": "assets/production/world-v1/arrival-landmarks/editable.blend",
+      "sourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+      "stagedRuntime": "assets/production/world-v1/arrival-landmarks/staging/arrival-landmarks.glb",
+      "runtimeSha256": "a86d94f83d362a67ae2e851c997112a4d66f779432e1eeaf7e3551902f7b6b1a",
+      "layout": "assets/production/world-v1/arrival-landmarks/layout.json",
+      "layoutSha256": "3bf100d826d3632a31d4b261ea087354a596e1823f675383ef416010d30d7d53"
+    },
+    {
+      "id": "landmark-sky",
+      "source": "assets/production/world-v1/regional-landmarks-wild/sky/editable.blend",
+      "sourceSha256": "92d86ae84fe0f821f6edfd4a63137890fe9e569e338e62923556e121374a921a",
+      "stagedRuntime": "assets/production/world-v1/regional-landmarks-wild/staging/landmark-sky.glb",
+      "runtimeSha256": "25f05964d4b76deb7ae4a87b3ba514f27a505a5ab228474990c6d5008746831b",
+      "layout": "assets/production/world-v1/regional-landmarks-wild/sky/layout.json",
+      "layoutSha256": "a717e49f48e441af3ecbf8696634734d0301b285b9791122bdda6c7427f8eb33"
+    },
+    {
+      "id": "landmark-ocean",
+      "source": "assets/production/world-v1/regional-landmarks-civic/ocean/editable.blend",
+      "sourceSha256": "bcce7c28aa84cf91ab85865fea46292aa85f59f2944324b7dea0eef628a36cfe",
+      "stagedRuntime": "assets/production/world-v1/regional-landmarks-civic/staging/civic-ocean.glb",
+      "runtimeSha256": "b06217c94471d7e25347266a321264f594826f4f46f9b86113e9c26ad4374626",
+      "layout": "assets/production/world-v1/regional-landmarks-civic/ocean/layout.json",
+      "layoutSha256": "b225093161c163918076742e296e271eb419400616c822c9da1c721ef525babd"
+    },
+    {
+      "id": "landmark-underground",
+      "source": "assets/production/world-v1/regional-landmarks-wild/underground/editable.blend",
+      "sourceSha256": "787fa600a84f54e3486aff706bf2c96a6bc31996824c5e4ea97c653b54e67739",
+      "stagedRuntime": "assets/production/world-v1/regional-landmarks-wild/staging/landmark-underground.glb",
+      "runtimeSha256": "ad963b92945eacf5582d53a736cc7eb09959b5525e2232b7552f1e6fadbcf0ba",
+      "layout": "assets/production/world-v1/regional-landmarks-wild/underground/layout.json",
+      "layoutSha256": "bca007ee79a16f3b8c4d09e3aa4555f3ac83a8cae5e0d46296d41d33e3aced0a"
+    },
+    {
+      "id": "landmark-forest",
+      "source": "assets/production/world-v1/regional-landmarks-wild/forest/editable.blend",
+      "sourceSha256": "9c33c52bd877726f69ea57c6320711380a106788593d572e60179609dae40a0e",
+      "stagedRuntime": "assets/production/world-v1/regional-landmarks-wild/staging/landmark-forest.glb",
+      "runtimeSha256": "bf5d1b9469ad6934b923abbd7c3d484b3e498063aff16f48d7c70d9c48f3e0df",
+      "layout": "assets/production/world-v1/regional-landmarks-wild/forest/layout.json",
+      "layoutSha256": "a74f013507f1e74acb33dc3ae225be71f67691be15df25a7241ed3cff668635d"
+    },
+    {
+      "id": "landmark-academy",
+      "source": "assets/production/world-v1/regional-landmarks-civic/academy/editable.blend",
+      "sourceSha256": "b02ddbb82bca3da7faed361aaba549c4f2374c259a28b07904251f01f034e112",
+      "stagedRuntime": "assets/production/world-v1/regional-landmarks-civic/staging/civic-academy.glb",
+      "runtimeSha256": "76dc47b1112463bcbbdab08b9b022ee7b2fc7de863641002a91f454e7c62eca4",
+      "layout": "assets/production/world-v1/regional-landmarks-civic/academy/layout.json",
+      "layoutSha256": "e7faf9dbf787090ef3e038fe7b4a2cdbead0edd606fd270c5d2a414cba7a4e10"
+    },
+    {
+      "id": "landmark-ancient",
+      "source": "assets/production/world-v1/regional-landmarks-civic/ancient/editable.blend",
+      "sourceSha256": "82de57acc20e1d68f63a878e23e9f8f7a023f1520e101584d5f362ad565c9bff",
+      "stagedRuntime": "assets/production/world-v1/regional-landmarks-civic/staging/civic-ancient.glb",
+      "runtimeSha256": "f3293f2f759189574d7e08c49af2017c0f0a67ad68789b2e810b088e632941ab",
+      "layout": "assets/production/world-v1/regional-landmarks-civic/ancient/layout.json",
+      "layoutSha256": "43c0a8ee1934a5afe5849fc8648ad6f17c370c1bd2a99b99b1956571cb8d7b2c"
+    },
+    {
+      "id": "landmark-anime",
+      "source": "assets/production/world-v1/regional-landmarks-wild/anime/editable.blend",
+      "sourceSha256": "620756760b438e79ed5590f16ab46d25ebaab799cedc2b6979414bda16711caa",
+      "stagedRuntime": "assets/production/world-v1/regional-landmarks-wild/staging/landmark-anime.glb",
+      "runtimeSha256": "4ea9daaecad02db764b9318daa6e9d3d6e7fade835caee8adf35cfde941c1015",
+      "layout": "assets/production/world-v1/regional-landmarks-wild/anime/layout.json",
+      "layoutSha256": "bd50db0b12ffb8dedea6d54cd0cb1a48c17692633ff30e45523025cc0f57b800"
+    },
+    {
+      "id": "spirits-v1",
+      "source": "assets/production/world-v1/spirits-v1/editable.blend",
+      "sourceSha256": "1399ef111f4b1a22a060f167e964fe97b6c73e071d8d935800f50ab60578dc0d",
+      "stagedRuntime": "assets/production/world-v1/spirits-v1/staging/spirits.glb",
+      "runtimeSha256": "ecac02fc28cce1f275b5450d7761bce4311659ce1de5e095bb77b2bd5442a8b0",
+      "layout": "assets/production/world-v1/spirits-v1/layout.json",
+      "layoutSha256": "f5544def008a083de8c03cabe651fdfd617a6980f792787be22fb1e0a7c39b2b"
+    }
+  ],
+  "userApproved": false,
+  "gameScreenshotClaim": false
+}

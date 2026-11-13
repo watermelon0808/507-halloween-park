@@ -1,0 +1,194 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import http from 'node:http';
+import crypto from 'node:crypto';
+import assert from 'node:assert/strict';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {WebSocket} from 'ws';
+import {createWorldV1Server} from '../world-v1-server.mjs';
+import {createWorldPlayer,advanceWorldPlayer,getWorldSurface,resolveWorldStep,worldDistance,WORLD_LIMITS,WORLD_SPAWN} from '../src/world-v1/game-rules.js';
+import {getWorldEnvironment} from '../src/world-v1/environment.js';
+import {getWaterVolume} from '../src/world-v1/terrain-rules.js';
+import {WORLD_REGION_TASKS} from '../src/world-v1/npcs.js';
+
+const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const read=file=>JSON.parse(fs.readFileSync(path.join(ROOT,file),'utf8').replace(/^\uFEFF/,''));
+const sha=file=>crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT,file))).digest('hex');
+const point=a=>({x:a[0],y:a[1],z:a[2]});
+const native=a=>({x:a[0],y:a[2],z:-a[1]});
+const near=(a,b,epsilon=.08)=>assert.ok(worldDistance(a,b)<=epsilon,JSON.stringify({actual:a,expected:b,epsilon}));
+const REGIONS=['sky','ocean','underground','forest','academy','ancient','anime'];
+const COMPONENTS=['arrival-landmarks',...REGIONS.map(id=>'landmark-'+id)];
+const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+
+function request(port,url,{method='GET',headers={}}={}){
+ return new Promise((resolve,reject)=>{const req=http.request({hostname:'127.0.0.1',port,path:url,method,headers},res=>{const chunks=[];res.on('data',chunk=>chunks.push(chunk));res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,body:Buffer.concat(chunks)}));res.on('error',reject);});req.on('error',reject);req.end();});
+}
+
+export async function createParkArchitectureFixture(){
+ let time=1_790_000_000,sequence=0;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});
+ try{
+  const response=await request(app.port,'/api/world'),catalog=JSON.parse(response.body);
+  assert.ok(catalog.world.park,'D park metadata is required. C2 is not a skipped/passing D test.');
+  const environment={colliders:catalog.worldColliders,walkSurfaces:catalog.walkSurfaces,dayColliders:catalog.dayColliders,nightColliders:catalog.nightColliders,dayWalkSurfaces:catalog.dayWalkSurfaces,nightWalkSurfaces:catalog.nightWalkSurfaces};
+  return {app,catalog,environment,get time(){return time;},advance(seconds){assert.ok(seconds>=0);time+=seconds;app.tick();},async connect(label,extra={}){
+   const ws=new WebSocket(`ws://127.0.0.1:${app.port}/ws`),messages=[];ws.on('message',raw=>messages.push(JSON.parse(raw)));
+   await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject);});
+   const wait=async(predicate,after=0)=>{const deadline=Date.now()+5000;while(Date.now()<deadline){const found=messages.slice(after).find(predicate);if(found)return found;await sleep(5);}throw new Error('WSS fixture timeout: '+JSON.stringify(messages.slice(-4)));};
+   const send=message=>ws.send(JSON.stringify(message));send({type:'join',room:'D-architecture-'+(++sequence),name:label,...extra});
+   const welcome=await wait(m=>m.type==='welcome'),room=app.rooms.get(welcome.room);
+   const client={ws,messages,wait,send,welcome,room,get player(){return room.players.get(welcome.id);},async flush(message){const echo=++sequence,after=messages.length;if(message)send(message);send({type:'ping',echo});await wait(m=>m.type==='pong'&&m.echo===echo,after);},async close(){if(ws.readyState===WebSocket.CLOSED)return;const closed=new Promise(resolve=>ws.once('close',resolve));ws.close();await closed;}};
+   return client;
+  }};
+ }catch(error){await app.close();throw error;}
+}
+
+function assertLanding(p,environment,{giant=false}={}){
+ const floor=getWorldSurface(p,environment);assert.ok(floor,'Real supported floor is required');assert.ok(Math.abs(floor.height-p.y)<.08,'No floating fallback');assert.equal(getWaterVolume(p),null,'Walking landing cannot be underwater');
+ const result=resolveWorldStep(p,p,{...environment,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8});assert.equal(result.blocked,false,'Landing collision: '+result.reason);return floor.id;
+}
+function nearbyNPC(npc,environment){
+ for(const distance of[1.8,2.2,2.8])for(let i=0;i<16;i++){
+  const a=i*Math.PI/8,p={x:npc.position.x+Math.cos(a)*distance,y:npc.position.y,z:npc.position.z+Math.sin(a)*distance},floor=getWorldSurface(p,environment);
+  if(!floor||Math.abs(floor.height-npc.position.y)>.65)continue;p.y=floor.height;
+  if(worldDistance(p,npc.position)>npc.interactionRadius||getWaterVolume(p)||resolveWorldStep(p,p,environment).blocked)continue;return p;
+ }
+ throw new Error('No actual nearby walking interaction point: '+npc.id);
+}
+function setFixturePosition(client,p,time){Object.assign(client.player,{position:{...p},mode:'walk',velocity:{x:0,y:0,z:0},grounded:true,updatedAt:time,action:null,ride:null});}
+
+export async function checkArchitectureCatalog(f){
+ const {world}=f.catalog,park=world.park;assert.deepEqual(park.components,COMPONENTS);assert.equal(park.destinations.length,10);assert.equal(park.landmarks.length,7);assert.equal(new Set(park.destinations.map(d=>d.id)).size,10);
+ near(point(park.arrivalSpawn),{x:0,y:4.015,z:68},.003);assert.equal(park.wardrobe.customizationReady,false);near(point(park.entranceGuide.position),{x:7,y:4,z:40});near(WORLD_SPAWN,{x:0,y:4,z:-80});
+ const architectureAssets=world.assets.filter(a=>a.kind==='park-architecture');assert.equal(architectureAssets.length,8);const evidence=[];
+ for(const id of COMPONENTS){
+  const layout=read(`assets/world-v1/${id}/layout.json`),appearance=world[id],asset=architectureAssets.find(a=>a.id===id);assert.ok(asset);assert.equal(layout.id,id);assert.equal(asset.url,`/assets/world-v1/${id}.glb`);assert.equal(asset.sha256,layout.runtimeSha256);assert.equal(sha(asset.url.slice(1)),asset.sha256);assert.equal(fs.statSync(path.join(ROOT,asset.url)).size,asset.bytes);assert.equal(sha(layout.source),layout.sourceSha256);assert.equal(appearance.sourceSha256,layout.sourceSha256);
+  assert.equal(appearance.colliders,undefined,'Catalog must not duplicate per-component physics');assert.ok(layout.sharedNodes.length);for(const root of [...layout.sharedNodes,...layout.nightNodes,...layout.dayNodes])assert.equal(typeof root,'string');
+  for(const c of layout.colliders??[])assert.ok(f.environment.colliders.some(existing=>existing.id===c.id),'Missing authored collider: '+c.id);
+  evidence.push({id,bytes:asset.bytes,runtimeSha256:asset.sha256,sourceSha256:layout.sourceSha256,colliders:layout.colliders.length});
+ }
+ for(const landmark of park.landmarks){assert.ok(REGIONS.includes(landmark.regionId));assert.equal(landmark.id,'landmark:'+landmark.regionId);assert.equal(landmark.assetId,'landmark-'+landmark.regionId);assert.ok(landmark.photo?.every(Number.isFinite));assert.ok(Number.isFinite(landmark.yaw));}
+ return {components:evidence,destinations:park.destinations.map(d=>d.id),newVisibleNPCs:9,customizationReady:false};
+}
+
+export async function checkOutsideArrivalAndGateWalk(f){
+ const c=await f.connect('Outside arrival',{position:{x:999,y:999,z:999},yaw:2.9,role:'host'}),rows=[];
+ try{
+  const authored=point(f.catalog.world.park.arrivalSpawn);near(c.player.position,authored,.035);assert.equal(c.player.yaw,0);assert.equal(c.player.quest.active,null);
+  const entrance=read('assets/world-v1/arrival-landmarks/layout.json'),gate=entrance.landmarks.find(l=>l.id==='gate');assert.ok(c.player.position.z>-gate.nativeBounds.NMin+10,'Start must be outside the actual gate, not merely outside the old spawn');
+  for(const phase of['day','night']){
+   await c.flush({type:'host',action:phase});setFixturePosition(c,authored,f.time);let steps=0,minY=Infinity,maxY=-Infinity;
+   while(c.player.position.z>-79.95&&steps<200){
+    const distance=c.player.position.z+80,forward=Math.min(1,distance/(WORLD_LIMITS.walkSpeed*.25));await c.flush({type:'input',seq:steps+1+rows.length*1000,forward,strafe:0,lift:0,yaw:0,pitch:0,sprint:false});f.advance(.25);steps++;
+    assert.equal(c.player.blocked,null,'Real WSS gate route blocked: '+c.player.blocked);assert.equal(c.player.mode,'walk');assert.ok(c.player.position.z<=authored.z);assertLanding(c.player.position,getWorldEnvironment(f.environment,phase));minY=Math.min(minY,c.player.position.y);maxY=Math.max(maxY,c.player.position.y);
+   }
+   assert.ok(c.player.position.z<=-79.95,'Walk must cross new gate, old portal and reach interior recall');await c.flush({type:'input',seq:999+rows.length*1000,forward:0,strafe:0,lift:0,yaw:0,pitch:0,sprint:false});rows.push({phase,authorityTicks:steps,secondsPerTick:.25,position:c.player.position,minY,maxY});
+  }
+  return {newJoin:authored,forgedJoinCoordinatesIgnored:true,walks:rows,clock:'Injected monotonic epoch clock; actual WebSocket inputs, <=50ms authority substeps. Not a real-time browser/FPS measurement.'};
+ }finally{await c.close();}
+}
+
+export async function checkAuthoredDoorPaths(f){
+ const layout=read('assets/world-v1/arrival-landmarks/layout.json'),paths=layout.authoredPaths.filter(p=>['grand-gate-main-passage','wardrobe-public-door'].includes(p.id)),rows=[];assert.equal(paths.length,2);
+ for(const phase of['day','night'])for(const route of paths){
+  const environment=getWorldEnvironment(f.environment,phase);let p=createWorldPlayer('door-fixture','Door clearance',0,native(route.nativePoints[0])),time=0,seq=0;
+  for(const raw of route.nativePoints.slice(1)){
+   const target=native(raw);let reached=false;
+   for(let step=0;step<1000;step++){
+    const dx=target.x-p.position.x,dz=target.z-p.position.z,d=Math.hypot(dx,dz);if(d<.09){reached=true;break;}time+=.05;p=advanceWorldPlayer(p,{seq:seq++,forward:Math.min(1,d/(WORLD_LIMITS.walkSpeed*.05)),strafe:0,lift:0,yaw:Math.atan2(-dx,-dz),pitch:0,sprint:false},.05,time,environment);assert.equal(p.blocked,null,route.id+' '+p.blocked);assert.equal(p.mode,'walk');
+   }
+   assert.ok(reached,route.id+' actual doorway was not traversed');assert.ok(Math.abs(p.position.y-target.y)<.08);
+  }
+  rows.push({id:route.id,phase,steps:seq,end:p.position});
+ }
+ return rows;
+}
+
+export async function checkTenDestinations(f){
+ const c=await f.connect('Ten destination visitor'),rows=[];
+ try{
+  for(const phase of['day','night'])for(const giant of[false,true])for(const destination of f.catalog.world.park.destinations){
+   await c.flush({type:'host',action:phase});c.player.giantUntil=giant?f.time+60:0;c.player.action=null;const before={...c.player.position},after=c.messages.length;
+   c.send({type:'travel',destination:destination.id,position:{x:999,y:999,z:999},target:{x:999,y:999,z:999},yaw:999,targetYaw:999,role:'host'});
+   const message=await c.wait(m=>m.type==='action'&&m.action.kind==='zone-transit'&&m.action.zoneId===destination.id,after),a=message.action,env=getWorldEnvironment(f.environment,phase);assert.ok(a.recoverAt-a.startAt>=5);assert.ok(worldDistance(a.target,point(destination.position))<=2.1);assert.equal(a.targetYaw,destination.yaw);assertLanding(a.target,env,{giant});
+   f.advance(2);near(c.player.position,before,.02);f.advance(a.endAt-f.time+.02);near(c.player.position,a.target,.02);assert.equal(c.player.yaw,destination.yaw);assert.equal(c.player.mode,'walk');assert.equal(c.player.action,null);assertLanding(c.player.position,env,{giant});
+   rows.push({destination:destination.id,phase,giant,position:c.player.position,yaw:c.player.yaw});
+  }
+  return {cases:rows,fixtures:'The private authority fixture selects normal or active giant state to test both landing dimensions, including a giant carried into daytime. Client messages never grant giant state or coordinates.'};
+ }finally{await c.close();}
+}
+
+export async function checkForgedDestinations(f){
+ const c=await f.connect('Invalid destination visitor');try{
+  const before=structuredClone(c.player),rejected=[];
+  for(const destination of['__proto__','landmark:__proto__','arrival:arbitrary','ride:__proto__',{id:'arrival',position:[999,999,999]}]){
+   const after=c.messages.length;c.send({type:'travel',destination,position:{x:999,y:999,z:999},yaw:999,role:'host'});await c.wait(m=>m.type==='notice'&&m.message==='目的地不存在。',after);near(c.player.position,before.position,.001);assert.equal(c.player.yaw,before.yaw);assert.equal(c.player.action,null);rejected.push(destination);
+  }
+  return {rejected,positionUnchanged:true};
+ }finally{await c.close();}
+}
+
+export async function checkNineNPCsAndOriginalTasks(f){
+ const added=f.catalog.npcs.filter(n=>['park-guide','wardrobe-host','landmark-host'].includes(n.role));assert.equal(added.length,9);assert.equal(added.filter(n=>n.role==='landmark-host').length,7);assert.ok(added.every(n=>n.visibleNPC));const c=await f.connect('Guide task visitor'),rows=[];
+ try{
+  const env=getWorldEnvironment(f.environment,'day');
+  for(const region of REGIONS){
+   const npc=added.find(n=>n.id==='landmark-host:'+region),oldHost=f.catalog.npcs.find(n=>n.id===region+'-host'),oldCore=f.catalog.npcs.find(n=>n.id===region+'-core'),layout=f.catalog.world.regions.find(r=>r.id===region),marker=layout.markers.find(m=>m.id==='core-play-entrance');assert.ok(npc&&oldHost&&oldCore&&marker);near({x:oldCore.position.x,y:0,z:oldCore.position.z},{x:marker.game[0],y:0,z:marker.game[2]},.001);
+   setFixturePosition(c,point(f.catalog.world.park.arrivalSpawn),f.time);c.player.quest={active:null,completed:[],fish:0};let after=c.messages.length;c.send({type:'interact',npcId:npc.id,choice:'start',position:npc.position,role:'landmark-host'});await c.wait(m=>m.type==='notice'&&m.message==='请走到交互点附近。',after);assert.equal(c.player.quest.active,null);
+   setFixturePosition(c,nearbyNPC(npc,env),f.time);after=c.messages.length;c.send({type:'interact',npcId:npc.id});const dialogue=await c.wait(m=>m.type==='dialogue'&&m.npcId===npc.id,after);for(const choice of['start','status','finish'])assert.ok(dialogue.choices.some(x=>x.id===choice));
+   after=c.messages.length;c.send({type:'interact',npcId:npc.id,choice:'start'});await c.wait(m=>m.type==='notice'&&m.message===WORLD_REGION_TASKS[region].brief,after);assert.equal(c.player.quest.active.regionId,region);assert.equal(c.player.quest.active.stage,0);assert.equal(c.player.quest.active.total,region==='sky'?6:WORLD_REGION_TASKS[region].sequence.length);
+   after=c.messages.length;c.send({type:'interact',npcId:npc.id,choice:'finish',quest:{stage:99,total:1}});await c.wait(m=>m.type==='notice'&&m.message.includes('请先完成本区目标'),after);assert.deepEqual(c.player.quest.completed,[]);assert.equal(c.player.quest.active.stage,0);rows.push({region,newGuide:npc.id,originalHost:oldHost.id,originalCore:oldCore.id,originalCorePosition:oldCore.position,stage:0,forgedCompletionRejected:true});
+  }
+  const wardrobe=added.find(n=>n.role==='wardrobe-host');setFixturePosition(c,nearbyNPC(wardrobe,env),f.time);let after=c.messages.length;c.send({type:'interact',npcId:wardrobe.id,choice:'park-info'});const information=await c.wait(m=>m.type==='dialogue'&&m.npcId===wardrobe.id,after);assert.match(information.line,/尚未开放|暂不提供/);assert.equal(information.choices.some(x=>/equip|custom|character/.test(x.id)),false);
+  const entrance=added.find(n=>n.role==='park-guide');setFixturePosition(c,nearbyNPC(entrance,env),f.time);after=c.messages.length;c.send({type:'interact',npcId:entrance.id,choice:'return'});const returning=await c.wait(m=>m.type==='action'&&m.action.kind==='zone-transit'&&m.action.zoneId==='entry',after);f.advance(returning.action.endAt-f.time+.02);near({x:c.player.position.x,y:0,z:c.player.position.z},{x:WORLD_SPAWN.x,y:0,z:WORLD_SPAWN.z},.01);assert.equal(c.player.mode,'walk');
+  return {visibleNewNPCs:9,landmarkGuides:rows,wardrobeCustomButtonsInvented:false,originalInteriorRecallPreserved:true};
+ }finally{await c.close();}
+}
+
+export async function checkActualCoreAndLandmarkTurnIn(f){
+ const c=await f.connect('Real mechanism turn-in'),env=getWorldEnvironment(f.environment,'day'),host=f.catalog.npcs.find(n=>n.id==='landmark-host:forest'),core=f.catalog.npcs.find(n=>n.id==='forest-core');
+ try{
+  setFixturePosition(c,nearbyNPC(host,env),f.time);await c.flush({type:'interact',npcId:host.id,choice:'start'});assert.equal(c.player.quest.active.stage,0);setFixturePosition(c,nearbyNPC(core,env),f.time);f.advance(.7);const contacts=[];
+  for(const symbol of WORLD_REGION_TASKS.forest.sequence){
+   const after=c.messages.length;c.send({type:'interact',npcId:core.id,choice:'step:'+symbol});const event=await c.wait(m=>m.type==='action'&&m.action.kind==='contact',after);f.advance(event.action.effectAt-f.time+.01);contacts.push({symbol,stage:c.player.quest.active.stage,effectAt:event.action.effectAt});assert.equal(c.player.quest.active.stage,contacts.length);f.advance(event.action.endAt-f.time+.2);
+  }
+  setFixturePosition(c,nearbyNPC(host,env),f.time);const after=c.messages.length;c.send({type:'interact',npcId:host.id,choice:'finish'});await c.wait(m=>m.type==='notice'&&m.message.includes('区域印记已记录'),after);assert.equal(c.player.quest.active,null);assert.deepEqual(c.player.quest.completed,['forest']);
+  return {region:'forest',contacts,returnedAtNewLandmarkGuide:true,method:'Real original mechanism contact actions and effect phases. No direct stage/total/completed mutation; authority positions and monotonic time are explicit test fixtures, not a claim of browser play.'};
+ }finally{await c.close();}
+}
+
+export async function checkConditionalArchitectureHTTP(f){
+ const rows=[];
+ for(const url of['/src/world-v1/client.js','/assets/world-v1/arrival-landmarks.glb']){
+  for(const encoding of['identity','gzip']){
+   const head=await request(f.app.port,url,{method:'HEAD',headers:{'Accept-Encoding':encoding}});assert.equal(head.status,200);assert.match(head.headers.etag,/^W\//);assert.equal(head.headers['cache-control'],'no-cache');assert.equal(head.headers.vary,'Accept-Encoding');assert.ok(Number(head.headers['content-length'])>0);
+   const conditional=await request(f.app.port,url,{headers:{'Accept-Encoding':encoding,'If-None-Match':head.headers.etag}});assert.equal(conditional.status,304);assert.equal(conditional.body.length,0);assert.equal(conditional.headers['content-encoding'],undefined);assert.equal(conditional.headers['content-length'],undefined);assert.equal(conditional.headers.etag,head.headers.etag);assert.equal(conditional.headers.vary,'Accept-Encoding');
+   rows.push({url,requestedEncoding:encoding,actualEncoding:head.headers['content-encoding']??'identity',etag:head.headers.etag,headLength:Number(head.headers['content-length']),conditionalStatus:304,downloadedModelBytes:0});
+  }
+ }
+ for(const id of COMPONENTS){const source=f.catalog.world[id].source;assert.equal((await request(f.app.port,'/'+source,{method:'HEAD'})).status,404,'Production Blender source must remain private');}
+ return {requests:rows,productionSources404:8};
+}
+
+export const PARK_ARCHITECTURE_CHECKS=[
+ ['Eight exact authored components and public metadata',checkArchitectureCatalog],
+ ['New real join outside gate and actual WSS inward walks',checkOutsideArrivalAndGateWalk],
+ ['Authored gate and wardrobe real doorway paths',checkAuthoredDoorPaths],
+ ['Ten destinations, both phases and normal/giant landing bodies',checkTenDestinations],
+ ['Invalid destinations and forged coordinates/yaw rejected',checkForgedDestinations],
+ ['Nine new NPCs, real distance gates and original task targets',checkNineNPCsAndOriginalTasks],
+ ['Actual original mechanism completion returned to new landmark guide',checkActualCoreAndLandmarkTurnIn],
+ ['Conditional ETag 304 avoids architecture downloads and keeps sources private',checkConditionalArchitectureHTTP],
+];
+
+export async function verifyParkArchitecture(){
+ const report={createdAt:new Date().toISOString(),scope:'Working-tree D on a new ephemeral local server and real WebSockets; no live process/browser touched.',clockFixture:'Injected monotonic epoch seconds; timer advances explicit. No FPS, external-device or 20-client performance claim.',checks:[]};let f;
+ try{f=await createParkArchitectureFixture();for(const[name,check]of PARK_ARCHITECTURE_CHECKS){try{report.checks.push({name,pass:true,evidence:await check(f)});}catch(error){report.checks.push({name,pass:false,error:String(error.stack??error)});}}}
+ catch(error){report.checks.push({name:'Complete D runtime prerequisites',pass:false,error:String(error.stack??error)});}
+ finally{if(f)await f.app.close();}
+ report.passed=report.checks.filter(c=>c.pass).length;report.failed=report.checks.filter(c=>!c.pass).length;report.status=report.failed?'failed':'passed';return report;
+}
+if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){
+ const report=await verifyParkArchitecture(),index=process.argv.indexOf('--output');if(index>=0){assert.ok(process.argv[index+1]);fs.writeFileSync(path.resolve(process.argv[index+1]),JSON.stringify(report,null,2)+'\n');}
+ console.log(JSON.stringify(report,null,2));if(report.failed)process.exitCode=1;
+}

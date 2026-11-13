@@ -1,0 +1,485 @@
+{
+  "checkedAt": "2026-11-13T18:53:20.087Z",
+  "scope": "CPU inspection of actual staged GLB attributes and hashes, then shared game solver samples every<=20cm through the full existing day+night scene plus all four authored buildings. This is not yet browser visual integration.",
+  "passed": false,
+  "checks": [
+    {
+      "id": "sky:source-and-staged-runtime-hashes",
+      "passed": true,
+      "evidence": {
+        "source": "assets/production/world-v1/regional-landmarks-wild/sky/editable.blend",
+        "runtime": "assets/production/world-v1/regional-landmarks-wild/staging/landmark-sky.glb",
+        "sourceSha256": "10b43ad5919b71ed25c519cbe57dd2a02081a071e9e1bed34271062a0b623c47",
+        "runtimeSha256": "6a2599209143c2bd3afc60166a039b9f9f193551d44324e86c214a4404095c4e"
+      }
+    },
+    {
+      "id": "sky:real-UV-normals-and-embedded-images",
+      "passed": true,
+      "evidence": {
+        "primitives": 83,
+        "images": 24,
+        "materials": 15,
+        "normalMappedMaterials": 11
+      }
+    },
+    {
+      "id": "sky:split-night-root-and-moderate-spatial-batches",
+      "passed": true,
+      "evidence": {
+        "batches": 83,
+        "triangles": 63030
+      }
+    },
+    {
+      "id": "walk-path:sky-main-route-connector",
+      "passed": false,
+      "evidence": {
+        "id": "sky-main-route-connector",
+        "passed": false,
+        "samples": 399,
+        "final": {
+          "x": 38.875,
+          "y": 100.0250015258789,
+          "z": -787
+        },
+        "blocked": {
+          "at": {
+            "x": 38.875,
+            "y": 100.0250015258789,
+            "z": -787
+          },
+          "target": {
+            "x": 38.6875,
+            "y": 100.0250015258789,
+            "z": -787
+          },
+          "reason": "w1:wild-sky:Verified main-route branch direction post:5",
+          "mode": "walk"
+        }
+      }
+    },
+    {
+      "id": "walk-path:sky-actual-ground-foyer",
+      "passed": true,
+      "evidence": {
+        "id": "sky-actual-ground-foyer",
+        "passed": true,
+        "samples": 142,
+        "final": {
+          "x": -25,
+          "y": 100.05000305175781,
+          "z": -806
+        },
+        "blocked": null
+      }
+    },
+    {
+      "id": "forest:source-and-staged-runtime-hashes",
+      "passed": true,
+      "evidence": {
+        "source": "assets/production/world-v1/regional-landmarks-wild/forest/editable.blend",
+        "runtime": "assets/production/world-v1/regional-landmarks-wild/staging/landmark-forest.glb",
+        "sourceSha256": "86f65ece2de7dd4c1a739bb649ae4cd5626fe70d5f76fd36b0fdfd2ea1061bcf",
+        "runtimeSha256": "a3797f4c8642343ed6bfb0d94f72d1bc45b828da46b72245d43c8b0009b36240"
+      }
+    },
+    {
+      "id": "forest:real-UV-normals-and-embedded-images",
+      "passed": true,
+      "evidence": {
+        "primitives": 83,
+        "images": 23,
+        "materials": 16,
+        "normalMappedMaterials": 10
+      }
+    },
+    {
+      "id": "forest:split-night-root-and-moderate-spatial-batches",
+      "passed": true,
+      "evidence": {
+        "batches": 83,
+        "triangles": 88024
+      }
+    },
+    {
+      "id": "walk-path:forest-main-route-connector",
+      "passed": false,
+      "evidence": {
+        "id": "forest-main-route-connector",
+        "passed": false,
+        "samples": 526,
+        "final": {
+          "x": -373.9375,
+          "y": 4.642626106739044,
+          "z": -347
+        },
+        "blocked": {
+          "at": {
+            "x": -373.9375,
+            "y": 4.642626106739044,
+            "z": -347
+          },
+          "target": {
+            "x": -374.125,
+            "y": 4.642626106739044,
+            "z": -347
+          },
+          "reason": "w1:wild-forest:Verified main-route branch direction post:5",
+          "mode": "walk"
+        }
+      }
+    },
+    {
+      "id": "walk-path:forest-actual-ground-foyer",
+      "passed": true,
+      "evidence": {
+        "id": "forest-actual-ground-foyer",
+        "passed": true,
+        "samples": 127,
+        "final": {
+          "x": -455,
+          "y": 4.050000190734863,
+          "z": -360
+        },
+        "blocked": null
+      }
+    },
+    {
+      "id": "walk-path:forest-actual-spiral-and-upper-hall",
+      "passed": true,
+      "evidence": {
+        "id": "forest-actual-spiral-and-upper-hall",
+        "passed": true,
+        "samples": 530,
+        "final": {
+          "x": -460,
+          "y": 16,
+          "z": -360
+        },
+        "blocked": null
+      }
+    },
+    {
+      "id": "underground:source-and-staged-runtime-hashes",
+      "passed": true,
+      "evidence": {
+        "source": "assets/production/world-v1/regional-landmarks-wild/underground/editable.blend",
+        "runtime": "assets/production/world-v1/regional-landmarks-wild/staging/landmark-underground.glb",
+        "sourceSha256": "6017db6b08b8de921e88e4ff524b14940ff2f72e968b7302a9b5d2f78b5517d3",
+        "runtimeSha256": "32a7239fb604adb4866a2549c706f78a26dfd81a1a0a648dce389c51435e7d74"
+      }
+    },
+    {
+      "id": "underground:real-UV-normals-and-embedded-images",
+      "passed": true,
+      "evidence": {
+        "primitives": 52,
+        "images": 21,
+        "materials": 12,
+        "normalMappedMaterials": 9
+      }
+    },
+    {
+      "id": "underground:split-night-root-and-moderate-spatial-batches",
+      "passed": true,
+      "evidence": {
+        "batches": 52,
+        "triangles": 59934
+      }
+    },
+    {
+      "id": "walk-path:underground-main-route-connector",
+      "passed": false,
+      "evidence": {
+        "id": "underground-main-route-connector",
+        "passed": false,
+        "samples": 22,
+        "final": {
+          "x": -263.70588235294116,
+          "y": -49.73402059694965,
+          "z": -574.5367647058823
+        },
+        "blocked": {
+          "at": {
+            "x": -263.70588235294116,
+            "y": -49.73402059694965,
+            "z": -574.5367647058823
+          },
+          "target": {
+            "x": -263.88235294117646,
+            "y": -49.73402059694965,
+            "z": -574.5147058823529
+          },
+          "reason": "w1:wild-underground:Verified main-route branch direction post:4",
+          "mode": "walk"
+        }
+      }
+    },
+    {
+      "id": "walk-path:underground-actual-ground-foyer",
+      "passed": true,
+      "evidence": {
+        "id": "underground-actual-ground-foyer",
+        "passed": true,
+        "samples": 89,
+        "final": {
+          "x": -370,
+          "y": -48.95000076293945,
+          "z": -560.5
+        },
+        "blocked": null
+      }
+    },
+    {
+      "id": "anime:source-and-staged-runtime-hashes",
+      "passed": true,
+      "evidence": {
+        "source": "assets/production/world-v1/regional-landmarks-wild/anime/editable.blend",
+        "runtime": "assets/production/world-v1/regional-landmarks-wild/staging/landmark-anime.glb",
+        "sourceSha256": "4e5cb96d34ed91227fd4e5ab4c1de569b115415301beb3ab1ff5fb98ceadb07b",
+        "runtimeSha256": "e84ca3c732893524746dffa7f8a9964264ed4cb3941c358d3bfbd53a5857d670"
+      }
+    },
+    {
+      "id": "anime:real-UV-normals-and-embedded-images",
+      "passed": true,
+      "evidence": {
+        "primitives": 92,
+        "images": 19,
+        "materials": 15,
+        "normalMappedMaterials": 10
+      }
+    },
+    {
+      "id": "anime:split-night-root-and-moderate-spatial-batches",
+      "passed": true,
+      "evidence": {
+        "batches": 92,
+        "triangles": 147892
+      }
+    },
+    {
+      "id": "walk-path:anime-main-route-connector",
+      "passed": false,
+      "evidence": {
+        "id": "anime-main-route-connector",
+        "passed": false,
+        "samples": 53,
+        "final": {
+          "x": 239.75,
+          "y": 4.025000095367432,
+          "z": -690
+        },
+        "blocked": {
+          "at": {
+            "x": 239.75,
+            "y": 4.025000095367432,
+            "z": -690
+          },
+          "target": {
+            "x": 239.9375,
+            "y": 4.025000095367432,
+            "z": -690
+          },
+          "reason": "w1:wild-anime:Verified main-route branch direction post:4",
+          "mode": "walk"
+        }
+      }
+    },
+    {
+      "id": "walk-path:anime-actual-ground-foyer",
+      "passed": true,
+      "evidence": {
+        "id": "anime-actual-ground-foyer",
+        "passed": true,
+        "samples": 141,
+        "final": {
+          "x": 380,
+          "y": 4.050000190734863,
+          "z": -740
+        },
+        "blocked": null
+      }
+    },
+    {
+      "id": "walk-path:anime-actual-stairs-and-through-tower-gallery",
+      "passed": true,
+      "evidence": {
+        "id": "anime-actual-stairs-and-through-tower-gallery",
+        "passed": true,
+        "samples": 290,
+        "final": {
+          "x": 380,
+          "y": 17,
+          "z": -742
+        },
+        "blocked": null
+      }
+    }
+  ],
+  "paths": [
+    {
+      "id": "sky-main-route-connector",
+      "passed": false,
+      "samples": 399,
+      "final": {
+        "x": 38.875,
+        "y": 100.0250015258789,
+        "z": -787
+      },
+      "blocked": {
+        "at": {
+          "x": 38.875,
+          "y": 100.0250015258789,
+          "z": -787
+        },
+        "target": {
+          "x": 38.6875,
+          "y": 100.0250015258789,
+          "z": -787
+        },
+        "reason": "w1:wild-sky:Verified main-route branch direction post:5",
+        "mode": "walk"
+      }
+    },
+    {
+      "id": "sky-actual-ground-foyer",
+      "passed": true,
+      "samples": 142,
+      "final": {
+        "x": -25,
+        "y": 100.05000305175781,
+        "z": -806
+      },
+      "blocked": null
+    },
+    {
+      "id": "forest-main-route-connector",
+      "passed": false,
+      "samples": 526,
+      "final": {
+        "x": -373.9375,
+        "y": 4.642626106739044,
+        "z": -347
+      },
+      "blocked": {
+        "at": {
+          "x": -373.9375,
+          "y": 4.642626106739044,
+          "z": -347
+        },
+        "target": {
+          "x": -374.125,
+          "y": 4.642626106739044,
+          "z": -347
+        },
+        "reason": "w1:wild-forest:Verified main-route branch direction post:5",
+        "mode": "walk"
+      }
+    },
+    {
+      "id": "forest-actual-ground-foyer",
+      "passed": true,
+      "samples": 127,
+      "final": {
+        "x": -455,
+        "y": 4.050000190734863,
+        "z": -360
+      },
+      "blocked": null
+    },
+    {
+      "id": "forest-actual-spiral-and-upper-hall",
+      "passed": true,
+      "samples": 530,
+      "final": {
+        "x": -460,
+        "y": 16,
+        "z": -360
+      },
+      "blocked": null
+    },
+    {
+      "id": "underground-main-route-connector",
+      "passed": false,
+      "samples": 22,
+      "final": {
+        "x": -263.70588235294116,
+        "y": -49.73402059694965,
+        "z": -574.5367647058823
+      },
+      "blocked": {
+        "at": {
+          "x": -263.70588235294116,
+          "y": -49.73402059694965,
+          "z": -574.5367647058823
+        },
+        "target": {
+          "x": -263.88235294117646,
+          "y": -49.73402059694965,
+          "z": -574.5147058823529
+        },
+        "reason": "w1:wild-underground:Verified main-route branch direction post:4",
+        "mode": "walk"
+      }
+    },
+    {
+      "id": "underground-actual-ground-foyer",
+      "passed": true,
+      "samples": 89,
+      "final": {
+        "x": -370,
+        "y": -48.95000076293945,
+        "z": -560.5
+      },
+      "blocked": null
+    },
+    {
+      "id": "anime-main-route-connector",
+      "passed": false,
+      "samples": 53,
+      "final": {
+        "x": 239.75,
+        "y": 4.025000095367432,
+        "z": -690
+      },
+      "blocked": {
+        "at": {
+          "x": 239.75,
+          "y": 4.025000095367432,
+          "z": -690
+        },
+        "target": {
+          "x": 239.9375,
+          "y": 4.025000095367432,
+          "z": -690
+        },
+        "reason": "w1:wild-anime:Verified main-route branch direction post:4",
+        "mode": "walk"
+      }
+    },
+    {
+      "id": "anime-actual-ground-foyer",
+      "passed": true,
+      "samples": 141,
+      "final": {
+        "x": 380,
+        "y": 4.050000190734863,
+        "z": -740
+      },
+      "blocked": null
+    },
+    {
+      "id": "anime-actual-stairs-and-through-tower-gallery",
+      "passed": true,
+      "samples": 290,
+      "final": {
+        "x": 380,
+        "y": 17,
+        "z": -742
+      },
+      "blocked": null
+    }
+  ]
+}

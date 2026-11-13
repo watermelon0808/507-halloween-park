@@ -13,6 +13,7 @@ import { partitionStaticInstances } from './spatial-instances.js';
 import { mergeStaticFixtures } from './static-batches.js';
 import {PHOTO_PROP_IDS,validatePhotoProps,placePhotoProp,nearbyPhotoPropIds,syncPhotoPropVisibility} from './photo-props.js';
 import {createPhotoCameraProxy} from './photo-camera-proxy.js';
+import {createSpiritSystem} from './spirit-system.js';
 
 const lerp=THREE.MathUtils.lerp;
 const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
@@ -26,6 +27,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
  renderer.shadowMap.enabled=quality!=='low';renderer.shadowMap.type=THREE.PCFShadowMap;
  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2('#a7adb3',.00068);scene.background=new THREE.Color('#a7adb3');
+ const spirits=createSpiritSystem(scene);
  const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.06,2400);scene.add(camera);
  const post=createParkRendering({renderer,scene,camera});post.setQuality(quality==='low');
  const sky=createSky(scene),ambient=new THREE.HemisphereLight('#d5e1ec','#4c4941',2.2);
@@ -43,9 +45,9 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
  const cache=new Map(),textureCache=new Map(),boundFixtures=new Map(),atmospheres=new Map();let reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const spatialInstances=new Map(),staticBatches=new Map(),photoCameraProxies=new Map(),photoVisibility={near:false,ready:false,visible:false};let photoPlayerPosition=null,reflectionUpdate=null,ridePoseSamples=0,ridePoseSkips=0;
  function nodeNamed(root,name){return root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name));}
- function occluderMode(mesh){
+ function occluderMode(mesh,layout=world?.seasonal){
   let mode='shared';
-  for(let n=mesh;n;n=n.parent){if(n.userData.runtime_camera_occluder===false)return null;if(world?.seasonal?.dayNodes?.includes(n.name))mode='day';if(world?.seasonal?.nightNodes?.includes(n.name))mode='night';}
+  for(let n=mesh;n;n=n.parent){if(n.userData.runtime_camera_occluder===false)return null;if(layout?.dayNodes?.includes(n.name))mode='day';if(layout?.nightNodes?.includes(n.name))mode='night';}
   return mode;
  }
  function getCameraOccluders(){
@@ -75,6 +77,10 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   if(cache.has(key)){const shared=cache.get(key);if(m!==shared)m.dispose();return shared;}cache.set(key,m);return m;
  }
  function prepare(gltf,id){
+  if(id==='spirits'){
+   gltf.scene.traverse(n=>{if(n.isMesh)n.material=shareMaterial(n.material,id);});
+   spirits.install(gltf,world.spirits);packs.set(id,gltf);mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
+  }
   placePhotoProp(gltf.scene,id,world);
   if(PHOTO_PROP_IDS.has(id))gltf.scene.visible=false;
   gltf.scene.name='authored:'+id;gltf.scene.updateMatrixWorld(true);let meshes=0,mapped=0;
@@ -98,7 +104,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
    }
    if(id==='terrain-base'||id==='landscape')n.castShadow=false;
    // The flattened dome must not occlude the third-person camera ray.
-   const role=n.userData.role||'',mode=occluderMode(n);if(role!=='dome-shell'&&mode&&!(mats.some(m=>m.transmission>.3||m.transparent))&&!['terrain-water','landscape','festival'].includes(id)){if(mode==='shared')occluders.push(n);else modeOccluders[mode].push(n);}
+   const role=n.userData.role||'',mode=occluderMode(n,world[id]||world.seasonal);if(role!=='dome-shell'&&mode&&!(mats.some(m=>m.transmission>.3||m.transparent))&&!['terrain-water','landscape','festival'].includes(id)){if(mode==='shared')occluders.push(n);else modeOccluders[mode].push(n);}
   });
   if(!meshes)throw new Error('场景模型为空：'+id);
   if(id!=='terrain-water'&&!mapped)throw new Error('场景缺少实贴材质：'+id);
@@ -108,7 +114,10 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   }
   gltf.scene.userData.authoredSource=true;scene.add(gltf.scene);packs.set(id,gltf);
   if(PHOTO_PROP_IDS.has(id))syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);
-  if(['festival','icons','seasonal'].includes(id))atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,world[id],{reducedMotion}));
+  if(world[id]&&(['festival','icons','seasonal'].includes(id)||world.park?.components?.includes(id))){
+   if(world.spirits)spirits.registerAmbient(gltf.scene,world[id]);
+   atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,world[id],{reducedMotion,hiddenAnimationTypes:world.spirits?['ghost']:[],nightEmissionMultiplier:world.park?.components?.includes(id)?1:2.1}));
+  }
   if(gltf.animations.length){const mixer=new THREE.AnimationMixer(gltf.scene);const actions=gltf.animations.map(c=>mixer.clipAction(c).play());ridePacks.set(id.replace('ride-',''),{gltf,mixer,actions});}
   attachPracticals();mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
  }
@@ -142,10 +151,11 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   // Landmark preview lights were authored for Cycles. Their converted WebGL
   // fill must preserve the stone/metal below the emissive inlays, not clip it.
   const styleLights=world.seasonal?(world.seasonal.lightMarkers||[]):[...(world.festival?.lightMarkers||[]),...(world.icons?.lightMarkers||[])];
-  const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l)];
+  const architectureLights=(world.park?.components||[]).flatMap(id=>world[id]?.lightMarkers||[]);
+  const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights];
   for(const candidate of candidates){const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
   const additions=world.seasonal?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons'];
-  await Promise.all([load('ride-carousel'),load('landscape'),...additions.filter(id=>world[id]).map(load)]);initialized=true;
+  await Promise.all([load('ride-carousel'),load('landscape'),...additions.filter(id=>world[id]).map(load),...(world.spirits?[load('spirits')]:[]),...(world.park?.components?.includes('arrival-landmarks')?[load('arrival-landmarks')]:[])]);spirits.setReducedMotion(reducedMotion);initialized=true;
  }
  function getRegion(position){
   if(position.y< -14&&position.x<0)return 'underground';if(isInDryCityAir(position)||position.y< -3&&position.x>130)return 'ocean';
@@ -158,6 +168,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   if(!force&&position.distanceToSquared(lastStreamPoint)<1600)return;lastStreamPoint.copy(position);currentRegion=getRegion(position);
   const wanted=world.regions.map(r=>({id:r.id,d:position.distanceTo(new THREE.Vector3(r.nativeOrigin[0],r.nativeOrigin[2],-r.nativeOrigin[1]))})).filter(r=>force||r.d<420||r.id===currentRegion).sort((a,b)=>a.d-b.d);
   for(const r of wanted)if(!packs.has(r.id)&&!pending.has(r.id)){await load(r.id);}
+  for(const landmark of world.park?.landmarks||[])if(force||landmark.regionId===currentRegion||position.distanceTo(new THREE.Vector3(...landmark.position))<340)await load(landmark.assetId);
   const rides={carousel:[-50,4,-170],ferris:[100,4,-220],pirate:[270,4,-225],coaster:[-180,5,-250]};
   for(const [id,p]of Object.entries(rides))if(force||position.distanceTo(new THREE.Vector3(...p))<290)await load('ride-'+id);
  }
@@ -175,7 +186,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
    p.gltf.scene.updateMatrixWorld(true);
   }
  }
- function update(dt,time,dayMode,player,rideStates={}){
+ function update(dt,time,dayMode,player,rideStates={},parade=null){
   clock=time;const night=dayMode==='night'?1:0;nightBlend=lerp(nightBlend,night,1-Math.exp(-dt*1.6));
   photoPlayerPosition=player.position;if(world?.photoProps)syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);
   const city=isInDryCityAir(camera.position),wet=!!getWaterVolume(camera.position)&&!city,underground=camera.position.y< -15&&camera.position.x<50;
@@ -188,6 +199,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   sky.update(camera,nightBlend,time,wet||underground||city);
   for(const [m,base]of emissives)m.emissiveIntensity=calibratedEmission(base,nightBlend,ordinaryLampMaterials.has(m));
   for(const controller of atmospheres.values())controller.update(time,nightBlend,camera.position);
+  spirits.update(time,nightBlend,camera.position,parade);
   for(const n of waterFallbacks)n.visible=wet||quality==='low';
   if(water){water.visible=!wet&&quality!=='low';water.material.uniforms.time.value=((time%10000)+10000)%10000*.38;water.material.uniforms.sunColor.value.copy(sun.color).multiplyScalar(lerp(1,.2,nightBlend));}
   sampleRides(time,rideStates);
@@ -204,10 +216,10 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
  }
  function render(dt){reflectionUpdate?.beginFrame();post.render(dt,true);}
  function setQuality(value){quality=value;post.setQuality(value==='low');renderer.shadowMap.enabled=value!=='low';renderer.setPixelRatio(Math.min(devicePixelRatio,value==='high'?1.5:value==='low'?1:1.25));resize();}
- function setReducedMotion(value){reducedMotion=!!value;for(const c of atmospheres.values())c.setReducedMotion(reducedMotion);}
+ function setReducedMotion(value){reducedMotion=!!value;for(const c of atmospheres.values())c.setReducedMotion(reducedMotion);spirits.setReducedMotion(reducedMotion);}
  function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);post.resize(innerWidth,innerHeight);}
- function stats(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],practicalsBound:boundFixtures.size,lightCandidates:lights.length,ordinaryLampLightCandidates:lights.filter(l=>l.ordinaryLamp).length,nightBlend,visibleLightSlots:lightPoolStats.slots,activePointLights:lightPoolStats.active,activeLandmarkLights:lightPoolStats.landmarks,ordinaryLampMaterials:ordinaryLampMaterials.size,shadowAnchorGame:sun.target.position.toArray(),shadowTexelMetres:[shadowGrid.texelX,shadowGrid.texelY],renderWork:{reflection:reflectionUpdate?.stats(),ridePoseSamples,ridePoseSkips,spatialInstances:Object.fromEntries(spatialInstances),staticBatches:Object.fromEntries([...staticBatches].map(([id,b])=>[id,b.stats]))},photoProps:{...photoVisibility,cameraProxies:Object.fromEntries([...photoCameraProxies].map(([id,p])=>[id,p.stats]))},atmosphere:Object.fromEntries([...atmospheres].map(([id,c])=>[id,c.stats()]))};}
+ function stats(){return {spirits:spirits.stats(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],practicalsBound:boundFixtures.size,lightCandidates:lights.length,ordinaryLampLightCandidates:lights.filter(l=>l.ordinaryLamp).length,nightBlend,visibleLightSlots:lightPoolStats.slots,activePointLights:lightPoolStats.active,activeLandmarkLights:lightPoolStats.landmarks,ordinaryLampMaterials:ordinaryLampMaterials.size,shadowAnchorGame:sun.target.position.toArray(),shadowTexelMetres:[shadowGrid.texelX,shadowGrid.texelY],renderWork:{reflection:reflectionUpdate?.stats(),ridePoseSamples,ridePoseSkips,spatialInstances:Object.fromEntries(spatialInstances),staticBatches:Object.fromEntries([...staticBatches].map(([id,b])=>[id,b.stats]))},photoProps:{...photoVisibility,cameraProxies:Object.fromEntries([...photoCameraProxies].map(([id,p])=>[id,p.stats]))},atmosphere:Object.fromEntries([...atmospheres].map(([id,c])=>[id,c.stats()]))};}
  function lerpColor(a,b,t){return new THREE.Color(a).lerp(new THREE.Color(b),t);}
- function dispose(){if(disposed)return;disposed=true;for(const c of atmospheres.values())c.dispose();for(const b of staticBatches.values())b.dispose();for(const p of photoCameraProxies.values())p.dispose();post.dispose();sky.dispose();renderer.dispose();}
- return{renderer,scene,camera,init,load,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks};
+ function dispose(){if(disposed)return;disposed=true;spirits.dispose();for(const c of atmospheres.values())c.dispose();for(const b of staticBatches.values())b.dispose();for(const p of photoCameraProxies.values())p.dispose();post.dispose();sky.dispose();renderer.dispose();}
+ return{renderer,scene,camera,init,load,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks,registerParadeLeader:spirits.registerLeader};
 }

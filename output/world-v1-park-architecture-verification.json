@@ -1,0 +1,816 @@
+{
+  "createdAt": "2026-11-13T20:04:08.837Z",
+  "scope": "Working-tree D on a new ephemeral local server and real WebSockets; no live process/browser touched.",
+  "clockFixture": "Injected monotonic epoch seconds; timer advances explicit. No FPS, external-device or 20-client performance claim.",
+  "checks": [
+    {
+      "name": "Eight exact authored components and public metadata",
+      "pass": true,
+      "evidence": {
+        "components": [
+          {
+            "id": "arrival-landmarks",
+            "bytes": 62100268,
+            "runtimeSha256": "a86d94f83d362a67ae2e851c997112a4d66f779432e1eeaf7e3551902f7b6b1a",
+            "sourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+            "colliders": 4469
+          },
+          {
+            "id": "landmark-sky",
+            "bytes": 20051588,
+            "runtimeSha256": "25f05964d4b76deb7ae4a87b3ba514f27a505a5ab228474990c6d5008746831b",
+            "sourceSha256": "92d86ae84fe0f821f6edfd4a63137890fe9e569e338e62923556e121374a921a",
+            "colliders": 513
+          },
+          {
+            "id": "landmark-ocean",
+            "bytes": 14286136,
+            "runtimeSha256": "b06217c94471d7e25347266a321264f594826f4f46f9b86113e9c26ad4374626",
+            "sourceSha256": "bcce7c28aa84cf91ab85865fea46292aa85f59f2944324b7dea0eef628a36cfe",
+            "colliders": 457
+          },
+          {
+            "id": "landmark-underground",
+            "bytes": 17676436,
+            "runtimeSha256": "ad963b92945eacf5582d53a736cc7eb09959b5525e2232b7552f1e6fadbcf0ba",
+            "sourceSha256": "787fa600a84f54e3486aff706bf2c96a6bc31996824c5e4ea97c653b54e67739",
+            "colliders": 1784
+          },
+          {
+            "id": "landmark-forest",
+            "bytes": 20592972,
+            "runtimeSha256": "bf5d1b9469ad6934b923abbd7c3d484b3e498063aff16f48d7c70d9c48f3e0df",
+            "sourceSha256": "9c33c52bd877726f69ea57c6320711380a106788593d572e60179609dae40a0e",
+            "colliders": 1753
+          },
+          {
+            "id": "landmark-academy",
+            "bytes": 62159240,
+            "runtimeSha256": "76dc47b1112463bcbbdab08b9b022ee7b2fc7de863641002a91f454e7c62eca4",
+            "sourceSha256": "b02ddbb82bca3da7faed361aaba549c4f2374c259a28b07904251f01f034e112",
+            "colliders": 6193
+          },
+          {
+            "id": "landmark-ancient",
+            "bytes": 23994524,
+            "runtimeSha256": "f3293f2f759189574d7e08c49af2017c0f0a67ad68789b2e810b088e632941ab",
+            "sourceSha256": "82de57acc20e1d68f63a878e23e9f8f7a023f1520e101584d5f362ad565c9bff",
+            "colliders": 501
+          },
+          {
+            "id": "landmark-anime",
+            "bytes": 24090720,
+            "runtimeSha256": "4ea9daaecad02db764b9318daa6e9d3d6e7fade835caee8adf35cfde941c1015",
+            "sourceSha256": "620756760b438e79ed5590f16ab46d25ebaab799cedc2b6979414bda16711caa",
+            "colliders": 1169
+          }
+        ],
+        "destinations": [
+          "arrival",
+          "wardrobe",
+          "landmark:lake",
+          "landmark:sky",
+          "landmark:ocean",
+          "landmark:underground",
+          "landmark:forest",
+          "landmark:academy",
+          "landmark:ancient",
+          "landmark:anime"
+        ],
+        "newVisibleNPCs": 9,
+        "customizationReady": false
+      }
+    },
+    {
+      "name": "New real join outside gate and actual WSS inward walks",
+      "pass": true,
+      "evidence": {
+        "newJoin": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 68
+        },
+        "forgedJoinCoordinatesIgnored": true,
+        "walks": [
+          {
+            "phase": "day",
+            "authorityTicks": 156,
+            "secondsPerTick": 0.25,
+            "position": {
+              "x": 0,
+              "y": 4.059999942779541,
+              "z": -80
+            },
+            "minY": 4.014999866485596,
+            "maxY": 4.059999942779542
+          },
+          {
+            "phase": "night",
+            "authorityTicks": 156,
+            "secondsPerTick": 0.25,
+            "position": {
+              "x": 0,
+              "y": 4.059999942779541,
+              "z": -80
+            },
+            "minY": 4.014999866485596,
+            "maxY": 4.059999942779542
+          }
+        ],
+        "clock": "Injected monotonic epoch clock; actual WebSocket inputs, <=50ms authority substeps. Not a real-time browser/FPS measurement."
+      }
+    },
+    {
+      "name": "Authored gate and wardrobe real doorway paths",
+      "pass": true,
+      "evidence": [
+        {
+          "id": "grand-gate-main-passage",
+          "phase": "day",
+          "steps": 358,
+          "end": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": 0
+          }
+        },
+        {
+          "id": "wardrobe-public-door",
+          "phase": "day",
+          "steps": 58,
+          "end": {
+            "x": -39,
+            "y": 4.025000095367432,
+            "z": 31
+          }
+        },
+        {
+          "id": "grand-gate-main-passage",
+          "phase": "night",
+          "steps": 358,
+          "end": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": 0
+          }
+        },
+        {
+          "id": "wardrobe-public-door",
+          "phase": "night",
+          "steps": 58,
+          "end": {
+            "x": -39,
+            "y": 4.025000095367432,
+            "z": 31
+          }
+        }
+      ]
+    },
+    {
+      "name": "Ten destinations, both phases and normal/giant landing bodies",
+      "pass": true,
+      "evidence": {
+        "cases": [
+          {
+            "destination": "arrival",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": 0,
+              "y": 4.014999866485596,
+              "z": 68
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "wardrobe",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": -36,
+              "y": 4.014999866485596,
+              "z": 41.8
+            },
+            "yaw": 1.03
+          },
+          {
+            "destination": "landmark:lake",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": -48,
+              "y": 4,
+              "z": -215
+            },
+            "yaw": -0.72
+          },
+          {
+            "destination": "landmark:sky",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": 30,
+              "y": 100,
+              "z": -790
+            },
+            "yaw": 1.3909428270024184
+          },
+          {
+            "destination": "landmark:ocean",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": 350,
+              "y": -38,
+              "z": -90
+            },
+            "yaw": -2.896613990462929
+          },
+          {
+            "destination": "landmark:underground",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": -370,
+              "y": -49.96500015258789,
+              "z": -543
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:forest",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": -455,
+              "y": 4.034999847412109,
+              "z": -337
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:academy",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": -232,
+              "y": 6.259999752044678,
+              "z": -739
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:ancient",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": 397,
+              "y": 6.059999942779541,
+              "z": -392
+            },
+            "yaw": -1.5707963267948966
+          },
+          {
+            "destination": "landmark:anime",
+            "phase": "day",
+            "giant": false,
+            "position": {
+              "x": 380,
+              "y": 4.034999847412109,
+              "z": -712
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "arrival",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": 0,
+              "y": 4.014999866485596,
+              "z": 68
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "wardrobe",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": -36,
+              "y": 4.014999866485596,
+              "z": 41.8
+            },
+            "yaw": 1.03
+          },
+          {
+            "destination": "landmark:lake",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": -48,
+              "y": 4,
+              "z": -215
+            },
+            "yaw": -0.72
+          },
+          {
+            "destination": "landmark:sky",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": 30,
+              "y": 100,
+              "z": -790
+            },
+            "yaw": 1.3909428270024184
+          },
+          {
+            "destination": "landmark:ocean",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": 350,
+              "y": -38,
+              "z": -90
+            },
+            "yaw": -2.896613990462929
+          },
+          {
+            "destination": "landmark:underground",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": -370,
+              "y": -49.96500015258789,
+              "z": -543
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:forest",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": -455,
+              "y": 4.034999847412109,
+              "z": -337
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:academy",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": -232,
+              "y": 6.259999752044678,
+              "z": -739
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:ancient",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": 397,
+              "y": 6.059999942779541,
+              "z": -392
+            },
+            "yaw": -1.5707963267948966
+          },
+          {
+            "destination": "landmark:anime",
+            "phase": "day",
+            "giant": true,
+            "position": {
+              "x": 380,
+              "y": 4.034999847412109,
+              "z": -712
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "arrival",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": 0,
+              "y": 4.014999866485596,
+              "z": 68
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "wardrobe",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": -36,
+              "y": 4.014999866485596,
+              "z": 41.8
+            },
+            "yaw": 1.03
+          },
+          {
+            "destination": "landmark:lake",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": -48,
+              "y": 4,
+              "z": -215
+            },
+            "yaw": -0.72
+          },
+          {
+            "destination": "landmark:sky",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": 30,
+              "y": 100,
+              "z": -790
+            },
+            "yaw": 1.3909428270024184
+          },
+          {
+            "destination": "landmark:ocean",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": 350,
+              "y": -38,
+              "z": -90
+            },
+            "yaw": -2.896613990462929
+          },
+          {
+            "destination": "landmark:underground",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": -370,
+              "y": -49.96500015258789,
+              "z": -543
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:forest",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": -455,
+              "y": 4.034999847412109,
+              "z": -337
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:academy",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": -232,
+              "y": 6.259999752044678,
+              "z": -739
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:ancient",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": 397,
+              "y": 6.059999942779541,
+              "z": -392
+            },
+            "yaw": -1.5707963267948966
+          },
+          {
+            "destination": "landmark:anime",
+            "phase": "night",
+            "giant": false,
+            "position": {
+              "x": 380,
+              "y": 4.034999847412109,
+              "z": -712
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "arrival",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": 0,
+              "y": 4.014999866485596,
+              "z": 68
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "wardrobe",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": -36,
+              "y": 4.014999866485596,
+              "z": 41.8
+            },
+            "yaw": 1.03
+          },
+          {
+            "destination": "landmark:lake",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": -48,
+              "y": 4,
+              "z": -215
+            },
+            "yaw": -0.72
+          },
+          {
+            "destination": "landmark:sky",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": 30,
+              "y": 100,
+              "z": -790
+            },
+            "yaw": 1.3909428270024184
+          },
+          {
+            "destination": "landmark:ocean",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": 350,
+              "y": -38,
+              "z": -90
+            },
+            "yaw": -2.896613990462929
+          },
+          {
+            "destination": "landmark:underground",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": -370,
+              "y": -49.96500015258789,
+              "z": -543
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:forest",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": -455,
+              "y": 4.034999847412109,
+              "z": -337
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:academy",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": -232,
+              "y": 6.259999752044678,
+              "z": -739
+            },
+            "yaw": 0
+          },
+          {
+            "destination": "landmark:ancient",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": 397,
+              "y": 6.059999942779541,
+              "z": -392
+            },
+            "yaw": -1.5707963267948966
+          },
+          {
+            "destination": "landmark:anime",
+            "phase": "night",
+            "giant": true,
+            "position": {
+              "x": 380,
+              "y": 4.034999847412109,
+              "z": -712
+            },
+            "yaw": 0
+          }
+        ],
+        "fixtures": "The private authority fixture selects normal or active giant state to test both landing dimensions, including a giant carried into daytime. Client messages never grant giant state or coordinates."
+      }
+    },
+    {
+      "name": "Invalid destinations and forged coordinates/yaw rejected",
+      "pass": true,
+      "evidence": {
+        "rejected": [
+          "__proto__",
+          "landmark:__proto__",
+          "arrival:arbitrary",
+          "ride:__proto__",
+          {
+            "id": "arrival",
+            "position": [
+              999,
+              999,
+              999
+            ]
+          }
+        ],
+        "positionUnchanged": true
+      }
+    },
+    {
+      "name": "Nine new NPCs, real distance gates and original task targets",
+      "pass": true,
+      "evidence": {
+        "visibleNewNPCs": 9,
+        "landmarkGuides": [
+          {
+            "region": "sky",
+            "newGuide": "landmark-host:sky",
+            "originalHost": "sky-host",
+            "originalCore": "sky-core",
+            "originalCorePosition": {
+              "x": 100,
+              "y": 100,
+              "z": -832
+            },
+            "stage": 0,
+            "forgedCompletionRejected": true
+          },
+          {
+            "region": "ocean",
+            "newGuide": "landmark-host:ocean",
+            "originalHost": "ocean-host",
+            "originalCore": "ocean-core",
+            "originalCorePosition": {
+              "x": 350,
+              "y": -38,
+              "z": -101
+            },
+            "stage": 0,
+            "forgedCompletionRejected": true
+          },
+          {
+            "region": "underground",
+            "newGuide": "landmark-host:underground",
+            "originalHost": "underground-host",
+            "originalCore": "underground-core",
+            "originalCorePosition": {
+              "x": -235,
+              "y": -50.03142480754482,
+              "z": -600
+            },
+            "stage": 0,
+            "forgedCompletionRejected": true
+          },
+          {
+            "region": "forest",
+            "newGuide": "landmark-host:forest",
+            "originalHost": "forest-host",
+            "originalCore": "forest-core",
+            "originalCorePosition": {
+              "x": -304,
+              "y": 7.75325870513916,
+              "z": -358
+            },
+            "stage": 0,
+            "forgedCompletionRejected": true
+          },
+          {
+            "region": "academy",
+            "newGuide": "landmark-host:academy",
+            "originalHost": "academy-host",
+            "originalCore": "academy-core",
+            "originalCorePosition": {
+              "x": -130,
+              "y": 10.045000076293945,
+              "z": -689
+            },
+            "stage": 0,
+            "forgedCompletionRejected": true
+          },
+          {
+            "region": "ancient",
+            "newGuide": "landmark-host:ancient",
+            "originalHost": "ancient-host",
+            "originalCore": "ancient-core",
+            "originalCorePosition": {
+              "x": 316,
+              "y": 4,
+              "z": -358
+            },
+            "stage": 0,
+            "forgedCompletionRejected": true
+          },
+          {
+            "region": "anime",
+            "newGuide": "landmark-host:anime",
+            "originalHost": "anime-host",
+            "originalCore": "anime-core",
+            "originalCorePosition": {
+              "x": 206,
+              "y": 4,
+              "z": -652
+            },
+            "stage": 0,
+            "forgedCompletionRejected": true
+          }
+        ],
+        "wardrobeCustomButtonsInvented": false,
+        "originalInteriorRecallPreserved": true
+      }
+    },
+    {
+      "name": "Actual original mechanism completion returned to new landmark guide",
+      "pass": true,
+      "evidence": {
+        "region": "forest",
+        "contacts": [
+          {
+            "symbol": "root",
+            "stage": 1,
+            "effectAt": 1790000313.5000012
+          },
+          {
+            "symbol": "moon",
+            "stage": 2,
+            "effectAt": 1790000314.4500012
+          },
+          {
+            "symbol": "owl",
+            "stage": 3,
+            "effectAt": 1790000315.4000013
+          }
+        ],
+        "returnedAtNewLandmarkGuide": true,
+        "method": "Real original mechanism contact actions and effect phases. No direct stage/total/completed mutation; authority positions and monotonic time are explicit test fixtures, not a claim of browser play."
+      }
+    },
+    {
+      "name": "Conditional ETag 304 avoids architecture downloads and keeps sources private",
+      "pass": true,
+      "evidence": {
+        "requests": [
+          {
+            "url": "/src/world-v1/client.js",
+            "requestedEncoding": "identity",
+            "actualEncoding": "identity",
+            "etag": "W/\"a311-1a1d669a6b8\"",
+            "headLength": 41745,
+            "conditionalStatus": 304,
+            "downloadedModelBytes": 0
+          },
+          {
+            "url": "/src/world-v1/client.js",
+            "requestedEncoding": "gzip",
+            "actualEncoding": "identity",
+            "etag": "W/\"a311-1a1d669a6b8\"",
+            "headLength": 41745,
+            "conditionalStatus": 304,
+            "downloadedModelBytes": 0
+          },
+          {
+            "url": "/assets/world-v1/arrival-landmarks.glb",
+            "requestedEncoding": "identity",
+            "actualEncoding": "identity",
+            "etag": "W/\"3b3932c-1a1d64841f2\"",
+            "headLength": 62100268,
+            "conditionalStatus": 304,
+            "downloadedModelBytes": 0
+          },
+          {
+            "url": "/assets/world-v1/arrival-landmarks.glb",
+            "requestedEncoding": "gzip",
+            "actualEncoding": "gzip",
+            "etag": "W/\"3b3932c-1a1d64841f2\"",
+            "headLength": 33066978,
+            "conditionalStatus": 304,
+            "downloadedModelBytes": 0
+          }
+        ],
+        "productionSources404": 8
+      }
+    }
+  ],
+  "passed": 8,
+  "failed": 0,
+  "status": "passed"
+}

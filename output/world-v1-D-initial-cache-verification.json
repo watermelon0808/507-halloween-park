@@ -1,0 +1,1125 @@
+{
+  "checkedAt": "2026-11-13T20:05:57.002Z",
+  "passed": false,
+  "origin": "https://navy-experimental-fuji-drinking.trycloudflare.com",
+  "game": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=CLASS507",
+  "qaRoom": "PUBLIC_PERF_mwfeppgx",
+  "scope": "Public HTTPS/API/HEAD/conditional GET and two real WSS clients from this computer. Host night/parade controls affect only this dedicated QA room. No GPU, server restart or classroom-room changes.",
+  "localAccessSHA256": "44fbfee8989e0ccd3435476aa0da525c8f0b0d3c19505e5482b56dbc0008b153",
+  "localManifestSHA256": "ea3ddbbf42b14f4877f00ba2ad1dbba400aadc0eb903870fc5f8c5579f531c1f",
+  "checks": [
+    {
+      "id": "local-D-manifest-prerequisites",
+      "passed": true,
+      "scope": "Do not compare a live build with a partial local D manifest."
+    },
+    {
+      "id": "public-http",
+      "url": "/public/world-v1.html",
+      "status": 200,
+      "responseBodyBytes": 5860,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/api/world",
+      "status": 200,
+      "responseBodyBytes": 29506255,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/world-v1/preview/access.json",
+      "status": 200,
+      "responseBodyBytes": 154,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/world-v1/preview/join.png",
+      "status": 200,
+      "responseBodyBytes": 5642,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/user-photo/source-figure.glb",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/user-photo/source-sofa.glb",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/common/coaster-motion-r2/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/arrival-landmarks/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/regional-landmarks-wild/sky/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/regional-landmarks-civic/ocean/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/regional-landmarks-wild/underground/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/regional-landmarks-wild/forest/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/regional-landmarks-civic/academy/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/regional-landmarks-civic/ancient/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/regional-landmarks-wild/anime/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/spirits-v1/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "published-D-architecture-parade-and-compact-countdown-markup",
+      "passed": true
+    },
+    {
+      "id": "html-invite-and-safe-ride-exit-controls",
+      "passed": true,
+      "ids": [
+        "invite-button",
+        "ride-exit"
+      ]
+    },
+    {
+      "id": "published-access-matches-current-origin",
+      "passed": true
+    },
+    {
+      "id": "published-qr-png-matches-local",
+      "passed": true,
+      "sha256": "650704927366f4d1dc126590318992d03803d8ba49c9913d48fd691322f70d6e",
+      "bytes": 5642
+    },
+    {
+      "id": "published-shift-flight-dive-limits",
+      "passed": true,
+      "limits": {
+        "roomCapacity": 20,
+        "tickRate": 20,
+        "radius": 0.35,
+        "bodyHeight": 1.8,
+        "walkSpeed": 3.8,
+        "sprintSpeed": 8,
+        "flySpeed": 10.4,
+        "flySprintSpeed": 20,
+        "flyLiftSpeed": 6.4,
+        "flySprintLiftSpeed": 12,
+        "swimSpeed": 2.6,
+        "swimSprintSpeed": 5.6,
+        "swimLiftSpeed": 1.9,
+        "swimSprintLiftSpeed": 4,
+        "inputTimeout": 0.35
+      }
+    },
+    {
+      "id": "published-31-asset-manifest-matches-local",
+      "passed": true,
+      "assetCount": 31,
+      "manifestSHA256": "6b87f5f4a429b0e2a56dbdc060da964c083430dddbc5aad12209488bac2154c2",
+      "interpretation": "Remote API manifest declaration, not downloaded GLB byte verification."
+    },
+    {
+      "id": "published-eight-architecture-components-and-ten-destinations",
+      "passed": true,
+      "components": [
+        "arrival-landmarks",
+        "landmark-sky",
+        "landmark-ocean",
+        "landmark-underground",
+        "landmark-forest",
+        "landmark-academy",
+        "landmark-ancient",
+        "landmark-anime"
+      ],
+      "destinations": [
+        "arrival",
+        "wardrobe",
+        "landmark:lake",
+        "landmark:sky",
+        "landmark:ocean",
+        "landmark:underground",
+        "landmark:forest",
+        "landmark:academy",
+        "landmark:ancient",
+        "landmark:anime"
+      ],
+      "landmarks": [
+        "landmark:sky",
+        "landmark:ocean",
+        "landmark:underground",
+        "landmark:forest",
+        "landmark:academy",
+        "landmark:ancient",
+        "landmark:anime"
+      ],
+      "arrivalSpawn": [
+        0,
+        4.014999866485596,
+        68
+      ]
+    },
+    {
+      "id": "published-eight-authored-spirit-templates",
+      "passed": true,
+      "types": [
+        "veil",
+        "lantern-warden",
+        "paper-mask",
+        "antler",
+        "tide",
+        "ash",
+        "bell",
+        "wisp"
+      ],
+      "declaredRuntimeSHA256": "ecac02fc28cce1f275b5450d7761bce4311659ce1de5e095bb77b2bd5442a8b0",
+      "interpretation": "Actual API layout metadata, not a rendered visual or downloaded mesh body."
+    },
+    {
+      "id": "published-component-source-and-runtime-hashes-match-local",
+      "passed": true,
+      "components": [
+        {
+          "id": "arrival-landmarks",
+          "sourceSha256": "73ec102fb9ed57adb6141689230a5e5dc74e38bd6958439737fd5335de144d47",
+          "runtimeSha256": "a86d94f83d362a67ae2e851c997112a4d66f779432e1eeaf7e3551902f7b6b1a"
+        },
+        {
+          "id": "landmark-sky",
+          "sourceSha256": "92d86ae84fe0f821f6edfd4a63137890fe9e569e338e62923556e121374a921a",
+          "runtimeSha256": "25f05964d4b76deb7ae4a87b3ba514f27a505a5ab228474990c6d5008746831b"
+        },
+        {
+          "id": "landmark-ocean",
+          "sourceSha256": "bcce7c28aa84cf91ab85865fea46292aa85f59f2944324b7dea0eef628a36cfe",
+          "runtimeSha256": "b06217c94471d7e25347266a321264f594826f4f46f9b86113e9c26ad4374626"
+        },
+        {
+          "id": "landmark-underground",
+          "sourceSha256": "787fa600a84f54e3486aff706bf2c96a6bc31996824c5e4ea97c653b54e67739",
+          "runtimeSha256": "ad963b92945eacf5582d53a736cc7eb09959b5525e2232b7552f1e6fadbcf0ba"
+        },
+        {
+          "id": "landmark-forest",
+          "sourceSha256": "9c33c52bd877726f69ea57c6320711380a106788593d572e60179609dae40a0e",
+          "runtimeSha256": "bf5d1b9469ad6934b923abbd7c3d484b3e498063aff16f48d7c70d9c48f3e0df"
+        },
+        {
+          "id": "landmark-academy",
+          "sourceSha256": "b02ddbb82bca3da7faed361aaba549c4f2374c259a28b07904251f01f034e112",
+          "runtimeSha256": "76dc47b1112463bcbbdab08b9b022ee7b2fc7de863641002a91f454e7c62eca4"
+        },
+        {
+          "id": "landmark-ancient",
+          "sourceSha256": "82de57acc20e1d68f63a878e23e9f8f7a023f1520e101584d5f362ad565c9bff",
+          "runtimeSha256": "f3293f2f759189574d7e08c49af2017c0f0a67ad68789b2e810b088e632941ab"
+        },
+        {
+          "id": "landmark-anime",
+          "sourceSha256": "620756760b438e79ed5590f16ab46d25ebaab799cedc2b6979414bda16711caa",
+          "runtimeSha256": "4ea9daaecad02db764b9318daa6e9d3d6e7fade835caee8adf35cfde941c1015"
+        }
+      ]
+    },
+    {
+      "id": "published-nine-new-guides-retain-seven-original-core-targets",
+      "passed": true,
+      "newGuideIds": [
+        "park-arrival-host",
+        "park-wardrobe-host",
+        "landmark-host:sky",
+        "landmark-host:ocean",
+        "landmark-host:underground",
+        "landmark-host:forest",
+        "landmark-host:academy",
+        "landmark-host:ancient",
+        "landmark-host:anime"
+      ],
+      "originalCoreIds": [
+        "sky-core",
+        "ocean-core",
+        "underground-core",
+        "forest-core",
+        "academy-core",
+        "ancient-core",
+        "anime-core"
+      ]
+    },
+    {
+      "id": "published-all-ten-destinations-have-day-night-normal-giant-clearance",
+      "passed": true,
+      "cases": [
+        {
+          "destination": "arrival",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": 0,
+            "y": 4.014999866485596,
+            "z": 68
+          },
+          "passed": true
+        },
+        {
+          "destination": "wardrobe",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": -36,
+            "y": 4.014999866485596,
+            "z": 41.8
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:lake",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": -48,
+            "y": 4,
+            "z": -215
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:sky",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": 30,
+            "y": 100,
+            "z": -790
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:ocean",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": 350,
+            "y": -38,
+            "z": -90
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:underground",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": -370,
+            "y": -49.96500015258789,
+            "z": -543
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:forest",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": -455,
+            "y": 4.034999847412109,
+            "z": -337
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:academy",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": -232,
+            "y": 6.259999752044678,
+            "z": -739
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:ancient",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": 397,
+            "y": 6.059999942779541,
+            "z": -392
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:anime",
+          "phase": "day",
+          "giant": false,
+          "landing": {
+            "x": 380,
+            "y": 4.034999847412109,
+            "z": -712
+          },
+          "passed": true
+        },
+        {
+          "destination": "arrival",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": 0,
+            "y": 4.014999866485596,
+            "z": 68
+          },
+          "passed": true
+        },
+        {
+          "destination": "wardrobe",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": -36,
+            "y": 4.014999866485596,
+            "z": 41.8
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:lake",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": -48,
+            "y": 4,
+            "z": -215
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:sky",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": 30,
+            "y": 100,
+            "z": -790
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:ocean",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": 350,
+            "y": -38,
+            "z": -90
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:underground",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": -370,
+            "y": -49.96500015258789,
+            "z": -543
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:forest",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": -455,
+            "y": 4.034999847412109,
+            "z": -337
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:academy",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": -232,
+            "y": 6.259999752044678,
+            "z": -739
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:ancient",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": 397,
+            "y": 6.059999942779541,
+            "z": -392
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:anime",
+          "phase": "day",
+          "giant": true,
+          "landing": {
+            "x": 380,
+            "y": 4.034999847412109,
+            "z": -712
+          },
+          "passed": true
+        },
+        {
+          "destination": "arrival",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": 0,
+            "y": 4.014999866485596,
+            "z": 68
+          },
+          "passed": true
+        },
+        {
+          "destination": "wardrobe",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": -36,
+            "y": 4.014999866485596,
+            "z": 41.8
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:lake",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": -48,
+            "y": 4,
+            "z": -215
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:sky",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": 30,
+            "y": 100,
+            "z": -790
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:ocean",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": 350,
+            "y": -38,
+            "z": -90
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:underground",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": -370,
+            "y": -49.96500015258789,
+            "z": -543
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:forest",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": -455,
+            "y": 4.034999847412109,
+            "z": -337
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:academy",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": -232,
+            "y": 6.259999752044678,
+            "z": -739
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:ancient",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": 397,
+            "y": 6.059999942779541,
+            "z": -392
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:anime",
+          "phase": "night",
+          "giant": false,
+          "landing": {
+            "x": 380,
+            "y": 4.034999847412109,
+            "z": -712
+          },
+          "passed": true
+        },
+        {
+          "destination": "arrival",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": 0,
+            "y": 4.014999866485596,
+            "z": 68
+          },
+          "passed": true
+        },
+        {
+          "destination": "wardrobe",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": -36,
+            "y": 4.014999866485596,
+            "z": 41.8
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:lake",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": -48,
+            "y": 4,
+            "z": -215
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:sky",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": 30,
+            "y": 100,
+            "z": -790
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:ocean",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": 350,
+            "y": -38,
+            "z": -90
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:underground",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": -370,
+            "y": -49.96500015258789,
+            "z": -543
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:forest",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": -455,
+            "y": 4.034999847412109,
+            "z": -337
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:academy",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": -232,
+            "y": 6.259999752044678,
+            "z": -739
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:ancient",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": 397,
+            "y": 6.059999942779541,
+            "z": -392
+          },
+          "passed": true
+        },
+        {
+          "destination": "landmark:anime",
+          "phase": "night",
+          "giant": true,
+          "landing": {
+            "x": 380,
+            "y": 4.034999847412109,
+            "z": -712
+          },
+          "passed": true
+        }
+      ],
+      "scope": "Shared solver against actually downloaded API metadata; not public teleports or playthrough claims."
+    },
+    {
+      "id": "published-original-photo-models-and-arrival",
+      "passed": true,
+      "ids": [
+        "user-photo-sofa",
+        "user-photo-figure"
+      ],
+      "arrival": [
+        -25,
+        4,
+        -212
+      ],
+      "sourceHashes": {
+        "figure": "f402111dafe02ce557439d4e2f8e0f25ee95410ea6763240a4eabff919d9b15b",
+        "sofa": "4872bf20e421f4f03bc663ddaa8f2236dd8c0434bcd767983d218ba61993e3c8"
+      }
+    },
+    {
+      "id": "published-photo-arrival-has-clear-day-night-support",
+      "passed": true,
+      "phases": [
+        {
+          "phase": "day",
+          "floorY": 4,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "phase": "night",
+          "floorY": 4,
+          "blocked": false,
+          "passed": true
+        }
+      ],
+      "scope": "Shared collision solver against the actual downloaded API collision metadata."
+    },
+    {
+      "id": "published-coaster-1081-sample-seats-and-repaired-hash",
+      "passed": true,
+      "durationSeconds": 90,
+      "seats": 8,
+      "samplesPerSeat": [
+        1081,
+        1081,
+        1081,
+        1081,
+        1081,
+        1081,
+        1081,
+        1081
+      ],
+      "seatTableSHA256": "1261469f89cdaff9dbbced646ef1ecd84078f7a7809e5dcf9545ac23be6adf8a",
+      "declaredRuntimeSHA256": "fd416684b4a4ecd74628c0676659a8d86bafc13d86236382f6167dc1dcabb237"
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "user-photo-figure",
+      "url": "/assets/world-v1/user-photo-figure.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 36071724,
+      "localSHA256": "f402111dafe02ce557439d4e2f8e0f25ee95410ea6763240a4eabff919d9b15b",
+      "localBytes": 63839232,
+      "localGzipBytes": 36071724,
+      "localGzipSHA256": "68880bded77966d6caee46fc052d8b2c25d2670aee0e289ed0a7b3c30dd66684",
+      "declaredRuntimeSHA256": "f402111dafe02ce557439d4e2f8e0f25ee95410ea6763240a4eabff919d9b15b",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"3ce1c00-1a1d5760b68\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "user-photo-sofa",
+      "url": "/assets/world-v1/user-photo-sofa.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 35922450,
+      "localSHA256": "4872bf20e421f4f03bc663ddaa8f2236dd8c0434bcd767983d218ba61993e3c8",
+      "localBytes": 64119840,
+      "localGzipBytes": 35922450,
+      "localGzipSHA256": "5fe15150e06c5578e5eca608d621c1eee3341d318a2f5a20559be618c04ead8b",
+      "declaredRuntimeSHA256": "4872bf20e421f4f03bc663ddaa8f2236dd8c0434bcd767983d218ba61993e3c8",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"3d26420-1a1d575d0a9\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "ride-coaster",
+      "url": "/assets/world-v1/rides/coaster.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 6336211,
+      "localSHA256": "fd416684b4a4ecd74628c0676659a8d86bafc13d86236382f6167dc1dcabb237",
+      "localBytes": 7950796,
+      "localGzipBytes": 6336211,
+      "localGzipSHA256": "5881e2d6783bded986879efe4b49ea01223331df936c195429093808c0c1fece",
+      "declaredRuntimeSHA256": "fd416684b4a4ecd74628c0676659a8d86bafc13d86236382f6167dc1dcabb237",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"7951cc-1a1d59da4a5\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "spirits",
+      "url": "/assets/world-v1/spirits.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 755853,
+      "localSHA256": "ecac02fc28cce1f275b5450d7761bce4311659ce1de5e095bb77b2bd5442a8b0",
+      "localBytes": 945788,
+      "localGzipBytes": 755853,
+      "localGzipSHA256": "6a080835411f64d0eba5428cebde9293cd7cef69bc5d16ee006b7579da834771",
+      "declaredRuntimeSHA256": "ecac02fc28cce1f275b5450d7761bce4311659ce1de5e095bb77b2bd5442a8b0",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"e6e7c-1a1d6719abf\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "arrival-landmarks",
+      "url": "/assets/world-v1/arrival-landmarks.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 33066978,
+      "localSHA256": "a86d94f83d362a67ae2e851c997112a4d66f779432e1eeaf7e3551902f7b6b1a",
+      "localBytes": 62100268,
+      "localGzipBytes": 33066978,
+      "localGzipSHA256": "d63e52b9448efed33c91936eaba58b3761a33df517945d2f05426061fb46d93c",
+      "declaredRuntimeSHA256": "a86d94f83d362a67ae2e851c997112a4d66f779432e1eeaf7e3551902f7b6b1a",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"3b3932c-1a1d64841f3\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "landmark-sky",
+      "url": "/assets/world-v1/landmark-sky.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 17834541,
+      "localSHA256": "25f05964d4b76deb7ae4a87b3ba514f27a505a5ab228474990c6d5008746831b",
+      "localBytes": 20051588,
+      "localGzipBytes": 17834541,
+      "localGzipSHA256": "8e9d3967dc743a88e37f1399081287d4bcdada6740e90e7b4f7ad5341d018063",
+      "declaredRuntimeSHA256": "25f05964d4b76deb7ae4a87b3ba514f27a505a5ab228474990c6d5008746831b",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"131f684-1a1d64ec1ec\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "landmark-ocean",
+      "url": "/assets/world-v1/landmark-ocean.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 11528943,
+      "localSHA256": "b06217c94471d7e25347266a321264f594826f4f46f9b86113e9c26ad4374626",
+      "localBytes": 14286136,
+      "localGzipBytes": 11528943,
+      "localGzipSHA256": "bbfcce0d2780c5563f95d90f5a59955e38ae6985bb12ce609fed4f0e1cb69240",
+      "declaredRuntimeSHA256": "b06217c94471d7e25347266a321264f594826f4f46f9b86113e9c26ad4374626",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"d9fd38-1a1d6431371\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "landmark-underground",
+      "url": "/assets/world-v1/landmark-underground.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 15641101,
+      "localSHA256": "ad963b92945eacf5582d53a736cc7eb09959b5525e2232b7552f1e6fadbcf0ba",
+      "localBytes": 17676436,
+      "localGzipBytes": 15641101,
+      "localGzipSHA256": "877b5017bfb6cbb2431a9c238bbae9b027ef00cd8d9bed3375f917d0b0688123",
+      "declaredRuntimeSHA256": "ad963b92945eacf5582d53a736cc7eb09959b5525e2232b7552f1e6fadbcf0ba",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"10db894-1a1d64ee556\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "landmark-forest",
+      "url": "/assets/world-v1/landmark-forest.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 17660099,
+      "localSHA256": "bf5d1b9469ad6934b923abbd7c3d484b3e498063aff16f48d7c70d9c48f3e0df",
+      "localBytes": 20592972,
+      "localGzipBytes": 17660099,
+      "localGzipSHA256": "dd70c7ac3086cd1c8239fffbf676be134ce11d998c37dce5d0ff4c8e99cbb430",
+      "declaredRuntimeSHA256": "bf5d1b9469ad6934b923abbd7c3d484b3e498063aff16f48d7c70d9c48f3e0df",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"13a394c-1a1d64ed4f7\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "landmark-academy",
+      "url": "/assets/world-v1/landmark-academy.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 28853476,
+      "localSHA256": "76dc47b1112463bcbbdab08b9b022ee7b2fc7de863641002a91f454e7c62eca4",
+      "localBytes": 62159240,
+      "localGzipBytes": 28853476,
+      "localGzipSHA256": "a742dae9b54e4827d338eb534bd33bc467f8cba035e29e6cd2af1d18fcd6d9e2",
+      "declaredRuntimeSHA256": "76dc47b1112463bcbbdab08b9b022ee7b2fc7de863641002a91f454e7c62eca4",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"3b47988-1a1d6478ebc\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "landmark-ancient",
+      "url": "/assets/world-v1/landmark-ancient.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 16152349,
+      "localSHA256": "f3293f2f759189574d7e08c49af2017c0f0a67ad68789b2e810b088e632941ab",
+      "localBytes": 23994524,
+      "localGzipBytes": 16152349,
+      "localGzipSHA256": "25a7011cab70c2593b5bbc5697c3887c7bdd2f4244a6ff9f7ab841522a14a9e0",
+      "declaredRuntimeSHA256": "f3293f2f759189574d7e08c49af2017c0f0a67ad68789b2e810b088e632941ab",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"16e209c-1a1d647d2b2\""
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "landmark-anime",
+      "url": "/assets/world-v1/landmark-anime.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 16456039,
+      "localSHA256": "4ea9daaecad02db764b9318daa6e9d3d6e7fade835caee8adf35cfde941c1015",
+      "localBytes": 24090720,
+      "localGzipBytes": 16456039,
+      "localGzipSHA256": "715f3ad44d3a74e1d4c8b4a84ff46b8be3ef7396a6db88f809a544ef4e04bd97",
+      "declaredRuntimeSHA256": "4ea9daaecad02db764b9318daa6e9d3d6e7fade835caee8adf35cfde941c1015",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false,
+      "etag": "W/\"16f9860-1a1d64b6fa8\""
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "user-photo-figure",
+      "status": 520,
+      "etag": "W/\"3ce1c00-1a1d5760b68\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "user-photo-sofa",
+      "status": 520,
+      "etag": "W/\"3d26420-1a1d575d0a9\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "ride-coaster",
+      "status": 520,
+      "etag": "W/\"7951cc-1a1d59da4a5\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "spirits",
+      "status": 520,
+      "etag": "W/\"e6e7c-1a1d6719abf\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "arrival-landmarks",
+      "status": 520,
+      "etag": "W/\"3b3932c-1a1d64841f3\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "landmark-sky",
+      "status": 520,
+      "etag": "W/\"131f684-1a1d64ec1ec\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "landmark-ocean",
+      "status": 520,
+      "etag": "W/\"d9fd38-1a1d6431371\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "landmark-underground",
+      "status": 520,
+      "etag": "W/\"10db894-1a1d64ee556\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "landmark-forest",
+      "status": 520,
+      "etag": "W/\"13a394c-1a1d64ed4f7\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "landmark-academy",
+      "status": 520,
+      "etag": "W/\"3b47988-1a1d6478ebc\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "landmark-ancient",
+      "status": 520,
+      "etag": "W/\"16e209c-1a1d647d2b2\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    },
+    {
+      "id": "public-D-model-conditional-304",
+      "assetId": "landmark-anime",
+      "status": 520,
+      "etag": "W/\"16f9860-1a1d64b6fa8\"",
+      "passed": false,
+      "remoteBodyFullyDownloaded": false,
+      "interpretation": "Conditional GET is cancelled immediately if a proxy returns a body; this does not hash or fully download a GLB."
+    }
+  ],
+  "failure": "Error: One or more public model HEAD checks failed\n    at file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-performance-public.mjs:162:46\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+  "limits": [
+    "Remote large GLBs were checked with HEAD only: declared hash plus compressed response headers match local files, but remote GLB bodies were not downloaded or hashed.",
+    "The complete API seat/collision/manifest metadata and the small HTML/access/QR bodies were actually downloaded.",
+    "Two WSS clients ran on one computer through the public tunnel. This is not testing separate physical networks, external classmates, twenty devices, gameplay FPS, or classroom capacity.",
+    "Temporary public access depends on the current computer, server, and tunnel remaining online."
+  ]
+}
