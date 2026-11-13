@@ -1,0 +1,173 @@
+{
+  "checkedAt": "2026-11-13T14:05:05.390Z",
+  "origin": "http://127.0.0.1:8791",
+  "sourceSha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93",
+  "runtimeSha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49",
+  "checks": [
+    {
+      "id": "final-seasonal-catalog",
+      "passed": true,
+      "evidence": {
+        "id": "seasonal",
+        "url": "/assets/world-v1/seasonal.glb",
+        "kind": "seasonal",
+        "bytes": 43933720,
+        "sha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49"
+      }
+    },
+    {
+      "id": "phase-collision-api",
+      "passed": true,
+      "evidence": {
+        "shared": 34940,
+        "day": 117,
+        "night": 89
+      }
+    },
+    {
+      "id": "day-visible-night-hidden",
+      "passed": true,
+      "evidence": {
+        "roots": [
+          {
+            "name": "SEASONAL_SHARED_ROOT",
+            "visible": true
+          },
+          {
+            "name": "SEASONAL_DAY_ROOT",
+            "visible": true
+          },
+          {
+            "name": "SEASONAL_NIGHT_ROOT",
+            "visible": false
+          }
+        ],
+        "atmosphere": {
+          "seasonal": {
+            "animatedNodes": 56,
+            "nightNodes": 1,
+            "visibleNightNodes": 0,
+            "dayNodes": 1,
+            "visibleDayNodes": 1
+          }
+        },
+        "nightBlend": 0.00032170096777813434
+      }
+    },
+    {
+      "id": "body-heading-w",
+      "passed": true,
+      "evidence": {
+        "heading": 0,
+        "cameraYaw": 0
+      }
+    },
+    {
+      "id": "body-heading-s",
+      "passed": true,
+      "evidence": {
+        "heading": -3.1413304711900367,
+        "cameraYaw": 0
+      }
+    },
+    {
+      "id": "body-heading-a",
+      "passed": true,
+      "evidence": {
+        "heading": -4.712241520654867,
+        "cameraYaw": 0
+      }
+    },
+    {
+      "id": "body-heading-d",
+      "passed": true,
+      "evidence": {
+        "heading": -1.571091219812439,
+        "cameraYaw": 0
+      }
+    },
+    {
+      "id": "night-visible-day-hidden",
+      "passed": true,
+      "evidence": {
+        "roots": [
+          {
+            "name": "SEASONAL_SHARED_ROOT",
+            "visible": true
+          },
+          {
+            "name": "SEASONAL_DAY_ROOT",
+            "visible": false
+          },
+          {
+            "name": "SEASONAL_NIGHT_ROOT",
+            "visible": true
+          }
+        ],
+        "atmosphere": {
+          "seasonal": {
+            "animatedNodes": 56,
+            "nightNodes": 1,
+            "visibleNightNodes": 1,
+            "dayNodes": 1,
+            "visibleDayNodes": 0
+          }
+        },
+        "nightBlend": 0.9996882409938804
+      }
+    },
+    {
+      "id": "settled-camera-and-light-count-stable",
+      "passed": true,
+      "evidence": {
+        "cameraDriftMetres": 0,
+        "pointLightSlots": 8,
+        "programs": 53
+      }
+    },
+    {
+      "id": "final-art-walking-no-snapshot-pullback",
+      "passed": true,
+      "evidence": {
+        "maxBackwardMetres": 0,
+        "cameraBodyArmDriftMetres": 8.881784197001252e-16,
+        "coveredMetres": 6.904788342717353,
+        "programs": [
+          53
+        ]
+      }
+    },
+    {
+      "id": "old-packs-not-loaded",
+      "passed": true,
+      "evidence": [
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water",
+        "common",
+        "practicals",
+        "corrections",
+        "ride-carousel",
+        "landscape",
+        "seasonal",
+        "ocean",
+        "forest",
+        "ride-ferris",
+        "ride-coaster"
+      ]
+    },
+    {
+      "id": "no-page-errors",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "passed": true,
+  "errors": [],
+  "scope": "Final seasonal bytes, actual host day/night UI, normal third-person camera and real WASD. No first-frame timing or twenty-device performance claim. GPU authoring render was paused during this final run.",
+  "artifacts": [
+    "output/playwright/world-v1-seasonal/game-day.png",
+    "output/playwright/world-v1-seasonal/game-night.png"
+  ],
+  "browserMode": "Chromium default-headless via pinned Playwright CLI"
+}

@@ -7197,14 +7197,18 @@
     "runtime": "assets/world-v1",
     "entry": "/public/world-v1.html",
     "developmentPort": 8790,
-    "artReview": "/public/world-v1-festival-review.html",
+    "artReview": "/public/world-v1-seasonal-review.html",
     "baseArtReview": "/public/world-v1-review.html",
     "scope": "New continuous terrain, common street, seven authored representative environments, four authored rides, shared timed effects and limited region task loops.",
     "verifiedBrowserReports": [
       "output/world-v1-browser-interaction-verification.json",
       "output/world-v1-rides-browser-verification.json",
       "output/world-v1-controls-browser-verification.json",
-      "output/world-v1-atmosphere-browser-verification.json"
+      "output/world-v1-atmosphere-browser-verification.json",
+      "output/world-v1-seasonal-browser-verification.json",
+      "output/world-v1-seasonal-controls-verification.json",
+      "output/world-v1-seasonal-motion-verification.json",
+      "output/world-v1-seasonal-main-smoke-verification.json"
     ],
     "remaining": [
       "Actual final day/night art review",
@@ -7217,11 +7221,10 @@
     "baseWorldReviewSource": "assets/production/world-v1/master/world-v1-lighting-r4.blend",
     "baseReviewImageCount": 20,
     "currentReviewComponents": [
-      "assets/production/world-v1/festival/editable.blend",
-      "assets/production/world-v1/icons/editable.blend"
+      "assets/production/world-v1/seasonal/editable.blend"
     ],
-    "latestReviewImageCount": 28,
-    "technicalArtChecks": "R4 retained. New dressing and eight icons exported, checked in actual WebGL and rendered separately; user art approval pending.",
+    "latestReviewImageCount": 12,
+    "technicalArtChecks": "Separate shared/day/night Blender dressing now integrated. Final source, GLB roots, original animation pivots, collision layers and local browser controls checked. Twelve actual final-source renders and current game screenshots recorded separately; user art approval pending.",
     "halloweenDressing": {
       "dateLocal": "2026-11-13",
       "stage": "integrated-under-review",
@@ -7237,6 +7240,25 @@
       "formalRelease": false,
       "userArtApproved": false
     },
-    "publicPreview": "https://navy-experimental-fuji-drinking.trycloudflare.com"
+    "publicPreview": "https://navy-experimental-fuji-drinking.trycloudflare.com",
+    "previousArtReview": "/public/world-v1-festival-review.html",
+    "seasonalDressing": {
+      "dateLocal": "2026-11-13",
+      "stage": "integrated-under-review",
+      "source": "assets/production/world-v1/seasonal/editable.blend",
+      "sourceSha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93",
+      "runtime": "assets/world-v1/seasonal.glb",
+      "runtimeSha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49",
+      "replacesRuntime": [
+        "festival",
+        "icons"
+      ],
+      "originalSourcesRetained": true,
+      "nightPumpkinSites": 408,
+      "dayReplacementSites": 449,
+      "scopeDocument": "docs/1.0昼夜布景与移动稳定修正.md",
+      "formalRelease": false,
+      "userArtApproved": false
+    }
   }
 }

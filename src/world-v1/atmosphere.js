@@ -16,33 +16,47 @@ export function createAuthoredAtmosphere(root,layout,{reducedMotion=false}={}){
   return {def,target,position:target.position.clone(),quaternion:target.quaternion.clone(),
    wings:(def.wingNodes||[]).map(wing=>{const target=node(wing.node);return {def:wing,target,quaternion:target.quaternion.clone()};})};
  });
- const nightRoots=[...new Set([...(layout.nightNodes||[]),...entries.filter(e=>e.def.nightOnly).map(e=>e.def.node)])].map(node);
- const materials=new Map(),clones=new Map();
- for(const target of nightRoots)target.traverse(n=>{
-  if(!n.isMesh)return;
-  n.castShadow=false;n.receiveShadow=false;
-  const mapped=[n.material].flat().map(m=>{
-   if(materials.has(m))return m;
-   if(clones.has(m))return clones.get(m);
-   const clone=m.clone();clone.transparent=true;clone.depthWrite=false;
-   clones.set(m,clone);materials.set(clone,{opacity:m.opacity,emissive:m.emissiveIntensity??1});return clone;
+ const inside=(target,ancestor)=>{for(let n=target;n;n=n.parent)if(n===ancestor)return true;return false;};
+ const rootsFor=(names,extra)=>{
+  const roots=[...new Set([...names,...extra])].map(node);
+  return roots.filter(target=>!roots.some(parent=>parent!==target&&inside(target,parent)));
+ };
+ const dayRoots=rootsFor(layout.dayNodes||[],entries.filter(e=>e.def.dayOnly).map(e=>e.def.node));
+ const nightRoots=rootsFor(layout.nightNodes||[],entries.filter(e=>e.def.nightOnly).map(e=>e.def.node));
+ const materialStates=new Map();
+ for(const [mode,roots]of [['day',dayRoots],['night',nightRoots]]){
+  const clones=new Map();
+  for(const target of roots)target.traverse(n=>{
+   if(!n.isMesh)return;
+   const mapped=[n.material].flat().map(m=>{
+    if(clones.has(m))return clones.get(m);
+    const clone=m.clone();
+    // Opaque props keep depth writes and a stable shader. Alpha hashing is only
+    // visible during the short transition; settled props are fully opaque.
+    if(!m.transparent&&!(m.transmission>0)){clone.transparent=false;clone.alphaHash=true;}
+    else{clone.transparent=true;clone.depthWrite=false;}
+    clones.set(m,clone);materialStates.set(clone,{mode,opacity:m.opacity,emissive:m.emissiveIntensity??1});return clone;
+   });
+   n.material=Array.isArray(n.material)?mapped:mapped[0];
   });
-  n.material=Array.isArray(n.material)?mapped:mapped[0];
- });
+ }
+ for(const e of entries)if(['ghost','bat'].includes(e.def.type))e.target.traverse(n=>{if(n.isMesh){n.castShadow=false;n.receiveShadow=false;}});
  const turn=new THREE.Quaternion(),point=new THREE.Vector3();
- let visibleNightNodes=0,lastTime=0,reducedAt=0;
+ let visibleNightNodes=0,visibleDayNodes=0,lastTime=0,reducedAt=0;
  function update(time,nightBlend,cameraPosition){
   if(!Number.isFinite(time))return;
   lastTime=time;
-  const blend=THREE.MathUtils.clamp(nightBlend,0,1);
-  for(const [m,base]of materials){m.opacity=base.opacity*blend;if(m.emissive)m.emissiveIntensity=base.emissive*(.15+2.1*blend);}
+  const raw=THREE.MathUtils.clamp(nightBlend,0,1),blend=raw<.001?0:raw>.999?1:raw;
+  for(const [m,base]of materialStates){m.opacity=base.opacity*(base.mode==='day'?1-blend:blend);if(m.emissive)m.emissiveIntensity=base.emissive*(.15+1.95*blend);}
   visibleNightNodes=0;
-  for(const target of nightRoots){
-   const nearby=!cameraPosition||target.getWorldPosition(point).distanceToSquared(cameraPosition)<400*400;
-   target.visible=blend>.002&&nearby;if(target.visible)visibleNightNodes++;
-  }
+  visibleDayNodes=0;
+  for(const target of dayRoots){target.visible=blend<.999;if(target.visible)visibleDayNodes++;}
+  // Whole-world mode containers live at the origin. Do not distance-cull them:
+  // that would hide every far-region decoration. Only individual actors cull.
+  for(const target of nightRoots){target.visible=blend>.001;if(target.visible)visibleNightNodes++;}
   for(const {def,target,position,quaternion,wings}of entries){
-   if(def.nightOnly&&!target.visible)continue;
+   if(def.nightOnly||def.dayOnly){const nearby=!cameraPosition||target.getWorldPosition(point).distanceToSquared(cameraPosition)<400*400;target.visible=nearby&&(def.nightOnly?blend>.001:blend<.999);}
+   if((def.nightOnly||def.dayOnly)&&!target.visible)continue;
    const phase=((reducedMotion?reducedAt:time)*(def.speed??.7)+(def.phase??0))%TAU;
    const amplitude=def.amplitude??(def.type==='bat'?.45:.35);
    target.position.copy(position);target.quaternion.copy(quaternion);
@@ -56,7 +70,8 @@ export function createAuthoredAtmosphere(root,layout,{reducedMotion=false}={}){
    }
    for(const wing of wings){const axis=AXES[wing.def.axis||'z']||AXES.z;wing.target.quaternion.copy(wing.quaternion).multiply(turn.setFromAxisAngle(axis,Math.sin(phase*7)*(wing.def.side??1)*.65));}
   }
+  visibleNightNodes=nightRoots.filter(target=>target.visible).length;visibleDayNodes=dayRoots.filter(target=>target.visible).length;
  }
  update(0,0);
- return {update,setReducedMotion:value=>{if(value&&!reducedMotion)reducedAt=lastTime;reducedMotion=!!value;},stats:()=>({animatedNodes:entries.length,nightNodes:nightRoots.length,visibleNightNodes}),dispose:()=>{for(const m of materials.keys())m.dispose();}};
+ return {update,setReducedMotion:value=>{if(value&&!reducedMotion)reducedAt=lastTime;reducedMotion=!!value;},stats:()=>({animatedNodes:entries.length,nightNodes:nightRoots.length,visibleNightNodes,dayNodes:dayRoots.length,visibleDayNodes}),dispose:()=>{for(const m of materialStates.keys())m.dispose();}};
 }

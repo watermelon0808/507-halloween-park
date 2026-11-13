@@ -8,6 +8,7 @@ import {WebSocketServer,WebSocket} from 'ws';
 import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayer,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
 import {createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from './src/world-v1/npcs.js';
 import {WORLD_V1_DATA as D,getWaterFootprint,getWaterVolume} from './src/world-v1/terrain-rules.js';
+import {getWorldEnvironment} from './src/world-v1/environment.js';
 
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const json=p=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8').replace(/^\uFEFF/,''));}catch{return null;}};
@@ -34,13 +35,15 @@ function loadWorld(){
   worldColliders.push(...(json('assets/world-v1/terrain-extra-colliders.json')?.boxes??[]));
   worldColliders.push(...(manifest?.practicals?.colliders??[]));
   worldColliders.push(...(manifest?.corrections?.colliders??[]));walkSurfaces.push(...(manifest?.corrections?.walkSurfaces??[]));
-  for(const id of ['festival','icons']){worldColliders.push(...(manifest?.[id]?.colliders??[]));walkSurfaces.push(...(manifest?.[id]?.walkSurfaces??[]));}
+  for(const id of manifest?.seasonal?['seasonal']:['festival','icons']){worldColliders.push(...(manifest?.[id]?.colliders??[]));walkSurfaces.push(...(manifest?.[id]?.walkSurfaces??[]));}
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
-  const environment={colliders:worldColliders,walkSurfaces,rides:rideDefs};
-  // Shallow final paving is an authored support. Reproject only nearby walking
-  // waypoints; real seat/eye samples and animation timing remain unmodified.
+  const environment={colliders:worldColliders,walkSurfaces,rides:rideDefs,dayColliders:manifest?.seasonal?.dayColliders??[],nightColliders:manifest?.seasonal?.nightColliders??[],dayWalkSurfaces:manifest?.seasonal?.dayWalkSurfaces??[],nightWalkSurfaces:manifest?.seasonal?.nightWalkSurfaces??[]};
+  // Shallow final paving is an authored support. Reproject walking endpoints
+  // and routes together: waiting at the entrance must not change its height.
+  // Real seat/eye samples and animation timing remain unmodified.
   for(const ride of Object.values(rideDefs)){
     const b=ride.boarding;if(!b)continue;const project=raw=>{const p=Array.isArray(raw)?{x:raw[0],y:raw[1],z:raw[2]}:raw,h=getWorldSurface(p,environment,.16);return h&&h.height>p.y&&h.height-p.y<=.16?{...p,y:h.height}:{...p};};
+    if(b.entrance)b.entrance=project(b.entrance);if(b.exit)b.exit=project(b.exit);
     if(b.path)b.path=b.path.map(project);if(b.exitPath)b.exitPath=b.exitPath.map(project);
     for(const paths of [b.paths,b.exitPaths])if(paths)for(const key of Object.keys(paths))paths[key]=paths[key].map(project);
   }
@@ -53,7 +56,8 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   const data=loadWorld(),rooms=new Map(),sessions=new Map(),wss=new WebSocketServer({noServer:true,maxPayload:8192,perMessageDeflate:false});let lastTime=now();if(!Number.isFinite(lastTime))throw new TypeError('now must return epoch seconds');
   const clock=()=>{const n=now();if(Number.isFinite(n)&&n>=lastTime)lastTime=n;return lastTime;};
   const catalogWorld={...data.world,regions:Object.values(data.world.regions).map(({colliders,walkSurfaces,...region})=>region)};
-  const apiPlain=Buffer.from(JSON.stringify({version:'1.0-dev',world:catalogWorld,assets:data.assets,npcs:data.npcs,worldColliders:data.worldColliders,walkSurfaces:data.walkSurfaces,rideDefs:data.rideDefs,limits:WORLD_LIMITS,serverTime:clock()})),apiGzip=gzipSync(apiPlain,{level:6});
+  const apiPlain=Buffer.from(JSON.stringify({version:'1.0-dev',world:catalogWorld,assets:data.assets,npcs:data.npcs,worldColliders:data.worldColliders,walkSurfaces:data.walkSurfaces,dayColliders:data.environment.dayColliders,nightColliders:data.environment.nightColliders,dayWalkSurfaces:data.environment.dayWalkSurfaces,nightWalkSurfaces:data.environment.nightWalkSurfaces,rideDefs:data.rideDefs,limits:WORLD_LIMITS,serverTime:clock()})),apiGzip=gzipSync(apiPlain,{level:6});
+  const environmentFor=(room,time)=>getWorldEnvironment(data.environment,getBeijingDayMode(time,room.dayMode));
   const server=http.createServer((req,res)=>{
     const raw=req.url??'/';if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
     if(raw.split('?')[0]==='/api/world'){const compressed=acceptsGzip(req),body=compressed?apiGzip:apiPlain;res.writeHead(200,{'Content-Type':mime['.json'],'Cache-Control':'no-cache','Date':new Date().toUTCString(),'Vary':'Accept-Encoding','Content-Length':body.length,...(compressed?{'Content-Encoding':'gzip'}:{}),'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:body);return;}
@@ -69,7 +73,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   function join(s,m){
     if(s.room){notice(s,'已经进入房间。');return;}if(typeof m.room!=='string'||!/^[a-zA-Z0-9_-]{1,32}$/.test(m.room)||typeof m.name!=='string'){notice(s,'房间名请用1–32位字母、数字、下划线或连字符。');return;}
     const name=m.name.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24);if(!name){notice(s,'请填写昵称。');return;}let room=rooms.get(m.room);if(!room&&rooms.size>=32){notice(s,'房间数量已满。');return;}room??=newRoom(m.room);if(room.players.size>=20){notice(s,'本房间已满20人。');return;}
-    clearTimeout(s.joinTimer);s.id=crypto.randomUUID();s.room=room;s.inputAt=-Infinity;s.lastSeq=-1;const p=createWorldPlayer(s.id,name,clock());const floor=getWorldSurface(p.position,data.environment);if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;send(s.ws,snapshot(room,'welcome',s.id));emit(room,snapshot(room));
+    clearTimeout(s.joinTimer);s.id=crypto.randomUUID();s.room=room;s.inputAt=-Infinity;s.lastSeq=-1;const p=createWorldPlayer(s.id,name,clock());const floor=getWorldSurface(p.position,environmentFor(room,clock()));if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;send(s.ws,snapshot(room,'welcome',s.id));emit(room,snapshot(room));
   }
   function performTravel(s,destination,time){
     const rideId=typeof destination==='string'&&destination.startsWith('ride:')?destination.slice(5):null;
@@ -77,7 +81,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const p=s.room.players.get(s.id);
     const marker=data.layouts[destination]?.markers?.find(m=>m.role==='arrival'),target=rideId?data.rideDefs[rideId].boarding?.entrance:destination==='entry'?WORLD_SPAWN:marker?{x:marker.game[0],y:marker.game[1],z:marker.game[2]}:null;
     if(!isWorldPoint(target)){notice(s,'目的地尚未就绪。');return;}
-    const check=point=>{const floor=getWorldSurface(point,data.environment);if(!floor||Math.abs(floor.height-target.y)>.7)return null;const q={...point,y:floor.height};if(getWaterVolume(q)||data.npcs.some(n=>n.visibleNPC!==false&&worldDistance(q,n.position)<1.2)||resolveWorldStep(q,q,data.environment).blocked)return null;return q;};
+    const environment=environmentFor(s.room,time),check=point=>{const floor=getWorldSurface(point,environment);if(!floor||Math.abs(floor.height-target.y)>.7)return null;const q={...point,y:floor.height};if(getWaterVolume(q)||data.npcs.some(n=>n.visibleNPC!==false&&worldDistance(q,n.position)<1.2)||resolveWorldStep(q,q,environment).blocked)return null;return q;};
     let landing=rideId?null:check(target);
     if(!landing){const next=rideId?data.rideDefs[rideId].boarding.path?.[1]:null,angle=next?Math.atan2(target.z-next.z,target.x-next.x):Math.PI/2;for(const radius of[1.8,1.6,2]){for(let i=0;i<16&&!landing;i++){const a=angle+i*Math.PI/8;landing=check({x:target.x+Math.cos(a)*radius,y:target.y,z:target.z+Math.sin(a)*radius});}if(landing)break;}}
     if(!landing){notice(s,'目的地缺少安全步面。');return;}const safe=forceWorldTravel(p,landing,time);
@@ -105,11 +109,11 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   function arenaService(s,kind,time){
     const room=s.room,a=room.arena,p=room.players.get(s.id);if(kind==='arena-join'){
       if(a.phase==='running'||p.ride||p.mode!=='walk'){notice(s,'请等待下一轮地面试炼。');return;}if(!a.queue.includes(p.id))a.queue.push(p.id);notice(s,`三对三排队：${a.queue.length}/6。`);
-      if(a.queue.length===6){a.phase='running';a.startAt=time+3;a.endAt=a.startAt+90;a.scores=[0,0];for(let i=0;i<6;i++){const q=room.players.get(a.queue[i]),target={x:-285+(i<3?-13:13),y:10,z:-675+((i%3)-1)*7},floor=getWorldSurface(target,data.environment);Object.assign(q,forceWorldTravel(q,{...target,y:floor?.height??10},time));q.arena={team:i<3?0:1,hp:100,respawnAt:null};}}
+      if(a.queue.length===6){a.phase='running';a.startAt=time+3;a.endAt=a.startAt+90;a.scores=[0,0];for(let i=0;i<6;i++){const q=room.players.get(a.queue[i]),target={x:-285+(i<3?-13:13),y:10,z:-675+((i%3)-1)*7},floor=getWorldSurface(target,environmentFor(room,time));Object.assign(q,forceWorldTravel(q,{...target,y:floor?.height??10},time));q.arena={team:i<3?0:1,hp:100,respawnAt:null};}}
     }else{a.queue=a.queue.filter(id=>id!==p.id);p.arena=null;Object.assign(p,forceWorldTravel(p,D.transportNodes.academy,time));if(a.phase==='running'){a.phase='waiting';for(const q of room.players.values())q.arena=null;notice(s,'人数变化，本轮试炼结束。');}}
   }
   function interact(s,m,time){
-    const npc=data.npcs.find(n=>n.id===m.npcId),p=s.room.players.get(s.id),result=interactWorldNPC(p,npc,m.choice,time,{environment:data.environment});if(result.error){notice(s,result.error);return;}s.room.players.set(s.id,result.player);
+    const npc=data.npcs.find(n=>n.id===m.npcId),p=s.room.players.get(s.id),result=interactWorldNPC(p,npc,m.choice,time,{environment:environmentFor(s.room,time)});if(result.error){notice(s,result.error);return;}s.room.players.set(s.id,result.player);
     if(result.dialogue)send(s.ws,{type:'dialogue',npcId:npc.id,name:npc.name,role:npc.role,line:result.dialogue.text,choices:result.dialogue.choices});if(result.notice)notice(s,result.notice);if(result.event)actionEvent(s.room,result.player,result.event);
     if(result.service){const kind=result.service.kind;if(kind.startsWith('fish-'))fishService(s,kind,time);else if(kind==='ride-board')boardRide(s,result.service.rideId,time);else if(kind==='ride-leave'){const p=s.room.players.get(s.id);if(p.ride&&s.room.rides[p.ride.id]?.phase!=='running')exitRide(s.room,p,time);else notice(s,'设施运行中，请等待回站。');}else if(kind.startsWith('arena-'))arenaService(s,kind,time);}
   }
@@ -122,7 +126,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       if(p.arena?.respawnAt&&p.arena.respawnAt>time){notice(s,'请等待复位。');return;}
       const teaching=data.npcs.some(n=>n.role==='lesson'&&worldDistance(p.position,n.position)<=n.interactionRadius),trial=p.quest.active?.regionId==='anime'&&data.npcs.some(n=>n.id==='anime-core'&&worldDistance(p.position,n.position)<=n.interactionRadius);
       if(m.kind==='cast'&&getBeijingDayMode(time,room.dayMode)!=='night'&&!teaching&&!trial&&!p.arena){notice(s,'白天仅在元素教学点或当前试炼中开放施法。');return;}if(m.kind==='giant'&&getBeijingDayMode(time,room.dayMode)!=='night'){notice(s,'巨化在夜晚开放。');return;}
-      const result=startWorldAction(p,m,time,data.environment);if(result.error)notice(s,result.error);else{room.players.set(s.id,result.player);actionEvent(room,result.player,result.event);}return;}
+      const result=startWorldAction(p,m,time,environmentFor(room,time));if(result.error)notice(s,result.error);else{room.players.set(s.id,result.player);actionEvent(room,result.player,result.event);}return;}
     if(m.type==='interact'){interact(s,m,time);return;}if(m.type==='travel'){performTravel(s,m.destination,time);return;}
     if(m.type==='host'){if(room.hostId!==p.id){notice(s,'只有主持人可调整演出。');return;}if(['day','night','auto'].includes(m.action))room.dayMode=m.action;else if(m.action==='fireworks')room.fireworks={id:'host:'+crypto.randomUUID(),startAt:time+3,seed:crypto.randomBytes(4).readUInt32LE(),position:{x:0,y:4,z:-190},span:240,duration:65};else{notice(s,'未知主持指令。');return;}emit(room,snapshot(room));return;}
     notice(s,'未知消息。');
@@ -135,7 +139,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   });
   function updateCombat(room,p,time){
     const a=p.action;if(!a?.element||time<a.effectAt||time>=a.recoverAt||time-(a.lastTraceAt??-Infinity)<.09)return;a.lastTraceAt=time;a.hitIds??=[];const origin={x:p.position.x,y:p.position.y+1.3,z:p.position.z},d=normalizeWorldDirection(a.direction??worldLookDirection(p.yaw,p.pitch));if(!d)return;
-    const obstruction=traceWorldRay(origin,d,22,data.environment);let nearest=null;
+    const obstruction=traceWorldRay(origin,d,22,environmentFor(room,time));let nearest=null;
     for(const target of room.players.values()){if(target.id===p.id||!p.arena||!target.arena||p.arena.team===target.arena.team||target.arena.respawnAt||a.hitIds.includes(target.id)||time<room.arena.startAt)continue;const c={x:target.position.x,y:target.position.y+.9,z:target.position.z},v={x:c.x-origin.x,y:c.y-origin.y,z:c.z-origin.z},t=v.x*d.x+v.y*d.y+v.z*d.z;if(t<0||t>22||Math.hypot(v.x-d.x*t,v.y-d.y*t,v.z-d.z*t)>.85)continue;if(!nearest||t<nearest.distance)nearest={target,distance:t};}
     if(!nearest||obstruction&&obstruction.distance<nearest.distance){if(obstruction&&(!a.lastWorldHit||worldDistance(a.lastWorldHit,obstruction.position)>1||time-(a.lastWorldHitAt??0)>.4)){a.lastWorldHit=obstruction.position;a.lastWorldHitAt=time;emit(room,{type:'impact',id:`${a.id}:world:${time}`,actionId:a.id,actorId:p.id,element:a.element,position:obstruction.position,startAt:time,normal:obstruction.normal});}return;}const impact={x:origin.x+d.x*nearest.distance,y:origin.y+d.y*nearest.distance,z:origin.z+d.z*nearest.distance};
     const target=nearest.target;a.hitIds.push(target.id);target.arena.hp-=({fire:22,water:14,lightning:18,ice:12,shadow:18})[a.element];emit(room,{type:'impact',id:`${a.id}:hit:${target.id}`,actionId:a.id,actorId:p.id,targetId:target.id,element:a.element,position:impact,startAt:time,normal:{x:-d.x,y:-d.y,z:-d.z}});
@@ -146,9 +150,9 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       const slot=room.dayMode==='day'?null:getNightFireworkSlot(time);if(slot&&slot.id!==room.lastFireworkSlot&&(!room.fireworks||time>room.fireworks.startAt+room.fireworks.duration)){room.fireworks=slot;room.lastFireworkSlot=slot.id;}if(room.fireworks&&time>room.fireworks.startAt+room.fireworks.duration+8)room.fireworks=null;
       for(const s of sessions.values()){if(s.room!==room)continue;let p=room.players.get(s.id),input=time-s.inputAt<=WORLD_LIMITS.inputTimeout?s.input:zero(p);if(p.arena?.respawnAt&&time<p.arena.respawnAt)input=zero(p);
         p=applyWorldTransit(p,time);const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success)p.quest.fish++;p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
-        p=advanceWorldPlayer(p,input,.05,time,data.environment);p=advanceWorldQuest(p,time,data.npcs);
+        p=advanceWorldPlayer(p,input,.05,time,environmentFor(room,time));p=advanceWorldQuest(p,time,data.npcs);
         if(p.fishing?.phase==='casting'&&time>=p.fishing.waterAt)p.fishing.phase='waiting';if(p.fishing?.phase==='waiting'&&time>=p.fishing.biteAt)p.fishing.phase='bite';if(p.fishing?.phase==='bite'&&time>p.fishing.biteEndAt)p.fishing.phase='missed';
-        if(p.arena?.respawnAt&&time>=p.arena.respawnAt){const team=p.arena.team,target={x:-285+(team===0?-13:13),y:10,z:-675};target.y=getWorldSurface(target,data.environment)?.height??target.y;const q=forceWorldTravel(p,target,time);p={...q,arena:{team,hp:100,respawnAt:null}};}
+        if(p.arena?.respawnAt&&time>=p.arena.respawnAt){const team=p.arena.team,target={x:-285+(team===0?-13:13),y:10,z:-675};target.y=getWorldSurface(target,environmentFor(room,time))?.height??target.y;const q=forceWorldTravel(p,target,time);p={...q,arena:{team,hp:100,respawnAt:null}};}
         if(p.arena){const center={x:-285,z:-675};if(Math.abs(p.position.x-center.x)>25||Math.abs(p.position.z-center.z)>18)p.position={x:Math.max(-310,Math.min(-260,p.position.x)),y:p.position.y,z:Math.max(-693,Math.min(-657,p.position.z))};}
         room.players.set(s.id,p);
       }

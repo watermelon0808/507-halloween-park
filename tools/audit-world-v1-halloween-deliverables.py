@@ -87,7 +87,7 @@ def inspect(blob, label):
 
 selected = set(ROOT / p for p in args.images)
 for pack in args.packs:
-    assert pack in ['festival', 'icons'], 'Only this revision packages are allowed'
+    assert pack in ['festival', 'icons', 'seasonal'], 'Only authored dressing revision packages are allowed'
     source = ROOT / 'assets/production/world-v1' / pack
     assert source.is_dir(), str(source)
     selected.update(p for p in source.rglob('*') if 'history' not in p.parts and p.suffix.lower() in ['.png', '.jpg', '.jpeg', '.webp'])

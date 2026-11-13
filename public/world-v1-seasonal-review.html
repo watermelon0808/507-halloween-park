@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮光乐园 · 白昼与万圣夜布景审阅</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;font:14px "Microsoft YaHei","PingFang SC",sans-serif;color:#f2ebdd;background:#10151d}*{box-sizing:border-box}body{margin:0}header{padding:24px 28px;border-bottom:1px solid #3c4653;display:flex;justify-content:space-between;align-items:center;gap:24px}h1{font-size:24px;font-weight:500;margin:0 0 8px}p{color:#b7b3aa;line-height:1.8;margin:0;max-width:72ch}a{color:#d6a45e;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:2px solid #9fbfe0;outline-offset:3px}.links{display:flex;gap:16px;flex-wrap:wrap;flex-shrink:0}.links a{white-space:nowrap}main{display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;padding:24px 28px}nav{display:flex;flex-direction:column;gap:6px}nav h2{font-size:13px;font-weight:500;color:#b7b3aa;margin:14px 0 4px}nav h2:first-child{margin-top:0}button{font:inherit;cursor:pointer;color:#f2ebdd;border:1px solid #3c4653;background:#171d26;padding:10px 12px;border-radius:6px;text-align:left;line-height:1.5}button:hover{border-color:#9fbfe0}button[aria-pressed=true]{border-color:#d6a45e;background:#2d2923}.bar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.bar span{margin-left:auto;color:#b7b3aa;font-size:12px}.bar button{padding:8px 16px}.context{margin-bottom:14px;padding-left:12px;border-left:2px solid #d6a45e;color:#b7b3aa;line-height:1.8}figure{margin:0}img{display:block;width:100%;height:auto;background:#171d26;border:1px solid #3c4653;border-radius:6px}#main-image{max-height:72vh;object-fit:contain}figcaption{line-height:1.9;margin-top:12px;color:#b7b3aa}.compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.compare[hidden],#single[hidden]{display:none}.pair-caption{margin-top:8px}footer{color:#b7b3aa;margin:20px 0;line-height:1.8;max-width:76ch}#status{margin:0 0 12px;color:#b7b3aa}#status:empty{display:none}#status[data-error=true]{color:#d16b66}.back{font-size:13px;margin-top:16px}
+@media(max-width:1100px){header{display:block}.links{margin-top:14px}main{grid-template-columns:220px minmax(0,1fr)}}
+@media(max-width:800px){header{padding:20px}h1{font-size:21px}.links{gap:12px}main{display:block;padding:18px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:24px}nav h2{grid-column:1/-1;margin-top:10px}nav button{min-height:44px;overflow-wrap:anywhere}.compare{grid-template-columns:1fr}.bar span{width:100%;margin:0}.bar button{flex:1;text-align:center;padding:10px 8px}#main-image{max-height:none}.context{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div><h1>白昼与万圣夜布景</h1><p>12张实际 Blender 渲染，审阅主街、昼夜地标与三处区域布景的替换。当前为待确认的制作稿。</p></div><div class="links"><a href="/public/world-v1.html?room=CLASS507">进入制作试玩</a><a href="/public/world-v1-festival-review.html">此前布景与地标</a></div></header>
+<main>
+<nav aria-label="昼夜布景视图"></nav>
+<section aria-label="实际 Blender 日夜渲染">
+<div class="bar"><button id="day" aria-pressed="false">白天</button><button id="night" aria-pressed="true">夜晚</button><button id="compare" aria-pressed="false">日夜并排</button><span id="position" aria-live="polite"></span></div>
+<p id="context" class="context"></p><p id="status" role="status"></p>
+<figure id="single"><img id="main-image" alt=""><figcaption id="caption"></figcaption></figure>
+<div class="compare" id="pair" hidden><figure><img id="pair-day" alt=""><figcaption class="pair-caption">白天 · 实际 Blender 渲染</figcaption></figure><figure><img id="pair-night" alt=""><figcaption class="pair-caption">万圣夜 · 实际 Blender 渲染</figcaption></figure></div>
+<footer>这些图片只审阅本轮布景变化，背景附加公共街区与地形。地心图隐藏上覆地形，用于检查模型；游戏地形保持原样。图片并非完整世界或游戏截图，整体游戏效果和玩法另行验收。</footer>
+<p class="back"><a href="/public/world-v1-review.html">查看此前基础场景的日夜图</a></p>
+</section>
+</main>
+<script type="module">
+const $=s=>document.querySelector(s);let index=0,mode='night',data;
+function show(){
+ const v=data.views[index];for(const[i,b]of [...document.querySelectorAll('nav button')].entries())b.setAttribute('aria-pressed',i===index);for(const id of['day','night','compare'])$('#'+id).setAttribute('aria-pressed',id===mode);
+ $('#single').hidden=mode==='compare';$('#pair').hidden=mode!=='compare';$('#main-image').src=v[mode==='day'?'day':'night'];$('#main-image').alt=v.name+' · '+(mode==='day'?'白天':'万圣夜');$('#pair-day').src=v.day;$('#pair-night').src=v.night;$('#pair-day').alt=v.name+' · 白天';$('#pair-night').alt=v.name+' · 万圣夜';$('#position').textContent=`${index+1} / ${data.views.length}`;$('#caption').textContent=v.description;$('#context').textContent=v.context;$('#status').textContent='';delete $('#status').dataset.error;
+}
+for(const image of document.querySelectorAll('img'))image.addEventListener('error',()=>{$('#status').textContent='这张图片没有载入成功，请刷新页面重试。';$('#status').dataset.error='true';});
+try{
+ const response=await fetch('/assets/world-v1/seasonal-review/index.json');if(!response.ok)throw new Error('Gallery unavailable');data=await response.json();let previousGroup='';
+ for(const[i,v]of data.views.entries()){
+  if(v.group!==previousGroup){const title=document.createElement('h2');title.textContent=v.group;$('nav').append(title);previousGroup=v.group;}
+  const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>{index=i;show();};$('nav').append(b);
+ }
+ for(const id of['day','night','compare'])$('#'+id).onclick=()=>{mode=id;show();};show();
+}catch{$('#status').textContent='审阅图片尚未载入，请刷新页面重试。';$('#status').dataset.error='true';}
+</script>
+</body>
+</html>

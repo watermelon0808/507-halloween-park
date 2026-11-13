@@ -1,0 +1,215 @@
+{
+  "time": "2026-11-13T14:06:53.037Z",
+  "scope": "Real browser inputs with readonly motion diagnostics. Second pass adds an explicit QA-only 0–35ms state-message delay fixture, not a twenty-device network benchmark.",
+  "checks": [
+    {
+      "id": "body-faces-w",
+      "passed": true,
+      "evidence": {
+        "heading": 0,
+        "lookYaw": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -4.800000000000125
+        }
+      }
+    },
+    {
+      "id": "body-faces-s",
+      "passed": true,
+      "evidence": {
+        "heading": -3.141520033584141,
+        "lookYaw": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 4.8
+        }
+      }
+    },
+    {
+      "id": "body-faces-a",
+      "passed": true,
+      "evidence": {
+        "heading": -4.712354742669685,
+        "lookYaw": 0,
+        "velocity": {
+          "x": -4.800000000000009,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "id": "body-faces-d",
+      "passed": true,
+      "evidence": {
+        "heading": -1.5708573731053537,
+        "lookYaw": 0,
+        "velocity": {
+          "x": 4.800000000000001,
+          "y": 0,
+          "z": 0
+        }
+      }
+    },
+    {
+      "id": "stationary-camera-stays-still",
+      "passed": true,
+      "evidence": {
+        "maximumMovementMetres": 0.000004688549811976417
+      }
+    },
+    {
+      "id": "walking-no-packet-snapback",
+      "passed": true,
+      "evidence": {
+        "maxReverseMetres": 0,
+        "maxCameraBodyRelativeDriftMetres": 8.881784197001252e-16,
+        "maxFrameMs": 37.200000047683716,
+        "maxSpeed": 7.547423215491827,
+        "coveredMetres": 7.302114539159064
+      }
+    },
+    {
+      "id": "first-person-follows-same-presentation",
+      "passed": true,
+      "evidence": {
+        "position": {
+          "x": -0.2400000000000002,
+          "y": 4.059999942779542,
+          "z": -83.41849914510269
+        },
+        "bodyYaw": -3.1415920453338684,
+        "camera": [
+          -0.2400000000000002,
+          5.709999942779541,
+          -83.41849914510269
+        ],
+        "prediction": {
+          "historyFrames": 5,
+          "correctionDistance": 0.09502928401140309,
+          "remainingDisplayError": 0.05310043375465108,
+          "hardSnaps": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 8.100000023841858,
+          "clockCorrectionSeconds": 0
+        }
+      }
+    },
+    {
+      "id": "flight-forward-and-rise-survive-replay",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "x": -0.2400000000000002,
+          "y": 5.659999942779541,
+          "z": -83.35999999999993
+        },
+        "after": {
+          "x": -0.2400000000000002,
+          "y": 9.259999942779544,
+          "z": -89.38744922637937
+        }
+      }
+    },
+    {
+      "id": "landing-completes-after-reconciliation",
+      "passed": true,
+      "evidence": {
+        "mode": "walk",
+        "action": null
+      }
+    },
+    {
+      "id": "actual-websocket-with-client-delay-fixture-remains-continuous",
+      "passed": true,
+      "evidence": {
+        "maxReverseMetres": 0,
+        "maxCameraBodyRelativeDriftMetres": 8.881784197001252e-16,
+        "maxFrameMs": 46.60000002384186,
+        "maxSpeed": 5.584999629539972,
+        "coveredMetres": 9.99708124556922
+      }
+    },
+    {
+      "id": "runtime-no-browser-errors",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "passed": 11,
+  "failed": [],
+  "stats": {
+    "self": {
+      "id": "83dc37b3-ab30-4f04-84a1-0d218601c200",
+      "name": "游园同学",
+      "position": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -90.2333597564695
+      },
+      "yaw": 0,
+      "pitch": -0.12,
+      "mode": "walk",
+      "action": null,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "giantUntil": 0,
+      "ride": null,
+      "quest": {
+        "completed": [],
+        "active": null,
+        "fish": 0
+      },
+      "cooldowns": {},
+      "grounded": true,
+      "lastSeq": 131,
+      "updatedAt": 1794578813.0371501,
+      "blocked": null
+    },
+    "presentation": {
+      "position": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -90.289186162488
+      },
+      "bodyYaw": 0,
+      "camera": [
+        0,
+        6.918417082868598,
+        -84.82873866529172
+      ],
+      "prediction": {
+        "historyFrames": 7,
+        "correctionDistance": 0.14565589897119935,
+        "remainingDisplayError": 0.055826406018499634,
+        "hardSnaps": 0
+      },
+      "clock": {
+        "anchored": true,
+        "bestRttMs": 1.5,
+        "clockCorrectionSeconds": 0
+      }
+    },
+    "controls": {
+      "yaw": 0,
+      "pitch": -0.12,
+      "firstPerson": false,
+      "pointerLocked": false,
+      "dragging": false,
+      "pointerLockFailed": false
+    },
+    "fps": 36
+  },
+  "browserMode": "Chromium default-headless via pinned Playwright CLI",
+  "runtimeSha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49",
+  "sourceSha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93"
+}

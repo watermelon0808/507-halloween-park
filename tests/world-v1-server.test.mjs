@@ -6,6 +6,7 @@ import {gunzipSync} from 'node:zlib';
 import {createWorldV1Server} from '../world-v1-server.mjs';
 import {getWorldSurface,resolveWorldStep} from '../src/world-v1/game-rules.js';
 import {getRideSeatPose,worldPathLength,worldDistance} from '../src/world-v1/game-rules.js';
+import {getWorldEnvironment} from '../src/world-v1/environment.js';
 import fs from 'node:fs';
 async function connect(port,room,name){const ws=new WebSocket(`ws://127.0.0.1:${port}/ws`),messages=[];ws.on('message',b=>messages.push(JSON.parse(b)));await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject);});const wait=async predicate=>{const deadline=Date.now()+3000;while(Date.now()<deadline){const value=messages.find(predicate);if(value)return value;await new Promise(r=>setTimeout(r,10));}throw new Error('Timed out: '+JSON.stringify(messages.slice(-3)));};ws.send(JSON.stringify({type:'join',room,name}));return{ws,messages,wait,welcome:await wait(m=>m.type==='welcome'),send:m=>ws.send(JSON.stringify(m))};}
 test('two real WebSocket clients share authoritative clock/actions, host controls, room isolation and safe HTTP',async t=>{
@@ -47,9 +48,12 @@ test('world API gzip is negotiated with exact transferred lengths and a working 
   const gz=await request('br, gzip;q=1'),plain=await request('gzip;q=0, identity');assert.equal(gz.headers['content-encoding'],'gzip');assert.equal(gz.headers.vary,'Accept-Encoding');assert.equal(Number(gz.headers['content-length']),gz.body.length);assert.equal(plain.headers['content-encoding'],undefined);assert.equal(Number(plain.headers['content-length']),plain.body.length);const decoded=JSON.parse(gunzipSync(gz.body)),original=JSON.parse(plain.body);assert.deepEqual(decoded.worldColliders,original.worldColliders);assert.ok(decoded.rideDefs.ferris?.seats?.length||Object.keys(decoded.rideDefs).length===0);assert.ok(gz.body.length<plain.body.length*.5);t.diagnostic(`API transfer: gzip ${gz.body.length} bytes, identity ${plain.body.length} bytes`);
 });
 test('four actual Blender ride tables drive full walk, sit, native cycle, stand and exit authority',async t=>{
-  const defs=JSON.parse(fs.readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url))).rides;assert.equal(Object.keys(defs).length,4);let time=1.79e9;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});t.after(()=>app.close());const c=await connect(app.port,'rides','Rider'),room=app.rooms.get('rides');
+  const frozen=JSON.parse(fs.readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url))).rides;let time=1.79e9;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});t.after(()=>app.close());const defs=(await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json())).rideDefs;assert.equal(Object.keys(defs).length,4);const c=await connect(app.port,'rides','Rider'),room=app.rooms.get('rides');
   for(const[id,def]of Object.entries(defs)){
-    assert.ok(def.boarding?.path?.length>2);let p=room.players.get(c.welcome.id);p.position={...def.boarding.entrance};p.action=null;p.ride=null;p.mode='walk';p.giantUntil=0;
+    assert.ok(def.boarding?.path?.length>2);let p=room.players.get(c.welcome.id);p.position={...frozen[id].boarding.entrance};p.action=null;p.ride=null;p.mode='walk';p.giantUntil=0;
+    // A real visitor can wait for any number of ticks before the ticket reply.
+    // Settle on the finished paving deliberately instead of racing the timer.
+    time+=.05;app.tick();p=room.players.get(p.id);assert.deepEqual(p.position,def.boarding.entrance);
     c.send({type:'interact',npcId:'ride:'+id,choice:'ride-board'});await c.wait(m=>m.type==='action'&&m.action.kind==='ride-board'&&m.action.startAt>=time);p=room.players.get(p.id);const ride=structuredClone(p.ride),pose=getRideSeatPose(def,ride.seatIndex,0),end=ride.path.at(-1);assert.ok(def.boarding.boardableSeatIndices.includes(ride.seatIndex));assert.ok(Math.abs(ride.sitAt-ride.boardAt-worldPathLength(ride.path)/3)<.00001);assert.equal(p.action.effectAt,ride.sitAt);assert.equal(p.action.recoverAt,ride.readyAt);assert.ok(ride.startAt>=ride.readyAt+.999);
     time=ride.boardAt+.3;app.tick();p=room.players.get(p.id);assert.ok(worldDistance(p.position,def.boarding.entrance)<=.901);assert.ok(Math.hypot(p.velocity.x,p.velocity.y,p.velocity.z)<=3.001);
     time=ride.sitAt;app.tick();p=room.players.get(p.id);assert.equal(p.ride.phase,'boarding');assert.ok(worldDistance(p.position,end)<.00001);
@@ -59,6 +63,20 @@ test('four actual Blender ride tables drive full walk, sit, native cycle, stand 
     time=ride.startAt+def.duration+.001;app.tick();p=room.players.get(p.id);assert.equal(p.ride.phase,'exiting');const exit=structuredClone(p.ride);time=exit.standStartAt+.35;app.tick();p=room.players.get(p.id);assert.ok(worldDistance(p.position,{x:(exit.exitOrigin.x+exit.exitPath[0].x)/2,y:(exit.exitOrigin.y+exit.exitPath[0].y)/2,z:(exit.exitOrigin.z+exit.exitPath[0].z)/2})<.00001);
     time=exit.exitAt+.2;app.tick();p=room.players.get(p.id);assert.ok(worldDistance(p.position,exit.exitPath[0])<=.601);time=exit.exitEndAt+.001;app.tick();p=room.players.get(p.id);assert.equal(p.ride,null);assert.equal(room.rides[id].phase,'idle');assert.equal(p.action,null);assert.ok(worldDistance(p.position,exit.exitPath.at(-1))<.00001);t.diagnostic(`${id}: ${def.duration}s native cycle; ${ride.sitAt-ride.boardAt}s actual boarding path; initial seat ${ride.seatIndex}`);time+=1;
   }c.ws.close();
+});
+test('finished queue endpoints match both phase supports and preserve every frozen seat and walking route',async t=>{
+  const frozen=JSON.parse(fs.readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url))).rides,app=await createWorldV1Server({port:0,host:'127.0.0.1'});t.after(()=>app.close());const catalog=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json()),environment={colliders:catalog.worldColliders,walkSurfaces:catalog.walkSurfaces,dayColliders:catalog.dayColliders,nightColliders:catalog.nightColliders,dayWalkSurfaces:catalog.dayWalkSurfaces,nightWalkSurfaces:catalog.nightWalkSurfaces};
+  const point=(actual,raw,label)=>{assert.equal(actual.x,raw.x,label+' x');assert.equal(actual.z,raw.z,label+' z');assert.ok(actual.y>=raw.y&&actual.y-raw.y<=.16,label+' only shallow paving projection');};
+  const route=(actual,raw,label)=>{assert.equal(actual.length,raw.length,label+' waypoint count');actual.forEach((p,i)=>point(p,raw[i],label+' '+i));};
+  for(const[id,raw]of Object.entries(frozen)){
+    // Compare the JSON wire representation: JSON.stringify canonically sends
+    // Blender's negative zero as zero, without changing any actual transform.
+    const {boarding:b,...ride}=catalog.rideDefs[id],{boarding:rb,...frozenRide}=raw;assert.ok(JSON.stringify(ride)===JSON.stringify(frozenRide),id+' frozen seats, eyes, geometry and animation');
+    const {entrance,exit,path,exitPath,paths,exitPaths,...details}=b,{entrance:re,exit:rx,path:rp,exitPath:rxp,paths:rps,exitPaths:rxps,...rawDetails}=rb;assert.deepEqual(details,rawDetails,id+' seating targets and boarding rules');point(entrance,re,id+' entrance');point(exit,rx,id+' exit');route(path,rp,id+' path');route(exitPath,rxp,id+' exit path');
+    for(const [name,actual,original]of [['seat paths',paths,rps],['seat exit paths',exitPaths,rxps]]){assert.deepEqual(Object.keys(actual??{}),Object.keys(original??{}),id+' '+name);for(const key of Object.keys(original??{}))route(actual[key],original[key],id+' '+name+' '+key);}
+    assert.deepEqual(entrance,path[0],id+' entrance and boarding path share finished floor');
+    for(const phase of ['day','night']){const env=getWorldEnvironment(environment,phase);assert.equal(getWorldSurface(entrance,env).height,entrance.y,id+' '+phase+' support');assert.equal(resolveWorldStep(entrance,entrance,env).blocked,false,id+' '+phase+' clear entrance');}
+  }
 });
 test('multiple carousel seats share departure only after full sitting and exit by their own authored route',async t=>{
   const def=JSON.parse(fs.readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url))).rides.carousel;let time=1.79e9;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});t.after(()=>app.close());const clients=[await connect(app.port,'multi-ride','A'),await connect(app.port,'multi-ride','B')],room=app.rooms.get('multi-ride');

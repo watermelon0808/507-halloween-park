@@ -1,0 +1,2809 @@
+{
+  "checkedAt": "2026-11-13T14:10:19.034Z",
+  "passed": true,
+  "scope": "Frozen source hashes; actual exported GLB roots, UV maps, mode ownership, GPU instances, actor names and per-mode collision/road clearance. Actual Blender render review recorded separately; not user approval.",
+  "sourceSha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93",
+  "runtimeSha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49",
+  "originalsPreserved": [
+    {
+      "id": "festival",
+      "source": "assets/production/world-v1/festival/editable.blend",
+      "sourceSha256": "26e05be280d7166cd82ef28cc851d710280ff3b8936d4068f50d79e71595af56",
+      "runtime": "assets/world-v1/festival.glb",
+      "runtimeSha256": "d9792c5e9f06a8d22fb7b10706e84783b1a475b8e39fe41c00995e03e77bd69d",
+      "unchanged": true
+    },
+    {
+      "id": "icons",
+      "source": "assets/production/world-v1/icons/editable.blend",
+      "sourceSha256": "80e76966c2cefd0acb81388747312e6a3311d38740c27b82dd92840391206d46",
+      "runtime": "assets/world-v1/icons.glb",
+      "runtimeSha256": "dc6c6c08267fe60e0ef604a9e7b40fb6d383046fedafa77a71bb7b8c577e3a71",
+      "unchanged": true
+    }
+  ],
+  "modes": {
+    "day": {
+      "meshNodes": 93,
+      "gpuGroups": 29,
+      "instanceOccurrences": 512,
+      "bounds": {
+        "min": [
+          -336.8681641967847,
+          -50,
+          -806.5485411648832
+        ],
+        "max": [
+          394.783293570224,
+          107.02283008424081,
+          1.1641346035348357
+        ]
+      },
+      "materials": [
+        "DAY_cream_stitched_canvas",
+        "DAY_mint_stitched_canvas",
+        "DAY_azure_stitched_canvas",
+        "DAY_marigold_silk",
+        "DAY_handwoven_willow",
+        "E2_bronze",
+        "E2_iron",
+        "DAY_glazed_ivory_ceramic",
+        "DAY_rose_silk",
+        "DAY_waxy_leaf",
+        "DAY_ivory_petal",
+        "E2_wood"
+      ]
+    },
+    "night": {
+      "meshNodes": 222,
+      "gpuGroups": 25,
+      "instanceOccurrences": 645,
+      "bounds": {
+        "min": [
+          -336.9388358160515,
+          -49.98677000025243,
+          -820.093000002101
+        ],
+        "max": [
+          394.7379999984503,
+          108.7836030377388,
+          1.1878693895518924
+        ]
+      },
+      "materials": [
+        "FESTIVAL_bat_membrane",
+        "FESTIVAL_pumpkin_wick_glow",
+        "E2_iron",
+        "FESTIVAL_ghost_cloth",
+        "FESTIVAL_real_unlit_cavity",
+        "FESTIVAL_ivory_cloth",
+        "FESTIVAL_purple",
+        "E2_ivory",
+        "FESTIVAL_orange_cloth",
+        "FESTIVAL_gold_cloth",
+        "E2_wood_dark",
+        "FESTIVAL_red_paper",
+        "W1_ICON_pumpkin",
+        "E2_bark",
+        "W1_ICON_GLOW_amber",
+        "W1_ICON_bone",
+        "E2_iron.001",
+        "W1_ICON_GLOW_green",
+        "W1_redwood",
+        "W1_ICON_charcoal",
+        "E2_bronze.001",
+        "FESTIVAL_ribbed_pumpkin_skin",
+        "E2_leaf_green",
+        "E2_bronze",
+        "FESTIVAL_worn_candle_wax"
+      ]
+    },
+    "shared": {
+      "meshNodes": 290,
+      "gpuGroups": 8,
+      "instanceOccurrences": 338,
+      "bounds": {
+        "min": [
+          -341,
+          -50.150001525878906,
+          -826.2772000023604
+        ],
+        "max": [
+          364.4517999648571,
+          138.13999938964844,
+          -12.424003430822559
+        ]
+      },
+      "materials": [
+        "E2_bronze.001",
+        "W1_ICON_GLOW_violet",
+        "W1_ICON_paper",
+        "W1_ICON_velvet",
+        "W1_ICON_GLOW_red",
+        "W1_ICON_seal",
+        "W1_ICON_GLOW_silver",
+        "E2_iron",
+        "E2_bronze",
+        "E2_wood",
+        "E2_wood_dark",
+        "E2_glass",
+        "FESTIVAL_orange_cloth",
+        "FESTIVAL_purple",
+        "FESTIVAL_gold_cloth",
+        "E2_ivory",
+        "E2_stone_dark",
+        "E2_trim",
+        "E2_paving",
+        "E2_ivory.001",
+        "E2_iron.001",
+        "W1_ICON_GLOW_amber",
+        "E2_stone",
+        "W1_ICON_patina",
+        "W1_ICON_GLOW_cyan",
+        "W1_ICON_pumpkin",
+        "E2_bark",
+        "E2_cloth",
+        "W1_ICON_GLOW_green",
+        "W1_redwood",
+        "E2_slate",
+        "W1_ICON_charcoal",
+        "FESTIVAL_real_harvest_straw",
+        "FESTIVAL_red_paper"
+      ]
+    }
+  },
+  "sourceModes": {
+    "shared": 1247,
+    "day": 1355,
+    "night": 1517
+  },
+  "sourcePumpkins": 408,
+  "nighttimeAnimations": 53,
+  "animationPivots": 56,
+  "templateCounts": {
+    "day:flower-basket-0": 76,
+    "day:flower-basket-1": 70,
+    "day:flower-basket-2": 67,
+    "day:paper-lantern-1": 195,
+    "day:pinwheel": 18,
+    "day:rose-jar": 15,
+    "day:shell-medallion": 8,
+    "night:bat-body": 28,
+    "night:bat-left-wing": 28,
+    "night:bat-right-wing": 28,
+    "night:ghost-shroud": 8,
+    "night:ghost-raised": 17,
+    "night:pumpkin-0": 76,
+    "night:pumpkin-1": 265,
+    "night:pumpkin-2": 67,
+    "night:witch-hat": 18,
+    "night:candle": 15,
+    "night:skull-mask": 8,
+    "shared:straw-bale": 26,
+    "shared:paper-lantern": 16,
+    "shared:harvest-barrel": 15
+  },
+  "colliders": {
+    "colliders": 538,
+    "dayColliders": 117,
+    "nightColliders": 89
+  },
+  "originalIconProxySourceAudit": [
+    {
+      "id": "w1:icons:common actual terrain bearing drum:0",
+      "sourceComponent": "common actual terrain bearing drum",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:common radial carved step tier 0:1",
+      "sourceComponent": "common radial carved step tier 0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:common radial carved step tier 1:2",
+      "sourceComponent": "common radial carved step tier 1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:common radial carved step tier 2:3",
+      "sourceComponent": "common radial carved step tier 2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Clock pavilion foot:4",
+      "sourceComponent": "Clock pavilion foot",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:5",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:6",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:7",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:8",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:9",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:10",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:11",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:12",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:13",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:14",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:15",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Circus pedestal fluted pilaster:16",
+      "sourceComponent": "Circus pedestal fluted pilaster",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:sky actual terrain bearing drum:17",
+      "sourceComponent": "sky actual terrain bearing drum",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:sky radial carved step tier 0:18",
+      "sourceComponent": "sky radial carved step tier 0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:sky radial carved step tier 1:19",
+      "sourceComponent": "sky radial carved step tier 1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:sky radial carved step tier 2:20",
+      "sourceComponent": "sky radial carved step tier 2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Astrolabe stepped stellarpedestal:21",
+      "sourceComponent": "Astrolabe stepped stellarpedestal",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Moon spire sweeping buttress-0:22",
+      "sourceComponent": "Moon spire sweeping buttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Moon spire sweeping buttress-1:23",
+      "sourceComponent": "Moon spire sweeping buttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Moon spire sweeping buttress-2:24",
+      "sourceComponent": "Moon spire sweeping buttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Moon spire sweeping buttress-0:25",
+      "sourceComponent": "Moon spire sweeping buttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Moon spire sweeping buttress-1:26",
+      "sourceComponent": "Moon spire sweeping buttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Moon spire sweeping buttress-2:27",
+      "sourceComponent": "Moon spire sweeping buttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Observatory open portico support:28",
+      "sourceComponent": "Observatory open portico support",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Observatory open portico support:29",
+      "sourceComponent": "Observatory open portico support",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Observatory open portico support:30",
+      "sourceComponent": "Observatory open portico support",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Observatory open portico support:31",
+      "sourceComponent": "Observatory open portico support",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:ocean actual terrain bearing drum:32",
+      "sourceComponent": "ocean actual terrain bearing drum",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:ocean radial carved step tier 0:33",
+      "sourceComponent": "ocean radial carved step tier 0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:ocean radial carved step tier 1:34",
+      "sourceComponent": "ocean radial carved step tier 1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:ocean radial carved step tier 2:35",
+      "sourceComponent": "ocean radial carved step tier 2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tide throne hexagonalbasin:36",
+      "sourceComponent": "Tide throne hexagonalbasin",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:37",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:38",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:39",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:40",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:41",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:42",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:43",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:44",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:45",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Tidal crown eroded column:46",
+      "sourceComponent": "Tidal crown eroded column",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:underground actual terrain bearing drum:47",
+      "sourceComponent": "underground actual terrain bearing drum",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:underground radial carved step tier 0:48",
+      "sourceComponent": "underground radial carved step tier 0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:underground radial carved step tier 1:49",
+      "sourceComponent": "underground radial carved step tier 1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:underground radial carved step tier 2:50",
+      "sourceComponent": "underground radial carved step tier 2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Foundry basaltkilnbearing:51",
+      "sourceComponent": "Foundry basaltkilnbearing",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Foundry side chimney:52",
+      "sourceComponent": "Foundry side chimney",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Foundry side chimney:53",
+      "sourceComponent": "Foundry side chimney",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:forest actual terrain bearing drum:54",
+      "sourceComponent": "forest actual terrain bearing drum",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:forest radial carved step tier 0:55",
+      "sourceComponent": "forest radial carved step tier 0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:forest radial carved step tier 1:56",
+      "sourceComponent": "forest radial carved step tier 1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:forest radial carved step tier 2:57",
+      "sourceComponent": "forest radial carved step tier 2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:58",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:59",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:60",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:61",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:62",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:63",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:64",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:65",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:66",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:67",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:68",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:69",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:70",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:71",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:72",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:73",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:74",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:75",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:76",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:77",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:78",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:79",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:80",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:81",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:82",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:83",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:84",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:85",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:86",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:87",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:88",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:89",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:90",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:91",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:92",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:93",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:94",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:95",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:96",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:97",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:98",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:99",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:100",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:101",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:102",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:103",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:104",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:105",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:106",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:107",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:108",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:109",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:110",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:111",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:112",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:113",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:114",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:115",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:116",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:117",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:118",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:119",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:120",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:121",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:122",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:123",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:124",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:125",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:126",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:127",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:128",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:129",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:130",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:131",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:132",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:133",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:134",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:135",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:136",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:137",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:138",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:139",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:140",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:141",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:142",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:143",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:144",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:145",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:146",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:147",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:148",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:149",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:150",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:151",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:152",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:153",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:154",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:155",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:156",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:157",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:158",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:159",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:160",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:161",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:162",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:163",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:164",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:165",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:166",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:167",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:168",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:169",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:170",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:171",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:172",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:173",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:174",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:175",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:176",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:177",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:178",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:179",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:180",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:181",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:182",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:183",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:184",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:185",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:186",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:187",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:188",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:189",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:190",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:191",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:192",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:193",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:194",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:195",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:196",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:197",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-0:198",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-1:199",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-2:200",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-3:201",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-4:202",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-5:203",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-6:204",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-7:205",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-8:206",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-9:207",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-10:208",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-11:209",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-12:210",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient hollow spiralling trunkbuttress-13:211",
+      "sourceComponent": "Ancient hollow spiralling trunkbuttress-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:212",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:213",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:214",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:215",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:216",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:217",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:218",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:219",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:220",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:221",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:222",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:223",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:224",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:225",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:226",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:227",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:228",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:229",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:230",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:231",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:232",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:233",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:234",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:235",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:236",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:237",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:238",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:239",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:240",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:241",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:242",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:243",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:244",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:245",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:246",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:247",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:248",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:249",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:250",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:251",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:252",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:253",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:254",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:255",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:256",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:257",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:258",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:259",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:260",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:261",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:262",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:263",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:264",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:265",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:266",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:267",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:268",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:269",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:270",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:271",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:272",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:273",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:274",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:275",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:276",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:277",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:278",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:279",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:280",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:281",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:282",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:283",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:284",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:285",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:286",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:287",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:288",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:289",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:290",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:291",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:292",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:293",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:294",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:295",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:296",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:297",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:298",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:299",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:300",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:301",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:302",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:303",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:304",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:305",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:306",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:307",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:308",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:309",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:310",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:311",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:312",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:313",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:314",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:315",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:316",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:317",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:318",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:319",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:320",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:321",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:322",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:323",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:324",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:325",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:326",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:327",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:328",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:329",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:330",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:331",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:332",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:333",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:334",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:335",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:336",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:337",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:338",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:339",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:340",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:341",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:342",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:343",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:344",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:345",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:346",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:347",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:348",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:349",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:350",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:351",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:352",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:353",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:354",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:355",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:356",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:357",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:358",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:359",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:360",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:361",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:362",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:363",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:364",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:365",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:366",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:367",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:368",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:369",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:370",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:371",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:372",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:373",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:374",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:375",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:376",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:377",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:378",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:379",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:380",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:381",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:382",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:383",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:384",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:385",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:386",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:387",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:388",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:389",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:390",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:391",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:392",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:393",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:394",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:395",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:396",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:397",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:398",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:399",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:400",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:401",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:402",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:403",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:404",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:405",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:406",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:407",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:408",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:409",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:410",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:411",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:412",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:413",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:414",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:415",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:416",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:417",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:418",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:419",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:420",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:421",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:422",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:423",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:424",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:425",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:426",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:427",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:428",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:429",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:430",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:431",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:432",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:433",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:434",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:435",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:436",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:437",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:438",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:439",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:440",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:441",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:442",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-0:443",
+      "sourceComponent": "Ancient spreading curvedroot-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-1:444",
+      "sourceComponent": "Ancient spreading curvedroot-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-2:445",
+      "sourceComponent": "Ancient spreading curvedroot-2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-3:446",
+      "sourceComponent": "Ancient spreading curvedroot-3",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-4:447",
+      "sourceComponent": "Ancient spreading curvedroot-4",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-5:448",
+      "sourceComponent": "Ancient spreading curvedroot-5",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-6:449",
+      "sourceComponent": "Ancient spreading curvedroot-6",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-7:450",
+      "sourceComponent": "Ancient spreading curvedroot-7",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-8:451",
+      "sourceComponent": "Ancient spreading curvedroot-8",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-9:452",
+      "sourceComponent": "Ancient spreading curvedroot-9",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-10:453",
+      "sourceComponent": "Ancient spreading curvedroot-10",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-11:454",
+      "sourceComponent": "Ancient spreading curvedroot-11",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-12:455",
+      "sourceComponent": "Ancient spreading curvedroot-12",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-13:456",
+      "sourceComponent": "Ancient spreading curvedroot-13",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-14:457",
+      "sourceComponent": "Ancient spreading curvedroot-14",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-15:458",
+      "sourceComponent": "Ancient spreading curvedroot-15",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-16:459",
+      "sourceComponent": "Ancient spreading curvedroot-16",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-17:460",
+      "sourceComponent": "Ancient spreading curvedroot-17",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-18:461",
+      "sourceComponent": "Ancient spreading curvedroot-18",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-19:462",
+      "sourceComponent": "Ancient spreading curvedroot-19",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Ancient spreading curvedroot-20:463",
+      "sourceComponent": "Ancient spreading curvedroot-20",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Hollow tree inneraltar:464",
+      "sourceComponent": "Hollow tree inneraltar",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:academy actual terrain bearing drum:465",
+      "sourceComponent": "academy actual terrain bearing drum",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:academy radial carved step tier 0:466",
+      "sourceComponent": "academy radial carved step tier 0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:academy radial carved step tier 1:467",
+      "sourceComponent": "academy radial carved step tier 1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:academy radial carved step tier 2:468",
+      "sourceComponent": "academy radial carved step tier 2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Grimoire rostrum pier:469",
+      "sourceComponent": "Grimoire rostrum pier",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Grimoire rostrum pier:470",
+      "sourceComponent": "Grimoire rostrum pier",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Grimoire flyingbuttress-0:471",
+      "sourceComponent": "Grimoire flyingbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Grimoire flyingbuttress-1:472",
+      "sourceComponent": "Grimoire flyingbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Grimoire rostrum pier:473",
+      "sourceComponent": "Grimoire rostrum pier",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Grimoire rostrum pier:474",
+      "sourceComponent": "Grimoire rostrum pier",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Grimoire flyingbuttress-0:475",
+      "sourceComponent": "Grimoire flyingbuttress-0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Grimoire flyingbuttress-1:476",
+      "sourceComponent": "Grimoire flyingbuttress-1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:ancient actual terrain bearing drum:477",
+      "sourceComponent": "ancient actual terrain bearing drum",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:ancient radial carved step tier 0:478",
+      "sourceComponent": "ancient radial carved step tier 0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:ancient radial carved step tier 1:479",
+      "sourceComponent": "ancient radial carved step tier 1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:ancient radial carved step tier 2:480",
+      "sourceComponent": "ancient radial carved step tier 2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Masktower basaltpier:481",
+      "sourceComponent": "Masktower basaltpier",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Masktower redcarvedupperpost:482",
+      "sourceComponent": "Masktower redcarvedupperpost",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Masktower basaltpier:483",
+      "sourceComponent": "Masktower basaltpier",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Masktower redcarvedupperpost:484",
+      "sourceComponent": "Masktower redcarvedupperpost",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:anime actual terrain bearing drum:485",
+      "sourceComponent": "anime actual terrain bearing drum",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:anime radial carved step tier 0:486",
+      "sourceComponent": "anime radial carved step tier 0",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:anime radial carved step tier 1:487",
+      "sourceComponent": "anime radial carved step tier 1",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:anime radial carved step tier 2:488",
+      "sourceComponent": "anime radial carved step tier 2",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Fracturedseal polygonalcivicbase:489",
+      "sourceComponent": "Fracturedseal polygonalcivicbase",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Slanted ritualconcreteblade:490",
+      "sourceComponent": "Slanted ritualconcreteblade",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Slanted ritualconcreteblade:491",
+      "sourceComponent": "Slanted ritualconcreteblade",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Slanted ritualconcreteblade:492",
+      "sourceComponent": "Slanted ritualconcreteblade",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Slanted ritualconcreteblade:493",
+      "sourceComponent": "Slanted ritualconcreteblade",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Slanted ritualconcreteblade:494",
+      "sourceComponent": "Slanted ritualconcreteblade",
+      "mode": "shared"
+    },
+    {
+      "id": "w1:icons:Slanted ritualconcreteblade:495",
+      "sourceComponent": "Slanted ritualconcreteblade",
+      "mode": "shared"
+    }
+  ],
+  "originalLandmarkBounds": [
+    {
+      "region": "common",
+      "maxSourceExportBoundsError": 0,
+      "actualGameBounds": {
+        "min": [
+          40.5,
+          3.8499999046325684,
+          -169.5
+        ],
+        "max": [
+          59.5,
+          32.03996276855469,
+          -150.5
+        ]
+      }
+    },
+    {
+      "region": "sky",
+      "maxSourceExportBoundsError": 0,
+      "actualGameBounds": {
+        "min": [
+          154,
+          99.8499984741211,
+          -811
+        ],
+        "max": [
+          176,
+          138.13999938964844,
+          -789
+        ]
+      }
+    },
+    {
+      "region": "ocean",
+      "maxSourceExportBoundsError": 0,
+      "actualGameBounds": {
+        "min": [
+          321.6839599609375,
+          -38.150001525878906,
+          -76
+        ],
+        "max": [
+          338.31524658203125,
+          -15.259998321533203,
+          -60
+        ]
+      }
+    },
+    {
+      "region": "underground",
+      "maxSourceExportBoundsError": 0,
+      "actualGameBounds": {
+        "min": [
+          -336,
+          -50.150001525878906,
+          -601
+        ],
+        "max": [
+          -314,
+          -23.45131492614746,
+          -579
+        ]
+      }
+    },
+    {
+      "region": "forest",
+      "maxSourceExportBoundsError": 0,
+      "actualGameBounds": {
+        "min": [
+          -341,
+          5.5246171951293945,
+          -332.6959533691406
+        ],
+        "max": [
+          -319,
+          42.08163070678711,
+          -308.2759704589844
+        ]
+      }
+    },
+    {
+      "region": "academy",
+      "maxSourceExportBoundsError": 0,
+      "actualGameBounds": {
+        "min": [
+          -202,
+          6.959846019744873,
+          -673
+        ],
+        "max": [
+          -182,
+          38.8111686706543,
+          -653
+        ]
+      }
+    },
+    {
+      "region": "ancient",
+      "maxSourceExportBoundsError": 0,
+      "actualGameBounds": {
+        "min": [
+          330,
+          2.323941946029663,
+          -435
+        ],
+        "max": [
+          350,
+          31.832334518432617,
+          -415
+        ]
+      }
+    },
+    {
+      "region": "anime",
+      "maxSourceExportBoundsError": 0,
+      "actualGameBounds": {
+        "min": [
+          288,
+          3.715156316757202,
+          -762
+        ],
+        "max": [
+          312,
+          38.69889831542969,
+          -738
+        ]
+      }
+    }
+  ],
+  "roadSamples": {
+    "day": 12155,
+    "night": 12155
+  },
+  "roadHits": [],
+  "userApproved": false
+}

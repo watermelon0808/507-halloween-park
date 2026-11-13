@@ -7,6 +7,7 @@ import { createParkRendering } from '../park-rendering.js';
 import { WORLD_V1_DATA as TERRAIN } from './terrain-data.js';
 import { getWaterVolume, isInDryCityAir } from './terrain-rules.js';
 import { createAuthoredAtmosphere } from './atmosphere.js';
+import { createShadowGrid,updateFixedLightPool,calibratedEmission,calibrateOrdinaryLampMarker } from './render-stability.js';
 
 const lerp=THREE.MathUtils.lerp;
 const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
@@ -26,12 +27,26 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
  const sun=new THREE.DirectionalLight('#ffe0b6',3.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
  Object.assign(sun.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:1,far:640});sun.shadow.bias=-.00015;sun.shadow.normalBias=.04;
  scene.add(ambient,sun,sun.target);
+ const sunOffset=new THREE.Vector3(-180,344,120),shadowInput=new THREE.Vector3(),shadowGrid=createShadowGrid(sunOffset,170,170,sun.shadow.mapSize.x,sun.shadow.mapSize.y);
  const loader=new GLTFLoader(),packs=new Map(),pending=new Map(),ridePacks=new Map(),emissives=new Map();
  const occluders=[],lights=[],waterFallbacks=[],mapEvents=new EventTarget();let world=null,nightBlend=0,clock=0,water=null,disposed=false;
+ const modeOccluders={day:[],night:[]};let cameraOccluderCache=[],cameraOccluderKey='';
  let initialized=false,streamClock=0,lastStreamPoint=new THREE.Vector3(Infinity,Infinity,Infinity),currentRegion='common';
  const lampPool=Array.from({length:12},()=>{const p=new THREE.PointLight('#e6ab65',0,20,2);scene.add(p);return p;});
+ let lightPoolStats=updateFixedLightPool(lampPool,[],quality==='high'?12:quality==='low'?4:8,0,false);
+ const ordinaryLampMaterials=new Set();
  const cache=new Map(),textureCache=new Map(),boundFixtures=new Map(),atmospheres=new Map();let reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  function nodeNamed(root,name){return root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name));}
+ function occluderMode(mesh){
+  let mode='shared';
+  for(let n=mesh;n;n=n.parent){if(n.userData.runtime_camera_occluder===false)return null;if(world?.seasonal?.dayNodes?.includes(n.name))mode='day';if(world?.seasonal?.nightNodes?.includes(n.name))mode='night';}
+  return mode;
+ }
+ function getCameraOccluders(){
+  const mode=nightBlend>=.5?'night':'day',key=[mode,occluders.length,modeOccluders.day.length,modeOccluders.night.length].join(':');
+  if(key!==cameraOccluderKey){cameraOccluderCache=occluders.concat(modeOccluders[mode]);cameraOccluderKey=key;}
+  return cameraOccluderCache;
+ }
  function attachPracticals(){
   for(const id of ['practicals','corrections']){const pack=packs.get(id);if(!pack)continue;
    for(const b of world[id]?.bindings||[]){const key=id+':'+b.rootNode;if(boundFixtures.has(key))continue;const ride=ridePacks.get(b.ride),target=ride&&nodeNamed(ride.gltf.scene,b.node),root=nodeNamed(pack.scene,b.rootNode);if(!root||!target)continue;target.add(root);root.matrix.fromArray(b.localMatrixGameColumnMajor);root.matrix.decompose(root.position,root.quaternion,root.scale);boundFixtures.set(key,root);}
@@ -59,15 +74,19 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
    if(!n.geometry.boundingSphere)n.geometry.computeBoundingSphere();if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
    const mats=[n.material].flat().map(shareMaterial);n.material=Array.isArray(n.material)?mats:mats[0];
    if(n.userData.runtime_cast_shadow===false)n.castShadow=false;
-   for(const m of mats){if(['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].some(channel=>m[channel]))mapped++;if(m.emissive?.getHex()&&!emissives.has(m))emissives.set(m,m.emissiveIntensity||1);}
+   for(const m of mats){if(['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].some(channel=>m[channel]))mapped++;if(m.emissive?.getHex()&&!emissives.has(m))emissives.set(m,m.emissiveIntensity||1);
+    // Exact authored physical-diffuser contracts, plus the common street's
+    // festoon-bulb material. Spell carriers, ghosts and icon inlays are separate.
+    if(id==='common'&&m.name==='E2_LIGHT_glow'||['practicals','corrections'].includes(id)&&world[id]?.diffuserPolicy?.materialNames?.includes(m.name))ordinaryLampMaterials.add(m);
+   }
    if(id==='terrain-base'||id==='landscape')n.castShadow=false;
    // The flattened dome must not occlude the third-person camera ray.
-   const role=n.userData.role||'';if(role!=='dome-shell'&&n.userData.runtime_camera_occluder!==false&&!(mats.some(m=>m.transmission>.3||m.transparent))&&!['terrain-water','landscape','festival'].includes(id))occluders.push(n);
+   const role=n.userData.role||'',mode=occluderMode(n);if(role!=='dome-shell'&&mode&&!(mats.some(m=>m.transmission>.3||m.transparent))&&!['terrain-water','landscape','festival'].includes(id)){if(mode==='shared')occluders.push(n);else modeOccluders[mode].push(n);}
   });
   if(!meshes)throw new Error('场景模型为空：'+id);
   if(id!=='terrain-water'&&!mapped)throw new Error('场景缺少实贴材质：'+id);
   gltf.scene.userData.authoredSource=true;scene.add(gltf.scene);packs.set(id,gltf);
-  if(['festival','icons'].includes(id))atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,world[id],{reducedMotion}));
+  if(['festival','icons','seasonal'].includes(id))atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,world[id],{reducedMotion}));
   if(gltf.animations.length){const mixer=new THREE.AnimationMixer(gltf.scene);const actions=gltf.animations.map(c=>mixer.clipAction(c).play());ridePacks.set(id.replace('ride-',''),{gltf,mixer,actions});}
   attachPracticals();mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
  }
@@ -99,9 +118,11 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
  async function init(data){world=data;await Promise.all([load('terrain-base'),load('terrain-structures')]);const w=await load('terrain-water');installWater(w);await load('common');
   // Landmark preview lights were authored for Cycles. Their converted WebGL
   // fill must preserve the stone/metal below the emissive inlays, not clip it.
-  const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...(world.festival?.lightMarkers||[]),...(world.icons?.lightMarkers||[]).map(l=>({...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}))];
-  for(const l of candidates){const p=l.game||l.position;lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:l.candela||140,day:l.dayCandela||0,range:l.range||20,binding:l.binding,landmark:!!l.landmark});}
-  await Promise.all([load('ride-carousel'),load('landscape'),...['practicals','corrections','festival','icons'].filter(id=>world[id]).map(load)]);initialized=true;
+  const styleLights=world.seasonal?(world.seasonal.lightMarkers||[]):[...(world.festival?.lightMarkers||[]),...(world.icons?.lightMarkers||[])];
+  const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l)];
+  for(const candidate of candidates){const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
+  const additions=world.seasonal?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons'];
+  await Promise.all([load('ride-carousel'),load('landscape'),...additions.filter(id=>world[id]).map(load)]);initialized=true;
  }
  function getRegion(position){
   if(position.y< -14&&position.x<0)return 'underground';if(isInDryCityAir(position)||position.y< -3&&position.x>130)return 'ocean';
@@ -132,14 +153,14 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
  function update(dt,time,dayMode,player,rideStates={}){
   clock=time;const night=dayMode==='night'?1:0;nightBlend=lerp(nightBlend,night,1-Math.exp(-dt*1.6));
   const city=isInDryCityAir(camera.position),wet=!!getWaterVolume(camera.position)&&!city,underground=camera.position.y< -15&&camera.position.x<50;
-  sun.position.copy(camera.position).add(new THREE.Vector3(-180,340,120));sun.target.position.set(camera.position.x,camera.position.y-4,camera.position.z);
+  shadowInput.copy(camera.position);shadowInput.y-=4;shadowGrid.snap(shadowInput,sun.target.position);sun.position.copy(sun.target.position).add(sunOffset);
   sun.intensity=lerp(3.1,.42,nightBlend)*(underground?.05:1);sun.color.set(lerpColor('#ffe4bf','#9caed3',nightBlend));
   ambient.intensity=lerp(2.05,.58,nightBlend)*(underground?.3:wet?.55:city?.65:1);ambient.color.set(wet||city?'#5598ae':lerpColor('#d2e3ed','#62739c',nightBlend));
   renderer.toneMappingExposure=lerp(1.05,.95,nightBlend);
   scene.fog.color.set(wet?'#0b4151':city?'#143844':underground?'#15141b':lerpColor('#a8b5bd','#101827',nightBlend));scene.fog.density=wet?.013:city?.003:underground?.004:.0007+nightBlend*.0004;
   scene.background.copy(scene.fog.color);scene.environmentIntensity=(city||wet)?0.035:0.16;
   sky.update(camera,nightBlend,time,wet||underground||city);
-  for(const [m,base]of emissives)m.emissiveIntensity=base*lerp(.15,2.1,nightBlend);
+  for(const [m,base]of emissives)m.emissiveIntensity=calibratedEmission(base,nightBlend,ordinaryLampMaterials.has(m));
   for(const controller of atmospheres.values())controller.update(time,nightBlend,camera.position);
   for(const n of waterFallbacks)n.visible=wet||quality==='low';
   if(water){water.visible=!wet&&quality!=='low';water.material.uniforms.time.value=((time%10000)+10000)%10000*.38;water.material.uniforms.sunColor.value.copy(sun.color).multiplyScalar(lerp(1,.2,nightBlend));}
@@ -148,18 +169,19 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   const distance=l=>l.position.distanceToSquared(camera.position),byDistance=(a,b)=>distance(a)-distance(b);
   // A visible landmark can be 50m away while its light is only 2m from its own
   // surface. Reserve part of the same pool instead of switching it off at 40m.
-  const focal=lights.filter(l=>l.landmark&&distance(l)<260*260).sort(byDistance).slice(0,quality==='low'?1:2);
-  const near=[...focal,...lights.filter(l=>!l.landmark&&distance(l)<1600).sort(byDistance)];
+  const modeVisible=l=>l.mode==='night'?nightBlend>.001:l.mode==='day'?nightBlend<.999:true;
+  const focal=lights.filter(l=>modeVisible(l)&&l.landmark&&distance(l)<260*260).sort(byDistance).slice(0,quality==='low'?1:2);
+  const near=[...focal,...lights.filter(l=>modeVisible(l)&&!l.landmark&&distance(l)<1600).sort(byDistance)];
   const lightingBudget=quality==='high'?12:quality==='low'?4:8;
-  for(let i=0;i<lampPool.length;i++){const l=lampPool[i],source=near[i];l.visible=i<lightingBudget&&!!source&&(nightBlend>.02||underground||wet||city||source.day>0);if(source){l.position.copy(source.position);if(Array.isArray(source.color))l.color.fromArray(source.color);else l.color.set(source.color);l.distance=source.range;l.intensity=lerp(source.day,source.intensity,nightBlend);}}
-  stream(player.position).catch(e=>onError('stream',e));
+  lightPoolStats=updateFixedLightPool(lampPool,near,lightingBudget,nightBlend,nightBlend>.02||underground||wet||city);
+  if(player.active!==false)stream(player.position).catch(e=>onError('stream',e));
  }
  function render(dt){post.render(dt,true);}
  function setQuality(value){quality=value;post.setQuality(value==='low');renderer.shadowMap.enabled=value!=='low';renderer.setPixelRatio(Math.min(devicePixelRatio,value==='high'?1.5:value==='low'?1:1.25));resize();}
  function setReducedMotion(value){reducedMotion=!!value;for(const c of atmospheres.values())c.setReducedMotion(reducedMotion);}
  function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);post.resize(innerWidth,innerHeight);}
- function stats(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],practicalsBound:boundFixtures.size,lightCandidates:lights.length,nightBlend,atmosphere:Object.fromEntries([...atmospheres].map(([id,c])=>[id,c.stats()]))};}
+ function stats(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],practicalsBound:boundFixtures.size,lightCandidates:lights.length,ordinaryLampLightCandidates:lights.filter(l=>l.ordinaryLamp).length,nightBlend,visibleLightSlots:lightPoolStats.slots,activePointLights:lightPoolStats.active,activeLandmarkLights:lightPoolStats.landmarks,ordinaryLampMaterials:ordinaryLampMaterials.size,shadowAnchorGame:sun.target.position.toArray(),shadowTexelMetres:[shadowGrid.texelX,shadowGrid.texelY],atmosphere:Object.fromEntries([...atmospheres].map(([id,c])=>[id,c.stats()]))};}
  function lerpColor(a,b,t){return new THREE.Color(a).lerp(new THREE.Color(b),t);}
  function dispose(){if(disposed)return;disposed=true;for(const c of atmospheres.values())c.dispose();post.dispose();sky.dispose();renderer.dispose();}
- return{renderer,scene,camera,init,load,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,events:mapEvents,occluders,packs,ridePacks};
+ return{renderer,scene,camera,init,load,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks};
 }

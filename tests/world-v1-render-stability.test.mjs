@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {createShadowGrid,updateFixedLightPool,calibratedEmission,calibrateOrdinaryLampMarker} from '../src/world-v1/render-stability.js';
+
+test('small lateral camera motion keeps the world shadow plane on the same texels without changing sun direction',()=>{
+ const offset=new THREE.Vector3(-180,344,120),grid=createShadowGrid(offset,170,170,2048,2048),point=new THREE.Vector3(18,6,-80),anchor=new THREE.Vector3();
+ grid.snap(point,anchor);
+ const p=anchor.clone().addScaledVector(grid.right,grid.texelX*.4).addScaledVector(grid.up,-grid.texelY*.4),next=grid.snap(p,new THREE.Vector3());
+ assert.ok(Math.abs(next.dot(grid.right)-anchor.dot(grid.right))<1e-10);assert.ok(Math.abs(next.dot(grid.up)-anchor.dot(grid.up))<1e-10);
+ const depthMove=grid.snap(p.clone().addScaledVector(grid.direction,15),new THREE.Vector3());
+ assert.ok(Math.abs(depthMove.dot(grid.right)-anchor.dot(grid.right))<1e-10);assert.ok(Math.abs(depthMove.dot(grid.up)-anchor.dot(grid.up))<1e-10);assert.ok(Math.abs(depthMove.clone().sub(next).dot(grid.direction)-15)<1e-10);
+ for(const camera of [new THREE.Vector3(0,4,-80),new THREE.Vector3(165,105,-800),new THREE.Vector3(330,-35,-68)]){
+  const snapped=grid.snap(camera,new THREE.Vector3()),error=snapped.clone().sub(camera);
+  assert.ok(Math.abs(error.dot(grid.right))<=grid.texelX/2+1e-10);assert.ok(Math.abs(error.dot(grid.up))<=grid.texelY/2+1e-10);assert.ok(Math.abs(error.dot(grid.direction))<1e-10);
+  const actualSunDirection=snapped.clone().add(offset).sub(snapped).normalize();assert.ok(actualSunDirection.distanceTo(grid.direction)<1e-10);
+ }
+});
+
+test('candidate and daylight changes never alter the configured shader light count',()=>{
+ const pool=Array.from({length:12},()=>new THREE.PointLight()),source={position:new THREE.Vector3(1,3,2),color:'#ffcc88',intensity:100,day:0,range:18,landmark:false};
+ for(const count of [0,1,5,12,2,0])for(const blend of [0,.1,1]){
+  const stats=updateFixedLightPool(pool,Array.from({length:count},(_,i)=>({...source,landmark:i===0})),8,blend,blend>.02);
+  assert.equal(pool.filter(l=>l.visible).length,8);assert.equal(stats.slots,8);assert.equal(stats.active,blend>0?Math.min(8,count):0);assert.ok(pool.filter(l=>l.visible&&l.intensity>0).length<=8);
+  for(let i=Math.min(count,8);i<12;i++)assert.equal(pool[i].intensity,0);
+ }
+ updateFixedLightPool(pool,[source],4,1,true);assert.equal(pool.filter(l=>l.visible).length,4);
+ updateFixedLightPool(pool,[],12,1,true);assert.equal(pool.filter(l=>l.visible).length,12);assert.ok(pool.every(l=>l.intensity===0));
+});
+
+test('only explicitly classified ordinary lamp diffusers receive an emissive ceiling',()=>{
+ for(const blend of [0,.5,1]){
+  assert.ok(calibratedEmission(4.5,blend,true)<=2);assert.equal(calibratedEmission(4.5,blend,false),4.5*(.15+1.95*blend));
+ }
+ assert.equal(calibratedEmission(8,1,false),16.8);assert.ok(calibratedEmission(.5,0,true)<calibratedEmission(.5,1,true));
+});
+
+test('only the exact common promenade fixture receives the Cycles-to-WebGL power conversion',()=>{
+ const marker={id:'socket-common-26',sourceObject:'Carnival promenade lantern',candela:450,dayCandela:30,range:18};
+ const calibrated=calibrateOrdinaryLampMarker(marker);
+ assert.equal(calibrated.candela,45);assert.equal(calibrated.dayCandela,5);assert.equal(calibrated.range,18);assert.equal(marker.candela,450);
+ for(const other of [{...marker,id:'ghost-26'},{...marker,id:'socket-sky-26'},{...marker,sourceObject:'magical lantern spirit'},{...marker,id:'icon-common-light'}])assert.equal(calibrateOrdinaryLampMarker(other),other);
+});

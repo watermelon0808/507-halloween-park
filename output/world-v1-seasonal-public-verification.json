@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-11-13T14:12:39.819Z",
+  "passed": true,
+  "origin": "https://navy-experimental-fuji-drinking.trycloudflare.com",
+  "game": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=CLASS507",
+  "review": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1-seasonal-review.html",
+  "checks": [
+    {
+      "id": "public-final-seasonal-catalog",
+      "passed": true,
+      "evidence": {
+        "runtimeSha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49",
+        "sourceSha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93"
+      }
+    },
+    {
+      "id": "public-phase-collision-layers",
+      "passed": true,
+      "evidence": {
+        "day": 117,
+        "night": 89
+      }
+    },
+    {
+      "id": "public-model-headers-local-bytes",
+      "passed": true,
+      "evidence": {
+        "status": 200,
+        "transferredLength": 28390702,
+        "gzip": true,
+        "bodyDownloadedByThisCheck": false
+      }
+    },
+    {
+      "id": "http-/public/world-v1.html",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "id": "http-/public/world-v1-seasonal-review.html",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "id": "http-/assets/world-v1/seasonal-review/index.json",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "id": "http-/assets/production/world-v1/seasonal/editable.blend",
+      "passed": true,
+      "evidence": {
+        "status": 404
+      }
+    },
+    {
+      "id": "http-/.env",
+      "passed": true,
+      "evidence": {
+        "status": 404
+      }
+    },
+    {
+      "id": "two-public-clients-share-day",
+      "passed": true,
+      "evidence": {
+        "clients": 2,
+        "authoritativeMode": "day"
+      }
+    },
+    {
+      "id": "two-public-clients-share-night",
+      "passed": true,
+      "evidence": {
+        "clients": 2,
+        "authoritativeMode": "night"
+      }
+    }
+  ],
+  "formalRelease": false,
+  "limits": [
+    "Two WSS clients on this computer through the public tunnel; not two external devices or twenty-player acceptance.",
+    "Model HEAD and local binary SHA checked; this check does not download the full public model body.",
+    "Computer, server and temporary tunnel must remain running. First-load bandwidth and large-world rendering remain to be optimized."
+  ]
+}

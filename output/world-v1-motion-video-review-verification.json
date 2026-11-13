@@ -1,0 +1,151 @@
+{
+  "checkedAt": "2026-11-13T13:36:00.414359+00:00",
+  "scope": "Independent read-only review of the user recording, source tracing, and one local browser idle sample; not an approval, a causal GPU profile or a twenty-device benchmark.",
+  "recording": {
+    "path": "C:\\Users\\ROG\\Documents\\xwechat_files\\denghaonan309088068_3cc9\\msg\\video\\2026-11\\f7b49baf7842e03577b15c87925ae841.mp4",
+    "bytes": 2642427,
+    "sha256Observed": "e0f7a3af128b83e06c6a2e9e481e5ea252cd636c079649183ace4fb6425c66f4",
+    "sourceReadOnly": true,
+    "durationSeconds": 7.233333,
+    "width": 960,
+    "height": 544,
+    "codec": "h264",
+    "recordingFrameRate": 30,
+    "decodedFrames": 217,
+    "exactConsecutiveDuplicateFrames": 0,
+    "gameFrameRateInferred": false
+  },
+  "characterAsset": {
+    "path": "assets/park/skeleton-soldier.glb",
+    "bytes": 1973668,
+    "meshCount": 14,
+    "nodeCount": 21,
+    "primitiveCount": 15,
+    "primitiveMode": "triangles",
+    "rigid3DHierarchy": true,
+    "sourceFacesLocalNegativeZ": true
+  },
+  "observations": [
+    {
+      "timeRangeSeconds": [
+        0,
+        7.2
+      ],
+      "subject": "facing",
+      "observation": "Following character retains the rear skull/ribcage view during lateral and diagonal travel. Front-facing NPC and an additional rear-facing character are also visible; not every skeleton in the frame is the local player."
+    },
+    {
+      "timeRangeSeconds": [
+        0,
+        7.2
+      ],
+      "subject": "volumetricCharacter",
+      "observation": "Skull shading and limb/rib occlusion visibly vary with viewpoint; this is a three-dimensional mesh character, not a flat camera-facing sprite."
+    },
+    {
+      "timeRangeSeconds": [
+        2.5,
+        4.8
+      ],
+      "subject": "closePracticalGlare",
+      "observation": "Passing close to the road lamp produces broad saturated bloom that hides body and ground detail. This is separate from positional jitter."
+    },
+    {
+      "subject": "dayState",
+      "observation": "The supplied recording shows the night scene. Day pumpkin persistence is not established by this recording alone; the runtime source separately shows only ghost/bat night groups, with other static festival props shared."
+    }
+  ],
+  "sourceFindings": [
+    {
+      "source": "src/world-v1/client.js:updateActors",
+      "finding": "Baseline local body rotation uses look yaw each frame rather than walking velocity. This explains backward/sideways movement retaining the rear view."
+    },
+    {
+      "source": "src/world-v1/client.js:connect/state and frame",
+      "finding": "Baseline server snapshots replace predicted timing/state while only blending position, and frame integration follows independently. Movement owner is correcting reconciliation; this audit does not duplicate that fix."
+    },
+    {
+      "source": "src/world-v1/scene.js:update",
+      "finding": "Visible point-light count changes with near-candidate count and day/night, which risks material shader variants. A fixed per-quality pool with zero intensity for unused slots avoids that trigger."
+    },
+    {
+      "source": "src/world-v1/scene.js:update",
+      "finding": "Directional shadow anchor follows camera continuously; with 170m orthographic width at2048px, the approximately0.083m shadow grid shifts under movement. Light-space texel snapping is a possible stabilization, not a recording-proven cause."
+    }
+  ],
+  "idleRuntime": {
+    "time": "2026-11-13T13:33:30.800Z",
+    "viewport": [
+      1440,
+      900
+    ],
+    "pixelRatio": 1.0000000298023224,
+    "quality": "medium",
+    "idleFrameSampleCount": 243,
+    "meanFrameMs": 24.725514403292177,
+    "p50FrameMs": 25,
+    "p95FrameMs": 29.200000000000728,
+    "p99FrameMs": 29.30000000000109,
+    "maxFrameMs": 37.5,
+    "idleCameraMaxMotionMetres": 0,
+    "stats": {
+      "calls": 6914,
+      "triangles": 52651848,
+      "geometries": 1103,
+      "textures": 109,
+      "loaded": [
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water",
+        "common",
+        "practicals",
+        "corrections",
+        "ride-carousel",
+        "landscape",
+        "festival",
+        "icons",
+        "ocean",
+        "forest",
+        "ride-ferris",
+        "ride-coaster"
+      ],
+      "loading": [],
+      "practicalsBound": 16,
+      "lightCandidates": 489,
+      "nightBlend": 0.9999995404968318,
+      "atmosphere": {
+        "festival": {
+          "animatedNodes": 53,
+          "nightNodes": 53,
+          "visibleNightNodes": 36
+        },
+        "icons": {
+          "animatedNodes": 3,
+          "nightNodes": 0,
+          "visibleNightNodes": 0
+        }
+      }
+    },
+    "scene": {
+      "staticMeshes": 2267,
+      "gpuInstanceOccurrences": 5105,
+      "meshShadowCasters": 1823,
+      "transmissiveMeshes": 44,
+      "materials": 166,
+      "geometries": 1585,
+      "cameraOccluderMeshes": 1191
+    },
+    "errors": []
+  },
+  "measurementLimits": [
+    "Concurrent user/browser and authoring processes can affect absolute frame time.",
+    "The static idle view shows zero measured camera drift; the user complaint concerns movement.",
+    "Counters include shadow, water reflection, transmission and post-process draws; 52.65M is not a count of unique authored triangles.",
+    "No production source, model or server was changed by this audit."
+  ],
+  "contactSheet": "output/video-motion-review/contact.png",
+  "idleEvidence": "output/video-motion-review/runtime-audit.json",
+  "browserClosed": true,
+  "probeRoom": "RENDER_AUDIT",
+  "productionEdited": false
+}

@@ -1,0 +1,388 @@
+{
+  "time": "2026-11-13T14:05:49.042Z",
+  "scope": "Actual desktop browser, native mouse/keyboard and real tab blur inputs. Review hook reads diagnostics. Denied API branch uses a page-local rejection fixture; this is not a test of the Codex embedded browser itself.",
+  "checks": [
+    {
+      "id": "walk-without-pointer-lock",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80
+        },
+        "after": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -82.63999999999994
+        }
+      }
+    },
+    {
+      "id": "unlocked-drag-yaw-pitch",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "yaw": 0,
+          "pitch": -0.12,
+          "firstPerson": false,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": false
+        },
+        "after": {
+          "yaw": -0.3,
+          "pitch": -1.0408340855860843e-17,
+          "firstPerson": false,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": false
+        }
+      }
+    },
+    {
+      "id": "walk-relative-to-changed-heading",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -82.63999999999994
+        },
+        "after": {
+          "x": 0.7801733455859362,
+          "y": 4.059999942779541,
+          "z": -85.16208833129151
+        },
+        "yaw": -0.3
+      }
+    },
+    {
+      "id": "strafe-does-not-snap-view",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "x": 0.7801733455859362,
+          "y": 4.059999942779541,
+          "z": -85.16208833129151
+        },
+        "after": {
+          "x": 2.3851386473169542,
+          "y": 4.059999942779541,
+          "z": -84.66561438410044
+        }
+      }
+    },
+    {
+      "id": "keyboard-turn-and-look-up",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "yaw": -0.3,
+          "pitch": -1.0408340855860843e-17,
+          "firstPerson": false,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": false
+        },
+        "after": {
+          "yaw": -0.9189000000000005,
+          "pitch": 0.3528799999999992,
+          "firstPerson": false,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": false
+        }
+      }
+    },
+    {
+      "id": "first-person-unlocked-look",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "yaw": -0.9189000000000005,
+          "pitch": 0.3528799999999992,
+          "firstPerson": true,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": false
+        },
+        "after": {
+          "yaw": -0.7189000000000001,
+          "pitch": 0.29287999999999914,
+          "firstPerson": true,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": false
+        }
+      }
+    },
+    {
+      "id": "native-pointer-lock-look",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "yaw": -0.7189000000000001,
+          "pitch": 0.29287999999999914,
+          "firstPerson": true,
+          "pointerLocked": true,
+          "dragging": false,
+          "pointerLockFailed": false
+        },
+        "after": {
+          "yaw": -0.13690000000000002,
+          "pitch": -0.48912000000000094,
+          "firstPerson": true,
+          "pointerLocked": true,
+          "dragging": false,
+          "pointerLockFailed": false
+        }
+      }
+    },
+    {
+      "id": "escape-unlocks-native-pointer",
+      "pass": true,
+      "evidence": {
+        "yaw": -0.13690000000000002,
+        "pitch": -0.48912000000000094,
+        "firstPerson": true,
+        "pointerLocked": false,
+        "dragging": false,
+        "pointerLockFailed": false
+      }
+    },
+    {
+      "id": "rejected-pointer-lock-falls-back-to-drag",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "yaw": -0.13690000000000002,
+          "pitch": -0.48912000000000094,
+          "firstPerson": true,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": true
+        },
+        "after": {
+          "yaw": -0.37690000000000007,
+          "pitch": -0.48912000000000094,
+          "firstPerson": true,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": true
+        },
+        "notice": "当前浏览器未开启鼠标跟随。按住鼠标拖动场景，或使用方向键，也可以自由转向。"
+      }
+    },
+    {
+      "id": "modal-blocks-look-and-movement",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "yaw": -0.37690000000000007,
+          "pitch": -0.48912000000000094,
+          "firstPerson": true,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": true
+        },
+        "after": {
+          "yaw": -0.37690000000000007,
+          "pitch": -0.48912000000000094,
+          "firstPerson": true,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": true
+        }
+      }
+    },
+    {
+      "id": "closing-modal-restores-controls",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "yaw": -0.37690000000000007,
+          "pitch": -0.48912000000000094,
+          "firstPerson": true,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": true
+        },
+        "after": {
+          "yaw": 0.07939999999999828,
+          "pitch": -0.48912000000000094,
+          "firstPerson": true,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": true
+        },
+        "focused": "game"
+      }
+    },
+    {
+      "id": "jump-keeps-horizontal-movement",
+      "pass": true,
+      "evidence": {
+        "air": {
+          "id": "6e0111f1-9e11-4134-99f7-50bb6b4cf46a",
+          "name": "游园同学",
+          "position": {
+            "x": 2.1793786633027987,
+            "y": 5.058897938111841,
+            "z": -87.25160187993316
+          },
+          "yaw": 0.07939999999999828,
+          "pitch": -0.48912000000000094,
+          "mode": "walk",
+          "action": {
+            "id": "6e0111f1-9e11-4134-99f7-50bb6b4cf46a:jump:1794578743.698",
+            "actorId": "6e0111f1-9e11-4134-99f7-50bb6b4cf46a",
+            "origin": {
+              "x": 2.328030696327381,
+              "y": 4.059999942779541,
+              "z": -85.38334600659854
+            },
+            "position": {
+              "x": 2.328030696327381,
+              "y": 4.059999942779541,
+              "z": -85.38334600659854
+            },
+            "kind": "jump",
+            "startAt": 1794578743.698,
+            "effectAt": 1794578743.8179998,
+            "recoverAt": 1794578744.5679998,
+            "endAt": 1794578744.708
+          },
+          "velocity": {
+            "x": -0.3807196732638196,
+            "y": 2.0087966918945312,
+            "z": -4.78487748332074
+          },
+          "giantUntil": 0,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794578744.748
+          },
+          "grounded": false,
+          "lastSeq": 521,
+          "updatedAt": 1794578744.06745,
+          "blocked": null
+        },
+        "after": {
+          "x": 1.8421372568943388,
+          "y": 4.059999942779541,
+          "z": -91.49004534710083
+        }
+      }
+    },
+    {
+      "id": "flight-climb-and-forward",
+      "pass": true,
+      "evidence": {
+        "before": {
+          "x": 1.8330951210844142,
+          "y": 5.659999942779541,
+          "z": -91.60368673491547
+        },
+        "after": {
+          "x": 1.2144256520307022,
+          "y": 9.259999942779544,
+          "z": -99.37911264531175
+        }
+      }
+    },
+    {
+      "id": "native-tab-blur-sends-immediate-neutral-input",
+      "pass": true,
+      "evidence": {
+        "actuallyBlurred": true,
+        "latencyMs": 21,
+        "packet": {
+          "type": "input",
+          "seq": 764,
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0.07939999999999828,
+          "pitch": -0.48912000000000094,
+          "sprint": false
+        },
+        "source": "A real blank browser page takes focus after disabling Playwright focus emulation; actual WebSocket frames are observed outside the page. No synthetic DOM blur."
+      }
+    },
+    {
+      "id": "no-uncaught-browser-errors",
+      "pass": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "passed": 15,
+  "failed": [],
+  "stats": {
+    "self": {
+      "id": "6e0111f1-9e11-4134-99f7-50bb6b4cf46a",
+      "name": "游园同学",
+      "position": {
+        "x": 1.0597582847672742,
+        "y": 9.259999942779544,
+        "z": -101.32296912291082
+      },
+      "yaw": 0.07939999999999828,
+      "pitch": -0.48912000000000094,
+      "mode": "fly",
+      "action": null,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "giantUntil": 0,
+      "ride": null,
+      "quest": {
+        "completed": [],
+        "active": null,
+        "fish": 0
+      },
+      "cooldowns": {
+        "jump": 1794578744.748
+      },
+      "grounded": true,
+      "lastSeq": 782,
+      "updatedAt": 1794578748.985,
+      "blocked": null
+    },
+    "controls": {
+      "yaw": 0.07939999999999828,
+      "pitch": -0.48912000000000094,
+      "firstPerson": false,
+      "pointerLocked": false,
+      "dragging": false,
+      "pointerLockFailed": true
+    },
+    "loaded": [
+      "terrain-base",
+      "terrain-structures",
+      "terrain-water",
+      "common",
+      "practicals",
+      "corrections",
+      "ride-carousel",
+      "landscape",
+      "seasonal",
+      "ocean",
+      "forest",
+      "ride-ferris",
+      "ride-coaster"
+    ],
+    "fps": 56
+  },
+  "browserMode": "Chromium default-headless via pinned Playwright CLI",
+  "runtimeSha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49",
+  "sourceSha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93"
+}

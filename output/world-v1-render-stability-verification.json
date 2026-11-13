@@ -1,0 +1,997 @@
+{
+  "schemaVersion": 1,
+  "verifiedAt": "2026-11-13T13:54:50.629093+00:00",
+  "scope": "Render stability only. Existing authored geometry, texture resolution, materials, water and post processing retained. Own Playwright sessions and isolated rooms; no user browser or classroom room touched.",
+  "controlledComparison": {
+    "url": "http://127.0.0.1:8790/public/world-v1.html",
+    "method": "Before used HEAD scene.js fulfilled in the QA browser only; after used patched source. Same 14 asset packs, 1440x900 viewport, DPR1, medium quality, stationary player. Review camera visits the same 8 poses. No source rollback or server restart.",
+    "limitation": "Sequential first-visit local samples, not a GPU benchmark or proof of 20-device performance. Other authoring/browser GPU work was concurrent. Later seasonal integration changes asset count and is validated separately, not mixed into these frame-time comparisons.",
+    "beforeIdle": {
+      "count": 90,
+      "meanMs": 33.70333333333337,
+      "p50Ms": 33.400000000001455,
+      "p95Ms": 37.599999999998545,
+      "maxMs": 37.60000000000218
+    },
+    "afterIdle": {
+      "count": 112,
+      "meanMs": 26.934821428571436,
+      "p50Ms": 25,
+      "p95Ms": 41.600000000000364,
+      "maxMs": 54.099999999999454
+    },
+    "poses": [
+      {
+        "pose": [
+          0,
+          8,
+          -80
+        ],
+        "before": {
+          "frameTimes": {
+            "count": 22,
+            "meanMs": 34.46818181818178,
+            "p50Ms": 33.39999999999782,
+            "p95Ms": 37.5,
+            "maxMs": 37.60000000000218
+          },
+          "programCounts": [
+            87
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            8
+          ]
+        },
+        "after": {
+          "frameTimes": {
+            "count": 36,
+            "meanMs": 21.294444444444455,
+            "p50Ms": 20.80000000000109,
+            "p95Ms": 25,
+            "maxMs": 29.19999999999891
+          },
+          "programCounts": [
+            48
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            8
+          ]
+        }
+      },
+      {
+        "pose": [
+          0,
+          8,
+          -130
+        ],
+        "before": {
+          "frameTimes": {
+            "count": 40,
+            "meanMs": 18.852499999999964,
+            "p50Ms": 20.799999999999272,
+            "p95Ms": 21.099999999998545,
+            "maxMs": 24.899999999997817
+          },
+          "programCounts": [
+            87
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            8
+          ]
+        },
+        "after": {
+          "frameTimes": {
+            "count": 62,
+            "meanMs": 12.298387096774194,
+            "p50Ms": 12.5,
+            "p95Ms": 16.69999999999891,
+            "maxMs": 16.80000000000109
+          },
+          "programCounts": [
+            48
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            8
+          ]
+        }
+      },
+      {
+        "pose": [
+          12,
+          8,
+          -67
+        ],
+        "before": {
+          "frameTimes": {
+            "count": 23,
+            "meanMs": 33.330434782608634,
+            "p50Ms": 33.400000000001455,
+            "p95Ms": 37.5,
+            "maxMs": 41.599999999998545
+          },
+          "programCounts": [
+            87
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            8
+          ]
+        },
+        "after": {
+          "frameTimes": {
+            "count": 36,
+            "meanMs": 21.180555555555557,
+            "p50Ms": 20.80000000000109,
+            "p95Ms": 25,
+            "maxMs": 25
+          },
+          "programCounts": [
+            48
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            8
+          ]
+        }
+      },
+      {
+        "pose": [
+          60,
+          8,
+          -80
+        ],
+        "before": {
+          "frameTimes": {
+            "count": 1,
+            "meanMs": 3308.2000000000007,
+            "p50Ms": 3308.2000000000007,
+            "p95Ms": 3308.2000000000007,
+            "maxMs": 3308.2000000000007
+          },
+          "programCounts": [
+            121
+          ],
+          "visibleCounts": [
+            3
+          ],
+          "activeCounts": [
+            3
+          ]
+        },
+        "after": {
+          "frameTimes": {
+            "count": 41,
+            "meanMs": 18.800000000000026,
+            "p50Ms": 16.899999999999636,
+            "p95Ms": 20.900000000001455,
+            "maxMs": 25
+          },
+          "programCounts": [
+            48
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            3
+          ]
+        }
+      },
+      {
+        "pose": [
+          0,
+          25,
+          -330
+        ],
+        "before": {
+          "frameTimes": {
+            "count": 1,
+            "meanMs": 2270.9000000000015,
+            "p50Ms": 2270.9000000000015,
+            "p95Ms": 2270.9000000000015,
+            "maxMs": 2270.9000000000015
+          },
+          "programCounts": [
+            150
+          ],
+          "visibleCounts": [
+            1
+          ],
+          "activeCounts": [
+            1
+          ]
+        },
+        "after": {
+          "frameTimes": {
+            "count": 43,
+            "meanMs": 17.539534883720947,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 20.899999999999636,
+            "maxMs": 24.899999999999636
+          },
+          "programCounts": [
+            48
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            1
+          ]
+        }
+      },
+      {
+        "pose": [
+          0,
+          75,
+          -330
+        ],
+        "before": {
+          "frameTimes": {
+            "count": 46,
+            "meanMs": 16.48695652173908,
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 16.700000000000728,
+            "maxMs": 41.70000000000073
+          },
+          "programCounts": [
+            150
+          ],
+          "visibleCounts": [
+            1
+          ],
+          "activeCounts": [
+            1
+          ]
+        },
+        "after": {
+          "frameTimes": {
+            "count": 42,
+            "meanMs": 17.859523809523818,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 20.900000000001455,
+            "maxMs": 21.30000000000109
+          },
+          "programCounts": [
+            48
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            1
+          ]
+        }
+      },
+      {
+        "pose": [
+          0,
+          120,
+          -330
+        ],
+        "before": {
+          "frameTimes": {
+            "count": 46,
+            "meanMs": 16.397826086956506,
+            "p50Ms": 16.69999999999709,
+            "p95Ms": 20.80000000000291,
+            "maxMs": 25.099999999998545
+          },
+          "programCounts": [
+            150
+          ],
+          "visibleCounts": [
+            1
+          ],
+          "activeCounts": [
+            1
+          ]
+        },
+        "after": {
+          "frameTimes": {
+            "count": 42,
+            "meanMs": 18.054761904761932,
+            "p50Ms": 16.700000000000728,
+            "p95Ms": 20.899999999999636,
+            "maxMs": 20.900000000001455
+          },
+          "programCounts": [
+            48
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            1
+          ]
+        }
+      },
+      {
+        "pose": [
+          0,
+          8,
+          -80
+        ],
+        "before": {
+          "frameTimes": {
+            "count": 35,
+            "meanMs": 21.545714285714347,
+            "p50Ms": 20.80000000000291,
+            "p95Ms": 25,
+            "maxMs": 29.200000000000728
+          },
+          "programCounts": [
+            154
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            8
+          ]
+        },
+        "after": {
+          "frameTimes": {
+            "count": 28,
+            "meanMs": 26.93571428571431,
+            "p50Ms": 25,
+            "p95Ms": 37.399999999999636,
+            "maxMs": 37.5
+          },
+          "programCounts": [
+            48
+          ],
+          "visibleCounts": [
+            8
+          ],
+          "activeCounts": [
+            8
+          ]
+        }
+      }
+    ],
+    "beforeProgramCounts": [
+      87,
+      121,
+      150,
+      154
+    ],
+    "afterProgramCounts": [
+      48
+    ],
+    "beforeVisibleLightCounts": [
+      1,
+      3,
+      8
+    ],
+    "afterVisibleLightCounts": [
+      8
+    ],
+    "beforeShadowProbe": {
+      "texelMetres": 0.0830078125,
+      "rows": [
+        {
+          "amount": 0,
+          "anchor": [
+            0,
+            3,
+            -80
+          ],
+          "lightPlane": [
+            -66.5640235470275,
+            39.16228173324794
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.01,
+          "anchor": [
+            0.005547001962252292,
+            3,
+            -79.99167949705662
+          ],
+          "lightPlane": [
+            -66.5540235470275,
+            39.16228173324793
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.02,
+          "anchor": [
+            0.011094003924504584,
+            3,
+            -79.98335899411325
+          ],
+          "lightPlane": [
+            -66.54402354702749,
+            39.16228173324794
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.03,
+          "anchor": [
+            0.016641005886756873,
+            3,
+            -79.97503849116987
+          ],
+          "lightPlane": [
+            -66.5340235470275,
+            39.16228173324794
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.04,
+          "anchor": [
+            0.022188007849009168,
+            3,
+            -79.96671798822649
+          ],
+          "lightPlane": [
+            -66.52402354702751,
+            39.16228173324794
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.08,
+          "anchor": [
+            0.044376015698018335,
+            3,
+            -79.93343597645297
+          ],
+          "lightPlane": [
+            -66.48402354702749,
+            39.16228173324793
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        }
+      ]
+    },
+    "afterShadowProbe": {
+      "texelMetres": 0.0830078125,
+      "rows": [
+        {
+          "amount": 0,
+          "anchor": [
+            0.007687830639161675,
+            3.009266062081487,
+            -80.01503096534152
+          ],
+          "lightPlane": [
+            -66.572265625,
+            39.179687500000014
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.01,
+          "anchor": [
+            0.007687830639161675,
+            3.009266062081487,
+            -80.01503096534152
+          ],
+          "lightPlane": [
+            -66.572265625,
+            39.179687500000014
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.02,
+          "anchor": [
+            0.007687830639161675,
+            3.009266062081487,
+            -80.01503096534152
+          ],
+          "lightPlane": [
+            -66.572265625,
+            39.179687500000014
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.03,
+          "anchor": [
+            0.007687830639161675,
+            3.009266062081487,
+            -80.01503096534152
+          ],
+          "lightPlane": [
+            -66.572265625,
+            39.179687500000014
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.04,
+          "anchor": [
+            0.0537322805211371,
+            3.009266062081487,
+            -79.94596429051856
+          ],
+          "lightPlane": [
+            -66.4892578125,
+            39.17968750000001
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        },
+        {
+          "amount": 0.08,
+          "anchor": [
+            0.0537322805211371,
+            3.009266062081487,
+            -79.94596429051856
+          ],
+          "lightPlane": [
+            -66.4892578125,
+            39.17968750000001
+          ],
+          "direction": [
+            -0.44294685733026473,
+            0.846520660675617,
+            0.29529790488684315
+          ]
+        }
+      ]
+    },
+    "errorsBefore": [],
+    "errorsAfter": [],
+    "browserMode": "Pinned Playwright default headless, own fresh session; no launch flags or persistent profile"
+  },
+  "lampCalibration": {
+    "metadataEvidence": {
+      "sourceObject": "Carnival promenade lantern",
+      "idPattern": "^socket-common-\\d+$",
+      "authoredSockets": 22,
+      "sourceCandela": 450,
+      "sourceDayCandela": 30,
+      "runtimeCandelaCeiling": 45,
+      "runtimeDayCandelaCeiling": 5,
+      "rangeMetres": 18
+    },
+    "visualEvidence": "Emissive-only ceiling did not remove nearby stone/body wash. In-tab isolation of the exact 11,6.6,-67 street point-light at factors 1,.2,.1,.05 established actual local illumination as the source. Final exact-fixture conversion preserves stone, metal and ground detail while retaining warm light. Ghost, spell and landmark sources are excluded.",
+    "materialScope": "Only common E2_LIGHT_glow and authored practical/correction diffuserPolicy material names receive emission ceiling2. Magic carriers and ghosts retain their original emission curve.",
+    "finalMatchingRuntimeLights": [
+      {
+        "position": [
+          11,
+          6.599999904632568,
+          -67
+        ],
+        "intensity": 44.98809504460608
+      }
+    ]
+  },
+  "finalIntegratedValidation": {
+    "url": "http://127.0.0.1:8791/public/world-v1.html?room=RENDER_FINAL_QA&review=1",
+    "nightStats": {
+      "calls": 5827,
+      "triangles": 46746306,
+      "geometries": 1410,
+      "textures": 132,
+      "loaded": [
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water",
+        "common",
+        "practicals",
+        "corrections",
+        "ride-carousel",
+        "landscape",
+        "seasonal",
+        "ocean",
+        "forest",
+        "ride-ferris",
+        "ride-coaster"
+      ],
+      "loading": [],
+      "practicalsBound": 16,
+      "lightCandidates": 489,
+      "ordinaryLampLightCandidates": 22,
+      "nightBlend": 0.9997023761151519,
+      "visibleLightSlots": 8,
+      "activePointLights": 8,
+      "activeLandmarkLights": 1,
+      "ordinaryLampMaterials": 11,
+      "shadowAnchorGame": [
+        8.503690185248496,
+        2.014212604148348,
+        -62.03520752068587
+      ],
+      "shadowTexelMetres": [
+        0.0830078125,
+        0.0830078125
+      ],
+      "atmosphere": {
+        "seasonal": {
+          "animatedNodes": 56,
+          "nightNodes": 1,
+          "visibleNightNodes": 1,
+          "dayNodes": 1,
+          "visibleDayNodes": 0
+        }
+      },
+      "effects": {
+        "quality": "medium",
+        "actorCapacity": 20,
+        "particleCapacity": 4480,
+        "fireworkCapacity": 20000,
+        "fireworkParticles": 0,
+        "shells": 0,
+        "activeCasts": 0,
+        "activeImpacts": 0,
+        "drawCallCeiling": 93,
+        "dynamicLights": 0,
+        "requestedLightLimit": 0,
+        "reducedMotion": false,
+        "blenderArtLoaded": true
+      },
+      "fps": 37,
+      "ready": true,
+      "playing": true,
+      "self": {
+        "id": "8dce6412-5502-4d50-b1aa-dd03978f7bcd",
+        "name": "游园同学",
+        "position": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80
+        },
+        "yaw": 0,
+        "pitch": -0.12,
+        "mode": "walk",
+        "action": null,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "giantUntil": 0,
+        "ride": null,
+        "quest": {
+          "completed": [],
+          "active": null,
+          "fish": 0
+        },
+        "cooldowns": {},
+        "grounded": true,
+        "lastSeq": 193,
+        "updatedAt": 1794578037.56605,
+        "blocked": null
+      },
+      "npcs": 33,
+      "presentation": {
+        "position": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80
+        },
+        "bodyYaw": 0,
+        "camera": [
+          8.5,
+          6,
+          -62
+        ],
+        "prediction": {
+          "historyFrames": 3,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 28.899999999999636,
+          "clockCorrectionSeconds": 0
+        }
+      },
+      "controls": {
+        "yaw": 0,
+        "pitch": -0.12,
+        "firstPerson": false,
+        "pointerLocked": false,
+        "dragging": false,
+        "pointerLockFailed": false
+      }
+    },
+    "dayStats": {
+      "calls": 6560,
+      "triangles": 56657842,
+      "geometries": 1427,
+      "textures": 132,
+      "loaded": [
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water",
+        "common",
+        "practicals",
+        "corrections",
+        "ride-carousel",
+        "landscape",
+        "seasonal",
+        "ocean",
+        "forest",
+        "ride-ferris",
+        "ride-coaster"
+      ],
+      "loading": [],
+      "practicalsBound": 16,
+      "lightCandidates": 489,
+      "ordinaryLampLightCandidates": 22,
+      "nightBlend": 0.00029160426298560963,
+      "visibleLightSlots": 8,
+      "activePointLights": 8,
+      "activeLandmarkLights": 0,
+      "ordinaryLampMaterials": 11,
+      "shadowAnchorGame": [
+        0.007687830639161675,
+        3.009266062081487,
+        -80.01503096534152
+      ],
+      "shadowTexelMetres": [
+        0.0830078125,
+        0.0830078125
+      ],
+      "atmosphere": {
+        "seasonal": {
+          "animatedNodes": 56,
+          "nightNodes": 1,
+          "visibleNightNodes": 0,
+          "dayNodes": 1,
+          "visibleDayNodes": 1
+        }
+      },
+      "effects": {
+        "quality": "medium",
+        "actorCapacity": 20,
+        "particleCapacity": 4480,
+        "fireworkCapacity": 20000,
+        "fireworkParticles": 0,
+        "shells": 0,
+        "activeCasts": 0,
+        "activeImpacts": 0,
+        "drawCallCeiling": 93,
+        "dynamicLights": 0,
+        "requestedLightLimit": 0,
+        "reducedMotion": false,
+        "blenderArtLoaded": true
+      },
+      "fps": 37,
+      "ready": true,
+      "playing": true,
+      "self": {
+        "id": "8dce6412-5502-4d50-b1aa-dd03978f7bcd",
+        "name": "游园同学",
+        "position": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80
+        },
+        "yaw": 0,
+        "pitch": -0.12,
+        "mode": "walk",
+        "action": null,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "giantUntil": 0,
+        "ride": null,
+        "quest": {
+          "completed": [],
+          "active": null,
+          "fish": 0
+        },
+        "cooldowns": {},
+        "grounded": true,
+        "lastSeq": 377,
+        "updatedAt": 1794578042.7071502,
+        "blocked": null
+      },
+      "npcs": 33,
+      "presentation": {
+        "position": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80
+        },
+        "bodyYaw": 0,
+        "camera": [
+          0,
+          7,
+          -80
+        ],
+        "prediction": {
+          "historyFrames": 2,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 28.899999999999636,
+          "clockCorrectionSeconds": 0
+        }
+      },
+      "controls": {
+        "yaw": 0,
+        "pitch": -0.12,
+        "firstPerson": false,
+        "pointerLocked": false,
+        "dragging": false,
+        "pointerLockFailed": false
+      }
+    },
+    "assetSnapshot": {
+      "recordedAt": "2026-11-13T13:54:50.603559+00:00",
+      "path": "assets\\world-v1\\seasonal.glb",
+      "bytes": 43867864,
+      "sha256": "a167c40f59480b46bae742b3ba1fe01484db103fc163f990e18f7ad1af862ca0",
+      "manifestAsset": {
+        "id": "seasonal",
+        "url": "/assets/world-v1/seasonal.glb",
+        "kind": "seasonal",
+        "bytes": 43872472,
+        "sha256": "926602fd0823a1621060c1e7b1c6a5ae866763329e50006b6cf52d7c051d5397"
+      },
+      "note": "Local manifest/GLB snapshot recorded immediately after this render QA. A subsequent authored geometry-only correction is handled by the parent final integration; this is not a validation claim for future asset bytes."
+    },
+    "stationary": {
+      "frameTimes": {
+        "count": 55,
+        "meanMs": 27.803636363636343,
+        "p50Ms": 29.100000000000364,
+        "p95Ms": 33.399999999999636,
+        "maxMs": 37.5
+      },
+      "cameraMaxMotionMetres": 0.0,
+      "shadowAnchorMaxMotionMetres": 0.0,
+      "sunDirectionMaxError": 0.0,
+      "programCounts": [
+        53
+      ],
+      "visibleLightSlots": [
+        8
+      ],
+      "firstSelfPosition": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80
+      },
+      "lastSelfPosition": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80
+      }
+    },
+    "walking": {
+      "frameTimes": {
+        "count": 58,
+        "meanMs": 25.934482758620703,
+        "p50Ms": 25,
+        "p95Ms": 29.299999999999272,
+        "maxMs": 41.70000000000073
+      },
+      "cameraMaxMotionMetres": 5.994441682211203,
+      "shadowAnchorMaxMotionMetres": 5.991967067327757,
+      "sunDirectionMaxError": 0.0,
+      "programCounts": [
+        53
+      ],
+      "visibleLightSlots": [
+        8
+      ],
+      "firstSelfPosition": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80.32088088989258
+      },
+      "lastSelfPosition": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -86.23999999999987
+      }
+    },
+    "errors": [],
+    "limitation": "Final stationary and W-walk samples verify camera/shadow/light statistics and visible day/night dressing. The short run is not full gameplay or remote-network acceptance.",
+    "browserMode": "Pinned Playwright default headless"
+  },
+  "unitTests": {
+    "command": "node --test tests/world-v1-render-stability.test.mjs",
+    "passed": 4,
+    "failed": 0,
+    "checks": [
+      "Shadow plane quantization and constant sun direction",
+      "Fixed visible count across candidates, daytime and explicit quality budgets",
+      "Only classified diffuser emission capped",
+      "Only exact common promenade fixture power converted"
+    ]
+  },
+  "artifacts": [
+    "output/video-motion-review/render-before-near-lamp.png",
+    "output/video-motion-review/render-after-near-lamp.png",
+    "output/video-motion-review/render-final-near-lamp.png",
+    "output/video-motion-review/render-final-day-street.png",
+    "output/video-motion-review/render-final-night-street.png",
+    "output/video-motion-review/render-final-day-walk.png",
+    "output/video-motion-review/lamp-calibration-1.png",
+    "output/video-motion-review/lamp-calibration-0.2.png",
+    "output/video-motion-review/lamp-calibration-0.1.png",
+    "output/video-motion-review/lamp-calibration-0.05.png"
+  ],
+  "filesChangedByRenderAgent": [
+    "src/world-v1/scene.js (render sections only; parent separately owns seasonal integration)",
+    "src/world-v1/render-stability.js",
+    "tests/world-v1-render-stability.test.mjs",
+    "output/world-v1-render-stability-verification.json"
+  ],
+  "originalUserVideo": {
+    "path": "C:/Users/ROG/Documents/xwechat_files/denghaonan309088068_3cc9/msg/video/2026-11/f7b49baf7842e03577b15c87925ae841.mp4",
+    "sha256": "e0f7a3af128b83e06c6a2e9e481e5ea252cd636c079649183ace4fb6425c66f4",
+    "modified": false,
+    "uploaded": false
+  }
+}
