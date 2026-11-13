@@ -1,0 +1,15 @@
+#npc-focus{position:fixed;z-index:8;pointer-events:none;transform:translate(-50%,-50%);text-align:center;color:#f3d5a0;text-shadow:0 2px 5px #000}
+.npc-focus-bracket{display:block;width:60px;height:64px;margin:auto;border:1px solid #d6a45ea6;border-radius:45% 45% 35% 35%;box-shadow:0 0 16px #d6a45e24;transition:width .18s,height .18s,border-color .18s}
+.npc-focus-caption{display:block;position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:5px 10px;background:#171d26ed;border:1px solid #9b815c;border-radius:5px;font-size:13px}
+#npc-focus.talking .npc-focus-bracket{width:74px;height:78px;border-color:#f0d39b;box-shadow:0 0 20px #d6a45e44}
+.label.project-npc-label{font-size:12px;color:#f6dcad;background:#191d27ed;border:1px solid #b28c56;padding:6px 10px}.project-npc-label::before{content:'!';font-weight:700;margin-right:7px;color:#f7c776}
+#hit-confirm{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;color:var(--hit-color,#f1d79e);pointer-events:none;z-index:12;text-shadow:0 2px 8px #000}#hit-confirm span{font-size:28px;line-height:1}#hit-confirm small{display:block;font-size:12px;white-space:nowrap;margin-top:8px}
+#damage-feedback{position:fixed;inset:0;z-index:7;pointer-events:none;box-shadow:inset 0 0 100px 15px #a34d38;background:radial-gradient(ellipse,transparent 60%,#92392133)}
+.dialogue{left:auto;right:28px;bottom:150px;transform:none;width:min(440px,calc(100vw - 48px));border-color:#b59463;box-shadow:0 12px 50px #0009}
+.dialogue-state{display:block;color:#e0ba86;font-size:11px;margin-bottom:12px;letter-spacing:.12em}
+.dialogue-state::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#e0ba86;margin-right:7px}
+.dialogue #npc-role{font-size:12px;color:#b7b3aa}.dialogue #npc-name{font-size:26px;margin:7px 0 13px}.dialogue #npc-line{font-size:15px;line-height:1.9;min-height:60px;border-top:1px solid #3c4653;padding-top:14px}
+.dialogue-hint{display:block;color:#b7b3aa;font-size:11px;margin-top:15px}.dialogue button{min-height:40px}
+body.conversing #crosshair,body.conversing .ability-hud{opacity:0;pointer-events:none}body.conversing .map-panel{opacity:.25}body.conversing #action-feedback{display:none}
+@media(max-width:850px){.dialogue{right:20px;bottom:70px;width:min(410px,calc(100vw - 40px));padding:18px}.dialogue #npc-line{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.npc-focus-bracket{transition:none}}

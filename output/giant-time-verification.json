@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-11",
+  "automated_tests": { "passed": 20, "failed": 0, "command": "node --test tests/*.test.mjs" },
+  "giant": { "key": "Q", "scale": 3, "duration_seconds": 10, "cooldown_seconds_from_cast": 25, "night_only": true },
+  "time": { "zone": "Asia/Shanghai", "night_start": "20:00", "day_start": "06:00", "default": "auto", "host_override": "manual until host restores auto or empty room is recreated", "authority": "host server clock" },
+  "browser_verified": ["Q casts with growing body, ring and particles", "independent peer sees giant then normal size", "cooldown display", "host manual daylight propagates", "restore auto returns to Beijing schedule", "non-host cannot override time", "third-person camera no longer passes through entrance sign", "no console errors in exercised flows"],
+  "automated_boundaries": ["19:59:59 to 20:00", "05:59:59 to 06:00", "across midnight", "giant duration and cooldown", "daylight and seated restrictions", "boarding/daylight cancel active giant", "growth collision near walls and corners"],
+  "limits": ["No new character models or per-character skill catalogue", "20 physical devices not tested"],
+  "server": { "port": 8787, "kept_running_for_user": true }
+}

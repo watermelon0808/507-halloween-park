@@ -1,0 +1,91 @@
+{
+  "version": "0.11.0",
+  "date": "2026-11-12",
+  "scope": "Playable prototype: ride pacing, HUD/settings/input and static rendering. Pending Blender style-review scene is not integrated.",
+  "skills": {
+    "awesome-design": "Applied project DESIGN.md to native game UI; no new framework or external fonts.",
+    "threejs-animation": "Applied deterministic absolute-clock ride motion and seam continuity checks.",
+    "threejs-performance": "Measured rendering and protected animated objects. Experimental merging was not enabled after A/B did not establish a frame-rate benefit.",
+    "playwright": "Used pinned local CLI for actual browser flow and seated ride cycles.",
+    "pixelfx": "Assessed but not added: its pixel sprite style does not match the current 3D art direction.",
+    "text-hygiene": "Inspected extracted reader-facing HTML prose with Watermarks-Text inspect: 1873 characters, 0 suspicious carriers. No statistical rewrite."
+  },
+  "unitRegression": {
+    "command": "node --test tests/*.test.mjs",
+    "passed": 155,
+    "failed": 0,
+    "skipped": 0,
+    "log": "output/opt11-unit-final.txt"
+  },
+  "performance": {
+    "enabledInRelease": false,
+    "scope": "Experimental merge A/B only; measured draw-call changes below are not a performance claim for the final release. Existing instancing remains enabled.",
+    "decision": "Do not enable extra merged buffers: calls fell about 2%, but observed FPS also fell, so a runtime performance benefit is unproven. Retain dynamic linkage protection and cumulative wheel-turn fixes.",
+    "conditions": "Joined room, 1440x900, FOV65, high quality, position (-2.4,0,48), same camera, one player on this machine",
+    "dayDrawCallsBefore": 2288,
+    "dayDrawCallsAfter": 2243,
+    "nightDrawCallsBefore": 2342,
+    "nightDrawCallsAfter": 2296,
+    "additionalTrianglesDay": 436,
+    "additionalTrianglesNight": 416,
+    "report": "output/opt11-render-ab.json",
+    "additionalMergedBufferBytesApproximate": 254048,
+    "existingInstancingRetained": true,
+    "fpsImprovementClaimed": false,
+    "dynamicLinkageFix": "Eight jet linkages retain explicit dynamic identity and are skipped by static batching.",
+    "wheelMotionFix": "Coaster wheel animation uses cumulative turns across the lap seam."
+  },
+  "browser": {
+    "finalReleaseSmoke": {
+      "complete": true,
+      "source": "Final source after experimental merge removal",
+      "checks": ["0.11 banner", "joined room", "HUD controls visible", "help starts at top", "Escape", "map opens and closes", "high quality state"],
+      "evidence": "output/playwright/opt11-release-smoke.js"
+    },
+    "coaster": {
+      "complete": true,
+      "observedLaps": [1, 2],
+      "observedStages": ["station", "launch", "lift", "crest", "drop", "climb", "cruise", "brake"],
+      "peakMetersPerSecond": 15.758,
+      "activeBeyondPrevious22SecondDuration": true,
+      "elapsedIncludingBoardingMs": 45942,
+      "evidence": "output/playwright/opt11-coaster.js"
+    },
+    "drop": {
+      "complete": true,
+      "observedCycles": [1, 2, 3],
+      "peakMetersPerSecond": 19.895,
+      "elapsedIncludingBoardingMs": 33975,
+      "seatedView": "first-person",
+      "evidence": "output/playwright/opt11-drop.js",
+      "issueFixedDuringQA": "world getMotion no longer overrides cycle labels or renders an undefined settle label. Full three-drop browser cycle passed after the fix."
+    },
+    "independentUIRegression": {
+      "complete": true,
+      "report": "output/playwright/uiverify11-ui-verification.json",
+      "finalEightChecks": "output/playwright/uiverify11-final-layout-fov.json",
+      "preferencesPersistAfterReload": true,
+      "nativeKeyboardFocusAndEscape": true,
+      "helpStartsAtTop": true,
+      "underwaterFirstAndThirdPerson": true,
+      "realBroomBoostFovNormal": 71,
+      "realBroomBoostFovReduced": 65,
+      "minimumFishingMapGapAt1024x600": 19,
+      "ownTestBrowserClosed": true
+    },
+    "initialUI": {
+      "primaryToolbarActions": 4,
+      "settingsToggleCount": 3,
+      "keyboardSpaceMenuActivation": true,
+      "escapeClosesMenu": true,
+      "helpAccessible": true,
+      "layout1024NoHorizontalOverflow": true,
+      "evidence": "output/playwright/opt11-ui.js"
+    }
+  },
+  "limits": [
+    "New Blender entrance-lake scene remains unapproved and unintegrated.",
+    "No twenty-device classroom or mainland public hosting test is claimed.",
+    "Browser evidence screenshots are internal QA files; no new image assets are integrated or delivered in this release. Their image metadata service audit remains pending after the prior automatic approval rejection; no image cleaning fallback was used."
+  ]
+}

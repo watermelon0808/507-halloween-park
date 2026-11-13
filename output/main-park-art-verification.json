@@ -1,0 +1,57 @@
+{
+  "version": "0.8.0",
+  "verifiedAt": "2026-11-11T23:40:00+08:00",
+  "scope": "Original terrestrial park architecture, central lake, scenery, surface materials and lighting; other future worlds await content decisions before art work.",
+  "projectsRetained": 32,
+  "automated": {
+    "command": "node --test tests/*.test.mjs",
+    "passed": 120,
+    "failed": 0,
+    "skipped": 0,
+    "log": "output/main-park-test-run.txt",
+    "coverage": ["ride seats and independent closed cycles", "NPC and path clearance", "real window openings", "shared surface resource ownership", "landscape bounds and resource stability", "broom building volumes", "20 connection capacity and room isolation", "ocean and relic gameplay regression"]
+  },
+  "browser": {
+    "engine": "Chromium WebGL2 through installed Playwright CLI",
+    "viewport": {"width": 1440, "height": 900, "pixelRatio": 1},
+    "checks": [
+      "Welcome screen identifies main park art preview 0.8 and enables entry.",
+      "Day and night entrance, lake and manor observed in the running game.",
+      "NPC E then 1 admits carousel and ferris wheel, switches to first person, completes the full ride and returns to boarding point.",
+      "Broom flight stops at x0 y20.68 z-15.40 before the new clock roof; further forward input does not pass through. Rising to y26.69 permits flight over it to z-22.78.",
+      "Central lake dive reaches y-6.45, activates underwater rendering, and returns to surface and shore without rendering errors.",
+      "Main park night fireworks and first/third person broom views remain functional.",
+      "Independent ARTQA2 browser switches polished to smooth and back, restoring environment and bloom correctly."
+    ],
+    "finalConsole": {"errors": 0, "warnings": 0},
+    "observedPerformance": {
+      "note": "Local point samples, not benchmarks or a 20-device guarantee. Locations, viewport and simultaneous browsers differ.",
+      "rootNightEntranceFps": "77-83 after shader warmup",
+      "rootOtherPositionsFps": "79-129 in inspected ride, walk and flight views",
+      "independentViewport": "1251x1278, renderer pixel ratio capped at 1.5",
+      "independentPolishedFps": "82-88",
+      "independentSmoothFps": "101-102"
+    }
+  },
+  "implementation": {
+    "externalAssetsOrMembershipsAdded": false,
+    "textureGeneration": "Local deterministic color, normal and roughness maps; no remote texture service.",
+    "water": "Analytic ripples, Fresnel and light fields; not full scene reflections.",
+    "effectsScope": "Polished main park view only; low quality, ocean, relic and underwater use direct rendering.",
+    "landscape": {"drawNodes": 30, "groundCoverClumps": 1500, "scatteredLeaves": 180, "groundCoverTriangles": 18720}
+  },
+  "hygiene": {
+    "readmeAndHtmlSuspiciousUnicode": 0,
+    "imageAudit": "output/main-park-image-audit.json",
+    "service": "127.0.0.1:8765, local inspection with upload name input.png",
+    "note": "No AI-specific metadata reported in inspected screenshots. c2patool unavailable; pixel-domain or secret-key watermark removal was neither performed nor claimed."
+  },
+  "limits": [
+    "First art refinement pass, not a claim of pixel-identical reference reproduction or finished final asset quality.",
+    "Characters remain skeleton placeholders; costume system and other six future worlds are not added by this change.",
+    "Ocean and relic retain their earlier scene art level.",
+    "20 physical devices and classroom network access were not tested in this pass.",
+    "LAN preview only; public hosting remains deferred as requested."
+  ],
+  "preview": "http://localhost:8787/?v=0.8"
+}

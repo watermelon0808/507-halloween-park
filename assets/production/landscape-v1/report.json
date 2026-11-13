@@ -1,0 +1,2840 @@
+{
+  "asset": "landscape-v1",
+  "stage": "Blender style-review pack; not integrated or runtime-tested",
+  "source": "landscape-v1.blend",
+  "append_collection": "ASSET_LANDSCAPE",
+  "glb": "landscape-v1.glb",
+  "coordinates": "park (x,y,z) -> Blender (x,-z,y); world transforms, no asset parents",
+  "blender_version": "5.2.2 LTS",
+  "objects": 224,
+  "templates": [
+    "bare_oak",
+    "copper_beech",
+    "silver_birch",
+    "drooping_cedar",
+    "shrub",
+    "fern",
+    "autumn_flowers",
+    "leaf_litter",
+    "bench",
+    "urn",
+    "barrel",
+    "sign",
+    "rail",
+    "pumpkin",
+    "carved_pumpkin"
+  ],
+  "triangles_instanced_scene": 314646,
+  "triangles_unique_templates": 23310,
+  "glb_meshes": 15,
+  "glb_nodes": 224,
+  "glb_materials": 6,
+  "glb_images": 3,
+  "glb_bytes": 4969416,
+  "glb_sha256": "b2d33eef8908c3fdc54591f8203566d3ec29361d718953366e747aba74871fa6",
+  "linked_mesh_instances": 209,
+  "maps": [
+    "landscape_basecolor.png",
+    "landscape_normal.png",
+    "landscape_orm.png"
+  ],
+  "atlas_resolution": [
+    1024,
+    1024
+  ],
+  "pbr": [
+    {
+      "name": "Landscape_Bark_directional_fissures",
+      "base": true,
+      "normal": true,
+      "metal_rough": true,
+      "double_sided": false
+    },
+    {
+      "name": "Landscape_Curved_foliage_and_petals",
+      "base": true,
+      "normal": true,
+      "metal_rough": true,
+      "double_sided": true
+    },
+    {
+      "name": "Landscape_Oak_slatted_furniture",
+      "base": true,
+      "normal": true,
+      "metal_rough": true,
+      "double_sided": false
+    },
+    {
+      "name": "Landscape_Painted_wrought_iron",
+      "base": true,
+      "normal": true,
+      "metal_rough": true,
+      "double_sided": false
+    },
+    {
+      "name": "Landscape_Ribbed_pumpkin_skin",
+      "base": true,
+      "normal": true,
+      "metal_rough": true,
+      "double_sided": false
+    },
+    {
+      "name": "Landscape_Maintained_limestone",
+      "base": true,
+      "normal": true,
+      "metal_rough": true,
+      "double_sided": false
+    }
+  ],
+  "bounds_blender": {
+    "min": [
+      -60.662349700927734,
+      -90.3106460571289,
+      0.010906370356678963
+    ],
+    "max": [
+      60.14839172363281,
+      66.13572692871094,
+      9.599343299865723
+    ]
+  },
+  "planting": "Four real branching tree templates; individually curved leaf strips and branch-root flares, no spherical tree canopies. Foreground/midground specimens and two-depth perimeter/backdrop woodland.",
+  "street_furniture": "Curved iron bench legs/arms, separated oak slats, fluted open stone urns, separate barrel staves/hoops, botanical sign easels, scrollwork tangent lake rails with posts and gaps.",
+  "pumpkins": "Ten-lobed swept skin, bent stem and leaf. Carved version has actual eye/mouth openings, inner shell and cut-edge thickness.",
+  "collision_seat_notes": "Tree trunk cylinder dimensions in object extras; benches have two local seat anchors. These are authoring annotations, not tested game collision/ride seating.",
+  "rail_opening_sample_centers": [
+    [
+      8.700837460069614,
+      19.829045492216892
+    ],
+    [
+      7.314035751463303,
+      21.05805995960855
+    ],
+    [
+      5.811887329863242,
+      22.065370423559223
+    ],
+    [
+      2.5577549440951426,
+      23.355082724632663
+    ],
+    [
+      0.8570905915751297,
+      23.61714502833072
+    ],
+    [
+      -0.8570905915751279,
+      23.61714502833072
+    ],
+    [
+      -2.557754944095144,
+      23.355082724632663
+    ],
+    [
+      -5.811887329863243,
+      22.065370423559223
+    ],
+    [
+      -7.314035751463307,
+      21.05805995960855
+    ],
+    [
+      -8.700837460069616,
+      19.829045492216892
+    ]
+  ],
+  "placements": [
+    {
+      "object": "copper_beech_000",
+      "kind": "copper_beech",
+      "park": [
+        -47.640684836484276,
+        0.04,
+        -41.01261242541535
+      ],
+      "scale": 1.0211983544687837,
+      "rotation_blender_z": 5.798494609895468,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "silver_birch_001",
+      "kind": "silver_birch",
+      "park": [
+        -47.39429203281133,
+        0.04,
+        -26.939998482280444
+      ],
+      "scale": 0.9436082600455464,
+      "rotation_blender_z": 5.616538242973609,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "drooping_cedar_002",
+      "kind": "drooping_cedar",
+      "park": [
+        -47.09907909994782,
+        0.04,
+        -10.96017612919307
+      ],
+      "scale": 0.8963089074151308,
+      "rotation_blender_z": 2.1999372604156657,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "bare_oak_003",
+      "kind": "bare_oak",
+      "park": [
+        -47.9638494624225,
+        0.04,
+        3.6831356319254605
+      ],
+      "scale": 0.9176410197648837,
+      "rotation_blender_z": 1.1205273206342974,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "copper_beech_004",
+      "kind": "copper_beech",
+      "park": [
+        -46.904868583353824,
+        0.04,
+        21.52798853510339
+      ],
+      "scale": 1.0302318683137233,
+      "rotation_blender_z": 4.096088460986889,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "silver_birch_005",
+      "kind": "silver_birch",
+      "park": [
+        -47.88113492356422,
+        0.04,
+        35.70370916926467
+      ],
+      "scale": 1.0304274615292681,
+      "rotation_blender_z": 2.812931740528089,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "drooping_cedar_006",
+      "kind": "drooping_cedar",
+      "park": [
+        -46.19574956433313,
+        0.04,
+        52.72840883469959
+      ],
+      "scale": 0.8967237352891989,
+      "rotation_blender_z": 5.4820052627294125,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "bare_oak_007",
+      "kind": "bare_oak",
+      "park": [
+        -46.83917037470833,
+        0.04,
+        67.38588369770824
+      ],
+      "scale": 1.0801317460305433,
+      "rotation_blender_z": 6.22709881120704,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "copper_beech_008",
+      "kind": "copper_beech",
+      "park": [
+        -47.29071647218499,
+        0.04,
+        81.6755532067983
+      ],
+      "scale": 1.0839072491616912,
+      "rotation_blender_z": 4.437449450920894,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "silver_birch_009",
+      "kind": "silver_birch",
+      "park": [
+        -54.081727011888795,
+        0.04,
+        -38.1483065802246
+      ],
+      "scale": 1.1577449553430161,
+      "rotation_blender_z": 5.66669088215795,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "drooping_cedar_010",
+      "kind": "drooping_cedar",
+      "park": [
+        -55.68718941688767,
+        0.04,
+        -5.9630694641463835
+      ],
+      "scale": 1.026397416786279,
+      "rotation_blender_z": 1.2178789520903703,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "bare_oak_011",
+      "kind": "bare_oak",
+      "park": [
+        -54.008300022960235,
+        0.04,
+        24.93720534006785
+      ],
+      "scale": 0.9175343367042856,
+      "rotation_blender_z": 4.112403170191762,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "copper_beech_012",
+      "kind": "copper_beech",
+      "park": [
+        -55.731737965013785,
+        0.04,
+        59.36636324981415
+      ],
+      "scale": 1.0315529526243512,
+      "rotation_blender_z": 3.637210869643135,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "silver_birch_013",
+      "kind": "silver_birch",
+      "park": [
+        -55.48113616226971,
+        0.04,
+        84.05981330016195
+      ],
+      "scale": 0.8968541824813454,
+      "rotation_blender_z": 2.037636581302877,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "drooping_cedar_014",
+      "kind": "drooping_cedar",
+      "park": [
+        47.361362964773654,
+        0.04,
+        -44.725283407388574
+      ],
+      "scale": 0.9076219276095664,
+      "rotation_blender_z": 0.9335631949892649,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "silver_birch_015",
+      "kind": "silver_birch",
+      "park": [
+        46.9169255205088,
+        0.04,
+        4.991170584449795
+      ],
+      "scale": 1.1248583739670197,
+      "rotation_blender_z": 5.356246593948455,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "drooping_cedar_016",
+      "kind": "drooping_cedar",
+      "park": [
+        46.503435532470505,
+        0.04,
+        20.626406575354405
+      ],
+      "scale": 0.9203517215303012,
+      "rotation_blender_z": 5.733556637425993,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "bare_oak_017",
+      "kind": "bare_oak",
+      "park": [
+        47.86981656737038,
+        0.04,
+        38.47957824976664
+      ],
+      "scale": 0.9502745635537353,
+      "rotation_blender_z": 6.282261767811706,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "copper_beech_018",
+      "kind": "copper_beech",
+      "park": [
+        46.83382198639648,
+        0.04,
+        54.01383796333828
+      ],
+      "scale": 0.9161090151900599,
+      "rotation_blender_z": 4.6903155933715865,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "silver_birch_019",
+      "kind": "silver_birch",
+      "park": [
+        47.19745060199867,
+        0.04,
+        68.61321135003925
+      ],
+      "scale": 1.1384321518441132,
+      "rotation_blender_z": 4.746498371843905,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "drooping_cedar_020",
+      "kind": "drooping_cedar",
+      "park": [
+        46.545246770377474,
+        0.04,
+        82.64452867800648
+      ],
+      "scale": 1.1266280047910013,
+      "rotation_blender_z": 3.1289583373610683,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "bare_oak_021",
+      "kind": "bare_oak",
+      "park": [
+        54.94852986108908,
+        0.04,
+        -38.67284279489629
+      ],
+      "scale": 1.0790406907330155,
+      "rotation_blender_z": 4.355885445578678,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "copper_beech_022",
+      "kind": "copper_beech",
+      "park": [
+        54.46439161842694,
+        0.04,
+        -5.577519323450591
+      ],
+      "scale": 1.1783641640628684,
+      "rotation_blender_z": 4.044530999173384,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "silver_birch_023",
+      "kind": "silver_birch",
+      "park": [
+        54.91156876268771,
+        0.04,
+        24.981508057832013
+      ],
+      "scale": 1.0523100884198564,
+      "rotation_blender_z": 3.098169881241247,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "drooping_cedar_024",
+      "kind": "drooping_cedar",
+      "park": [
+        55.90026987395826,
+        0.04,
+        59.65815007840672
+      ],
+      "scale": 0.9100151457762256,
+      "rotation_blender_z": 3.6319807416987087,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "bare_oak_025",
+      "kind": "bare_oak",
+      "park": [
+        55.509561111732495,
+        0.04,
+        86.34197067930866
+      ],
+      "scale": 1.1142547447457318,
+      "rotation_blender_z": 6.040231482436915,
+      "role": "perimeter layered woodland"
+    },
+    {
+      "object": "copper_beech_026",
+      "kind": "copper_beech",
+      "park": [
+        -43.87740254749305,
+        0.04,
+        -52.08612811495638
+      ],
+      "scale": 1.0488608395747212,
+      "rotation_blender_z": 5.92610875745247,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "silver_birch_027",
+      "kind": "silver_birch",
+      "park": [
+        -32.2859201144472,
+        0.04,
+        -52.190488321635804
+      ],
+      "scale": 0.9355477946340285,
+      "rotation_blender_z": 3.5552050185994037,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "drooping_cedar_028",
+      "kind": "drooping_cedar",
+      "park": [
+        -20.432251020818484,
+        0.04,
+        -52.316940456820184
+      ],
+      "scale": 1.053375489539065,
+      "rotation_blender_z": 3.237312125398419,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "silver_birch_029",
+      "kind": "silver_birch",
+      "park": [
+        15.410632159041256,
+        0.04,
+        -52.82021835467431
+      ],
+      "scale": 0.8770411467230382,
+      "rotation_blender_z": 5.684345425868488,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "drooping_cedar_030",
+      "kind": "drooping_cedar",
+      "park": [
+        27.790012167274387,
+        0.04,
+        -51.9480308542758
+      ],
+      "scale": 0.9794225589937933,
+      "rotation_blender_z": 2.196707863024795,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "bare_oak_031",
+      "kind": "bare_oak",
+      "park": [
+        39.50714101055402,
+        0.04,
+        -51.294456218254126
+      ],
+      "scale": 1.0049008062173683,
+      "rotation_blender_z": 5.997016091594623,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "copper_beech_032",
+      "kind": "copper_beech",
+      "park": [
+        -44.79308351793139,
+        0.04,
+        -61.558257533990684
+      ],
+      "scale": 0.9095069075160443,
+      "rotation_blender_z": 4.2702505442402146,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "silver_birch_033",
+      "kind": "silver_birch",
+      "park": [
+        -32.61526662163092,
+        0.04,
+        -61.977896312128
+      ],
+      "scale": 0.9762809083930426,
+      "rotation_blender_z": 2.4472115064525477,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "drooping_cedar_034",
+      "kind": "drooping_cedar",
+      "park": [
+        -20.203559992790588,
+        0.04,
+        -60.560717279940874
+      ],
+      "scale": 1.1457731232652324,
+      "rotation_blender_z": 3.535404940644847,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "silver_birch_035",
+      "kind": "silver_birch",
+      "park": [
+        -10.094343233730944,
+        0.04,
+        -61.1816417480845
+      ],
+      "scale": 0.8898499310805548,
+      "rotation_blender_z": 4.205175225360533,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "silver_birch_036",
+      "kind": "silver_birch",
+      "park": [
+        2.355672729743433,
+        0.04,
+        -60.93991194344101
+      ],
+      "scale": 0.9653836211258241,
+      "rotation_blender_z": 3.866496553949005,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "silver_birch_037",
+      "kind": "silver_birch",
+      "park": [
+        16.102725378998116,
+        0.04,
+        -60.84785765719401
+      ],
+      "scale": 0.9886287781758778,
+      "rotation_blender_z": 4.094552722125484,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "drooping_cedar_038",
+      "kind": "drooping_cedar",
+      "park": [
+        26.44065175907288,
+        0.04,
+        -60.50453969178664
+      ],
+      "scale": 1.0095064897446044,
+      "rotation_blender_z": 2.53828210821892,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "bare_oak_039",
+      "kind": "bare_oak",
+      "park": [
+        38.505404904402376,
+        0.04,
+        -60.96378777651851
+      ],
+      "scale": 0.9632457166417028,
+      "rotation_blender_z": 3.63097158196707,
+      "role": "north backdrop woodland"
+    },
+    {
+      "object": "silver_birch_040",
+      "kind": "silver_birch",
+      "park": [
+        -9,
+        0.04,
+        32
+      ],
+      "scale": 0.7615233860687809,
+      "rotation_blender_z": 4.849249385993783,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "silver_birch_041",
+      "kind": "silver_birch",
+      "park": [
+        9,
+        0.04,
+        32
+      ],
+      "scale": 0.9192004376605099,
+      "rotation_blender_z": 3.891923182377529,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "silver_birch_042",
+      "kind": "silver_birch",
+      "park": [
+        -9,
+        0.04,
+        65
+      ],
+      "scale": 0.9127617810294694,
+      "rotation_blender_z": 3.0622333095272922,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "silver_birch_043",
+      "kind": "silver_birch",
+      "park": [
+        9,
+        0.04,
+        65
+      ],
+      "scale": 0.8332810762205143,
+      "rotation_blender_z": 5.638771188731352,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "copper_beech_044",
+      "kind": "copper_beech",
+      "park": [
+        -19,
+        0.04,
+        39
+      ],
+      "scale": 0.8454202986668917,
+      "rotation_blender_z": 4.21297293881024,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "silver_birch_045",
+      "kind": "silver_birch",
+      "park": [
+        20,
+        0.04,
+        37
+      ],
+      "scale": 0.7605789900231331,
+      "rotation_blender_z": 1.1470569584773955,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "drooping_cedar_046",
+      "kind": "drooping_cedar",
+      "park": [
+        -22,
+        0.04,
+        62
+      ],
+      "scale": 0.8363496625432375,
+      "rotation_blender_z": 3.489761263022677,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "bare_oak_047",
+      "kind": "bare_oak",
+      "park": [
+        22,
+        0.04,
+        64
+      ],
+      "scale": 0.7913597091073982,
+      "rotation_blender_z": 4.411370080782439,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "copper_beech_048",
+      "kind": "copper_beech",
+      "park": [
+        -31,
+        0.04,
+        49
+      ],
+      "scale": 0.8159429819843044,
+      "rotation_blender_z": 0.8582090974832809,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "silver_birch_049",
+      "kind": "silver_birch",
+      "park": [
+        31,
+        0.04,
+        48
+      ],
+      "scale": 0.8944614313851339,
+      "rotation_blender_z": 5.66902629581394,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "drooping_cedar_050",
+      "kind": "drooping_cedar",
+      "park": [
+        -34,
+        0.04,
+        -34
+      ],
+      "scale": 0.8385287828464371,
+      "rotation_blender_z": 4.456654623084897,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "bare_oak_051",
+      "kind": "bare_oak",
+      "park": [
+        -30,
+        0.04,
+        -38
+      ],
+      "scale": 0.829629348883152,
+      "rotation_blender_z": 0.1831437977148283,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "copper_beech_052",
+      "kind": "copper_beech",
+      "park": [
+        -17,
+        0.04,
+        -37
+      ],
+      "scale": 0.7651437472728092,
+      "rotation_blender_z": 4.917808884589789,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "silver_birch_053",
+      "kind": "silver_birch",
+      "park": [
+        17,
+        0.04,
+        -45
+      ],
+      "scale": 0.8706049998120964,
+      "rotation_blender_z": 2.1643329374273486,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "drooping_cedar_054",
+      "kind": "drooping_cedar",
+      "park": [
+        27,
+        0.04,
+        -45
+      ],
+      "scale": 0.8723669740536845,
+      "rotation_blender_z": 4.022201884396323,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "bare_oak_055",
+      "kind": "bare_oak",
+      "park": [
+        -34,
+        0.04,
+        7
+      ],
+      "scale": 0.7843666690584039,
+      "rotation_blender_z": 5.588563074275879,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "copper_beech_056",
+      "kind": "copper_beech",
+      "park": [
+        34,
+        0.04,
+        7
+      ],
+      "scale": 0.9143680611790949,
+      "rotation_blender_z": 0.7070998887392944,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "silver_birch_057",
+      "kind": "silver_birch",
+      "park": [
+        -39,
+        0.04,
+        66
+      ],
+      "scale": 0.8091390859182976,
+      "rotation_blender_z": 5.855294011080855,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "drooping_cedar_058",
+      "kind": "drooping_cedar",
+      "park": [
+        39,
+        0.04,
+        65
+      ],
+      "scale": 0.7754089674569524,
+      "rotation_blender_z": 0.3557620004683406,
+      "role": "foreground/midground specimen"
+    },
+    {
+      "object": "bench_059",
+      "kind": "bench",
+      "park": [
+        -7.65,
+        0.04,
+        32
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.5707963267948966,
+      "role": "promenade resting place"
+    },
+    {
+      "object": "urn_060",
+      "kind": "urn",
+      "park": [
+        -8.05,
+        0.04,
+        33.65
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0,
+      "role": "urn"
+    },
+    {
+      "object": "autumn_flowers_061",
+      "kind": "autumn_flowers",
+      "park": [
+        -8.05,
+        0.97,
+        33.65
+      ],
+      "scale": 0.76,
+      "rotation_blender_z": 0,
+      "role": "autumn_flowers"
+    },
+    {
+      "object": "fern_062",
+      "kind": "fern",
+      "park": [
+        -9.0,
+        0.04,
+        30.5
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 0.9766183995805002,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_063",
+      "kind": "shrub",
+      "park": [
+        -9.6,
+        0.04,
+        34.2
+      ],
+      "scale": 1.13,
+      "rotation_blender_z": 1.2153822700968877,
+      "role": "shrub"
+    },
+    {
+      "object": "leaf_litter_064",
+      "kind": "leaf_litter",
+      "park": [
+        -7.9,
+        0.04,
+        31.2
+      ],
+      "scale": 0.7,
+      "rotation_blender_z": 5.896848959541017,
+      "role": "leaf_litter"
+    },
+    {
+      "object": "bench_065",
+      "kind": "bench",
+      "park": [
+        -7.65,
+        0.04,
+        42
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.5707963267948966,
+      "role": "promenade resting place"
+    },
+    {
+      "object": "urn_066",
+      "kind": "urn",
+      "park": [
+        -7.1,
+        0.04,
+        43.65
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0,
+      "role": "urn"
+    },
+    {
+      "object": "autumn_flowers_067",
+      "kind": "autumn_flowers",
+      "park": [
+        -7.1,
+        0.97,
+        43.65
+      ],
+      "scale": 0.76,
+      "rotation_blender_z": 0,
+      "role": "autumn_flowers"
+    },
+    {
+      "object": "fern_068",
+      "kind": "fern",
+      "park": [
+        -9.0,
+        0.04,
+        40.5
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 5.20889360940859,
+      "role": "fern"
+    },
+    {
+      "object": "leaf_litter_069",
+      "kind": "leaf_litter",
+      "park": [
+        -7.9,
+        0.04,
+        41.2
+      ],
+      "scale": 0.7,
+      "rotation_blender_z": 4.1802771090983954,
+      "role": "leaf_litter"
+    },
+    {
+      "object": "bench_070",
+      "kind": "bench",
+      "park": [
+        -7.65,
+        0.04,
+        65
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.5707963267948966,
+      "role": "promenade resting place"
+    },
+    {
+      "object": "urn_071",
+      "kind": "urn",
+      "park": [
+        -8.05,
+        0.04,
+        66.65
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0,
+      "role": "urn"
+    },
+    {
+      "object": "autumn_flowers_072",
+      "kind": "autumn_flowers",
+      "park": [
+        -8.05,
+        0.97,
+        66.65
+      ],
+      "scale": 0.76,
+      "rotation_blender_z": 0,
+      "role": "autumn_flowers"
+    },
+    {
+      "object": "fern_073",
+      "kind": "fern",
+      "park": [
+        -9.0,
+        0.04,
+        63.5
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 2.2570736575576484,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_074",
+      "kind": "shrub",
+      "park": [
+        -9.6,
+        0.04,
+        67.2
+      ],
+      "scale": 1.13,
+      "rotation_blender_z": 0.25813920897430753,
+      "role": "shrub"
+    },
+    {
+      "object": "leaf_litter_075",
+      "kind": "leaf_litter",
+      "park": [
+        -7.9,
+        0.04,
+        64.2
+      ],
+      "scale": 0.7,
+      "rotation_blender_z": 2.9290491627673747,
+      "role": "leaf_litter"
+    },
+    {
+      "object": "bench_076",
+      "kind": "bench",
+      "park": [
+        -7.65,
+        0.04,
+        76
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.5707963267948966,
+      "role": "promenade resting place"
+    },
+    {
+      "object": "urn_077",
+      "kind": "urn",
+      "park": [
+        -8.05,
+        0.04,
+        77.65
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0,
+      "role": "urn"
+    },
+    {
+      "object": "autumn_flowers_078",
+      "kind": "autumn_flowers",
+      "park": [
+        -8.05,
+        0.97,
+        77.65
+      ],
+      "scale": 0.76,
+      "rotation_blender_z": 0,
+      "role": "autumn_flowers"
+    },
+    {
+      "object": "fern_079",
+      "kind": "fern",
+      "park": [
+        -9.0,
+        0.04,
+        74.5
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 2.677422806580517,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_080",
+      "kind": "shrub",
+      "park": [
+        -9.6,
+        0.04,
+        78.2
+      ],
+      "scale": 1.13,
+      "rotation_blender_z": 5.292588764729751,
+      "role": "shrub"
+    },
+    {
+      "object": "leaf_litter_081",
+      "kind": "leaf_litter",
+      "park": [
+        -7.9,
+        0.04,
+        75.2
+      ],
+      "scale": 0.7,
+      "rotation_blender_z": 4.801476854361207,
+      "role": "leaf_litter"
+    },
+    {
+      "object": "shrub_082",
+      "kind": "shrub",
+      "park": [
+        -10.647806909771221,
+        0.04,
+        34
+      ],
+      "scale": 0.9876593954947003,
+      "rotation_blender_z": 3.9248687053626212,
+      "role": "shrub"
+    },
+    {
+      "object": "shrub_083",
+      "kind": "shrub",
+      "park": [
+        -10.754988546039744,
+        0.04,
+        38
+      ],
+      "scale": 1.195638098332852,
+      "rotation_blender_z": 0.039118943152884667,
+      "role": "shrub"
+    },
+    {
+      "object": "shrub_084",
+      "kind": "shrub",
+      "park": [
+        -10.792509532322425,
+        0.04,
+        59
+      ],
+      "scale": 0.8598850855461967,
+      "rotation_blender_z": 4.718066237516439,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_085",
+      "kind": "fern",
+      "park": [
+        -11.7,
+        0.04,
+        59.8
+      ],
+      "scale": 0.85,
+      "rotation_blender_z": 3.940101005413757,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_086",
+      "kind": "shrub",
+      "park": [
+        -10.617373688100097,
+        0.04,
+        61
+      ],
+      "scale": 1.105177355193694,
+      "rotation_blender_z": 5.8098339098860645,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_087",
+      "kind": "fern",
+      "park": [
+        -11.7,
+        0.04,
+        61.8
+      ],
+      "scale": 0.85,
+      "rotation_blender_z": 1.6307528731399545,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_088",
+      "kind": "shrub",
+      "park": [
+        -10.235522445781864,
+        0.04,
+        69
+      ],
+      "scale": 0.8596267802844461,
+      "rotation_blender_z": 3.4083237445695302,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_089",
+      "kind": "fern",
+      "park": [
+        -11.7,
+        0.04,
+        69.8
+      ],
+      "scale": 0.85,
+      "rotation_blender_z": 3.9067463338947537,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_090",
+      "kind": "shrub",
+      "park": [
+        -10.596132870454504,
+        0.04,
+        73
+      ],
+      "scale": 0.9048787803718468,
+      "rotation_blender_z": 4.000297128081652,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_091",
+      "kind": "fern",
+      "park": [
+        -11.7,
+        0.04,
+        73.8
+      ],
+      "scale": 0.85,
+      "rotation_blender_z": 5.321987475230073,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_092",
+      "kind": "shrub",
+      "park": [
+        -18,
+        0.04,
+        35
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 1.6211365659569303,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_093",
+      "kind": "fern",
+      "park": [
+        -19,
+        0.04,
+        35.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 5.981724866280836,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_094",
+      "kind": "shrub",
+      "park": [
+        -22,
+        0.04,
+        43
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 1.1411848269961635,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_095",
+      "kind": "fern",
+      "park": [
+        -23,
+        0.04,
+        43.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 1.4473404090798327,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_096",
+      "kind": "shrub",
+      "park": [
+        -30,
+        0.04,
+        40
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 2.7248913988424697,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_097",
+      "kind": "fern",
+      "park": [
+        -31,
+        0.04,
+        40.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 2.8643400506761165,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_098",
+      "kind": "shrub",
+      "park": [
+        -33,
+        0.04,
+        54
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 5.000155256955516,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_099",
+      "kind": "fern",
+      "park": [
+        -34,
+        0.04,
+        54.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 1.793060489659054,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_100",
+      "kind": "shrub",
+      "park": [
+        -37,
+        0.04,
+        68
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 0.4071432745392498,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_101",
+      "kind": "fern",
+      "park": [
+        -38,
+        0.04,
+        68.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 3.582119082731948,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_102",
+      "kind": "shrub",
+      "park": [
+        -39,
+        0.04,
+        19
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 0.007590082348337912,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_103",
+      "kind": "fern",
+      "park": [
+        -40,
+        0.04,
+        19.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 2.7149689854003345,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_104",
+      "kind": "shrub",
+      "park": [
+        -37,
+        0.04,
+        -42
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 5.185019092409985,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_105",
+      "kind": "fern",
+      "park": [
+        -38,
+        0.04,
+        -41.3
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 5.559807426295637,
+      "role": "fern"
+    },
+    {
+      "object": "barrel_106",
+      "kind": "barrel",
+      "park": [
+        -8.8,
+        0.04,
+        35
+      ],
+      "scale": 0.82,
+      "rotation_blender_z": 0,
+      "role": "barrel"
+    },
+    {
+      "object": "pumpkin_107",
+      "kind": "pumpkin",
+      "park": [
+        -8.5,
+        0.04,
+        35.8
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 3.303988136890908,
+      "role": "pumpkin"
+    },
+    {
+      "object": "carved_pumpkin_108",
+      "kind": "carved_pumpkin",
+      "park": [
+        -7.7,
+        0.04,
+        36.0
+      ],
+      "scale": 0.72,
+      "rotation_blender_z": 0.2012679805078313,
+      "role": "carved_pumpkin"
+    },
+    {
+      "object": "barrel_109",
+      "kind": "barrel",
+      "park": [
+        -8.8,
+        0.04,
+        64
+      ],
+      "scale": 0.82,
+      "rotation_blender_z": 0,
+      "role": "barrel"
+    },
+    {
+      "object": "pumpkin_110",
+      "kind": "pumpkin",
+      "park": [
+        -8.5,
+        0.04,
+        64.8
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 4.745897643768586,
+      "role": "pumpkin"
+    },
+    {
+      "object": "carved_pumpkin_111",
+      "kind": "carved_pumpkin",
+      "park": [
+        -7.7,
+        0.04,
+        65.0
+      ],
+      "scale": 0.72,
+      "rotation_blender_z": 0.19525396872389653,
+      "role": "carved_pumpkin"
+    },
+    {
+      "object": "sign_112",
+      "kind": "sign",
+      "park": [
+        -6.8,
+        0.04,
+        30.5
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0.18,
+      "role": "sign"
+    },
+    {
+      "object": "bench_113",
+      "kind": "bench",
+      "park": [
+        7.65,
+        0.04,
+        32
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.5707963267948966,
+      "role": "promenade resting place"
+    },
+    {
+      "object": "urn_114",
+      "kind": "urn",
+      "park": [
+        8.05,
+        0.04,
+        33.65
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0,
+      "role": "urn"
+    },
+    {
+      "object": "autumn_flowers_115",
+      "kind": "autumn_flowers",
+      "park": [
+        8.05,
+        0.97,
+        33.65
+      ],
+      "scale": 0.76,
+      "rotation_blender_z": 0,
+      "role": "autumn_flowers"
+    },
+    {
+      "object": "fern_116",
+      "kind": "fern",
+      "park": [
+        9.0,
+        0.04,
+        30.5
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 0.37055255633788753,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_117",
+      "kind": "shrub",
+      "park": [
+        9.6,
+        0.04,
+        34.2
+      ],
+      "scale": 1.13,
+      "rotation_blender_z": 1.8056772068217648,
+      "role": "shrub"
+    },
+    {
+      "object": "leaf_litter_118",
+      "kind": "leaf_litter",
+      "park": [
+        7.9,
+        0.04,
+        31.2
+      ],
+      "scale": 0.7,
+      "rotation_blender_z": 2.853578690103423,
+      "role": "leaf_litter"
+    },
+    {
+      "object": "bench_119",
+      "kind": "bench",
+      "park": [
+        7.65,
+        0.04,
+        42
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.5707963267948966,
+      "role": "promenade resting place"
+    },
+    {
+      "object": "urn_120",
+      "kind": "urn",
+      "park": [
+        7.1,
+        0.04,
+        43.65
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0,
+      "role": "urn"
+    },
+    {
+      "object": "autumn_flowers_121",
+      "kind": "autumn_flowers",
+      "park": [
+        7.1,
+        0.97,
+        43.65
+      ],
+      "scale": 0.76,
+      "rotation_blender_z": 0,
+      "role": "autumn_flowers"
+    },
+    {
+      "object": "fern_122",
+      "kind": "fern",
+      "park": [
+        9.0,
+        0.04,
+        40.5
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 2.9496516991124375,
+      "role": "fern"
+    },
+    {
+      "object": "leaf_litter_123",
+      "kind": "leaf_litter",
+      "park": [
+        7.9,
+        0.04,
+        41.2
+      ],
+      "scale": 0.7,
+      "rotation_blender_z": 4.350452683449196,
+      "role": "leaf_litter"
+    },
+    {
+      "object": "bench_124",
+      "kind": "bench",
+      "park": [
+        7.65,
+        0.04,
+        65
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.5707963267948966,
+      "role": "promenade resting place"
+    },
+    {
+      "object": "urn_125",
+      "kind": "urn",
+      "park": [
+        8.05,
+        0.04,
+        66.65
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0,
+      "role": "urn"
+    },
+    {
+      "object": "autumn_flowers_126",
+      "kind": "autumn_flowers",
+      "park": [
+        8.05,
+        0.97,
+        66.65
+      ],
+      "scale": 0.76,
+      "rotation_blender_z": 0,
+      "role": "autumn_flowers"
+    },
+    {
+      "object": "fern_127",
+      "kind": "fern",
+      "park": [
+        9.0,
+        0.04,
+        63.5
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 1.672237287494485,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_128",
+      "kind": "shrub",
+      "park": [
+        9.6,
+        0.04,
+        67.2
+      ],
+      "scale": 1.13,
+      "rotation_blender_z": 4.504791425920432,
+      "role": "shrub"
+    },
+    {
+      "object": "leaf_litter_129",
+      "kind": "leaf_litter",
+      "park": [
+        7.9,
+        0.04,
+        64.2
+      ],
+      "scale": 0.7,
+      "rotation_blender_z": 0.5038752889221139,
+      "role": "leaf_litter"
+    },
+    {
+      "object": "bench_130",
+      "kind": "bench",
+      "park": [
+        7.65,
+        0.04,
+        76
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.5707963267948966,
+      "role": "promenade resting place"
+    },
+    {
+      "object": "urn_131",
+      "kind": "urn",
+      "park": [
+        8.05,
+        0.04,
+        77.65
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": 0,
+      "role": "urn"
+    },
+    {
+      "object": "autumn_flowers_132",
+      "kind": "autumn_flowers",
+      "park": [
+        8.05,
+        0.97,
+        77.65
+      ],
+      "scale": 0.76,
+      "rotation_blender_z": 0,
+      "role": "autumn_flowers"
+    },
+    {
+      "object": "fern_133",
+      "kind": "fern",
+      "park": [
+        9.0,
+        0.04,
+        74.5
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 4.53469832076696,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_134",
+      "kind": "shrub",
+      "park": [
+        9.6,
+        0.04,
+        78.2
+      ],
+      "scale": 1.13,
+      "rotation_blender_z": 0.45933603136112944,
+      "role": "shrub"
+    },
+    {
+      "object": "leaf_litter_135",
+      "kind": "leaf_litter",
+      "park": [
+        7.9,
+        0.04,
+        75.2
+      ],
+      "scale": 0.7,
+      "rotation_blender_z": 5.897489210294655,
+      "role": "leaf_litter"
+    },
+    {
+      "object": "shrub_136",
+      "kind": "shrub",
+      "park": [
+        10.717937231522274,
+        0.04,
+        34
+      ],
+      "scale": 0.8586418361904212,
+      "rotation_blender_z": 0.6505759919620986,
+      "role": "shrub"
+    },
+    {
+      "object": "shrub_137",
+      "kind": "shrub",
+      "park": [
+        10.486398243692864,
+        0.04,
+        38
+      ],
+      "scale": 1.193679244379075,
+      "rotation_blender_z": 1.3770027606080903,
+      "role": "shrub"
+    },
+    {
+      "object": "shrub_138",
+      "kind": "shrub",
+      "park": [
+        10.798183759078482,
+        0.04,
+        59
+      ],
+      "scale": 0.8629671575042822,
+      "rotation_blender_z": 2.3983411064131617,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_139",
+      "kind": "fern",
+      "park": [
+        11.7,
+        0.04,
+        59.8
+      ],
+      "scale": 0.85,
+      "rotation_blender_z": 4.503229106560795,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_140",
+      "kind": "shrub",
+      "park": [
+        10.85110275027356,
+        0.04,
+        61
+      ],
+      "scale": 0.771460064082932,
+      "rotation_blender_z": 0.40498150867785787,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_141",
+      "kind": "fern",
+      "park": [
+        11.7,
+        0.04,
+        61.8
+      ],
+      "scale": 0.85,
+      "rotation_blender_z": 3.75772407080136,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_142",
+      "kind": "shrub",
+      "park": [
+        10.35561870668898,
+        0.04,
+        69
+      ],
+      "scale": 0.7962426724992413,
+      "rotation_blender_z": 0.37546557175532413,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_143",
+      "kind": "fern",
+      "park": [
+        11.7,
+        0.04,
+        69.8
+      ],
+      "scale": 0.85,
+      "rotation_blender_z": 5.858285905198139,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_144",
+      "kind": "shrub",
+      "park": [
+        10.37091230379213,
+        0.04,
+        73
+      ],
+      "scale": 0.9302285118701642,
+      "rotation_blender_z": 4.979846356999458,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_145",
+      "kind": "fern",
+      "park": [
+        11.7,
+        0.04,
+        73.8
+      ],
+      "scale": 0.85,
+      "rotation_blender_z": 0.07830219232101676,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_146",
+      "kind": "shrub",
+      "park": [
+        18,
+        0.04,
+        35
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 1.026358513515302,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_147",
+      "kind": "fern",
+      "park": [
+        19,
+        0.04,
+        35.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 4.254738989938481,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_148",
+      "kind": "shrub",
+      "park": [
+        22,
+        0.04,
+        43
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 1.337356056933108,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_149",
+      "kind": "fern",
+      "park": [
+        23,
+        0.04,
+        43.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 4.341393385995449,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_150",
+      "kind": "shrub",
+      "park": [
+        30,
+        0.04,
+        40
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 4.891002643591278,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_151",
+      "kind": "fern",
+      "park": [
+        31,
+        0.04,
+        40.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 1.4853003923669246,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_152",
+      "kind": "shrub",
+      "park": [
+        33,
+        0.04,
+        54
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 4.323332299761783,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_153",
+      "kind": "fern",
+      "park": [
+        34,
+        0.04,
+        54.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 3.5371788892716323,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_154",
+      "kind": "shrub",
+      "park": [
+        37,
+        0.04,
+        68
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 3.352090056858806,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_155",
+      "kind": "fern",
+      "park": [
+        38,
+        0.04,
+        68.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 5.499669252692894,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_156",
+      "kind": "shrub",
+      "park": [
+        39,
+        0.04,
+        19
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 4.105903638383832,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_157",
+      "kind": "fern",
+      "park": [
+        40,
+        0.04,
+        19.7
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 4.1560529035282245,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_158",
+      "kind": "shrub",
+      "park": [
+        37,
+        0.04,
+        -42
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 2.398017379740064,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_159",
+      "kind": "fern",
+      "park": [
+        38,
+        0.04,
+        -41.3
+      ],
+      "scale": 1.1,
+      "rotation_blender_z": 4.445057257241997,
+      "role": "fern"
+    },
+    {
+      "object": "barrel_160",
+      "kind": "barrel",
+      "park": [
+        8.8,
+        0.04,
+        35
+      ],
+      "scale": 0.82,
+      "rotation_blender_z": 0,
+      "role": "barrel"
+    },
+    {
+      "object": "pumpkin_161",
+      "kind": "pumpkin",
+      "park": [
+        8.5,
+        0.04,
+        35.8
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 3.4927589656444926,
+      "role": "pumpkin"
+    },
+    {
+      "object": "carved_pumpkin_162",
+      "kind": "carved_pumpkin",
+      "park": [
+        7.7,
+        0.04,
+        36.0
+      ],
+      "scale": 0.72,
+      "rotation_blender_z": 0.24357960872220064,
+      "role": "carved_pumpkin"
+    },
+    {
+      "object": "barrel_163",
+      "kind": "barrel",
+      "park": [
+        8.8,
+        0.04,
+        64
+      ],
+      "scale": 0.82,
+      "rotation_blender_z": 0,
+      "role": "barrel"
+    },
+    {
+      "object": "pumpkin_164",
+      "kind": "pumpkin",
+      "park": [
+        8.5,
+        0.04,
+        64.8
+      ],
+      "scale": 0.92,
+      "rotation_blender_z": 2.3921456170089566,
+      "role": "pumpkin"
+    },
+    {
+      "object": "carved_pumpkin_165",
+      "kind": "carved_pumpkin",
+      "park": [
+        7.7,
+        0.04,
+        65.0
+      ],
+      "scale": 0.72,
+      "rotation_blender_z": 0.20533730438416511,
+      "role": "carved_pumpkin"
+    },
+    {
+      "object": "sign_166",
+      "kind": "sign",
+      "park": [
+        6.8,
+        0.04,
+        30.5
+      ],
+      "scale": 0.9,
+      "rotation_blender_z": -0.18,
+      "role": "sign"
+    },
+    {
+      "object": "rail_167",
+      "kind": "rail",
+      "park": [
+        13.65,
+        0.14,
+        7.0
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.5707963267948966,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_168",
+      "kind": "rail",
+      "park": [
+        13.542365672942623,
+        0.14,
+        9.086798338845666
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.6739957257403348,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_169",
+      "kind": "rail",
+      "park": [
+        13.221160149405815,
+        0.14,
+        11.140686621294833
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.7782615638158077,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_170",
+      "kind": "rail",
+      "park": [
+        12.691449032374633,
+        0.14,
+        13.129273802199886
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.8846570144325991,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_171",
+      "kind": "rail",
+      "park": [
+        11.961586182598738,
+        0.14,
+        15.02119867379356
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.9942320214372877,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_172",
+      "kind": "rail",
+      "park": [
+        11.043081973218033,
+        0.14,
+        16.786624450669677
+      ],
+      "scale": 1,
+      "rotation_blender_z": -2.107999322236738,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_173",
+      "kind": "rail",
+      "park": [
+        9.950421764302268,
+        0.14,
+        18.397709313712664
+      ],
+      "scale": 1,
+      "rotation_blender_z": -2.226888438671687,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_174",
+      "kind": "rail",
+      "park": [
+        4.218081973218033,
+        0.14,
+        22.835090996314307
+      ],
+      "scale": 1,
+      "rotation_blender_z": -2.764253533372118,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_175",
+      "kind": "rail",
+      "park": [
+        -4.218081973218031,
+        0.14,
+        22.835090996314307
+      ],
+      "scale": 1,
+      "rotation_blender_z": 2.764253533372118,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_176",
+      "kind": "rail",
+      "park": [
+        -9.950421764302265,
+        0.14,
+        18.397709313712667
+      ],
+      "scale": 1,
+      "rotation_blender_z": 2.226888438671687,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_177",
+      "kind": "rail",
+      "park": [
+        -11.043081973218031,
+        0.14,
+        16.786624450669677
+      ],
+      "scale": 1,
+      "rotation_blender_z": 2.1079993222367386,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_178",
+      "kind": "rail",
+      "park": [
+        -11.961586182598737,
+        0.14,
+        15.021198673793563
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.994232021437288,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_179",
+      "kind": "rail",
+      "park": [
+        -12.691449032374631,
+        0.14,
+        13.12927380219989
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.8846570144325991,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_180",
+      "kind": "rail",
+      "park": [
+        -13.221160149405815,
+        0.14,
+        11.140686621294833
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.7782615638158077,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_181",
+      "kind": "rail",
+      "park": [
+        -13.542365672942623,
+        0.14,
+        9.086798338845671
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.673995725740335,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_182",
+      "kind": "rail",
+      "park": [
+        -13.65,
+        0.14,
+        7.000000000000002
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.5707963267948968,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_183",
+      "kind": "rail",
+      "park": [
+        -13.542365672942623,
+        0.14,
+        4.913201661154334
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.4675969278494583,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_184",
+      "kind": "rail",
+      "park": [
+        -13.221160149405815,
+        0.14,
+        2.8593133787051643
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.3633310897739854,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_185",
+      "kind": "rail",
+      "park": [
+        -12.69144903237463,
+        0.14,
+        0.8707261978001064
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.2569356391571938,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_186",
+      "kind": "rail",
+      "park": [
+        -11.96158618259874,
+        0.14,
+        -1.0211986737935543
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.1473606321525058,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_187",
+      "kind": "rail",
+      "park": [
+        -11.043081973218033,
+        0.14,
+        -2.7866244506696756
+      ],
+      "scale": 1,
+      "rotation_blender_z": 1.0335933313530552,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_188",
+      "kind": "rail",
+      "park": [
+        -9.950421764302268,
+        0.14,
+        -4.3977093137126655
+      ],
+      "scale": 1,
+      "rotation_blender_z": 0.9147042149181062,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_189",
+      "kind": "rail",
+      "park": [
+        -8.700837460069613,
+        0.14,
+        -5.829045492216892
+      ],
+      "scale": 1,
+      "rotation_blender_z": 0.7899225471985775,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_190",
+      "kind": "rail",
+      "park": [
+        -7.3140357514633,
+        0.14,
+        -7.058059959608553
+      ],
+      "scale": 1,
+      "rotation_blender_z": 0.6587450831125262,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_191",
+      "kind": "rail",
+      "park": [
+        -5.811887329863235,
+        0.14,
+        -8.065370423559228
+      ],
+      "scale": 1,
+      "rotation_blender_z": 0.5210711475816782,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_192",
+      "kind": "rail",
+      "park": [
+        -4.218081973218034,
+        0.14,
+        -8.835090996314305
+      ],
+      "scale": 1,
+      "rotation_blender_z": 0.3773391202176754,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_193",
+      "kind": "rail",
+      "park": [
+        -2.5577549440951413,
+        0.14,
+        -9.355082724632666
+      ],
+      "scale": 1,
+      "rotation_blender_z": 0.22861748199337423,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_194",
+      "kind": "rail",
+      "park": [
+        -0.8570905915751253,
+        0.14,
+        -9.617145028330722
+      ],
+      "scale": 1,
+      "rotation_blender_z": 0.07659194327417805,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_195",
+      "kind": "rail",
+      "park": [
+        0.8570905915751202,
+        0.14,
+        -9.617145028330722
+      ],
+      "scale": 1,
+      "rotation_blender_z": -0.07659194327417759,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_196",
+      "kind": "rail",
+      "park": [
+        2.5577549440951364,
+        0.14,
+        -9.355082724632666
+      ],
+      "scale": 1,
+      "rotation_blender_z": -0.22861748199337378,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_197",
+      "kind": "rail",
+      "park": [
+        4.2180819732180295,
+        0.14,
+        -8.835090996314307
+      ],
+      "scale": 1,
+      "rotation_blender_z": -0.37733912021767496,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_198",
+      "kind": "rail",
+      "park": [
+        5.8118873298632305,
+        0.14,
+        -8.06537042355923
+      ],
+      "scale": 1,
+      "rotation_blender_z": -0.5210711475816778,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_199",
+      "kind": "rail",
+      "park": [
+        7.314035751463296,
+        0.14,
+        -7.058059959608558
+      ],
+      "scale": 1,
+      "rotation_blender_z": -0.6587450831125257,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_200",
+      "kind": "rail",
+      "park": [
+        8.700837460069609,
+        0.14,
+        -5.8290454922168955
+      ],
+      "scale": 1,
+      "rotation_blender_z": -0.7899225471985772,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_201",
+      "kind": "rail",
+      "park": [
+        9.950421764302263,
+        0.14,
+        -4.397709313712671
+      ],
+      "scale": 1,
+      "rotation_blender_z": -0.9147042149181057,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_202",
+      "kind": "rail",
+      "park": [
+        11.043081973218031,
+        0.14,
+        -2.786624450669681
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.0335933313530548,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_203",
+      "kind": "rail",
+      "park": [
+        11.961586182598738,
+        0.14,
+        -1.0211986737935597
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.1473606321525056,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_204",
+      "kind": "rail",
+      "park": [
+        12.691449032374628,
+        0.14,
+        0.8707261978001002
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.2569356391571935,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_205",
+      "kind": "rail",
+      "park": [
+        13.221160149405813,
+        0.14,
+        2.859313378705159
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.3633310897739852,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "rail_206",
+      "kind": "rail",
+      "park": [
+        13.542365672942623,
+        0.14,
+        4.913201661154328
+      ],
+      "scale": 1,
+      "rotation_blender_z": -1.467596927849458,
+      "role": "lake tangent railing; terminal posts included"
+    },
+    {
+      "object": "shrub_207",
+      "kind": "shrub",
+      "park": [
+        20.0,
+        0.04,
+        7.0
+      ],
+      "scale": 0.9631210776263168,
+      "rotation_blender_z": 3.533704309754739,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_208",
+      "kind": "fern",
+      "park": [
+        19.41883634852104,
+        0.04,
+        12.552123411471339
+      ],
+      "scale": 0.8482316789557199,
+      "rotation_blender_z": 0.7104804353714098,
+      "role": "fern"
+    },
+    {
+      "object": "fern_209",
+      "kind": "fern",
+      "park": [
+        11.361294934623116,
+        0.04,
+        26.09322568873283
+      ],
+      "scale": 0.8015335870094217,
+      "rotation_blender_z": 4.941864084867979,
+      "role": "fern"
+    },
+    {
+      "object": "fern_210",
+      "kind": "fern",
+      "park": [
+        7.092097740850711,
+        0.04,
+        28.692376830301622
+      ],
+      "scale": 0.8309749101036479,
+      "rotation_blender_z": 2.402764361636937,
+      "role": "fern"
+    },
+    {
+      "object": "fern_211",
+      "kind": "fern",
+      "park": [
+        -7.092097740850713,
+        0.04,
+        28.692376830301622
+      ],
+      "scale": 0.8535337587881469,
+      "rotation_blender_z": 5.6058276856392935,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_212",
+      "kind": "shrub",
+      "park": [
+        -11.361294934623114,
+        0.04,
+        26.09322568873283
+      ],
+      "scale": 1.0466370426986917,
+      "rotation_blender_z": 5.895194109093249,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_213",
+      "kind": "fern",
+      "park": [
+        -14.970214963422023,
+        0.04,
+        22.384445671186448
+      ],
+      "scale": 1.0382137652582981,
+      "rotation_blender_z": 5.082583574718238,
+      "role": "fern"
+    },
+    {
+      "object": "fern_214",
+      "kind": "fern",
+      "park": [
+        -17.709120513064196,
+        0.04,
+        17.781577591415434
+      ],
+      "scale": 0.9122633059815277,
+      "rotation_blender_z": 2.2993913622899687,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_215",
+      "kind": "shrub",
+      "park": [
+        -19.41883634852104,
+        0.04,
+        12.552123411471339
+      ],
+      "scale": 0.853496154893848,
+      "rotation_blender_z": 2.3050210363575645,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_216",
+      "kind": "fern",
+      "park": [
+        -20.0,
+        0.04,
+        7.000000000000003
+      ],
+      "scale": 1.09346867145893,
+      "rotation_blender_z": 2.2213897755321765,
+      "role": "fern"
+    },
+    {
+      "object": "fern_217",
+      "kind": "fern",
+      "park": [
+        -19.418836348521044,
+        0.04,
+        1.4478765885286675
+      ],
+      "scale": 0.8509586749560075,
+      "rotation_blender_z": 0.8915014766997915,
+      "role": "fern"
+    },
+    {
+      "object": "fern_218",
+      "kind": "fern",
+      "park": [
+        -11.361294934623118,
+        0.04,
+        -12.093225688732826
+      ],
+      "scale": 0.9271401827861234,
+      "rotation_blender_z": 1.759544616481468,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_219",
+      "kind": "shrub",
+      "park": [
+        -7.092097740850718,
+        0.04,
+        -14.692376830301622
+      ],
+      "scale": 1.0509534454051068,
+      "rotation_blender_z": 4.698861413530608,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_220",
+      "kind": "fern",
+      "park": [
+        -2.4107336051064716,
+        0.04,
+        -16.030845879074853
+      ],
+      "scale": 1.0497534266063042,
+      "rotation_blender_z": 4.454502295982673,
+      "role": "fern"
+    },
+    {
+      "object": "fern_221",
+      "kind": "fern",
+      "park": [
+        2.410733605106464,
+        0.04,
+        -16.030845879074853
+      ],
+      "scale": 0.8561796553458149,
+      "rotation_blender_z": 1.6690582380116852,
+      "role": "fern"
+    },
+    {
+      "object": "shrub_222",
+      "kind": "shrub",
+      "park": [
+        7.092097740850711,
+        0.04,
+        -14.692376830301622
+      ],
+      "scale": 1.0425612762806975,
+      "rotation_blender_z": 4.418312002182683,
+      "role": "shrub"
+    },
+    {
+      "object": "fern_223",
+      "kind": "fern",
+      "park": [
+        19.41883634852104,
+        0.04,
+        1.4478765885286595
+      ],
+      "scale": 0.9214032476278128,
+      "rotation_blender_z": 4.795735144706925,
+      "role": "fern"
+    }
+  ],
+  "preview_only": "PREVIEW_ONLY_NOT_FOR_APPEND contains equipment/floor/lake footprint; append ASSET_LANDSCAPE only.",
+  "license": "Original authored project geometry and deterministic image textures. No external models, fonts, texture downloads or paid services.",
+  "limitations": "No runtime LOD/collision mesh build; performance and integrated day/night composition require parent scene review."
+}

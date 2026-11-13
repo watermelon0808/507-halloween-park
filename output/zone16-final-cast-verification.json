@@ -1,0 +1,522 @@
+{
+  "version": "0.16",
+  "createdAt": "2026-11-12T12:46:34.283Z",
+  "target": "http://localhost:8795/?debug",
+  "qaDirectory": "output/qa16-final",
+  "room": "FINALCAST16",
+  "browserSession": "zone16-final-cast",
+  "browserClosed": true,
+  "passed": true,
+  "method": "Normal map teleport to fishing, B cast, wait for actual cast completion while holding rod, Z then C/Z/C skill selection during real stow, W and real mouse movement. Received WebSocket and public DOM are read-only; no direct messages or game state injection.",
+  "verified": [
+    "The fishing cast action ended while the rod remained held.",
+    "Z requested a physical stow, and C/Z/C updated the queued choice without a second stow or overlapping casts.",
+    "The final selected lightning action started only after the stow end time.",
+    "Real W movement and mouse yaw/pitch produced sequenced authoritative aim updates.",
+    "The rod was gone after the transition.",
+    "Lightning stayed visible both on dry ground and through a normal walk-to-swim transition after the client fix."
+  ],
+  "shore": {
+    "passed": true,
+    "cast": {
+      "kind": "fishing-cast",
+      "startAt": 1794487468.461,
+      "effectAt": 1794487468.961,
+      "recoverAt": 1794487468.961,
+      "endAt": 1794487469.3109999,
+      "id": "a1964728-1de9-4895-9832-9749ae77d294",
+      "origin": {
+        "x": -8.8,
+        "y": 0.385,
+        "z": 24.8
+      },
+      "yaw": 0,
+      "travelEpoch": 1,
+      "relicId": null,
+      "relicWarp": 0
+    },
+    "stow": {
+      "kind": "fishing-stow",
+      "startAt": 1794487469.684,
+      "effectAt": 1794487469.884,
+      "recoverAt": 1794487470.134,
+      "endAt": 1794487470.334,
+      "id": "bc9f9c0b-1da5-48b9-85f1-fb7aa5bc7a22",
+      "origin": {
+        "x": -8.8,
+        "y": 0.385,
+        "z": 24.8
+      },
+      "yaw": -0.4444192056385009,
+      "travelEpoch": 1,
+      "relicId": null,
+      "relicWarp": 0
+    },
+    "spell": {
+      "kind": "element-lightning",
+      "startAt": 1794487470.358,
+      "effectAt": 1794487471.2580001,
+      "recoverAt": 1794487472.058,
+      "endAt": 1794487472.4580002,
+      "id": "d37a02d5-4bba-429f-b51e-8281f15480cc",
+      "origin": {
+        "x": -8.8,
+        "y": 0.385,
+        "z": 24.8
+      },
+      "yaw": -0.4444192056385009,
+      "travelEpoch": 1,
+      "relicId": null,
+      "relicWarp": 0,
+      "element": "lightning",
+      "direction": {
+        "x": 0.42287469283172124,
+        "y": -0.17919745351061708,
+        "z": -0.88829345760159
+      },
+      "aimSeq": 0,
+      "aimAt": 1794487470.358
+    },
+    "release": {
+      "type": "element",
+      "id": "f583e0b8-ebab-4d9c-875e-3b7883348c9f",
+      "actionId": "d37a02d5-4bba-429f-b51e-8281f15480cc",
+      "casterScale": 1,
+      "element": "lightning",
+      "position": {
+        "x": -8.8,
+        "y": 0.385,
+        "z": 24.8
+      },
+      "direction": {
+        "x": 0.6048427074092415,
+        "y": 0.13689811010541325,
+        "z": -0.7844897747857679
+      },
+      "aimSeq": 3,
+      "aimAt": 1794487470.712,
+      "startAt": 1794487471.2580001,
+      "until": 1794487472.058,
+      "receivedAt": 1794487471293
+    },
+    "stowToSpellGapMs": 24,
+    "lastSelectionWasOnlyReleasedElement": true,
+    "movingDistance": 3.065016659008561,
+    "yawChange": 0.2875,
+    "pitchChange": 0.28,
+    "movingState": {
+      "x": "-6.7954",
+      "y": "0.1143",
+      "z": "22.4814",
+      "yaw": "-0.73181",
+      "facingYaw": "-0.73178",
+      "pitch": "0.09983",
+      "mode": "walk",
+      "action": "element-lightning",
+      "actionPhase": "active",
+      "ride": "",
+      "flightType": "",
+      "broomOwned": "true",
+      "calls": "2001",
+      "triangles": "4672050",
+      "fov": "65.00",
+      "quality": "high",
+      "reducedMotion": "false",
+      "artReady": "true",
+      "broomOverlay": "false",
+      "broomAuthoring": "Blender",
+      "actionStart": "1794487470.358",
+      "actionEffect": "1794487471.2580001",
+      "handsVisible": "true",
+      "fishingPhase": "idle",
+      "fishVisible": "false",
+      "relicId": "",
+      "relicStatus": "",
+      "relicPhase": "",
+      "relicHealth": "",
+      "guardHp": ""
+    },
+    "authoritativeAimUpdates": [
+      {
+        "type": "aim",
+        "id": "f583e0b8-ebab-4d9c-875e-3b7883348c9f",
+        "actionId": "d37a02d5-4bba-429f-b51e-8281f15480cc",
+        "seq": 1,
+        "direction": {
+          "x": 0.4292988144463294,
+          "y": 0.04980874220107236,
+          "z": -0.9017880111840716
+        },
+        "time": 1794487470.541,
+        "receivedAt": 1794487470555
+      },
+      {
+        "type": "aim",
+        "id": "f583e0b8-ebab-4d9c-875e-3b7883348c9f",
+        "actionId": "d37a02d5-4bba-429f-b51e-8281f15480cc",
+        "seq": 2,
+        "direction": {
+          "x": 0.5197506207195061,
+          "y": 0.094687297088756,
+          "z": -0.849054537725177
+        },
+        "time": 1794487470.622,
+        "receivedAt": 1794487470671
+      },
+      {
+        "type": "aim",
+        "id": "f583e0b8-ebab-4d9c-875e-3b7883348c9f",
+        "actionId": "d37a02d5-4bba-429f-b51e-8281f15480cc",
+        "seq": 3,
+        "direction": {
+          "x": 0.6048427074092415,
+          "y": 0.13689811010541325,
+          "z": -0.7844897747857679
+        },
+        "time": 1794487470.712,
+        "receivedAt": 1794487470723
+      },
+      {
+        "type": "aim",
+        "id": "f583e0b8-ebab-4d9c-875e-3b7883348c9f",
+        "actionId": "d37a02d5-4bba-429f-b51e-8281f15480cc",
+        "seq": 4,
+        "direction": {
+          "x": 0.6150183244067722,
+          "y": 0.13194349385040305,
+          "z": -0.7773952502263151
+        },
+        "time": 1794487471.411,
+        "receivedAt": 1794487471444
+      },
+      {
+        "type": "aim",
+        "id": "f583e0b8-ebab-4d9c-875e-3b7883348c9f",
+        "actionId": "d37a02d5-4bba-429f-b51e-8281f15480cc",
+        "seq": 5,
+        "direction": {
+          "x": 0.6648882110937676,
+          "y": 0.09966362808355851,
+          "z": -0.7402640258622268
+        },
+        "time": 1794487471.498,
+        "receivedAt": 1794487471511
+      }
+    ],
+    "modeEvents": [],
+    "fishingCleared": true,
+    "activeElement": "world",
+    "receivedSwimDuringActiveWindow": false,
+    "pageErrors": [],
+    "serverErrors": [],
+    "images": {
+      "held-after-cast": "output/playwright/zone16-final-cast-shore-held-after-cast.png",
+      "stowing-selected-lightning": "output/playwright/zone16-final-cast-shore-stowing-selected-lightning.png",
+      "moving-lightning": "output/playwright/zone16-final-cast-shore-moving-lightning.png",
+      "finished-no-rod": "output/playwright/zone16-final-cast-shore-finished-no-rod.png"
+    }
+  },
+  "waterAfterFix": {
+    "passed": true,
+    "cast": {
+      "kind": "fishing-cast",
+      "startAt": 1794487511.376,
+      "effectAt": 1794487511.876,
+      "recoverAt": 1794487511.876,
+      "endAt": 1794487512.2259998,
+      "id": "acc77c4b-c4a1-4042-93a2-688b38c76d5c",
+      "origin": {
+        "x": -8.8,
+        "y": 0.385,
+        "z": 24.8
+      },
+      "yaw": 0,
+      "travelEpoch": 1,
+      "relicId": null,
+      "relicWarp": 0
+    },
+    "stow": {
+      "kind": "fishing-stow",
+      "startAt": 1794487512.654,
+      "effectAt": 1794487512.854,
+      "recoverAt": 1794487513.104,
+      "endAt": 1794487513.3040001,
+      "id": "057248b7-fdcb-4722-98d7-8f5343636f24",
+      "origin": {
+        "x": -8.8,
+        "y": 0.385,
+        "z": 24.8
+      },
+      "yaw": -0.4444192087234985,
+      "travelEpoch": 1,
+      "relicId": null,
+      "relicWarp": 0
+    },
+    "spell": {
+      "kind": "element-lightning",
+      "startAt": 1794487513.336,
+      "effectAt": 1794487514.236,
+      "recoverAt": 1794487515.036,
+      "endAt": 1794487515.436,
+      "id": "a955b532-fb21-4ff6-a895-48df79fc860e",
+      "origin": {
+        "x": -8.8,
+        "y": 0.385,
+        "z": 24.8
+      },
+      "yaw": -0.4444192099010788,
+      "travelEpoch": 1,
+      "relicId": null,
+      "relicWarp": 0,
+      "element": "lightning",
+      "direction": {
+        "x": 0.42287308938633783,
+        "y": -0.1791994801753054,
+        "z": -0.888293812078951
+      },
+      "aimSeq": 0,
+      "aimAt": 1794487513.336
+    },
+    "release": {
+      "type": "element",
+      "id": "074c9617-ca86-4544-87ba-a7bf0f9c7108",
+      "actionId": "a955b532-fb21-4ff6-a895-48df79fc860e",
+      "casterScale": 1,
+      "element": "lightning",
+      "position": {
+        "x": -6.826345042394422,
+        "y": 0.10732639978313446,
+        "z": 22.051289626834752
+      },
+      "direction": {
+        "x": 0.60484160366049,
+        "y": 0.13689606948965502,
+        "z": -0.784490981872762
+      },
+      "aimSeq": 3,
+      "aimAt": 1794487513.767,
+      "startAt": 1794487514.236,
+      "until": 1794487515.036,
+      "receivedAt": 1794487514303
+    },
+    "stowToSpellGapMs": 32,
+    "lastSelectionWasOnlyReleasedElement": true,
+    "movingDistance": 6.659398291887939,
+    "yawChange": 0.2875,
+    "pitchChange": 0.28,
+    "movingState": {
+      "x": "-4.7345",
+      "y": "-1.4000",
+      "z": "19.5256",
+      "yaw": "-0.73181",
+      "facingYaw": "-0.73177",
+      "pitch": "0.09983",
+      "mode": "swim",
+      "action": "element-lightning",
+      "actionPhase": "recovery",
+      "ride": "",
+      "flightType": "",
+      "broomOwned": "true",
+      "calls": "1893",
+      "triangles": "4549208",
+      "fov": "65.00",
+      "quality": "high",
+      "reducedMotion": "false",
+      "artReady": "true",
+      "broomOverlay": "false",
+      "broomAuthoring": "Blender",
+      "actionStart": "1794487513.336",
+      "actionEffect": "1794487514.236",
+      "handsVisible": "true",
+      "fishingPhase": "idle",
+      "fishVisible": "false",
+      "relicId": "",
+      "relicStatus": "",
+      "relicPhase": "",
+      "relicHealth": "",
+      "guardHp": ""
+    },
+    "authoritativeAimUpdates": [
+      {
+        "type": "aim",
+        "id": "074c9617-ca86-4544-87ba-a7bf0f9c7108",
+        "actionId": "a955b532-fb21-4ff6-a895-48df79fc860e",
+        "seq": 1,
+        "direction": {
+          "x": 0.4292973918274932,
+          "y": 0.0498066847477164,
+          "z": -0.9017888020620757
+        },
+        "time": 1794487513.57,
+        "receivedAt": 1794487513595
+      },
+      {
+        "type": "aim",
+        "id": "074c9617-ca86-4544-87ba-a7bf0f9c7108",
+        "actionId": "a955b532-fb21-4ff6-a895-48df79fc860e",
+        "seq": 2,
+        "direction": {
+          "x": 0.538320483059553,
+          "y": 0.10214881777517473,
+          "z": -0.8365265545968422
+        },
+        "time": 1794487513.671,
+        "receivedAt": 1794487513700
+      },
+      {
+        "type": "aim",
+        "id": "074c9617-ca86-4544-87ba-a7bf0f9c7108",
+        "actionId": "a955b532-fb21-4ff6-a895-48df79fc860e",
+        "seq": 3,
+        "direction": {
+          "x": 0.60484160366049,
+          "y": 0.13689606948965502,
+          "z": -0.784490981872762
+        },
+        "time": 1794487513.767,
+        "receivedAt": 1794487513778
+      },
+      {
+        "type": "aim",
+        "id": "074c9617-ca86-4544-87ba-a7bf0f9c7108",
+        "actionId": "a955b532-fb21-4ff6-a895-48df79fc860e",
+        "seq": 4,
+        "direction": {
+          "x": 0.6150172286425644,
+          "y": 0.13194145185011136,
+          "z": -0.77739646368922
+        },
+        "time": 1794487514.545,
+        "receivedAt": 1794487514583
+      },
+      {
+        "type": "aim",
+        "id": "074c9617-ca86-4544-87ba-a7bf0f9c7108",
+        "actionId": "a955b532-fb21-4ff6-a895-48df79fc860e",
+        "seq": 5,
+        "direction": {
+          "x": 0.6648871442724609,
+          "y": 0.09966157832956604,
+          "z": -0.7402652600156728
+        },
+        "time": 1794487514.649,
+        "receivedAt": 1794487514673
+      }
+    ],
+    "modeEvents": [
+      {
+        "type": "mode",
+        "mode": "walk",
+        "flightType": null,
+        "broomOwned": true,
+        "position": {
+          "x": -6.12861738195954,
+          "y": 0,
+          "z": 21.14622866090021
+        },
+        "yaw": -0.6568049364407603,
+        "travelEpoch": 1,
+        "receivedAt": 1794487514488
+      },
+      {
+        "type": "mode",
+        "mode": "swim",
+        "flightType": null,
+        "broomOwned": true,
+        "position": {
+          "x": -6.029472834491427,
+          "y": -1.4,
+          "z": 21.01763471936336
+        },
+        "yaw": -0.6568052645714728,
+        "travelEpoch": 1,
+        "receivedAt": 1794487514556
+      }
+    ],
+    "fishingCleared": true,
+    "activeElement": "world",
+    "receivedSwimDuringActiveWindow": true,
+    "pageErrors": [],
+    "serverErrors": [],
+    "images": {
+      "held-after-cast": "output/playwright/zone16-final-cast-water-fixed-held-after-cast.png",
+      "stowing-selected-lightning": "output/playwright/zone16-final-cast-water-fixed-stowing-selected-lightning.png",
+      "moving-lightning": "output/playwright/zone16-final-cast-water-fixed-moving-lightning.png",
+      "finished-no-rod": "output/playwright/zone16-final-cast-water-fixed-finished-no-rod.png"
+    }
+  },
+  "visualInspection": {
+    "shoreArcVisible": true,
+    "swimArcVisibleAfterFix": true,
+    "shoreImage": "output/playwright/zone16-final-cast-shore-moving-lightning.png",
+    "swimImage": "output/playwright/zone16-final-cast-water-fixed-moving-lightning.png",
+    "note": "The swim screenshot was taken near the end of the active lightning window; the subsequent public-dataset read had already entered recovery. The received swim message was timestamped before element.until and the screenshot still shows the arc."
+  },
+  "findingHistory": [
+    {
+      "finding": "Ordinary mode messages canceled the local element effect even though the same server cast remained active. The first normal W movement entered the lake and exposed the mismatch.",
+      "beforeImage": "output/playwright/zone16-final-cast-moving-lightning.png",
+      "beforeLog": "output/zone16-final-cast-browser-log.txt",
+      "beforeState": {
+        "x": "-5.2326",
+        "y": "-1.4000",
+        "z": "20.1645",
+        "yaw": "-0.73184",
+        "facingYaw": "-0.73181",
+        "pitch": "0.09987",
+        "mode": "swim",
+        "action": "element-lightning",
+        "actionPhase": "recovery",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "1894",
+        "triangles": "4550232",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794487310.68",
+        "actionEffect": "1794487311.5800002",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "resolution": "Root restricted cancellation to forced context changes. A normal reload of the updated QA client was used for the after-fix water pass.",
+      "fixedVerified": true,
+      "afterImage": "output/playwright/zone16-final-cast-water-fixed-moving-lightning.png"
+    },
+    {
+      "finding": "A separate shore harness attempt turned too long and reached its screenshot after the spell ended. It was not counted as an active-cast visual pass.",
+      "log": "output/zone16-final-cast-shore-camera-timing-log.txt",
+      "image": "output/playwright/zone16-final-cast-shore-camera-timing.png",
+      "resolution": "Repeated with W beginning at the real release and captured the actual active spell."
+    }
+  ],
+  "console": {
+    "finalErrors": 0,
+    "finalWarnings": 0,
+    "evidence": "output/zone16-final-cast-console.txt",
+    "initialLoad": "The first welcome load had the existing single X4122 precision warning; later fresh candidate passes had no console errors or warnings."
+  },
+  "rawLogs": [
+    "output/zone16-final-cast-browser-log.txt",
+    "output/zone16-final-cast-shore-browser-log.txt",
+    "output/zone16-final-cast-water-fixed-browser-log.txt"
+  ],
+  "scope": {
+    "runtimeSourceEditedByThisAgent": false,
+    "live8787OrPublicTunnelChanged": false,
+    "noDirectWebSocketOrPositionInjection": true,
+    "noTwentyDeviceLoadTest": true,
+    "notArtApproval": true,
+    "noImageMetadataCleaningClaim": true
+  }
+}

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>暮光乐园 · 课堂试玩</title>
+  <link rel="stylesheet" href="/src/styles.css">
+  <link rel="stylesheet" href="/src/game-ui.css">
+  <link rel="stylesheet" href="/src/interaction-feedback.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <canvas id="world" aria-label="万圣节三维游乐园"></canvas>
+  <div id="loading">正在搭起乐园…</div>
+  <div id="scene-transition" aria-hidden="true"></div>
+  <section id="welcome" class="welcome">
+    <div class="intro"><p class="eyebrow">暮光乐园 / 七域挑战试玩 0.17</p><h1>灯火亮起。<br>万圣夜开场。</h1><p class="lead">追过浮城的风，潜入失落海国。<br>穿越矿井与鬼街，和同学在学院夜空开赛。</p><div class="features" id="project-summary">七大主区 · 七种专属挑战 · 42 项盖章体验</div></div>
+    <form id="join" class="panel join"><span class="small">你的第一张入园票</span><h2>暮光乐园</h2><label for="name">昵称</label><input id="name" maxlength="24" value="骷髅同学" required autocomplete="nickname"><label for="room">房间号</label><input id="room" value="CLASS" maxlength="24" pattern="[A-Za-z0-9_\-]+" required><button id="enter" class="primary" type="submit" disabled>正在准备场景…</button><p id="join-status" class="small">电脑浏览器试玩 · 每房间最多 20 人</p><p class="small muted">WASD 移动 / 鼠标环顾 / F 骑乘扫帚<br>所有人物暂用同款骷髅兵。</p></form>
+  </section>
+  <div id="hud" hidden>
+    <header><div class="brand"><span class="brand-mark">✦</span><div><strong>暮光乐园</strong><small id="room-status">CLASS · 1/20</small><small id="park-clock">北京时间 · 自动同步</small></div></div><nav class="toolbar" aria-label="游园工具"><button id="guide-open">地图 · M</button><button id="return-home" type="button">返回主园区</button><button id="invite">邀请同学</button><button id="menu-open" type="button" aria-haspopup="dialog" aria-controls="park-menu">游园菜单</button></nav></header>
+    <div id="park-objective"><strong id="district-label">星湖中心</strong><span>M 地图传送 · 抵达入口后 E 交谈</span><span id="movement-status"></span></div>
+    <div id="action-feedback" role="status" hidden></div>
+    <div id="waypoint-status" class="waypoint-status" hidden><span id="waypoint-arrow">↑</span><strong id="waypoint-text"></strong><button id="waypoint-clear" aria-label="取消路标">×</button></div>
+    <dialog id="help-panel" class="panel help" aria-labelledby="help-title"><h2 id="help-title">从湖岸，玩到天空。</h2><p>WASD 移动，Shift 奔跑，空格跳跃；点击画面环顾，Esc 释放鼠标。V 切换第一/第三人称。</p><p>按 M 打开地图，选择地点后点“传送到此处”，抵达入口再 E 对话 → 1 开始，2 离开。也可点“仅标记路线”步行前往；“返回主园区”可随时回到入口。乘坐时 E 可提前下车。</p><p>星雾高地有七种场地挑战，J 可取消。穿环需要起跳；符文换盘要绕开其它盘；捉迷藏中 H 捕捉幽灵。巨化碎石和元素祭坛在夜晚开放。完成项目可在游园手册盖章。</p><p>向东沿路前往海港，找潜艇领航员 E 对话、1 登艇；一轮航程后进入空气穹顶。城内步行，从西门走出后自动开始游泳。也可在海港找潜水向导自由下潜，再从西门进城。王城内的返程领航员可带你回海港。</p><p>在王城古石殿找守望者 E、1，创建或加入1–4人遗迹探险队，由队长开始。遗迹全天开放，近身 E 拾取碑文或触发机关，站上踏板与队友配合；Z/X/C 使用火、水、雷。被击倒回最近检查点，已完成机关保留。J 返回王城，M 查看探险地图。</p><p>湖西南找骨钓师，B 抛竿，浮漂咬钩时再按 B 收竿。湖东南找潜水教练，R 潜水/回水面；入水会自动游泳。水下空格上浮、T 下潜。</p><p>入园领取扫帚，F 骑乘或落地收起，白天夜晚都能在室外飞。WASD 水平移动，空格上升、T 下降，Shift 加速。飞行高度暂限30米，室内、乘坐中、水下和步行挑战不可骑乘。万圣夜 Q 巨化，Z 喷火、X 喷水、C 放电；收起扫帚后才能巨化。</p><p>湖畔摄影师可开启合照，大家按 P 加入；倒计时后可下载照片。夜间整点自动烟花，房主也可按 H 提前放。</p><p>北京时间20:00进入万圣夜、06:00恢复白天。房主 N 手动切换，点“恢复实时”重新跟随现实时间。</p><button id="close-help">知道了</button></dialog>
+    <section id="ability-hud" class="ability-hud"><button id="giant-button" aria-label="施放万圣巨化（Q）"><kbd>Q</kbd> 万圣巨化</button><span id="giant-status" role="status">万圣夜可释放</span><div class="ability-track"><span id="giant-progress"></span></div><div class="element-buttons"><button id="element-fire">Z 火焰</button><button id="element-water">X 水流</button><button id="element-lightning">C 闪电</button></div><div class="travel-buttons"><button id="flight">F · 骑乘扫帚</button><button id="dive">R · 潜水</button></div><button id="collection-open">渔获 0</button></section>
+    <section id="fishing-hud" class="panel fishing-hud" hidden><h2>湖畔垂钓</h2><p id="fishing-status" role="status"></p><div class="ability-track"><span id="fish-window"></span></div><button id="fish-action">B · 收竿</button><button id="fish-cancel">收起鱼竿</button></section>
+    <section id="event-hud" class="event-hud" hidden><strong id="event-countdown"></strong><button id="photo-join">P · 加入合照</button></section>
+    <section id="ride-hud" class="ride-hud" hidden><div class="ride-top"><strong id="ride-name"></strong><span id="ride-phase"></span></div><p id="ride-hint"></p><div class="ride-track"><span id="ride-progress"></span></div><div class="ride-actions"><button id="ride-forward">朝前看</button><button id="ride-mute" aria-pressed="false">声音：开</button><button id="ride-exit">提前结束</button></div></section>
+    <div id="ride-countdown" hidden><strong id="countdown-number">4</strong><span>准备出发</span></div>
+    <div id="crosshair">+</div><div id="toast" role="status" aria-live="polite"></div>
+    <div class="bottom"><div class="keys"><span><kbd>W A S D</kbd> 移动</span><span><kbd>V</kbd> 视角</span><span><kbd>E</kbd> 互动</span><span><kbd>M</kbd> 地图</span><small id="performance"></small></div><button id="interact" hidden><kbd>E</kbd> <span id="prompt"></span></button><aside class="map-panel"><div><span id="mode-label">白昼漫游</span><small>北 ↑</small></div><canvas id="map" width="210" height="170" aria-label="园区地图"></canvas><small id="map-legend">圆：乘坐 / 方：摊位 / 三角：挑战</small></aside></div>
+  </div>
+  <div id="labels" aria-hidden="true"></div>
+  <dialog id="park-menu" class="panel park-menu" aria-labelledby="menu-title">
+    <div class="menu-heading"><div><span class="small">暮光乐园</span><h2 id="menu-title">游园菜单</h2></div><button id="menu-close" type="button" autofocus>返回游戏 · Esc</button></div>
+    <div class="menu-group"><h3>我的游园</h3><div class="menu-grid"><button id="passport-open">手册 0/32</button><button id="view">第三人称 · V</button><button id="help">操作说明</button></div></div>
+    <div class="menu-group"><h3>画面与声音</h3><div class="setting-row"><div><strong>画质</strong><p>流畅模式关闭阴影和辉光，降低渲染分辨率。</p></div><button id="quality" type="button" aria-pressed="false">画质：细节</button></div><div class="setting-row"><div><strong>镜头效果</strong><p id="motion-note">减少模式关闭冲刺、乘坐变焦和界面动效，设施照常运行。</p></div><button id="motion" type="button" aria-pressed="false" aria-describedby="motion-note">减少镜头效果：关</button></div><div class="setting-row"><div><strong>设施声音</strong><p>与乘坐面板共用，设置保存在这台设备。</p></div><button id="sound" type="button" aria-pressed="false">声音：开</button></div></div>
+    <div class="menu-group"><h3>房间昼夜与活动</h3><p class="small">昼夜由房主控制；全房间保持同步。</p><div class="menu-grid"><button id="time">切换夜晚 · N</button><button id="time-auto">自动同步中</button><button id="fireworks">H · 烟花</button></div></div>
+  </dialog>
+  <section id="dialogue" class="panel dialogue" hidden><span id="npc-role" class="small"></span><h2 id="npc-name"></h2><p id="npc-line"></p><p id="npc-ride-status" class="small" role="status" hidden></p><button id="ticket-enter" hidden>1 · 领取体验票并入场</button><button id="next-line">再聊一句</button><button id="close-dialogue">继续逛</button></section>
+  <section id="ride-result" class="panel ride-result" hidden><span class="small">本轮体验完成</span><h2 id="result-title"></h2><p id="result-detail">已平稳返回设施入口。想再坐一轮，可以回到门口找售票员重新领票。</p><button id="close-result">回园区（E）</button></section>
+  <dialog id="invite-dialog" class="panel"><h2>叫上同学，一起入园。</h2><p>公网 HTTPS 链接可跨网络邀请；局域网地址需在可互相访问的网络中使用。链接和二维码会带上当前房间号。</p><label for="address">选择试玩地址</label><select id="address"></select><img id="qr" alt="加入当前房间的二维码" width="210" height="210"><input id="share-url" readonly aria-label="试玩链接"><p class="small muted">主机需保持运行；使用临时公网链接时，公网通道也需保持开启。局域网设备被校园网隔离时，可能无法加入。<br>手机暂未适配操作，建议电脑打开链接。</p><button id="copy-url">复制链接</button><button id="close-invite">返回乐园</button></dialog>
+  <dialog id="collection-dialog" class="panel"><h2>我的湖畔渔获</h2><div id="collection-list"></div><p class="small muted">本次入园收集，离开房间后重新开始。</p><button id="collection-close">继续游玩</button></dialog>
+  <dialog id="photo-dialog" class="panel photo-dialog"><h2>把这一刻带走。</h2><img id="photo-preview" alt="湖畔集体合照"><a id="photo-download" download="twilight-park-group-photo.png">下载合照 PNG</a><button id="photo-close">返回乐园</button></dialog>
+  <dialog id="guide-dialog" class="panel guide-dialog" aria-labelledby="guide-title">
+    <div class="guide-heading"><div><span class="small">主园区 / 海洋 / 王城</span><h2 id="guide-title">地图与传送</h2></div><div class="guide-heading-actions"><button id="guide-home" type="button">返回主园区</button><button id="guide-close" type="button">返回游戏 · Esc</button></div></div>
+    <div class="guide-filter"><label for="guide-area" class="small">导览范围</label><select id="guide-area"><option value="all">整园</option><option value="park">原园区</option><option value="ocean">海洋港口</option><option value="city">穹顶王城</option></select></div>
+    <p class="guide-intro" id="guide-intro">选择地点后传送到入口，再按 E 与 NPC 对话开始项目。也可仅标记路线，自己走过去。</p>
+    <div class="guide-layout"><div class="guide-map-column"><canvas id="guide-map" width="680" height="560" aria-label="暮光乐园导览图，也可使用右侧地点按钮选择目的地"></canvas><div class="guide-selection-panel"><p id="guide-selection" role="status" aria-live="polite">在地图或右侧列表中选一个目的地。</p><p id="guide-travel-error" role="alert" hidden></p><div class="guide-actions"><button id="guide-travel" type="button" disabled>传送到此处</button><button id="guide-mark" type="button" disabled>仅标记路线</button><button id="guide-clear" type="button" disabled>清除路标</button></div></div></div><div id="guide-list" aria-label="目的地列表"></div></div>
+  </dialog>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+### Result
+{"method":"One browser-local controlled HTTP404 for A delivery copy; no file or server changes.","checks":[{"name":"Missing delivery thumbnail falls back once to source proposal","passed":true},{"name":"Missing delivery full image also falls back to source proposal","passed":true},{"name":"Fresh normal load restores preferred delivery path","passed":true}],"pageErrors":[],"thumbnailFallback":{"src":"proposals/A-entrance-lake-day-night.png","loaded":true,"width":1254,"height":1254,"hidden":false,"buttonDisabled":false},"viewerFallback":{"src":"proposals/A-entrance-lake-day-night.png","loaded":true,"width":1254,"height":1254,"hidden":false},"deliveryRestored":{"src":"delivery/proposals/A-entrance-lake-day-night.png","loaded":true,"width":1254,"height":1254,"hidden":false,"buttonDisabled":false},"passed":true}
+### Ran Playwright code
+```js
+await (async page=>{
+  const pattern='**/delivery/proposals/A-entrance-lake-day-night.png',evidence={method:'One browser-local controlled HTTP404 for A delivery copy; no file or server changes.',checks:[],pageErrors:[]};
+  page.on('pageerror',e=>evidence.pageErrors.push(String(e)));
+  const read=selector=>page.locator(selector).evaluate(i=>({src:i.getAttribute('src'),loaded:i.complete&&i.naturalWidth>0,width:i.naturalWidth,height:i.naturalHeight,hidden:i.hidden,buttonDisabled:i.parentElement.disabled}));
+  await page.setViewportSize({width:1440,height:1000});
+  try{
+    await page.route(pattern,route=>route.fulfill({status:404,contentType:'text/plain',body:'QA controlled absent delivery copy'}));await page.reload();await page.waitForTimeout(300);
+    evidence.thumbnailFallback=await read('[data-open="entrance"] img');
+    evidence.checks.push({name:'Missing delivery thumbnail falls back once to source proposal',passed:evidence.thumbnailFallback.loaded&&evidence.thumbnailFallback.src==='proposals/A-entrance-lake-day-night.png'&&!evidence.thumbnailFallback.buttonDisabled});
+    await page.locator('[data-open="entrance"]').click();await page.waitForTimeout(200);evidence.viewerFallback=await read('#viewer-image');
+    evidence.checks.push({name:'Missing delivery full image also falls back to source proposal',passed:evidence.viewerFallback.loaded&&evidence.viewerFallback.src==='proposals/A-entrance-lake-day-night.png'&&!evidence.viewerFallback.hidden});
+    await page.keyboard.press('Escape');
+  }finally{await page.unroute(pattern);await page.reload();await page.waitForTimeout(250);}
+  evidence.deliveryRestored=await read('[data-open="entrance"] img');evidence.checks.push({name:'Fresh normal load restores preferred delivery path',passed:evidence.deliveryRestored.loaded&&evidence.deliveryRestored.src.startsWith('delivery/proposals/')});
+  evidence.passed=evidence.checks.every(c=>c.passed)&&!evidence.pageErrors.length;return evidence;
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:8803/
+- Page Title: 美术定样 · 未批准｜暮光乐园
+- Console: 4 errors, 0 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-12T18-18-12-016Z.log#L18-L27

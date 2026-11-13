@@ -1,0 +1,117 @@
+{
+  "stage": "actual-Blender-draft; offline review before integration",
+  "source": "assets/production/entrance-lake-v2/entrance-lake-v2.blend",
+  "directionApproved": true,
+  "assetApproved": false,
+  "gameIntegrated": false,
+  "nativeCoordinates": "X across/Y into park/Z up, metres; proposed game transform (x,z,70-y) remains uncommitted",
+  "packs": [
+    {
+      "part": "architecture",
+      "path": "assets/production/entrance-lake-v2/packs/architecture.blend",
+      "sha256": "32f5ae68c9b91a251e4cb1c68abff2cb772a999f0df44106a676b79a0bbefff8"
+    },
+    {
+      "part": "landscape",
+      "path": "assets/production/entrance-lake-v2/packs/landscape.blend",
+      "sha256": "fcdad3c078033b0da8ca58bfc01f37d6ca1c13094e5ce2f0de14c93cbad41713"
+    },
+    {
+      "part": "rides",
+      "path": "assets/production/entrance-lake-v2/packs/rides.blend",
+      "sha256": "b34c475b3c4c76a5cc60f4f2ad0a0b399aa1a9fddc744541623bccb38fe3368d"
+    }
+  ],
+  "textureSources": "textures/sources.json",
+  "renderEngine": "Cycles OPTIX GPU",
+  "samples": 32,
+  "width": 1440,
+  "cameras": {
+    "entrance": {
+      "position": [
+        0.0,
+        -18.0,
+        3.0
+      ],
+      "lens": 24.0
+    },
+    "lakeshore": {
+      "position": [
+        -10.0,
+        31.200000762939453,
+        2.4000000953674316
+      ],
+      "lens": 30.0
+    },
+    "gate-close": {
+      "position": [
+        -4.0,
+        -7.0,
+        1.75
+      ],
+      "lens": 32.0
+    },
+    "street-close": {
+      "position": [
+        -1.2999999523162842,
+        14.5,
+        1.7200000286102295
+      ],
+      "lens": 30.0
+    },
+    "overview": {
+      "position": [
+        -61.0,
+        -35.0,
+        62.0
+      ],
+      "lens": 29.0
+    },
+    "lake-edge-close": {
+      "position": [
+        10.0,
+        31.0,
+        1.75
+      ],
+      "lens": 35.0
+    },
+    "ride-close": {
+      "position": [
+        -43.0,
+        64.0,
+        2.0
+      ],
+      "lens": 28.0
+    }
+  },
+  "lightingScenes": [
+    "E2_DAY",
+    "E2_NIGHT"
+  ],
+  "views": [
+    {
+      "camera": "entrance",
+      "time": "day",
+      "file": "entrance-day-draft.png"
+    },
+    {
+      "camera": "entrance",
+      "time": "night",
+      "file": "entrance-night-draft.png"
+    },
+    {
+      "camera": "lakeshore",
+      "time": "day",
+      "file": "lakeshore-day-draft.png"
+    },
+    {
+      "camera": "lakeshore",
+      "time": "night",
+      "file": "lakeshore-night-draft.png"
+    }
+  ],
+  "sharedGeometryAcrossDayNight": true,
+  "runtimeMaterialParity": "Not verified. Color grading must be baked to supported PBR maps and lighting adapted before future integration.",
+  "reusedCharacter": "Existing authored Blender test skeleton for scale only; not the future twenty characters.",
+  "waterSkyAtmosphere": "Actual geometry, Blender shaders, lights and volumes; no generated image used as a backdrop."
+}

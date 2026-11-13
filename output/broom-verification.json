@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-11",
+  "version": "0.5.1",
+  "implemented": "A broom granted to every player, usable outdoors in day and night in the existing 31-project park",
+  "automated": {"command": "node --test tests/*.test.mjs", "pass": 69, "fail": 0},
+  "avatarChecks": ["three shared broom meshes and materials", "hands within 5 mm of grips", "bent knees and stable head height", "movement and bank pose", "walking, seated and NPC pose regression", "shared resources preserved during remote disposal"],
+  "browser": {
+    "method": "Actual Playwright keyboard/mouse actions and read-only DOM diagnostics; no player position injection",
+    "checks": ["daytime F gives fly mode, flightType broom and broomOwned true", "horizontal W movement holds altitude", "Shift/D moves about 12.08 m in one second", "manual night/day switches keep broom flight", "third-person and first-person views visually checked", "land, walk to carousel NPC, E/1 board, F refused while seated", "R at diving platform removes broom and enters dive mode, underwater F refused", "independent same-room browser sees rider and broom", "manor low approach blocked at z -34.15, overhang blocks ascent, backing out allows climbing and roof overflight", "walking challenge blocks F and disables both travel buttons, J cancel restores F"],
+    "pageErrors": 0,
+    "warnings": 0
+  },
+  "screenshots": ["output/playwright/broom-day-third.png", "output/playwright/broom-first-person-verified.png", "output/playwright/broom-peer-day.png", "output/playwright/broom-walking-quest-blocked.png"],
+  "limits": ["30 m height cap remains", "Rooftops do not yet support walking; landing within building projections is refused", "Sky city, underwater dome city and Quidditch are design decisions, not implemented worlds or matches", "Two-browser synchronization checked; not a 20-real-device load test"],
+  "hygiene": "README/HTML Layer A inspection has no suspicious characters. Selected screenshots audited via local metadata service without AI-specific metadata found; c2patool unavailable, so no full C2PA or pixel-watermark claim."
+}

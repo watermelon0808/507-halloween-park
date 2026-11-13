@@ -1,0 +1,25 @@
+{
+  "date": "2026-11-11",
+  "version": "0.5.0",
+  "releaseStage": "1.0 content preview, classroom LAN prototype",
+  "catalog": {"districts": 5, "rides": 18, "arcadeGames": 6, "worldChallenges": 7, "total": 31, "lakeActivitiesCountedSeparately": true},
+  "automated": {"command": "node --test tests/*.test.mjs", "passed": 61, "failed": 0, "covers": ["all ride seat anchors and full-cycle return", "shared boarding windows and two-client distinct seats", "all expanded ticket gates", "20-connection capacity and isolated rooms", "movement bounds and special-mode authorization", "stale transition packets ignored without accepting coordinates", "lake, skills and effects regressions", "arcade rules", "seven world challenge win/loss rules and scene lifecycle", "static batching reference and transform preservation"]},
+  "browser": {
+    "method": "Pinned local Playwright CLI, actual keyboard and mouse input; DOM state read only for navigation and verification",
+    "rideCycles": ["walk from original entrance through west gate to cups NPC, E/1, complete cycle and return", "two clients fly and land at pendulum NPC, E/1 same shared round, complete full 32 seconds, both return to -81,0,-130 and each passport changes to 1/31", "pendulum third-person camera obstruction fixed and visually retested", "ghostcar first-person indoor track and ghosts visually checked"],
+    "arcade": "All six games tested with keyboard/mouse and virtual clock advancement; finish, replay, Escape, local best score persistence and narrow layout checked",
+    "worldChallenges": {
+      "rings": {"seconds": 24.3, "score": 905, "input": "six actual Space/W jumps"},
+      "ghosts": {"seconds": 20.8, "score": 675, "input": "WASD pursuit, wait for visibility and H catches"},
+      "runes": {"seconds": 13.4, "score": 985, "input": "observe demonstration, walk around pads in sequence"},
+      "lanterns": {"seconds": 15.5, "score": 1200, "input": "WASD collect all nine lights"},
+      "giant": {"seconds": 5.2, "score": 900, "input": "Q actual server-confirmed giant then run into five stones"},
+      "altar": {"seconds": 8.2, "score": 810, "input": "aim at altar; Z/X/C then X after water cooldown"},
+      "maze": {"seconds": 26.8, "score": 870, "input": "walk actual collider maze to three runes then exit"}
+    },
+    "ui": ["map lists all 31 projects plus separate lake sites; map only marks destination", "passport remains at 3/31 after browser reload", "passport first-open scroll position 0 and heading visible", "three normal F fly/land cycles finish in walk mode without authorization error", "open collection dialog, stop server, dialog closes and reconnect screen becomes visible", "five-area day/night scenery, moon and stars visually inspected"],
+    "pageErrors": 0
+  },
+  "limits": ["No public deployment; current host and accessible LAN only", "20 automated connections are not 20 real classroom devices or school Wi-Fi validation", "Procedural scenery and skeleton placeholders remain", "Arcade/challenge records and passport are browser-local; no shared leaderboard or cloud save", "Original haunted manor remains an exterior; separate ghostcar has a ride-through interior", "Cosplay dressing room, modular body parts and dyes are deferred until the 20-character roster is finalized", "Visual equivalence or superiority to the Douyin reference has not been independently established"],
+  "hygiene": {"READMEandHTML": "Layer A inspection passed; no suspicious invisible characters", "screenshots": "Selected deliverable image metadata audited via local managed service; see metadata reports. c2patool unavailable, so full C2PA coverage is not claimed."}
+}

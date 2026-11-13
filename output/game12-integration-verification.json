@@ -1,0 +1,60 @@
+{
+  "version": "0.12.0",
+  "date": "2026-11-12",
+  "status": "integrated-under-review",
+  "integrationAuthorizedByUser": true,
+  "finalVisualApproval": false,
+  "scope": "Actual browser integration of the Blender entrance-to-lake scenery and four rides; timed player interactions and new Blender fishing props.",
+  "runtimeHashes": "output/game12-runtime-hashes.json",
+  "models": {
+    "scenery": "assets/park/production-scenery.glb",
+    "rides": "assets/park/production-rides.glb",
+    "fishing": "assets/park/fishing-action-props.glb",
+    "sourceMasterUnchanged": true,
+    "legacyEntranceAndCabinLoadersStopped": true,
+    "newTexturesDecodedBeforeEntry": true,
+    "sceneryHasNoOfflineTransmissionPass": true,
+    "newSceneryReplacesLegacyInsteadOfStacking": true,
+    "spawnAndHome": [-2.4, 0, 78],
+    "normalNpcArrivalSeparationMeters": 1.3,
+    "fishingArrival": [-8.8, 0.385, 24.8],
+    "lakeDeckPhysics": "Matches Blender x=±9, width3.15, z16.9675..25.3525, top y0.385; both client and server use this footprint and height."
+  },
+  "automatedTests": {"passed":183,"failed":0,"skipped":0,"log":"output/game12-final-tests.txt"},
+  "browser": {
+    "rideFullCycles": "output/production-rides-browser.json",
+    "staticSceneryAndSpace": "output/prodscene12-static-browser.json",
+    "questServerConfirmation": "output/questqa12-server-confirmation.json",
+    "relicAndMemoryAnimation": "output/interaction12-browser-verification.json",
+    "coreActionScript": "output/playwright/actions12-core.js",
+    "coreObservedReleaseDelaysMs": {"fire":606,"water":783,"lightning":939},
+    "broomObservedGroundThenAirborne": [0,2.5],
+    "broomLandingStartedFromMeters": 7.78,
+    "broomDidNotSnapToGround": true,
+    "fishingScript": "output/playwright/actions12-fishing.js",
+    "fishEmergedBeforeStorageMs": 638,
+    "finalReleaseScript": "output/playwright/actions12-final.js",
+    "finalChecks": {"firstPersonWaveArms":true,"palmEffectOrigin":true,"fishingStance":true,"firstPersonCaughtFish":true,"timedRodStowing":true,"divePreparationAndSwimming":true,"returnedHomeWalking":true},
+    "finalDayNightScript": "output/playwright/game12-day-night.js",
+    "finalDayRender": {"calls":2224,"triangles":2383482},
+    "finalNightRender": {"calls":2148,"triangles":2366434},
+    "consoleErrorsOnFinalRun": 0
+  },
+  "actionsCovered": ["element-fire","element-water","element-lightning","giant","broom-takeoff","broom-land","fishing-cast","fishing-reel","fishing-stow","jump","dive-enter","dive-exit","swim","wave","ride-board","ride-leave","contact","strike","relic-gates-and-pickups","guard-fall","chest-hinge","memory-flips"],
+  "performance": {
+    "authoredFixtureBatching": "1520 Blender lamp parts become 24 shared fixture instances; 488 scenery fragments become49 local material batches; original editable source preserved.",
+    "initialHeavyRuntimeCalls": 6252,
+    "optimizedEntryCallsApproximately": 2150,
+    "strictFpsABClaimed": false,
+    "twentyDeviceRenderingClaimed": false,
+    "note": "Camera framing changed during iteration. See raw reports instead of attributing an exact FPS gain to batching alone."
+  },
+  "hygiene": {
+    "readerProseInspected": true,
+    "imageMetadataService": "unavailable on 127.0.0.1:8765",
+    "imageMetadataAuditComplete": false,
+    "serviceRestartOrCleaningFallbackAttempted": false,
+    "referenceVideoAndOriginalMasterPreserved": true
+  },
+  "limits": ["Final art remains under review; other districts, ambient creatures and the temporary skeleton still contain prototype art.","Browser rendering is not claimed identical to offline Cycles previews.","No twenty-device classroom rendering or public deployment verification is claimed."]
+}

@@ -1,0 +1,904 @@
+{
+  "schemaVersion": 1,
+  "reviewDateLocal": "2026-11-13",
+  "generatedAtUTC": "2026-11-12T18:07:13.926Z",
+  "projectRoot": "C:/Users/ROG/Desktop/507/halloween-park",
+  "scope": "主入口至湖畔加七个主区；当前真实资产预览盘点，不包括两地图池的新概念。",
+  "currentManifestVersion": "0.17.0",
+  "currentManifest": "assets/production/manifest.json",
+  "readOnlySourceAudit": true,
+  "newRenderCount": 0,
+  "openedBrowser": false,
+  "changedGameSource": false,
+  "changedPublicServices": false,
+  "entries": [
+    {
+      "id": "entrance",
+      "name": "主入口至湖畔",
+      "assetGeneration": "entrance-lake-v1 (0.12-derived runtime, original master preserved)",
+      "source": {
+        "path": "assets/production/entrance-lake-v1/entrance-lake-v1.blend",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/entrance-lake-v1/entrance-lake-v1.blend",
+        "bytes": 23244523,
+        "sha256": "6dedc2392d9cbd080b2c3dee87f2e85dfbe20ad0c8e534b2945162824ee459a2",
+        "modifiedAtUTC": "2026-11-11T17:55:25.200Z",
+        "modifiedAtShanghai": "2026-11-12 01:55:25"
+      },
+      "sourceReport": "assets/production/entrance-lake-v1/report.json",
+      "runtime": {
+        "path": "assets/park/production-scenery.glb",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/park/production-scenery.glb",
+        "bytes": 32693076,
+        "sha256": "02a41c66ef1c2bf1f673f152029a31d467eaaeb94633fbe86dcd6a92dca1ccc1",
+        "modifiedAtUTC": "2026-11-11T19:29:06.729Z",
+        "modifiedAtShanghai": "2026-11-12 03:29:06"
+      },
+      "visualStatus": "under-review; userApproved=false",
+      "selectedCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "entrance",
+        "selectionReason": "同一入口机位能同时看到门、店屋、湖岸与对岸主景。",
+        "camera": {
+          "objectName": "CAM_entrance",
+          "position": [
+            2,
+            5.8,
+            85
+          ],
+          "target": [
+            0,
+            7,
+            -3
+          ],
+          "lensMm": 30,
+          "evidence": "tools/build-production-scene.py:333-334,397-401",
+          "coordinateSystem": "park world metres, Y-up; Blender=(x,-z,y)"
+        },
+        "day": {
+          "path": "assets/production/entrance-lake-v1/entrance-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/entrance-lake-v1/entrance-day.png",
+          "bytes": 3143439,
+          "sha256": "1dbce2df654533057acf724097ad293e3125a20adb79bea0e34d3a8d1522700b",
+          "modifiedAtUTC": "2026-11-11T17:54:38.275Z",
+          "modifiedAtShanghai": "2026-11-12 01:54:38",
+          "width": 1920,
+          "height": 1080
+        },
+        "night": {
+          "path": "assets/production/entrance-lake-v1/entrance-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/entrance-lake-v1/entrance-night.png",
+          "bytes": 2757867,
+          "sha256": "a04e10b4aba1cada805a6b0373f54d7b1c0543acecf08843aa059d847cfe7664",
+          "modifiedAtUTC": "2026-11-11T17:54:49.159Z",
+          "modifiedAtShanghai": "2026-11-12 01:54:49",
+          "width": 1920,
+          "height": 1080
+        },
+        "sameCameraVerified": true,
+        "verificationMethod": "script camera created/positioned before day-night loop; files visually inspected with view_image",
+        "actuallyViewedDayAndNight": true
+      },
+      "runtimeDayNightPair": {
+        "available": false,
+        "meaning": "本轮没有新增浏览器成对截图；不能把一张任务HUD截图与另一历史美术图混成同机位实景对照。"
+      },
+      "limitations": [
+        "本组为既有Blender离线预览，不是本轮新精修，不是游戏实机截图，也不是待生成概念图。",
+        "同组日夜相机固定，但照明/曝光会变化；不能把不同区不同相机的亮度作为定量比较。",
+        "实时天空、水面、雾、局部灯池、人物与动态任务由引擎实现，截图不证明当前浏览器整体效果或20设备性能。",
+        "master与六图生成于2026-11-12约01:55，随后运行版使用派生GLB、七域门/外景与lake-basin-v2等；该总景没有追随0.17全部运行环境更新。旧report.stage仍not integrated，不能代表当前接入状态。"
+      ],
+      "currentRead": "入口石拱、店屋与湖对岸庄园已有连续关系，结构与日夜灯光层次比七区完整；仍可见硬直主路、对称堆叠和重复材质。",
+      "priorities": [
+        {
+          "category": "轮廓与构图",
+          "currentIssue": "入口拱、摩天轮、钟楼、庄园和过山车挤在同一正面视线带，湖岸主景轮廓不够分离。",
+          "proposedRevision": "保留宽敞门前与主路净空，将入口框景、低店屋街、开阔湖面、偏轴庄园分成前中远景；控制对岸设施与庄园的轮廓交叠。"
+        },
+        {
+          "category": "材质与建筑细部",
+          "currentIssue": "石砖分块和屋瓦尺度较整齐，暖窗多为同色平面，局部仍显成套拼件。",
+          "proposedRevision": "确定旧灰石、深蓝瓦、氧化铜与暗酒红木作的分工；用窗洞深度、局部磨损、室内暗层和少量偏暖窗形成运营中的老乐园。"
+        },
+        {
+          "category": "地景与生态",
+          "currentIssue": "侧后方地面与树列较平，湖岸以一圈规则栏杆收边，缺少自然景深。",
+          "proposedRevision": "以驳岸高低、分片蕨灌木、遮掩岸脚的湿生植被和远处山脊组织湖岸；灯池只强调门、店铺和岸线节点。"
+        }
+      ],
+      "spaceSuggestion": "古老乐园前庭—低矮店屋街—南湖观景台—偏轴钟楼与庄园；主路保持通畅，避免入口继续叠加交通门和路灯。",
+      "supplementalCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "lakeshore",
+        "camera": {
+          "objectName": "CAM_lakeshore",
+          "position": [
+            -7.5,
+            2.5,
+            29
+          ],
+          "target": [
+            0,
+            10,
+            -27
+          ],
+          "lensMm": 29,
+          "coordinateSystem": "park Y-up"
+        },
+        "day": {
+          "path": "assets/production/entrance-lake-v1/lakeshore-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/entrance-lake-v1/lakeshore-day.png",
+          "bytes": 2905938,
+          "sha256": "eacdc5b695353391bc3a7259fcd9bd6ecb5d09a858934c09d28fe2f3cc803e3d",
+          "modifiedAtUTC": "2026-11-11T17:54:57.678Z",
+          "modifiedAtShanghai": "2026-11-12 01:54:57",
+          "width": 1920,
+          "height": 1080
+        },
+        "night": {
+          "path": "assets/production/entrance-lake-v1/lakeshore-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/entrance-lake-v1/lakeshore-night.png",
+          "bytes": 2595215,
+          "sha256": "b47a34f269a9b11b1213d15bda7b136c941915fc91e2d102cf72bd053907013a",
+          "modifiedAtUTC": "2026-11-11T17:55:07.301Z",
+          "modifiedAtShanghai": "2026-11-12 01:55:07",
+          "width": 1920,
+          "height": 1080
+        },
+        "actuallyViewedDayAndNight": true
+      }
+    },
+    {
+      "id": "sky",
+      "name": "坠月天域",
+      "assetGeneration": "seven-zones-v3",
+      "source": {
+        "path": "assets/production/seven-zones-v3/sky/sky.blend",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/sky/sky.blend",
+        "bytes": 5934335,
+        "sha256": "05a90689df35884103672172a3c6c0cdb28026452e5fc423e9199fb50b8afafd",
+        "modifiedAtUTC": "2026-11-12T10:45:12.860Z",
+        "modifiedAtShanghai": "2026-11-12 18:45:12"
+      },
+      "sourceReport": "assets/production/seven-zones-v3/sky/report.json",
+      "runtime": {
+        "path": "assets/park/zones/sky.glb",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/park/zones/sky.glb",
+        "bytes": 9264476,
+        "sha256": "83558b0af19b40cf0e58f5d9cf2d430cd819c2e66659b82043af05152ed30aa2",
+        "modifiedAtUTC": "2026-11-12T11:16:03.886Z",
+        "modifiedAtShanghai": "2026-11-12 19:16:03"
+      },
+      "stagedRuntime": "assets/production/seven-zones-v3/runtime/sky.glb",
+      "runtimeMatchesProductionSha256": true,
+      "sourceMatchesProductionSha256": true,
+      "visualStatus": "under-review; userApproved=false",
+      "selectedCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "approach",
+        "selectionReason": "已有可核实固定相机的人尺度approach，兼顾主题构件与路径。",
+        "camera": {
+          "objectName": "scene.camera relocated for approach",
+          "position": [
+            6,
+            74.2,
+            -326
+          ],
+          "target": [
+            18,
+            78,
+            -354
+          ],
+          "lensMm": 29,
+          "evidence": "tools/render-wild-v3-approaches.py:6-24",
+          "coordinateSystem": "park world metres, Y-up; Blender=(x,-z,y)"
+        },
+        "day": {
+          "path": "assets/production/seven-zones-v3/sky/approach-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/sky/approach-day.png",
+          "bytes": 1682597,
+          "sha256": "c1358aecb0de807904560a3ffb86f2cb3c60a77185bc114837cbb7d099b7f4ea",
+          "modifiedAtUTC": "2026-11-12T10:47:03.689Z",
+          "modifiedAtShanghai": "2026-11-12 18:47:03",
+          "width": 1440,
+          "height": 900
+        },
+        "night": {
+          "path": "assets/production/seven-zones-v3/sky/approach-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/sky/approach-night.png",
+          "bytes": 1545339,
+          "sha256": "7d66e714e97e57bcff7df69be820da2453216634476747da6377c49ec074ddda",
+          "modifiedAtUTC": "2026-11-12T10:47:03.937Z",
+          "modifiedAtShanghai": "2026-11-12 18:47:03",
+          "width": 1440,
+          "height": 900
+        },
+        "sameCameraVerified": true,
+        "verificationMethod": "script camera created/positioned before day-night loop; files visually inspected with view_image",
+        "actuallyViewedDayAndNight": true
+      },
+      "runtimeDayNightPair": {
+        "available": false,
+        "meaning": "本轮没有新增浏览器成对截图；不能把一张任务HUD截图与另一历史美术图混成同机位实景对照。"
+      },
+      "limitations": [
+        "本组为既有Blender离线预览，不是本轮新精修，不是游戏实机截图，也不是待生成概念图。",
+        "同组日夜相机固定，但照明/曝光会变化；不能把不同区不同相机的亮度作为定量比较。",
+        "实时天空、水面、雾、局部灯池、人物与动态任务由引擎实现，截图不证明当前浏览器整体效果或20设备性能。"
+      ],
+      "currentRead": "有系泊小艇、分叉桅杆与星象仪，但从人尺度看仍是大平面、圆桶主楼和散置石柱。",
+      "priorities": [
+        {
+          "category": "轮廓",
+          "currentIssue": "圆筒墙加整块穹顶与海国主楼相似，悬浮哥特空港的剪影不强。",
+          "proposedRevision": "主景改为不对称高塔、镂空飞扶壁与断裂拱肋；系泊臂、吊链和高低码头形成向空中伸展的轮廓。"
+        },
+        {
+          "category": "空间",
+          "currentIssue": "平整广场占画面大部，地面相机看不到岛缘与深空，断桥难形成临空感。",
+          "proposedRevision": "把抵达路径夹在较低的空港附房与可见岛缘之间，再转向高塔；以断桥缺口和远处浮石显出负空间，保留既有飞环通道。"
+        },
+        {
+          "category": "材质与生态",
+          "currentIssue": "冷蓝墙、浅色铺地和石柱面积相近，缺少风蚀与高空环境的区别。",
+          "proposedRevision": "浅旧石配氧化银、深蓝瓦、受风帆布和稀疏贴地草苔；云海、疏密浮石和风铃只辅助结构，避免满地同款树。"
+        }
+      ],
+      "spaceSuggestion": "系泊空港—临空断廊—高塔观测器三段视线；让天空留在建筑轮廓之间。"
+    },
+    {
+      "id": "ocean",
+      "name": "沉冠海国",
+      "assetGeneration": "seven-zones-v3",
+      "source": {
+        "path": "assets/production/seven-zones-v3/ocean/ocean.blend",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/ocean/ocean.blend",
+        "bytes": 5217533,
+        "sha256": "4dc130ad4936a6d1967a60bb190ba87cedfe8f30e2d21eb6cdb93c891654ceb0",
+        "modifiedAtUTC": "2026-11-12T10:49:39.292Z",
+        "modifiedAtShanghai": "2026-11-12 18:49:39"
+      },
+      "sourceReport": "assets/production/seven-zones-v3/ocean/report.json",
+      "runtime": {
+        "path": "assets/park/zones/ocean.glb",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/park/zones/ocean.glb",
+        "bytes": 7394848,
+        "sha256": "1ac65116630161f5a79e6c57d7afcb4ac1c80b56e0d6ed633b6035667ffc0ade",
+        "modifiedAtUTC": "2026-11-12T11:16:04.071Z",
+        "modifiedAtShanghai": "2026-11-12 19:16:04"
+      },
+      "stagedRuntime": "assets/production/seven-zones-v3/runtime/ocean.glb",
+      "runtimeMatchesProductionSha256": true,
+      "sourceMatchesProductionSha256": true,
+      "visualStatus": "under-review; userApproved=false",
+      "selectedCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "overview",
+        "selectionReason": "已有脚本可核实同机位的总览，能直接比较此区真实空间组织。",
+        "camera": {
+          "objectName": "PREVIEW camera",
+          "position": [
+            660,
+            73,
+            147
+          ],
+          "target": [
+            530,
+            -35,
+            -13
+          ],
+          "lensMm": 34,
+          "evidence": "tools/build-seven-zones.py:738-749",
+          "coordinateSystem": "park world metres, Y-up; Blender=(x,-z,y)"
+        },
+        "day": {
+          "path": "assets/production/seven-zones-v3/ocean/overview-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/ocean/overview-day.png",
+          "bytes": 1194762,
+          "sha256": "08869efc78c19233cc2506f0bf5b6b4586f47aedf7fe44f8d26e67cee58e45b6",
+          "modifiedAtUTC": "2026-11-12T10:49:37.664Z",
+          "modifiedAtShanghai": "2026-11-12 18:49:37",
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "path": "assets/production/seven-zones-v3/ocean/overview-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/ocean/overview-night.png",
+          "bytes": 1112972,
+          "sha256": "74ae870f96f519aabb7091a10b3386fbdf97f9c5ca72181bac9b2fe9acecea2f",
+          "modifiedAtUTC": "2026-11-12T10:49:37.861Z",
+          "modifiedAtShanghai": "2026-11-12 18:49:37",
+          "width": 1280,
+          "height": 800
+        },
+        "sameCameraVerified": true,
+        "verificationMethod": "script camera created/positioned before day-night loop; files visually inspected with view_image",
+        "actuallyViewedDayAndNight": true
+      },
+      "runtimeDayNightPair": {
+        "available": false,
+        "meaning": "本轮没有新增浏览器成对截图；不能把一张任务HUD截图与另一历史美术图混成同机位实景对照。"
+      },
+      "limitations": [
+        "本组为既有Blender离线预览，不是本轮新精修，不是游戏实机截图，也不是待生成概念图。",
+        "同组日夜相机固定，但照明/曝光会变化；不能把不同区不同相机的亮度作为定量比较。",
+        "实时天空、水面、雾、局部灯池、人物与动态任务由引擎实现，截图不证明当前浏览器整体效果或20设备性能。",
+        "本对照主要展示干燥王城建筑包；预览专用穹顶排除runtime导出，实际穹顶/深海/西气闸及生物来自其他pack与引擎，当前公开全海域效果不能由该图代替。",
+        "本组是高机位布局总览，适合核查建筑与道路关系，不能作为近景细节或角色视线审批的唯一依据。"
+      ],
+      "currentRead": "圆形城台、柱廊与神殿已经有希腊式构件，但五栋建筑仍像散置在圆盘上的同套模型。",
+      "priorities": [
+        {
+          "category": "轮廓",
+          "currentIssue": "中央神殿仍是大片圆筒墙、完整低分段穹顶和重复圆柱。",
+          "proposedRevision": "用残缺柱廊、偏侧半塌冠部、不同高度的殿体和被侵蚀的山墙重构主殿，区分天空城的轻薄高耸轮廓。"
+        },
+        {
+          "category": "空间",
+          "currentIssue": "建筑之间大面积空地和规则矩形路网，没有失落王城的街区与遮挡层次。",
+          "proposedRevision": "以干燥步行广场、侧向集市柱廊和西气闸到神殿的视线串联；穹顶外再安排珊瑚坡、沉船残架与海床遗迹。"
+        },
+        {
+          "category": "材质与生态",
+          "currentIssue": "石面颜色接近统一青绿，珊瑚仅少量离散小簇，侵蚀和附生关系不明显。",
+          "proposedRevision": "石灰岩分出缺口、沉积线和水蚀孔洞，外部以珊瑚、海带、贝附着成群落；城内保持空气与人行尺度，幽光不覆盖全部表面。"
+        }
+      ],
+      "spaceSuggestion": "西气闸低廊—展开的柱廊广场—侵蚀主殿；穹顶外的深海生态构成第二层轮廓。"
+    },
+    {
+      "id": "underground",
+      "name": "灰烬深城",
+      "assetGeneration": "seven-zones-v3",
+      "source": {
+        "path": "assets/production/seven-zones-v3/underground/underground.blend",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/underground/underground.blend",
+        "bytes": 5705331,
+        "sha256": "bcaf2e55778bdabffbd2598c468e1952fe0a3c94e56721e36305173b210e88e5",
+        "modifiedAtUTC": "2026-11-12T10:45:16.925Z",
+        "modifiedAtShanghai": "2026-11-12 18:45:16"
+      },
+      "sourceReport": "assets/production/seven-zones-v3/underground/report.json",
+      "runtime": {
+        "path": "assets/park/zones/underground.glb",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/park/zones/underground.glb",
+        "bytes": 7541252,
+        "sha256": "523df304ba5c5210767fba089f5ac87bf73e861999aa98eac13c45850f553f64",
+        "modifiedAtUTC": "2026-11-12T11:16:04.201Z",
+        "modifiedAtShanghai": "2026-11-12 19:16:04"
+      },
+      "stagedRuntime": "assets/production/seven-zones-v3/runtime/underground.glb",
+      "runtimeMatchesProductionSha256": true,
+      "sourceMatchesProductionSha256": true,
+      "visualStatus": "under-review; userApproved=false",
+      "selectedCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "approach",
+        "selectionReason": "已有可核实固定相机的人尺度approach，兼顾主题构件与路径。",
+        "camera": {
+          "objectName": "scene.camera relocated for approach",
+          "position": [
+            -413,
+            -39.8,
+            -5
+          ],
+          "target": [
+            -471,
+            -37,
+            -24
+          ],
+          "lensMm": 29,
+          "evidence": "tools/render-wild-v3-approaches.py:6-24",
+          "coordinateSystem": "park world metres, Y-up; Blender=(x,-z,y)"
+        },
+        "day": {
+          "path": "assets/production/seven-zones-v3/underground/approach-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/underground/approach-day.png",
+          "bytes": 1716188,
+          "sha256": "59193e2cd2588d7691a9e258b3d7626aaba3bb1c836553e1941e223652d4d90f",
+          "modifiedAtUTC": "2026-11-12T10:47:04.363Z",
+          "modifiedAtShanghai": "2026-11-12 18:47:04",
+          "width": 1440,
+          "height": 900
+        },
+        "night": {
+          "path": "assets/production/seven-zones-v3/underground/approach-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/underground/approach-night.png",
+          "bytes": 1569553,
+          "sha256": "a25ede8a023aa5c9e18dbcf780eb1cab96658a2124f2fcc83bc4c42ce6ee7e70",
+          "modifiedAtUTC": "2026-11-12T10:47:04.655Z",
+          "modifiedAtShanghai": "2026-11-12 18:47:04",
+          "width": 1440,
+          "height": 900
+        },
+        "sameCameraVerified": true,
+        "verificationMethod": "script camera created/positioned before day-night loop; files visually inspected with view_image",
+        "actuallyViewedDayAndNight": true
+      },
+      "runtimeDayNightPair": {
+        "available": false,
+        "meaning": "本轮没有新增浏览器成对截图；不能把一张任务HUD截图与另一历史美术图混成同机位实景对照。"
+      },
+      "limitations": [
+        "本组为既有Blender离线预览，不是本轮新精修，不是游戏实机截图，也不是待生成概念图。",
+        "同组日夜相机固定，但照明/曝光会变化；不能把不同区不同相机的亮度作为定量比较。",
+        "实时天空、水面、雾、局部灯池、人物与动态任务由引擎实现，截图不证明当前浏览器整体效果或20设备性能。",
+        "当前日夜离线图仍有明亮背景透过岩肋，未完整表现游戏区域雾与地下包围感；不把“day”理解为地下存在日照天空。"
+      ],
+      "currentRead": "井架、锯齿工坊和大岩肋开始区分地心，但主景薄、地面平，空白背景透过粗大拱肋。",
+      "priorities": [
+        {
+          "category": "机械结构",
+          "currentIssue": "井架主要由几根细杆与顶棚组成，卷扬、载荷与矿业生产关系不完整。",
+          "proposedRevision": "把卷扬滚筒、真实大轮、制动器、吊索、检修层和装矿口组合成一座重型矿井地标；保留矿车与现有扶手坐标。"
+        },
+        {
+          "category": "地貌与空间",
+          "currentIssue": "巨大黑色弯肋像横过天空的粗管，缺少连续岩壁、断层深度与受压空间。",
+          "proposedRevision": "岩体分成近处压低顶板、中景断层口和远景深井，管线与支撑依附岩壁；以炉光与轨道引导而非亮色地面长条。"
+        },
+        {
+          "category": "材质与生态",
+          "currentIssue": "建筑和顶板过于纯黑，石、焦木、锈铁与矿物难分。",
+          "proposedRevision": "加入有方向的矿脉、重型锈铁接缝、油污与灰尘积层；少量硫磺/真菌群和余烬仅在热源附近形成环境因果。"
+        }
+      ],
+      "spaceSuggestion": "入口低顶矿廊—炉边工坊—高井架与深断层，沿既有矿轨展开，避免整区同高大平地。"
+    },
+    {
+      "id": "forest",
+      "name": "噬影密林",
+      "assetGeneration": "seven-zones-v3",
+      "source": {
+        "path": "assets/production/seven-zones-v3/forest/forest.blend",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/forest/forest.blend",
+        "bytes": 22199235,
+        "sha256": "46d5090bb77396fb8a6fcc4e7955fea428e2b23f74d330e60856d7ca720774e3",
+        "modifiedAtUTC": "2026-11-12T10:58:45.953Z",
+        "modifiedAtShanghai": "2026-11-12 18:58:45"
+      },
+      "sourceReport": "assets/production/seven-zones-v3/forest/report.json",
+      "runtime": {
+        "path": "assets/park/zones/forest.glb",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/park/zones/forest.glb",
+        "bytes": 27141436,
+        "sha256": "2c798152d71ef01d062170258db8e928c36773aad2b3e381d6cc7aafeeab241a",
+        "modifiedAtUTC": "2026-11-12T11:16:04.357Z",
+        "modifiedAtShanghai": "2026-11-12 19:16:04"
+      },
+      "stagedRuntime": "assets/production/seven-zones-v3/runtime/forest.glb",
+      "runtimeMatchesProductionSha256": true,
+      "sourceMatchesProductionSha256": true,
+      "visualStatus": "under-review; userApproved=false",
+      "selectedCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "hero-tree",
+        "selectionReason": "显示最后重构的主树与周边林分；避免选择旧主树机位。",
+        "camera": {
+          "objectName": "PREVIEW hero-tree",
+          "position": [
+            -520,
+            3.2,
+            -400
+          ],
+          "target": [
+            -520,
+            19,
+            -466
+          ],
+          "lensMm": 16,
+          "evidence": "forest/report.json polish.reviewViews; tools/build-zone-polish-v3.py:91-106",
+          "coordinateSystem": "park world metres, Y-up; Blender=(x,-z,y)"
+        },
+        "day": {
+          "path": "assets/production/seven-zones-v3/forest/hero-tree-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/forest/hero-tree-day.png",
+          "bytes": 1766161,
+          "sha256": "c7a73a13c0048eddb28a9af646df26497729f2a6118444185223aadfaf4e0ca4",
+          "modifiedAtUTC": "2026-11-12T10:58:44.856Z",
+          "modifiedAtShanghai": "2026-11-12 18:58:44",
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "path": "assets/production/seven-zones-v3/forest/hero-tree-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/forest/hero-tree-night.png",
+          "bytes": 1528223,
+          "sha256": "8edaee4dd3d993bd7bd2fe85a3781d71a6dba46d0e6c1c59ee20316c3379fe0b",
+          "modifiedAtUTC": "2026-11-12T10:58:45.170Z",
+          "modifiedAtShanghai": "2026-11-12 18:58:45",
+          "width": 1280,
+          "height": 800
+        },
+        "sameCameraVerified": true,
+        "verificationMethod": "script camera created/positioned before day-night loop; files visually inspected with view_image",
+        "actuallyViewedDayAndNight": true
+      },
+      "runtimeDayNightPair": {
+        "available": false,
+        "meaning": "本轮没有新增浏览器成对截图；不能把一张任务HUD截图与另一历史美术图混成同机位实景对照。"
+      },
+      "limitations": [
+        "本组为既有Blender离线预览，不是本轮新精修，不是游戏实机截图，也不是待生成概念图。",
+        "同组日夜相机固定，但照明/曝光会变化；不能把不同区不同相机的亮度作为定量比较。",
+        "实时天空、水面、雾、局部灯池、人物与动态任务由引擎实现，截图不证明当前浏览器整体效果或20设备性能。",
+        "主展示选择18:58重构后的hero-tree；18:52的approach早于最终母树源，不用于代表最后主树。16mm超广角并非游戏玩家视角。"
+      ],
+      "currentRead": "V3主树已有厚树洞与几何树皮，但正面仍读成巨大竖肋桶体；大片裸地与硬折叶冠压过真实生态感。",
+      "priorities": [
+        {
+          "category": "主地标造型",
+          "currentIssue": "母树外墙连续、顶部截平，主枝与树冠没有把桶状体量真正打散。",
+          "proposedRevision": "让数根倾斜主干在不同高度分叉，粗板根、木瘤、枯断面与侧向枝干交织；入口应读作树根间的真实空洞。"
+        },
+        {
+          "category": "植物语言",
+          "currentIssue": "树叶多为大块尖折片，剪影重复且常接近纯黑，幼树与林下层很薄。",
+          "proposedRevision": "按老树、细干树、蕨灌木、腐木、菌群分层；用可复用叶簇组织自然疏密和透光孔，不以球冠或单张锯齿片代替整棵树。"
+        },
+        {
+          "category": "场地组织",
+          "currentIssue": "母树前仍是一块宽直裸土空场，路与林地边界过硬。",
+          "proposedRevision": "用弯曲根门、局部隆起岸脚和贴近路边的植被构成连续短景深；留出足迹、诱饵与幻兽追逐净空，让路通过林冠孔洞导向庇护树。"
+        }
+      ],
+      "spaceSuggestion": "低根门—密林窄段—有侧枝遮挡的母树前庭—明暗分开的庇护林间空地。"
+    },
+    {
+      "id": "academy",
+      "name": "黑月学院",
+      "assetGeneration": "seven-zones-v3",
+      "source": {
+        "path": "assets/production/seven-zones-v3/academy/academy.blend",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/academy/academy.blend",
+        "bytes": 8831848,
+        "sha256": "868558c012da88471afb0378c238489d40974676b2369254ef9740ab4e71480f",
+        "modifiedAtUTC": "2026-11-12T10:52:38.300Z",
+        "modifiedAtShanghai": "2026-11-12 18:52:38"
+      },
+      "sourceReport": "assets/production/seven-zones-v3/academy/report.json",
+      "runtime": {
+        "path": "assets/park/zones/academy.glb",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/park/zones/academy.glb",
+        "bytes": 17288968,
+        "sha256": "0a8fcfc03c50bf03488764bd85bff74b3c8ee63f2e7986f50629b1d1d064de5e",
+        "modifiedAtUTC": "2026-11-12T11:16:04.709Z",
+        "modifiedAtShanghai": "2026-11-12 19:16:04"
+      },
+      "stagedRuntime": "assets/production/seven-zones-v3/runtime/academy.glb",
+      "runtimeMatchesProductionSha256": true,
+      "sourceMatchesProductionSha256": true,
+      "visualStatus": "under-review; userApproved=false",
+      "selectedCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "overview",
+        "selectionReason": "已有脚本可核实同机位的总览，能直接比较此区真实空间组织。",
+        "camera": {
+          "objectName": "PREVIEW camera",
+          "position": [
+            660,
+            115,
+            -323
+          ],
+          "target": [
+            530,
+            7,
+            -483
+          ],
+          "lensMm": 34,
+          "evidence": "tools/build-seven-zones.py:738-749",
+          "coordinateSystem": "park world metres, Y-up; Blender=(x,-z,y)"
+        },
+        "day": {
+          "path": "assets/production/seven-zones-v3/academy/overview-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/academy/overview-day.png",
+          "bytes": 1357955,
+          "sha256": "b251ed62b512fec583cafef4dbe8018807a3f6aee0274861c6bd92e8fb3976f0",
+          "modifiedAtUTC": "2026-11-12T10:52:36.357Z",
+          "modifiedAtShanghai": "2026-11-12 18:52:36",
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "path": "assets/production/seven-zones-v3/academy/overview-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/academy/overview-night.png",
+          "bytes": 1222086,
+          "sha256": "afa70cb4bd944acd70b08cdca158fa7d9a6c5fd3e57fd62b5c0bcb7bb7b76fe0",
+          "modifiedAtUTC": "2026-11-12T10:52:36.635Z",
+          "modifiedAtShanghai": "2026-11-12 18:52:36",
+          "width": 1280,
+          "height": 800
+        },
+        "sameCameraVerified": true,
+        "verificationMethod": "script camera created/positioned before day-night loop; files visually inspected with view_image",
+        "actuallyViewedDayAndNight": true
+      },
+      "runtimeDayNightPair": {
+        "available": false,
+        "meaning": "本轮没有新增浏览器成对截图；不能把一张任务HUD截图与另一历史美术图混成同机位实景对照。"
+      },
+      "limitations": [
+        "本组为既有Blender离线预览，不是本轮新精修，不是游戏实机截图，也不是待生成概念图。",
+        "同组日夜相机固定，但照明/曝光会变化；不能把不同区不同相机的亮度作为定量比较。",
+        "实时天空、水面、雾、局部灯池、人物与动态任务由引擎实现，截图不证明当前浏览器整体效果或20设备性能。",
+        "本组是高机位布局总览，适合核查建筑与道路关系，不能作为近景细节或角色视线审批的唯一依据。"
+      ],
+      "currentRead": "城堡、图书馆、玻璃温室与赛场已有功能分区，但城堡正面仍是重复窗的大盒子，生活与园林层次薄。",
+      "priorities": [
+        {
+          "category": "建筑体量",
+          "currentIssue": "宽大矩形正楼配细圆塔尖，塔、侧翼和庭院没有形成完整城堡群。",
+          "proposedRevision": "以偏心主塔、不同高度的图书馆侧翼、钟门与连廊围合院落；温室保持低透明体量，与厚重古石建筑形成对比。"
+        },
+        {
+          "category": "立面与材质",
+          "currentIssue": "三层窗几乎同样大小且成排全亮，门口缺少等级和内部空间感。",
+          "proposedRevision": "区分礼堂大彩窗、课堂窄窗、图书馆高窗、宿舍小窗，增加厚窗台、扶壁、铜落水管与烛窗的少量亮暗变化。"
+        },
+        {
+          "category": "校园生态",
+          "currentIssue": "道路之间是空地和重复球冠树，缺少学院园艺与使用痕迹。",
+          "proposedRevision": "用药草温室、修剪绿篱、小型庭院树、攀墙藤和石桌组织校园；保留元素祭台、列车落客和3v3飞行场净空。"
+        }
+      ],
+      "spaceSuggestion": "雾中车站—钟门内庭—图书馆与温室的侧院—赛场开口；校园以院落串联而不是孤立四楼。"
+    },
+    {
+      "id": "ancient",
+      "name": "灯尽古都",
+      "assetGeneration": "seven-zones-v3",
+      "source": {
+        "path": "assets/production/seven-zones-v3/ancient/ancient.blend",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/ancient/ancient.blend",
+        "bytes": 4936192,
+        "sha256": "b9480c5cf8791498b141c64f2250872e63043da712f28f9e935f70989c87c953",
+        "modifiedAtUTC": "2026-11-12T10:55:30.769Z",
+        "modifiedAtShanghai": "2026-11-12 18:55:30"
+      },
+      "sourceReport": "assets/production/seven-zones-v3/ancient/report.json",
+      "runtime": {
+        "path": "assets/park/zones/ancient.glb",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/park/zones/ancient.glb",
+        "bytes": 7456280,
+        "sha256": "d74f6205c8a12e6df7346c0e421a26353a679b02e2c8bf7311f3eef107eb8012",
+        "modifiedAtUTC": "2026-11-12T11:16:05.056Z",
+        "modifiedAtShanghai": "2026-11-12 19:16:05"
+      },
+      "stagedRuntime": "assets/production/seven-zones-v3/runtime/ancient.glb",
+      "runtimeMatchesProductionSha256": true,
+      "sourceMatchesProductionSha256": true,
+      "visualStatus": "under-review; userApproved=false",
+      "selectedCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "overview",
+        "selectionReason": "已有脚本可核实同机位的总览，能直接比较此区真实空间组织。",
+        "camera": {
+          "objectName": "PREVIEW camera",
+          "position": [
+            1160,
+            115,
+            117
+          ],
+          "target": [
+            1030,
+            7,
+            -43
+          ],
+          "lensMm": 34,
+          "evidence": "tools/build-seven-zones.py:738-749",
+          "coordinateSystem": "park world metres, Y-up; Blender=(x,-z,y)"
+        },
+        "day": {
+          "path": "assets/production/seven-zones-v3/ancient/overview-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/ancient/overview-day.png",
+          "bytes": 1255784,
+          "sha256": "78215af6da01d845c116491c460df59039c3f2095cafee7b04f4285d43e8ca7b",
+          "modifiedAtUTC": "2026-11-12T10:55:29.245Z",
+          "modifiedAtShanghai": "2026-11-12 18:55:29",
+          "width": 1280,
+          "height": 800
+        },
+        "night": {
+          "path": "assets/production/seven-zones-v3/ancient/overview-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/ancient/overview-night.png",
+          "bytes": 1115129,
+          "sha256": "359707a0b32b60b1c2550d147c155206965419f0f62246fa1beb8c3f6c10747f",
+          "modifiedAtUTC": "2026-11-12T10:55:29.468Z",
+          "modifiedAtShanghai": "2026-11-12 18:55:29",
+          "width": 1280,
+          "height": 800
+        },
+        "sameCameraVerified": true,
+        "verificationMethod": "script camera created/positioned before day-night loop; files visually inspected with view_image",
+        "actuallyViewedDayAndNight": true
+      },
+      "runtimeDayNightPair": {
+        "available": false,
+        "meaning": "本轮没有新增浏览器成对截图；不能把一张任务HUD截图与另一历史美术图混成同机位实景对照。"
+      },
+      "limitations": [
+        "本组为既有Blender离线预览，不是本轮新精修，不是游戏实机截图，也不是待生成概念图。",
+        "同组日夜相机固定，但照明/曝光会变化；不能把不同区不同相机的亮度作为定量比较。",
+        "实时天空、水面、雾、局部灯池、人物与动态任务由引擎实现，截图不证明当前浏览器整体效果或20设备性能。",
+        "本组是高机位布局总览，适合核查建筑与道路关系，不能作为近景细节或角色视线审批的唯一依据。"
+      ],
+      "currentRead": "有曲檐、戏台和红木门楼，但仍是少量独栋围大空地，桥和水街未形成连续城镇空间。",
+      "priorities": [
+        {
+          "category": "建筑工艺",
+          "currentIssue": "曲面顶棚、细柱和两片红帘构成戏台主体，檐口、屋脊、台基与木构节点太简。",
+          "proposedRevision": "明确瓦脊层次、檐椽、斗拱/梁枋、石台基和木栏板；戏台有后台、侧翼与上落台口，民居用更细密的檐廊尺度。"
+        },
+        {
+          "category": "街区空间",
+          "currentIssue": "四栋房屋隔着规则大路独立摆放，窄巷、连檐和临水街面不成立。",
+          "proposedRevision": "用一条弯折水街串起连续青砖民居、石桥、茶铺与终端戏台；小院与侧巷交替展开，保留三鬼证词和驱鬼活动空间。"
+        },
+        {
+          "category": "材料与生态",
+          "currentIssue": "整体红褐色和重复窗占主导，纸、木、砖瓦与临水环境缺少区别。",
+          "proposedRevision": "青砖黛瓦配旧朱红木构、真实纸布灯罩，加入檐下污痕、苔石、柳枝与岸草；夜间以纸灯和巡游剪影形成焦点。"
+        }
+      ],
+      "spaceSuggestion": "压低的牌楼入口—弯折水街—桥头小院—抬高戏台与巡游终点；避免红色大棚广场。"
+    },
+    {
+      "id": "anime",
+      "name": "结界之都",
+      "assetGeneration": "seven-zones-v3",
+      "source": {
+        "path": "assets/production/seven-zones-v3/anime/anime.blend",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/anime/anime.blend",
+        "bytes": 16704638,
+        "sha256": "d4a90f3d1316434ea60241bb65bf9ed4363ee91861e65ff837143e613b71b1af",
+        "modifiedAtUTC": "2026-11-12T10:45:29.136Z",
+        "modifiedAtShanghai": "2026-11-12 18:45:29"
+      },
+      "sourceReport": "assets/production/seven-zones-v3/anime/report.json",
+      "runtime": {
+        "path": "assets/park/zones/anime.glb",
+        "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/park/zones/anime.glb",
+        "bytes": 36062116,
+        "sha256": "1603806972248296226821c3d753d9dd10dca9c9376f31afc4e18a56bc5de6a8",
+        "modifiedAtUTC": "2026-11-12T11:16:05.209Z",
+        "modifiedAtShanghai": "2026-11-12 19:16:05"
+      },
+      "stagedRuntime": "assets/production/seven-zones-v3/runtime/anime.glb",
+      "runtimeMatchesProductionSha256": true,
+      "sourceMatchesProductionSha256": true,
+      "visualStatus": "under-review; userApproved=false",
+      "selectedCurrentAssetPreview": {
+        "kind": "existing-Blender-preview",
+        "pair": "approach",
+        "selectionReason": "已有可核实固定相机的人尺度approach，兼顾主题构件与路径。",
+        "camera": {
+          "objectName": "scene.camera relocated for approach",
+          "position": [
+            914,
+            2,
+            -388
+          ],
+          "target": [
+            942,
+            2.8,
+            -393
+          ],
+          "lensMm": 29,
+          "evidence": "tools/render-wild-v3-approaches.py:6-24",
+          "coordinateSystem": "park world metres, Y-up; Blender=(x,-z,y)"
+        },
+        "day": {
+          "path": "assets/production/seven-zones-v3/anime/approach-day.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/anime/approach-day.png",
+          "bytes": 1552005,
+          "sha256": "ef9c2230a53651e1d8862513e85989d07ee70d26b57b3cd8ad65fdaa9caf0cb5",
+          "modifiedAtUTC": "2026-11-12T10:52:36.026Z",
+          "modifiedAtShanghai": "2026-11-12 18:52:36",
+          "width": 1440,
+          "height": 900
+        },
+        "night": {
+          "path": "assets/production/seven-zones-v3/anime/approach-night.png",
+          "absolutePath": "C:/Users/ROG/Desktop/507/halloween-park/assets/production/seven-zones-v3/anime/approach-night.png",
+          "bytes": 1380742,
+          "sha256": "5a50fd4e9cb6458670821620b0431297eec2668b484d3a85bb4d15b8ede489ba",
+          "modifiedAtUTC": "2026-11-12T10:52:36.593Z",
+          "modifiedAtShanghai": "2026-11-12 18:52:36",
+          "width": 1440,
+          "height": 900
+        },
+        "sameCameraVerified": true,
+        "verificationMethod": "script camera created/positioned before day-night loop; files visually inspected with view_image",
+        "actuallyViewedDayAndNight": true
+      },
+      "runtimeDayNightPair": {
+        "available": false,
+        "meaning": "本轮没有新增浏览器成对截图；不能把一张任务HUD截图与另一历史美术图混成同机位实景对照。"
+      },
+      "limitations": [
+        "本组为既有Blender离线预览，不是本轮新精修，不是游戏实机截图，也不是待生成概念图。",
+        "同组日夜相机固定，但照明/曝光会变化；不能把不同区不同相机的亮度作为定量比较。",
+        "实时天空、水面、雾、局部灯池、人物与动态任务由引擎实现，截图不证明当前浏览器整体效果或20设备性能。"
+      ],
+      "currentRead": "街谷已成立，但主街过长且两侧几乎镜像复制，门窗、空调和雨棚成为同节拍走廊。",
+      "priorities": [
+        {
+          "category": "空间节奏",
+          "currentIssue": "长直透视没有转角、错层和可停留的口袋空间，远端收口空白。",
+          "proposedRevision": "以站口小广场、错动店铺街角、侧巷和一个可辨识的路口打断重复；用结界裂痕与站牌构成任务主景，保持既有目标通路。"
+        },
+        {
+          "category": "建筑与材质",
+          "currentIssue": "所有街屋近似蓝灰砖盒、同宽檐口和同款红字牌，现代城市材料分工不足。",
+          "proposedRevision": "分出混凝土车站、瓷砖小店、旧抹灰住楼和漆面金属设备；店面宽度、开口与招牌层级变化应服务功能，而非全街霓虹。"
+        },
+        {
+          "category": "人尺度与生态",
+          "currentIssue": "街面干净平、使用痕迹少，站口和街头道具的叙事弱。",
+          "proposedRevision": "以排水沟、局部水渍、封条、破损路牌、少量自生草和旧雨棚表现被结界侵蚀的城区；夜间一处警戒红与小面积营业暖光即可。"
+        }
+      ],
+      "spaceSuggestion": "旧站口—错动转角商业街—封锁路口—可进入的结界节点；让人能认出街区而非无限走廊。"
+    }
+  ],
+  "sourceChainAudit": {
+    "sevenCurrentPublicRuntimeHashesMatchStagedV3": true,
+    "allSevenSourceHashesMatchProductionReport": true,
+    "evidence": "所有七个entry均记录实际文件SHA及与production-report登记值比较。",
+    "staleReportFields": [
+      "入口report.stage仍style-review-only; not integrated，是旧制作阶段记录；README记录0.12派生接入。",
+      "V3各区schemaVersion/status继承V2字样，须结合generation=3/polish.stage判断。",
+      "V3汇总及单包的published/publicV2RuntimeStillUnchanged/browser-in-progress字段有历史残留；当前manifest与文件hash优先说明真实链。"
+    ]
+  },
+  "cameraInventory": {
+    "scripts": [
+      "tools/build-production-scene.py",
+      "tools/build-seven-zones.py",
+      "tools/build-zone-polish-v3.py",
+      "tools/render-wild-v3-approaches.py"
+    ],
+    "entranceScenes": [
+      "DAY_Overall",
+      "NIGHT_Overall"
+    ],
+    "entranceCameraObjects": [
+      "CAM_entrance",
+      "CAM_lakeshore",
+      "CAM_overview"
+    ],
+    "zonePreviewObjects": [
+      "PREVIEW camera",
+      "PREVIEW discovery",
+      "PREVIEW interior",
+      "PREVIEW hero-tree",
+      "PREVIEW arrival-roots"
+    ],
+    "otherExistingPairs": "七区还保存landmark日夜图；已看部分，但本轮未找到其独立相机生成合同，未把成对命名当作同机位证据。"
+  },
+  "overallDiagnosis": "区别已有部分构件，轮廓、场地组织和生态密度尚未达到七个不同世界的清晰程度。主要问题是重复大体量、空平地与材质/照明层次；不以导出成功或测试数量代替美术验收。",
+  "conceptBoundary": "下一步八组新概念对照必须明确标注“概念方案”，不能标为已建成游戏画面或Blender真实渲染。",
+  "proposedReviewOrder": [
+    "先确认八区各自主轮廓和地形/街区组织",
+    "再确认石木金属与植物生态的区别",
+    "最后在真实Blender与浏览器同机位复核日夜光、交互点和近景尺度"
+  ],
+  "hygiene": {
+    "scope": "仅本次新生成盘点中的读者向自然语言；路径/标识符/哈希保持原样；原PNG、blend、GLB及普通作者/Blender元数据未修改。",
+    "layerB": false,
+    "pixelProcessing": false,
+    "inspection": "output/art-review-2026-11-13/text-hygiene-inspection.json",
+    "result": {
+      "length": 4804,
+      "suspicious_total": 0,
+      "hits": [],
+      "notes": [
+        "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+        "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+        "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+        "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+        "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+      ]
+    }
+  }
+}

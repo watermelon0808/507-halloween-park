@@ -1,0 +1,1018 @@
+{
+  "version": "0.15",
+  "createdAt": "2026-11-12T11:14:49.949Z",
+  "target": "http://localhost:8791/?debug",
+  "room": "REALM15",
+  "session": "realm15",
+  "isolatedQaCopy": "output/qa15",
+  "live8787AndPublicTunnelChanged": false,
+  "method": "Fixed local Playwright CLI, headless Chromium. Normal M map filter/buttons, confirmed teleport, E dialogue/start, E observation, Digit1-3 selectors, and Space timed physical strikes. Timing followed the visible gold lead marker. Browser DOM/public debug/received WS were read only; no application state or WebSocket injection.",
+  "result": {
+    "completed": 9,
+    "total": 9,
+    "passed": true,
+    "sessionClosed": true,
+    "original42StampsIndependent": true,
+    "mechanismsFullyPlayed": [
+      "observe + sequence + timing",
+      "observe + choice + timing",
+      "observe + sequence + choice"
+    ]
+  },
+  "stations": [
+    {
+      "id": "sky",
+      "name": "失约风铃的回信",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "sequence",
+        "timing"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "handImage": "output/playwright/realm15-sky-hand.png",
+          "hudAfter": "七域见闻 · 0 / 9 · 独立于42印章\n失约风铃的回信\n\n2 / 3 · 排好送信风向\n\n按 1 / 2 / 3 选择羽、月、星风叶，按风语顺序转动。 当前 0 / 3\n\n已观察线索：信封里的风语：羽先启，星再亮，弯月最后护送回信。\n\n这一步完成了 · 信封里的风语：羽先启，星再亮，弯月最后护送回信。"
+        },
+        {
+          "kind": "sequence",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 1,
+              "errors": []
+            },
+            {
+              "value": 3,
+              "errors": []
+            },
+            {
+              "value": 2,
+              "errors": []
+            }
+          ],
+          "intentionalWrongChoice": "七域见闻 · 0 / 9 · 独立于42印章\n失约风铃的回信\n\n2 / 3 · 排好送信风向\n\n按 1 / 2 / 3 选择羽、月、星风叶，按风语顺序转动。 当前 0 / 3\n\n已观察线索：信封里的风语：羽先启，星再亮，弯月最后护送回信。\n\n顺序还不对 · 只重置当前机关；已读线索和其他见闻保留。再对照线索试一次。",
+          "hudAfter": "七域见闻 · 0 / 9 · 独立于42印章\n失约风铃的回信\n\n3 / 3 · 让回信乘风\n\n按空格挥动放风柄；预备点进入金区时按下，连续对准两次。 当前 0 / 2\n\n已观察线索：信封里的风语：羽先启，星再亮，弯月最后护送回信。\n\n这一步完成了 · 按空格挥动放风柄；预备点进入金区时按下，连续对准两次。"
+        },
+        {
+          "kind": "timing",
+          "stage": 2,
+          "inputs": [
+            {
+              "attempt": 0,
+              "errors": [],
+              "feedback": [
+                {
+                  "title": "机关有了回应",
+                  "message": "节拍命中 1 / 2"
+                }
+              ]
+            },
+            {
+              "attempt": 1,
+              "errors": [],
+              "feedback": [
+                {
+                  "title": "七域见闻已收录",
+                  "message": "风铃终于重新送出迟到的信。"
+                }
+              ]
+            }
+          ],
+          "hudAfter": "七域见闻 · 1 / 9 · 独立于42印章\n失约风铃的回信\n\n已收录 · I 查看见闻册\n\n风铃终于重新送出迟到的信。\n\n已观察线索：信封里的风语：羽先启，星再亮，弯月最后护送回信。\n\n七域见闻已收录 · 风铃终于重新送出迟到的信。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 1 / 9 · 独立于42印章\n失约风铃的回信\n\n已收录 · I 查看见闻册\n\n风铃终于重新送出迟到的信。\n\n已观察线索：信封里的风语：羽先启，星再亮，弯月最后护送回信。\n\n七域见闻已收录 · 风铃终于重新送出迟到的信。",
+      "position": {
+        "x": "12.0000",
+        "y": "72.0000",
+        "z": "-328.4500",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "265",
+        "triangles": "288405",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481611.43",
+        "actionEffect": "1794481611.75",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-sky-day.png",
+        "night": "output/playwright/realm15-sky-night.png",
+        "complete": "output/playwright/realm15-sky-complete.png",
+        "firstPersonContact": "output/playwright/realm15-sky-hand.png"
+      }
+    },
+    {
+      "id": "ocean",
+      "name": "沉冠信标的潮音",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "choice",
+        "timing"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "handImage": "output/playwright/realm15-ocean-hand.png",
+          "hudAfter": "七域见闻 · 1 / 9 · 独立于42印章\n沉冠信标的潮音\n\n2 / 3 · 装回净潮滤芯\n\n观察三种滤芯，按 1 裂螺 / 2 珊瑚 / 3 黑沙，选能净化潮音的一种。\n\n已观察线索：日志写着：只有枝状的活珊瑚能净化潮音。裂螺有回声，黑沙会吞掉声音。\n\n这一步完成了 · 日志写着：只有枝状的活珊瑚能净化潮音。裂螺有回声，黑沙会吞掉声音。"
+        },
+        {
+          "kind": "choice",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 2,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 1 / 9 · 独立于42印章\n沉冠信标的潮音\n\n3 / 3 · 校准回港信标\n\n用空格压下调压柄，让接触点落入金色潮汐窗口，成功两次。 当前 0 / 2\n\n已观察线索：日志写着：只有枝状的活珊瑚能净化潮音。裂螺有回声，黑沙会吞掉声音。\n\n这一步完成了 · 用空格压下调压柄，让接触点落入金色潮汐窗口，成功两次。"
+        },
+        {
+          "kind": "timing",
+          "stage": 2,
+          "inputs": [
+            {
+              "attempt": 0,
+              "errors": [],
+              "feedback": []
+            },
+            {
+              "attempt": 1,
+              "errors": [],
+              "feedback": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 2 / 9 · 独立于42印章\n沉冠信标的潮音\n\n已收录 · I 查看见闻册\n\n潮音穿过穹顶，返航的潜艇有了新的路标。\n\n已观察线索：日志写着：只有枝状的活珊瑚能净化潮音。裂螺有回声，黑沙会吞掉声音。\n\n七域见闻已收录 · 潮音穿过穹顶，返航的潜艇有了新的路标。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 2 / 9 · 独立于42印章\n沉冠信标的潮音\n\n已收录 · I 查看见闻册\n\n潮音穿过穹顶，返航的潜艇有了新的路标。\n\n已观察线索：日志写着：只有枝状的活珊瑚能净化潮音。裂螺有回声，黑沙会吞掉声音。\n\n七域见闻已收录 · 潮音穿过穹顶，返航的潜艇有了新的路标。",
+      "position": {
+        "x": "478.0000",
+        "y": "-42.0000",
+        "z": "-28.4500",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "298",
+        "triangles": "940173",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481727.039",
+        "actionEffect": "1794481727.359",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-ocean-day.png",
+        "night": "output/playwright/realm15-ocean-night.png",
+        "complete": "output/playwright/realm15-ocean-complete.png",
+        "firstPersonContact": "output/playwright/realm15-ocean-hand.png"
+      }
+    },
+    {
+      "id": "underground",
+      "name": "老矿工的三声钟",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "sequence",
+        "timing"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "hudAfter": "七域见闻 · 2 / 9 · 独立于42印章\n老矿工的三声钟\n\n2 / 3 · 复原回家暗号\n\n按 1 低音 / 2 中音 / 3 高音，按刻痕顺序调谐三声矿钟。 当前 0 / 3\n\n已观察线索：刻痕不是矿层编号，而是回家暗号：先低，再高，最后中音。\n\n这一步完成了 · 刻痕不是矿层编号，而是回家暗号：先低，再高，最后中音。"
+        },
+        {
+          "kind": "sequence",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 1,
+              "errors": []
+            },
+            {
+              "value": 3,
+              "errors": []
+            },
+            {
+              "value": 2,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 2 / 9 · 独立于42印章\n老矿工的三声钟\n\n3 / 3 · 敲响归班钟\n\n空格蓄势敲钟，让接触落在金区；每轮最多计一次，成功三轮。 当前 0 / 3\n\n已观察线索：刻痕不是矿层编号，而是回家暗号：先低，再高，最后中音。\n\n这一步完成了 · 空格蓄势敲钟，让接触落在金区；每轮最多计一次，成功三轮。"
+        },
+        {
+          "kind": "timing",
+          "stage": 2,
+          "inputs": [
+            {
+              "attempt": 0,
+              "errors": [],
+              "feedback": []
+            },
+            {
+              "attempt": 1,
+              "errors": [],
+              "feedback": []
+            },
+            {
+              "attempt": 2,
+              "errors": [],
+              "feedback": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 3 / 9 · 独立于42印章\n老矿工的三声钟\n\n已收录 · I 查看见闻册\n\n灰烬里传出归班钟声，老矿工的记录恢复了。\n\n已观察线索：刻痕不是矿层编号，而是回家暗号：先低，再高，最后中音。\n\n七域见闻已收录 · 灰烬里传出归班钟声，老矿工的记录恢复了。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 3 / 9 · 独立于42印章\n老矿工的三声钟\n\n已收录 · I 查看见闻册\n\n灰烬里传出归班钟声，老矿工的记录恢复了。\n\n已观察线索：刻痕不是矿层编号，而是回家暗号：先低，再高，最后中音。\n\n七域见闻已收录 · 灰烬里传出归班钟声，老矿工的记录恢复了。",
+      "position": {
+        "x": "-414.0000",
+        "y": "-42.0000",
+        "z": "11.5500",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "228",
+        "triangles": "187617",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481745.5",
+        "actionEffect": "1794481745.82",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-underground-day.png",
+        "night": "output/playwright/realm15-underground-night.png",
+        "complete": "output/playwright/realm15-underground-complete.png"
+      }
+    },
+    {
+      "id": "forest",
+      "name": "苔角兽的迎客礼",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "choice",
+        "sequence"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "hudAfter": "七域见闻 · 3 / 9 · 独立于42印章\n苔角兽的迎客礼\n\n2 / 3 · 认出真正来客\n\n对照实物脚印，按 1 圆蹄 / 2 三趾 / 3 羽痕，选出苔角兽足迹。\n\n已观察线索：手记：苔角兽留下三趾印，听到“长、短、长”的呼哨才愿意靠近。圆蹄与羽痕属于别的访客。\n\n这一步完成了 · 手记：苔角兽留下三趾印，听到“长、短、长”的呼哨才愿意靠近。圆蹄与羽痕属于别的访客。"
+        },
+        {
+          "kind": "choice",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 2,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 3 / 9 · 独立于42印章\n苔角兽的迎客礼\n\n3 / 3 · 吹出迎客呼哨\n\n呼哨档位 1 短 / 2 中 / 3 长，按手记的节奏长度依次转动。 当前 0 / 3\n\n已观察线索：手记：苔角兽留下三趾印，听到“长、短、长”的呼哨才愿意靠近。圆蹄与羽痕属于别的访客。\n\n这一步完成了 · 呼哨档位 1 短 / 2 中 / 3 长，按手记的节奏长度依次转动。"
+        },
+        {
+          "kind": "sequence",
+          "stage": 2,
+          "inputs": [
+            {
+              "value": 3,
+              "errors": []
+            },
+            {
+              "value": 1,
+              "errors": []
+            },
+            {
+              "value": 3,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 4 / 9 · 独立于42印章\n苔角兽的迎客礼\n\n已收录 · I 查看见闻册\n\n林下传来温和的回应，你学会了苔角兽的迎客礼。\n\n已观察线索：手记：苔角兽留下三趾印，听到“长、短、长”的呼哨才愿意靠近。圆蹄与羽痕属于别的访客。\n\n七域见闻已收录 · 林下传来温和的回应，你学会了苔角兽的迎客礼。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 4 / 9 · 独立于42印章\n苔角兽的迎客礼\n\n已收录 · I 查看见闻册\n\n林下传来温和的回应，你学会了苔角兽的迎客礼。\n\n已观察线索：手记：苔角兽留下三趾印，听到“长、短、长”的呼哨才愿意靠近。圆蹄与羽痕属于别的访客。\n\n七域见闻已收录 · 林下传来温和的回应，你学会了苔角兽的迎客礼。",
+      "position": {
+        "x": "-417.0000",
+        "y": "0.0000",
+        "z": "-403.4500",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "322",
+        "triangles": "344432",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481757.86",
+        "actionEffect": "1794481758.1399999",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-forest-day.png",
+        "night": "output/playwright/realm15-forest-night.png",
+        "complete": "output/playwright/realm15-forest-complete.png"
+      }
+    },
+    {
+      "id": "academy",
+      "name": "失焦星镜的第一课",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "sequence",
+        "timing"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "hudAfter": "七域见闻 · 4 / 9 · 独立于42印章\n失焦星镜的第一课\n\n2 / 3 · 装调三片星镜\n\n按 1 火镜 / 2 水镜 / 3 雷镜，依课本顺序调好星镜。 当前 0 / 3\n\n已观察线索：页边注：水镜冷却，火镜聚光，雷镜定相。先冷却，后聚光，最后定相。\n\n这一步完成了 · 页边注：水镜冷却，火镜聚光，雷镜定相。先冷却，后聚光，最后定相。"
+        },
+        {
+          "kind": "sequence",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 2,
+              "errors": []
+            },
+            {
+              "value": 1,
+              "errors": []
+            },
+            {
+              "value": 3,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 4 / 9 · 独立于42印章\n失焦星镜的第一课\n\n3 / 3 · 曝光月影底片\n\n按空格按下快门，使准备后的接触点落在金区，完成两次曝光。 当前 0 / 2\n\n已观察线索：页边注：水镜冷却，火镜聚光，雷镜定相。先冷却，后聚光，最后定相。\n\n这一步完成了 · 按空格按下快门，使准备后的接触点落在金区，完成两次曝光。"
+        },
+        {
+          "kind": "timing",
+          "stage": 2,
+          "inputs": [
+            {
+              "attempt": 0,
+              "errors": [],
+              "feedback": []
+            },
+            {
+              "attempt": 1,
+              "errors": [],
+              "feedback": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 5 / 9 · 独立于42印章\n失焦星镜的第一课\n\n已收录 · I 查看见闻册\n\n一张清晰的月影底片留在了你的见闻册里。\n\n已观察线索：页边注：水镜冷却，火镜聚光，雷镜定相。先冷却，后聚光，最后定相。\n\n七域见闻已收录 · 一张清晰的月影底片留在了你的见闻册里。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 5 / 9 · 独立于42印章\n失焦星镜的第一课\n\n已收录 · I 查看见闻册\n\n一张清晰的月影底片留在了你的见闻册里。\n\n已观察线索：页边注：水镜冷却，火镜聚光，雷镜定相。先冷却，后聚光，最后定相。\n\n七域见闻已收录 · 一张清晰的月影底片留在了你的见闻册里。",
+      "position": {
+        "x": "418.0000",
+        "y": "0.0000",
+        "z": "-355.4500",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "309",
+        "triangles": "424476",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481774.601",
+        "actionEffect": "1794481774.921",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-academy-day.png",
+        "night": "output/playwright/realm15-academy-night.png",
+        "complete": "output/playwright/realm15-academy-complete.png"
+      }
+    },
+    {
+      "id": "ancient",
+      "name": "无影灯的更次",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "choice",
+        "sequence"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "hudAfter": "七域见闻 · 5 / 9 · 独立于42印章\n无影灯的更次\n\n2 / 3 · 找出无影灯\n\n观察三盏灯下的影纹，按 1 / 2 / 3 选出没有影纹的一盏。\n\n已观察线索：灯谱：有灯无影者守着秘密。先三更敲门，再一更引路，最后二更送客。\n\n这一步完成了 · 灯谱：有灯无影者守着秘密。先三更敲门，再一更引路，最后二更送客。"
+        },
+        {
+          "kind": "choice",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 2,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 5 / 9 · 独立于42印章\n无影灯的更次\n\n3 / 3 · 送走迟归客\n\n更筹 1 / 2 / 3 对应一更、二更、三更，按灯谱顺序拨动。 当前 0 / 3\n\n已观察线索：灯谱：有灯无影者守着秘密。先三更敲门，再一更引路，最后二更送客。\n\n这一步完成了 · 更筹 1 / 2 / 3 对应一更、二更、三更，按灯谱顺序拨动。"
+        },
+        {
+          "kind": "sequence",
+          "stage": 2,
+          "inputs": [
+            {
+              "value": 3,
+              "errors": []
+            },
+            {
+              "value": 1,
+              "errors": []
+            },
+            {
+              "value": 2,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 6 / 9 · 独立于42印章\n无影灯的更次\n\n已收录 · I 查看见闻册\n\n无影灯有了归处，巷尾的脚步声慢慢远去。\n\n已观察线索：灯谱：有灯无影者守着秘密。先三更敲门，再一更引路，最后二更送客。\n\n七域见闻已收录 · 无影灯有了归处，巷尾的脚步声慢慢远去。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 6 / 9 · 独立于42印章\n无影灯的更次\n\n已收录 · I 查看见闻册\n\n无影灯有了归处，巷尾的脚步声慢慢远去。\n\n已观察线索：灯谱：有灯无影者守着秘密。先三更敲门，再一更引路，最后二更送客。\n\n七域见闻已收录 · 无影灯有了归处，巷尾的脚步声慢慢远去。",
+      "position": {
+        "x": "922.0000",
+        "y": "0.0000",
+        "z": "33.5500",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "226",
+        "triangles": "180355",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481786.995",
+        "actionEffect": "1794481787.2749999",
+        "handsVisible": "false",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-ancient-day.png",
+        "night": "output/playwright/realm15-ancient-night.png",
+        "complete": "output/playwright/realm15-ancient-complete.png"
+      }
+    },
+    {
+      "id": "anime",
+      "name": "末班站台的遗失票",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "choice",
+        "timing"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "hudAfter": "七域见闻 · 6 / 9 · 独立于42印章\n末班站台的遗失票\n\n2 / 3 · 归还正确车票\n\n观察三张票面，按 1 日轮 / 2 弯月 / 3 星芒，把失物放回正确票槽。\n\n已观察线索：登记：失主只在月弯时归来，票角有一道月牙缺口。日轮与星芒都不是他的车票。\n\n这一步完成了 · 登记：失主只在月弯时归来，票角有一道月牙缺口。日轮与星芒都不是他的车票。"
+        },
+        {
+          "kind": "choice",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 2,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 6 / 9 · 独立于42印章\n末班站台的遗失票\n\n3 / 3 · 发出末班信号\n\n用空格拉动机械信号臂，准备后的接触点落入金区三次，送出末班信号。 当前 0 / 3\n\n已观察线索：登记：失主只在月弯时归来，票角有一道月牙缺口。日轮与星芒都不是他的车票。\n\n这一步完成了 · 用空格拉动机械信号臂，准备后的接触点落入金区三次，送出末班信号。"
+        },
+        {
+          "kind": "timing",
+          "stage": 2,
+          "inputs": [
+            {
+              "attempt": 0,
+              "errors": [],
+              "feedback": []
+            },
+            {
+              "attempt": 1,
+              "errors": [],
+              "feedback": []
+            },
+            {
+              "attempt": 2,
+              "errors": [],
+              "feedback": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 7 / 9 · 独立于42印章\n末班站台的遗失票\n\n已收录 · I 查看见闻册\n\n票机吐出一张谢笺，末班站台的灯重新亮起。\n\n已观察线索：登记：失主只在月弯时归来，票角有一道月牙缺口。日轮与星芒都不是他的车票。\n\n七域见闻已收录 · 票机吐出一张谢笺，末班站台的灯重新亮起。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 7 / 9 · 独立于42印章\n末班站台的遗失票\n\n已收录 · I 查看见闻册\n\n票机吐出一张谢笺，末班站台的灯重新亮起。\n\n已观察线索：登记：失主只在月弯时归来，票角有一道月牙缺口。日轮与星芒都不是他的车票。\n\n七域见闻已收录 · 票机吐出一张谢笺，末班站台的灯重新亮起。",
+      "position": {
+        "x": "904.0000",
+        "y": "0.0000",
+        "z": "-401.5500",
+        "yaw": "-3.13909",
+        "facingYaw": "3.14159",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "222",
+        "triangles": "350155",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481803.657",
+        "actionEffect": "1794481803.977",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-anime-day.png",
+        "night": "output/playwright/realm15-anime-night.png",
+        "complete": "output/playwright/realm15-anime-complete.png"
+      }
+    },
+    {
+      "id": "trial",
+      "name": "镜背的真实刻印",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "sequence",
+        "choice"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "handImage": "output/playwright/realm15-trial-hand.png",
+          "hudAfter": "七域见闻 · 7 / 9 · 独立于42印章\n镜背的真实刻印\n\n2 / 3 · 逆读镜中顺序\n\n按 1 / 2 / 3，把镜背看到的三、二、一送入刻印轮。 当前 0 / 3\n\n已观察线索：镜背从右到左刻着三、二、一；真正的刻印带三道凹槽，另外两面只是画出的亮纹。\n\n这一步完成了 · 镜背从右到左刻着三、二、一；真正的刻印带三道凹槽，另外两面只是画出的亮纹。"
+        },
+        {
+          "kind": "sequence",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 3,
+              "errors": []
+            },
+            {
+              "value": 2,
+              "errors": []
+            },
+            {
+              "value": 1,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 7 / 9 · 独立于42印章\n镜背的真实刻印\n\n3 / 3 · 保留真实刻印\n\n观察实物凹槽，按 1 / 2 / 3 选择真正有三道凹槽的刻印。\n\n已观察线索：镜背从右到左刻着三、二、一；真正的刻印带三道凹槽，另外两面只是画出的亮纹。\n\n这一步完成了 · 观察实物凹槽，按 1 / 2 / 3 选择真正有三道凹槽的刻印。"
+        },
+        {
+          "kind": "choice",
+          "stage": 2,
+          "inputs": [
+            {
+              "value": 3,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 8 / 9 · 独立于42印章\n镜背的真实刻印\n\n已收录 · I 查看见闻册\n\n你分清了镜面的亮纹与真正留下的刻痕。\n\n已观察线索：镜背从右到左刻着三、二、一；真正的刻印带三道凹槽，另外两面只是画出的亮纹。\n\n七域见闻已收录 · 你分清了镜面的亮纹与真正留下的刻痕。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 8 / 9 · 独立于42印章\n镜背的真实刻印\n\n已收录 · I 查看见闻册\n\n你分清了镜面的亮纹与真正留下的刻痕。\n\n已观察线索：镜背从右到左刻着三、二、一；真正的刻印带三道凹槽，另外两面只是画出的亮纹。\n\n七域见闻已收录 · 你分清了镜面的亮纹与真正留下的刻痕。",
+      "position": {
+        "x": "-532.0000",
+        "y": "0.0000",
+        "z": "-728.4500",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "300",
+        "triangles": "187569",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481817.447",
+        "actionEffect": "1794481817.727",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-trial-day.png",
+        "night": "output/playwright/realm15-trial-night.png",
+        "complete": "output/playwright/realm15-trial-complete.png",
+        "firstPersonContact": "output/playwright/realm15-trial-hand.png"
+      }
+    },
+    {
+      "id": "expedition",
+      "name": "荒垣测绘员的归路",
+      "completed": true,
+      "mechanics": [
+        "observe",
+        "sequence",
+        "timing"
+      ],
+      "operations": [
+        {
+          "kind": "observe",
+          "stage": 0,
+          "inputs": [],
+          "hudAfter": "七域见闻 · 8 / 9 · 独立于42印章\n荒垣测绘员的归路\n\n2 / 3 · 复原归途坐标\n\n按 1 西针 / 2 北针 / 3 东针，按遗页顺序转动罗盘。 当前 0 / 3\n\n已观察线索：遗页：先定北，再望东，最后收西针；风停时才能把归途坐标封进罗盘。\n\n这一步完成了 · 遗页：先定北，再望东，最后收西针；风停时才能把归途坐标封进罗盘。"
+        },
+        {
+          "kind": "sequence",
+          "stage": 1,
+          "inputs": [
+            {
+              "value": 2,
+              "errors": []
+            },
+            {
+              "value": 3,
+              "errors": []
+            },
+            {
+              "value": 1,
+              "errors": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 8 / 9 · 独立于42印章\n荒垣测绘员的归路\n\n3 / 3 · 封存归途\n\n按空格压下封存柄，使接触点落入风停的金区，成功两轮。 当前 0 / 2\n\n已观察线索：遗页：先定北，再望东，最后收西针；风停时才能把归途坐标封进罗盘。\n\n这一步完成了 · 按空格压下封存柄，使接触点落入风停的金区，成功两轮。"
+        },
+        {
+          "kind": "timing",
+          "stage": 2,
+          "inputs": [
+            {
+              "attempt": 0,
+              "errors": [],
+              "feedback": []
+            },
+            {
+              "attempt": 1,
+              "errors": [],
+              "feedback": []
+            }
+          ],
+          "hudAfter": "七域见闻 · 9 / 9 · 独立于42印章\n荒垣测绘员的归路\n\n已收录 · I 查看见闻册\n\n罗盘指回出发的门，测绘员的归路被找回了。\n\n已观察线索：遗页：先定北，再望东，最后收西针；风停时才能把归途坐标封进罗盘。\n\n七域见闻已收录 · 罗盘指回出发的门，测绘员的归路被找回了。"
+        }
+      ],
+      "finalHUD": "七域见闻 · 9 / 9 · 独立于42印章\n荒垣测绘员的归路\n\n已收录 · I 查看见闻册\n\n罗盘指回出发的门，测绘员的归路被找回了。\n\n已观察线索：遗页：先定北，再望东，最后收西针；风停时才能把归途坐标封进罗盘。\n\n七域见闻已收录 · 罗盘指回出发的门，测绘员的归路被找回了。",
+      "position": {
+        "x": "542.0000",
+        "y": "0.0000",
+        "z": "-768.4500",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.55000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "311",
+        "triangles": "267604",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794481833.874",
+        "actionEffect": "1794481834.194",
+        "handsVisible": "true",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "focusAfterStart": "world",
+      "images": {
+        "day": "output/playwright/realm15-expedition-day.png",
+        "night": "output/playwright/realm15-expedition-night.png",
+        "complete": "output/playwright/realm15-expedition-complete.png"
+      }
+    }
+  ],
+  "retry": {
+    "station": "sky",
+    "intentionalWrongSequence": true,
+    "progressAndCluePreserved": true,
+    "correctedSequenceCompleted": true,
+    "evidence": "七域见闻 · 0 / 9 · 独立于42印章\n失约风铃的回信\n\n2 / 3 · 排好送信风向\n\n按 1 / 2 / 3 选择羽、月、星风叶，按风语顺序转动。 当前 0 / 3\n\n已观察线索：信封里的风语：羽先启，星再亮，弯月最后护送回信。\n\n顺序还不对 · 只重置当前机关；已读线索和其他见闻保留。再对照线索试一次。"
+  },
+  "journalAndInput": {
+    "iTogglesClosed": true,
+    "escapeClosed": true,
+    "focusAfterEscape": "world",
+    "skyTimingRequestsCaptured": [
+      {
+        "type": "teleport",
+        "destination": "discovery:sky",
+        "requestId": 1
+      },
+      {
+        "type": "discovery",
+        "action": "start",
+        "zoneId": "sky",
+        "requestId": 1
+      },
+      {
+        "type": "discovery",
+        "action": "interact",
+        "zoneId": "sky",
+        "requestId": 2
+      },
+      {
+        "type": "discovery",
+        "action": "select",
+        "zoneId": "sky",
+        "value": 2,
+        "requestId": 3
+      },
+      {
+        "type": "discovery",
+        "action": "select",
+        "zoneId": "sky",
+        "value": 1,
+        "requestId": 4
+      },
+      {
+        "type": "discovery",
+        "action": "select",
+        "zoneId": "sky",
+        "value": 3,
+        "requestId": 5
+      },
+      {
+        "type": "discovery",
+        "action": "select",
+        "zoneId": "sky",
+        "value": 2,
+        "requestId": 6
+      },
+      {
+        "type": "discovery",
+        "action": "pulse",
+        "zoneId": "sky",
+        "requestId": 7
+      },
+      {
+        "type": "discovery",
+        "action": "pulse",
+        "zoneId": "sky",
+        "requestId": 8
+      }
+    ],
+    "skyTimingJumpRequestCount": 0,
+    "finalJournal": "本次入园见闻 · 9 / 9\n已收录 · 失约风铃的回信\n已收录 · 沉冠信标的潮音\n已收录 · 老矿工的三声钟\n已收录 · 苔角兽的迎客礼\n已收录 · 失焦星镜的第一课\n已收录 · 无影灯的更次\n已收录 · 末班站台的遗失票\n已收录 · 镜背的真实刻印\n已收录 · 荒垣测绘员的归路\n返回游玩 · Esc",
+    "home": {
+      "position": {
+        "x": "-2.4000",
+        "y": "0.0000",
+        "z": "78.0000",
+        "yaw": "0.00000",
+        "facingYaw": "0.00000",
+        "pitch": "-0.12000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "2370",
+        "triangles": "5273263",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "",
+        "actionEffect": "",
+        "handsVisible": "false",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "discoveryHudHidden": true,
+      "journal": "本次入园见闻 · 9 / 9\n已收录 · 失约风铃的回信\n已收录 · 沉冠信标的潮音\n已收录 · 老矿工的三声钟\n已收录 · 苔角兽的迎客礼\n已收录 · 失焦星镜的第一课\n已收录 · 无影灯的更次\n已收录 · 末班站台的遗失票\n已收录 · 镜背的真实刻印\n已收录 · 荒垣测绘员的归路\n返回游玩 · Esc",
+      "completedButtons": 9,
+      "focusAfterEscape": "world",
+      "normalSpaceAction": {
+        "action": "jump",
+        "phase": "active"
+      }
+    },
+    "evidence": [
+      "output/playwright/realm15-journal.png",
+      "output/playwright/realm15-home-journal.png"
+    ]
+  },
+  "console": {
+    "errors": 0,
+    "warnings": 1,
+    "warning": "THREE.WebGLProgram X4122 precision warning; no WebGL compile failure observed.",
+    "capturedPageErrors": [],
+    "evidence": "output/realm15-browser-console.txt"
+  },
+  "diagnostics": [
+    {
+      "issue": "Initial script tried ocean while map was filtered to sky.",
+      "resolution": "Selected the normal All map filter; then all remaining eight map destinations and stations completed.",
+      "productBug": false,
+      "evidence": "output/realm15-browser-log.txt"
+    },
+    {
+      "issue": "Generic success combat particles obscured some contact screenshots.",
+      "resolution": "Reported to root; root skipped combat impact particles for discovery feedback in final source/QA copy. This session retained the older cached effects; no claim of after-fix visual retest.",
+      "blockingProgress": false
+    },
+    {
+      "issue": "Arrival toast used generic NPC guidance for physical discovery apparatus.",
+      "resolution": "Reported to root; final staging patch adds destination-specific guidance. Not retested in this cached session.",
+      "blockingProgress": false
+    }
+  ],
+  "evidenceScope": {
+    "firstSkyWebSocketCapture": true,
+    "continuationWebSocketCapture": false,
+    "continuationProof": "Actual HUD stage transitions, completed messages and nine-entry journal, not the empty continuation WS arrays.",
+    "browserDayNightPerStation": true,
+    "noTwentyDeviceLoadTest": true,
+    "notFinalArtApproval": true,
+    "noImageMetadataCleaningClaim": true
+  },
+  "rawLogs": [
+    "output/realm15-browser-log.txt",
+    "output/realm15-continuation-browser-log.txt",
+    "output/realm15-final-browser-log.txt"
+  ],
+  "automatedTests": {
+    "focused": "output/realm-discoveries-tests.txt",
+    "focusedPassed": 9,
+    "earlierBroadRegression": "output/realm-discoveries-regression-tests.txt",
+    "rootIntegratedQaPassed": 281
+  }
+}

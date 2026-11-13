@@ -1,0 +1,15 @@
+{
+  "date": "2026-11-11",
+  "automated_tests": { "passed": 12, "failed": 0, "command": "node --test tests/*.test.mjs" },
+  "browser_verified": {
+    "all_four_rides": "Menu selection, boarding countdown, automatic first-person view, running HUD, and exit were exercised.",
+    "coaster_and_carousel": "Real-time complete cycles ended automatically, returned to the entrance, restored walking view and displayed the completion panel.",
+    "ferris_and_pirate": "Running and early exit were exercised. Ferris starting-view sign obstruction was corrected and visually rechecked.",
+    "multiplayer": "Two browser tabs joined one ferris countdown. A third tab saw that running ride disabled with a remaining-time label.",
+    "console": "No errors or warnings in exercised flows."
+  },
+  "audio": "Local procedural motor/wind/cue module passed syntax and simulated AudioContext checks; actual sound quality was not listened to.",
+  "hygiene": "Read-only Unicode inspection: main.js, ride-state.js, ride-audio.js and README.md had no findings. Two intentional U+3000 map-legend spaces in HTML were preserved. No statistical rewriting or whole-source cleaning.",
+  "limits": ["Shortcut boarding, no physical queue or boarding animation", "Ride animation follows a shared analytic clock, not a full rigid-body simulation", "No 20-physical-device test or mobile-controls validation"],
+  "server": { "port": 8787, "kept_running_for_user": true }
+}

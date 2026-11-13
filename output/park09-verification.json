@@ -1,0 +1,53 @@
+{
+  "version": "0.9.0",
+  "verifiedDate": "2026-11-12",
+  "preview": "http://localhost:8787/?v=0.9",
+  "travel": {
+    "fixedDestinations": 42,
+    "existingMapPoints": 41,
+    "home": {"x": -2.4, "y": 0, "z": 48},
+    "ui": "Map or list selects a point; explicit travel action arrives at its entrance. Header and map have permanent home buttons. Optional walking waypoints remain available.",
+    "authority": "Server chooses the fixed landing and synchronizes peers. One-second cooldown; arbitrary coordinates and stale request IDs rejected. Successful travel increments travelEpoch and old movement packets are ignored before all movement handlers.",
+    "safety": "All 42 landings verified against park and challenge colliders, surface water and city air volume.",
+    "cleanup": "Travel ends the player's own seat, flight, fishing, photo queue and relic membership; other riders and remaining relic teammates keep their current run and progress.",
+    "realBrowserChecks": [
+      "Map list to ancient temple: x530,y-42,z-31; NPC dialogue and relic lobby work.",
+      "Active relic at x530,y-90,z2 returns home; relic HUD disappears and ordinary park movement resumes.",
+      "Boarded ferris wheel returns home with no seat or ride HUD remaining.",
+      "Broom at y15.11 returns home in walking mode.",
+      "Ocean dive at x324,y-13.47,z50 returns home in walking mode.",
+      "Far highland maze entrance z-206 returns home.",
+      "Actual canvas marker click selects city square, travels to x530,y-42,z-10, then permanent home button returns to x-2.4,y0,z48."
+    ]
+  },
+  "art": {
+    "entrance": {"format": "GLB", "bytes": 794808, "triangles": 40984, "draws": 12, "source": "assets/park/crafted-entrance.blend", "model": "assets/park/crafted-entrance.glb"},
+    "entranceChecks": "Real browser day/night and first-person walk from z76.69 through the center to z48.10. Actual GLTF parse, standing-height raycast and tower envelope checks pass. Hidden legacy camera occluders are removed and replaced by the new model.",
+    "manor": "Closed curved mansard roof, curved spires, rose window and facade trim. Smaller entrance sign; bypass sign moved to the side. High geometry remains inside the existing broom volumes.",
+    "carousel": "Eight shared carved horses with shaped heads and necks, mane, tail, hooves, saddle and stirrups. Preserved original seats, grip and motion. Corrected lowered head maxY1.052, forward ray clear at actual rider eyeY1.25; real first- and third-person views and complete 24-second cycle observed.",
+    "propsAndMaterials": "Ribbed pumpkins with pinched crowns and bent stems; finer brick and slate scale, less uniform paving gloss and lower window emission; core attraction signs reduced.",
+    "assets": "Original local modeling; no new paid services, dependencies or external model downloads. Ordinary Blender generator metadata retained."
+  },
+  "validation": {
+    "command": "node --test tests/*.test.mjs",
+    "passed": 132,
+    "failed": 0,
+    "skipped": 0,
+    "log": "output/park09-test-run.txt",
+    "finalBrowserConsole": {"errors": 0, "warnings": 0},
+    "finalWelcomeVersion": "暮光乐园 / 地图传送与入口重建 0.9",
+    "entryEnabled": true
+  },
+  "hygiene": {
+    "readmeAndHtmlSuspiciousUnicode": 0,
+    "screenshots": "output/park09-image-audit.json",
+    "assetAudit": "assets/park/metadata-audit.json",
+    "note": "Local metadata inspection only. c2patool unavailable; no claim about pixel-domain or secret-key watermark removal."
+  },
+  "limits": [
+    "Further attraction models and overall park composition still require art work; this is not final reference-quality parity.",
+    "Characters remain skeleton placeholders and other planned main worlds are not added by this update.",
+    "20 physical devices and classroom network access were not tested in this pass; automated capacity and room isolation checks pass.",
+    "Preview remains local/LAN as requested; public hosting is deferred."
+  ]
+}

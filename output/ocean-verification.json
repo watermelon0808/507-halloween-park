@@ -1,0 +1,83 @@
+{
+  "date": "2026-11-11",
+  "version": "0.6.0",
+  "implemented": "Lost underwater kingdom core with one dry dome, sightseeing submarine round trips and free diving, retaining the original 31 projects",
+  "automated": {
+    "command": "node --test tests/*.test.mjs",
+    "pass": 84,
+    "fail": 0,
+    "log": "output/ocean-test-run.txt"
+  },
+  "layout": {
+    "seaDimensionsMetres": [460, 380],
+    "cityDiameterMetres": 144,
+    "cityFloorMetres": -42,
+    "transportSeatsPerBoat": 8,
+    "boardingSeconds": 4,
+    "travelSeconds": 42,
+    "transportDoesNotAddPassportStamps": true
+  },
+  "browser": {
+    "method": "Real keyboard and mouse actions via the pinned local Playwright CLI; read-only DOM diagnostics, no player position injection",
+    "twoClientRoundTrip": {
+      "outboundSharedBoardingRequestDifferenceMs": 20,
+      "outboundBothArrived": [478, -42, -16],
+      "returnSharedBoardingRequestDifferenceMs": 47,
+      "returnBothArrived": [295, 0, 42],
+      "bothRecoveredWalkAndCouldMove": true,
+      "errors": 0,
+      "warnings": 0,
+      "note": "Peer screenshots precede the final 8 cm fin narrowing; the updated fin geometry and sampled clearance passed automated checks. Root subsequently completed an outbound run on the final source."
+    },
+    "freeDive": {
+      "enteredViaHarborNpc": [324, -2.2, 50],
+      "swamToWestGate": [449.4, -39.96, -10.33],
+      "enteredDryCityOnFoot": [469.75, -42, -10.35],
+      "jumpApexMetres": -40.91,
+      "walkedIntoTemple": [528.56, -42, -30.77],
+      "exitedGateAutomaticallyDiving": [448.62, -40, -10.44],
+      "errors": 0,
+      "warnings": 0
+    },
+    "finalClient": {
+      "outboundCompletedAtCorrectDestination": true,
+      "airCityHasNoUnderwaterOverlay": true,
+      "cityGuideShowsOnlyFiveCityDestinations": true,
+      "guideSelectionDoesNotTeleport": true,
+      "nearDomeGiantRefusedWithoutCooldown": true,
+      "thirdPersonCameraStaysInDryDomeAtEastEdge": true,
+      "compressedCameraHidesOwnAvatar": true,
+      "widePlazaGiantWorksAtNight": true,
+      "firstAndThirdPersonInspected": true,
+      "consoleErrors": 0,
+      "consoleWarnings": 0
+    }
+  },
+  "screenshots": [
+    "output/playwright/ocean-city-guide-final.png",
+    "output/playwright/ocean-dome-camera-final.png",
+    "output/playwright/ocean-kingdom-night-final.png",
+    "output/playwright/oceanboat-return-thirdperson.png",
+    "output/playwright/oceanfree-west-gate-wet.png",
+    "output/playwright/oceanfree-west-gate-dry.png",
+    "output/playwright/oceanfree-temple-interior.png",
+    "output/playwright/oceanfree-west-gate-exited.png"
+  ],
+  "limits": [
+    "Procedural placeholder art and skeleton characters remain",
+    "Ocean-specific games, oxygen challenges, shark chase and shop transactions are not implemented",
+    "The other six planned main worlds and 3v3 Quidditch are not built",
+    "This is a local/LAN classroom build, not a public deployment",
+    "Two real browser clients were checked; twenty real devices and the school network remain unverified",
+    "The 30 metre broom ceiling and absence of general multi-floor rooftop walking remain"
+  ],
+  "hygiene": {
+    "readmeAndHtmlLayerASuspiciousCount": 0,
+    "selectedScreenshotMetadataInspections": 4,
+    "aiMetadataFound": false,
+    "localServiceStoppedAfterAudit": true,
+    "c2patoolAvailable": false,
+    "scope": "Layer A prose and available metadata inspection only; no statistical rewrite, pixel-watermark removal or complete C2PA claim",
+    "reports": ["output/ocean-readme-text-inspection.json", "output/ocean-html-text-inspection.json", "output/ocean-image-audit.json", "output/ocean-hygiene-capabilities.json"]
+  }
+}

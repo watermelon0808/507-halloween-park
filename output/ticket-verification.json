@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-11",
+  "flow": "Walk to a ride's ticket NPC, press E to talk, press 1 to enter or 2 to leave the conversation. No remote project menu or remote repeat-ride button remains.",
+  "automated_tests": { "passed": 14, "failed": 0 },
+  "covered": ["Four ticket NPCs share server-side entrance data", "All ticket NPCs are reachable and near their own entrances", "Every ride rejects remote boarding", "3.5-metre NPC proximity boundary", "Seated repeat requests remain idempotent", "Existing shared sessions, completion and capacity checks"],
+  "browser": "Walked from entrance to carousel NPC; opened conversation with E, cancelled with 2, reopened with E, entered using 1, observed first-person running after countdown, exited using E. Console had zero errors.",
+  "scope": "Free classroom experience ticket through NPC conversation; no payment or currency system added.",
+  "server": { "port": 8787, "kept_running_for_user": true }
+}

@@ -1,0 +1,126 @@
+{
+  "version": "0.14",
+  "server": "http://localhost:8790",
+  "browserSession": "missions14",
+  "method": "Real normal map/NPC UI, keyboard walking/broom/landing, mouse dragging to aim and Z/X/C/E. Read-only public HUD and debug dataset. No WebSocket requests or player-position injection.",
+  "sky": {
+    "completed": true,
+    "checkpointsObserved": true,
+    "elapsedIncludesDiagnosticPauses": true,
+    "singleAttempt120SecondSpeedRunClaimed": false,
+    "ringProgress": [
+      "体力 100 / 100\n目标 1 / 7",
+      "体力 100 / 100\n目标 2 / 7",
+      "体力 100 / 100\n目标 3 / 7",
+      "体力 100 / 100\n目标 4 / 7",
+      "体力 100 / 100\n目标 5 / 7",
+      "体力 100 / 100\n目标 6 / 7"
+    ],
+    "final": {
+      "reached": true,
+      "p": {
+        "x": "-28.8351",
+        "y": "72.0000",
+        "z": "-344.2141",
+        "yaw": "9.92965",
+        "facingYaw": "8.35886",
+        "pitch": "-0.12000",
+        "mode": "walk",
+        "action": "",
+        "actionPhase": "idle",
+        "ride": "",
+        "flightType": "",
+        "broomOwned": "true",
+        "calls": "329",
+        "triangles": "286708",
+        "fov": "65.00",
+        "quality": "high",
+        "reducedMotion": "false",
+        "artReady": "true",
+        "broomOverlay": "false",
+        "broomAuthoring": "Blender",
+        "actionStart": "1794465206.551",
+        "actionEffect": "1794465206.831",
+        "handsVisible": "false",
+        "fishingPhase": "idle",
+        "fishVisible": "false",
+        "relicId": "",
+        "relicStatus": "",
+        "relicPhase": "",
+        "relicHealth": "",
+        "guardHp": ""
+      },
+      "hud": "逆风六环飞行试炼\n\n挑战完成\n\n体力 100 / 100\n目标 7 / 7\n\n靠近目标 · E 互动\n\n奖励：逆风六环飞行试炼印章。可打开手册查看。\n\n失败回检查点 · 已完成阶段保留\n\n危险正在生效 · 等待间隙或绕开\n\n挑战完成 · 已获印章 · 逆风六环飞行试炼，用时 330 秒。"
+    },
+    "evidence": [
+      "output/missions14-sky-browser-log.txt",
+      "output/missions14-sky-landing-log.txt",
+      "output/playwright/missions14-sky-flight.png",
+      "output/playwright/missions14-sky-complete.png"
+    ]
+  },
+  "anime": {
+    "completed": true,
+    "guardMaxHP": [
+      45,
+      60,
+      75
+    ],
+    "waterLightningChainObserved": true,
+    "checkpointRetriesObserved": 2,
+    "recordedCastAttempts": 15,
+    "finalHUD": "结界裂隙守卫战\n\n挑战完成\n\n体力 75 / 100\n目标 4 / 4\n\n手册已盖章 · U 选择其他项目\n\n奖励：结界裂隙守卫战印章。可打开手册查看。\n\n用时 772 秒 · 检查点重试 2 次\n\n挑战完成 · 已获印章 · 结界裂隙守卫战，用时 772 秒。",
+    "evidence": [
+      "output/missions14-battle-browser-log.txt",
+      "output/missions14-battle-continuation-log.txt",
+      "output/playwright/missions14-anime-phase-3-shot-10.png"
+    ]
+  },
+  "underground": {
+    "completed": true,
+    "targets": 4,
+    "health": 75,
+    "checkpointRetries": 0,
+    "elapsedSeconds": 304,
+    "elapsedIncludesDiagnosticPauses": true,
+    "actualInputSequence": "E brake; X aimed water at cooler; E ore; E cart; 1.2s mounting + 12s rail travel + 0.6s recovery; arrival stamp",
+    "finalPosition": {
+      "y": -42,
+      "z": 23,
+      "x": -520
+    },
+    "firstPersonAndThirdPersonObserved": true,
+    "firstPersonHandLimit": "Both existing arms are visible; palms are open rather than visibly closed around the handrail. Reported to root.",
+    "evidence": [
+      "output/missions14-mine-final-browser-log.txt",
+      "output/playwright/missions14-mine-brake.png",
+      "output/playwright/missions14-minecart-first-person.png",
+      "output/playwright/missions14-minecart-third-person.png",
+      "output/playwright/missions14-mine-complete.png"
+    ],
+    "handPoseFollowUp": {
+      "evidence": "output/minecart14-grip-browser-verification.json",
+      "beforeEvidence": "output/minecart14-grip-before-browser-verification.json",
+      "closedPalmsCorrected": true,
+      "frameAlignmentCorrected": true,
+      "actualHandleContactPassed": true,
+      "remaining": "None for this targeted handle-contact check; original earlier observations are retained as history."
+    }
+  },
+  "regression": {
+    "log": "output/world14-authority-tests.txt",
+    "tests": 74,
+    "passed": 74,
+    "failed": 0
+  },
+  "limits": [
+    "Initial session saw one pre-existing nonfatal WebGL X4122 precision warning; no claim of zero warnings across all reloads.",
+    "Twenty real classroom devices have not been stress-tested.",
+    "Internal QA screenshots were not claimed to have undergone AI metadata cleaning."
+  ],
+  "finalBrowserConsole": {
+    "scope": "Final M14MIN page after restart; earlier nonfatal warning preserved under limits.",
+    "errors": 0,
+    "warnings": 0
+  }
+}

@@ -1,0 +1,2011 @@
+{
+  "schemaVersion": 1,
+  "status": "planning-proposal; not game coordinates or installed scenery",
+  "dateLocal": "2026-11-13",
+  "coordinateContract": {
+    "horizontal": "X east / N north, metres",
+    "vertical": "H absolute elevation, metres",
+    "futureGameMapping": "{x:X, y:H, z:-N}; not applied to the existing game",
+    "waterDatum": 0
+  },
+  "mainEnvelope": {
+    "x": [
+      -550,
+      550
+    ],
+    "north": [
+      -120,
+      950
+    ],
+    "note": "Working envelope, about1.1km by1.07km; zone footprints are design reservations, not filled construction. No empty land added just to meet area."
+  },
+  "zones": [
+    {
+      "id": "common",
+      "name": "共享入口与月蚀嘉年华",
+      "short": "入口嘉年华",
+      "center": [
+        0,
+        90,
+        4
+      ],
+      "footprint": [
+        [
+          -170,
+          -60
+        ],
+        [
+          170,
+          -60
+        ],
+        [
+          180,
+          190
+        ],
+        [
+          100,
+          235
+        ],
+        [
+          -100,
+          235
+        ],
+        [
+          -180,
+          190
+        ]
+      ],
+      "theme": "开放的怪诞嘉年华：有营业的售票、糖果摊、旋转设施、巡游前场与交通总站；庄园让出入口主视觉。",
+      "corePlay": "木马与摩天轮一入园可见；七人集合、变装室预留、短设施与巡游。",
+      "day": "暖石、彩棚、花园喷泉、正在营业的摊位。",
+      "night": "琥珀灯光与少量幽绿、怪诞演员、巡游；主路清楚可绕行。",
+      "neighbors": [
+        "forest",
+        "ocean",
+        "ancient"
+      ],
+      "ownerRole": "shared-infrastructure"
+    },
+    {
+      "id": "forest",
+      "name": "噬影密林",
+      "short": "幻兽森林",
+      "center": [
+        -280,
+        350,
+        8
+      ],
+      "footprint": [
+        [
+          -480,
+          190
+        ],
+        [
+          -150,
+          190
+        ],
+        [
+          -150,
+          520
+        ],
+        [
+          -410,
+          560
+        ],
+        [
+          -500,
+          420
+        ]
+      ],
+      "theme": "扭根大树、溪谷、湿地栈道；建筑退成树屋和营地，避免又是一排古堡。",
+      "corePlay": "幻兽追踪、诱饵与追逐，另有平静观察路线。",
+      "day": "上游溪流、林潭、林冠与幻兽生态。",
+      "night": "怪影、发光孢子、可预判追逐；不强迫路人战斗。",
+      "neighbors": [
+        "common",
+        "academy",
+        "underground"
+      ],
+      "ownerRole": "group-member-4"
+    },
+    {
+      "id": "academy",
+      "name": "黑月学院",
+      "short": "魔法学院",
+      "center": [
+        -130,
+        675,
+        10
+      ],
+      "footprint": [
+        [
+          -400,
+          540
+        ],
+        [
+          60,
+          540
+        ],
+        [
+          60,
+          860
+        ],
+        [
+          -400,
+          860
+        ]
+      ],
+      "theme": "北岸台地学院、车站、温室与庭院；学院湖在低处，城堡退到高处。",
+      "corePlay": "火车入学、学魔法、全园扫帚与3V3投球加找球比赛。",
+      "day": "学院生活、湖岸课堂与飞行教学。",
+      "night": "烛金彩窗、异动楼梯与禁区；比赛不占升空航路。",
+      "neighbors": [
+        "forest",
+        "anime",
+        "sky",
+        "underground"
+      ],
+      "ownerRole": "group-member-5"
+    },
+    {
+      "id": "anime",
+      "name": "结界之都",
+      "short": "动漫主城",
+      "center": [
+        230,
+        690,
+        4
+      ],
+      "footprint": [
+        [
+          70,
+          530
+        ],
+        [
+          480,
+          530
+        ],
+        [
+          480,
+          860
+        ],
+        [
+          70,
+          860
+        ]
+      ],
+      "theme": "滨水现代街区、立体站台、结界街谷；与中式古都、石造学院一眼有别。",
+      "corePlay": "常驻主城＋镜廊、荒垣等可扩充地图池，瞄准施法、闪避和元素配合。",
+      "day": "车站广场、街头社交、雨庭与公共滨水路。",
+      "night": "空间折叠、警戒红与结界事件；公共过路走廊保持可用。",
+      "neighbors": [
+        "academy",
+        "ancient",
+        "sky"
+      ],
+      "ownerRole": "group-member-7"
+    },
+    {
+      "id": "ancient",
+      "name": "灯尽古都",
+      "short": "百鬼古都",
+      "center": [
+        300,
+        380,
+        4
+      ],
+      "footprint": [
+        [
+          170,
+          235
+        ],
+        [
+          500,
+          225
+        ],
+        [
+          520,
+          520
+        ],
+        [
+          180,
+          530
+        ],
+        [
+          145,
+          420
+        ]
+      ],
+      "theme": "水巷、戏台、廊桥、纸灯市场；井和祠堂有任务用途。",
+      "corePlay": "百鬼巡游、身份推理与驱鬼，白天经营水街。",
+      "day": "有生活的水乡集市，桥头茶摊、投币许愿井。",
+      "night": "灯尽巷、影戏和百鬼水上巡游；留安静回程路。",
+      "neighbors": [
+        "anime",
+        "ocean",
+        "common"
+      ],
+      "ownerRole": "group-member-6"
+    },
+    {
+      "id": "ocean",
+      "name": "沉冠海国",
+      "short": "海洋世界",
+      "center": [
+        350,
+        90,
+        -38
+      ],
+      "footprint": [
+        [
+          120,
+          -65
+        ],
+        [
+          540,
+          -65
+        ],
+        [
+          545,
+          220
+        ],
+        [
+          270,
+          235
+        ],
+        [
+          170,
+          175
+        ]
+      ],
+      "theme": "入口东侧直接进入海港，再下潜到空气穹顶王城；珊瑚、石殿与沉船分层。",
+      "corePlay": "自由潜水与城内步行；1–4人遗迹解谜、游泳、躲避与元素战斗，各队独立进度。",
+      "day": "港口、可自由呼吸的海域与古老王城。",
+      "night": "深靛海水、穹顶外巨影、幽光遗迹；氧气/鲨鱼危险只在自愿挑战。",
+      "neighbors": [
+        "common",
+        "ancient"
+      ],
+      "ownerRole": "group-member-2"
+    },
+    {
+      "id": "underground",
+      "name": "灰烬深城",
+      "short": "地心迷城",
+      "center": [
+        -260,
+        575,
+        -50
+      ],
+      "footprint": [
+        [
+          -440,
+          440
+        ],
+        [
+          -100,
+          440
+        ],
+        [
+          -100,
+          700
+        ],
+        [
+          -440,
+          700
+        ]
+      ],
+      "theme": "密林与学院下方的断层城市；矿井、熔岩、地下水池，不再平地摆黑房子。",
+      "corePlay": "矿车、机关与熔岩躲避；至少两个真实地表出口。",
+      "day": "探矿灯、岩层与矿工营地。",
+      "night": "余烬脉动和断层巨影；地下保留自身环境光。",
+      "neighbors": [
+        "forest",
+        "academy"
+      ],
+      "ownerRole": "group-member-3"
+    },
+    {
+      "id": "sky",
+      "name": "坠月天域",
+      "short": "天空城",
+      "center": [
+        100,
+        820,
+        100
+      ],
+      "footprint": [
+        [
+          -60,
+          720
+        ],
+        [
+          280,
+          720
+        ],
+        [
+          280,
+          925
+        ],
+        [
+          -60,
+          925
+        ]
+      ],
+      "theme": "学院与动漫城北侧上空的浮岛群，能看见下方世界；短桥、空港与浮石水庭。",
+      "corePlay": "立体飞行障碍与空港；连续扫帚上升航路，另设空艇和升降交通。",
+      "day": "云海、银白旧石、空中观景与水庭。",
+      "night": "冷月、断桥、浮岛巨影与坠落星光。",
+      "neighbors": [
+        "academy",
+        "anime"
+      ],
+      "ownerRole": "group-member-1"
+    }
+  ],
+  "waterBodies": [
+    {
+      "id": "moon",
+      "name": "月蚀大湖",
+      "kind": "lake",
+      "center": [
+        0,
+        330
+      ],
+      "radii": [
+        130,
+        95
+      ],
+      "level": 0,
+      "depth": [
+        2,
+        12
+      ],
+      "purpose": "公共观景、中央岛舞台、钓鱼岸、整点烟花合照与游船；保留横向桥捷径。"
+    },
+    {
+      "id": "bay",
+      "name": "沉冠海湾",
+      "kind": "bay",
+      "center": [
+        320,
+        80
+      ],
+      "radii": [
+        200,
+        130
+      ],
+      "level": 0,
+      "depth": [
+        2,
+        60
+      ],
+      "purpose": "港口、潜艇、自由潜水、海底穹顶王城；深海挑战在外侧下层。"
+    },
+    {
+      "id": "college",
+      "name": "学院镜湖",
+      "kind": "lake",
+      "center": [
+        -80,
+        590
+      ],
+      "radii": [
+        85,
+        50
+      ],
+      "level": 0,
+      "depth": [
+        2,
+        6
+      ],
+      "purpose": "入学到达、课堂和安静湖岸，主水系同高相连。"
+    },
+    {
+      "id": "forest-pond",
+      "name": "林间月潭",
+      "kind": "lake",
+      "center": [
+        -330,
+        440
+      ],
+      "radii": [
+        55,
+        32
+      ],
+      "level": 14,
+      "depth": [
+        1,
+        5
+      ],
+      "purpose": "上游钓鱼与幻兽饮水地；经瀑布下接湿地，船不能直接越瀑布。"
+    },
+    {
+      "id": "wetland",
+      "name": "根影湿地",
+      "kind": "lake",
+      "center": [
+        -175,
+        350
+      ],
+      "radii": [
+        50,
+        30
+      ],
+      "level": 0,
+      "depth": [
+        0.5,
+        3
+      ],
+      "purpose": "主湖西支水面，低水栈桥、追踪与生态。"
+    },
+    {
+      "id": "entry-court",
+      "name": "入口倒影水庭",
+      "kind": "lake",
+      "center": [
+        0,
+        32
+      ],
+      "radii": [
+        24,
+        12
+      ],
+      "level": 4,
+      "depth": [
+        0.15,
+        0.4
+      ],
+      "purpose": "入口近景喷泉与倒影；独立循环，不冒充通航水路。"
+    },
+    {
+      "id": "cave-pool",
+      "name": "地下萤湖",
+      "kind": "lake",
+      "center": [
+        -300,
+        590
+      ],
+      "radii": [
+        45,
+        23
+      ],
+      "level": -55,
+      "depth": [
+        1,
+        8
+      ],
+      "purpose": "地心地下水与机关，不与熔岩直接混流。"
+    },
+    {
+      "id": "sky-garden",
+      "name": "浮岛水庭",
+      "kind": "lake",
+      "center": [
+        160,
+        840
+      ],
+      "radii": [
+        30,
+        18
+      ],
+      "level": 98,
+      "depth": [
+        0.2,
+        1
+      ],
+      "purpose": "天空水景、短瀑与雾化消散，不把全园淹成一条直瀑。"
+    }
+  ],
+  "channels": [
+    {
+      "id": "moon-bay",
+      "name": "潮门水道",
+      "points": [
+        [
+          100,
+          270
+        ],
+        [
+          135,
+          235
+        ],
+        [
+          165,
+          200
+        ],
+        [
+          210,
+          160
+        ]
+      ],
+      "width": 28,
+      "level": 0,
+      "navigable": true
+    },
+    {
+      "id": "moon-college",
+      "name": "学院河",
+      "points": [
+        [
+          0,
+          420
+        ],
+        [
+          -15,
+          455
+        ],
+        [
+          -40,
+          495
+        ],
+        [
+          -50,
+          550
+        ]
+      ],
+      "width": 20,
+      "level": 0,
+      "navigable": true
+    },
+    {
+      "id": "moon-wetland",
+      "name": "湿地支溪",
+      "points": [
+        [
+          -120,
+          350
+        ],
+        [
+          -150,
+          350
+        ],
+        [
+          -175,
+          350
+        ]
+      ],
+      "width": 16,
+      "level": 0,
+      "navigable": true
+    },
+    {
+      "id": "moon-ancient",
+      "name": "纸灯河",
+      "points": [
+        [
+          120,
+          350
+        ],
+        [
+          175,
+          375
+        ],
+        [
+          210,
+          415
+        ],
+        [
+          270,
+          440
+        ]
+      ],
+      "width": 20,
+      "level": 0,
+      "navigable": true
+    },
+    {
+      "id": "north-canal",
+      "name": "北岸运河",
+      "points": [
+        [
+          -40,
+          495
+        ],
+        [
+          20,
+          510
+        ],
+        [
+          130,
+          515
+        ],
+        [
+          220,
+          500
+        ],
+        [
+          270,
+          440
+        ]
+      ],
+      "width": 18,
+      "level": 0,
+      "navigable": true
+    },
+    {
+      "id": "ancient-loop",
+      "name": "古都水巷",
+      "points": [
+        [
+          210,
+          415
+        ],
+        [
+          300,
+          430
+        ],
+        [
+          350,
+          390
+        ],
+        [
+          330,
+          300
+        ],
+        [
+          270,
+          285
+        ],
+        [
+          220,
+          330
+        ],
+        [
+          210,
+          415
+        ]
+      ],
+      "width": 12,
+      "level": 0,
+      "navigable": true
+    },
+    {
+      "id": "forest-fall",
+      "name": "林潭瀑溪",
+      "points": [
+        [
+          -330,
+          440
+        ],
+        [
+          -300,
+          410
+        ],
+        [
+          -250,
+          395
+        ],
+        [
+          -205,
+          370
+        ],
+        [
+          -175,
+          350
+        ]
+      ],
+      "width": 9,
+      "levels": [
+        14,
+        12,
+        7,
+        1,
+        0
+      ],
+      "navigable": false
+    },
+    {
+      "id": "upper-creek",
+      "name": "高地源溪",
+      "points": [
+        [
+          -420,
+          680
+        ],
+        [
+          -390,
+          600
+        ],
+        [
+          -360,
+          530
+        ],
+        [
+          -330,
+          440
+        ]
+      ],
+      "width": 7,
+      "levels": [
+        42,
+        31,
+        23,
+        14
+      ],
+      "navigable": false
+    }
+  ],
+  "waterConnectivitySameLevel": [
+    [
+      "moon",
+      "bay"
+    ],
+    [
+      "moon",
+      "college"
+    ],
+    [
+      "moon",
+      "wetland"
+    ],
+    [
+      "moon",
+      "ancient-canals"
+    ],
+    [
+      "college",
+      "ancient-canals"
+    ]
+  ],
+  "transportNodes": {
+    "entry": [
+      0,
+      80,
+      4
+    ],
+    "west-gate": [
+      -145,
+      210,
+      4
+    ],
+    "forest": [
+      -280,
+      350,
+      8
+    ],
+    "academy": [
+      -130,
+      675,
+      10
+    ],
+    "anime": [
+      230,
+      690,
+      4
+    ],
+    "ancient": [
+      300,
+      380,
+      4
+    ],
+    "port": [
+      165,
+      160,
+      3
+    ],
+    "east-gate": [
+      125,
+      210,
+      4
+    ],
+    "west-shore": [
+      -150,
+      330,
+      3
+    ],
+    "island": [
+      0,
+      330,
+      8
+    ],
+    "east-shore": [
+      150,
+      330,
+      3
+    ],
+    "north-shore": [
+      0,
+      460,
+      4
+    ],
+    "sky": [
+      100,
+      820,
+      100
+    ],
+    "underground": [
+      -260,
+      575,
+      -50
+    ],
+    "dome": [
+      350,
+      90,
+      -38
+    ],
+    "lift-top": [
+      -200,
+      590,
+      10
+    ],
+    "lift-bottom": [
+      -200,
+      590,
+      -50
+    ],
+    "trial": [
+      285,
+      780,
+      4
+    ],
+    "expedition": [
+      390,
+      720,
+      4
+    ]
+  },
+  "transportEdges": [
+    {
+      "a": "entry",
+      "b": "west-gate",
+      "mode": "walk",
+      "points": [
+        [
+          0,
+          80,
+          4
+        ],
+        [
+          -60,
+          130,
+          4
+        ],
+        [
+          -100,
+          180,
+          4
+        ],
+        [
+          -145,
+          210,
+          4
+        ]
+      ],
+      "lengthMetres": 196.22
+    },
+    {
+      "a": "west-gate",
+      "b": "forest",
+      "mode": "walk",
+      "points": [
+        [
+          -145,
+          210,
+          4
+        ],
+        [
+          -210,
+          250,
+          5
+        ],
+        [
+          -280,
+          350,
+          8
+        ]
+      ],
+      "lengthMetres": 198.43
+    },
+    {
+      "a": "forest",
+      "b": "academy",
+      "mode": "walk",
+      "points": [
+        [
+          -280,
+          350,
+          8
+        ],
+        [
+          -230,
+          470,
+          14
+        ],
+        [
+          -230,
+          565,
+          12
+        ],
+        [
+          -130,
+          675,
+          10
+        ]
+      ],
+      "lengthMetres": 373.83
+    },
+    {
+      "a": "academy",
+      "b": "anime",
+      "mode": "walk",
+      "points": [
+        [
+          -130,
+          675,
+          10
+        ],
+        [
+          -30,
+          695,
+          10
+        ],
+        [
+          70,
+          700,
+          6
+        ],
+        [
+          230,
+          690,
+          4
+        ]
+      ],
+      "lengthMetres": 362.51
+    },
+    {
+      "a": "anime",
+      "b": "ancient",
+      "mode": "walk",
+      "points": [
+        [
+          230,
+          690,
+          4
+        ],
+        [
+          230,
+          560,
+          4
+        ],
+        [
+          290,
+          480,
+          6
+        ],
+        [
+          300,
+          380,
+          4
+        ]
+      ],
+      "lengthMetres": 330.54,
+      "bridge": "Canal bridge at 295/430, preserve boat clearance."
+    },
+    {
+      "a": "ancient",
+      "b": "port",
+      "mode": "walk",
+      "points": [
+        [
+          300,
+          380,
+          4
+        ],
+        [
+          300,
+          260,
+          4
+        ],
+        [
+          220,
+          220,
+          8
+        ],
+        [
+          180,
+          185,
+          8
+        ],
+        [
+          165,
+          160,
+          3
+        ]
+      ],
+      "lengthMetres": 292.26,
+      "bridge": "Harbor arch bridge near185/190, deckH8, targetclearance6m."
+    },
+    {
+      "a": "port",
+      "b": "east-gate",
+      "mode": "walk",
+      "points": [
+        [
+          165,
+          160,
+          3
+        ],
+        [
+          145,
+          180,
+          4
+        ],
+        [
+          125,
+          210,
+          4
+        ]
+      ],
+      "lengthMetres": 64.36
+    },
+    {
+      "a": "east-gate",
+      "b": "entry",
+      "mode": "walk",
+      "points": [
+        [
+          125,
+          210,
+          4
+        ],
+        [
+          100,
+          150,
+          4
+        ],
+        [
+          40,
+          110,
+          4
+        ],
+        [
+          0,
+          80,
+          4
+        ]
+      ],
+      "lengthMetres": 187.11
+    },
+    {
+      "a": "west-gate",
+      "b": "west-shore",
+      "mode": "walk",
+      "points": [
+        [
+          -145,
+          210,
+          4
+        ],
+        [
+          -160,
+          270,
+          4
+        ],
+        [
+          -150,
+          330,
+          3
+        ]
+      ],
+      "lengthMetres": 122.68
+    },
+    {
+      "a": "forest",
+      "b": "west-shore",
+      "mode": "walk",
+      "points": [
+        [
+          -280,
+          350,
+          8
+        ],
+        [
+          -220,
+          330,
+          6
+        ],
+        [
+          -150,
+          330,
+          3
+        ]
+      ],
+      "lengthMetres": 133.34
+    },
+    {
+      "a": "west-shore",
+      "b": "island",
+      "mode": "walk",
+      "points": [
+        [
+          -150,
+          330,
+          3
+        ],
+        [
+          -110,
+          330,
+          3
+        ],
+        [
+          -30,
+          330,
+          8
+        ],
+        [
+          0,
+          330,
+          8
+        ]
+      ],
+      "lengthMetres": 150.16,
+      "bridge": "Westmoonbridge: raised open span; physically reserve ascent/boat clearance."
+    },
+    {
+      "a": "island",
+      "b": "east-shore",
+      "mode": "walk",
+      "points": [
+        [
+          0,
+          330,
+          8
+        ],
+        [
+          30,
+          330,
+          8
+        ],
+        [
+          110,
+          330,
+          3
+        ],
+        [
+          150,
+          330,
+          3
+        ]
+      ],
+      "lengthMetres": 150.16,
+      "bridge": "Eastmoonbridge: raised open span; show navigable opening."
+    },
+    {
+      "a": "east-shore",
+      "b": "ancient",
+      "mode": "walk",
+      "points": [
+        [
+          150,
+          330,
+          3
+        ],
+        [
+          215,
+          350,
+          4
+        ],
+        [
+          300,
+          380,
+          4
+        ]
+      ],
+      "lengthMetres": 158.15
+    },
+    {
+      "a": "west-shore",
+      "b": "north-shore",
+      "mode": "walk",
+      "points": [
+        [
+          -150,
+          330,
+          3
+        ],
+        [
+          -150,
+          410,
+          4
+        ],
+        [
+          -80,
+          455,
+          4
+        ],
+        [
+          0,
+          460,
+          4
+        ]
+      ],
+      "lengthMetres": 243.38
+    },
+    {
+      "a": "north-shore",
+      "b": "east-shore",
+      "mode": "walk",
+      "points": [
+        [
+          0,
+          460,
+          4
+        ],
+        [
+          85,
+          450,
+          4
+        ],
+        [
+          150,
+          410,
+          4
+        ],
+        [
+          150,
+          330,
+          3
+        ]
+      ],
+      "lengthMetres": 241.91
+    },
+    {
+      "a": "north-shore",
+      "b": "academy",
+      "mode": "walk",
+      "points": [
+        [
+          0,
+          460,
+          4
+        ],
+        [
+          -120,
+          485,
+          4
+        ],
+        [
+          -155,
+          530,
+          6
+        ],
+        [
+          -130,
+          675,
+          10
+        ]
+      ],
+      "lengthMetres": 326.81
+    },
+    {
+      "a": "academy",
+      "b": "sky",
+      "mode": "broom",
+      "points": [
+        [
+          -130,
+          675,
+          10
+        ],
+        [
+          -90,
+          710,
+          18
+        ],
+        [
+          -90,
+          760,
+          30
+        ],
+        [
+          -90,
+          780,
+          115
+        ],
+        [
+          -40,
+          800,
+          115
+        ],
+        [
+          100,
+          820,
+          100
+        ]
+      ],
+      "lengthMetres": 388.56,
+      "continuous": true,
+      "approach": "Climb outside west rock envelope, then cross above deck. No travel through island underside."
+    },
+    {
+      "a": "anime",
+      "b": "sky",
+      "mode": "broom",
+      "points": [
+        [
+          230,
+          690,
+          4
+        ],
+        [
+          320,
+          715,
+          25
+        ],
+        [
+          320,
+          810,
+          115
+        ],
+        [
+          260,
+          820,
+          115
+        ],
+        [
+          100,
+          820,
+          100
+        ]
+      ],
+      "lengthMetres": 448.13,
+      "continuous": true,
+      "approach": "Climb outside east rock envelope, then cross above deck."
+    },
+    {
+      "a": "academy",
+      "b": "sky",
+      "mode": "airship",
+      "points": [
+        [
+          -130,
+          675,
+          10
+        ],
+        [
+          -100,
+          735,
+          30
+        ],
+        [
+          -100,
+          850,
+          115
+        ],
+        [
+          -30,
+          850,
+          115
+        ],
+        [
+          100,
+          820,
+          100
+        ]
+      ],
+      "lengthMetres": 417.26,
+      "continuous": true
+    },
+    {
+      "a": "forest",
+      "b": "underground",
+      "mode": "walk",
+      "points": [
+        [
+          -280,
+          350,
+          8
+        ],
+        [
+          -300,
+          470,
+          14
+        ],
+        [
+          -420,
+          490,
+          -4
+        ],
+        [
+          -300,
+          540,
+          -22
+        ],
+        [
+          -410,
+          620,
+          -36
+        ],
+        [
+          -330,
+          660,
+          -43
+        ],
+        [
+          -260,
+          575,
+          -50
+        ]
+      ],
+      "lengthMetres": 712.81,
+      "continuous": true,
+      "terrain": "Concept switchbacks keep straight-segment grade below18%; actual terrain, turns, steps and handrails still require whitebox validation."
+    },
+    {
+      "a": "academy",
+      "b": "lift-top",
+      "mode": "walk",
+      "points": [
+        [
+          -130,
+          675,
+          10
+        ],
+        [
+          -200,
+          590,
+          10
+        ]
+      ],
+      "lengthMetres": 110.11
+    },
+    {
+      "a": "lift-top",
+      "b": "lift-bottom",
+      "mode": "lift",
+      "points": [
+        [
+          -200,
+          590,
+          10
+        ],
+        [
+          -200,
+          590,
+          -50
+        ]
+      ],
+      "lengthMetres": 60.0,
+      "continuous": true
+    },
+    {
+      "a": "lift-bottom",
+      "b": "underground",
+      "mode": "walk",
+      "points": [
+        [
+          -200,
+          590,
+          -50
+        ],
+        [
+          -260,
+          575,
+          -50
+        ]
+      ],
+      "lengthMetres": 61.85,
+      "continuous": true
+    },
+    {
+      "a": "port",
+      "b": "dome",
+      "mode": "swim",
+      "points": [
+        [
+          165,
+          160,
+          3
+        ],
+        [
+          205,
+          145,
+          0
+        ],
+        [
+          250,
+          125,
+          -12
+        ],
+        [
+          300,
+          100,
+          -35
+        ],
+        [
+          350,
+          90,
+          -38
+        ]
+      ],
+      "lengthMetres": 205.04,
+      "continuous": true,
+      "airlock": true
+    },
+    {
+      "a": "port",
+      "b": "dome",
+      "mode": "submarine",
+      "points": [
+        [
+          165,
+          160,
+          3
+        ],
+        [
+          205,
+          145,
+          -2
+        ],
+        [
+          260,
+          130,
+          -18
+        ],
+        [
+          330,
+          100,
+          -35
+        ],
+        [
+          350,
+          90,
+          -38
+        ]
+      ],
+      "lengthMetres": 202.82,
+      "continuous": true,
+      "airlock": true
+    },
+    {
+      "a": "anime",
+      "b": "trial",
+      "mode": "walk",
+      "points": [
+        [
+          230,
+          690,
+          4
+        ],
+        [
+          280,
+          730,
+          4
+        ],
+        [
+          285,
+          780,
+          4
+        ]
+      ],
+      "lengthMetres": 114.28,
+      "entryOnly": true
+    },
+    {
+      "a": "anime",
+      "b": "expedition",
+      "mode": "walk",
+      "points": [
+        [
+          230,
+          690,
+          4
+        ],
+        [
+          330,
+          690,
+          4
+        ],
+        [
+          390,
+          720,
+          4
+        ]
+      ],
+      "lengthMetres": 167.08,
+      "entryOnly": true
+    }
+  ],
+  "railLoop": [
+    [
+      -15,
+      -15
+    ],
+    [
+      -270,
+      180
+    ],
+    [
+      -405,
+      350
+    ],
+    [
+      -450,
+      630
+    ],
+    [
+      -450,
+      865
+    ],
+    [
+      -190,
+      850
+    ],
+    [
+      180,
+      890
+    ],
+    [
+      430,
+      700
+    ],
+    [
+      480,
+      420
+    ],
+    [
+      340,
+      160
+    ],
+    [
+      110,
+      -10
+    ],
+    [
+      -15,
+      -15
+    ]
+  ],
+  "railStations": [
+    [
+      -15,
+      -15
+    ],
+    [
+      -405,
+      350
+    ],
+    [
+      -190,
+      850
+    ],
+    [
+      430,
+      700
+    ],
+    [
+      340,
+      160
+    ]
+  ],
+  "railNote": "Five conceptual stations. Academy station must connect the actual入学journey. Vehicles travel along the visible route; M fast travel remains optional.",
+  "coasterReservedCorridor": [
+    [
+      -180,
+      250
+    ],
+    [
+      -290,
+      280
+    ],
+    [
+      -405,
+      380
+    ],
+    [
+      -390,
+      500
+    ],
+    [
+      -250,
+      530
+    ],
+    [
+      -170,
+      490
+    ],
+    [
+      -190,
+      390
+    ],
+    [
+      -150,
+      290
+    ],
+    [
+      -180,
+      250
+    ]
+  ],
+  "coasterNote": "Reserve800–1000m effective track; length and speed verified during rig design. Prefer varied double-run cycle around90–120sec rather than scaling old42sec over new distance. This is a pacing proposal.",
+  "rides": [
+    {
+      "id": "carousel",
+      "name": "怪诞木马",
+      "position": [
+        -50,
+        170,
+        4
+      ],
+      "role": "Entrance reveal, canopy visible from gate; side NPC and independent queue/exit."
+    },
+    {
+      "id": "ferris",
+      "name": "月轮摩天轮",
+      "position": [
+        100,
+        220,
+        4
+      ],
+      "role": "Lake and bay hinge; visual landmark, wheel and real seats move together."
+    },
+    {
+      "id": "pirate",
+      "name": "幽灵海盗船",
+      "position": [
+        270,
+        225,
+        4
+      ],
+      "role": "On north-shore land, facing harbor; full boarding apron and isolated motion envelope away from the navigable channel and swimmers."
+    },
+    {
+      "id": "coaster",
+      "name": "逐影过山车",
+      "position": [
+        -180,
+        250,
+        5
+      ],
+      "role": "Station on嘉年华北西缘; forest ridge, short tunnel, academy water edge and return. Not public transport."
+    },
+    {
+      "id": "drop",
+      "name": "钟楼坠落塔",
+      "position": [
+        -160,
+        130,
+        4
+      ],
+      "role": "Visible but off the gate axis; group with thrill apron, not quiet water street."
+    }
+  ],
+  "flightArena": {
+    "center": [
+      -300,
+      745,
+      12
+    ],
+    "size": [
+      160,
+      105
+    ],
+    "flightAboveLocalFloor": [
+      6,
+      32
+    ],
+    "publicRouteBuffer": 30,
+    "note": "3V3 fixed1seeker+2offense/defense,5min,10ring/50snitch ends,tie drawn. Public升空routes east of arena."
+  },
+  "independentPools": {
+    "parent": "anime",
+    "physicalAccess": "镜廊入口在结界主城站下，荒垣入口在该区东北旧城；副本任务队伍独立，公共地理不必分裂。",
+    "approvedRelicTeamRules": "Ocean relic remains1–4 per team, independent progress, checkpoints retained, spells enabled even during daytime.",
+    "children": [
+      {
+        "id": "trial",
+        "entryNode": "trial",
+        "parent": "anime",
+        "publicEntry": [
+          285,
+          780,
+          4
+        ],
+        "progress": "Separate match/team instance state; physical entry remains inside the public anime district."
+      },
+      {
+        "id": "expedition",
+        "entryNode": "expedition",
+        "parent": "anime",
+        "publicEntry": [
+          390,
+          720,
+          4
+        ],
+        "progress": "Separate match/team instance state; physical entry remains inside the public anime district."
+      }
+    ]
+  },
+  "principles": [
+    "Seven people own seven mainzones; shared water, ground and transport are continuous common infrastructure.",
+    "Each ground zone has two public connections; sky, underground and sea each have two arrival options.",
+    "Walking, swimming and flying are actual traversals; optional map teleport is not the only connection.",
+    "Buildings frame visible activities; entry reveals carousel, ferris and moving ride silhouettes.",
+    "Main paths remain quiet-safe; optional challenges and queues branch aside.",
+    "No battle/chase automatically blocks the only cross-zone route.",
+    "No runtime cutover or loss of approved art quality is authorized by this planning artifact."
+  ],
+  "research": "sources.json",
+  "currentGameRetained": "0.17.0",
+  "waterGroups": {
+    "ancient-canals": {
+      "channels": [
+        "moon-ancient",
+        "north-canal",
+        "ancient-loop"
+      ],
+      "level": 0
+    }
+  },
+  "landIslands": [
+    {
+      "id": "moon-island",
+      "center": [
+        0,
+        330
+      ],
+      "radii": [
+        30,
+        18
+      ],
+      "floorH": 8,
+      "purpose": "Small public lighthouse/stage; exclude its footprint from lake water/riverbed queries."
+    }
+  ],
+  "bridgeReservations": [
+    {
+      "id": "river-bridge-1",
+      "center": [
+        295.08,
+        429.18
+      ],
+      "overChannel": "ancient-loop",
+      "road": [
+        "anime",
+        "ancient"
+      ],
+      "reservedSpanMetres": 22,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "river-bridge-2",
+      "center": [
+        300.0,
+        292.5
+      ],
+      "overChannel": "ancient-loop",
+      "road": [
+        "ancient",
+        "port"
+      ],
+      "reservedSpanMetres": 22,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "river-bridge-3",
+      "center": [
+        180.94,
+        185.83
+      ],
+      "overChannel": "moon-bay",
+      "road": [
+        "ancient",
+        "port"
+      ],
+      "reservedSpanMetres": 38,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "river-bridge-4",
+      "center": [
+        217.54,
+        350.9
+      ],
+      "overChannel": "ancient-loop",
+      "road": [
+        "east-shore",
+        "ancient"
+      ],
+      "reservedSpanMetres": 22,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "river-bridge-5",
+      "center": [
+        -150.0,
+        350.0
+      ],
+      "overChannel": "moon-wetland",
+      "road": [
+        "west-shore",
+        "north-shore"
+      ],
+      "reservedSpanMetres": 26,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "river-bridge-6",
+      "center": [
+        -17.44,
+        458.91
+      ],
+      "overChannel": "moon-college",
+      "road": [
+        "west-shore",
+        "north-shore"
+      ],
+      "reservedSpanMetres": 30,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "river-bridge-7",
+      "center": [
+        150.0,
+        363.64
+      ],
+      "overChannel": "moon-ancient",
+      "road": [
+        "north-shore",
+        "east-shore"
+      ],
+      "reservedSpanMetres": 30,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "river-bridge-8",
+      "center": [
+        -20.84,
+        464.34
+      ],
+      "overChannel": "moon-college",
+      "road": [
+        "north-shore",
+        "academy"
+      ],
+      "reservedSpanMetres": 30,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "moon-bridge--1",
+      "center": [
+        -75,
+        330
+      ],
+      "overChannel": "moon",
+      "reservedSpanMetres": 90,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    },
+    {
+      "id": "moon-bridge-1",
+      "center": [
+        75,
+        330
+      ],
+      "overChannel": "moon",
+      "reservedSpanMetres": 90,
+      "targetDeckH": 8,
+      "targetBoatClearance": 6,
+      "approachesAndStructureValidated": false
+    }
+  ],
+  "bridgeContract": "Every paper road/water crossing is explicitly reserved. Target deckH8/clearance6 are design inputs, not completed bridge meshes. Raise approaches and verify actual slopes/keels in the shared whitebox before migration."
+}

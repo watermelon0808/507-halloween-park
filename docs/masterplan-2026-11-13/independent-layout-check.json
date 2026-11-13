@@ -1,0 +1,182 @@
+{
+  "checkedAt": "2026-11-13T15:56:28.230453+08:00",
+  "scope": "Independent arithmetic/topology review of frozen planning data only. No actual terrain, collision, boat clearance, flight, ride, renderer, browser or20-device verification.",
+  "source": "masterplan-v1.json",
+  "sourceSHA256": "3fedc1fd5f3d39d506bdcaffa674d169a3d77f13a85719c3404709207b4cf3da",
+  "passed": true,
+  "checks": [
+    {
+      "id": "transport-graph",
+      "passed": true,
+      "reachable": 19,
+      "total": 19,
+      "endpointsMatchNodes": true,
+      "scope": "Declared multimode planning graph only"
+    },
+    {
+      "id": "main-loop",
+      "passed": true,
+      "metres": 2005.26,
+      "note": "Revised route is about2.005km, rather than prior2.033km; no runtime travel time measured"
+    },
+    {
+      "id": "seven-zone-owners",
+      "passed": true,
+      "ownerRoles": {
+        "academy": "group-member-5",
+        "ancient": "group-member-6",
+        "anime": "group-member-7",
+        "forest": "group-member-4",
+        "ocean": "group-member-2",
+        "sky": "group-member-1",
+        "underground": "group-member-3"
+      },
+      "sharedEntryOwner": "shared-infrastructure"
+    },
+    {
+      "id": "anime-pools",
+      "passed": true,
+      "ids": [
+        "expedition",
+        "trial"
+      ],
+      "parent": "anime",
+      "note": "Public entry nodes and independent progress declarations checked, not installed instances"
+    },
+    {
+      "id": "ancient-water-group",
+      "passed": true,
+      "channels": [
+        "moon-ancient",
+        "north-canal",
+        "ancient-loop"
+      ],
+      "level": 0
+    },
+    {
+      "id": "water-endpoints-and-levels",
+      "passed": true,
+      "unjoinedEnds": [
+        [
+          "upper-creek",
+          0
+        ]
+      ],
+      "note": "Only the declared upper spring is open-ended; checks use design ellipses/channel widths and level labels, not river meshes"
+    },
+    {
+      "id": "port-west-bank-route",
+      "passed": true,
+      "centerlineToDeclaredWaterEdgeMarginMetres": 9.86,
+      "roadWidthAndQuayGeometryVerified": false
+    },
+    {
+      "id": "cave-and-lift",
+      "passed": true,
+      "maxStraightSegmentGradePercent": 14.8,
+      "liftHeightMetres": 60,
+      "actualTurnsSlopesAndCabinVerified": false
+    },
+    {
+      "id": "sky-outside-ascent",
+      "passed": true,
+      "routes": [
+        {
+          "origin": "academy",
+          "mode": "broom",
+          "firstSampleInsideReservedIslandH": 115.0,
+          "minimumInsideH": 100.0
+        },
+        {
+          "origin": "anime",
+          "mode": "broom",
+          "firstSampleInsideReservedIslandH": 115.0,
+          "minimumInsideH": 100.0
+        },
+        {
+          "origin": "academy",
+          "mode": "airship",
+          "firstSampleInsideReservedIslandH": 115.0,
+          "minimumInsideH": 100.0
+        }
+      ],
+      "scope": "Climb/crossing relative to reserved planar footprint only; no authored rock, tower or flight-authority check"
+    },
+    {
+      "id": "bridge-reservations",
+      "passed": true,
+      "count": 10,
+      "riverCrossings": 8,
+      "unreservedCrossings": [],
+      "actualBridgeClearanceVerified": false
+    },
+    {
+      "id": "rail-outside-arena",
+      "passed": true,
+      "testedArenaAndBufferXZ": [
+        -410.0,
+        -190.0,
+        662.5,
+        827.5
+      ],
+      "scope": "Planar polyline; no articulated train swept envelope or rail elevation check"
+    },
+    {
+      "id": "rail-stations-on-route",
+      "passed": true,
+      "stations": [
+        {
+          "station": [
+            -15,
+            -15
+          ],
+          "distanceFromPolylineMetres": 0.0
+        },
+        {
+          "station": [
+            -405,
+            350
+          ],
+          "distanceFromPolylineMetres": 0.0
+        },
+        {
+          "station": [
+            -190,
+            850
+          ],
+          "distanceFromPolylineMetres": 0.0
+        },
+        {
+          "station": [
+            430,
+            700
+          ],
+          "distanceFromPolylineMetres": 0.0
+        },
+        {
+          "station": [
+            340,
+            160
+          ],
+          "distanceFromPolylineMetres": 0.0
+        }
+      ]
+    },
+    {
+      "id": "pirate-center-on-north-land",
+      "passed": true,
+      "position": [
+        270,
+        225,
+        4
+      ],
+      "bayEllipseValue": 1.3066,
+      "fullRideApronAndMotionEnvelopeVerified": false
+    }
+  ],
+  "findings": [],
+  "runtimeOrAssetsChanged": false,
+  "generatorChanged": false,
+  "serviceStarted": false,
+  "constraintsDocument": "../连续大世界迁移约束.md"
+}

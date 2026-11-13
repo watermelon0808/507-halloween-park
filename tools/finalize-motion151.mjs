@@ -1,0 +1,13 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=new URL('../',import.meta.url),read=p=>readFile(new URL(p,root)),json=async p=>JSON.parse(await read(p));
+const tests=(await read('output/motion151-all-tests.txt')).toString(),browser=await json('output/motion151-browser-verification.json'),publicAccess=await json('output/public-access-verification.json'),metadata=await json('output/motion151-metadata-audit.json');
+assert.match(tests,/pass 314/);assert.match(tests,/fail 0/);assert.ok(browser.passed&&publicAccess.passed&&publicAccess.version==='0.15.1');
+const originals=[['assets/production/entrance-lake-v1/entrance-lake-v1.blend','6dedc2392d9cbd080b2c3dee87f2e85dfbe20ad0c8e534b2945162824ee459a2'],['assets/park/production-scenery.glb','02a41c66ef1c2bf1f673f152029a31d467eaaeb94633fbe86dcd6a92dca1ccc1']];
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
+for(const[file,expected]of originals)assert.equal(hash(await read(file)),expected,'Original art changed: '+file);
+const files=['server.mjs','src/main.js','src/action-rules.js','src/avatar.js','src/adventure-client.js','src/adventure-effects.js','src/element-aim.js','src/flight-motion.js','src/relic-client.js','src/relic-state.js','src/world-zone-state.js','index.html','package.json','package-lock.json','docs/0.15.1动作与操作修正.md'];
+const source=[];for(const file of files)source.push({file,sha256:hash(await read(file))});
+const report={version:'0.15.1',checkedAt:new Date().toISOString(),passed:true,automatedTests:{passed:314,failed:0},browserChecks:browser.checks.length,publicAccess,metadata:{files:metadata.files.length,confirmedAiMetadata:metadata.confirmedAiMetadata,allBytesUnchanged:metadata.files.every(f=>f.unchanged)},originalArtPreserved:true,source,publication:{gameServerRestarted:true,tunnelRestarted:false,urlUnchanged:true},limits:browser.limits};
+await writeFile(new URL('output/motion151-integration-verification.json',root),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({version:report.version,passed:true,automatedTests:314,browserChecks:browser.checks.length,publicUrl:publicAccess.publicUrl,originalArtPreserved:true}));

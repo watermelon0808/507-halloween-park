@@ -1,0 +1,65 @@
+{
+  "version": "0.10.0",
+  "verifiedDate": "2026-11-12",
+  "preview": "http://localhost:8787/?v=0.10",
+  "scope": "Main entrance to central lakeshore night sample, three ride models and differentiated thrill-ride motion. Existing outer worlds remain in progress.",
+  "visualChanges": [
+    "Flared stone forecourt connects the gate approach to the central promenade.",
+    "Local CC0 paving color, OpenGL normal and roughness maps replace the procedural paving; official MD5 hashes verified before use.",
+    "Layered hedges, ferns and burgundy flowers, beveled planters, segmented stone coping and ornamental iron lakeshore rails.",
+    "Smaller, dimmer warm festoon lights and street lanterns; shorter signs preserve the view to the lake; reduced light at the photo stage.",
+    "Shared sculpted ferris cabins, curved pirate hull and sail, hollow coaster shells and detailed rail trusses.",
+    "Ride controls moved below the horizon."
+  ],
+  "motion": {
+    "coaster": {
+      "durationSeconds": 22,
+      "trackLengthMeters": 125.151,
+      "chainMetersPerSecond": 4.6,
+      "profilePeakMetersPerSecond": 15.88,
+      "maximumBankRadians": 0.24,
+      "implementation": "Deterministic height-based energy and braking profile with a precomputed distance-time table. Recover real progress from the existing synchronized eased clock. Same progress drives cars, passengers, wheel rotation, field of view and wind.",
+      "browserStages": ["station", "launch", "lift", "crest", "drop", "cruise", "climb", "brake"],
+      "browserMaximumSampleMetersPerSecond": 15.856,
+      "browserCompleted": true,
+      "browserViews": ["first-person", "third-person"],
+      "records": ["park10-coaster-browser.json", "park10-coaster-fp-browser.json"]
+    },
+    "pirate": {"durationSeconds": 24, "swings": 4, "maximumAngleRadians": 1.1, "browserCompleted": true, "browserMaximumSampleMetersPerSecond": 9.206},
+    "drop": {"durationSeconds": 18, "freefallSeconds": 2.05, "brakingSeconds": 0.65, "browserCompleted": true, "browserMaximumSampleMetersPerSecond": 17.707},
+    "ferris": {"durationSeconds": 40, "browserCompleted": true, "browserHighestSampleSeatY": 24.93, "record": "park10-ferris-browser.json", "visualNote": "The central forward window is clear in the sampled views. A gold part remains visible in the lower-right high-point view; it was not identified in this pass."},
+    "otherThrillChanges": "Chairs gain more turns and outward lean; pendulum and glider use 24-second runs. Observation rides retain gentle pacing."
+  },
+  "tests": {
+    "command": "node --test tests/*.test.mjs",
+    "passed": 153,
+    "failed": 0,
+    "log": "park10-test-run.txt",
+    "coverage": "Ride motion derivative/integral and cycle closure, seated camera frames, model eye-line clearance, decoration resource ownership, original multiplayer, map travel and relic regressions.",
+    "browser": "Actual UI admission through map selection and ticket NPCs; full original four rides completed and returned to their entrances. Day/night switch and home travel inspected.",
+    "browserRuntimeErrors": 0,
+    "browserWarning": "Ferris and thrill QA sessions each recorded one THREE.WebGLProgram X4122 GPU floating-point precision warning at startup. No runtime page errors.",
+    "staticAssets": "park10-http-checks.json"
+  },
+  "externalAsset": {
+    "name": "Cobblestone Floor 001",
+    "author": "Rob Tuytel / Poly Haven",
+    "license": "CC0",
+    "source": "https://polyhaven.com/a/cobblestone_floor_001",
+    "creditAndHashes": "../assets/park/textures/README.md",
+    "gameLoadsRemoteAssets": false
+  },
+  "hygiene": {
+    "prose": "README, HTML, entrance asset README and paving credits inspected for Layer A invisible characters; no findings.",
+    "images": "22 screenshots and 3 paving JPEGs inspected through the local service: no AI metadata fields found. Records in park10-screenshot-metadata-audit.json and park10-paving-*-metadata.json. Original non-AI metadata preserved; no pixel edits or statistical rewrite. Managed service stopped afterward.",
+    "limit": "c2patool unavailable. This is not a guarantee that every pixel-domain or vendor watermark was inspected or removed."
+  },
+  "limits": [
+    "The visual sample has not been established as equivalent to the reference video.",
+    "The coaster uses simplified ride dynamics; no body force or physical motion is produced by the browser.",
+    "Outdoor surroundings and the remaining seven-world plan still need art and content work.",
+    "Skeleton placeholders remain; wardrobe and final characters are not included.",
+    "20 separate classroom devices and their real network/performance have not been tested.",
+    "Local/LAN preview only; no public deployment."
+  ]
+}

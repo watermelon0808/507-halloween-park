@@ -1,0 +1,49 @@
+#arcade-dialog {
+  width: min(790px, 95vw);
+  max-height: min(94dvh, 740px);
+  margin: auto;
+  padding: clamp(12px, 2.5vw, 23px);
+  color: #f5ecd7;
+  background: #152b2b;
+  border: 1px solid #779585;
+  border-radius: 12px;
+  box-shadow: 0 24px 72px #061619b3;
+}
+#arcade-dialog::backdrop { background: #071718b8; }
+#arcade-dialog .arcade-heading, #arcade-dialog .arcade-scoreline, #arcade-dialog .arcade-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+#arcade-dialog h2 { margin: 0; font-size: clamp(19px, 4vw, 26px); font-weight: 600; }
+#arcade-dialog p { margin: 5px 0; line-height: 1.45; }
+#arcade-dialog .arcade-description, #arcade-dialog .arcade-best { color: #becfc4; font-size: 12px; }
+#arcade-dialog .arcade-scoreline { margin: 11px 0 7px; color: #f5d2a2; font-size: 13px; font-variant-numeric: tabular-nums; }
+#arcade-dialog .arcade-time { flex: none; }
+#arcade-dialog canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 5;
+  border: 1px solid #78978680;
+  border-radius: 7px;
+  background: #112927;
+  touch-action: none;
+}
+#arcade-dialog canvas:focus-visible { outline: 2px solid #f4ac67; outline-offset: 2px; }
+#arcade-dialog[data-game="targets"] canvas { cursor: crosshair; }
+#arcade-dialog .arcade-footer { margin-top: 10px; }
+#arcade-dialog .arcade-footer p { font-size: 12px; }
+#arcade-dialog .arcade-result { color: #ffd59b; font-weight: 600; }
+#arcade-dialog button { flex: none; margin: 0; white-space: nowrap; }
+#arcade-dialog .arcade-close { padding: 8px 10px; }
+#arcade-dialog .arcade-start { background: #f4ac67; color: #193431; font-weight: 600; }
+#arcade-dialog .arcade-start:hover { background: #ffc58c; }
+#arcade-dialog button:active { transform: translateY(1px); }
+@media (max-width: 480px) {
+  #arcade-dialog .arcade-footer { align-items: flex-start; flex-wrap: wrap; }
+  #arcade-dialog .arcade-start { width: 100%; }
+  #arcade-dialog .arcade-close kbd { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { #arcade-dialog button { transition: none; } }

@@ -1,0 +1,9 @@
+{
+  "date": "2026-11-11",
+  "automated_tests": { "passed": 9, "failed": 0, "command": "node --test tests/*.test.mjs" },
+  "browser_verified": ["scene renders", "keyboard movement", "first and third person", "day and night", "NPC conversation", "carousel boarding and exit", "two browser clients in one room", "night state reaches peer", "LAN invitation URL", "QR SVG loaded", "console has no errors after fixes"],
+  "not_verified": ["20 physical devices", "second physical device on LAN", "all rides visually tested from passenger view", "mobile controls"],
+  "text_hygiene": { "main_js_suspicious": 0, "readme_suspicious": 0, "html_review": "Two U+3000 ideographic spaces deliberately separate map legend items; preserved as layout. No cleanup or statistical rewriting applied." },
+  "scope": "Local classroom prototype. Four continuous-running rides, skeleton placeholders, eight NPCs, two night parade NPCs. Haunted manor exterior only.",
+  "server": { "port": 8787, "kept_running_for_user": true }
+}

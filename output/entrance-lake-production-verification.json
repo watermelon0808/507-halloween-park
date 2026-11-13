@@ -1,0 +1,113 @@
+{
+  "verifiedOn": "2026-11-12",
+  "scope": "Complete independent Blender entrance-to-lakeshore visual sample: buildings, four rides, vegetation, props, waterfront, PBR materials and paired day/night lighting",
+  "stage": "style-review",
+  "userApprovedOverallImages": false,
+  "gameIntegrated": false,
+  "gameRuntimeVersionUnchanged": "0.10.0",
+  "master": "assets/production/entrance-lake-v1/entrance-lake-v1.blend",
+  "masterSha256": "6dedc2392d9cbd080b2c3dee87f2e85dfbe20ad0c8e534b2945162824ee459a2",
+  "sourcePackages": [
+    {
+      "source": "assets/production/architecture-v1/architecture-v1.blend",
+      "glb": "assets/production/architecture-v1/architecture-v1.glb",
+      "sourceSha256": "67D58BA6F06B6E5E3BDF732AC1A706C3F6B262B59A80D77A37B0EC06488290A5",
+      "glbSha256": "3F834E9AE08F045BCBC3D15A3BCCA96F45BA5623CAC517A43A71D947AA147E92"
+    },
+    {
+      "source": "assets/production/rides-v1/rides-v1.blend",
+      "glb": "assets/production/rides-v1/rides-v1.glb",
+      "sourceSha256": "A0B0AAE5D05BA408A2980E14728A618536654E82D724ECA94B7C2CF8AA4D4279",
+      "glbSha256": "CB7BB54D6B2DC530B4210F8899054558315DA993F43CE533B812C180902EB5E7"
+    },
+    {
+      "source": "assets/production/landscape-v1/landscape-v1.blend",
+      "glb": "assets/production/landscape-v1/landscape-v1.glb",
+      "sourceSha256": "6D923AC2AC4E6BB3D2A0E092936263B053628DC452F48E219B69643315635557",
+      "glbSha256": "B2D33EEF8908C3FDC54591F8203566D3EC29361D718953366E747ABA74871FA6"
+    }
+  ],
+  "render": {
+    "width": 1920,
+    "engine": "Cycles",
+    "height": 1080,
+    "files": [
+      "entrance-day.png",
+      "entrance-night.png",
+      "lakeshore-day.png",
+      "lakeshore-night.png",
+      "overview-day.png",
+      "overview-night.png"
+    ],
+    "states": [
+      "DAY_Overall",
+      "NIGHT_Overall"
+    ],
+    "samples": 96,
+    "colorManagement": "AgX",
+    "views": [
+      "entrance",
+      "lakeshore",
+      "overview"
+    ]
+  },
+  "checks": {
+    "volumes": "Closed, outward-facing boundary checks passed",
+    "packedImages": 39,
+    "readOnlySceneQA": "output/entrance-lake-scene-qa.json",
+    "passed": true,
+    "basinCenterY": -9,
+    "mainPromenade": "Per-triangle AABB including instances: no obstruction after excluding intended ground/curbs/inlay"
+  },
+  "review": {
+    "approval": "Approval is requested for the actual overall images, not inferred from file export or test success",
+    "iterations": "Viewed initial layout and day/night drafts; corrected volume orientation, completed all three packages, moved foreground branches away from gate windows, separated moon from ferris cabin, added controlled ride silhouettes and hanging lanterns, improved near-shore reflection/lighting, restored the existing nine-meter lake depth, then rendered six final views"
+  },
+  "skills": {
+    "existing": "Seven installed Three.js r186 documentation skills reviewed for scope; local Blender 5.2.2 and OptiX rendering reused",
+    "record": "output/pixelfx-skill-investigation.json",
+    "pixelfx": "Verified upstream/license/dependencies; installed pinned skill/runtime to desktop skill library; fire/torch exported as a 60-frame transparent sheet and checked. No game integration, API or publishing CLI"
+  },
+  "pacing": {
+    "status": "Proposal only; server and ride motion unchanged this turn",
+    "scenic": "Short optional exit request and complete experience; preserve believable motion",
+    "drop": "Three drops with staged tension and braking",
+    "coaster": "Two/three effective laps rather than a single short run",
+    "record": "output/ride-pacing-proposal.json"
+  },
+  "manifest": {
+    "stageCounts": [
+      {
+        "count": 2,
+        "stage": "integrated-legacy"
+      },
+      {
+        "count": 95,
+        "stage": "planned"
+      },
+      {
+        "count": 25,
+        "stage": "style-review"
+      }
+    ],
+    "types": 122
+  },
+  "hygiene": {
+    "flagReview": "output/entrance-lake-marker-review.json",
+    "confirmedAiMetadataFields": 0,
+    "nonAiMetadata": "Preserved",
+    "text": "Reader-facing instructions, README and manifest inspected: no Layer A findings",
+    "rawServiceByteScanFlags": 1,
+    "c2patoolAvailable": false,
+    "imageInspections": 48,
+    "flagDisposition": "Unconfirmed raw marker string lies in compressed IDAT pixel data; original PNG preserved without edits or recompression",
+    "pixelWatermarkRemovalClaim": false
+  },
+  "remaining": [
+    "User overall style review",
+    "Runtime lighting and water adaptation",
+    "Ride animation, first/third-person seated and collision checks after integration",
+    "Scene batching/LOD and real classroom device performance",
+    "Other districts and final characters outside this sample"
+  ]
+}

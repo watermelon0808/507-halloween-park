@@ -1,0 +1,757 @@
+{
+  "sourceSha256Before": "b34c475b3c4c76a5cc60f4f2ad0a0b399aa1a9fddc744541623bccb38fe3368d",
+  "sourceSha256After": "b34c475b3c4c76a5cc60f4f2ad0a0b399aa1a9fddc744541623bccb38fe3368d",
+  "sourceUnchanged": true,
+  "privateExport": "assets/production/entrance-lake-v2/packs/private-qa/rides-current-shader-diagnostic.glb",
+  "bytes": 27466640,
+  "sha256": "c1f82dbfd0c78441c1baeb3e31f3b8a6eb74daad2c6f48a68b04effd960f9c0a",
+  "nodes": 2550,
+  "meshes": 1815,
+  "primitives": 1815,
+  "materials": 8,
+  "images": 6,
+  "embeddedImages": true,
+  "allPrimitivesHaveNormalsUV": true,
+  "animations": 23,
+  "animationNames": [
+    "rotor-carousel",
+    "horse_pivot-carousel-00",
+    "horse_pivot-carousel-01",
+    "horse_pivot-carousel-02",
+    "horse_pivot-carousel-03",
+    "horse_pivot-carousel-04",
+    "horse_pivot-carousel-05",
+    "horse_pivot-carousel-06",
+    "horse_pivot-carousel-07",
+    "car-coaster-00-00",
+    "car-coaster-00-01",
+    "car-coaster-01-00",
+    "car-coaster-01-01",
+    "rotor",
+    "cabin_pivot-ferris-00",
+    "cabin_pivot-ferris-01",
+    "cabin_pivot-ferris-02",
+    "cabin_pivot-ferris-03",
+    "cabin_pivot-ferris-04",
+    "cabin_pivot-ferris-05",
+    "cabin_pivot-ferris-06",
+    "cabin_pivot-ferris-07",
+    "swing-pirate"
+  ],
+  "durationSeconds": 42.04166793823242,
+  "sampledAnimationFrames": 25,
+  "finiteSampledMatrices": true,
+  "exportedFerrisMaxCabinTiltRadians": 0,
+  "exportedEyeLoopErrorMetres": 4.264961199760036e-06,
+  "materialFindings": [
+    {
+      "name": "E2_stone",
+      "key": "stone",
+      "baseColorShaderChain": [
+        "ShaderNodeMixRGB",
+        "ShaderNodeHueSaturation",
+        "ShaderNodeTexImage"
+      ],
+      "exportedBaseColorTexture": {
+        "index": 1
+      },
+      "exportedBaseColorFactor": null,
+      "exportedNormalTexture": {
+        "index": 0,
+        "scale": 0.6000000238418579
+      },
+      "exportedMetallicRoughnessTexture": {
+        "index": 2
+      },
+      "exportedExtensions": {},
+      "requiresBaseColorBakeOrPixelPreprocess": true,
+      "reason": "Current common Hue/Saturation and multiply tint must be baked/preprocessed into one base-color image before a production export; material graph identity is not guaranteed by a texture merely being present."
+    },
+    {
+      "name": "E2_iron",
+      "key": "iron",
+      "baseColorShaderChain": [],
+      "exportedBaseColorTexture": null,
+      "exportedBaseColorFactor": [
+        0.03500000014901161,
+        0.04399999976158142,
+        0.041999999433755875,
+        1
+      ],
+      "exportedNormalTexture": null,
+      "exportedMetallicRoughnessTexture": null,
+      "exportedExtensions": {},
+      "requiresBaseColorBakeOrPixelPreprocess": false,
+      "reason": "Plain Principled factors and supported direct image channels; visually recheck in the target engine."
+    },
+    {
+      "name": "E2_bronze",
+      "key": "bronze",
+      "baseColorShaderChain": [],
+      "exportedBaseColorTexture": null,
+      "exportedBaseColorFactor": [
+        0.2800000011920929,
+        0.17000000178813934,
+        0.06499999761581421,
+        1
+      ],
+      "exportedNormalTexture": null,
+      "exportedMetallicRoughnessTexture": null,
+      "exportedExtensions": {},
+      "requiresBaseColorBakeOrPixelPreprocess": false,
+      "reason": "Plain Principled factors and supported direct image channels; visually recheck in the target engine."
+    },
+    {
+      "name": "E2_LIGHT_glow",
+      "key": "glow",
+      "baseColorShaderChain": [],
+      "exportedBaseColorTexture": null,
+      "exportedBaseColorFactor": [
+        1,
+        0.3799999952316284,
+        0.07000000029802322,
+        1
+      ],
+      "exportedNormalTexture": null,
+      "exportedMetallicRoughnessTexture": null,
+      "exportedExtensions": {
+        "KHR_materials_emissive_strength": {
+          "emissiveStrength": 4.5
+        }
+      },
+      "requiresBaseColorBakeOrPixelPreprocess": false,
+      "reason": "Plain Principled factors and supported direct image channels; visually recheck in the target engine."
+    },
+    {
+      "name": "E2_wood",
+      "key": "wood",
+      "baseColorShaderChain": [
+        "ShaderNodeMixRGB",
+        "ShaderNodeHueSaturation",
+        "ShaderNodeTexImage"
+      ],
+      "exportedBaseColorTexture": {
+        "index": 4
+      },
+      "exportedBaseColorFactor": null,
+      "exportedNormalTexture": {
+        "index": 3,
+        "scale": 0.6000000238418579
+      },
+      "exportedMetallicRoughnessTexture": {
+        "index": 5
+      },
+      "exportedExtensions": {},
+      "requiresBaseColorBakeOrPixelPreprocess": true,
+      "reason": "Current common Hue/Saturation and multiply tint must be baked/preprocessed into one base-color image before a production export; material graph identity is not guaranteed by a texture merely being present."
+    },
+    {
+      "name": "E2_cloth",
+      "key": "cloth",
+      "baseColorShaderChain": [],
+      "exportedBaseColorTexture": null,
+      "exportedBaseColorFactor": [
+        0.20000000298023224,
+        0.03500000014901161,
+        0.052000001072883606,
+        1
+      ],
+      "exportedNormalTexture": null,
+      "exportedMetallicRoughnessTexture": null,
+      "exportedExtensions": {},
+      "requiresBaseColorBakeOrPixelPreprocess": false,
+      "reason": "Plain Principled factors and supported direct image channels; visually recheck in the target engine."
+    },
+    {
+      "name": "E2_glass",
+      "key": "glass",
+      "baseColorShaderChain": [],
+      "exportedBaseColorTexture": null,
+      "exportedBaseColorFactor": [
+        0.6200000047683716,
+        0.7200000286102295,
+        0.699999988079071,
+        1
+      ],
+      "exportedNormalTexture": null,
+      "exportedMetallicRoughnessTexture": null,
+      "exportedExtensions": {
+        "KHR_materials_transmission": {
+          "transmissionFactor": 0.9200000166893005
+        },
+        "KHR_materials_ior": {
+          "ior": 1.4500000476837158
+        }
+      },
+      "requiresBaseColorBakeOrPixelPreprocess": false,
+      "reason": "Plain Principled factors and supported direct image channels; visually recheck in the target engine."
+    },
+    {
+      "name": "E2_ivory",
+      "key": "ivory",
+      "baseColorShaderChain": [],
+      "exportedBaseColorTexture": null,
+      "exportedBaseColorFactor": [
+        0.6399999856948853,
+        0.5600000023841858,
+        0.4000000059604645,
+        1
+      ],
+      "exportedNormalTexture": null,
+      "exportedMetallicRoughnessTexture": null,
+      "exportedExtensions": {},
+      "requiresBaseColorBakeOrPixelPreprocess": false,
+      "reason": "Plain Principled factors and supported direct image channels; visually recheck in the target engine."
+    }
+  ],
+  "sourceMaterialGraphs": [
+    {
+      "name": "E2_stone",
+      "key": "stone",
+      "channels": {
+        "Base Color": {
+          "linked": true,
+          "upstreamNodeTypes": [
+            "ShaderNodeMixRGB",
+            "ShaderNodeHueSaturation",
+            "ShaderNodeTexImage"
+          ],
+          "default": [
+            0.5299999713897705,
+            0.49000000953674316,
+            0.4099999964237213,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "linked": true,
+          "upstreamNodeTypes": [
+            "ShaderNodeTexImage"
+          ],
+          "default": 0.8500000238418579
+        },
+        "Metallic": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Normal": {
+          "linked": true,
+          "upstreamNodeTypes": [
+            "ShaderNodeNormalMap",
+            "ShaderNodeTexImage"
+          ],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Transmission Weight": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Emission Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Emission Strength": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        }
+      },
+      "imageNodes": [
+        {
+          "name": "stone-color.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "sRGB",
+          "packed": true
+        },
+        {
+          "name": "stone-roughness.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "packed": true
+        },
+        {
+          "name": "stone-normal.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "E2_iron",
+      "key": "iron",
+      "channels": {
+        "Base Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.03500000014901161,
+            0.04399999976158142,
+            0.041999999433755875,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.46000000834465027
+        },
+        "Metallic": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.8299999833106995
+        },
+        "Normal": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Transmission Weight": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Emission Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Emission Strength": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        }
+      },
+      "imageNodes": []
+    },
+    {
+      "name": "E2_bronze",
+      "key": "bronze",
+      "channels": {
+        "Base Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.2800000011920929,
+            0.17000000178813934,
+            0.06499999761581421,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.47999998927116394
+        },
+        "Metallic": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.7300000190734863
+        },
+        "Normal": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Transmission Weight": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Emission Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Emission Strength": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        }
+      },
+      "imageNodes": []
+    },
+    {
+      "name": "E2_LIGHT_glow",
+      "key": "glow",
+      "channels": {
+        "Base Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            0.3799999952316284,
+            0.07000000029802322,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.4000000059604645
+        },
+        "Metallic": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Normal": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Transmission Weight": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Emission Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            0.3799999952316284,
+            0.07000000029802322,
+            1.0
+          ]
+        },
+        "Emission Strength": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 4.5
+        }
+      },
+      "imageNodes": []
+    },
+    {
+      "name": "E2_wood",
+      "key": "wood",
+      "channels": {
+        "Base Color": {
+          "linked": true,
+          "upstreamNodeTypes": [
+            "ShaderNodeMixRGB",
+            "ShaderNodeHueSaturation",
+            "ShaderNodeTexImage"
+          ],
+          "default": [
+            0.20000000298023224,
+            0.11500000208616257,
+            0.05999999865889549,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "linked": true,
+          "upstreamNodeTypes": [
+            "ShaderNodeTexImage"
+          ],
+          "default": 0.7599999904632568
+        },
+        "Metallic": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Normal": {
+          "linked": true,
+          "upstreamNodeTypes": [
+            "ShaderNodeNormalMap",
+            "ShaderNodeTexImage"
+          ],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Transmission Weight": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Emission Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Emission Strength": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        }
+      },
+      "imageNodes": [
+        {
+          "name": "wood-color.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "sRGB",
+          "packed": true
+        },
+        {
+          "name": "wood-roughness.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "packed": true
+        },
+        {
+          "name": "wood-normal.jpg",
+          "size": [
+            2048,
+            2048
+          ],
+          "colorSpace": "Non-Color",
+          "packed": true
+        }
+      ]
+    },
+    {
+      "name": "E2_cloth",
+      "key": "cloth",
+      "channels": {
+        "Base Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.20000000298023224,
+            0.03500000014901161,
+            0.052000001072883606,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.949999988079071
+        },
+        "Metallic": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Normal": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Transmission Weight": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Emission Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Emission Strength": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        }
+      },
+      "imageNodes": []
+    },
+    {
+      "name": "E2_glass",
+      "key": "glass",
+      "channels": {
+        "Base Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.6200000047683716,
+            0.7200000286102295,
+            0.699999988079071,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.15000000596046448
+        },
+        "Metallic": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Normal": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Transmission Weight": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.9200000166893005
+        },
+        "Emission Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Emission Strength": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        }
+      },
+      "imageNodes": []
+    },
+    {
+      "name": "E2_ivory",
+      "key": "ivory",
+      "channels": {
+        "Base Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.6399999856948853,
+            0.5600000023841858,
+            0.4000000059604645,
+            1.0
+          ]
+        },
+        "Roughness": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.5799999833106995
+        },
+        "Metallic": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Normal": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "Transmission Weight": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        },
+        "Emission Color": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ]
+        },
+        "Emission Strength": {
+          "linked": false,
+          "upstreamNodeTypes": [],
+          "default": 0.0
+        }
+      },
+      "imageNodes": []
+    }
+  ],
+  "status": "private diagnostic export; not production-approved or integrated",
+  "renderPerformed": false,
+  "limits": [
+    "The private GLB is intentionally diagnostic. The current common base-color node graph is NOT certified equivalent to exported PBR.",
+    "No browser/Three.js material rendering, collision, multiplayer or first/third-person ride-cycle acceptance is claimed.",
+    "Normals/UV/images/animation values and sampled transform continuity are structural checks, not visual approval."
+  ],
+  "baseColorSourceByteComparison": [
+    {
+      "material": "E2_stone",
+      "imageName": "stone-color",
+      "mime": "image/jpeg",
+      "embeddedEqualsOriginalJpeg": true,
+      "embeddedSha256": "6cb1d16af8cbcfccc72e1466e3f288f1e74a8befb1281460b8520ab754becb0a",
+      "originalSha256": "6cb1d16af8cbcfccc72e1466e3f288f1e74a8befb1281460b8520ab754becb0a"
+    },
+    {
+      "material": "E2_wood",
+      "imageName": "wood-color",
+      "mime": "image/jpeg",
+      "embeddedEqualsOriginalJpeg": true,
+      "embeddedSha256": "caa1e71809521050fe0753ee7c17aa2faf32055fe53aff013415bc459dd23ea7",
+      "originalSha256": "caa1e71809521050fe0753ee7c17aa2faf32055fe53aff013415bc459dd23ea7"
+    }
+  ],
+  "animationClockNote": "Exporter produced 23 independent object clips. Play all clips with one clock; current export spans 0..42.041667s and needs explicit start/end normalization before a 42.0s runtime contract."
+}

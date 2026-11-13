@@ -1,0 +1,54 @@
+{
+  "version": "0.14",
+  "server": "http://localhost:8787",
+  "room": "M14GRIP",
+  "browserSession": "minecart14",
+  "method": "Normal NPC task acceptance, keyboard sprint, mouse aiming, X water, timed E ore pickup and E cart boarding; no WebSocket or position injection.",
+  "fullMissionCompleted": true,
+  "fullMissionElapsedSeconds": 94,
+  "fullMissionHealth": 75,
+  "fullMissionCheckpointRetries": 0,
+  "additionalCloseViewMethod": "Normal U retry at preserved final checkpoint, keyboard walk/E boarding, normal mouse look and V switching, no state injection.",
+  "additionalCartCompleted": true,
+  "firstPerson": {
+    "image": "output/playwright/minecart14-grip-before-first-person.png",
+    "actualHandleContactPassed": false,
+    "lookingDownPitch": -0.72,
+    "limitation": "The authored cart has no front handle at the hand targets. Closed fingers are visible but grip empty air; do not claim physical handrail contact.",
+    "handsFollowCartFrame": true,
+    "closedGripMorphObserved": true
+  },
+  "thirdPerson": {
+    "cameraTransitionFinished": true,
+    "image": "output/playwright/minecart14-grip-before-third-person.png",
+    "seatedStable": true
+  },
+  "sourceDiagnosis": {
+    "suggestedHandleInCartSpace": {
+      "z": -0.36,
+      "maxX": 0.4,
+      "diameter": 0.04,
+      "y": 1.36,
+      "minX": -0.4
+    },
+    "lines": "388-400",
+    "existing": "floor, side/end panels, seat/back and four wheels",
+    "file": "tools/zone-structures-v2.py",
+    "function": "minecart_shape",
+    "missing": "front handrail"
+  },
+  "console": {
+    "errors": 0,
+    "warnings": 1,
+    "warning": "Known nonfatal THREE.WebGLProgram X4122 precision warning during initial prewarm."
+  },
+  "evidence": [
+    "output/minecart14-grip-before-browser-log.txt",
+    "output/minecart14-grip-before-close-browser-log.txt",
+    "output/playwright/minecart14-grip-before-complete.png",
+    "output/playwright/minecart14-grip-before-first-person.png",
+    "output/playwright/minecart14-grip-before-third-person.png"
+  ],
+  "sourceModified": false,
+  "browserClosed": true
+}

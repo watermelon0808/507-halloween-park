@@ -1,0 +1,101 @@
+{
+  "date": "2026-11-11",
+  "version": "0.7.0",
+  "feature": "Ocean kingdom relic expedition for independent 1–4 player parties",
+  "automated": {
+    "command": "node --test tests/*.test.mjs",
+    "passed": 105,
+    "failed": 0,
+    "log": "output/relic-test-run.txt",
+    "coverage": [
+      "Original park and ocean regression checks",
+      "Six expedition phases, private parties and authoritative progress",
+      "Solo completion, changing member count and distinct occupied pads",
+      "Guardian element, aim, range and line-of-sight checks",
+      "Checkpoint recovery and retained puzzle and guardian damage progress",
+      "Daytime element permission limited to the active expedition",
+      "Old movement epoch rejection, including leaving and rejoining the same party",
+      "Atomic wet-to-dry floor transition with speed and closed-gate checks retained",
+      "Client prediction, jump, T descent, depth bounds and lifecycle",
+      "Scene geometry, shared resources and disposal"
+    ]
+  },
+  "browser": {
+    "method": "Real keyboard and mouse actions through the pinned local Playwright CLI with read-only DOM diagnostics. No position, party or progress injection. Beam timing was read to schedule real movement keys.",
+    "simultaneousBrowsers": 3,
+    "simultaneousParties": 2,
+    "solo": {
+      "enteredByHarborSubmarineAndTempleNpc": true,
+      "swamToAndCollectedAllThreeClues": true,
+      "wrongRuneResetOnlyCurrentSequence": true,
+      "correctRuneOrderUnlockedPads": true,
+      "singleOccupiedPadOpenedAfterTwoSeconds": true,
+      "beamHitReturnedToCheckpoint": [530, -90, -65],
+      "completedMechanismsAndCluesRetained": true,
+      "crossedAllThreeBeams": true,
+      "correctElementReducedGuardianHp": [180, 150],
+      "wrongElementDidNotReduceHp": true,
+      "guardianDamageSurvivedKnockoutAndRespawn": true,
+      "guardianDefeatedWithFireWaterAndLightning": true,
+      "openedTreasureUsingE": true,
+      "completedNear": [528.81, -90, -118.04],
+      "passport": "1/32"
+    },
+    "pair": {
+      "twoPlayersJoinedSameExpeditionThroughNpcUi": true,
+      "lateJoinReachedCurrentCheckpoint": true,
+      "teammatesVisibleAndOtherPartyHidden": true,
+      "splitClueCollectionSynchronized": true,
+      "relayRuneInputsSynchronized": true,
+      "oneOfTwoPadsDidNotCharge": true,
+      "twoDifferentPadsChargedAndOpenedGate": true,
+      "oneMemberLeftToKingdom": [530, -42, -26],
+      "remainingMemberRequirementReducedToOne": true,
+      "guardianMaxHpReduced": [260, 180],
+      "remainingMemberRetainedProgressAndCompleted": true,
+      "leavingMemberDidNotReceiveCompletionStamp": true
+    },
+    "finalBuildSmoke": {
+      "serverRestartedOnLatestSource": true,
+      "newEntrySpawnVerified": [530, -90, 2],
+      "broomTDescentMetres": [8.41, 6.04],
+      "swimmingWAndTTogetherChangedBothDepthAndPosition": true,
+      "bottomDepthMetres": -95.65,
+      "upperDiveDepthMetres": -89.7,
+      "ctrlADidNotSelectPageText": true,
+      "leftExpeditionToKingdom": [530, -42, -26],
+      "daytimeElementsDisabledAgainOutside": true,
+      "existingPassportStampPreserved": true
+    },
+    "consoleErrors": 0,
+    "consoleWarnings": 0,
+    "buildNote": "Complete solo and pair playthroughs preceded the final focused airlock, movement-epoch and input fixes. The latest source then passed 105 checks and a refreshed entry, swimming, input and exit smoke test."
+  },
+  "screenshots": [
+    "output/playwright/relic-solo-elements.png",
+    "output/playwright/relic-solo-complete.png",
+    "output/playwright/relic-pair-pad-one-of-two.png",
+    "output/playwright/relic-pair-pad-charging.png",
+    "output/playwright/relic-pair-complete.png",
+    "output/playwright/relic-final-entry.png",
+    "output/playwright/relic-final-water-controls.png"
+  ],
+  "limits": [
+    "Local and LAN classroom build; no public hosting or new paid services",
+    "Programmatic scenery and skeleton character placeholders remain",
+    "Twenty-connection automated capacity checks are not a twenty-device classroom performance test",
+    "Expedition progress is kept in server memory for the current party; no long-term party saves",
+    "Mobile controls, the other six planned main worlds, role customization and 3v3 Quidditch remain future work"
+  ],
+  "hygiene": {
+    "readmeAndHtmlSuspiciousUnicode": 0,
+    "uiInformationalIdeographicSpacesRetained": 2,
+    "uiSpaceReason": "Intentional visible CJK separation in reader-facing clue and party text; protected rather than normalized",
+    "pngMetadataInspections": 25,
+    "aiMetadataFound": false,
+    "c2patoolAvailable": false,
+    "localMetadataServiceStoppedAfterAudit": true,
+    "scope": "Layer A inspection and available metadata checks only. No statistical rewrite or pixel-watermark removal; no complete C2PA claim.",
+    "reports": ["output/relic-readme-text-inspection.json", "output/relic-html-text-inspection.json", "output/relic-ui-text-inspection.json", "output/relic-image-audit.json", "output/relic-hygiene-capabilities.json"]
+  }
+}

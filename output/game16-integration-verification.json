@@ -1,0 +1,119 @@
+{
+  "version": "0.16.0",
+  "checkedAt": "2026-11-12T12:51:49.981Z",
+  "passed": true,
+  "automatedTests": {
+    "passed": 336,
+    "failed": 0
+  },
+  "browser": {
+    "version": "0.16",
+    "passed": true,
+    "currentFullLoops": [
+      "academy",
+      "ancient",
+      "forest",
+      "ocean",
+      "trial",
+      "expedition"
+    ],
+    "priorFullLoopsWithCurrentRulesRegression": [
+      "sky",
+      "underground",
+      "anime"
+    ],
+    "priorLoopEvidence": "output/missions14-browser-verification.json",
+    "newLoopEvidence": [
+      "output/zone16-secondary-verification.json",
+      "output/zone16-tertiary-browser.json",
+      "output/zone16-primary-browser-verification.json"
+    ],
+    "movingCastEvidence": [
+      "output/casting152-browser-verification.json",
+      "output/zone16-final-cast-verification.json"
+    ],
+    "artApproved": false,
+    "limits": [
+      "Three unchanged main loops have earlier complete browser records; they are not claimed as rerun this batch.",
+      "New loops and skill transitions use normal UI/keyboard/mouse, not state injection.",
+      "No real 20-device or different-ISP test."
+    ]
+  },
+  "assets": [
+    {
+      "id": "trial",
+      "bytes": 8054840,
+      "triangles": 107658,
+      "templates": 4,
+      "originalSourceUnchanged": true,
+      "legacyObjectivesRemoved": 10,
+      "discoveryKeepers": 8,
+      "styleApproved": false
+    },
+    {
+      "id": "expedition",
+      "bytes": 13198696,
+      "triangles": 161248,
+      "templates": 4,
+      "originalSourceUnchanged": true,
+      "legacyObjectivesRemoved": 7,
+      "discoveryKeepers": 8,
+      "styleApproved": false
+    }
+  ],
+  "runtimeDelivery": {
+    "files": 25,
+    "allPassed": true,
+    "sourceBytes": 256970412,
+    "wireBytes": 127058043
+  },
+  "metadata": {
+    "images": 85,
+    "needsReview": 0,
+    "allBytesUnchanged": true
+  },
+  "publicAccess": {
+    "version": "0.16",
+    "startedAt": "2026-11-12T12:50:06.892Z",
+    "checkedAt": "2026-11-12T12:50:23.924Z",
+    "publicUrl": "https://but-really-arrow-liberal.trycloudflare.com/?room=CLASS507",
+    "origin": "https://but-really-arrow-liberal.trycloudflare.com",
+    "passed": true,
+    "httpsPage": true,
+    "roomLimit": 20,
+    "model": {
+      "file": "assets/park/effect-carriers.glb",
+      "bytes": 42260,
+      "sha256": "90407e6b10dc6184d189079f85cdd239c5223b1442a52dd76c62cd5284184480",
+      "contentType": "model/gltf-binary"
+    },
+    "websocket": {
+      "protocol": "wss:",
+      "browserOriginHeaderValidated": true,
+      "welcomedClients": 2,
+      "sharedPlayerCount": 2,
+      "remoteWaveObserved": true,
+      "hostDayNightObserved": true,
+      "continuousAimObserved": {
+        "directionUpdates": 2,
+        "releaseMatchesAcknowledgedSequence": true,
+        "firstUpdatePhase": "active",
+        "secondUpdatePhase": "active"
+      }
+    },
+    "invitationQr": true,
+    "nonRuntimePathsReturned404": [
+      "/server.mjs",
+      "/.runtime/cloudflared/2026.10.7/cloudflared.exe",
+      "/assets/production/manifest.json"
+    ],
+    "limits": [
+      "These two protocol probes ran from the hosting computer through the public edge, not from two physical networks.",
+      "Different mainland ISP access and 20-device performance require actual classmates to test."
+    ]
+  },
+  "originalSourcesPreserved": true,
+  "userApprovedArt": false,
+  "publication": "output/game16-publication.json",
+  "scopeDocument": "docs/全地图内容验收与美术确认.md"
+}

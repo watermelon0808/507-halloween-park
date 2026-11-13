@@ -1,0 +1,59 @@
+/* Park UI tokens follow the project DESIGN.md. */
+:root{--ink:#f2ebdd;--muted:#b7b3aa;--accent:#d6a45e;--glass:#171d26f5;--edge:#3c4653;--focus:#9fbfe0;background:#10151d;font-size:14px}
+#scene-transition{position:fixed;inset:0;background:#10151d;opacity:0;pointer-events:none;z-index:30;transition:opacity .18s linear}#scene-transition.cover{opacity:1;pointer-events:auto}
+#action-feedback{position:fixed;top:264px;left:24px;padding:8px 12px;background:#171d26ed;border:1px solid #d6a45e88;border-radius:6px;font-size:13px;color:#e0ba86;pointer-events:none}body.riding #action-feedback{display:none}
+button{min-height:38px;padding:8px 14px;border:1px solid var(--edge);border-radius:6px;background:#232b36;color:var(--ink);font-size:14px;line-height:1.35}
+button:hover:not(:disabled){background:#334050;border-color:#6b7888}
+button:active:not(:disabled){background:#151c26}
+button:disabled{cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+button[aria-pressed="true"]{border-color:var(--accent);background:#463b2c}
+.panel{border-color:var(--edge);border-radius:10px;box-shadow:0 16px 60px #0006,inset 0 1px #ffffff05;backdrop-filter:none}
+input,select{background:#10151d;border-color:var(--edge);font-size:14px}
+.small,.muted{color:var(--muted)}
+.primary,#ticket-enter,#guide-travel{background:var(--accent);color:#171d26;border-color:var(--accent)}
+.primary:hover,#ticket-enter:hover:not(:disabled),#guide-travel:hover:not(:disabled){background:#e8ba7a;border-color:#e8ba7a}
+header{padding:16px 24px;background:linear-gradient(#10151dc4,#10151d00);align-items:flex-start}
+.brand{gap:10px}.brand-mark{font-size:30px}.brand strong{font-size:19px;letter-spacing:1px}.brand small,#park-clock{font-size:12px;margin-top:4px;color:var(--ink)}
+.toolbar{max-width:none;gap:8px;flex-wrap:nowrap}.toolbar button{padding:9px 14px;font-size:14px;background:#171d26ed}
+#guide-open{background:var(--accent);border-color:var(--accent);color:#171d26;font-weight:600}
+#guide-open:hover{background:#e8ba7a}
+#return-home,#guide-home{color:var(--ink);border-color:var(--edge)}
+#park-objective{left:24px;top:112px;padding:10px 12px;background:#171d26e8;max-width:340px;border:1px solid var(--edge);border-radius:6px;color:var(--ink);font-size:14px}
+#park-objective span{font-size:12px;color:var(--muted);line-height:1.5}#movement-status{color:#e0ba86!important}
+.waypoint-status{top:218px;left:24px;background:#171d26ed;border-color:#6b7888;color:#e0ba86}.waypoint-status strong{font-size:13px}
+.bottom{left:24px;right:24px;bottom:16px}.keys{gap:12px;max-width:500px;font-size:12px}.keys small{font-size:11px;color:var(--muted)}
+kbd{background:#10151de8;border-color:#657181;color:var(--ink);font-size:11px}
+.ability-hud{left:24px;bottom:76px;width:310px;padding:12px;background:#171d26ed;border:1px solid var(--edge);border-radius:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ability-hud>button{width:auto;background:#232b36;color:var(--ink);border-color:var(--edge);font-size:13px}
+.ability-hud>span{font-size:12px;margin:0;align-self:center;color:var(--muted);line-height:1.5}
+.ability-hud .ability-track{grid-column:1/-1;margin:0;height:2px;background:#3c4653}.ability-track span{background:var(--accent)}
+.element-buttons,.travel-buttons{margin:0;gap:6px;grid-column:1/-1}
+.ability-hud .element-buttons button,.ability-hud .travel-buttons button{min-height:36px;font-size:12px;padding:6px 8px;background:#232b36;border-color:var(--edge);color:var(--ink)}
+.ability-hud .element-buttons #element-fire{border-bottom-color:#bc7660}.ability-hud .element-buttons #element-water{border-bottom-color:#76a9ca}.ability-hud .element-buttons #element-lightning{border-bottom-color:#c8b665}
+.ability-hud.active{border-color:var(--accent);box-shadow:0 0 16px #d6a45e20}.ability-hud.active #giant-button{background:#463b2c}
+#collection-open{grid-column:1/-1;min-height:30px;padding:4px;margin:0;text-align:left;font-size:12px;color:var(--muted);background:transparent}
+.map-panel{width:198px;padding:10px;background:#171d26e8;border-color:var(--edge)}.map-panel canvas{width:178px;height:144px}.map-panel>div{font-size:12px}.map-panel small{font-size:10px;color:var(--muted)}
+.label{background:#171d26d9;color:var(--ink);font-size:11px;border:1px solid #3c465380}
+#interact{background:#171d26f5;border-color:var(--accent);font-size:14px;bottom:76px}
+#toast{z-index:12;background:#171d26f5;border:1px solid var(--edge);font-size:14px;line-height:1.6}
+.help{left:auto;bottom:auto;right:24px;top:104px;margin:0;max-height:calc(100vh - 128px);z-index:9;font-size:14px}.help h2{font-size:22px}
+.dialogue{padding:24px;bottom:80px;z-index:9}.dialogue h2{margin:8px 0 16px}.dialogue button{font-size:14px}.dialogue p{color:var(--ink)}#npc-ride-status{color:#e0ba86;font-size:13px}
+.guide-dialog{background:#171d26}.guide-intro{color:var(--muted)}.guide-heading .small{font-size:12px}.guide-selection-panel{background:#171d26}
+#guide-selection{font-size:14px;color:#e0ba86}#guide-list h3{font-size:15px;color:var(--muted)}#guide-list button{background:#232b36;min-height:42px;padding:10px 12px}#guide-list button strong{font-size:14px}#guide-list button small{font-size:11px;color:var(--muted)}#guide-list button.chosen{background:#463b2c;border-color:var(--accent)}.guide-actions button{font-size:14px}
+dialog::backdrop{background:#080c14b8;backdrop-filter:blur(3px)}
+.park-menu{width:min(620px,94vw);padding:24px;max-height:90vh}.menu-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}.menu-heading h2{font-size:26px;margin:4px 0 8px}.menu-heading button{margin:0;font-size:13px;flex:none}
+.menu-group{border-top:1px solid var(--edge);margin-top:20px;padding-top:16px}.menu-group h3{font-size:14px;margin:0 0 12px;font-weight:600;color:var(--muted)}.menu-group>.small{margin:0 0 12px}.menu-grid{display:flex;gap:8px;flex-wrap:wrap}.menu-grid button{margin:0;font-size:14px;flex:1}
+.setting-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0}.setting-row strong{font-size:14px;font-weight:500}.setting-row p{font-size:12px;color:var(--muted);line-height:1.6;margin:4px 0 0}.setting-row button{font-size:13px;margin:0;flex:none;min-width:132px}
+body.riding .ride-hud{background:#171d26f5;border-color:var(--edge);width:min(620px,90vw);bottom:24px;padding:12px 16px}
+.ride-top strong{font-size:15px}.ride-top span{font-size:13px;color:#e0ba86}.ride-track{background:#3c4653}.ride-track span{background:var(--accent)}.ride-actions button{font-size:13px;min-height:36px;border-color:var(--edge);padding:6px 12px}
+body.riding .map-panel,body.riding .keys{display:none}.ride-result{z-index:10}.ride-result p{color:var(--muted);font-size:14px}
+.reduced-motion *,.reduced-motion *::before,.reduced-motion *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+@media(max-width:1050px){header{padding:16px}.toolbar{gap:6px}.toolbar button{padding:8px 10px;font-size:13px}.brand strong{font-size:17px}.brand-mark{display:none}#park-objective{left:16px}.ability-hud{left:16px;width:280px}.bottom{left:16px;right:16px}.waypoint-status{left:16px}.help{right:16px}}
+@media(max-height:720px){.brand small,#park-clock{display:inline-block;font-size:11px;margin-right:8px}#park-clock{display:block}#park-objective{top:100px}.ability-hud{padding:8px;gap:6px;width:280px;bottom:66px}.ability-hud .element-buttons button,.ability-hud .travel-buttons button{min-height:32px}.map-panel{width:170px}.map-panel canvas{width:150px;height:121px}.help{top:92px;max-height:calc(100vh - 110px)}}
+@media(max-width:700px){.brand strong{font-size:15px}.brand small,#park-clock{font-size:10px}.toolbar{display:grid;grid-template-columns:1fr 1fr;gap:4px}.toolbar button{font-size:12px;min-height:34px;padding:6px 8px}.ability-hud{width:244px}#park-objective{max-width:230px;top:112px;font-size:13px}.map-panel{display:none}.keys{max-width:90vw}.setting-row{align-items:flex-start;gap:8px}.setting-row button{min-width:110px;font-size:12px}.park-menu{padding:18px}.menu-heading button{font-size:12px}.ride-top{align-items:flex-start;gap:8px}.ride-top span{font-size:12px}.waypoint-status{top:226px}.welcome{padding:5vw}.intro h1{font-size:36px}.join{width:260px;padding:20px}}
+/* Keep fishing actions above the right-hand map, including short laptop views. */
+.fishing-hud{right:24px;bottom:248px;max-height:calc(100dvh - 344px);overflow:auto}
+@media(max-width:1050px){.fishing-hud{right:16px}}
+@media(max-height:720px){.fishing-hud{bottom:232px;max-height:calc(100dvh - 328px)}}
+@media(max-width:700px){.fishing-hud{bottom:76px;max-height:calc(100dvh - 188px)}}

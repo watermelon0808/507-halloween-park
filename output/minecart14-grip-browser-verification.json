@@ -1,0 +1,84 @@
+{
+  "version": "0.14",
+  "server": "http://localhost:8787",
+  "room": "M14AFTER",
+  "browserSession": "minecart14-after",
+  "method": "Fresh normal map/NPC task acceptance, keyboard routes and aimed water, real lava checkpoint, then ore collection and E boarding. Mouse/V stable first- and third-person views. No player-state or WebSocket injection.",
+  "fullMissionCompleted": true,
+  "fullMissionElapsedSeconds": 224,
+  "fullMissionElapsedIncludesDiagnosticPauses": true,
+  "fullMissionHealth": 75,
+  "fullMissionCheckpointRetries": 1,
+  "firstPerson": {
+    "handsFollowCartFrame": true,
+    "observation": "Both curled fingers and thumbs visibly enclose the actual new metal crossbar. The earlier empty-air grip is corrected.",
+    "image": "output/playwright/minecart14-grip-after-first-person.png",
+    "closedGripMorphObserved": true,
+    "lookingDownPitch": -0.72,
+    "actualHandleContactPassed": true
+  },
+  "thirdPerson": {
+    "cameraTransitionFinished": true,
+    "image": "output/playwright/minecart14-grip-after-third-person.png",
+    "observation": "Stable side view shows seated skeleton hands on the connected authored crossbar during motion.",
+    "seatedStable": true,
+    "actualHandleContactPassed": true
+  },
+  "model": {
+    "file": "assets/park/zones/underground.glb",
+    "handrail": {
+      "diameter": 0.04,
+      "z": -0.36,
+      "maxX": 0.8,
+      "minX": -0.8,
+      "y": 1.36
+    },
+    "bytes": 5625624,
+    "sha256": "0e87d6395267618404ddb93861aa570099e80d2d9c326909cc906ba7d366a576"
+  },
+  "sourceDiagnosis": {
+    "status": "resolved",
+    "fix": "The Blender source and exported underground GLB now include a real crossbar connected to the side panels; no runtime placeholder was added by this QA.",
+    "originalIssue": "The authored cart lacked a front handrail, despite correct closed fingers and cart-frame targets."
+  },
+  "before": {
+    "firstPersonImage": "output/playwright/minecart14-grip-before-first-person.png",
+    "report": "output/minecart14-grip-before-browser-verification.json",
+    "evidence": [
+      "output/minecart14-grip-before-browser-log.txt",
+      "output/minecart14-grip-before-close-browser-log.txt",
+      "output/playwright/minecart14-grip-before-complete.png",
+      "output/playwright/minecart14-grip-before-first-person.png",
+      "output/playwright/minecart14-grip-before-third-person.png"
+    ],
+    "actualHandleContactPassed": false,
+    "thirdPersonImage": "output/playwright/minecart14-grip-before-third-person.png"
+  },
+  "findingHistory": [
+    {
+      "beforeReport": "output/minecart14-grip-before-browser-verification.json",
+      "status": "fixed-and-real-browser-verified",
+      "afterLog": "output/minecart14-grip-after-continuation-browser-log.txt",
+      "finding": "Missing authored minecart handrail; closed fingers gripped empty air."
+    }
+  ],
+  "initialAfterAttempt": {
+    "completed": false,
+    "reason": "Ore E was attempted too late in a safe interval; actual lava damage returned the player to the preserved checkpoint. Subsequent continuation observed a complete eruption before advancing.",
+    "log": "output/minecart14-grip-after-browser-log.txt"
+  },
+  "console": {
+    "warning": "Known nonfatal THREE.WebGLProgram X4122 precision warning during initial prewarm.",
+    "log": "output/minecart14-grip-after-console.txt",
+    "warnings": 1,
+    "errors": 0
+  },
+  "evidence": [
+    "output/minecart14-grip-after-continuation-browser-log.txt",
+    "output/playwright/minecart14-grip-after-complete.png",
+    "output/playwright/minecart14-grip-after-first-person.png",
+    "output/playwright/minecart14-grip-after-third-person.png"
+  ],
+  "sourceModifiedByThisQA": false,
+  "browserClosed": true
+}

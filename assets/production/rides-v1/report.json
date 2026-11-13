@@ -1,0 +1,139 @@
+{
+  "stage": "style-review-only; not yet integrated or user-approved",
+  "collection": "ASSET_RIDES",
+  "source": "rides-v1.blend",
+  "glb": "rides-v1.glb",
+  "triangles_evaluated_instances": 303729,
+  "triangles_unique_meshes": 104739,
+  "mesh_objects": 1084,
+  "unique_meshes": 341,
+  "materials": 6,
+  "images": 3,
+  "glb_bytes": 6153436,
+  "blender": "5.2.2 LTS",
+  "coordinate_conversion": "park(x,y,z) -> Blender(x,-z,y); export Y-up",
+  "roots": [
+    "ride-ferris",
+    "ride-carousel",
+    "ride-pirate",
+    "ride-coaster"
+  ],
+  "pivots": [
+    "ferris-wheel-pivot",
+    "ferris-cabin-0..7 (keep_upright)",
+    "carousel-rotor",
+    "carousel-horse-0..7",
+    "pirate-swing",
+    "pirate-hull",
+    "coaster-cart-0..3"
+  ],
+  "seat_empty_count": 28,
+  "textures": [
+    "rides_basecolor.png",
+    "rides_orm.png",
+    "rides_normal.png"
+  ],
+  "uv_export": "UV0 and NORMAL present on every exported primitive; packed image PBR atlas",
+  "previous_cabinet_source_reused": "assets/park/ferris-cabinet.glb",
+  "preview": "combined-preview.png",
+  "pirate_first_person_eye_checks": [
+    {
+      "seat": 0,
+      "eye_hull_local_y": 1.51,
+      "clear_forward_14m": true
+    },
+    {
+      "seat": 1,
+      "eye_hull_local_y": 1.51,
+      "clear_forward_14m": true
+    },
+    {
+      "seat": 2,
+      "eye_hull_local_y": 1.51,
+      "clear_forward_14m": true
+    },
+    {
+      "seat": 3,
+      "eye_hull_local_y": 1.51,
+      "clear_forward_14m": true
+    },
+    {
+      "seat": 4,
+      "eye_hull_local_y": 1.51,
+      "clear_forward_14m": true
+    },
+    {
+      "seat": 5,
+      "eye_hull_local_y": 1.51,
+      "clear_forward_14m": true
+    },
+    {
+      "seat": 6,
+      "eye_hull_local_y": 1.51,
+      "clear_forward_14m": true
+    },
+    {
+      "seat": 7,
+      "eye_hull_local_y": 1.51,
+      "clear_forward_14m": true
+    }
+  ],
+  "ferris_cabins_upright": true,
+  "glb_sha256": "cb7bb54d6b2dc530b4210f8899054558315da993f43ce533b812c180902eb5e7",
+  "linked_assemblies": {
+    "ferris_cabins": 8,
+    "carousel_horses": 8,
+    "coaster_cars": 4
+  },
+  "motion_stage": "Static style pose; distinct editable pivots/hip anchors retained, no runtime ride animation baked.",
+  "park_bounds_by_ride": {
+    "ride-ferris": {
+      "minimum_xyz": [
+        -38.09000015258789,
+        0.0,
+        -15.47800064086914
+      ],
+      "maximum_xyz": [
+        -11.90999984741211,
+        28.422382354736328,
+        -2.9799997806549072
+      ]
+    },
+    "ride-carousel": {
+      "minimum_xyz": [
+        14.699999809265137,
+        0.0,
+        13.699999809265137
+      ],
+      "maximum_xyz": [
+        31.299999237060547,
+        10.0,
+        30.299999237060547
+      ]
+    },
+    "ride-pirate": {
+      "minimum_xyz": [
+        -36.79999923706055,
+        0.0,
+        15.199999809265137
+      ],
+      "maximum_xyz": [
+        -17.200000762939453,
+        12.320000648498535,
+        34.79999923706055
+      ]
+    },
+    "ride-coaster": {
+      "minimum_xyz": [
+        6.726471900939941,
+        0.0,
+        -36.27008819580078
+      ],
+      "maximum_xyz": [
+        49.274375915527344,
+        20.357189178466797,
+        -2.540759563446045
+      ]
+    }
+  }
+}

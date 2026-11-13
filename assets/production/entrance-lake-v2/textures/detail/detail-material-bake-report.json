@@ -1,0 +1,1451 @@
+{
+  "createdAt": "2026-11-12T19:52:20.182356+00:00",
+  "authoring": "Original Blender procedural fine-surface graphs, not photographic textures.",
+  "blender": "5.2.2 LTS",
+  "engine": "CYCLES",
+  "device": "CPU",
+  "fixedThreads": 4,
+  "samples": 1,
+  "imageSize": [
+    2048,
+    2048
+  ],
+  "baseColorChanged": false,
+  "metallicChanged": false,
+  "lightingBaked": false,
+  "aoBaked": false,
+  "packOrMasterReadOrWritten": false,
+  "materials": [
+    {
+      "key": "cloth",
+      "physicalRepeatMetres": 1.0,
+      "targetRoughnessRange": [
+        0.78,
+        0.95
+      ],
+      "bumpDistanceMetres": 0.00045,
+      "bumpStrength": 0.4,
+      "maximumEffectiveHeightMetres": 0.00018,
+      "description": "Interlaced rounded warp/weft ridges with a small over-under modulation; no coarse cloth folds.",
+      "originalGraph": {
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "ShaderNodeBsdfPrincipled",
+            "operation": null,
+            "unlinkedInputs": {
+              "Base Color": [
+                0.3499999940395355,
+                0.3499999940395355,
+                0.3499999940395355,
+                1.0
+              ],
+              "Metallic": 0.0,
+              "IOR": 1.5,
+              "Alpha": 1.0,
+              "Thin Wall": false,
+              "Weight": 0.0,
+              "Diffuse Roughness": 0.0,
+              "Subsurface Weight": 0.0,
+              "Subsurface Radius": [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ],
+              "Subsurface Scale": 0.004999999888241291,
+              "Subsurface IOR": 1.399999976158142,
+              "Subsurface Anisotropy": 0.0,
+              "Specular IOR Level": 0.5,
+              "Specular Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Anisotropic": 0.0,
+              "Anisotropic Rotation": 0.0,
+              "Tangent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Transmission Weight": 0.0,
+              "Coat Weight": 0.0,
+              "Coat Roughness": 0.029999999329447746,
+              "Coat IOR": 1.5,
+              "Coat Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Coat Normal": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Sheen Weight": 0.0,
+              "Sheen Roughness": 0.5,
+              "Sheen Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Emission Color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Emission Strength": 0.0,
+              "Thin Film Thickness": 0.0,
+              "Thin Film IOR": 1.3300000429153442
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "ShaderNodeOutputMaterial",
+            "operation": null,
+            "unlinkedInputs": {
+              "Displacement": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Thickness": 0.0
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "ShaderNodeTexCoord",
+            "operation": null,
+            "unlinkedInputs": {}
+          },
+          {
+            "name": "Separate XYZ",
+            "type": "ShaderNodeSeparateXYZ",
+            "operation": null,
+            "unlinkedInputs": {}
+          },
+          {
+            "name": "Math",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.001",
+            "type": "ShaderNodeMath",
+            "operation": "COSINE",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.002",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.003",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.004",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.005",
+            "type": "ShaderNodeMath",
+            "operation": "COSINE",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.006",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.007",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.008",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.009",
+            "type": "ShaderNodeMath",
+            "operation": "COSINE",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.010",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.011",
+            "type": "ShaderNodeMath",
+            "operation": "COSINE",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.012",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.013",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.014",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.015",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.016",
+            "type": "ShaderNodeMath",
+            "operation": "SUBTRACT",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.017",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.018",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Noise Texture",
+            "type": "ShaderNodeTexNoise",
+            "operation": null,
+            "unlinkedInputs": {
+              "W": 0.0,
+              "Scale": 18.0,
+              "Detail": 2.0,
+              "Roughness": 0.44999998807907104,
+              "Lacunarity": 2.0,
+              "Offset": 0.0,
+              "Gain": 1.0,
+              "Distortion": 0.0
+            }
+          },
+          {
+            "name": "Math.019",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.020",
+            "type": "ShaderNodeMath",
+            "operation": "SUBTRACT",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.021",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.022",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.023",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.024",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Bump",
+            "type": "ShaderNodeBump",
+            "operation": null,
+            "unlinkedInputs": {
+              "Strength": 0.4000000059604645,
+              "Distance": 0.00044999999227002263,
+              "Filter Width": 0.10000000149011612,
+              "Normal": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Principled BSDF.BSDF",
+            "to": "Material Output.Surface"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Separate XYZ.Vector"
+          },
+          {
+            "from": "Separate XYZ.X",
+            "to": "Math.Value"
+          },
+          {
+            "from": "Math.Value",
+            "to": "Math.001.Value"
+          },
+          {
+            "from": "Math.001.Value",
+            "to": "Math.002.Value"
+          },
+          {
+            "from": "Math.002.Value",
+            "to": "Math.003.Value"
+          },
+          {
+            "from": "Separate XYZ.Y",
+            "to": "Math.004.Value"
+          },
+          {
+            "from": "Math.004.Value",
+            "to": "Math.005.Value"
+          },
+          {
+            "from": "Math.005.Value",
+            "to": "Math.006.Value"
+          },
+          {
+            "from": "Math.006.Value",
+            "to": "Math.007.Value"
+          },
+          {
+            "from": "Separate XYZ.X",
+            "to": "Math.008.Value"
+          },
+          {
+            "from": "Math.008.Value",
+            "to": "Math.009.Value"
+          },
+          {
+            "from": "Separate XYZ.Y",
+            "to": "Math.010.Value"
+          },
+          {
+            "from": "Math.010.Value",
+            "to": "Math.011.Value"
+          },
+          {
+            "from": "Math.009.Value",
+            "to": "Math.012.Value"
+          },
+          {
+            "from": "Math.011.Value",
+            "to": "Math.012.Value"
+          },
+          {
+            "from": "Math.012.Value",
+            "to": "Math.013.Value"
+          },
+          {
+            "from": "Math.013.Value",
+            "to": "Math.014.Value"
+          },
+          {
+            "from": "Math.003.Value",
+            "to": "Math.015.Value"
+          },
+          {
+            "from": "Math.014.Value",
+            "to": "Math.015.Value"
+          },
+          {
+            "from": "Math.013.Value",
+            "to": "Math.016.Value"
+          },
+          {
+            "from": "Math.007.Value",
+            "to": "Math.017.Value"
+          },
+          {
+            "from": "Math.016.Value",
+            "to": "Math.017.Value"
+          },
+          {
+            "from": "Math.015.Value",
+            "to": "Math.018.Value"
+          },
+          {
+            "from": "Math.017.Value",
+            "to": "Math.018.Value"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Noise Texture.Vector"
+          },
+          {
+            "from": "Noise Texture.Factor",
+            "to": "Math.019.Value"
+          },
+          {
+            "from": "Math.018.Value",
+            "to": "Math.020.Value"
+          },
+          {
+            "from": "Math.020.Value",
+            "to": "Math.021.Value"
+          },
+          {
+            "from": "Math.019.Value",
+            "to": "Math.022.Value"
+          },
+          {
+            "from": "Math.021.Value",
+            "to": "Math.022.Value"
+          },
+          {
+            "from": "Math.022.Value",
+            "to": "Math.023.Value"
+          },
+          {
+            "from": "Math.023.Value",
+            "to": "Math.024.Value"
+          },
+          {
+            "from": "Math.024.Value",
+            "to": "Principled BSDF.Roughness"
+          },
+          {
+            "from": "Math.018.Value",
+            "to": "Bump.Height"
+          },
+          {
+            "from": "Bump.Normal",
+            "to": "Principled BSDF.Normal"
+          }
+        ]
+      },
+      "outputs": {
+        "normal": {
+          "path": "assets/production/entrance-lake-v2/textures/detail/cloth-normal.png",
+          "sha256": "e5dd26e7be0056d647b40ca4a197e933f6e0ec8522c4851366bd21380a99f12c",
+          "bytes": 1068951,
+          "width": 2048,
+          "height": 2048,
+          "pngBitDepth": 8,
+          "pngColorType": 2,
+          "colorSpace": "Non-Color",
+          "bakeType": "NORMAL/TANGENT/OpenGL +X +Y +Z",
+          "stats": {
+            "bufferRGBMin": [
+              0.41568630933761597,
+              0.41568630933761597,
+              0.988235354423523
+            ],
+            "bufferRGBMax": [
+              0.5882353186607361,
+              0.5843137502670288,
+              1.0
+            ],
+            "bufferChannelStandardDeviation": [
+              0.05319441854953766,
+              0.0530102364718914,
+              0.006086607463657856
+            ],
+            "decodedVectorLengthRange": [
+              0.9952676296234131,
+              1.0048021078109741
+            ],
+            "meanDeviationDegrees": 8.310829162597656,
+            "maxDeviationDegrees": 12.018243789672852,
+            "allPositiveTangentZ": true
+          }
+        },
+        "roughness": {
+          "path": "assets/production/entrance-lake-v2/textures/detail/cloth-roughness.png",
+          "sha256": "d66940cd4f2d7e23036e84bbac090b62fe7f79aebb311c10b2d87398c878befc",
+          "bytes": 2832974,
+          "width": 2048,
+          "height": 2048,
+          "pngBitDepth": 8,
+          "pngColorType": 2,
+          "colorSpace": "Non-Color",
+          "bakeType": "EMIT from original Roughness graph",
+          "stats": {
+            "bufferRGBMin": [
+              0.803921639919281,
+              0.803921639919281,
+              0.803921639919281
+            ],
+            "bufferRGBMax": [
+              0.9254902601242065,
+              0.9254902601242065,
+              0.9254902601242065
+            ],
+            "bufferChannelStandardDeviation": [
+              0.024759305641055107,
+              0.024759305641055107,
+              0.024759305641055107
+            ],
+            "actualRoughnessRange": [
+              0.803921639919281,
+              0.9254902601242065
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "iron",
+      "physicalRepeatMetres": 2.0,
+      "targetRoughnessRange": [
+        0.34,
+        0.64
+      ],
+      "bumpDistanceMetres": 0.0003,
+      "bumpStrength": 0.5,
+      "maximumEffectiveHeightMetres": 0.00015,
+      "description": "Shallow forged grain plus weak directional tool traces; broad wear changes roughness rather than adding dents.",
+      "originalGraph": {
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "ShaderNodeBsdfPrincipled",
+            "operation": null,
+            "unlinkedInputs": {
+              "Base Color": [
+                0.3499999940395355,
+                0.3499999940395355,
+                0.3499999940395355,
+                1.0
+              ],
+              "Metallic": 0.0,
+              "IOR": 1.5,
+              "Alpha": 1.0,
+              "Thin Wall": false,
+              "Weight": 0.0,
+              "Diffuse Roughness": 0.0,
+              "Subsurface Weight": 0.0,
+              "Subsurface Radius": [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ],
+              "Subsurface Scale": 0.004999999888241291,
+              "Subsurface IOR": 1.399999976158142,
+              "Subsurface Anisotropy": 0.0,
+              "Specular IOR Level": 0.5,
+              "Specular Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Anisotropic": 0.0,
+              "Anisotropic Rotation": 0.0,
+              "Tangent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Transmission Weight": 0.0,
+              "Coat Weight": 0.0,
+              "Coat Roughness": 0.029999999329447746,
+              "Coat IOR": 1.5,
+              "Coat Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Coat Normal": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Sheen Weight": 0.0,
+              "Sheen Roughness": 0.5,
+              "Sheen Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Emission Color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Emission Strength": 0.0,
+              "Thin Film Thickness": 0.0,
+              "Thin Film IOR": 1.3300000429153442
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "ShaderNodeOutputMaterial",
+            "operation": null,
+            "unlinkedInputs": {
+              "Displacement": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Thickness": 0.0
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "ShaderNodeTexCoord",
+            "operation": null,
+            "unlinkedInputs": {}
+          },
+          {
+            "name": "Separate XYZ",
+            "type": "ShaderNodeSeparateXYZ",
+            "operation": null,
+            "unlinkedInputs": {}
+          },
+          {
+            "name": "Noise Texture",
+            "type": "ShaderNodeTexNoise",
+            "operation": null,
+            "unlinkedInputs": {
+              "W": 0.0,
+              "Scale": 220.0,
+              "Detail": 2.0,
+              "Roughness": 0.47999998927116394,
+              "Lacunarity": 2.0,
+              "Offset": 0.0,
+              "Gain": 1.0,
+              "Distortion": 0.0
+            }
+          },
+          {
+            "name": "Noise Texture.001",
+            "type": "ShaderNodeTexNoise",
+            "operation": null,
+            "unlinkedInputs": {
+              "W": 0.0,
+              "Scale": 530.0,
+              "Detail": 1.0,
+              "Roughness": 0.44999998807907104,
+              "Lacunarity": 2.0,
+              "Offset": 0.0,
+              "Gain": 1.0,
+              "Distortion": 0.0
+            }
+          },
+          {
+            "name": "Math",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.001",
+            "type": "ShaderNodeMath",
+            "operation": "COSINE",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.002",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.003",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.004",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.005",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.006",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.007",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.008",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Noise Texture.002",
+            "type": "ShaderNodeTexNoise",
+            "operation": null,
+            "unlinkedInputs": {
+              "W": 0.0,
+              "Scale": 8.0,
+              "Detail": 2.0,
+              "Roughness": 0.5,
+              "Lacunarity": 2.0,
+              "Offset": 0.0,
+              "Gain": 1.0,
+              "Distortion": 0.0
+            }
+          },
+          {
+            "name": "Math.009",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.010",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.011",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.012",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.013",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Bump",
+            "type": "ShaderNodeBump",
+            "operation": null,
+            "unlinkedInputs": {
+              "Strength": 0.5,
+              "Distance": 0.0003000000142492354,
+              "Filter Width": 0.10000000149011612,
+              "Normal": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Principled BSDF.BSDF",
+            "to": "Material Output.Surface"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Separate XYZ.Vector"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Noise Texture.Vector"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Noise Texture.001.Vector"
+          },
+          {
+            "from": "Separate XYZ.X",
+            "to": "Math.Value"
+          },
+          {
+            "from": "Math.Value",
+            "to": "Math.001.Value"
+          },
+          {
+            "from": "Math.001.Value",
+            "to": "Math.002.Value"
+          },
+          {
+            "from": "Math.002.Value",
+            "to": "Math.003.Value"
+          },
+          {
+            "from": "Noise Texture.Factor",
+            "to": "Math.004.Value"
+          },
+          {
+            "from": "Noise Texture.001.Factor",
+            "to": "Math.005.Value"
+          },
+          {
+            "from": "Math.004.Value",
+            "to": "Math.006.Value"
+          },
+          {
+            "from": "Math.005.Value",
+            "to": "Math.006.Value"
+          },
+          {
+            "from": "Math.003.Value",
+            "to": "Math.007.Value"
+          },
+          {
+            "from": "Math.006.Value",
+            "to": "Math.008.Value"
+          },
+          {
+            "from": "Math.007.Value",
+            "to": "Math.008.Value"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Noise Texture.002.Vector"
+          },
+          {
+            "from": "Noise Texture.002.Factor",
+            "to": "Math.009.Value"
+          },
+          {
+            "from": "Noise Texture.Factor",
+            "to": "Math.010.Value"
+          },
+          {
+            "from": "Math.009.Value",
+            "to": "Math.011.Value"
+          },
+          {
+            "from": "Math.010.Value",
+            "to": "Math.011.Value"
+          },
+          {
+            "from": "Math.011.Value",
+            "to": "Math.012.Value"
+          },
+          {
+            "from": "Math.012.Value",
+            "to": "Math.013.Value"
+          },
+          {
+            "from": "Math.013.Value",
+            "to": "Principled BSDF.Roughness"
+          },
+          {
+            "from": "Math.008.Value",
+            "to": "Bump.Height"
+          },
+          {
+            "from": "Bump.Normal",
+            "to": "Principled BSDF.Normal"
+          }
+        ]
+      },
+      "outputs": {
+        "normal": {
+          "path": "assets/production/entrance-lake-v2/textures/detail/iron-normal.png",
+          "sha256": "ceca6e4f4a50d25098811b13d97ff788bc1338b487698a03f50ceafa04b28697",
+          "bytes": 2738962,
+          "width": 2048,
+          "height": 2048,
+          "pngBitDepth": 8,
+          "pngColorType": 2,
+          "colorSpace": "Non-Color",
+          "bakeType": "NORMAL/TANGENT/OpenGL +X +Y +Z",
+          "stats": {
+            "bufferRGBMin": [
+              0.48235297203063965,
+              0.4901961088180542,
+              1.0
+            ],
+            "bufferRGBMax": [
+              0.5176470875740051,
+              0.5098039507865906,
+              1.0
+            ],
+            "bufferChannelStandardDeviation": [
+              0.0052730184979736805,
+              0.002754547167569399,
+              0.0
+            ],
+            "decodedVectorLengthRange": [
+              1.000015377998352,
+              1.0006917715072632
+            ],
+            "meanDeviationDegrees": 0.6267775893211365,
+            "maxDeviationDegrees": 2.1305623054504395,
+            "allPositiveTangentZ": true
+          }
+        },
+        "roughness": {
+          "path": "assets/production/entrance-lake-v2/textures/detail/iron-roughness.png",
+          "sha256": "514bc302af49f28101f843e579b0911e5e29846f17ceb0c40952577a5df12bdd",
+          "bytes": 1887261,
+          "width": 2048,
+          "height": 2048,
+          "pngBitDepth": 8,
+          "pngColorType": 2,
+          "colorSpace": "Non-Color",
+          "bakeType": "EMIT from original Roughness graph",
+          "stats": {
+            "bufferRGBMin": [
+              0.41568630933761597,
+              0.41568630933761597,
+              0.41568630933761597
+            ],
+            "bufferRGBMax": [
+              0.5568627715110779,
+              0.5568627715110779,
+              0.5568627715110779
+            ],
+            "bufferChannelStandardDeviation": [
+              0.019936474040150642,
+              0.019936474040150642,
+              0.019936474040150642
+            ],
+            "actualRoughnessRange": [
+              0.41568630933761597,
+              0.5568627715110779
+            ]
+          }
+        }
+      }
+    },
+    {
+      "key": "bronze",
+      "physicalRepeatMetres": 2.0,
+      "targetRoughnessRange": [
+        0.36,
+        0.7
+      ],
+      "bumpDistanceMetres": 0.00024,
+      "bumpStrength": 0.45,
+      "maximumEffectiveHeightMetres": 0.00010800000000000001,
+      "description": "Fine pores and low broad oxidation/worn-area roughness contrast. No green base-color layer is generated.",
+      "originalGraph": {
+        "nodes": [
+          {
+            "name": "Principled BSDF",
+            "type": "ShaderNodeBsdfPrincipled",
+            "operation": null,
+            "unlinkedInputs": {
+              "Base Color": [
+                0.3499999940395355,
+                0.3499999940395355,
+                0.3499999940395355,
+                1.0
+              ],
+              "Metallic": 0.0,
+              "IOR": 1.5,
+              "Alpha": 1.0,
+              "Thin Wall": false,
+              "Weight": 0.0,
+              "Diffuse Roughness": 0.0,
+              "Subsurface Weight": 0.0,
+              "Subsurface Radius": [
+                1.0,
+                0.20000000298023224,
+                0.10000000149011612
+              ],
+              "Subsurface Scale": 0.004999999888241291,
+              "Subsurface IOR": 1.399999976158142,
+              "Subsurface Anisotropy": 0.0,
+              "Specular IOR Level": 0.5,
+              "Specular Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Anisotropic": 0.0,
+              "Anisotropic Rotation": 0.0,
+              "Tangent": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Transmission Weight": 0.0,
+              "Coat Weight": 0.0,
+              "Coat Roughness": 0.029999999329447746,
+              "Coat IOR": 1.5,
+              "Coat Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Coat Normal": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Sheen Weight": 0.0,
+              "Sheen Roughness": 0.5,
+              "Sheen Tint": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Emission Color": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "Emission Strength": 0.0,
+              "Thin Film Thickness": 0.0,
+              "Thin Film IOR": 1.3300000429153442
+            }
+          },
+          {
+            "name": "Material Output",
+            "type": "ShaderNodeOutputMaterial",
+            "operation": null,
+            "unlinkedInputs": {
+              "Displacement": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "Thickness": 0.0
+            }
+          },
+          {
+            "name": "Texture Coordinate",
+            "type": "ShaderNodeTexCoord",
+            "operation": null,
+            "unlinkedInputs": {}
+          },
+          {
+            "name": "Separate XYZ",
+            "type": "ShaderNodeSeparateXYZ",
+            "operation": null,
+            "unlinkedInputs": {}
+          },
+          {
+            "name": "Noise Texture",
+            "type": "ShaderNodeTexNoise",
+            "operation": null,
+            "unlinkedInputs": {
+              "W": 0.0,
+              "Scale": 440.0,
+              "Detail": 2.0,
+              "Roughness": 0.5,
+              "Lacunarity": 2.0,
+              "Offset": 0.0,
+              "Gain": 1.0,
+              "Distortion": 0.0
+            }
+          },
+          {
+            "name": "Noise Texture.001",
+            "type": "ShaderNodeTexNoise",
+            "operation": null,
+            "unlinkedInputs": {
+              "W": 0.0,
+              "Scale": 780.0,
+              "Detail": 1.0,
+              "Roughness": 0.44999998807907104,
+              "Lacunarity": 2.0,
+              "Offset": 0.0,
+              "Gain": 1.0,
+              "Distortion": 0.0
+            }
+          },
+          {
+            "name": "Math",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.001",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.002",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Noise Texture.002",
+            "type": "ShaderNodeTexNoise",
+            "operation": null,
+            "unlinkedInputs": {
+              "W": 0.0,
+              "Scale": 7.0,
+              "Detail": 3.0,
+              "Roughness": 0.5,
+              "Lacunarity": 2.0,
+              "Offset": 0.0,
+              "Gain": 1.0,
+              "Distortion": 0.0
+            }
+          },
+          {
+            "name": "Noise Texture.003",
+            "type": "ShaderNodeTexNoise",
+            "operation": null,
+            "unlinkedInputs": {
+              "W": 0.0,
+              "Scale": 28.0,
+              "Detail": 2.0,
+              "Roughness": 0.44999998807907104,
+              "Lacunarity": 2.0,
+              "Offset": 0.0,
+              "Gain": 1.0,
+              "Distortion": 0.0
+            }
+          },
+          {
+            "name": "Math.003",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.004",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.005",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.006",
+            "type": "ShaderNodeMath",
+            "operation": "MULTIPLY",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Math.007",
+            "type": "ShaderNodeMath",
+            "operation": "ADD",
+            "unlinkedInputs": {
+              "Value": 0.5
+            }
+          },
+          {
+            "name": "Bump",
+            "type": "ShaderNodeBump",
+            "operation": null,
+            "unlinkedInputs": {
+              "Strength": 0.44999998807907104,
+              "Distance": 0.00023999999393709004,
+              "Filter Width": 0.10000000149011612,
+              "Normal": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Principled BSDF.BSDF",
+            "to": "Material Output.Surface"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Separate XYZ.Vector"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Noise Texture.Vector"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Noise Texture.001.Vector"
+          },
+          {
+            "from": "Noise Texture.Factor",
+            "to": "Math.Value"
+          },
+          {
+            "from": "Noise Texture.001.Factor",
+            "to": "Math.001.Value"
+          },
+          {
+            "from": "Math.Value",
+            "to": "Math.002.Value"
+          },
+          {
+            "from": "Math.001.Value",
+            "to": "Math.002.Value"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Noise Texture.002.Vector"
+          },
+          {
+            "from": "Texture Coordinate.UV",
+            "to": "Noise Texture.003.Vector"
+          },
+          {
+            "from": "Noise Texture.002.Factor",
+            "to": "Math.003.Value"
+          },
+          {
+            "from": "Noise Texture.003.Factor",
+            "to": "Math.004.Value"
+          },
+          {
+            "from": "Math.003.Value",
+            "to": "Math.005.Value"
+          },
+          {
+            "from": "Math.004.Value",
+            "to": "Math.005.Value"
+          },
+          {
+            "from": "Math.005.Value",
+            "to": "Math.006.Value"
+          },
+          {
+            "from": "Math.006.Value",
+            "to": "Math.007.Value"
+          },
+          {
+            "from": "Math.007.Value",
+            "to": "Principled BSDF.Roughness"
+          },
+          {
+            "from": "Math.002.Value",
+            "to": "Bump.Height"
+          },
+          {
+            "from": "Bump.Normal",
+            "to": "Principled BSDF.Normal"
+          }
+        ]
+      },
+      "outputs": {
+        "normal": {
+          "path": "assets/production/entrance-lake-v2/textures/detail/bronze-normal.png",
+          "sha256": "086bc9c3621825a72d0e60a5c2c9751b55c459f0f9f663b87e2e7bd884b8d125",
+          "bytes": 3749843,
+          "width": 2048,
+          "height": 2048,
+          "pngBitDepth": 8,
+          "pngColorType": 2,
+          "colorSpace": "Non-Color",
+          "bakeType": "NORMAL/TANGENT/OpenGL +X +Y +Z",
+          "stats": {
+            "bufferRGBMin": [
+              0.48235297203063965,
+              0.4862745404243469,
+              1.0
+            ],
+            "bufferRGBMax": [
+              0.5176470875740051,
+              0.5176470875740051,
+              1.0
+            ],
+            "bufferChannelStandardDeviation": [
+              0.003767592366784811,
+              0.003925837576389313,
+              0.0
+            ],
+            "decodedVectorLengthRange": [
+              1.000015377998352,
+              1.0007532835006714
+            ],
+            "meanDeviationDegrees": 0.562009334564209,
+            "maxDeviationDegrees": 2.223167657852173,
+            "allPositiveTangentZ": true
+          }
+        },
+        "roughness": {
+          "path": "assets/production/entrance-lake-v2/textures/detail/bronze-roughness.png",
+          "sha256": "a7a0064a46472b9d70f0c2be898a9f5fda9ca6f95de15cd0475eb29ed3058e2b",
+          "bytes": 911848,
+          "width": 2048,
+          "height": 2048,
+          "pngBitDepth": 8,
+          "pngColorType": 2,
+          "colorSpace": "Non-Color",
+          "bakeType": "EMIT from original Roughness graph",
+          "stats": {
+            "bufferRGBMin": [
+              0.44705885648727417,
+              0.44705885648727417,
+              0.44705885648727417
+            ],
+            "bufferRGBMax": [
+              0.6000000238418579,
+              0.6000000238418579,
+              0.6000000238418579
+            ],
+            "bufferChannelStandardDeviation": [
+              0.02466190792620182,
+              0.02466190792620182,
+              0.02466190792620182
+            ],
+            "actualRoughnessRange": [
+              0.44705885648727417,
+              0.6000000238418579
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "useInstructions": {
+    "normal": "Image Texture Non-Color -> Normal Map (Tangent, strength 1.0 initially) -> Principled Normal. OpenGL/+Y, do not invert green.",
+    "roughness": "Image Texture Non-Color RGB -> Principled Roughness; grayscale channels are identical.",
+    "repeat": "1m per UV tile for cloth, 2m for iron/bronze. On existing planar mesh UVs authored at 2m per tile, scale cloth detail UV by 2 and leave metal detail UV scale at 1. Preserve material-specific UV metric checks on swept/instanced pieces.",
+    "scope": "These are subtle baked micro normals, not displacement/large dents, albedo tint, lighting or corrosion color."
+  },
+  "limits": [
+    "No visible geometry, base color or metallic values were changed.",
+    "Target-engine material/near-view confirmation remains required; no GPU scene rendering or game integration was performed."
+  ],
+  "complete": true,
+  "editableGraphSource": "assets/production/entrance-lake-v2/textures/detail/detail-materials-source.blend"
+}

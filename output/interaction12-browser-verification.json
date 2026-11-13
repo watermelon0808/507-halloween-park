@@ -1,0 +1,53 @@
+{
+  "status": "passed",
+  "scope": "Real Chromium UI, one player; memory + first relic clue only. No direct player position/party state writes.",
+  "memory": {
+    "sampleCount": 71,
+    "minWidth": 4,
+    "initialWidth": 95,
+    "finalWidth": 95,
+    "faceSwitch": {
+      "ms": 73.5,
+      "width": 8,
+      "center": [
+        168,
+        196,
+        221
+      ]
+    },
+    "status": "已配对 0/6　尝试 1 次",
+    "closedWithEsc": true,
+    "pageErrors": []
+  },
+  "relic": {
+    "gestureKind": "contact",
+    "windupSeconds": 0.2799999713897705,
+    "preEffectSnapshots": 6,
+    "allPreEffectUncollected": true,
+    "firstCollectedSnapshotTime": 1794426068.588,
+    "effectAt": 1794426068.5839999,
+    "collector": "8c5bc649-024f-4a0f-b0fb-ae86c8f7f606",
+    "pickupPosition": {
+      "x": 530,
+      "y": -94.03319999980987,
+      "z": -25.289999999999697
+    },
+    "firstResultDelaySeconds": 0.004000186920166016,
+    "finalObjective": "下到淹水密室，找齐三块石片。已找到 1/3。",
+    "pageErrors": [],
+    "visualReview": "Contact image retains large clue; pickup image shows small clue at torso/backpack; final image no clue. Existing actor gesture precedes authoritative collection."
+  },
+  "screenshots": [
+    "output/playwright/interaction12-memory-face.png",
+    "output/playwright/interaction12-memory-two-cards.png",
+    "output/playwright/interaction12-relic-clue-before.png",
+    "output/playwright/interaction12-relic-windup.png",
+    "output/playwright/interaction12-relic-contact.png",
+    "output/playwright/interaction12-relic-pickup.png",
+    "output/playwright/interaction12-relic-collected.png"
+  ],
+  "rawEvidence": [
+    "output/interaction12-memory-browser.json",
+    "output/interaction12-relic-pickup-browser.json"
+  ]
+}

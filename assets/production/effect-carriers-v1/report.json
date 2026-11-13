@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "status": "export-verified-not-yet-runtime-integrated",
+  "source": "assets\\production\\effect-carriers-v1\\editable.blend",
+  "runtime": "assets\\park\\effect-carriers.glb",
+  "glbBytes": 42260,
+  "glbSha256": "90407e6b10dc6184d189079f85cdd239c5223b1442a52dd76c62cd5284184480",
+  "sourceSha256": "7bfb5ae4809685bc07b1bdebd135f509a91d908423764be25e3decdd0c3bcfba",
+  "nodes": [
+    {
+      "type": "fire",
+      "axis": "+Z",
+      "minDepth": 0,
+      "maxDepth": 1,
+      "angularSegments": 16,
+      "depthSegments": 16,
+      "openEnds": true,
+      "uv": {
+        "x": "circumference 0..1 with loop seam",
+        "y": "axial depth 0..1"
+      },
+      "rootRadius": 0.03,
+      "tipRadius": 1,
+      "radialPerturbationFraction": 0.038,
+      "purpose": "Engine shader carrier; not a PBR representation of fire or water",
+      "node": "EFFECT_FIRE_VOLUME",
+      "sourceVertices": 272,
+      "quads": 256,
+      "triangles": 512,
+      "identityTransform": true
+    },
+    {
+      "type": "water",
+      "axis": "+Z",
+      "minDepth": 0,
+      "maxDepth": 1,
+      "angularSegments": 16,
+      "depthSegments": 24,
+      "openEnds": true,
+      "uv": {
+        "x": "circumference 0..1 with loop seam",
+        "y": "axial depth 0..1"
+      },
+      "rootRadius": 0.68,
+      "tipRadius": 1,
+      "radialPerturbationFraction": 0.038,
+      "purpose": "Engine shader carrier; not a PBR representation of fire or water",
+      "node": "EFFECT_WATER_VOLUME",
+      "sourceVertices": 400,
+      "quads": 384,
+      "triangles": 768,
+      "identityTransform": true
+    },
+    {
+      "type": "fog-ribbon",
+      "plane": "local XY",
+      "width": 2,
+      "height": 1,
+      "curvatureDepth": 0.08,
+      "grid": [
+        16,
+        8
+      ],
+      "purpose": "Optional future shader ribbon; not integrated into festival mist",
+      "node": "FOG_RIBBON",
+      "sourceVertices": 153,
+      "quads": 128,
+      "triangles": 256,
+      "identityTransform": true
+    }
+  ],
+  "authoring": "Original locally authored Blender mesh surfaces, outward smooth normals and explicit per-loop UV. No texture images or external downloads. Neutral preview material is replaced by the engine effect shader.",
+  "preview": [
+    "fire-side.png",
+    "water-side.png"
+  ],
+  "fogStatus": "Authored optional carrier only; festival integration is not claimed"
+}

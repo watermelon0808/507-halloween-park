@@ -1,0 +1,59 @@
+{
+  "version": "0.15.1",
+  "checkedAt": "2026-11-12T11:58:46.355Z",
+  "method": "Pinned Playwright CLI; real keyboard and mouse input. Debug DOM and WebSocket frames are read only; no player state or messages were injected.",
+  "passed": true,
+  "checks": [
+    {
+      "name": "jump has airborne arc and returns to ground",
+      "passed": true
+    },
+    {
+      "name": "jump continues horizontal travel through windup, air and landing",
+      "passed": true
+    },
+    {
+      "name": "takeoff permits horizontal travel during the authored lift",
+      "passed": true
+    },
+    {
+      "name": "ascend combines horizontal and vertical movement",
+      "passed": true
+    },
+    {
+      "name": "descend combines horizontal and vertical movement",
+      "passed": true
+    },
+    {
+      "name": "descent permits safe position adjustment and preserves the new landing site",
+      "passed": true
+    },
+    {
+      "name": "opening the map does not freeze automatic takeoff",
+      "passed": true
+    },
+    {
+      "name": "opening the map does not freeze automatic landing",
+      "passed": true
+    },
+    {
+      "name": "normal mouse input synchronizes changed aim before and after release",
+      "passed": true
+    },
+    {
+      "name": "normal cast test receives no server errors",
+      "passed": true
+    }
+  ],
+  "jumpPeak": 1.1146,
+  "aimUpdates": 16,
+  "evidence": [
+    "output/motion151-jump-browser.txt",
+    "output/motion151-flight-browser.txt",
+    "output/motion151-modal-flight-browser.txt",
+    "output/motion151-aim-browser.txt"
+  ],
+  "limits": [
+    "Browser control checks ran on one computer. Actual 20-device performance and multiple mainland ISPs remain untested."
+  ]
+}

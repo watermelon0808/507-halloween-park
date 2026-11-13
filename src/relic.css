@@ -1,0 +1,81 @@
+body.relic-active #park-objective,
+body.relic-active #waypoint-status { display: none; }
+#relic-hud {
+  position: fixed;
+  top: 114px;
+  left: 24px;
+  width: 280px;
+  padding: 14px 17px;
+  color: #f6ecd7;
+  background: #123536ec;
+  border: 1px solid #adc1a366;
+  border-radius: 9px;
+  z-index: 7;
+  max-height: calc(100dvh - 300px);
+  overflow: auto;
+}
+#relic-hud h2 { font-size: 19px; margin: 9px 0; }
+#relic-hud p { font-size: 11px; line-height: 1.65; margin: 7px 0; }
+.relic-hud-heading, .relic-health-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.relic-hud-heading { font-size: 10px; color: #d8d3b6; }
+.relic-health-row { font-size: 11px; margin: 9px 0; }
+.relic-health-row span { flex: none; }
+#relic-hud progress { width: 100%; height: 6px; accent-color: #93cfb0; }
+#relic-hud ul { margin: 5px 0 10px; padding: 0; list-style: none; font-size: 10px; line-height: 1.9; color: #d9e4d4; }
+#relic-hud .relic-clues { color: #edce91; }
+#relic-danger { color: #f5bd8d; }
+.relic-muted { color: #b3c9c1; font-size: 12px; line-height: 1.65; }
+.relic-hud-actions, .relic-lobby-actions { display: flex; gap: 8px; margin-top: 10px; }
+#relic-hud button { margin: 0; padding: 7px 8px; font-size: 10px; }
+#relic-prompt {
+  position: fixed;
+  bottom: 83px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  color: #fae8c6;
+  background: #123839ed;
+  border: 1px solid #e2b879;
+  border-radius: 7px;
+  font-size: 13px;
+  pointer-events: none;
+  z-index: 8;
+}
+#relic-lobby, #relic-info-dialog {
+  width: min(620px, 94vw);
+  max-height: 90dvh;
+  padding: 24px;
+  border: 1px solid #b5bd99;
+  border-radius: 10px;
+  color: #f5ecd7;
+  background: #163738;
+}
+.relic-dialog-heading { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.relic-dialog-heading h2 { margin: 0; font-size: 23px; }
+#relic-lobby button, #relic-info-dialog button { margin: 0; font-size: 12px; }
+#relic-lobby h3, #relic-info-dialog h3 { font-size: 16px; font-weight: 600; }
+#relic-lobby-status { min-height: 22px; color: #f0cf91; }
+#relic-create, #relic-start { background: #edbc83; color: #173c37; font-weight: 600; }
+#relic-own-party { border-block: 1px solid #9fb69a55; padding: 8px 0 17px; margin: 16px 0; }
+#relic-lobby-members { list-style: none; padding: 0; font-size: 13px; line-height: 1.9; }
+.relic-party-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; padding: 13px 0; border-bottom: 1px solid #8ea99744; }
+.relic-party-row p { margin: 0; font-size: 13px; }
+.relic-party-row button { flex: none; }
+#relic-info-dialog { width: min(820px, 94vw); }
+.relic-info-layout { display: grid; grid-template-columns: minmax(230px, 0.9fr) 1fr; gap: 24px; margin-top: 17px; }
+.relic-info-layout canvas { width: 100%; height: auto; border: 1px solid #769b8c66; border-radius: 6px; }
+.relic-info-layout p { font-size: 12px; line-height: 1.8; }
+body.relic-active #giant-button,
+body.relic-active #giant-status,
+body.relic-active .ability-track,
+body.relic-active .travel-buttons,
+body.relic-active #collection-open { display: none; }
+body.relic-active #ability-hud { width: 265px; }
+@media (max-width: 700px) {
+  #relic-hud { left: 12px; top: 130px; width: 245px; padding: 12px; }
+  #relic-info-dialog, #relic-lobby { padding: 16px; }
+  .relic-info-layout { grid-template-columns: 1fr; }
+  .relic-info-layout canvas { width: min(250px, 100%); margin: auto; }
+  .relic-dialog-heading h2 { font-size: 20px; }
+  #relic-prompt { max-width: 88vw; bottom: 55px; text-align: center; }
+}

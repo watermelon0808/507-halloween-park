@@ -1,0 +1,32 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { WebSocket } from 'ws';
+import { createParkServer } from '../server.mjs';
+import { ZONE_NPCS } from '../src/world-zone-rules.js';
+
+test('zone acceptance permits only core/signature and takes its day profile and random seed from authority rather than the client', async t => {
+  let now = Date.parse('2026-11-12T21:00:00+08:00');
+  const app = await createParkServer({ port: 0, host: '127.0.0.1', now: () => now }); t.after(() => app.close());
+  const ws = new WebSocket(app.url.replace('http:', 'ws:') + '/ws?room=VARIANT&name=Student'), queue = [], waits = [];
+  ws.on('message', raw => { const m = JSON.parse(raw), i = waits.findIndex(w => w.test(m)); if (i < 0) queue.push(m); else { const [w] = waits.splice(i, 1); clearTimeout(w.timer); w.resolve(m); } });
+  const next = test => { const i = queue.findIndex(test); if (i >= 0) return Promise.resolve(queue.splice(i, 1)[0]); return new Promise((resolve, reject) => { const w = { test, resolve, timer: setTimeout(() => { waits.splice(waits.indexOf(w), 1); reject(Error('Variant authority response timeout')); }, 2000) }; waits.push(w); }); };
+  const send = data => ws.send(JSON.stringify(data));
+  const advance = async time => { now = time * 1000 + .001; send({ type: 'ping' }); await next(m => m.type === 'pong' && m.time === now / 1000); };
+  const welcome = await next(m => m.type === 'welcome'), room = app.rooms.get('VARIANT'), player = room.players.get(welcome.id);
+  Object.assign(player, ZONE_NPCS.find(npc => npc.zoneId === 'academy').position);
+  send({ type: 'zone', action: 'start', zoneId: 'academy', variant: 'signature', profile: 'client-controlled', dayMode: 'day', seed: -1, targets: ['free-win'], requestId: 1 });
+  const action = (await next(m => m.type === 'action' && m.action?.requestId === 1)).action;
+  assert.equal(player.zoneProgress.mission, null); await advance(action.endAt);
+  const signature = player.zoneProgress.mission;
+  assert.equal(signature.variant, 'signature'); assert.equal(signature.profile, 'night');
+  assert.ok(Number.isSafeInteger(signature.seed) && signature.seed >= 0 && signature.seed <= 0xffffffff);
+  assert.equal(signature.targets, undefined); assert.deepEqual(signature.completed, []);
+  send({ type: 'zone', action: 'start', zoneId: 'academy', variant: 'admin-win', requestId: 2 });
+  const invalid = (await next(m => m.type === 'action' && m.action?.requestId === 2)).action; await advance(invalid.endAt);
+  const rejected = await next(m => m.type === 'error' && m.requestId === 2); assert.equal(rejected.code, 'BAD_ZONE_VARIANT'); assert.equal(player.zoneProgress.mission, signature);
+  send({ type: 'setTime', mode: 'day' }); await next(m => m.type === 'state' && m.dayMode === 'day');
+  send({ type: 'zone', action: 'start', zoneId: 'academy', dayMode: 'night', seed: -1, requestId: 3 });
+  const core = (await next(m => m.type === 'action' && m.action?.requestId === 3)).action; await advance(core.endAt);
+  assert.equal(player.zoneProgress.mission.variant, 'core'); assert.equal(player.zoneProgress.mission.profile, 'day');
+  assert.deepEqual(player.zoneProgress.completed, [], 'accepting a variant cannot award any of the original stamps');
+});

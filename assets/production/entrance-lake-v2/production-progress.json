@@ -1,0 +1,64 @@
+{
+  "clientDate": "2026-11-13",
+  "task": "Build actual detailed Blender entrance-to-lake scene matching approved A concept, show real day/night before game integration. Seven other retained directions are later work.",
+  "artDirectionApproved": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "assetApproved": false,
+  "runtimeIntegrated": false,
+  "gameVersionRetained": "0.17.0",
+  "sceneBuilder": "tools/build-entrance-v2-scene.py",
+  "materialLibrary": "tools/entrance_v2_common.py",
+  "source": "assets/production/entrance-lake-v2/entrance-lake-v2.blend",
+  "phase": "Actual Blender day/night style-review delivery ready; all offline checks complete; asset approval and integration held.",
+  "renderedIterations": {
+    "1": "reviews/iteration-01/",
+    "2": "reviews/iteration-02/",
+    "3": "reviews/iteration-03/",
+    "4": "reviews/iteration-04/",
+    "5": "reviews/iteration-05/",
+    "6": "reviews/iteration-06-camera-correction/"
+  },
+  "iteration2Findings": [
+    "Still too bare and close flowers look like polygon paper.",
+    "New plant groups fall outside R2 raised camera; return hero Y=-16.5.",
+    "Near-lake ghost cones are too prominent; changed to distant hooded silhouettes.",
+    "Ticket clerk hidden by deep narrow hatch; widened actual hatch to 2.2m and moved clerk forward."
+  ],
+  "readyPacks": [
+    "packs/architecture.blend",
+    "packs/landscape.blend",
+    "packs/rides.blend",
+    "packs/botanicals.blend"
+  ],
+  "materials": {
+    "albedoBakes": "textures/baked/ (9 2048 maps, genuine Blender EMIT CPU bake)",
+    "detailBakes": "textures/detail/ (cloth/iron/bronze normals and roughness, genuine Blender CPU bake)",
+    "references": "textures/sources.json; textures/sky-source.json; third-party/sources.json",
+    "privateGLBProof": "packs/private-qa/rides-baked-export-qa.json",
+    "knownBoundary": "Core colors now direct baked PBR images; actual browser lighting and full new source geometry are not integrated or approved."
+  },
+  "reviewPage": "review.html: eight complete fixed day/night pairs, desktop/mobile verified",
+  "remaining": [
+    "User review of actual V2 images and desired visual refinements.",
+    "Future full-scene PBR/GLB export, collision, ride/animation integration and measured device performance after review.",
+    "Seven regional V2 scenes remain subsequent production, each in its approved direction."
+  ],
+  "metadataService": "Official local service stopped after final audits; no startup item.",
+  "publicGame": "Keep 8787 and Cloudflare unchanged.",
+  "currentCorrections": [
+    "Additional connected gate filigree, sewn banners and ticket gable carvings.",
+    "420 curled geometry leaves, upward lake/basin/land/promenade normals.",
+    "Closed flat 4mm cabin glass, actual seated pose, unobstructed front/third-person camera.",
+    "64 closed load-bearing stone sidewalk slabs plus four slope transitions close the 2m soil strip between shops and main road."
+  ],
+  "delivery": "output/entrance-v2-delivery.json",
+  "sourceSha256": "132cfd86ac14da9ad72ae82fef736559e902b372390d8aef877a0144b72cd851"
+}

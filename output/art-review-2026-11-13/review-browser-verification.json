@@ -1,0 +1,2765 @@
+{
+  "passed": true,
+  "complete": true,
+  "status": "complete",
+  "localUrl": "http://127.0.0.1:8803/",
+  "session": "art13-review",
+  "proposalsLoaded": 8,
+  "existingPreviewsLoaded": 16,
+  "placeholders": 0,
+  "checks": [
+    {
+      "name": "Eight zone cards render",
+      "passed": true,
+      "evidence": [
+        "entrance",
+        "sky",
+        "ocean",
+        "underground",
+        "forest",
+        "academy",
+        "ancient",
+        "anime"
+      ]
+    },
+    {
+      "name": "Proposal disclosure distinguishes concept/model/game",
+      "passed": true,
+      "evidence": "尚未批准。新提案是美术概念，不是已完成模型、Blender 渲染或游戏截图。每张上方为白天，下方为万圣夜。"
+    },
+    {
+      "name": "Missing proposal cards have disabled readable placeholders",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "forest",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+          "loaded": false,
+          "width": 0,
+          "height": 0,
+          "disabled": true,
+          "placeholder": true
+        },
+        {
+          "id": "academy",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/proposals/F-academy-day-night.png",
+          "loaded": false,
+          "width": 0,
+          "height": 0,
+          "disabled": true,
+          "placeholder": true
+        },
+        {
+          "id": "ancient",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/proposals/G-ancient-day-night.png",
+          "loaded": false,
+          "width": 0,
+          "height": 0,
+          "disabled": true,
+          "placeholder": true
+        },
+        {
+          "id": "anime",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/proposals/H-anime-day-night.png",
+          "loaded": false,
+          "width": 0,
+          "height": 0,
+          "disabled": true,
+          "placeholder": true
+        }
+      ]
+    },
+    {
+      "name": "Desktop has two columns without horizontal overflow",
+      "passed": true,
+      "evidence": {
+        "innerWidth": 1440,
+        "scrollWidth": 1440,
+        "columns": "656px 656px",
+        "cards": [
+          {
+            "x": 48,
+            "width": 656
+          },
+          {
+            "x": 736,
+            "width": 656
+          }
+        ]
+      }
+    },
+    {
+      "name": "Click opens loaded concept with separate disclosure",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "A 主入口至湖畔",
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+        "position": "1 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "hidden": false
+        },
+        "timesHidden": true,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": false,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Native zoom enables scrollable detail",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "A 主入口至湖畔",
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+        "position": "1 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "hidden": false
+        },
+        "timesHidden": true,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": true,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Arrow while zoomed does not change zone",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "A 主入口至湖畔",
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+        "position": "1 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "hidden": false
+        },
+        "timesHidden": true,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": true,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Right arrow advances zone",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "B 坠月天域",
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+        "position": "2 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/delivery/proposals/B-sky-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "hidden": false
+        },
+        "timesHidden": true,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": false,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Previous-zone button returns to A",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "A 主入口至湖畔",
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+        "position": "1 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "hidden": false
+        },
+        "timesHidden": true,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": false,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Missing full image has readable placeholder and zoom disabled",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "E 噬影密林",
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+        "position": "5 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+          "loaded": false,
+          "width": 0,
+          "height": 0,
+          "hidden": true
+        },
+        "timesHidden": true,
+        "placeholder": true,
+        "zoomDisabled": true,
+        "zoomed": false,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Escape closes viewer",
+      "passed": true
+    },
+    {
+      "name": "Zone filter selects only chosen zone",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "ocean",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/delivery/proposals/C-ocean-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        }
+      ]
+    },
+    {
+      "name": "Filtered viewer cannot navigate hidden zones",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "C 沉冠海国",
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+        "position": "1 / 1",
+        "image": {
+          "src": "http://127.0.0.1:8803/delivery/proposals/C-ocean-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "hidden": false
+        },
+        "timesHidden": true,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": false,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": true,
+        "nextDisabled": true
+      }
+    },
+    {
+      "name": "Keyboard tabs switch to existing Blender mode",
+      "passed": true
+    },
+    {
+      "name": "Existing preview disclosure distinguishes new effect and runtime",
+      "passed": true,
+      "evidence": "既有离线预览。以下为 11 月 12 日已有 Blender 图，不等于本轮新效果，也不代表当前实机截图。"
+    },
+    {
+      "name": "All 16 current day/night images load",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "entrance",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/current/entrance-day.png",
+          "loaded": true,
+          "width": 1920,
+          "height": 1080,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "entrance",
+          "time": "night",
+          "src": "http://127.0.0.1:8803/current/entrance-night.png",
+          "loaded": true,
+          "width": 1920,
+          "height": 1080,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "sky",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/current/sky-day.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "sky",
+          "time": "night",
+          "src": "http://127.0.0.1:8803/current/sky-night.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ocean",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/current/ocean-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ocean",
+          "time": "night",
+          "src": "http://127.0.0.1:8803/current/ocean-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "underground",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/current/underground-day.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "underground",
+          "time": "night",
+          "src": "http://127.0.0.1:8803/current/underground-night.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "forest",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/current/forest-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "forest",
+          "time": "night",
+          "src": "http://127.0.0.1:8803/current/forest-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "academy",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/current/academy-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "academy",
+          "time": "night",
+          "src": "http://127.0.0.1:8803/current/academy-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ancient",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/current/ancient-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ancient",
+          "time": "night",
+          "src": "http://127.0.0.1:8803/current/ancient-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "anime",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/current/anime-day.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "anime",
+          "time": "night",
+          "src": "http://127.0.0.1:8803/current/anime-night.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        }
+      ]
+    },
+    {
+      "name": "Current night card opens night image",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "C 沉冠海国",
+        "label": "既有 Blender 离线预览 · 不等于本轮新效果或当前实机截图",
+        "position": "3 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/current/ocean-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "hidden": false
+        },
+        "timesHidden": false,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": false,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Viewer switches current image to day",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "C 沉冠海国",
+        "label": "既有 Blender 离线预览 · 不等于本轮新效果或当前实机截图",
+        "position": "3 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/current/ocean-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "hidden": false
+        },
+        "timesHidden": false,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": false,
+        "scrollWidth": 1406,
+        "clientWidth": 1406,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Mobile is single-column with controls inside viewport",
+      "passed": true,
+      "evidence": {
+        "innerWidth": 390,
+        "scrollWidth": 390,
+        "columns": "362px",
+        "controls": [
+          {
+            "x": 14,
+            "right": 376,
+            "width": 362
+          },
+          {
+            "x": 78,
+            "right": 232,
+            "width": 154
+          }
+        ],
+        "cardWidth": 362
+      }
+    },
+    {
+      "name": "Mobile viewer fits viewport",
+      "passed": true,
+      "evidence": {
+        "x": 0,
+        "y": 0,
+        "width": 390,
+        "height": 844
+      }
+    },
+    {
+      "name": "Mobile detail remains same region while panning",
+      "passed": true,
+      "evidence": {
+        "open": true,
+        "title": "A 主入口至湖畔",
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+        "position": "1 / 8",
+        "image": {
+          "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "hidden": false
+        },
+        "timesHidden": true,
+        "placeholder": false,
+        "zoomDisabled": false,
+        "zoomed": true,
+        "scrollWidth": 1254,
+        "clientWidth": 390,
+        "previousDisabled": false,
+        "nextDisabled": false
+      }
+    },
+    {
+      "name": "Mobile missing zone remains explicit",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "forest",
+          "time": "day",
+          "src": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+          "loaded": false,
+          "width": 0,
+          "height": 0,
+          "disabled": true,
+          "placeholder": true
+        }
+      ]
+    },
+    {
+      "name": "Missing delivery thumbnail falls back once to source proposal",
+      "passed": true
+    },
+    {
+      "name": "Missing delivery full image also falls back to source proposal",
+      "passed": true
+    },
+    {
+      "name": "Fresh normal load restores preferred delivery path",
+      "passed": true
+    },
+    {
+      "name": "Eight concept images load from delivery copies",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "entrance",
+          "time": "day",
+          "src": "delivery/proposals/A-entrance-lake-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "sky",
+          "time": "day",
+          "src": "delivery/proposals/B-sky-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ocean",
+          "time": "day",
+          "src": "delivery/proposals/C-ocean-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "underground",
+          "time": "day",
+          "src": "delivery/proposals/D-underground-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "forest",
+          "time": "day",
+          "src": "delivery/proposals/E-forest-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "academy",
+          "time": "day",
+          "src": "delivery/proposals/F-academy-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ancient",
+          "time": "day",
+          "src": "delivery/proposals/G-ancient-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "anime",
+          "time": "day",
+          "src": "delivery/proposals/H-anime-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        }
+      ]
+    },
+    {
+      "name": "Final H viewer follows delivery path and concept disclosure",
+      "passed": true,
+      "evidence": {
+        "src": "delivery/proposals/H-anime-day-night.png",
+        "loaded": true,
+        "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图"
+      }
+    },
+    {
+      "name": "Sixteen existing day/night images load only from current path",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "entrance",
+          "time": "day",
+          "src": "current/entrance-day.png",
+          "loaded": true,
+          "width": 1920,
+          "height": 1080,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "entrance",
+          "time": "night",
+          "src": "current/entrance-night.png",
+          "loaded": true,
+          "width": 1920,
+          "height": 1080,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "sky",
+          "time": "day",
+          "src": "current/sky-day.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "sky",
+          "time": "night",
+          "src": "current/sky-night.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ocean",
+          "time": "day",
+          "src": "current/ocean-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ocean",
+          "time": "night",
+          "src": "current/ocean-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "underground",
+          "time": "day",
+          "src": "current/underground-day.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "underground",
+          "time": "night",
+          "src": "current/underground-night.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "forest",
+          "time": "day",
+          "src": "current/forest-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "forest",
+          "time": "night",
+          "src": "current/forest-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "academy",
+          "time": "day",
+          "src": "current/academy-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "academy",
+          "time": "night",
+          "src": "current/academy-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ancient",
+          "time": "day",
+          "src": "current/ancient-day.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "ancient",
+          "time": "night",
+          "src": "current/ancient-night.png",
+          "loaded": true,
+          "width": 1280,
+          "height": 800,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "anime",
+          "time": "day",
+          "src": "current/anime-day.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        },
+        {
+          "id": "anime",
+          "time": "night",
+          "src": "current/anime-night.png",
+          "loaded": true,
+          "width": 1440,
+          "height": 900,
+          "disabled": false,
+          "placeholder": false
+        }
+      ]
+    },
+    {
+      "name": "Existing H night viewer retains offline-preview disclosure",
+      "passed": true,
+      "evidence": {
+        "src": "current/anime-night.png",
+        "loaded": true,
+        "label": "既有 Blender 离线预览 · 不等于本轮新效果或当前实机截图"
+      }
+    },
+    {
+      "name": "Final mobile H loads without placeholder",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "anime",
+          "time": "day",
+          "src": "delivery/proposals/H-anime-day-night.png",
+          "loaded": true,
+          "width": 1254,
+          "height": 1254,
+          "disabled": false,
+          "placeholder": false
+        }
+      ]
+    }
+  ],
+  "console": [],
+  "pageErrors": [],
+  "httpFailures": [],
+  "initialPartialReview": {
+    "status": "complete",
+    "passed": true,
+    "complete": true,
+    "checks": [
+      {
+        "name": "Eight zone cards render",
+        "passed": true,
+        "evidence": [
+          "entrance",
+          "sky",
+          "ocean",
+          "underground",
+          "forest",
+          "academy",
+          "ancient",
+          "anime"
+        ]
+      },
+      {
+        "name": "Proposal disclosure distinguishes concept/model/game",
+        "passed": true,
+        "evidence": "尚未批准。新提案是美术概念，不是已完成模型、Blender 渲染或游戏截图。每张上方为白天，下方为万圣夜。"
+      },
+      {
+        "name": "Missing proposal cards have disabled readable placeholders",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "forest",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+            "loaded": false,
+            "width": 0,
+            "height": 0,
+            "disabled": true,
+            "placeholder": true
+          },
+          {
+            "id": "academy",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/proposals/F-academy-day-night.png",
+            "loaded": false,
+            "width": 0,
+            "height": 0,
+            "disabled": true,
+            "placeholder": true
+          },
+          {
+            "id": "ancient",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/proposals/G-ancient-day-night.png",
+            "loaded": false,
+            "width": 0,
+            "height": 0,
+            "disabled": true,
+            "placeholder": true
+          },
+          {
+            "id": "anime",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/proposals/H-anime-day-night.png",
+            "loaded": false,
+            "width": 0,
+            "height": 0,
+            "disabled": true,
+            "placeholder": true
+          }
+        ]
+      },
+      {
+        "name": "Desktop has two columns without horizontal overflow",
+        "passed": true,
+        "evidence": {
+          "innerWidth": 1440,
+          "scrollWidth": 1440,
+          "columns": "656px 656px",
+          "cards": [
+            {
+              "x": 48,
+              "width": 656
+            },
+            {
+              "x": 736,
+              "width": 656
+            }
+          ]
+        }
+      },
+      {
+        "name": "Click opens loaded concept with separate disclosure",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "A 主入口至湖畔",
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+          "position": "1 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "hidden": false
+          },
+          "timesHidden": true,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": false,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Native zoom enables scrollable detail",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "A 主入口至湖畔",
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+          "position": "1 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "hidden": false
+          },
+          "timesHidden": true,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": true,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Arrow while zoomed does not change zone",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "A 主入口至湖畔",
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+          "position": "1 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "hidden": false
+          },
+          "timesHidden": true,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": true,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Right arrow advances zone",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "B 坠月天域",
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+          "position": "2 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/delivery/proposals/B-sky-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "hidden": false
+          },
+          "timesHidden": true,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": false,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Previous-zone button returns to A",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "A 主入口至湖畔",
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+          "position": "1 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "hidden": false
+          },
+          "timesHidden": true,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": false,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Missing full image has readable placeholder and zoom disabled",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "E 噬影密林",
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+          "position": "5 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+            "loaded": false,
+            "width": 0,
+            "height": 0,
+            "hidden": true
+          },
+          "timesHidden": true,
+          "placeholder": true,
+          "zoomDisabled": true,
+          "zoomed": false,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Escape closes viewer",
+        "passed": true
+      },
+      {
+        "name": "Zone filter selects only chosen zone",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "ocean",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/delivery/proposals/C-ocean-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "name": "Filtered viewer cannot navigate hidden zones",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "C 沉冠海国",
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+          "position": "1 / 1",
+          "image": {
+            "src": "http://127.0.0.1:8803/delivery/proposals/C-ocean-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "hidden": false
+          },
+          "timesHidden": true,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": false,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": true,
+          "nextDisabled": true
+        }
+      },
+      {
+        "name": "Keyboard tabs switch to existing Blender mode",
+        "passed": true
+      },
+      {
+        "name": "Existing preview disclosure distinguishes new effect and runtime",
+        "passed": true,
+        "evidence": "既有离线预览。以下为 11 月 12 日已有 Blender 图，不等于本轮新效果，也不代表当前实机截图。"
+      },
+      {
+        "name": "All 16 current day/night images load",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "entrance",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/current/entrance-day.png",
+            "loaded": true,
+            "width": 1920,
+            "height": 1080,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "entrance",
+            "time": "night",
+            "src": "http://127.0.0.1:8803/current/entrance-night.png",
+            "loaded": true,
+            "width": 1920,
+            "height": 1080,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "sky",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/current/sky-day.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "sky",
+            "time": "night",
+            "src": "http://127.0.0.1:8803/current/sky-night.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ocean",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/current/ocean-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ocean",
+            "time": "night",
+            "src": "http://127.0.0.1:8803/current/ocean-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "underground",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/current/underground-day.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "underground",
+            "time": "night",
+            "src": "http://127.0.0.1:8803/current/underground-night.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "forest",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/current/forest-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "forest",
+            "time": "night",
+            "src": "http://127.0.0.1:8803/current/forest-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "academy",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/current/academy-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "academy",
+            "time": "night",
+            "src": "http://127.0.0.1:8803/current/academy-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ancient",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/current/ancient-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ancient",
+            "time": "night",
+            "src": "http://127.0.0.1:8803/current/ancient-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "anime",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/current/anime-day.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "anime",
+            "time": "night",
+            "src": "http://127.0.0.1:8803/current/anime-night.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "name": "Current night card opens night image",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "C 沉冠海国",
+          "label": "既有 Blender 离线预览 · 不等于本轮新效果或当前实机截图",
+          "position": "3 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/current/ocean-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "hidden": false
+          },
+          "timesHidden": false,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": false,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Viewer switches current image to day",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "C 沉冠海国",
+          "label": "既有 Blender 离线预览 · 不等于本轮新效果或当前实机截图",
+          "position": "3 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/current/ocean-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "hidden": false
+          },
+          "timesHidden": false,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": false,
+          "scrollWidth": 1406,
+          "clientWidth": 1406,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Mobile is single-column with controls inside viewport",
+        "passed": true,
+        "evidence": {
+          "innerWidth": 390,
+          "scrollWidth": 390,
+          "columns": "362px",
+          "controls": [
+            {
+              "x": 14,
+              "right": 376,
+              "width": 362
+            },
+            {
+              "x": 78,
+              "right": 232,
+              "width": 154
+            }
+          ],
+          "cardWidth": 362
+        }
+      },
+      {
+        "name": "Mobile viewer fits viewport",
+        "passed": true,
+        "evidence": {
+          "x": 0,
+          "y": 0,
+          "width": 390,
+          "height": 844
+        }
+      },
+      {
+        "name": "Mobile detail remains same region while panning",
+        "passed": true,
+        "evidence": {
+          "open": true,
+          "title": "A 主入口至湖畔",
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+          "position": "1 / 8",
+          "image": {
+            "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "hidden": false
+          },
+          "timesHidden": true,
+          "placeholder": false,
+          "zoomDisabled": false,
+          "zoomed": true,
+          "scrollWidth": 1254,
+          "clientWidth": 390,
+          "previousDisabled": false,
+          "nextDisabled": false
+        }
+      },
+      {
+        "name": "Mobile missing zone remains explicit",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "forest",
+            "time": "day",
+            "src": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+            "loaded": false,
+            "width": 0,
+            "height": 0,
+            "disabled": true,
+            "placeholder": true
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "console": [
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/delivery/proposals/F-academy-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/proposals/F-academy-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/delivery/proposals/G-ancient-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/delivery/proposals/H-anime-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/proposals/G-ancient-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/proposals/H-anime-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/delivery/proposals/F-academy-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/proposals/F-academy-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      },
+      {
+        "type": "error",
+        "text": "Failed to load resource: the server responded with a status of 404 (File not found)",
+        "location": {
+          "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+          "line": 0,
+          "column": 0,
+          "lineNumber": 0,
+          "columnNumber": 0
+        }
+      }
+    ],
+    "httpFailures": [
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/F-academy-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/F-academy-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/G-ancient-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/H-anime-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/G-ancient-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/H-anime-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/F-academy-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/F-academy-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png"
+      }
+    ],
+    "limits": [
+      "Initial review can pass interactions while missing proposals remain incomplete.",
+      "Only localhost review page; public game and Cloudflare were untouched.",
+      "PNG metadata is handled separately by the assigned agent."
+    ],
+    "proposals": [
+      {
+        "id": "entrance",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "sky",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/delivery/proposals/B-sky-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ocean",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/delivery/proposals/C-ocean-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "underground",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/delivery/proposals/D-underground-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "forest",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+        "loaded": false,
+        "width": 0,
+        "height": 0,
+        "disabled": true,
+        "placeholder": true
+      },
+      {
+        "id": "academy",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/proposals/F-academy-day-night.png",
+        "loaded": false,
+        "width": 0,
+        "height": 0,
+        "disabled": true,
+        "placeholder": true
+      },
+      {
+        "id": "ancient",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/proposals/G-ancient-day-night.png",
+        "loaded": false,
+        "width": 0,
+        "height": 0,
+        "disabled": true,
+        "placeholder": true
+      },
+      {
+        "id": "anime",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/proposals/H-anime-day-night.png",
+        "loaded": false,
+        "width": 0,
+        "height": 0,
+        "disabled": true,
+        "placeholder": true
+      }
+    ],
+    "disclosureProposal": "尚未批准。新提案是美术概念，不是已完成模型、Blender 渲染或游戏截图。每张上方为白天，下方为万圣夜。",
+    "initialMissing": [
+      "forest",
+      "academy",
+      "ancient",
+      "anime"
+    ],
+    "desktopLayout": {
+      "innerWidth": 1440,
+      "scrollWidth": 1440,
+      "columns": "656px 656px",
+      "cards": [
+        {
+          "x": 48,
+          "width": 656
+        },
+        {
+          "x": 736,
+          "width": 656
+        }
+      ]
+    },
+    "disclosureCurrent": "既有离线预览。以下为 11 月 12 日已有 Blender 图，不等于本轮新效果，也不代表当前实机截图。",
+    "current": [
+      {
+        "id": "entrance",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/current/entrance-day.png",
+        "loaded": true,
+        "width": 1920,
+        "height": 1080,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "entrance",
+        "time": "night",
+        "src": "http://127.0.0.1:8803/current/entrance-night.png",
+        "loaded": true,
+        "width": 1920,
+        "height": 1080,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "sky",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/current/sky-day.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "sky",
+        "time": "night",
+        "src": "http://127.0.0.1:8803/current/sky-night.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ocean",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/current/ocean-day.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ocean",
+        "time": "night",
+        "src": "http://127.0.0.1:8803/current/ocean-night.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "underground",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/current/underground-day.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "underground",
+        "time": "night",
+        "src": "http://127.0.0.1:8803/current/underground-night.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "forest",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/current/forest-day.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "forest",
+        "time": "night",
+        "src": "http://127.0.0.1:8803/current/forest-night.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "academy",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/current/academy-day.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "academy",
+        "time": "night",
+        "src": "http://127.0.0.1:8803/current/academy-night.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ancient",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/current/ancient-day.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ancient",
+        "time": "night",
+        "src": "http://127.0.0.1:8803/current/ancient-night.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "anime",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/current/anime-day.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "anime",
+        "time": "night",
+        "src": "http://127.0.0.1:8803/current/anime-night.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      }
+    ],
+    "mobileLayout": {
+      "innerWidth": 390,
+      "scrollWidth": 390,
+      "columns": "362px",
+      "controls": [
+        {
+          "x": 14,
+          "right": 376,
+          "width": 362
+        },
+        {
+          "x": 78,
+          "right": 232,
+          "width": 154
+        }
+      ],
+      "cardWidth": 362
+    },
+    "mobileViewer": {
+      "open": true,
+      "title": "A 主入口至湖畔",
+      "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图",
+      "position": "1 / 8",
+      "image": {
+        "src": "http://127.0.0.1:8803/delivery/proposals/A-entrance-lake-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "hidden": false
+      },
+      "timesHidden": true,
+      "placeholder": false,
+      "zoomDisabled": false,
+      "zoomed": false,
+      "scrollWidth": 390,
+      "clientWidth": 390,
+      "previousDisabled": false,
+      "nextDisabled": false
+    },
+    "mobileMissing": [
+      {
+        "id": "forest",
+        "time": "day",
+        "src": "http://127.0.0.1:8803/proposals/E-forest-day-night.png",
+        "loaded": false,
+        "width": 0,
+        "height": 0,
+        "disabled": true,
+        "placeholder": true
+      }
+    ],
+    "expectedMissingRequests": [
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/F-academy-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/F-academy-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/G-ancient-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/H-anime-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/G-ancient-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/H-anime-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/F-academy-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/F-academy-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/delivery/proposals/E-forest-day-night.png"
+      },
+      {
+        "status": 404,
+        "url": "http://127.0.0.1:8803/proposals/E-forest-day-night.png"
+      }
+    ],
+    "otherHttpFailures": [],
+    "completedAt": "2026-11-12T18:20:00.113Z",
+    "visualInspection": {
+      "screenshotsReviewed": [
+        "review-desktop.png",
+        "review-mobile.png",
+        "review-mobile-viewer.png"
+      ],
+      "findings": "Desktop columns and mobile controls/dialog fit without clipping; disclosures readable. No visual defect found in tested first-four proposals."
+    },
+    "initialPartialStatus": {
+      "passed": true,
+      "complete": false,
+      "missing": [
+        "forest",
+        "academy",
+        "ancient",
+        "anime"
+      ]
+    }
+  },
+  "deliveryFallback": {
+    "method": "One browser-local controlled HTTP404 for A delivery copy; no file or server changes.",
+    "checks": [
+      {
+        "name": "Missing delivery thumbnail falls back once to source proposal",
+        "passed": true
+      },
+      {
+        "name": "Missing delivery full image also falls back to source proposal",
+        "passed": true
+      },
+      {
+        "name": "Fresh normal load restores preferred delivery path",
+        "passed": true
+      }
+    ],
+    "pageErrors": [],
+    "thumbnailFallback": {
+      "src": "proposals/A-entrance-lake-day-night.png",
+      "loaded": true,
+      "width": 1254,
+      "height": 1254,
+      "hidden": false,
+      "buttonDisabled": false
+    },
+    "viewerFallback": {
+      "src": "proposals/A-entrance-lake-day-night.png",
+      "loaded": true,
+      "width": 1254,
+      "height": 1254,
+      "hidden": false
+    },
+    "deliveryRestored": {
+      "src": "delivery/proposals/A-entrance-lake-day-night.png",
+      "loaded": true,
+      "width": 1254,
+      "height": 1254,
+      "hidden": false,
+      "buttonDisabled": false
+    },
+    "passed": true
+  },
+  "finalRefresh": {
+    "stage": "all-images-final-refresh",
+    "passed": true,
+    "complete": true,
+    "pageErrors": [],
+    "console": [],
+    "httpFailures": [],
+    "checks": [
+      {
+        "name": "Eight concept images load from delivery copies",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "entrance",
+            "time": "day",
+            "src": "delivery/proposals/A-entrance-lake-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "sky",
+            "time": "day",
+            "src": "delivery/proposals/B-sky-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ocean",
+            "time": "day",
+            "src": "delivery/proposals/C-ocean-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "underground",
+            "time": "day",
+            "src": "delivery/proposals/D-underground-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "forest",
+            "time": "day",
+            "src": "delivery/proposals/E-forest-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "academy",
+            "time": "day",
+            "src": "delivery/proposals/F-academy-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ancient",
+            "time": "day",
+            "src": "delivery/proposals/G-ancient-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "anime",
+            "time": "day",
+            "src": "delivery/proposals/H-anime-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "name": "Final H viewer follows delivery path and concept disclosure",
+        "passed": true,
+        "evidence": {
+          "src": "delivery/proposals/H-anime-day-night.png",
+          "loaded": true,
+          "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图"
+        }
+      },
+      {
+        "name": "Sixteen existing day/night images load only from current path",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "entrance",
+            "time": "day",
+            "src": "current/entrance-day.png",
+            "loaded": true,
+            "width": 1920,
+            "height": 1080,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "entrance",
+            "time": "night",
+            "src": "current/entrance-night.png",
+            "loaded": true,
+            "width": 1920,
+            "height": 1080,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "sky",
+            "time": "day",
+            "src": "current/sky-day.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "sky",
+            "time": "night",
+            "src": "current/sky-night.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ocean",
+            "time": "day",
+            "src": "current/ocean-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ocean",
+            "time": "night",
+            "src": "current/ocean-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "underground",
+            "time": "day",
+            "src": "current/underground-day.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "underground",
+            "time": "night",
+            "src": "current/underground-night.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "forest",
+            "time": "day",
+            "src": "current/forest-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "forest",
+            "time": "night",
+            "src": "current/forest-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "academy",
+            "time": "day",
+            "src": "current/academy-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "academy",
+            "time": "night",
+            "src": "current/academy-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ancient",
+            "time": "day",
+            "src": "current/ancient-day.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "ancient",
+            "time": "night",
+            "src": "current/ancient-night.png",
+            "loaded": true,
+            "width": 1280,
+            "height": 800,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "anime",
+            "time": "day",
+            "src": "current/anime-day.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          },
+          {
+            "id": "anime",
+            "time": "night",
+            "src": "current/anime-night.png",
+            "loaded": true,
+            "width": 1440,
+            "height": 900,
+            "disabled": false,
+            "placeholder": false
+          }
+        ]
+      },
+      {
+        "name": "Existing H night viewer retains offline-preview disclosure",
+        "passed": true,
+        "evidence": {
+          "src": "current/anime-night.png",
+          "loaded": true,
+          "label": "既有 Blender 离线预览 · 不等于本轮新效果或当前实机截图"
+        }
+      },
+      {
+        "name": "Final mobile H loads without placeholder",
+        "passed": true,
+        "evidence": [
+          {
+            "id": "anime",
+            "time": "day",
+            "src": "delivery/proposals/H-anime-day-night.png",
+            "loaded": true,
+            "width": 1254,
+            "height": 1254,
+            "disabled": false,
+            "placeholder": false
+          }
+        ]
+      }
+    ],
+    "screenshots": [
+      "output/art-review-2026-11-13/review-final-desktop.png",
+      "output/art-review-2026-11-13/review-final-mobile.png"
+    ],
+    "proposals": [
+      {
+        "id": "entrance",
+        "time": "day",
+        "src": "delivery/proposals/A-entrance-lake-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "sky",
+        "time": "day",
+        "src": "delivery/proposals/B-sky-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ocean",
+        "time": "day",
+        "src": "delivery/proposals/C-ocean-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "underground",
+        "time": "day",
+        "src": "delivery/proposals/D-underground-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "forest",
+        "time": "day",
+        "src": "delivery/proposals/E-forest-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "academy",
+        "time": "day",
+        "src": "delivery/proposals/F-academy-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ancient",
+        "time": "day",
+        "src": "delivery/proposals/G-ancient-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "anime",
+        "time": "day",
+        "src": "delivery/proposals/H-anime-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      }
+    ],
+    "conceptViewer": {
+      "src": "delivery/proposals/H-anime-day-night.png",
+      "loaded": true,
+      "label": "未批准概念 · 上白天 / 下万圣夜 · 不是已完成模型或游戏截图"
+    },
+    "current": [
+      {
+        "id": "entrance",
+        "time": "day",
+        "src": "current/entrance-day.png",
+        "loaded": true,
+        "width": 1920,
+        "height": 1080,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "entrance",
+        "time": "night",
+        "src": "current/entrance-night.png",
+        "loaded": true,
+        "width": 1920,
+        "height": 1080,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "sky",
+        "time": "day",
+        "src": "current/sky-day.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "sky",
+        "time": "night",
+        "src": "current/sky-night.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ocean",
+        "time": "day",
+        "src": "current/ocean-day.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ocean",
+        "time": "night",
+        "src": "current/ocean-night.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "underground",
+        "time": "day",
+        "src": "current/underground-day.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "underground",
+        "time": "night",
+        "src": "current/underground-night.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "forest",
+        "time": "day",
+        "src": "current/forest-day.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "forest",
+        "time": "night",
+        "src": "current/forest-night.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "academy",
+        "time": "day",
+        "src": "current/academy-day.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "academy",
+        "time": "night",
+        "src": "current/academy-night.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ancient",
+        "time": "day",
+        "src": "current/ancient-day.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "ancient",
+        "time": "night",
+        "src": "current/ancient-night.png",
+        "loaded": true,
+        "width": 1280,
+        "height": 800,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "anime",
+        "time": "day",
+        "src": "current/anime-day.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      },
+      {
+        "id": "anime",
+        "time": "night",
+        "src": "current/anime-night.png",
+        "loaded": true,
+        "width": 1440,
+        "height": 900,
+        "disabled": false,
+        "placeholder": false
+      }
+    ],
+    "existingViewer": {
+      "src": "current/anime-night.png",
+      "loaded": true,
+      "label": "既有 Blender 离线预览 · 不等于本轮新效果或当前实机截图"
+    },
+    "mobileLastCard": [
+      {
+        "id": "anime",
+        "time": "day",
+        "src": "delivery/proposals/H-anime-day-night.png",
+        "loaded": true,
+        "width": 1254,
+        "height": 1254,
+        "disabled": false,
+        "placeholder": false
+      }
+    ],
+    "completedAt": "2026-11-12T18:29:58.596Z"
+  },
+  "screenshots": [
+    "output/art-review-2026-11-13/review-desktop.png",
+    "output/art-review-2026-11-13/review-desktop-zoom.png",
+    "output/art-review-2026-11-13/review-missing.png",
+    "output/art-review-2026-11-13/review-current-viewer.png",
+    "output/art-review-2026-11-13/review-mobile.png",
+    "output/art-review-2026-11-13/review-mobile-viewer.png",
+    "output/art-review-2026-11-13/review-final-desktop.png",
+    "output/art-review-2026-11-13/review-final-mobile.png"
+  ],
+  "visualInspection": {
+    "reviewed": [
+      "review-desktop.png",
+      "review-mobile.png",
+      "review-mobile-viewer.png",
+      "review-final-desktop.png",
+      "review-final-mobile.png"
+    ],
+    "result": "No clipping, horizontal overflow, missing images or unreadable controls in reviewed desktop/mobile layouts. Both modes and viewer label distinguish concept art, old offline Blender previews and real game screenshots."
+  },
+  "browserClosed": true,
+  "temporary8803ServiceStopped": true,
+  "limits": [
+    "The fixed CLI blocks file protocol, so an isolated loopback-only directory server was used and then stopped.",
+    "Initial missing E-H requests and one browser-local simulated delivery failure are retained separately; the final complete refresh had no request or console errors.",
+    "These are review-page interaction and asset-loading checks, not approval of the concepts or proof of equivalent in-game render quality.",
+    "Public game and Cloudflare were untouched. PNG metadata is assigned to the other agent."
+  ]
+}

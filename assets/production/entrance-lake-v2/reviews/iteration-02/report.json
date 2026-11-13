@@ -1,0 +1,144 @@
+{
+  "stage": "actual-Blender-draft; offline review before integration",
+  "source": "assets/production/entrance-lake-v2/entrance-lake-v2.blend",
+  "directionApproved": true,
+  "assetApproved": false,
+  "gameIntegrated": false,
+  "nativeCoordinates": "X across/Y into park/Z up, metres; proposed game transform (x,z,70-y) remains uncommitted",
+  "assemblyOffsets": {
+    "ride-ferris": [
+      16,
+      6,
+      0
+    ],
+    "E2_MANOR_ASYMMETRIC": {
+      "translation": [
+        11,
+        0,
+        0
+      ],
+      "rotationZ": -0.05
+    }
+  },
+  "packs": [
+    {
+      "part": "architecture",
+      "path": "assets/production/entrance-lake-v2/packs/architecture.blend",
+      "sha256": "12b1b8437bbc4a709ad388a57e4343be0d72bc9195a63b05d3c2cbe8f2695697"
+    },
+    {
+      "part": "landscape",
+      "path": "assets/production/entrance-lake-v2/packs/landscape.blend",
+      "sha256": "545ba87edaea92ae91bf298a0d157bac128740919fc8e78e22033a15eb47608a"
+    },
+    {
+      "part": "rides",
+      "path": "assets/production/entrance-lake-v2/packs/rides.blend",
+      "sha256": "b34c475b3c4c76a5cc60f4f2ad0a0b399aa1a9fddc744541623bccb38fe3368d"
+    }
+  ],
+  "textureSources": "textures/sources.json",
+  "skySource": "textures/sky-source.json",
+  "bakedAlbedoMaterials": 9,
+  "renderEngine": "Cycles OPTIX GPU",
+  "samples": 48,
+  "width": 1600,
+  "cameras": {
+    "entrance": {
+      "position": [
+        0.0,
+        -13.5,
+        5.199999809265137
+      ],
+      "lens": 23.5
+    },
+    "lakeshore": {
+      "position": [
+        7.0,
+        31.0,
+        2.5
+      ],
+      "lens": 24.0
+    },
+    "gate-close": {
+      "position": [
+        -4.0,
+        -7.0,
+        1.75
+      ],
+      "lens": 32.0
+    },
+    "street-close": {
+      "position": [
+        -1.2999999523162842,
+        14.5,
+        1.7200000286102295
+      ],
+      "lens": 30.0
+    },
+    "overview": {
+      "position": [
+        -61.0,
+        -35.0,
+        62.0
+      ],
+      "lens": 29.0
+    },
+    "lake-edge-close": {
+      "position": [
+        10.0,
+        31.0,
+        1.75
+      ],
+      "lens": 35.0
+    },
+    "ride-close": {
+      "position": [
+        -28.0,
+        71.0,
+        2.0
+      ],
+      "lens": 28.0
+    }
+  },
+  "lightingScenes": [
+    "E2_DAY",
+    "E2_NIGHT"
+  ],
+  "views": [
+    {
+      "camera": "entrance",
+      "time": "day",
+      "file": "entrance-day-draft.png"
+    },
+    {
+      "camera": "entrance",
+      "time": "night",
+      "file": "entrance-night-draft.png"
+    },
+    {
+      "camera": "lakeshore",
+      "time": "day",
+      "file": "lakeshore-day-draft.png"
+    },
+    {
+      "camera": "lakeshore",
+      "time": "night",
+      "file": "lakeshore-night-draft.png"
+    },
+    {
+      "camera": "gate-close",
+      "time": "day",
+      "file": "gate-close-day-draft.png"
+    },
+    {
+      "camera": "gate-close",
+      "time": "night",
+      "file": "gate-close-night-draft.png"
+    }
+  ],
+  "sharedGeometryAcrossDayNight": true,
+  "runtimeMaterialParity": "Core color grades use baked image inputs where available. Actual browser lighting and material parity remain unverified before future integration.",
+  "reusedCharacter": "Existing authored Blender test skeleton with new original scale-reference cloaks/hats; not the future twenty characters.",
+  "waterSkyAtmosphere": "Actual authored models, real CC0 sky/physical lights and volumes; no generated scene picture used as a backdrop."
+}

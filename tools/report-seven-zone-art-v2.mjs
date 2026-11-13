@@ -1,0 +1,19 @@
+import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
+import {ZONES,ZONE_POOLS,getZoneColliders} from '../src/seven-zone-layout.js';
+const base=new URL('../',import.meta.url),out=new URL('../assets/production/seven-zones-v2/',import.meta.url);
+const hash=bytes=>crypto.createHash('sha256').update(bytes).digest('hex'),packages=[];
+for(const[id,zone]of Object.entries({...ZONES,...ZONE_POOLS})){
+  const report=JSON.parse(await fs.readFile(new URL(`${id}/report.json`,out),'utf8'));
+  const bytes=await fs.readFile(new URL(report.glb,base));
+  if(hash(bytes)!==report.glbSha256)throw new Error(`Report/runtime drift ${id}`);
+  if(JSON.stringify(report.colliders)!==JSON.stringify(getZoneColliders(id)))throw new Error(`Shared physics drift ${id}`);
+  const gltf=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12))),templates=[...new Set(gltf.nodes.map(n=>n.extras?.runtime_template).filter(Boolean))];
+  packages.push({id,name:zone.name,status:'integrated-under-review',userApproved:false,source:report.blend,runtime:report.glb,sha256:hash(bytes),bytes:bytes.length,triangles:report.triangles,meshes:report.exportedMeshes,colliders:report.colliders.length,architecture:zone.buildings.map(h=>h.architecture),templates,previews:['overview-day.png','overview-night.png','landmark-day.png','landmark-night.png'].map(p=>`assets/production/seven-zones-v2/${id}/${p}`)});
+  if(['forest','anime'].includes(id))packages.at(-1).previews.push(...['approach-day.png','approach-night.png'].map(p=>`assets/production/seven-zones-v2/${id}/${p}`));
+}
+const frozen=JSON.parse((await fs.readFile(new URL('output/zones14-frozen-assets-before.json',base),'utf8')).replace(/^\uFEFF/,'')),frozenChecks=[];
+for(const old of frozen){const now=hash(await fs.readFile(old.Path));if(now.toUpperCase()!==old.Hash)throw new Error(`Frozen asset changed ${old.Path}`);frozenChecks.push({path:old.Path,sha256:now,unchanged:true});}
+const report={schemaVersion:2,title:'Distinct regional architecture and authored representative-project templates',status:'integrated-under-review',userApproved:false,packages,totalBytes:packages.reduce((n,p)=>n+p.bytes,0),totalTriangles:packages.reduce((n,p)=>n+p.triangles,0),frozenChecks,sourcePreservation:{v1:'assets/production/seven-zones-v1',v1Builder:'assets/production/seven-zones-v1/build-seven-zones-v1.py',newV2:'assets/production/seven-zones-v2',originalMasterUnmodified:true},authoring:'Original local Blender mesh construction with editable component sources, metre UVs and embedded project-authored PBR maps. No downloaded assets or paid generation.',physics:'Pure layout supplies the same wall/roof solids and oriented arrival portal columns to Blender and runtime/server; all old spawn/NPC/mission/field/train coordinates preserved.',mechanisms:{minecart:'four local-X axle pivots Y.47/R.3 contact authored rail top.17; floor.26/hip1.2; sampled authority spline',valve:'seven local-Z handle components share pivot(0,1.65,0)',beast:'four paired leg/hoof mechanisms preserve hip pivots and diagonal gait phases',guard:'visible elemental chest core Y2, in front of armour',flight:'local XY hoop, +Z normal, clear radius3.2'},validation:['output/zones14-scene-tests.txt','output/zones14-final-build.log','output/zones14-browser.json'],limits:['Visual review remains open. Theme silhouettes are differentiated; dense composition, detailed LODs and further material refinement remain future art work.','Single-computer render readings do not establish classroom or 20-device performance.','Runtime lighting and gameplay are integrated by the parent agents.']};
+await fs.writeFile(new URL('production-report.json',out),JSON.stringify(report,null,2));
+console.log(JSON.stringify({packages:packages.length,bytes:report.totalBytes,triangles:report.totalTriangles,frozenAssetsUnchanged:true}));

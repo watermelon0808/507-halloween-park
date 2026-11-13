@@ -1,0 +1,989 @@
+{
+  "createdAt": "2026-11-12T19:34:32.428769+00:00",
+  "tool": "Blender Cycles EMIT bake",
+  "blender": "5.2.2 LTS",
+  "commonSource": "tools/entrance_v2_common.py",
+  "commonSourceSha256": "56ae1f84e4d056696eb52e12162992ce9641c1632eb212fc15302a575358923d",
+  "dimensions": [
+    2048,
+    2048
+  ],
+  "engine": "CYCLES",
+  "device": "CPU",
+  "fixedThreads": 4,
+  "samples": 1,
+  "bakeType": "EMIT",
+  "planeUVRange": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      1
+    ]
+  ],
+  "marginPixels": 0,
+  "lightingBaked": false,
+  "aoBaked": false,
+  "packOrMasterOpened": false,
+  "packOrMasterWritten": false,
+  "sourceGraphPreserved": true,
+  "materials": [
+    {
+      "key": "stone",
+      "originalGraph": {
+        "material": "E2_stone",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                1.2619047164916992,
+                1.1666666269302368,
+                0.976190447807312,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.25,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "stone-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/stone-color.jpg",
+            "sha256": "6cb1d16af8cbcfccc72e1466e3f288f1e74a8befb1281460b8520ab754becb0a",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [
+            [
+              1.2619047164916992,
+              1.1666666269302368,
+              0.976190447807312
+            ]
+          ],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/stone-basecolor.png",
+        "sha256": "67c7f0c1d247f1ccb108fb8a4671c62ce93d1839ecee1852ec59d99e8446aaf4",
+        "bytes": 6167816,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.03921568766236305,
+          1.0
+        ],
+        "bufferSamplesAtUpperBound": 3,
+        "finitePixels": true
+      }
+    },
+    {
+      "key": "stone_dark",
+      "originalGraph": {
+        "material": "E2_stone_dark",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                0.6190476417541504,
+                0.6666666865348816,
+                0.6428571343421936,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.25,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "stone-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/stone-color.jpg",
+            "sha256": "6cb1d16af8cbcfccc72e1466e3f288f1e74a8befb1281460b8520ab754becb0a",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/stone_dark-basecolor.png",
+        "sha256": "d1a8f9cd131c32e7615c34513716bc41990ec0833990edc3f7c7f58508302eb8",
+        "bytes": 5904623,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.02352941408753395,
+          0.7568628191947937
+        ],
+        "bufferSamplesAtUpperBound": 0,
+        "finitePixels": true
+      }
+    },
+    {
+      "key": "trim",
+      "originalGraph": {
+        "material": "E2_trim",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                1.5714285373687744,
+                1.452380895614624,
+                1.2142857313156128,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.25,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "stone-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/stone-color.jpg",
+            "sha256": "6cb1d16af8cbcfccc72e1466e3f288f1e74a8befb1281460b8520ab754becb0a",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [
+            [
+              1.5714285373687744,
+              1.452380895614624,
+              1.2142857313156128
+            ]
+          ],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/trim-basecolor.png",
+        "sha256": "55d3ece52a727762f7a0369b03912fa632f00e29453798ccb56e1f3dcdf5c3ea",
+        "bytes": 6281741,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.0470588281750679,
+          1.0
+        ],
+        "bufferSamplesAtUpperBound": 37,
+        "finitePixels": true
+      }
+    },
+    {
+      "key": "wood",
+      "originalGraph": {
+        "material": "E2_wood",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                0.4761904776096344,
+                0.2738095223903656,
+                0.1428571492433548,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.75,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "wood-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/wood-color.jpg",
+            "sha256": "caa1e71809521050fe0753ee7c17aa2faf32055fe53aff013415bc459dd23ea7",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/wood-basecolor.png",
+        "sha256": "8d0797b0a8b25cd76b14dea5d4123684bc192882cd026d2c9a172c2fd6592e88",
+        "bytes": 5016757,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.007843137718737125,
+          0.5921568870544434
+        ],
+        "bufferSamplesAtUpperBound": 0,
+        "finitePixels": true
+      }
+    },
+    {
+      "key": "wood_dark",
+      "originalGraph": {
+        "material": "E2_wood_dark",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                0.1666666716337204,
+                0.1071428582072258,
+                0.0595238097012043,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.75,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "wood-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/wood-color.jpg",
+            "sha256": "caa1e71809521050fe0753ee7c17aa2faf32055fe53aff013415bc459dd23ea7",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/wood_dark-basecolor.png",
+        "sha256": "893e29242ab8fcaabdee489ca69a49debb86e47a004ac10920da0204238fa288",
+        "bytes": 4402682,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.003921568859368563,
+          0.364705890417099
+        ],
+        "bufferSamplesAtUpperBound": 0,
+        "finitePixels": true
+      }
+    },
+    {
+      "key": "slate",
+      "originalGraph": {
+        "material": "E2_slate",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                0.1547619104385376,
+                0.19523809850215912,
+                0.21904762089252472,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.25,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "slate-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/slate-color.jpg",
+            "sha256": "5be7e739997e9f5560b07ee42f335d7ad70213359d48cbffc9c04ad129e9a2c4",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/slate-basecolor.png",
+        "sha256": "747c9ea006c86c788de142180508d6a653c0273d4ce012e75cf75d9a0f37f07c",
+        "bytes": 5117802,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.0,
+          0.49803924560546875
+        ],
+        "bufferSamplesAtUpperBound": 0,
+        "finitePixels": true
+      }
+    },
+    {
+      "key": "paving",
+      "originalGraph": {
+        "material": "E2_paving",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                1.0,
+                1.0,
+                0.8809523582458496,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.75,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "paving-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/paving-color.jpg",
+            "sha256": "cb290db525b86cb9ce398fc42b5547ee79943b68fa2e35c9cf2c4ad3abd3f3bc",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/paving-basecolor.png",
+        "sha256": "d9d38049b211674160f38854c4160ff0c269b7074b295c68a7cc2a033d6ae552",
+        "bytes": 7424233,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.011764707043766975,
+          1.0
+        ],
+        "bufferSamplesAtUpperBound": 1,
+        "finitePixels": true
+      }
+    },
+    {
+      "key": "bark",
+      "originalGraph": {
+        "material": "E2_bark",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                0.2380952388048172,
+                0.17142857611179352,
+                0.09761904925107956,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.75,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "bark-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/bark-color.jpg",
+            "sha256": "285051e34826ace29f4ab438ad35cc1201b2aae0a6157a5f3c0bf6667bbc539e",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/bark-basecolor.png",
+        "sha256": "8818ec0ea8c226ef34a3910fbcedb97021e391a4b2416ed3230a5bd373ddd201",
+        "bytes": 6383199,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.0,
+          0.5254902243614197
+        ],
+        "bufferSamplesAtUpperBound": 0,
+        "finitePixels": true
+      }
+    },
+    {
+      "key": "soil",
+      "originalGraph": {
+        "material": "E2_soil",
+        "nodeTypes": [
+          "ShaderNodeMixRGB",
+          "ShaderNodeHueSaturation",
+          "ShaderNodeTexImage"
+        ],
+        "nodes": [
+          {
+            "name": "Mix (Legacy)",
+            "type": "ShaderNodeMixRGB",
+            "blendType": "MULTIPLY",
+            "useClamp": true,
+            "unlinkedInputs": {
+              "Factor": 1.0,
+              "Color2": [
+                0.1785714328289032,
+                0.130952388048172,
+                0.0833333358168602,
+                1.0
+              ]
+            }
+          },
+          {
+            "name": "Hue/Saturation/Value",
+            "type": "ShaderNodeHueSaturation",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Hue": 0.5,
+              "Saturation": 0.75,
+              "Value": 1.0,
+              "Factor": 1.0
+            }
+          },
+          {
+            "name": "Image Texture",
+            "type": "ShaderNodeTexImage",
+            "blendType": null,
+            "useClamp": null,
+            "unlinkedInputs": {
+              "Vector": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          }
+        ],
+        "links": [
+          {
+            "from": "Image Texture.Color",
+            "to": "Hue/Saturation/Value.Color"
+          },
+          {
+            "from": "Hue/Saturation/Value.Color",
+            "to": "Mix (Legacy).Color1"
+          },
+          {
+            "from": "Mix (Legacy).Color",
+            "to": "Principled BSDF.Base Color"
+          }
+        ],
+        "sourceColorMaps": [
+          {
+            "node": "Image Texture",
+            "name": "soil-color.jpg",
+            "path": "assets/production/entrance-lake-v2/textures/soil-color.jpg",
+            "sha256": "29c997d77f56e4ea16d3e998a306be0c17fddb28ab4822657c7cd8249040ffda",
+            "width": 2048,
+            "height": 2048,
+            "colorSpace": "sRGB"
+          }
+        ],
+        "clamp": {
+          "explicitTintMultiplyClamp": true,
+          "scope": "The shared shader clamps each MULTIPLY result to [0,1] before EMIT; no exposure, tone mapping or lighting is baked.",
+          "tintFactorsWithPotentialOverOne": [],
+          "unclampedInputRangeMeasured": false,
+          "note": "Potential over-one factors do not prove that source texels exceed one. The bake measures only the already-clamped output; 8-bit PNG also quantizes its encoded sRGB representation."
+        }
+      },
+      "output": {
+        "path": "assets/production/entrance-lake-v2/textures/baked/soil-basecolor.png",
+        "sha256": "54d79fdc6f67911d9fc78d24083cc305211b41a3aca7aacb1d66481331ee785d",
+        "bytes": 6756793,
+        "width": 2048,
+        "height": 2048,
+        "pngBitDepth": 8,
+        "pngColorType": 2,
+        "blenderColorSpace": "sRGB",
+        "saveMethod": "Image.save, not save_render; avoids baking the display view transform.",
+        "bufferRGBRangeAfterSharedClamp": [
+          0.0,
+          0.4078431725502014
+        ],
+        "bufferSamplesAtUpperBound": 0,
+        "finitePixels": true
+      }
+    }
+  ],
+  "limits": [
+    "The original graph is retained in common and copied into this report; only a temporary material copy is routed to an Emission shader.",
+    "This bake preserves Base Color only. Original normal and roughness maps must remain connected independently.",
+    "No GPU rendering, runtime integration or visual approval is claimed."
+  ],
+  "complete": true,
+  "outputsUnique": true,
+  "commonSourceChangedDuringBake": false,
+  "latestCommonGraphParity": {
+    "commonSourceSha256": "4aa13d884000d729f49c6c9f985452408ff07f88c4e04bb84442d020d84dd33d",
+    "exactGraphAndSourceMapEquality": {
+      "stone": true,
+      "stone_dark": true,
+      "trim": true,
+      "wood": true,
+      "wood_dark": true,
+      "slate": true,
+      "paving": true,
+      "bark": true,
+      "soil": true
+    },
+    "allEqual": true,
+    "pixelsRewritten": false,
+    "note": "A metadata/control-flag-only common source change may alter the file SHA without changing the recorded source node graphs or map hashes."
+  }
+}

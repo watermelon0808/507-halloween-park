@@ -1,0 +1,2361 @@
+{
+  "collection": "ASSET_E2_RIDES",
+  "source": "assets/production/entrance-lake-v2/packs/rides.blend",
+  "blender": "5.2.2 LTS",
+  "mesh_objects": 2423,
+  "curve_objects": 0,
+  "triangles_evaluated": 410932,
+  "mesh_uv_count": 2423,
+  "unique_meshes": 1476,
+  "materials": 8,
+  "coordinate_system": "Blender-native metres, X across/Y into park/Z up",
+  "stage": "authored-draft; offline review; not integrated",
+  "styleDirectionApproved": true,
+  "userApprovedAsset": false,
+  "assetDirection": "A entrance-to-lake approved concept; new assets unapproved",
+  "rides": {
+    "ferris": {
+      "meshObjects": 873,
+      "seatAnchors": 8,
+      "eyeAnchors": 8
+    },
+    "carousel": {
+      "meshObjects": 810,
+      "seatAnchors": 8,
+      "eyeAnchors": 8
+    },
+    "pirate": {
+      "meshObjects": 153,
+      "seatAnchors": 8,
+      "eyeAnchors": 8
+    },
+    "coaster": {
+      "meshObjects": 587,
+      "seatAnchors": 8,
+      "eyeAnchors": 8
+    }
+  },
+  "boundsFrame1": {
+    "ferris": {
+      "min": [
+        -44.78742074966431,
+        71.08499878644943,
+        0.0
+      ],
+      "max": [
+        -17.212579250335693,
+        85.4000015258789,
+        31.90000009536743
+      ],
+      "size": [
+        27.574841499328613,
+        14.315002739429474,
+        31.90000009536743
+      ]
+    },
+    "carousel": {
+      "min": [
+        23.414653301239014,
+        18.650000378489494,
+        0.0
+      ],
+      "max": [
+        38.66660022735596,
+        34.55529449135065,
+        9.500000178813934
+      ],
+      "size": [
+        15.251946926116943,
+        15.905294112861156,
+        9.500000178813934
+      ]
+    },
+    "pirate": {
+      "min": [
+        -37.575001537799835,
+        20.335000455379486,
+        0.0
+      ],
+      "max": [
+        -26.425000369548798,
+        30.700000405311584,
+        11.369999885559082
+      ],
+      "size": [
+        11.150001168251038,
+        10.364999949932098,
+        11.369999885559082
+      ]
+    },
+    "coaster": {
+      "min": [
+        -56.999202877283096,
+        87.31000000238419,
+        0.0
+      ],
+      "max": [
+        -17.088218539953232,
+        120.34346404671669,
+        19.458202362060547
+      ],
+      "size": [
+        39.910984337329865,
+        33.033464044332504,
+        19.458202362060547
+      ]
+    }
+  },
+  "rigContract": {
+    "axisSystem": "native Blender Z-up; X across, Y into park",
+    "ferris": "Y-axis rotor; eight counter-rotation pivots keep cabins level",
+    "carousel": "Z-axis rotor plus eight separate Z bob pivots",
+    "pirate": "Y-axis overhead swing pivot, hull child and four safety-bar hinges",
+    "coaster": "two independent train containers, each two track-pose cars; local +Y forward"
+  },
+  "nativeTimeline": {
+    "frames": [
+      1,
+      1009
+    ],
+    "fps": 24,
+    "seconds": 42,
+    "purpose": "offline demonstrator only; runtime timing and seat transfer not migrated",
+    "coaster": "speed-weighted lift/drop path table, no uniform t motion"
+  },
+  "uv": {
+    "method": "real mesh UVs, planar dominant-face at 2m repeat; swept tubes have arc-length UV",
+    "normalMaps": "shared E2 CC0 PBR normal maps when available"
+  },
+  "reuse": {
+    "geometryImported": false,
+    "oldTexturesImported": false,
+    "scope": "Only Catmull-Rom and loft/sweep mathematical construction ideas were reused from prior authored scripts. Every mesh and layout was regenerated in this independent source."
+  },
+  "protectedLegacySha256": {
+    "tools\\build-production-rides.py": "498574e1ef303ab5fc190ee674cd4bb0ee7a39c7e355c32f83c5b80c708fe582",
+    "assets\\production\\rides-v1\\rides-v1.blend": "a0b0aae5d05ba408a2980e14728a618536654e82d724eca94b7c2cf8aa4d4279"
+  },
+  "validation": {
+    "finiteMatrices": true,
+    "allMeshUVs": true,
+    "seatCounts": 32,
+    "eyeCounts": 32,
+    "gpuRenderPerformed": false,
+    "runtimeIntegrated": false,
+    "visualApproval": false,
+    "legacyHashesUnchangedDuringBuild": true
+  },
+  "pending": [
+    "Root day/night and seated close renders; no GPU rendering was launched by this builder.",
+    "Runtime pivots/seat/eye transfer, first/third-person sightlines and a complete browser cycle remain unverified.",
+    "Collision proxy/safe walk routes will be derived and verified at integration; markers are modeling placeholders.",
+    "The material library may be rebound by root after the shared CC0 texture downloads finish."
+  ],
+  "nativeChecks": {
+    "sampledFrames": [
+      1,
+      43,
+      85,
+      127,
+      169,
+      211,
+      253,
+      295,
+      337,
+      379,
+      421,
+      463,
+      505,
+      547,
+      589,
+      631,
+      673,
+      715,
+      757,
+      799,
+      841,
+      883,
+      925,
+      967,
+      1009
+    ],
+    "finiteAllMatrices": true,
+    "ferrisMaxCabinTiltRadians": 0,
+    "dynamicBounds": {
+      "ferris": {
+        "min": [
+          -44.78742074966431,
+          71.08499878644943,
+          0.0
+        ],
+        "max": [
+          -17.212579250335693,
+          85.4000015258789,
+          31.90000009536743
+        ]
+      },
+      "carousel": {
+        "min": [
+          23.414653301239014,
+          18.650000378489494,
+          0.0
+        ],
+        "max": [
+          38.66660022735596,
+          34.55529449135065,
+          9.500000178813934
+        ]
+      },
+      "pirate": {
+        "min": [
+          -40.879393705974124,
+          20.335000455379486,
+          0.0
+        ],
+        "max": [
+          -23.120606294025876,
+          30.700000405311584,
+          11.369999885559082
+        ]
+      },
+      "coaster": {
+        "min": [
+          -56.999202877283096,
+          87.31000000238419,
+          0.0
+        ],
+        "max": [
+          -17.088218539953232,
+          120.34346404671669,
+          20.91748563269216
+        ]
+      }
+    },
+    "seatedForward2mRays": [
+      {
+        "eye": "eye-ferris-00",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": [
+          "Cabin_door_glass"
+        ]
+      },
+      {
+        "eye": "eye-ferris-01",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": [
+          "Cabin_door_glass_door_Ferris_cabin_body_01"
+        ]
+      },
+      {
+        "eye": "eye-ferris-02",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": [
+          "Cabin_door_glass_door_Ferris_cabin_body_02"
+        ]
+      },
+      {
+        "eye": "eye-ferris-03",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": [
+          "Cabin_door_glass_door_Ferris_cabin_body_03"
+        ]
+      },
+      {
+        "eye": "eye-ferris-04",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": [
+          "Cabin_door_glass_door_Ferris_cabin_body_04"
+        ]
+      },
+      {
+        "eye": "eye-ferris-05",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": [
+          "Cabin_door_glass_door_Ferris_cabin_body_05"
+        ]
+      },
+      {
+        "eye": "eye-ferris-06",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": [
+          "Cabin_door_glass_door_Ferris_cabin_body_06"
+        ]
+      },
+      {
+        "eye": "eye-ferris-07",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": [
+          "Cabin_door_glass_door_Ferris_cabin_body_07"
+        ]
+      },
+      {
+        "eye": "eye-carousel-00",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-carousel-01",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-carousel-02",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-carousel-03",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-carousel-04",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-carousel-05",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-carousel-06",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-carousel-07",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-pirate-00",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-pirate-01",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-pirate-02",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-pirate-03",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-pirate-04",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-pirate-05",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-pirate-06",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-pirate-07",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-coaster-00",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-coaster-01",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-coaster-02",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-coaster-03",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-coaster-04",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-coaster-05",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-coaster-06",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      },
+      {
+        "eye": "eye-coaster-07",
+        "solidHitWithin2m": null,
+        "glassSurfacesPassed": []
+      }
+    ],
+    "opaqueForwardObstructions": 0,
+    "coasterFrameStepDisplacementRangeMetres": [
+      2.9792559794841074,
+      13.75148007489869
+    ],
+    "coasterFrame1EndLoopErrorMetres": 0.0,
+    "scope": "Native geometry and sampled timeline only; this does not replace root rendered views or browser FP/TP/boarding checks."
+  },
+  "markers": [
+    {
+      "name": "rotor",
+      "role": "rotation_pivot",
+      "parent": "ride-ferris",
+      "localPosition": [
+        0.0,
+        0.0,
+        17.0
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        82.0,
+        17.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "cabin_pivot-ferris-00",
+      "role": "counter_rotation_pivot",
+      "parent": "rotor",
+      "localPosition": [
+        7.654042233087258e-16,
+        -1.2999999523162842,
+        -12.5
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        80.69999694824219,
+        4.5
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "door",
+      "role": "door_hinge",
+      "parent": "Ferris_cabin_body",
+      "localPosition": [
+        0.0,
+        -0.8199999928474426,
+        -0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        79.87999725341797,
+        4.050000190734863
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-ferris-00",
+      "role": "seat_hip_anchor",
+      "parent": "Ferris_cabin_body",
+      "localPosition": [
+        0.0,
+        0.2199999988079071,
+        -0.5899999737739563
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        80.91999816894531,
+        3.9100000858306885
+      ],
+      "seat_index": 0,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-ferris-00",
+      "role": "eye_anchor",
+      "parent": "seat-ferris-00",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        80.91999816894531,
+        4.579999923706055
+      ],
+      "seat_index": 0,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "cabin_pivot-ferris-01",
+      "role": "counter_rotation_pivot",
+      "parent": "rotor",
+      "localPosition": [
+        8.838834762573242,
+        -1.2999999523162842,
+        -8.838834762573242
+      ],
+      "worldPositionFrame1": [
+        -22.161165237426758,
+        80.69999694824219,
+        8.161165237426758
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "door_Ferris_cabin_body_01",
+      "role": "door_hinge",
+      "parent": "Ferris_cabin_body_01",
+      "localPosition": [
+        0.0,
+        -0.8199999928474426,
+        -0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        -22.161165237426758,
+        79.87999725341797,
+        7.711165428161621
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-ferris-01",
+      "role": "seat_hip_anchor",
+      "parent": "Ferris_cabin_body_01",
+      "localPosition": [
+        0.0,
+        0.2199999988079071,
+        -0.5899999737739563
+      ],
+      "worldPositionFrame1": [
+        -22.161165237426758,
+        80.91999816894531,
+        7.571165084838867
+      ],
+      "seat_index": 1,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-ferris-01",
+      "role": "eye_anchor",
+      "parent": "seat-ferris-01",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -22.161165237426758,
+        80.91999816894531,
+        8.241165161132812
+      ],
+      "seat_index": 1,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "cabin_pivot-ferris-02",
+      "role": "counter_rotation_pivot",
+      "parent": "rotor",
+      "localPosition": [
+        12.5,
+        -1.2999999523162842,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        -18.5,
+        80.69999694824219,
+        17.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "door_Ferris_cabin_body_02",
+      "role": "door_hinge",
+      "parent": "Ferris_cabin_body_02",
+      "localPosition": [
+        0.0,
+        -0.8199999928474426,
+        -0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        -18.5,
+        79.87999725341797,
+        16.549999237060547
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-ferris-02",
+      "role": "seat_hip_anchor",
+      "parent": "Ferris_cabin_body_02",
+      "localPosition": [
+        0.0,
+        0.2199999988079071,
+        -0.5899999737739563
+      ],
+      "worldPositionFrame1": [
+        -18.5,
+        80.91999816894531,
+        16.40999984741211
+      ],
+      "seat_index": 2,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-ferris-02",
+      "role": "eye_anchor",
+      "parent": "seat-ferris-02",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -18.5,
+        80.91999816894531,
+        17.079999923706055
+      ],
+      "seat_index": 2,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "cabin_pivot-ferris-03",
+      "role": "counter_rotation_pivot",
+      "parent": "rotor",
+      "localPosition": [
+        8.838834762573242,
+        -1.2999999523162842,
+        8.838834762573242
+      ],
+      "worldPositionFrame1": [
+        -22.161165237426758,
+        80.69999694824219,
+        25.838834762573242
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "door_Ferris_cabin_body_03",
+      "role": "door_hinge",
+      "parent": "Ferris_cabin_body_03",
+      "localPosition": [
+        0.0,
+        -0.8199999928474426,
+        -0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        -22.161165237426758,
+        79.87999725341797,
+        25.38883399963379
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-ferris-03",
+      "role": "seat_hip_anchor",
+      "parent": "Ferris_cabin_body_03",
+      "localPosition": [
+        0.0,
+        0.2199999988079071,
+        -0.5899999737739563
+      ],
+      "worldPositionFrame1": [
+        -22.161165237426758,
+        80.91999816894531,
+        25.24883460998535
+      ],
+      "seat_index": 3,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-ferris-03",
+      "role": "eye_anchor",
+      "parent": "seat-ferris-03",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -22.161165237426758,
+        80.91999816894531,
+        25.918834686279297
+      ],
+      "seat_index": 3,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "cabin_pivot-ferris-04",
+      "role": "counter_rotation_pivot",
+      "parent": "rotor",
+      "localPosition": [
+        7.654042233087258e-16,
+        -1.2999999523162842,
+        12.5
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        80.69999694824219,
+        29.5
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "door_Ferris_cabin_body_04",
+      "role": "door_hinge",
+      "parent": "Ferris_cabin_body_04",
+      "localPosition": [
+        0.0,
+        -0.8199999928474426,
+        -0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        79.87999725341797,
+        29.049999237060547
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-ferris-04",
+      "role": "seat_hip_anchor",
+      "parent": "Ferris_cabin_body_04",
+      "localPosition": [
+        0.0,
+        0.2199999988079071,
+        -0.5899999737739563
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        80.91999816894531,
+        28.90999984741211
+      ],
+      "seat_index": 4,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-ferris-04",
+      "role": "eye_anchor",
+      "parent": "seat-ferris-04",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -31.0,
+        80.91999816894531,
+        29.579999923706055
+      ],
+      "seat_index": 4,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "cabin_pivot-ferris-05",
+      "role": "counter_rotation_pivot",
+      "parent": "rotor",
+      "localPosition": [
+        -8.838834762573242,
+        -1.2999999523162842,
+        8.838834762573242
+      ],
+      "worldPositionFrame1": [
+        -39.838836669921875,
+        80.69999694824219,
+        25.838834762573242
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "door_Ferris_cabin_body_05",
+      "role": "door_hinge",
+      "parent": "Ferris_cabin_body_05",
+      "localPosition": [
+        0.0,
+        -0.8199999928474426,
+        -0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        -39.838836669921875,
+        79.87999725341797,
+        25.38883399963379
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-ferris-05",
+      "role": "seat_hip_anchor",
+      "parent": "Ferris_cabin_body_05",
+      "localPosition": [
+        0.0,
+        0.2199999988079071,
+        -0.5899999737739563
+      ],
+      "worldPositionFrame1": [
+        -39.838836669921875,
+        80.91999816894531,
+        25.24883460998535
+      ],
+      "seat_index": 5,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-ferris-05",
+      "role": "eye_anchor",
+      "parent": "seat-ferris-05",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -39.838836669921875,
+        80.91999816894531,
+        25.918834686279297
+      ],
+      "seat_index": 5,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "cabin_pivot-ferris-06",
+      "role": "counter_rotation_pivot",
+      "parent": "rotor",
+      "localPosition": [
+        -12.5,
+        -1.2999999523162842,
+        1.5308084466174516e-15
+      ],
+      "worldPositionFrame1": [
+        -43.5,
+        80.69999694824219,
+        17.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "door_Ferris_cabin_body_06",
+      "role": "door_hinge",
+      "parent": "Ferris_cabin_body_06",
+      "localPosition": [
+        0.0,
+        -0.8199999928474426,
+        -0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        -43.5,
+        79.87999725341797,
+        16.549999237060547
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-ferris-06",
+      "role": "seat_hip_anchor",
+      "parent": "Ferris_cabin_body_06",
+      "localPosition": [
+        0.0,
+        0.2199999988079071,
+        -0.5899999737739563
+      ],
+      "worldPositionFrame1": [
+        -43.5,
+        80.91999816894531,
+        16.40999984741211
+      ],
+      "seat_index": 6,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-ferris-06",
+      "role": "eye_anchor",
+      "parent": "seat-ferris-06",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -43.5,
+        80.91999816894531,
+        17.079999923706055
+      ],
+      "seat_index": 6,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "cabin_pivot-ferris-07",
+      "role": "counter_rotation_pivot",
+      "parent": "rotor",
+      "localPosition": [
+        -8.838834762573242,
+        -1.2999999523162842,
+        -8.838834762573242
+      ],
+      "worldPositionFrame1": [
+        -39.838836669921875,
+        80.69999694824219,
+        8.161165237426758
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "door_Ferris_cabin_body_07",
+      "role": "door_hinge",
+      "parent": "Ferris_cabin_body_07",
+      "localPosition": [
+        0.0,
+        -0.8199999928474426,
+        -0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        -39.838836669921875,
+        79.87999725341797,
+        7.711165428161621
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-ferris-07",
+      "role": "seat_hip_anchor",
+      "parent": "Ferris_cabin_body_07",
+      "localPosition": [
+        0.0,
+        0.2199999988079071,
+        -0.5899999737739563
+      ],
+      "worldPositionFrame1": [
+        -39.838836669921875,
+        80.91999816894531,
+        7.571165084838867
+      ],
+      "seat_index": 7,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-ferris-07",
+      "role": "eye_anchor",
+      "parent": "seat-ferris-07",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -39.838836669921875,
+        80.91999816894531,
+        8.241165161132812
+      ],
+      "seat_index": 7,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "entrance-ferris",
+      "role": "entrance",
+      "parent": "ride-ferris",
+      "localPosition": [
+        -1.0,
+        -11.399999618530273,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        -32.0,
+        70.5999984741211,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "exit-ferris",
+      "role": "exit",
+      "parent": "ride-ferris",
+      "localPosition": [
+        3.5,
+        -7.0,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        -27.5,
+        75.0,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "rotor-carousel",
+      "role": "rotation_pivot",
+      "parent": "ride-carousel",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.44999998807907104
+      ],
+      "worldPositionFrame1": [
+        31.0,
+        27.0,
+        0.44999998807907104
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "horse_pivot-carousel-00",
+      "role": "vertical_bob_pivot",
+      "parent": "rotor-carousel",
+      "localPosition": [
+        4.650000095367432,
+        0.0,
+        0.8199999928474426
+      ],
+      "worldPositionFrame1": [
+        35.650001525878906,
+        27.0,
+        1.2699999809265137
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-carousel-00",
+      "role": "seat_hip_anchor",
+      "parent": "horse_pivot-carousel-00",
+      "localPosition": [
+        0.0,
+        -0.07000000029802322,
+        1.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        35.650001525878906,
+        26.93000030517578,
+        3.049999952316284
+      ],
+      "seat_index": 0,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-carousel-00",
+      "role": "eye_anchor",
+      "parent": "seat-carousel-00",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        35.650001525878906,
+        26.93000030517578,
+        3.7200000286102295
+      ],
+      "seat_index": 0,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "horse_pivot-carousel-01",
+      "role": "vertical_bob_pivot",
+      "parent": "rotor-carousel",
+      "localPosition": [
+        3.2880465984344482,
+        3.2880465984344482,
+        0.8199999928474426
+      ],
+      "worldPositionFrame1": [
+        34.288047790527344,
+        30.28804588317871,
+        1.2699999809265137
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-carousel-01",
+      "role": "seat_hip_anchor",
+      "parent": "horse_pivot-carousel-01",
+      "localPosition": [
+        0.0,
+        -0.07000000029802322,
+        1.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        34.33754348754883,
+        30.238548278808594,
+        3.049999952316284
+      ],
+      "seat_index": 1,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-carousel-01",
+      "role": "eye_anchor",
+      "parent": "seat-carousel-01",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        34.33754348754883,
+        30.238548278808594,
+        3.7200000286102295
+      ],
+      "seat_index": 1,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "horse_pivot-carousel-02",
+      "role": "vertical_bob_pivot",
+      "parent": "rotor-carousel",
+      "localPosition": [
+        2.847303899173291e-16,
+        4.650000095367432,
+        0.8199999928474426
+      ],
+      "worldPositionFrame1": [
+        31.0,
+        31.649999618530273,
+        1.2699999809265137
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-carousel-02",
+      "role": "seat_hip_anchor",
+      "parent": "horse_pivot-carousel-02",
+      "localPosition": [
+        0.0,
+        -0.07000000029802322,
+        1.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        31.06999969482422,
+        31.649999618530273,
+        3.049999952316284
+      ],
+      "seat_index": 2,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-carousel-02",
+      "role": "eye_anchor",
+      "parent": "seat-carousel-02",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        31.06999969482422,
+        31.649999618530273,
+        3.7200000286102295
+      ],
+      "seat_index": 2,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "horse_pivot-carousel-03",
+      "role": "vertical_bob_pivot",
+      "parent": "rotor-carousel",
+      "localPosition": [
+        -3.2880465984344482,
+        3.2880465984344482,
+        0.8199999928474426
+      ],
+      "worldPositionFrame1": [
+        27.71195411682129,
+        30.28804588317871,
+        1.2699999809265137
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-carousel-03",
+      "role": "seat_hip_anchor",
+      "parent": "horse_pivot-carousel-03",
+      "localPosition": [
+        0.0,
+        -0.07000000029802322,
+        1.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        27.761451721191406,
+        30.337543487548828,
+        3.049999952316284
+      ],
+      "seat_index": 3,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-carousel-03",
+      "role": "eye_anchor",
+      "parent": "seat-carousel-03",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        27.761451721191406,
+        30.337543487548828,
+        3.7200000286102295
+      ],
+      "seat_index": 3,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "horse_pivot-carousel-04",
+      "role": "vertical_bob_pivot",
+      "parent": "rotor-carousel",
+      "localPosition": [
+        -4.650000095367432,
+        5.694607798346582e-16,
+        0.8199999928474426
+      ],
+      "worldPositionFrame1": [
+        26.350000381469727,
+        27.0,
+        1.2699999809265137
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-carousel-04",
+      "role": "seat_hip_anchor",
+      "parent": "horse_pivot-carousel-04",
+      "localPosition": [
+        0.0,
+        -0.07000000029802322,
+        1.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        26.350000381469727,
+        27.06999969482422,
+        3.049999952316284
+      ],
+      "seat_index": 4,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-carousel-04",
+      "role": "eye_anchor",
+      "parent": "seat-carousel-04",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        26.350000381469727,
+        27.06999969482422,
+        3.7200000286102295
+      ],
+      "seat_index": 4,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "horse_pivot-carousel-05",
+      "role": "vertical_bob_pivot",
+      "parent": "rotor-carousel",
+      "localPosition": [
+        -3.2880465984344482,
+        -3.2880465984344482,
+        0.8199999928474426
+      ],
+      "worldPositionFrame1": [
+        27.71195411682129,
+        23.71195411682129,
+        1.2699999809265137
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-carousel-05",
+      "role": "seat_hip_anchor",
+      "parent": "horse_pivot-carousel-05",
+      "localPosition": [
+        0.0,
+        -0.07000000029802322,
+        1.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        27.662456512451172,
+        23.761451721191406,
+        3.049999952316284
+      ],
+      "seat_index": 5,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-carousel-05",
+      "role": "eye_anchor",
+      "parent": "seat-carousel-05",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        27.662456512451172,
+        23.761451721191406,
+        3.7200000286102295
+      ],
+      "seat_index": 5,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "horse_pivot-carousel-06",
+      "role": "vertical_bob_pivot",
+      "parent": "rotor-carousel",
+      "localPosition": [
+        -8.54191116812428e-16,
+        -4.650000095367432,
+        0.8199999928474426
+      ],
+      "worldPositionFrame1": [
+        31.0,
+        22.350000381469727,
+        1.2699999809265137
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-carousel-06",
+      "role": "seat_hip_anchor",
+      "parent": "horse_pivot-carousel-06",
+      "localPosition": [
+        0.0,
+        -0.07000000029802322,
+        1.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        30.93000030517578,
+        22.350000381469727,
+        3.049999952316284
+      ],
+      "seat_index": 6,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-carousel-06",
+      "role": "eye_anchor",
+      "parent": "seat-carousel-06",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        30.93000030517578,
+        22.350000381469727,
+        3.7200000286102295
+      ],
+      "seat_index": 6,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "horse_pivot-carousel-07",
+      "role": "vertical_bob_pivot",
+      "parent": "rotor-carousel",
+      "localPosition": [
+        3.2880465984344482,
+        -3.2880465984344482,
+        0.8199999928474426
+      ],
+      "worldPositionFrame1": [
+        34.288047790527344,
+        23.71195411682129,
+        1.2699999809265137
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-carousel-07",
+      "role": "seat_hip_anchor",
+      "parent": "horse_pivot-carousel-07",
+      "localPosition": [
+        0.0,
+        -0.07000000029802322,
+        1.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        34.23855209350586,
+        23.662456512451172,
+        3.049999952316284
+      ],
+      "seat_index": 7,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-carousel-07",
+      "role": "eye_anchor",
+      "parent": "seat-carousel-07",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        34.23855209350586,
+        23.662456512451172,
+        3.7200000286102295
+      ],
+      "seat_index": 7,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "entrance-carousel",
+      "role": "entrance",
+      "parent": "ride-carousel",
+      "localPosition": [
+        0.0,
+        -8.600000381469727,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        31.0,
+        18.399999618530273,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "exit-carousel",
+      "role": "exit",
+      "parent": "ride-carousel",
+      "localPosition": [
+        3.5,
+        -7.5,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        34.5,
+        19.5,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "swing-pirate",
+      "role": "rotation_pivot",
+      "parent": "ride-pirate",
+      "localPosition": [
+        0.0,
+        0.0,
+        10.850000381469727
+      ],
+      "worldPositionFrame1": [
+        -32.0,
+        28.0,
+        10.850000381469727
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "hull-pirate",
+      "role": "hull_model_origin",
+      "parent": "swing-pirate",
+      "localPosition": [
+        0.0,
+        0.0,
+        -9.350000381469727
+      ],
+      "worldPositionFrame1": [
+        -32.0,
+        28.0,
+        1.5
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "lap_bar-pirate-00",
+      "role": "safety_bar_hinge",
+      "parent": "hull-pirate",
+      "localPosition": [
+        -1.7300000190734863,
+        0.0,
+        1.4500000476837158
+      ],
+      "worldPositionFrame1": [
+        -33.72999954223633,
+        28.0,
+        2.950000047683716
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-pirate-00",
+      "role": "seat_hip_anchor",
+      "parent": "hull-pirate",
+      "localPosition": [
+        -2.25,
+        -0.5199999809265137,
+        1.7899999618530273
+      ],
+      "worldPositionFrame1": [
+        -34.25,
+        27.479999542236328,
+        3.2899999618530273
+      ],
+      "seat_index": 0,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-pirate-00",
+      "role": "eye_anchor",
+      "parent": "seat-pirate-00",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -34.25,
+        27.479999542236328,
+        3.9600000381469727
+      ],
+      "seat_index": 0,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-pirate-01",
+      "role": "seat_hip_anchor",
+      "parent": "hull-pirate",
+      "localPosition": [
+        -2.25,
+        0.5199999809265137,
+        1.7899999618530273
+      ],
+      "worldPositionFrame1": [
+        -34.25,
+        28.520000457763672,
+        3.2899999618530273
+      ],
+      "seat_index": 1,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-pirate-01",
+      "role": "eye_anchor",
+      "parent": "seat-pirate-01",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -34.25,
+        28.520000457763672,
+        3.9600000381469727
+      ],
+      "seat_index": 1,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "lap_bar-pirate-01",
+      "role": "safety_bar_hinge",
+      "parent": "hull-pirate",
+      "localPosition": [
+        -0.25,
+        0.0,
+        1.4500000476837158
+      ],
+      "worldPositionFrame1": [
+        -32.25,
+        28.0,
+        2.950000047683716
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-pirate-02",
+      "role": "seat_hip_anchor",
+      "parent": "hull-pirate",
+      "localPosition": [
+        -0.7699999809265137,
+        -0.5199999809265137,
+        1.7899999618530273
+      ],
+      "worldPositionFrame1": [
+        -32.77000045776367,
+        27.479999542236328,
+        3.2899999618530273
+      ],
+      "seat_index": 2,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-pirate-02",
+      "role": "eye_anchor",
+      "parent": "seat-pirate-02",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -32.77000045776367,
+        27.479999542236328,
+        3.9600000381469727
+      ],
+      "seat_index": 2,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-pirate-03",
+      "role": "seat_hip_anchor",
+      "parent": "hull-pirate",
+      "localPosition": [
+        -0.7699999809265137,
+        0.5199999809265137,
+        1.7899999618530273
+      ],
+      "worldPositionFrame1": [
+        -32.77000045776367,
+        28.520000457763672,
+        3.2899999618530273
+      ],
+      "seat_index": 3,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-pirate-03",
+      "role": "eye_anchor",
+      "parent": "seat-pirate-03",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -32.77000045776367,
+        28.520000457763672,
+        3.9600000381469727
+      ],
+      "seat_index": 3,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "lap_bar-pirate-02",
+      "role": "safety_bar_hinge",
+      "parent": "hull-pirate",
+      "localPosition": [
+        1.2300000190734863,
+        0.0,
+        1.4500000476837158
+      ],
+      "worldPositionFrame1": [
+        -30.770000457763672,
+        28.0,
+        2.950000047683716
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-pirate-04",
+      "role": "seat_hip_anchor",
+      "parent": "hull-pirate",
+      "localPosition": [
+        0.7099999785423279,
+        -0.5199999809265137,
+        1.7899999618530273
+      ],
+      "worldPositionFrame1": [
+        -31.290000915527344,
+        27.479999542236328,
+        3.2899999618530273
+      ],
+      "seat_index": 4,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-pirate-04",
+      "role": "eye_anchor",
+      "parent": "seat-pirate-04",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -31.290000915527344,
+        27.479999542236328,
+        3.9600000381469727
+      ],
+      "seat_index": 4,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-pirate-05",
+      "role": "seat_hip_anchor",
+      "parent": "hull-pirate",
+      "localPosition": [
+        0.7099999785423279,
+        0.5199999809265137,
+        1.7899999618530273
+      ],
+      "worldPositionFrame1": [
+        -31.290000915527344,
+        28.520000457763672,
+        3.2899999618530273
+      ],
+      "seat_index": 5,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-pirate-05",
+      "role": "eye_anchor",
+      "parent": "seat-pirate-05",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -31.290000915527344,
+        28.520000457763672,
+        3.9600000381469727
+      ],
+      "seat_index": 5,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "lap_bar-pirate-03",
+      "role": "safety_bar_hinge",
+      "parent": "hull-pirate",
+      "localPosition": [
+        2.7100000381469727,
+        0.0,
+        1.4500000476837158
+      ],
+      "worldPositionFrame1": [
+        -29.290000915527344,
+        28.0,
+        2.950000047683716
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-pirate-06",
+      "role": "seat_hip_anchor",
+      "parent": "hull-pirate",
+      "localPosition": [
+        2.190000057220459,
+        -0.5199999809265137,
+        1.7899999618530273
+      ],
+      "worldPositionFrame1": [
+        -29.809999465942383,
+        27.479999542236328,
+        3.2899999618530273
+      ],
+      "seat_index": 6,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-pirate-06",
+      "role": "eye_anchor",
+      "parent": "seat-pirate-06",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -29.809999465942383,
+        27.479999542236328,
+        3.9600000381469727
+      ],
+      "seat_index": 6,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-pirate-07",
+      "role": "seat_hip_anchor",
+      "parent": "hull-pirate",
+      "localPosition": [
+        2.190000057220459,
+        0.5199999809265137,
+        1.7899999618530273
+      ],
+      "worldPositionFrame1": [
+        -29.809999465942383,
+        28.520000457763672,
+        3.2899999618530273
+      ],
+      "seat_index": 7,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-pirate-07",
+      "role": "eye_anchor",
+      "parent": "seat-pirate-07",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -29.809999465942383,
+        28.520000457763672,
+        3.9600000381469727
+      ],
+      "seat_index": 7,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "entrance-pirate",
+      "role": "entrance",
+      "parent": "ride-pirate",
+      "localPosition": [
+        -1.399999976158142,
+        -8.300000190734863,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        -33.400001525878906,
+        19.700000762939453,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "exit-pirate",
+      "role": "exit",
+      "parent": "ride-pirate",
+      "localPosition": [
+        3.4000000953674316,
+        -3.0,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        -28.600000381469727,
+        25.0,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "entrance-coaster",
+      "role": "entrance",
+      "parent": "ride-coaster",
+      "localPosition": [
+        -22.600000381469727,
+        86.9000015258789,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        -22.600000381469727,
+        86.9000015258789,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "exit-coaster",
+      "role": "exit",
+      "parent": "ride-coaster",
+      "localPosition": [
+        -17.399999618530273,
+        92.5,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        -17.399999618530273,
+        92.5,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "train-coaster-00",
+      "role": "train_container",
+      "parent": "ride-coaster",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "car-coaster-00-00",
+      "role": "track_pose_pivot",
+      "parent": "train-coaster-00",
+      "localPosition": [
+        -20.695884704589844,
+        96.00180053710938,
+        3.4499597549438477
+      ],
+      "worldPositionFrame1": [
+        -20.695884704589844,
+        96.00180053710938,
+        3.4499597549438477
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "lap_bar",
+      "role": "safety_bar_hinge",
+      "parent": "car-coaster-00-00",
+      "localPosition": [
+        0.0,
+        0.4699999988079071,
+        0.550000011920929
+      ],
+      "worldPositionFrame1": [
+        -21.117231369018555,
+        95.81713104248047,
+        4.0083208084106445
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-coaster-00",
+      "role": "seat_hip_anchor",
+      "parent": "car-coaster-00-00",
+      "localPosition": [
+        -0.33000001311302185,
+        -0.10000000149011612,
+        0.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        -20.458999633789062,
+        95.74532318115234,
+        4.228035926818848
+      ],
+      "seat_index": 0,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-coaster-00",
+      "role": "eye_anchor",
+      "parent": "seat-coaster-00",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -20.447967529296875,
+        95.75016021728516,
+        4.897927761077881
+      ],
+      "seat_index": 0,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-coaster-01",
+      "role": "seat_hip_anchor",
+      "parent": "car-coaster-00-00",
+      "localPosition": [
+        0.33000001311302185,
+        -0.10000000149011612,
+        0.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        -20.72393226623535,
+        96.34981536865234,
+        4.228035926818848
+      ],
+      "seat_index": 1,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-coaster-01",
+      "role": "eye_anchor",
+      "parent": "seat-coaster-01",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -20.712900161743164,
+        96.35465240478516,
+        4.897927761077881
+      ],
+      "seat_index": 1,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "car-coaster-00-01",
+      "role": "track_pose_pivot",
+      "parent": "train-coaster-00",
+      "localPosition": [
+        -19.70490264892578,
+        103.33645629882812,
+        5.547001838684082
+      ],
+      "worldPositionFrame1": [
+        -19.70490264892578,
+        103.33645629882812,
+        5.547001838684082
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "lap_bar_0001",
+      "role": "safety_bar_hinge",
+      "parent": "car-coaster-00-01",
+      "localPosition": [
+        0.0,
+        0.4699999988079071,
+        0.550000011920929
+      ],
+      "worldPositionFrame1": [
+        -19.899124145507812,
+        102.70658111572266,
+        5.845221996307373
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-coaster-02",
+      "role": "seat_hip_anchor",
+      "parent": "car-coaster-00-01",
+      "localPosition": [
+        -0.33000001311302185,
+        -0.10000000149011612,
+        0.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        -19.460521697998047,
+        103.00906372070312,
+        6.295594215393066
+      ],
+      "seat_index": 2,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-coaster-02",
+      "role": "eye_anchor",
+      "parent": "seat-coaster-02",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -19.544395446777344,
+        102.73705291748047,
+        6.902122974395752
+      ],
+      "seat_index": 2,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-coaster-03",
+      "role": "seat_hip_anchor",
+      "parent": "car-coaster-00-01",
+      "localPosition": [
+        0.33000001311302185,
+        -0.10000000149011612,
+        0.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        -20.091218948364258,
+        103.20353698730469,
+        6.295594215393066
+      ],
+      "seat_index": 3,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-coaster-03",
+      "role": "eye_anchor",
+      "parent": "seat-coaster-03",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -20.175092697143555,
+        102.93152618408203,
+        6.902122974395752
+      ],
+      "seat_index": 3,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "train-coaster-01",
+      "role": "train_container",
+      "parent": "ride-coaster",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "worldPositionFrame1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "car-coaster-01-00",
+      "role": "track_pose_pivot",
+      "parent": "train-coaster-01",
+      "localPosition": [
+        -54.84234619140625,
+        100.35160064697266,
+        9.066527366638184
+      ],
+      "worldPositionFrame1": [
+        -54.84234619140625,
+        100.35160064697266,
+        9.066527366638184
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "lap_bar_0100",
+      "role": "safety_bar_hinge",
+      "parent": "car-coaster-01-00",
+      "localPosition": [
+        0.0,
+        0.4699999988079071,
+        0.550000011920929
+      ],
+      "worldPositionFrame1": [
+        -54.870323181152344,
+        100.41548919677734,
+        9.786622047424316
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-coaster-04",
+      "role": "seat_hip_anchor",
+      "parent": "car-coaster-01-00",
+      "localPosition": [
+        -0.33000001311302185,
+        -0.10000000149011612,
+        0.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        -54.93235397338867,
+        99.7345199584961,
+        9.648260116577148
+      ],
+      "seat_index": 4,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-coaster-04",
+      "role": "eye_anchor",
+      "parent": "seat-coaster-04",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -54.77824783325195,
+        99.38264465332031,
+        10.197202682495117
+      ],
+      "seat_index": 4,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-coaster-05",
+      "role": "seat_hip_anchor",
+      "parent": "car-coaster-01-00",
+      "localPosition": [
+        0.33000001311302185,
+        -0.10000000149011612,
+        0.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        -54.327789306640625,
+        99.9992904663086,
+        9.648260116577148
+      ],
+      "seat_index": 5,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-coaster-05",
+      "role": "eye_anchor",
+      "parent": "seat-coaster-05",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -54.173683166503906,
+        99.64741516113281,
+        10.197202682495117
+      ],
+      "seat_index": 5,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "car-coaster-01-01",
+      "role": "track_pose_pivot",
+      "parent": "train-coaster-01",
+      "localPosition": [
+        -54.13221740722656,
+        99.1307373046875,
+        8.127065658569336
+      ],
+      "worldPositionFrame1": [
+        -54.13221740722656,
+        99.1307373046875,
+        8.127065658569336
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "lap_bar_0101",
+      "role": "safety_bar_hinge",
+      "parent": "car-coaster-01-01",
+      "localPosition": [
+        0.0,
+        0.4699999988079071,
+        0.550000011920929
+      ],
+      "worldPositionFrame1": [
+        -54.199100494384766,
+        99.22334289550781,
+        8.841453552246094
+      ],
+      "seat_index": null,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-coaster-06",
+      "role": "seat_hip_anchor",
+      "parent": "car-coaster-01-01",
+      "localPosition": [
+        -0.33000001311302185,
+        -0.10000000149011612,
+        0.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        -54.11164474487305,
+        98.53861999511719,
+        8.740473747253418
+      ],
+      "seat_index": 6,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-coaster-06",
+      "role": "eye_anchor",
+      "parent": "seat-coaster-06",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -53.90708923339844,
+        98.25538635253906,
+        9.31216812133789
+      ],
+      "seat_index": 6,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "seat-coaster-07",
+      "role": "seat_hip_anchor",
+      "parent": "car-coaster-01-01",
+      "localPosition": [
+        0.33000001311302185,
+        -0.10000000149011612,
+        0.7799999713897705
+      ],
+      "worldPositionFrame1": [
+        -53.576595306396484,
+        98.92504119873047,
+        8.740473747253418
+      ],
+      "seat_index": 7,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    },
+    {
+      "name": "eye-coaster-07",
+      "role": "eye_anchor",
+      "parent": "seat-coaster-07",
+      "localPosition": [
+        0.0,
+        0.0,
+        0.6700000166893005
+      ],
+      "worldPositionFrame1": [
+        -53.372039794921875,
+        98.64180755615234,
+        9.31216812133789
+      ],
+      "seat_index": 7,
+      "pendingValidation": "modeling-placeholder-awaiting-runtime-seat-and-transfer-check"
+    }
+  ],
+  "runtimeOptimization": "Linked mesh source is editable. Dynamic-parent-aware material batching/LOD remains a later runtime export step; 2415+ source objects do not imply few draw calls."
+}
