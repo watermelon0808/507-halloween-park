@@ -11,10 +11,12 @@ function asset(id,file,kind){
  const bytes=fs.readFileSync(p);const entry={id,url:'/'+file,kind,bytes:bytes.length,sha256:crypto.createHash('sha256').update(bytes).digest('hex')};assets.push(entry);return entry;
 }
 for(const id of ids){
- const layout=JSON.parse(fs.readFileSync(path.join(root,`assets/production/world-v1/regions/${id}/layout.json`),'utf8'));
+ const localized=id==='ancient'&&fs.existsSync(path.join(root,'assets/world-v1/ancient-localized/layout.json'));
+ const layoutFile=localized?'assets/world-v1/ancient-localized/layout.json':`assets/production/world-v1/regions/${id}/layout.json`;
+ const layout=JSON.parse(fs.readFileSync(path.join(root,layoutFile),'utf8'));
  const art=asset(id,`assets/world-v1/regions/${id}.glb`,'region');
  const {nativeOrigin,gameOrigin,units,nativeToGame,markers,lightMarkers,authoredPaths,sharedTerrainSha256,sharedSurfaceRulesSha256}=layout;
- regions.push({id,name:names[id],nativeOrigin,gameOrigin,units,nativeToGame,markers,lightMarkers,authoredPaths,sharedTerrainSha256,sharedSurfaceRulesSha256,layoutSource:`assets/production/world-v1/regions/${id}/layout.json`,asset:art.url});
+ regions.push({id,name:names[id],nativeOrigin,gameOrigin,units,nativeToGame,markers,lightMarkers,authoredPaths,sharedTerrainSha256,sharedSurfaceRulesSha256,layoutSource:layoutFile,asset:art.url});
 }
 for(const id of ['base','structures','water'])asset('terrain-'+id,`assets/world-v1/terrain-${id}.glb`,'terrain');
 asset('landscape','assets/world-v1/landscape.glb','landscape');
@@ -70,6 +72,17 @@ if(fs.existsSync(path.join(root,'assets/world-v1/spirits/layout.json'))){
  if(layout.runtimeSha256!==art.sha256||layout.templates?.length!==8)throw new Error('Spirit templates are incomplete or their export differs.');
  document.spirits=layout;
  document.coordinateContract+=' Spirit templates use local Y-up coordinates and are positioned by absolute-time choreography.';
+}
+const guestIds=['noface','nyanko','hagrid'];
+if(guestIds.some(id=>fs.existsSync(path.join(root,`assets/world-v1/npc-${id}/layout.json`)))){
+ const placements=JSON.parse(fs.readFileSync(path.join(root,'assets/world-v1/named-npc-placements.json'),'utf8'));
+ const layouts={};for(const id of guestIds){const layout=JSON.parse(fs.readFileSync(path.join(root,`assets/world-v1/npc-${id}/layout.json`),'utf8')),art=asset('npc-'+id,`assets/world-v1/npc-${id}.glb`,'named-character');if(art.sha256!==layout.runtimeSha256)throw Error('Guest export differs: '+id);layouts[id]=layout;}
+ document.namedNPCs={components:guestIds.map(id=>'npc-'+id),layouts,characters:placements.characters};
+ for(const d of placements.characters){d.arrival={...d.home,x:d.home.x+(d.id==='hagrid'?-1.32:1.32)};d.arrivalYaw=d.id==='hagrid'?-Math.PI/2:Math.PI/2;document.park.destinations.push({id:'npc:'+d.id,name:d.name+' · 嘉宾互动',regionId:d.regionId,assetId:d.assetId,position:[d.arrival.x,d.arrival.y,d.arrival.z],yaw:d.arrivalYaw});}
+}
+const lifeIds=ids.map(id=>'life-'+id);
+if(lifeIds.some(id=>fs.existsSync(path.join(root,`assets/world-v1/${id}/layout.json`)))){
+ document.life={components:lifeIds};document.park.destinations.push({id:'activity:duet',name:'湖畔双人共鸣钟',regionId:'common',assetId:'life-common',position:[-55,4,-188.5],yaw:0});for(const id of lifeIds){const layout=JSON.parse(fs.readFileSync(path.join(root,`assets/world-v1/${id}/layout.json`),'utf8')),art=asset(id,`assets/world-v1/${id}.glb`,'lived-in-park');if(art.sha256!==layout.runtimeSha256)throw Error('Park life export differs: '+id);document[id]=layout;}
 }
 fs.writeFileSync(path.join(root,'assets/world-v1/world.json'),JSON.stringify(document,null,2)+'\n');
 console.log(JSON.stringify({regions:regions.length,assets:assets.length,totalBytes:assets.reduce((s,a)=>s+a.bytes,0)}));

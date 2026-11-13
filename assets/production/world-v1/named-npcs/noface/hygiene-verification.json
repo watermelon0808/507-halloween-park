@@ -1,0 +1,2593 @@
+{
+  "checkedAt": "2026-11-13T20:56:25.419359+00:00",
+  "scope": "Only this new No-Face source/export, its 12 embedded textures, 3 actual Blender PNGs and component README. Read-only inspection.",
+  "health": {
+    "ok": true,
+    "version": "5a62be6338d2812372b1da440e55c82922f97d53"
+  },
+  "capabilities": {
+    "ok": true,
+    "version": "5a62be6338d2812372b1da440e55c82922f97d53",
+    "tools": {
+      "c2patool": false,
+      "exiftool": true,
+      "qpdf": true,
+      "ghostscript": false,
+      "ffmpeg": true
+    },
+    "pixel_backends": {
+      "ctrlregen": false,
+      "diffusion": false
+    },
+    "scorers": {
+      "synthid": false,
+      "synthid_http": false,
+      "stylometry": true
+    },
+    "text_detectors": {
+      "markllm": false,
+      "gumbel": false,
+      "claude-text": false
+    },
+    "text_generators": {
+      "synthid_http": false,
+      "markllm": false
+    },
+    "harnesses": {
+      "markllm": false
+    }
+  },
+  "sourceSha256": "1094498a6eed997acab690232ca4eb64984372e4559234f7731278b7e2c2dc5f",
+  "runtimeSha256": "b80cc46be272a2a34bb51680dd0b0bc0d64058ca80b54b8926ba4efd480744ab",
+  "layerA": {
+    "length": 1307,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  },
+  "embeddedImages": [
+    {
+      "name": "NOFACE_IVORY_PORCELAIN_normal",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "decoded": true,
+      "sha256": "506a6db8ebfa4032af62ebf1c2e957e184ef65aa0b640f22a67300da5b40110e"
+    },
+    {
+      "name": "NOFACE_IVORY_PORCELAIN_basecolor",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "decoded": true,
+      "sha256": "fa3185149a58df61031ebf05f619202c96a82ba20dae191a13a91bc50a40749a"
+    },
+    {
+      "name": "NOFACE_IVORY_PORCELAIN_roughness",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "decoded": true,
+      "sha256": "85815c31ca1d124ab23ca3929a4a169cc8de301f72514f0f8439f51c98f390a9"
+    },
+    {
+      "name": "NOFACE_CHARCOAL_WOVEN_CLOTH_normal",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "decoded": true,
+      "sha256": "8d394d9a102273410274d66c9d345ff870f69ea86f397538199a00a6d46ad65d"
+    },
+    {
+      "name": "NOFACE_CHARCOAL_WOVEN_CLOTH_basecolor",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGBA",
+      "decoded": true,
+      "sha256": "899506d655eec7d4772a5cfe771dd5c482118ece082f5d29dd306a744633074e"
+    },
+    {
+      "name": "NOFACE_CHARCOAL_WOVEN_CLOTH_roughness",
+      "dimensions": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "decoded": true,
+      "sha256": "372aa88c7b56763fac530057d77050fee1ad048c4d04f1b7affe807cdb0ef37c"
+    },
+    {
+      "name": "NOFACE_SHADOW_HANDS_AND_CAVITIES_normal",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "decoded": true,
+      "sha256": "506a6db8ebfa4032af62ebf1c2e957e184ef65aa0b640f22a67300da5b40110e"
+    },
+    {
+      "name": "NOFACE_SHADOW_HANDS_AND_CAVITIES_basecolor",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "decoded": true,
+      "sha256": "12d696d1dac933f0ccc307c3580032bb45f6e7b648a14e0279d02b86220f8249"
+    },
+    {
+      "name": "NOFACE_SHADOW_HANDS_AND_CAVITIES_roughness",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "decoded": true,
+      "sha256": "8f146ca840504a731a0c5f63124ac7d4f328aa76e109d6696c6a3600cd38d615"
+    },
+    {
+      "name": "NOFACE_WARM_COTTON_TICKET_normal",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "decoded": true,
+      "sha256": "506a6db8ebfa4032af62ebf1c2e957e184ef65aa0b640f22a67300da5b40110e"
+    },
+    {
+      "name": "NOFACE_WARM_COTTON_TICKET_basecolor",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGBA",
+      "decoded": true,
+      "sha256": "5254d18f52c5877c02a3de26fefad37ae7cae772fe518f577286ff2a7a1eae78"
+    },
+    {
+      "name": "NOFACE_WARM_COTTON_TICKET_roughness",
+      "dimensions": [
+        256,
+        256
+      ],
+      "mode": "RGB",
+      "decoded": true,
+      "sha256": "57fbfb22cfa1668ca232d6dfcea43da1610ae5b03209c4491f1eb3ac778cc1c4"
+    }
+  ],
+  "records": [
+    {
+      "path": "assets/production/world-v1/named-npcs/noface/README.md",
+      "sha256": "983255b8aeb6ae8515ba42a90bca0cf1423a7f58f342828b00abbbd85d427f44",
+      "bytes": 3536,
+      "inspection": {
+        "ok": true,
+        "kind": "container",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-559clrv0\\input.md",
+          "format": "markdown",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {},
+          "details": {
+            "has_frontmatter": false,
+            "keys": []
+          },
+          "notes": [],
+          "suspicious_total": 0,
+          "layer_a_hits": []
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false
+    },
+    {
+      "path": "character.glb#NOFACE_IVORY_PORCELAIN_normal",
+      "sha256": "506a6db8ebfa4032af62ebf1c2e957e184ef65aa0b640f22a67300da5b40110e",
+      "bytes": 2287,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-1hbueq14\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_IVORY_PORCELAIN_basecolor",
+      "sha256": "fa3185149a58df61031ebf05f619202c96a82ba20dae191a13a91bc50a40749a",
+      "bytes": 17416,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-vieth2gq\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_IVORY_PORCELAIN_roughness",
+      "sha256": "85815c31ca1d124ab23ca3929a4a169cc8de301f72514f0f8439f51c98f390a9",
+      "bytes": 1501,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-ro368d74\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_CHARCOAL_WOVEN_CLOTH_normal",
+      "sha256": "8d394d9a102273410274d66c9d345ff870f69ea86f397538199a00a6d46ad65d",
+      "bytes": 12831,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-8abfl7rz\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        512,
+        512
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_CHARCOAL_WOVEN_CLOTH_basecolor",
+      "sha256": "899506d655eec7d4772a5cfe771dd5c482118ece082f5d29dd306a744633074e",
+      "bytes": 150315,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-0ivao6w3\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        512,
+        512
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_CHARCOAL_WOVEN_CLOTH_roughness",
+      "sha256": "372aa88c7b56763fac530057d77050fee1ad048c4d04f1b7affe807cdb0ef37c",
+      "bytes": 91677,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-dxbbaul3\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        512,
+        512
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_SHADOW_HANDS_AND_CAVITIES_normal",
+      "sha256": "506a6db8ebfa4032af62ebf1c2e957e184ef65aa0b640f22a67300da5b40110e",
+      "bytes": 2287,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-1hbueq14\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_SHADOW_HANDS_AND_CAVITIES_basecolor",
+      "sha256": "12d696d1dac933f0ccc307c3580032bb45f6e7b648a14e0279d02b86220f8249",
+      "bytes": 1856,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-00scuqkt\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_SHADOW_HANDS_AND_CAVITIES_roughness",
+      "sha256": "8f146ca840504a731a0c5f63124ac7d4f328aa76e109d6696c6a3600cd38d615",
+      "bytes": 3920,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-a_on0ddh\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_WARM_COTTON_TICKET_normal",
+      "sha256": "506a6db8ebfa4032af62ebf1c2e957e184ef65aa0b640f22a67300da5b40110e",
+      "bytes": 2287,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-1hbueq14\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_WARM_COTTON_TICKET_basecolor",
+      "sha256": "5254d18f52c5877c02a3de26fefad37ae7cae772fe518f577286ff2a7a1eae78",
+      "bytes": 18977,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-_p4d7wb8\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "character.glb#NOFACE_WARM_COTTON_TICKET_roughness",
+      "sha256": "57fbfb22cfa1668ca232d6dfcea43da1610ae5b03209c4491f1eb3ac778cc1c4",
+      "bytes": 3932,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-c33blcd8\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        256,
+        256
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "assets/production/world-v1/named-npcs/noface/contact-day.png",
+      "sha256": "41fae2e91a032e192434b715a26344e9c45bcd32176a97aa8866297fb11fb812",
+      "bytes": 2424603,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-zte3r8er\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        2400,
+        1000
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "assets/production/world-v1/named-npcs/noface/contact-night.png",
+      "sha256": "6b2cb7827a1cc8efdfc5ad4c28fbec80fe745f51311f79ddeced1ca02f9c315d",
+      "bytes": 2420167,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-5m9or9xm\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        2400,
+        1000
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ]
+    },
+    {
+      "path": "assets/production/world-v1/named-npcs/noface/offer-keyframes.png",
+      "sha256": "b47944aa2c97bed8f0538749e02b75739d5af8ca140f473ade6126e382cf3ad6",
+      "bytes": 2443945,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-bn5fzu_7\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "needsReview": false,
+      "modified": false,
+      "dimensions": [
+        2400,
+        1000
+      ],
+      "pngChunks": [
+        "IHDR",
+        "sRGB",
+        "gAMA",
+        "cHRM",
+        "eXIf",
+        "oFFs",
+        "pHYs",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "tEXt",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IDAT",
+        "IEND"
+      ]
+    }
+  ],
+  "needsReview": [],
+  "protectedHashesUnchanged": true,
+  "filesRewritten": 0,
+  "layerBEnabled": false,
+  "requiredAttributionRetained": true,
+  "keepNonAIMetadata": true,
+  "stripAllMetadata": false,
+  "pixelRemovalEnabled": false,
+  "limitations": [
+    "Blender source and normal exporter provenance retained; no unsupported binary rewrite.",
+    "C2patool unavailable is not verified absence of every possible content credential.",
+    "No claim to remove pixel-domain, secret-key or statistical watermarks."
+  ]
+}

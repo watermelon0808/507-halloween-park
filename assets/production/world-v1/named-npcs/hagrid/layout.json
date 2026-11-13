@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "id": "npc-hagrid",
+  "name": "海格",
+  "characterRoot": "HAGRID_CHARACTER_ROOT",
+  "upAxis": "Y",
+  "forwardAxis": "-Z",
+  "height": 2.9,
+  "radius": 0.65,
+  "headSocket": "HAGRID_HEAD_SOCKET",
+  "handSocket": "HAGRID_HAND_R_SOCKET",
+  "walkSpeed": 0.8,
+  "clips": {
+    "idle": "idle",
+    "walk": "walk",
+    "greet": "greet",
+    "interact": "interact",
+    "celebrate": "celebrate",
+    "parade": "parade",
+    "rest": "rest"
+  },
+  "clipDurations": {
+    "idle": 4.0,
+    "walk": 1.8,
+    "greet": 1.2,
+    "interact": 3.0,
+    "celebrate": 1.5,
+    "parade": 4.0,
+    "rest": 4.0
+  },
+  "props": {
+    "feed": {
+      "root": "PROP_HAGRID_FEED",
+      "socketPosition": [
+        0,
+        0,
+        0
+      ],
+      "socketRotation": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "creature": {
+    "root": "HAGRID_CREATURE_ROOT",
+    "name": "微翼幼兽",
+    "height": 0.65,
+    "headSocket": "HAGRID_CREATURE_HEAD_SOCKET",
+    "mouthSocket": "HAGRID_CREATURE_MOUTH_SOCKET",
+    "clips": {
+      "idle": "creature_idle",
+      "eat": "creature_eat",
+      "happy": "creature_happy"
+    },
+    "clipDurations": {
+      "creature_idle": 3.0,
+      "creature_eat": 2.0,
+      "creature_happy": 2.0
+    },
+    "suggestedContactOffset": [
+      -0.63,
+      0,
+      -0.72
+    ],
+    "suggestedRotationY": 3.141592653589793
+  },
+  "source": "assets/production/world-v1/named-npcs/hagrid/editable.blend",
+  "sourceSha256": "2a9ea29a58062b078c45026e4145f3e47a7aa7cda56a4e132f95ae55efae7e7e",
+  "runtime": "assets/production/world-v1/named-npcs/hagrid/character.glb",
+  "runtimeSha256": "62a2f9c8d60d144ec8b336610d5bd6d781f893f2abd68489eb67e8fa7829f0ad",
+  "triangles": 45228,
+  "creatureTriangles": 4916,
+  "materialCount": 6,
+  "textureStats": {
+    "originalAuthoredImages": 18,
+    "maximumSize": 512
+  },
+  "runtimeIntegrated": false,
+  "userApproved": false,
+  "referenceURLs": [
+    "https://www.harrypotter.com/fact-file/characters-and-pets/rubeus-hagrid"
+  ],
+  "sourceCredits": [
+    "New Blender-authored fan character, original mesh/UV/rig/animation and all baked texture pixels by this project.",
+    "Hagrid and Harry Potter characters and elements © & TM Warner Bros. Entertainment Inc.; publishing rights © J.K. Rowling. Not official licensed model artwork.",
+    "Official fact-file illustrated full body and film full-body/face photos were actually inspected; no reference-image pixels embedded in textures.",
+    "The small winged cub is an original friendly creature, not a cloned cat character."
+  ],
+  "interactionContact": {
+    "crouchHoldSeconds": [
+      1.08,
+      2.19
+    ],
+    "feedPalmExtendedSeconds": [
+      1.08,
+      2.19
+    ],
+    "feedTouchSeconds": 1.5,
+    "durationSeconds": 3,
+    "note": "Both ankles compensated to the authored rest height during crouch; right hand reaches toward the small creature and returns."
+  }
+}

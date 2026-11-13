@@ -7437,57 +7437,46 @@
       "userArtApproved": false
     },
     "currentCodeChecks": {
-      "build": "20261114D1",
-      "fullSuitePassed": 541,
-      "fullSuiteReport": "output/world-v1-D-release-verification.json",
-      "fullSuiteLog": "output/world-v1-D-full-tests.txt",
-      "architectureBrowserReport": "output/world-v1-park-visits-verification.json",
-      "architectureBrowserPassed": 8,
-      "spiritsBrowserReport": "output/world-v1-spirits-browser-verification.json",
-      "spiritsBrowserPassed": 14,
-      "publicDeploymentReport": "output/world-v1-park-architecture-public-verification.json",
-      "publicDeploymentPassed": 63,
-      "historicalBuildC": {
-        "build": "20261114C",
-        "fullSuitePassed": 499,
-        "fullSuiteReport": "output/world-v1-wan-hud-release-verification.json",
-        "fullSuiteLog": "output/world-v1-wan-hud-full-tests.txt",
-        "backendRelatedPassed": 40,
-        "motionRelatedPassed": 19,
-        "realGameHudBrowserPassed": 8,
-        "realGameHudBrowserReport": "output/world-v1-wan-hud-browser-verification.json",
-        "skillDomCasesPassed": 24,
-        "publicDeploymentPassed": 23,
-        "publicDeploymentReport": "output/world-v1-wan-hud-public-verification.json",
-        "realPublicMovementReport": "output/world-v1-wan-final-public-wire-verification.json",
-        "historicalBuildB": {
-          "build": "20261114B",
-          "fullSuitePassed": 487,
-          "fullSuiteReport": "output/world-v1-controls-unit-verification.json",
-          "fullSuiteLog": "output/world-v1-controls-buildB-full-tests.txt",
-          "inputFlightBrowserPassed": 34,
-          "realClockSpeedWindowsPassed": 15,
-          "mainBrowserPassed": 8,
-          "mainBrowserReport": "output/world-v1-controls-main-verification.json",
-          "publicDeploymentPassed": 22,
-          "publicDeploymentReport": "output/world-v1-controls-public-verification.json",
-          "historicalCheckpoint5a": {
-            "fullSuitePassed": 484,
-            "finalRideBrowserPassed": 13,
-            "mainBrowserPassed": 7,
-            "publicDeploymentPassed": 22,
-            "nominalFlightBeforeComfortTuning": [
-              13,
-              20
-            ],
-            "clockReport": "output/world-v1-authoritative-clock-fix-verification.json",
-            "mainBrowserReport": "output/world-v1-performance-main-verification.json",
-            "publicDeploymentReport": "output/world-v1-performance-public-verification.json"
-          },
-          "formalRelease": false
-        },
-        "formalRelease": false
-      }
+      "build": "20261114E",
+      "stage": "integrated-classroom-review",
+      "formalRelease": false,
+      "userArtApproved": false,
+      "fullSuite": {
+        "tests": 658,
+        "passed": 658,
+        "failed": 0,
+        "testConcurrency": 4,
+        "logSha256": "70c1abb9a2a4e06bd604744698157f421b0f244a43fff18266b68671b3e8b24c"
+      },
+      "runtime": {
+        "assets": 42,
+        "namedGuestModels": 3,
+        "separateCreature": 1,
+        "newLifePacks": 8,
+        "newMicroScenes": 16,
+        "localizedPhysicalSigns": 4,
+        "mapGroups": 8,
+        "mapDestinations": 14,
+        "newDistinctChallengeRegions": [
+          "underground",
+          "ocean",
+          "anime"
+        ],
+        "cooperativeDuetRounds": 3,
+        "duetDistinctPlayersRequired": 2,
+        "paradeFollowSeconds": 20,
+        "paradeRequiredRouteStages": 2,
+        "paradePhotoCountdownSeconds": 5
+      },
+      "browserReport": "output/world-v1-visitor-experience-verification.json",
+      "scopeDocument": "docs/E游园体验修复验收.md",
+      "remaining": [
+        "Forest memory and academy teaching remain basic loops.",
+        "Full art/lighting consistency and remaining attraction depth require further review.",
+        "First-person hand framing and effect/audio polish remain under visual review.",
+        "No twenty-device external-network or stable-60FPS acceptance.",
+        "Wardrobe, full 20 characters and cross-session persistence remain pending."
+      ]
     },
     "wanHudBuildC": {
       "build": "20261114C",
@@ -7597,6 +7586,101 @@
       "publicReport": "output/world-v1-park-architecture-public-verification.json",
       "publicChecksPassed": 63,
       "publicUrl": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=CLASS507"
+    },
+    "visitorExperience20261114E": {
+      "build": "20261114E",
+      "stage": "integrated-classroom-review",
+      "formalRelease": false,
+      "userArtApproved": false,
+      "fullSuite": {
+        "tests": 658,
+        "passed": 658,
+        "failed": 0,
+        "testConcurrency": 4,
+        "logSha256": "70c1abb9a2a4e06bd604744698157f421b0f244a43fff18266b68671b3e8b24c"
+      },
+      "runtime": {
+        "assets": 42,
+        "namedGuestModels": 3,
+        "separateCreature": 1,
+        "newLifePacks": 8,
+        "newMicroScenes": 16,
+        "localizedPhysicalSigns": 4,
+        "mapGroups": 8,
+        "mapDestinations": 14,
+        "newDistinctChallengeRegions": [
+          "underground",
+          "ocean",
+          "anime"
+        ],
+        "cooperativeDuetRounds": 3,
+        "duetDistinctPlayersRequired": 2,
+        "paradeFollowSeconds": 20,
+        "paradeRequiredRouteStages": 2,
+        "paradePhotoCountdownSeconds": 5
+      },
+      "browserReport": "output/world-v1-visitor-experience-verification.json",
+      "scopeDocument": "docs/E游园体验修复验收.md",
+      "remaining": [
+        "Forest memory and academy teaching remain basic loops.",
+        "Full art/lighting consistency and remaining attraction depth require further review.",
+        "First-person hand framing and effect/audio polish remain under visual review.",
+        "No twenty-device external-network or stable-60FPS acceptance.",
+        "Wardrobe, full 20 characters and cross-session persistence remain pending."
+      ]
+    },
+    "previousCodeChecks20261114D1": {
+      "build": "20261114D1",
+      "fullSuitePassed": 541,
+      "fullSuiteReport": "output/world-v1-D-release-verification.json",
+      "fullSuiteLog": "output/world-v1-D-full-tests.txt",
+      "architectureBrowserReport": "output/world-v1-park-visits-verification.json",
+      "architectureBrowserPassed": 8,
+      "spiritsBrowserReport": "output/world-v1-spirits-browser-verification.json",
+      "spiritsBrowserPassed": 14,
+      "publicDeploymentReport": "output/world-v1-park-architecture-public-verification.json",
+      "publicDeploymentPassed": 63,
+      "historicalBuildC": {
+        "build": "20261114C",
+        "fullSuitePassed": 499,
+        "fullSuiteReport": "output/world-v1-wan-hud-release-verification.json",
+        "fullSuiteLog": "output/world-v1-wan-hud-full-tests.txt",
+        "backendRelatedPassed": 40,
+        "motionRelatedPassed": 19,
+        "realGameHudBrowserPassed": 8,
+        "realGameHudBrowserReport": "output/world-v1-wan-hud-browser-verification.json",
+        "skillDomCasesPassed": 24,
+        "publicDeploymentPassed": 23,
+        "publicDeploymentReport": "output/world-v1-wan-hud-public-verification.json",
+        "realPublicMovementReport": "output/world-v1-wan-final-public-wire-verification.json",
+        "historicalBuildB": {
+          "build": "20261114B",
+          "fullSuitePassed": 487,
+          "fullSuiteReport": "output/world-v1-controls-unit-verification.json",
+          "fullSuiteLog": "output/world-v1-controls-buildB-full-tests.txt",
+          "inputFlightBrowserPassed": 34,
+          "realClockSpeedWindowsPassed": 15,
+          "mainBrowserPassed": 8,
+          "mainBrowserReport": "output/world-v1-controls-main-verification.json",
+          "publicDeploymentPassed": 22,
+          "publicDeploymentReport": "output/world-v1-controls-public-verification.json",
+          "historicalCheckpoint5a": {
+            "fullSuitePassed": 484,
+            "finalRideBrowserPassed": 13,
+            "mainBrowserPassed": 7,
+            "publicDeploymentPassed": 22,
+            "nominalFlightBeforeComfortTuning": [
+              13,
+              20
+            ],
+            "clockReport": "output/world-v1-authoritative-clock-fix-verification.json",
+            "mainBrowserReport": "output/world-v1-performance-main-verification.json",
+            "publicDeploymentReport": "output/world-v1-performance-public-verification.json"
+          },
+          "formalRelease": false
+        },
+        "formalRelease": false
+      }
     }
   }
 }

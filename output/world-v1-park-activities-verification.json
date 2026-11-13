@@ -1,0 +1,123 @@
+{
+  "scope": "Only independent CPU park-activities module, original fireworks code, tests, and new selected reader prose. No runtime client/server/scene/snapshots edited by this work.",
+  "tests": {
+    "tests": 28,
+    "pass": 28,
+    "fail": 0
+  },
+  "activityTests": 13,
+  "testCommand": "node --test tests/world-v1-park-activities.test.mjs tests/world-v1-effects.test.mjs tests/world-v1-effects-performance.test.mjs tests/world-v1-fireworks-silken.test.mjs tests/world-v1-fireworks-audio.test.mjs",
+  "moduleSha256": "2b35fe6029d5acfb9c3070c93802ca140781475b0725cbee4d06e4d23bbe9e77",
+  "contactPhases": {
+    "windup": 0.3,
+    "active": 0.25,
+    "recovery": 0.3
+  },
+  "duet": {
+    "distinctPlayers": 2,
+    "rounds": 3,
+    "windowSeconds": 1.2,
+    "padRadius": 1.8,
+    "minimumPadSpacing": 5,
+    "terrainVerifiedByThisModule": false
+  },
+  "parade": {
+    "minimumFollowSeconds": 20,
+    "minimumRouteStages": 2,
+    "minimumRealRouteDistance": 24,
+    "nearDistance": 8,
+    "stationaryTeleportFlyCredits": 0
+  },
+  "photo": {
+    "countdownSeconds": 5,
+    "radius": 3.5,
+    "minimumGroupPlayers": 2,
+    "locksMovementOrCamera": false
+  },
+  "hygiene": {
+    "layerA": {
+      "length": 1918,
+      "suspicious_total": 0,
+      "hits": [],
+      "notes": [
+        "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+        "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+        "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+        "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+        "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+      ]
+    },
+    "readerMetadata": {
+      "ok": true,
+      "kind": "container",
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-bx7nxj3x\\input.md",
+        "format": "markdown",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {},
+        "details": {
+          "has_frontmatter": false,
+          "keys": []
+        },
+        "notes": [],
+        "suspicious_total": 0,
+        "layer_a_hits": []
+      },
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      }
+    },
+    "filesRewritten": 0,
+    "normalMetadataPreserved": true,
+    "pixelRemoval": false,
+    "statisticalRewriting": false
+  },
+  "limitations": [
+    "Server/client/Blender marker integration belongs to parent; these modules alone are not a public playable release.",
+    "Twenty visitors were independent authoritative CPU objects following actual parade route samples, not twenty external network devices.",
+    "Image collection is a server-issued completion marker; browser screenshot export requires client integration.",
+    "Optional rewrites of five existing area quests were not started or represented by empty placeholder APIs."
+  ]
+}

@@ -1,0 +1,18 @@
+import fs from'node:fs/promises';import{createReadStream,constants}from'node:fs';import path from'node:path';import{createHash,randomUUID}from'node:crypto';import{fileURLToPath}from'node:url';
+const root=fileURLToPath(new URL('../',import.meta.url)),build='20261114D2',baseBuild='20261114D1',base=path.join(root,'.runtime/world-v1-published',baseBuild),relativeRoot='.runtime/world-v1-published/'+build,target=path.join(root,relativeRoot);
+const overlays=new Set(['world-v1-server.mjs','src/world-v1/client.js','src/world-v1/motion.js','src/world-v1/input-edges.js']);
+async function digest(file){const hash=createHash('sha256');for await(const bytes of createReadStream(file))hash.update(bytes);return hash.digest('hex');}
+const baseline=JSON.parse(await fs.readFile(path.join(base,'publication.json'),'utf8'));if(!baseline.completed||baseline.build!==baseBuild)throw Error('The frozen baseline is incomplete.');
+for(const dir of['.runtime','.runtime/world-v1-published'])if((await fs.lstat(path.join(root,dir))).isSymbolicLink())throw Error('Redirected publication parent.');
+const files=[...new Set([...baseline.files.map(r=>r.file),...overlays])].sort(),records=[];await fs.mkdir(target);
+for(const file of files){
+ if(file.includes('..')||path.isAbsolute(file))throw Error('Invalid publication path.');const source=path.join(overlays.has(file)?root:base,file),destination=path.join(target,file);await fs.mkdir(path.dirname(destination),{recursive:true});
+ let expected,metadata=await fs.stat(source);
+ if(file==='public/world-v1.html'){const html=(await fs.readFile(source,'utf8')).replaceAll(baseBuild,build);await fs.writeFile(destination,html,{flag:'wx'});expected=createHash('sha256').update(html).digest('hex');}
+ else{expected=await digest(source);if(!overlays.has(file)&&expected!==baseline.files.find(r=>r.file===file)?.sha256)throw Error('Frozen baseline differs: '+file);await fs.copyFile(source,destination,constants.COPYFILE_EXCL);await fs.utimes(destination,metadata.atime,metadata.mtime);}
+ if(await digest(destination)!==expected)throw Error('Copied content differs: '+file);records.push({file,bytes:(await fs.stat(destination)).size,sha256:expected,source:overlays.has(file)?'verified-input-hotfix-overlay':file==='public/world-v1.html'?'frozen-baseline-with-build-label':baseBuild});
+}
+for(const file of overlays)if(await digest(path.join(root,file))!==records.find(r=>r.file===file).sha256)throw Error('Input patch changed during publication.');
+await fs.symlink(path.join(root,'node_modules'),path.join(target,'node_modules'),process.platform==='win32'?'junction':'dir');
+const report={schemaVersion:1,completed:true,build,publishedAt:new Date().toISOString(),relativeRoot,entry:'world-v1-server.mjs',files:records,bytes:records.reduce((s,r)=>s+r.bytes,0),allSourceAndTargetHashesMatch:true,baseBuild,overlayFiles:[...overlays],unfinishedNpcSceneryAndFireworkWorkExcluded:true,dependencyReuse:baseline.dependencyReuse,serverRestarted:false};
+await fs.writeFile(path.join(target,'publication.json'),JSON.stringify(report,null,2)+'\n',{flag:'wx'});const pointer={schemaVersion:1,build,relativeRoot,entry:report.entry,reportSha256:await digest(path.join(target,'publication.json'))},temporary=path.join(root,'.runtime/world-v1-current.'+randomUUID()+'.tmp');await fs.writeFile(temporary,JSON.stringify(pointer,null,2)+'\n',{flag:'wx'});await fs.rename(temporary,path.join(root,'.runtime/world-v1-current.json'));await fs.writeFile(path.join(root,'output/world-v1-input-edge-publication-verification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({build,baseBuild,files:records.length,bytes:report.bytes,overlayFiles:report.overlayFiles,serverRestarted:false}));

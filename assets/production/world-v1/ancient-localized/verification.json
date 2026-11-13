@@ -1,0 +1,279 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "name": "New source/runtime hashes and original files preserved",
+      "pass": true,
+      "evidence": {
+        "assets\\production\\world-v1\\regions\\ancient\\editable.blend": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f",
+        "assets\\production\\world-v1\\regions\\ancient\\layout.json": "217166002d039da16bfe302bf86c9f9655635b65795cf5d460d129ff68f785d0",
+        "assets\\world-v1\\regions\\ancient.glb": "d873f8d41db29f9a4544079f66dc72b8a47d661bae4af99d8f9c1ebc0f347015"
+      }
+    },
+    {
+      "name": "All original layout physics, markers, paths and terrain contract retained exactly",
+      "pass": true,
+      "evidence": {
+        "originalKeys": [
+          "id",
+          "nativeOrigin",
+          "gameOrigin",
+          "units",
+          "nativeToGame",
+          "colliders",
+          "walkSurfaces",
+          "markers",
+          "lightMarkers",
+          "authoredPaths",
+          "worldRoadsAndWaterOwnedByRoot",
+          "sharedTerrainSha256",
+          "sharedSurfaceRulesSha256"
+        ],
+        "colliders": 47,
+        "walkSurfaces": 10,
+        "markers": 8
+      }
+    },
+    {
+      "name": "Only four original English glyph meshes replaced",
+      "pass": true,
+      "evidence": {
+        "unchangedObjects": 3896,
+        "replacements": [
+          {
+            "from": "MOON TEA",
+            "to": "月下茶馆"
+          },
+          {
+            "from": "PAPER WORKS",
+            "to": "纸作坊"
+          },
+          {
+            "from": "HERBAL HOUSE",
+            "to": "本草铺"
+          },
+          {
+            "from": "NIGHT MARKET",
+            "to": "夜游市集"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Actual raised letters fit retained plaques",
+      "pass": true,
+      "evidence": [
+        {
+          "name": "月下茶馆",
+          "bounds": {
+            "nativeMin": [
+              273.8860168457031,
+              352.0793151855469,
+              6.975733280181885
+            ],
+            "nativeMax": [
+              273.9339904785156,
+              353.91973876953125,
+              7.448625564575195
+            ],
+            "gameMin": [
+              273.8860168457031,
+              6.975733280181885,
+              -353.91973876953125
+            ],
+            "gameMax": [
+              273.9339904785156,
+              7.448625564575195,
+              -352.0793151855469
+            ]
+          },
+          "panel": {
+            "nativeMin": [
+              273.7099914550781,
+              349.70001220703125,
+              6.925000190734863
+            ],
+            "nativeMax": [
+              273.8900146484375,
+              356.29998779296875,
+              7.675000190734863
+            ],
+            "gameMin": [
+              273.7099914550781,
+              6.925000190734863,
+              -356.29998779296875
+            ],
+            "gameMax": [
+              273.8900146484375,
+              7.675000190734863,
+              -349.70001220703125
+            ]
+          }
+        },
+        {
+          "name": "纸作坊",
+          "bounds": {
+            "nativeMin": [
+              275.8860168457031,
+              382.302978515625,
+              6.976686477661133
+            ],
+            "nativeMax": [
+              275.9339904785156,
+              383.6901550292969,
+              7.444452285766602
+            ],
+            "gameMin": [
+              275.8860168457031,
+              6.976686477661133,
+              -383.6901550292969
+            ],
+            "gameMax": [
+              275.9339904785156,
+              7.444452285766602,
+              -382.302978515625
+            ]
+          },
+          "panel": {
+            "nativeMin": [
+              275.7099914550781,
+              379.70001220703125,
+              6.925000190734863
+            ],
+            "nativeMax": [
+              275.8900146484375,
+              386.29998779296875,
+              7.675000190734863
+            ],
+            "gameMin": [
+              275.7099914550781,
+              6.925000190734863,
+              -386.29998779296875
+            ],
+            "gameMax": [
+              275.8900146484375,
+              7.675000190734863,
+              -379.70001220703125
+            ]
+          }
+        },
+        {
+          "name": "本草铺",
+          "bounds": {
+            "nativeMin": [
+              276.8860168457031,
+              406.3013916015625,
+              6.982525825500488
+            ],
+            "nativeMax": [
+              276.9339904785156,
+              407.69378662109375,
+              7.446150302886963
+            ],
+            "gameMin": [
+              276.8860168457031,
+              6.982525825500488,
+              -407.69378662109375
+            ],
+            "gameMax": [
+              276.9339904785156,
+              7.446150302886963,
+              -406.3013916015625
+            ]
+          },
+          "panel": {
+            "nativeMin": [
+              276.7099914550781,
+              403.70001220703125,
+              6.925000190734863
+            ],
+            "nativeMax": [
+              276.8900146484375,
+              410.29998779296875,
+              7.675000190734863
+            ],
+            "gameMin": [
+              276.7099914550781,
+              6.925000190734863,
+              -410.29998779296875
+            ],
+            "gameMax": [
+              276.8900146484375,
+              7.675000190734863,
+              -403.70001220703125
+            ]
+          }
+        },
+        {
+          "name": "夜游市集",
+          "bounds": {
+            "nativeMin": [
+              317.07122802734375,
+              328.0660095214844,
+              6.97934627532959
+            ],
+            "nativeMax": [
+              318.9340515136719,
+              328.1139831542969,
+              7.448936462402344
+            ],
+            "gameMin": [
+              317.07122802734375,
+              6.97934627532959,
+              -328.1139831542969
+            ],
+            "gameMax": [
+              318.9340515136719,
+              7.448936462402344,
+              -328.0660095214844
+            ]
+          },
+          "panel": {
+            "nativeMin": [
+              314.70001220703125,
+              328.1099853515625,
+              6.925000190734863
+            ],
+            "nativeMax": [
+              321.29998779296875,
+              328.2900085449219,
+              7.675000190734863
+            ],
+            "gameMin": [
+              314.70001220703125,
+              6.925000190734863,
+              -328.2900085449219
+            ],
+            "gameMax": [
+              321.29998779296875,
+              7.675000190734863,
+              -328.1099853515625
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Staged GLB finite mesh bounds, actual UV/PBR/normal images and instancing retained",
+      "pass": true,
+      "evidence": {
+        "meshes": 33,
+        "primitives": 33,
+        "images": 18,
+        "instancing": 0
+      }
+    },
+    {
+      "name": "Eight actual same-source localized day/night views",
+      "pass": true,
+      "evidence": {
+        "views": 8,
+        "sourceSha256": "28f38a167c5408a5420bf731f8b1149ed8c1acc0e4c8831f94e3100c82bddef1"
+      }
+    }
+  ],
+  "sourceSha256": "28f38a167c5408a5420bf731f8b1149ed8c1acc0e4c8831f94e3100c82bddef1",
+  "runtimeSha256": "6a14d81a4b1ee29ef53aa22e73e4c2664762b1d67725c1a23ea9a0cf61126344",
+  "runtimeIntegrated": false,
+  "userApproved": false
+}

@@ -362,6 +362,9 @@ export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
   return { group, update, getHandPosition(side = 'right', target = new THREE.Vector3()) {
     const arm = side === 'left' ? leftArm : side === 'right' ? rightArm : null;
     return arm ? arm.hand.getWorldPosition(target) : null;
+  }, getHandQuaternion(side = 'right', target = new THREE.Quaternion()) {
+    const arm = side === 'left' ? leftArm : side === 'right' ? rightArm : null;
+    return arm ? arm.hand.getWorldQuaternion(target) : null;
   }, dispose() { unregisterArt();group.removeFromParent(); } };
 }
 
@@ -377,6 +380,7 @@ export function createFirstPersonHands(camera) {
   return {
     group,
     getHandPosition(side = 'right', target = new THREE.Vector3()) { return arms[side]?.hand.getWorldPosition(target) ?? null; },
+    getHandQuaternion(side = 'right', target = new THREE.Quaternion()) { return arms[side]?.hand.getWorldQuaternion(target) ?? null; },
     update(dt, { active = false, seated = false, action = null, time = 0, handTargets = null, handGrip = null, gripAxis = null, handWeight = 1, broom = false, mode = 'walk', wave = false } = {}) {
       const pose = getActionPose(action, time), transfer = pose.ride, busy = isActionBusy(action, time);
       const seatBlend = transfer?.seatBlend ?? Number(Boolean(seated));

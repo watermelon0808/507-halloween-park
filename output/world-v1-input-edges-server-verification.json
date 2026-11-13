@@ -1,0 +1,36 @@
+{
+  "checkedAt": "2026-11-13T20:57:13.264Z",
+  "passed": true,
+  "tests": 17,
+  "groups": {
+    "newPureEdgeRules": 8,
+    "newRealWebSocketEdgeCases": 5,
+    "inheritedCNativeRttAndFrozenLease": 4
+  },
+  "scope": "New ephemeral local servers, real WebSocket transport and explicitly injected authority clocks; one inherited native-RTT test runs on real wall time. No live service restart, browser/GPU or external-device claim.",
+  "implementation": "Control edge schedule is bounded to two seconds. Physics and actions retain server time. Legacy receipt controls remain unchanged.",
+  "cases": [
+    "32ms same-batch press/release with heartbeat cannot acknowledge the future stop early",
+    "600ms and one-second batches preserve actual authority travel at exactly configured speed",
+    "Focus neutral clears future queue and no stale scheduled movement resumes",
+    "Malformed/backward/future clocks, wrong edge ids and stale sequences cannot authorize movement",
+    "New edge input expires within two seconds; old clients keep receipt behavior"
+  ],
+  "files": [
+    {
+      "path": "src/world-v1/input-edges.js",
+      "sha256": "e0c75bff4414a7f16ec05b363cbab4fa17d0e4b0bcda6e10e7f9bc6cd8622a30"
+    },
+    {
+      "path": "tests/world-v1-input-edges.test.mjs",
+      "sha256": "a36311af6c6c0bcd8f008ca4073cf94941d1dfa214ac88d35422d213ceb6ec49"
+    },
+    {
+      "path": "tests/world-v1-input-edge-server.test.mjs",
+      "sha256": "5ec95daaa1d637ea4b74444e908cdb487d1ce6f49017751e8b321cbcc93a4280"
+    }
+  ],
+  "log": "output/world-v1-input-edges-target-tests.txt",
+  "logSha256": "a59bc5a5535c42924de1f169109f88619d3e1ab9913184e26fb8812694bc6209",
+  "remaining": "Client edge publication and prediction acknowledgement guard require the parent agent actual-browser verification; this report does not accept those UI changes."
+}

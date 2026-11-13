@@ -1,0 +1,3668 @@
+{
+  "createdAt": "2026-11-13T20:43:20.330Z",
+  "scope": "Pure-CPU reproduction of actual D1 client 50ms poll/keyboard-only key-set transitions and shared prediction/authority functions. No GPU, browser, live service mutation or claim of real WAN measurements.",
+  "sourceObservations": {
+    "client": "keydown adds held key, keyup deletes it; only frame poll sends input after >50ms. A 32ms pulse can fall entirely between polls.",
+    "prediction": "advance only bounds opposite correction when this frame has nonzero actual movement; on release it converges toward a stationary authority.",
+    "server": "same receipt timestamps replace earlier history frames; clock-coalesced press/release events lose their duration even with immediate edge sends."
+  },
+  "cases": [
+    {
+      "fps": 60,
+      "edgeSend": false,
+      "coalesced": false,
+      "tapMs": [
+        10,
+        42
+      ],
+      "movingMessages": 0,
+      "peakForward": 0.12919969558714683,
+      "finalForward": 1.0102496617037104e-9,
+      "authorityForward": 0,
+      "reverseFrames": 46,
+      "maxReverse": 0.0198345144112011,
+      "sent": [
+        {
+          "ms": 0,
+          "forward": 0,
+          "seq": 1
+        },
+        {
+          "ms": 67,
+          "forward": 0,
+          "seq": 5
+        },
+        {
+          "ms": 134,
+          "forward": 0,
+          "seq": 10
+        },
+        {
+          "ms": 200,
+          "forward": 0,
+          "seq": 15
+        },
+        {
+          "ms": 267,
+          "forward": 0,
+          "seq": 20
+        },
+        {
+          "ms": 334,
+          "forward": 0,
+          "seq": 25
+        },
+        {
+          "ms": 400,
+          "forward": 0,
+          "seq": 30
+        },
+        {
+          "ms": 467,
+          "forward": 0,
+          "seq": 35
+        },
+        {
+          "ms": 534,
+          "forward": 0,
+          "seq": 40
+        },
+        {
+          "ms": 600,
+          "forward": 0,
+          "seq": 45
+        },
+        {
+          "ms": 667,
+          "forward": 0,
+          "seq": 50
+        },
+        {
+          "ms": 734,
+          "forward": 0,
+          "seq": 55
+        },
+        {
+          "ms": 800,
+          "forward": 0,
+          "seq": 60
+        },
+        {
+          "ms": 867,
+          "forward": 0,
+          "seq": 65
+        },
+        {
+          "ms": 934,
+          "forward": 0,
+          "seq": 70
+        },
+        {
+          "ms": 1000,
+          "forward": 0,
+          "seq": 75
+        },
+        {
+          "ms": 1067,
+          "forward": 0,
+          "seq": 80
+        },
+        {
+          "ms": 1134,
+          "forward": 0,
+          "seq": 85
+        },
+        {
+          "ms": 1200,
+          "forward": 0,
+          "seq": 90
+        },
+        {
+          "ms": 1267,
+          "forward": 0,
+          "seq": 95
+        },
+        {
+          "ms": 1334,
+          "forward": 0,
+          "seq": 100
+        },
+        {
+          "ms": 1400,
+          "forward": 0,
+          "seq": 105
+        },
+        {
+          "ms": 1467,
+          "forward": 0,
+          "seq": 110
+        },
+        {
+          "ms": 1534,
+          "forward": 0,
+          "seq": 115
+        },
+        {
+          "ms": 1600,
+          "forward": 0,
+          "seq": 120
+        },
+        {
+          "ms": 1667,
+          "forward": 0,
+          "seq": 125
+        },
+        {
+          "ms": 1734,
+          "forward": 0,
+          "seq": 130
+        },
+        {
+          "ms": 1800,
+          "forward": 0,
+          "seq": 135
+        },
+        {
+          "ms": 1867,
+          "forward": 0,
+          "seq": 140
+        },
+        {
+          "ms": 1934,
+          "forward": 0,
+          "seq": 145
+        },
+        {
+          "ms": 2000,
+          "forward": 0,
+          "seq": 150
+        }
+      ],
+      "rows": [
+        {
+          "ms": 17,
+          "shownDistance": 0.06459984779357342,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 34,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 50,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 67,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 84,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 100,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 117,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 134,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 150,
+          "shownDistance": 0.10936518117594574,
+          "authorityDistance": 0,
+          "reverse": 0.0198345144112011,
+          "remainingOffset": 0.1093651811759503
+        },
+        {
+          "ms": 167,
+          "shownDistance": 0.09257562720479484,
+          "authorityDistance": 0,
+          "reverse": 0.016789553971150895,
+          "remainingOffset": 0.09257562720479293
+        },
+        {
+          "ms": 184,
+          "shownDistance": 0.07836357659914484,
+          "authorityDistance": 0,
+          "reverse": 0.014212050605650006,
+          "remainingOffset": 0.07836357659914357
+        },
+        {
+          "ms": 200,
+          "shownDistance": 0.06633333548823828,
+          "authorityDistance": 0,
+          "reverse": 0.012030241110906559,
+          "remainingOffset": 0.06633333548824188
+        },
+        {
+          "ms": 217,
+          "shownDistance": 0.05614995624183905,
+          "authorityDistance": 0,
+          "reverse": 0.010183379246399227,
+          "remainingOffset": 0.05614995624183477
+        },
+        {
+          "ms": 234,
+          "shownDistance": 0.04752991181211996,
+          "authorityDistance": 0,
+          "reverse": 0.008620044429719087,
+          "remainingOffset": 0.047529911812120795
+        },
+        {
+          "ms": 250,
+          "shownDistance": 0.040233201734622526,
+          "authorityDistance": 0,
+          "reverse": 0.007296710077497437,
+          "remainingOffset": 0.040233201734622075
+        },
+        {
+          "ms": 267,
+          "shownDistance": 0.03405667000220092,
+          "authorityDistance": 0,
+          "reverse": 0.0061765317324216085,
+          "remainingOffset": 0.034056670002194936
+        },
+        {
+          "ms": 284,
+          "shownDistance": 0.028828348767490297,
+          "authorityDistance": 0,
+          "reverse": 0.00522832123471062,
+          "remainingOffset": 0.028828348767488403
+        },
+        {
+          "ms": 300,
+          "shownDistance": 0.02440267039045807,
+          "authorityDistance": 0,
+          "reverse": 0.004425678377032227,
+          "remainingOffset": 0.024402670390453393
+        },
+        {
+          "ms": 317,
+          "shownDistance": 0.020656414524054867,
+          "authorityDistance": 0,
+          "reverse": 0.003746255866403203,
+          "remainingOffset": 0.0206564145240481
+        },
+        {
+          "ms": 334,
+          "shownDistance": 0.017485277396374954,
+          "authorityDistance": 0,
+          "reverse": 0.0031711371276799127,
+          "remainingOffset": 0.01748527739637177
+        },
+        {
+          "ms": 350,
+          "shownDistance": 0.014800967770668194,
+          "authorityDistance": 0,
+          "reverse": 0.00268430962570676,
+          "remainingOffset": 0.014800967770674335
+        },
+        {
+          "ms": 367,
+          "shownDistance": 0.01252874872857035,
+          "authorityDistance": 0,
+          "reverse": 0.002272219042097845,
+          "remainingOffset": 0.012528748728570797
+        },
+        {
+          "ms": 384,
+          "shownDistance": 0.010605356834474833,
+          "authorityDistance": 0,
+          "reverse": 0.0019233918940955164,
+          "remainingOffset": 0.010605356834481695
+        },
+        {
+          "ms": 400,
+          "shownDistance": 0.008977240746332882,
+          "authorityDistance": 0,
+          "reverse": 0.001628116088141951,
+          "remainingOffset": 0.008977240746326718
+        },
+        {
+          "ms": 417,
+          "shownDistance": 0.007599070231705696,
+          "authorityDistance": 0,
+          "reverse": 0.001378170514627186,
+          "remainingOffset": 0.007599070231708943
+        },
+        {
+          "ms": 434,
+          "shownDistance": 0.006432474077300299,
+          "authorityDistance": 0,
+          "reverse": 0.001166596154405397,
+          "remainingOffset": 0.006432474077301904
+        },
+        {
+          "ms": 450,
+          "shownDistance": 0.005444971752268657,
+          "authorityDistance": 0,
+          "reverse": 0.0009875023250316417,
+          "remainingOffset": 0.005444971752267318
+        },
+        {
+          "ms": 467,
+          "shownDistance": 0.004609069080842687,
+          "authorityDistance": 0,
+          "reverse": 0.0008359026714259699,
+          "remainingOffset": 0.004609069080839908
+        },
+        {
+          "ms": 484,
+          "shownDistance": 0.0039014927456832993,
+          "authorityDistance": 0,
+          "reverse": 0.0007075763351593878,
+          "remainingOffset": 0.003901492745689362
+        },
+        {
+          "ms": 500,
+          "shownDistance": 0.003302542309015166,
+          "authorityDistance": 0,
+          "reverse": 0.0005989504366681331,
+          "remainingOffset": 0.003302542309014217
+        },
+        {
+          "ms": 517,
+          "shownDistance": 0.0027955417102560887,
+          "authorityDistance": 0,
+          "reverse": 0.0005070005987590775,
+          "remainingOffset": 0.0027955417102585854
+        },
+        {
+          "ms": 534,
+          "shownDistance": 0.0023663749689006863,
+          "authorityDistance": 0,
+          "reverse": 0.00042916674135540234,
+          "remainingOffset": 0.0023663749689033444
+        },
+        {
+          "ms": 550,
+          "shownDistance": 0.002003093165413361,
+          "authorityDistance": 0,
+          "reverse": 0.0003632818034873253,
+          "remainingOffset": 0.0020030931654130262
+        },
+        {
+          "ms": 567,
+          "shownDistance": 0.001695581757772402,
+          "authorityDistance": 0,
+          "reverse": 0.0003075114076409591,
+          "remainingOffset": 0.0016955817577754184
+        },
+        {
+          "ms": 584,
+          "shownDistance": 0.0014352789710159186,
+          "authorityDistance": 0,
+          "reverse": 0.00026030278675648333,
+          "remainingOffset": 0.0014352789710147954
+        },
+        {
+          "ms": 600,
+          "shownDistance": 0.0012149374190784101,
+          "authorityDistance": 0,
+          "reverse": 0.00022034155193750848,
+          "remainingOffset": 0.0012149374190847805
+        },
+        {
+          "ms": 617,
+          "shownDistance": 0.00102842232213618,
+          "authorityDistance": 0,
+          "reverse": 0.00018651509694223023,
+          "remainingOffset": 0.0010284223221410358
+        },
+        {
+          "ms": 634,
+          "shownDistance": 0.0008705407011575517,
+          "authorityDistance": 0,
+          "reverse": 0.00015788162097862823,
+          "remainingOffset": 0.0008705407011619547
+        },
+        {
+          "ms": 650,
+          "shownDistance": 0.0007368967943079952,
+          "authorityDistance": 0,
+          "reverse": 0.00013364390684955652,
+          "remainingOffset": 0.0007368967943033289
+        },
+        {
+          "ms": 667,
+          "shownDistance": 0.0006237696695023942,
+          "authorityDistance": 0,
+          "reverse": 0.00011312712480560094,
+          "remainingOffset": 0.0006237696695082458
+        },
+        {
+          "ms": 684,
+          "shownDistance": 0.0005280096257820333,
+          "authorityDistance": 0,
+          "reverse": 0.00009576004372036095,
+          "remainingOffset": 0.0005280096257797881
+        },
+        {
+          "ms": 700,
+          "shownDistance": 0.00044695049878384907,
+          "authorityDistance": 0,
+          "reverse": 0.00008105912699818418,
+          "remainingOffset": 0.00044695049879082315
+        },
+        {
+          "ms": 717,
+          "shownDistance": 0.000378335429161325,
+          "authorityDistance": 0,
+          "reverse": 0.00006861506962252406,
+          "remainingOffset": 0.00037833542915717626
+        },
+        {
+          "ms": 734,
+          "shownDistance": 0.0003202540266613596,
+          "authorityDistance": 0,
+          "reverse": 0.000058081402499965407,
+          "remainingOffset": 0.0003202540266601973
+        },
+        {
+          "ms": 750,
+          "shownDistance": 0.0002710891808845872,
+          "authorityDistance": 0,
+          "reverse": 0.00004916484577677238,
+          "remainingOffset": 0.00027108918089147234
+        },
+        {
+          "ms": 767,
+          "shownDistance": 0.0002294720374464987,
+          "authorityDistance": 0,
+          "reverse": 0.00004161714343808853,
+          "remainingOffset": 0.0002294720374401972
+        },
+        {
+          "ms": 784,
+          "shownDistance": 0.0001942438860709217,
+          "authorityDistance": 0,
+          "reverse": 0.000035228151375577,
+          "remainingOffset": 0.00019424388606654168
+        },
+        {
+          "ms": 800,
+          "shownDistance": 0.00016442389973292393,
+          "authorityDistance": 0,
+          "reverse": 0.00002981998633799776,
+          "remainingOffset": 0.0001644238997307697
+        },
+        {
+          "ms": 817,
+          "shownDistance": 0.00013918182625616282,
+          "authorityDistance": 0,
+          "reverse": 0.000025242073476761107,
+          "remainingOffset": 0.0001391818262573433
+        },
+        {
+          "ms": 834,
+          "shownDistance": 0.00011781487236817156,
+          "authorityDistance": 0,
+          "reverse": 0.000021366953887991258,
+          "remainingOffset": 0.0001178148723637417
+        },
+        {
+          "ms": 850,
+          "shownDistance": 0.00009972813637659783,
+          "authorityDistance": 0,
+          "reverse": 0.000018086735991573732,
+          "remainingOffset": 0.0000997281363799774
+        },
+        {
+          "ms": 867,
+          "shownDistance": 0.00008441804490644245,
+          "authorityDistance": 0,
+          "reverse": 0.000015310091470155385,
+          "remainingOffset": 0.00008441804490304967
+        },
+        {
+          "ms": 884,
+          "shownDistance": 0.00007145833225763454,
+          "authorityDistance": 0,
+          "reverse": 0.000012959712648807908,
+          "remainingOffset": 0.00007145833226142679
+        },
+        {
+          "ms": 900,
+          "shownDistance": 0.00006048817235182469,
+          "authorityDistance": 0,
+          "reverse": 0.000010970159905809851,
+          "remainingOffset": 0.00006048817234724909
+        },
+        {
+          "ms": 917,
+          "shownDistance": 0.00005120213246812,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00005120213246398015
+        },
+        {
+          "ms": 934,
+          "shownDistance": 0.000043341669410779105,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000043341669406187624
+        },
+        {
+          "ms": 950,
+          "shownDistance": 0.00003668793108602131,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00003668793108247506
+        },
+        {
+          "ms": 967,
+          "shownDistance": 0.00003105566318595265,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00003105566318536146
+        },
+        {
+          "ms": 984,
+          "shownDistance": 0.000026288051344636187,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000026288051340766707
+        },
+        {
+          "ms": 1000,
+          "shownDistance": 0.000022252355051932682,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000022252355046220664
+        },
+        {
+          "ms": 1017,
+          "shownDistance": 0.000018836211879147413,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000018836211882403228
+        },
+        {
+          "ms": 1034,
+          "shownDistance": 0.000015944509129894868,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000015944509124621763
+        },
+        {
+          "ms": 1050,
+          "shownDistance": 0.000013496735590479148,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000013496735590807552
+        },
+        {
+          "ms": 1067,
+          "shownDistance": 0.000011424740023358027,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000011424740023299317
+        },
+        {
+          "ms": 1084,
+          "shownDistance": 0.0000096708336343454,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00000967083364134924
+        },
+        {
+          "ms": 1100,
+          "shownDistance": 0.000008186183933389657,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000008186183935930859
+        },
+        {
+          "ms": 1117,
+          "shownDistance": 0.000006929455096837955,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000069294550983585896
+        },
+        {
+          "ms": 1134,
+          "shownDistance": 0.0000058656571013671055,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000005865657104210638
+        },
+        {
+          "ms": 1150,
+          "shownDistance": 0.000004965171541471136,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000004965171540782107
+        },
+        {
+          "ms": 1167,
+          "shownDistance": 0.000004202926973562171,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000004202926970219025
+        },
+        {
+          "ms": 1184,
+          "shownDistance": 0.0000035577008645759634,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000003557700871340283
+        },
+        {
+          "ms": 1200,
+          "shownDistance": 0.0000030115287614762565,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000030115287644910903
+        },
+        {
+          "ms": 1217,
+          "shownDistance": 0.000002549204069168809,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000002549204063124118
+        },
+        {
+          "ms": 1234,
+          "shownDistance": 0.0000021578546522960096,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000002157854652451465
+        },
+        {
+          "ms": 1250,
+          "shownDistance": 0.0000018265845227460886,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000018265845281387624
+        },
+        {
+          "ms": 1267,
+          "shownDistance": 0.0000015461704236940932,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000001546170422037408
+        },
+        {
+          "ms": 1284,
+          "shownDistance": 0.0000013088050110354743,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000013088050058210736
+        },
+        {
+          "ms": 1300,
+          "shownDistance": 0.0000011078795267849273,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000011078795232867875
+        },
+        {
+          "ms": 1317,
+          "shownDistance": 9.377997685078299e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 9.377997698427911e-7
+        },
+        {
+          "ms": 1334,
+          "shownDistance": 7.93830366774273e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.938303667785466e-7
+        },
+        {
+          "ms": 1350,
+          "shownDistance": 6.719628942164491e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 6.719628981376354e-7
+        },
+        {
+          "ms": 1367,
+          "shownDistance": 5.688043103191376e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.688043130780416e-7
+        },
+        {
+          "ms": 1384,
+          "shownDistance": 4.814824592358491e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.814824560595215e-7
+        },
+        {
+          "ms": 1400,
+          "shownDistance": 4.075661053093427e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.075661025985363e-7
+        },
+        {
+          "ms": 1417,
+          "shownDistance": 3.449972609814722e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.4499725753455395e-7
+        },
+        {
+          "ms": 1434,
+          "shownDistance": 2.9203387441611994e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.920338736403806e-7
+        },
+        {
+          "ms": 1450,
+          "shownDistance": 2.472013420629082e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.4720133774224615e-7
+        },
+        {
+          "ms": 1467,
+          "shownDistance": 2.0925141086536314e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.0925141476732378e-7
+        },
+        {
+          "ms": 1484,
+          "shownDistance": 1.7712750377540942e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.7712749850804552e-7
+        },
+        {
+          "ms": 1500,
+          "shownDistance": 1.4993518959727226e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.499351949213773e-7
+        },
+        {
+          "ms": 1517,
+          "shownDistance": 1.2691739925685397e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.269174024188579e-7
+        },
+        {
+          "ms": 1534,
+          "shownDistance": 1.074332658390631e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0743326171815102e-7
+        },
+        {
+          "ms": 1550,
+          "shownDistance": 9.09402899651468e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 9.094029617808201e-8
+        },
+        {
+          "ms": 1567,
+          "shownDistance": 7.69793047084022e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.697929877088618e-8
+        },
+        {
+          "ms": 1584,
+          "shownDistance": 6.516157213809493e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 6.516156960444966e-8
+        },
+        {
+          "ms": 1600,
+          "shownDistance": 5.515808254585863e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.5158079980038764e-8
+        },
+        {
+          "ms": 1617,
+          "shownDistance": 4.669030317927536e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.6690306683157656e-8
+        },
+        {
+          "ms": 1634,
+          "shownDistance": 3.952249016947462e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.952249133683106e-8
+        },
+        {
+          "ms": 1650,
+          "shownDistance": 3.345506627283612e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.3455065650629216e-8
+        },
+        {
+          "ms": 1667,
+          "shownDistance": 2.831910705936025e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.831910167827335e-8
+        },
+        {
+          "ms": 1684,
+          "shownDistance": 2.397160869804793e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.397160203597751e-8
+        },
+        {
+          "ms": 1700,
+          "shownDistance": 2.0291523128435074e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.029152867912646e-8
+        },
+        {
+          "ms": 1717,
+          "shownDistance": 1.7176404298879788e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.7176408196974328e-8
+        },
+        {
+          "ms": 1734,
+          "shownDistance": 1.453950915220048e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.453951563800011e-8
+        },
+        {
+          "ms": 1750,
+          "shownDistance": 1.2307424412938417e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.2307428786217532e-8
+        },
+        {
+          "ms": 1767,
+          "shownDistance": 1.0418020224278735e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0418013547925813e-8
+        },
+        {
+          "ms": 1784,
+          "shownDistance": 8.818659580356325e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 8.818658077982027e-9
+        },
+        {
+          "ms": 1800,
+          "shownDistance": 7.464834084203176e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.46483417280316e-9
+        },
+        {
+          "ms": 1817,
+          "shownDistance": 6.318842338259856e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 6.3188457066168185e-9
+        },
+        {
+          "ms": 1834,
+          "shownDistance": 5.3487809736907366e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.348787413054655e-9
+        },
+        {
+          "ms": 1850,
+          "shownDistance": 4.527649366536934e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.527645344671833e-9
+        },
+        {
+          "ms": 1867,
+          "shownDistance": 3.832568040706974e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.832569041050772e-9
+        },
+        {
+          "ms": 1884,
+          "shownDistance": 3.2441960229334654e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.244199652631024e-9
+        },
+        {
+          "ms": 1900,
+          "shownDistance": 2.746148197729781e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.7461526453759897e-9
+        },
+        {
+          "ms": 1917,
+          "shownDistance": 2.324568981748598e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.3245680280707903e-9
+        },
+        {
+          "ms": 1934,
+          "shownDistance": 1.9677059981404454e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.967704354026936e-9
+        },
+        {
+          "ms": 1950,
+          "shownDistance": 1.6656258594593965e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.6656271673835315e-9
+        },
+        {
+          "ms": 1967,
+          "shownDistance": 1.4099299505687668e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.4099229576714793e-9
+        },
+        {
+          "ms": 1984,
+          "shownDistance": 1.1934702115468099e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.19347401717263e-9
+        },
+        {
+          "ms": 2000,
+          "shownDistance": 1.0102496617037104e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0102507232757097e-9
+        }
+      ]
+    },
+    {
+      "fps": 30,
+      "edgeSend": false,
+      "coalesced": false,
+      "tapMs": [
+        10,
+        42
+      ],
+      "movingMessages": 0,
+      "peakForward": 0.12919969558716105,
+      "finalForward": 1.0102638725584256e-9,
+      "authorityForward": 0,
+      "reverseFrames": 25,
+      "maxReverse": 0.03662406838235199,
+      "sent": [
+        {
+          "ms": 0,
+          "forward": 0,
+          "seq": 1
+        },
+        {
+          "ms": 67,
+          "forward": 0,
+          "seq": 3
+        },
+        {
+          "ms": 134,
+          "forward": 0,
+          "seq": 6
+        },
+        {
+          "ms": 200,
+          "forward": 0,
+          "seq": 9
+        },
+        {
+          "ms": 267,
+          "forward": 0,
+          "seq": 12
+        },
+        {
+          "ms": 334,
+          "forward": 0,
+          "seq": 15
+        },
+        {
+          "ms": 400,
+          "forward": 0,
+          "seq": 18
+        },
+        {
+          "ms": 467,
+          "forward": 0,
+          "seq": 21
+        },
+        {
+          "ms": 534,
+          "forward": 0,
+          "seq": 24
+        },
+        {
+          "ms": 600,
+          "forward": 0,
+          "seq": 27
+        },
+        {
+          "ms": 667,
+          "forward": 0,
+          "seq": 30
+        },
+        {
+          "ms": 734,
+          "forward": 0,
+          "seq": 33
+        },
+        {
+          "ms": 800,
+          "forward": 0,
+          "seq": 36
+        },
+        {
+          "ms": 867,
+          "forward": 0,
+          "seq": 39
+        },
+        {
+          "ms": 934,
+          "forward": 0,
+          "seq": 42
+        },
+        {
+          "ms": 1000,
+          "forward": 0,
+          "seq": 45
+        },
+        {
+          "ms": 1067,
+          "forward": 0,
+          "seq": 48
+        },
+        {
+          "ms": 1134,
+          "forward": 0,
+          "seq": 51
+        },
+        {
+          "ms": 1200,
+          "forward": 0,
+          "seq": 54
+        },
+        {
+          "ms": 1267,
+          "forward": 0,
+          "seq": 57
+        },
+        {
+          "ms": 1334,
+          "forward": 0,
+          "seq": 60
+        },
+        {
+          "ms": 1400,
+          "forward": 0,
+          "seq": 63
+        },
+        {
+          "ms": 1467,
+          "forward": 0,
+          "seq": 66
+        },
+        {
+          "ms": 1534,
+          "forward": 0,
+          "seq": 69
+        },
+        {
+          "ms": 1600,
+          "forward": 0,
+          "seq": 72
+        },
+        {
+          "ms": 1667,
+          "forward": 0,
+          "seq": 75
+        },
+        {
+          "ms": 1734,
+          "forward": 0,
+          "seq": 78
+        },
+        {
+          "ms": 1800,
+          "forward": 0,
+          "seq": 81
+        },
+        {
+          "ms": 1867,
+          "forward": 0,
+          "seq": 84
+        },
+        {
+          "ms": 1934,
+          "forward": 0,
+          "seq": 87
+        },
+        {
+          "ms": 2000,
+          "forward": 0,
+          "seq": 90
+        }
+      ],
+      "rows": [
+        {
+          "ms": 34,
+          "shownDistance": 0.12919969558716105,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 67,
+          "shownDistance": 0.12919969558716105,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 100,
+          "shownDistance": 0.12919969558716105,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 134,
+          "shownDistance": 0.12919969558716105,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 167,
+          "shownDistance": 0.09257562720480905,
+          "authorityDistance": 0,
+          "reverse": 0.03662406838235199,
+          "remainingOffset": 0.09257562720480311
+        },
+        {
+          "ms": 200,
+          "shownDistance": 0.06633333548825249,
+          "authorityDistance": 0,
+          "reverse": 0.026242291716556565,
+          "remainingOffset": 0.06633333548825238
+        },
+        {
+          "ms": 234,
+          "shownDistance": 0.047529911812134173,
+          "authorityDistance": 0,
+          "reverse": 0.018803423676118314,
+          "remainingOffset": 0.04752991181212832
+        },
+        {
+          "ms": 267,
+          "shownDistance": 0.03405667000220092,
+          "authorityDistance": 0,
+          "reverse": 0.013473241809933256,
+          "remainingOffset": 0.03405667000220513
+        },
+        {
+          "ms": 300,
+          "shownDistance": 0.02440267039045807,
+          "authorityDistance": 0,
+          "reverse": 0.009653999611742847,
+          "remainingOffset": 0.02440267039045608
+        },
+        {
+          "ms": 334,
+          "shownDistance": 0.017485277396374954,
+          "authorityDistance": 0,
+          "reverse": 0.006917392994083116,
+          "remainingOffset": 0.017485277396373695
+        },
+        {
+          "ms": 367,
+          "shownDistance": 0.01252874872857035,
+          "authorityDistance": 0,
+          "reverse": 0.004956528667804605,
+          "remainingOffset": 0.0125287487285708
+        },
+        {
+          "ms": 400,
+          "shownDistance": 0.008977240746332882,
+          "authorityDistance": 0,
+          "reverse": 0.0035515079822374673,
+          "remainingOffset": 0.008977240746332209
+        },
+        {
+          "ms": 434,
+          "shownDistance": 0.006432474077300299,
+          "authorityDistance": 0,
+          "reverse": 0.002544766669032583,
+          "remainingOffset": 0.006432474077305839
+        },
+        {
+          "ms": 467,
+          "shownDistance": 0.004609069080842687,
+          "authorityDistance": 0,
+          "reverse": 0.0018234049964576116,
+          "remainingOffset": 0.004609069080839909
+        },
+        {
+          "ms": 500,
+          "shownDistance": 0.003302542309015166,
+          "authorityDistance": 0,
+          "reverse": 0.0013065267718275209,
+          "remainingOffset": 0.003302542309021341
+        },
+        {
+          "ms": 534,
+          "shownDistance": 0.002366374968914897,
+          "authorityDistance": 0,
+          "reverse": 0.000936167340100269,
+          "remainingOffset": 0.0023663749689084496
+        },
+        {
+          "ms": 567,
+          "shownDistance": 0.0016955817577866128,
+          "authorityDistance": 0,
+          "reverse": 0.0006707932111282844,
+          "remainingOffset": 0.001695581757785601
+        },
+        {
+          "ms": 600,
+          "shownDistance": 0.001214937419092621,
+          "authorityDistance": 0,
+          "reverse": 0.0004806443386939918,
+          "remainingOffset": 0.001214937419091851
+        },
+        {
+          "ms": 634,
+          "shownDistance": 0.0008705407011717625,
+          "authorityDistance": 0,
+          "reverse": 0.00034439671792085846,
+          "remainingOffset": 0.0008705407011670211
+        },
+        {
+          "ms": 667,
+          "shownDistance": 0.0006237696695166051,
+          "authorityDistance": 0,
+          "reverse": 0.00024677103165515746,
+          "remainingOffset": 0.0006237696695184285
+        },
+        {
+          "ms": 700,
+          "shownDistance": 0.0004469504987980599,
+          "authorityDistance": 0,
+          "reverse": 0.00017681917071854514,
+          "remainingOffset": 0.00044695049879491243
+        },
+        {
+          "ms": 734,
+          "shownDistance": 0.0003202540266613596,
+          "authorityDistance": 0,
+          "reverse": 0.00012669647213670032,
+          "remainingOffset": 0.0003202540266631274
+        },
+        {
+          "ms": 767,
+          "shownDistance": 0.0002294720374464987,
+          "authorityDistance": 0,
+          "reverse": 0.00009078198921486091,
+          "remainingOffset": 0.00022947203744019725
+        },
+        {
+          "ms": 800,
+          "shownDistance": 0.00016442389973292393,
+          "authorityDistance": 0,
+          "reverse": 0.00006504813771357476,
+          "remainingOffset": 0.00016442389973157735
+        },
+        {
+          "ms": 834,
+          "shownDistance": 0.00011781487236817156,
+          "authorityDistance": 0,
+          "reverse": 0.000046609027364752365,
+          "remainingOffset": 0.00011781487236432044
+        },
+        {
+          "ms": 867,
+          "shownDistance": 0.00008441804490644245,
+          "authorityDistance": 0,
+          "reverse": 0.00003339682746172912,
+          "remainingOffset": 0.00008441804490304968
+        },
+        {
+          "ms": 900,
+          "shownDistance": 0.00006048817235182469,
+          "authorityDistance": 0,
+          "reverse": 0.00002392987255461776,
+          "remainingOffset": 0.0000604881723528902
+        },
+        {
+          "ms": 934,
+          "shownDistance": 0.000043341669410779105,
+          "authorityDistance": 0,
+          "reverse": 0.000017146502941045583,
+          "remainingOffset": 0.00004334166941022966
+        },
+        {
+          "ms": 967,
+          "shownDistance": 0.00003105566318595265,
+          "authorityDistance": 0,
+          "reverse": 0.000012286006224826451,
+          "remainingOffset": 0.000031055663185361465
+        },
+        {
+          "ms": 1000,
+          "shownDistance": 0.000022252355037721827,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000022252355043368833
+        },
+        {
+          "ms": 1034,
+          "shownDistance": 0.000015944509115684014,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00001594450912257834
+        },
+        {
+          "ms": 1067,
+          "shownDistance": 0.000011424740009147172,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000011424740013116795
+        },
+        {
+          "ms": 1100,
+          "shownDistance": 0.000008186183933389657,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000008186183931719028
+        },
+        {
+          "ms": 1134,
+          "shownDistance": 0.0000058656571013671055,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00000586565710119273
+        },
+        {
+          "ms": 1167,
+          "shownDistance": 0.000004202926973562171,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000004202926970219026
+        },
+        {
+          "ms": 1200,
+          "shownDistance": 0.000003011528775687111,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000030115287726124324
+        },
+        {
+          "ms": 1234,
+          "shownDistance": 0.0000021578546522960096,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000002157854658270661
+        },
+        {
+          "ms": 1267,
+          "shownDistance": 0.0000015461704236940932,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000015461704220374081
+        },
+        {
+          "ms": 1300,
+          "shownDistance": 0.0000011078795267849273,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000011078795200599596
+        },
+        {
+          "ms": 1334,
+          "shownDistance": 7.93830366774273e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.938303644664235e-7
+        },
+        {
+          "ms": 1367,
+          "shownDistance": 5.688043103191376e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.688043130780416e-7
+        },
+        {
+          "ms": 1400,
+          "shownDistance": 4.0756609109848796e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.07566097932992e-7
+        },
+        {
+          "ms": 1434,
+          "shownDistance": 2.9203387441611994e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.920338702973721e-7
+        },
+        {
+          "ms": 1467,
+          "shownDistance": 2.0925141086536314e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.092514147673238e-7
+        },
+        {
+          "ms": 1500,
+          "shownDistance": 1.4993518959727226e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.499351876667731e-7
+        },
+        {
+          "ms": 1534,
+          "shownDistance": 1.0743325162820838e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0743325651999997e-7
+        },
+        {
+          "ms": 1567,
+          "shownDistance": 7.697929049754748e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.697928858836383e-8
+        },
+        {
+          "ms": 1600,
+          "shownDistance": 5.515806833500392e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.515807190724814e-8
+        },
+        {
+          "ms": 1634,
+          "shownDistance": 3.952249016947462e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.952248555242382e-8
+        },
+        {
+          "ms": 1667,
+          "shownDistance": 2.831910705936025e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.831910167827335e-8
+        },
+        {
+          "ms": 1700,
+          "shownDistance": 2.0291523128435074e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.0291526895522846e-8
+        },
+        {
+          "ms": 1734,
+          "shownDistance": 1.453950915220048e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.4539514359992279e-8
+        },
+        {
+          "ms": 1767,
+          "shownDistance": 1.0418020224278735e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0418013547925814e-8
+        },
+        {
+          "ms": 1800,
+          "shownDistance": 7.464834084203176e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.464837684886683e-9
+        },
+        {
+          "ms": 1834,
+          "shownDistance": 5.348795184545452e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.348789929572466e-9
+        },
+        {
+          "ms": 1867,
+          "shownDistance": 3.832582251561689e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.832579223573126e-9
+        },
+        {
+          "ms": 1900,
+          "shownDistance": 2.746162408584496e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.7461651835933415e-9
+        },
+        {
+          "ms": 1934,
+          "shownDistance": 1.9677202089951606e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.9677133380522477e-9
+        },
+        {
+          "ms": 1967,
+          "shownDistance": 1.4099299505687668e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.409933140193833e-9
+        },
+        {
+          "ms": 2000,
+          "shownDistance": 1.0102638725584256e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0102589552982763e-9
+        }
+      ]
+    },
+    {
+      "fps": 60,
+      "edgeSend": true,
+      "coalesced": false,
+      "tapMs": [
+        10,
+        42
+      ],
+      "movingMessages": 1,
+      "peakForward": 0.12919969558714683,
+      "finalForward": 0.1216002448550455,
+      "authorityForward": 0.12160024642943768,
+      "reverseFrames": 6,
+      "maxReverse": 0.0198345144112011,
+      "sent": [
+        {
+          "ms": 0,
+          "forward": 0,
+          "seq": 1
+        },
+        {
+          "ms": 10,
+          "forward": 1,
+          "seq": 2
+        },
+        {
+          "ms": 42,
+          "forward": 0,
+          "seq": 5
+        },
+        {
+          "ms": 67,
+          "forward": 0,
+          "seq": 7
+        },
+        {
+          "ms": 134,
+          "forward": 0,
+          "seq": 12
+        },
+        {
+          "ms": 200,
+          "forward": 0,
+          "seq": 17
+        },
+        {
+          "ms": 267,
+          "forward": 0,
+          "seq": 22
+        },
+        {
+          "ms": 334,
+          "forward": 0,
+          "seq": 27
+        },
+        {
+          "ms": 400,
+          "forward": 0,
+          "seq": 32
+        },
+        {
+          "ms": 467,
+          "forward": 0,
+          "seq": 37
+        },
+        {
+          "ms": 534,
+          "forward": 0,
+          "seq": 42
+        },
+        {
+          "ms": 600,
+          "forward": 0,
+          "seq": 47
+        },
+        {
+          "ms": 667,
+          "forward": 0,
+          "seq": 52
+        },
+        {
+          "ms": 734,
+          "forward": 0,
+          "seq": 57
+        },
+        {
+          "ms": 800,
+          "forward": 0,
+          "seq": 62
+        },
+        {
+          "ms": 867,
+          "forward": 0,
+          "seq": 67
+        },
+        {
+          "ms": 934,
+          "forward": 0,
+          "seq": 72
+        },
+        {
+          "ms": 1000,
+          "forward": 0,
+          "seq": 77
+        },
+        {
+          "ms": 1067,
+          "forward": 0,
+          "seq": 82
+        },
+        {
+          "ms": 1134,
+          "forward": 0,
+          "seq": 87
+        },
+        {
+          "ms": 1200,
+          "forward": 0,
+          "seq": 92
+        },
+        {
+          "ms": 1267,
+          "forward": 0,
+          "seq": 97
+        },
+        {
+          "ms": 1334,
+          "forward": 0,
+          "seq": 102
+        },
+        {
+          "ms": 1400,
+          "forward": 0,
+          "seq": 107
+        },
+        {
+          "ms": 1467,
+          "forward": 0,
+          "seq": 112
+        },
+        {
+          "ms": 1534,
+          "forward": 0,
+          "seq": 117
+        },
+        {
+          "ms": 1600,
+          "forward": 0,
+          "seq": 122
+        },
+        {
+          "ms": 1667,
+          "forward": 0,
+          "seq": 127
+        },
+        {
+          "ms": 1734,
+          "forward": 0,
+          "seq": 132
+        },
+        {
+          "ms": 1800,
+          "forward": 0,
+          "seq": 137
+        },
+        {
+          "ms": 1867,
+          "forward": 0,
+          "seq": 142
+        },
+        {
+          "ms": 1934,
+          "forward": 0,
+          "seq": 147
+        },
+        {
+          "ms": 2000,
+          "forward": 0,
+          "seq": 152
+        }
+      ],
+      "rows": [
+        {
+          "ms": 17,
+          "shownDistance": 0.06459984779357342,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 34,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 50,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 67,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 84,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 100,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 117,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 134,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 150,
+          "shownDistance": 0.10936518117594574,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0.0198345144112011,
+          "remainingOffset": 0.1093651811759503
+        },
+        {
+          "ms": 167,
+          "shownDistance": 0.09257562720479484,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0.016789553971150895,
+          "remainingOffset": 0.09257562720479293
+        },
+        {
+          "ms": 184,
+          "shownDistance": 0.07836357659914484,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0.014212050605650006,
+          "remainingOffset": 0.07836357659914357
+        },
+        {
+          "ms": 200,
+          "shownDistance": 0.06633333548823828,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0.012030241110906559,
+          "remainingOffset": 0.06633333548824188
+        },
+        {
+          "ms": 217,
+          "shownDistance": 0.05614995624183905,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0.010183379246399227,
+          "remainingOffset": 0.05614995624183477
+        },
+        {
+          "ms": 234,
+          "shownDistance": 0.04752991181211996,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0.008620044429719087,
+          "remainingOffset": 0.047529911812120795
+        },
+        {
+          "ms": 250,
+          "shownDistance": 0.058901061819341294,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.06269918461009205
+        },
+        {
+          "ms": 267,
+          "shownDistance": 0.0685265324914468,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.05307371393798576
+        },
+        {
+          "ms": 284,
+          "shownDistance": 0.07667431750886067,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.04492592892057721
+        },
+        {
+          "ms": 300,
+          "shownDistance": 0.0835712686244392,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.038028977805003146
+        },
+        {
+          "ms": 317,
+          "shownDistance": 0.08940941170122585,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.03219083472820594
+        },
+        {
+          "ms": 334,
+          "shownDistance": 0.09435129312304014,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.027248953306400446
+        },
+        {
+          "ms": 350,
+          "shownDistance": 0.09853450543317877,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.023065740996263188
+        },
+        {
+          "ms": 367,
+          "shownDistance": 0.1020755182050408,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.019524728224397013
+        },
+        {
+          "ms": 384,
+          "shownDistance": 0.10507292080403374,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.01652732562540804
+        },
+        {
+          "ms": 400,
+          "shownDistance": 0.10761016732621442,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.013990079103220768
+        },
+        {
+          "ms": 417,
+          "shownDistance": 0.1097579001387885,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.01184234629065045
+        },
+        {
+          "ms": 434,
+          "shownDistance": 0.11157591671457112,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.010024329714861759
+        },
+        {
+          "ms": 450,
+          "shownDistance": 0.11311483452152515,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.008485411907912476
+        },
+        {
+          "ms": 467,
+          "shownDistance": 0.114417500321224,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.007182746108217109
+        },
+        {
+          "ms": 484,
+          "shownDistance": 0.1155201831142989,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.006080063315134963
+        },
+        {
+          "ms": 500,
+          "shownDistance": 0.11645358394699201,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.005146662482442813
+        },
+        {
+          "ms": 517,
+          "shownDistance": 0.11724369069386853,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.004356555735568002
+        },
+        {
+          "ms": 534,
+          "shownDistance": 0.11791250161580535,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0036877448136257004
+        },
+        {
+          "ms": 550,
+          "shownDistance": 0.11847863783863488,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.003121608590799903
+        },
+        {
+          "ms": 567,
+          "shownDistance": 0.11895786180505752,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0026423846243736606
+        },
+        {
+          "ms": 584,
+          "shownDistance": 0.11936351613476859,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0022367302946642536
+        },
+        {
+          "ms": 600,
+          "shownDistance": 0.11970689511149146,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0018933513179465802
+        },
+        {
+          "ms": 617,
+          "shownDistance": 0.11999755914000332,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0016026872894393386
+        },
+        {
+          "ms": 634,
+          "shownDistance": 0.12024360092821951,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0013566455012248742
+        },
+        {
+          "ms": 650,
+          "shownDistance": 0.12045187080549624,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0011483756239362463
+        },
+        {
+          "ms": 667,
+          "shownDistance": 0.12062816745046234,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0009720789789718888
+        },
+        {
+          "ms": 684,
+          "shownDistance": 0.12077739933859277,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0008228470908500313
+        },
+        {
+          "ms": 700,
+          "shownDistance": 0.12090372140465888,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0006965250247796169
+        },
+        {
+          "ms": 717,
+          "shownDistance": 0.12101065072502593,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0005895957044049278
+        },
+        {
+          "ms": 734,
+          "shownDistance": 0.1211011644405886,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0004990819888527799
+        },
+        {
+          "ms": 750,
+          "shownDistance": 0.12117778264665446,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0004224637827827994
+        },
+        {
+          "ms": 767,
+          "shownDistance": 0.12124263855788797,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0003576078715537977
+        },
+        {
+          "ms": 784,
+          "shownDistance": 0.12129753790148357,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0003027085279473198
+        },
+        {
+          "ms": 800,
+          "shownDistance": 0.12134400919255484,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0002562372368816935
+        },
+        {
+          "ms": 817,
+          "shownDistance": 0.12138334629118219,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00021690013825682077
+        },
+        {
+          "ms": 834,
+          "shownDistance": 0.12141664442627587,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0001836020031606463
+        },
+        {
+          "ms": 850,
+          "shownDistance": 0.12144483068911427,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00015541574032978012
+        },
+        {
+          "ms": 867,
+          "shownDistance": 0.12146868984548576,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00013155658394950405
+        },
+        {
+          "ms": 884,
+          "shownDistance": 0.12148888618533249,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00011136024410229306
+        },
+        {
+          "ms": 900,
+          "shownDistance": 0.12150598201792207,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000942644115143971
+        },
+        {
+          "ms": 917,
+          "shownDistance": 0.12152045332778982,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000797931016545055
+        },
+        {
+          "ms": 934,
+          "shownDistance": 0.12153270302711405,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00006754340232287793
+        },
+        {
+          "ms": 950,
+          "shownDistance": 0.12154307217373628,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00005717425570388034
+        },
+        {
+          "ms": 967,
+          "shownDistance": 0.12155184946685438,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00004839696258755766
+        },
+        {
+          "ms": 984,
+          "shownDistance": 0.12155927928506571,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00004096714437058232
+        },
+        {
+          "ms": 1000,
+          "shownDistance": 0.12156556849041067,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00003467793903182094
+        },
+        {
+          "ms": 1017,
+          "shownDistance": 0.12157089218779049,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000029354241647307342
+        },
+        {
+          "ms": 1034,
+          "shownDistance": 0.12157539860034206,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000024847829102468617
+        },
+        {
+          "ms": 1050,
+          "shownDistance": 0.12157921319619902,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000021033233232647605
+        },
+        {
+          "ms": 1067,
+          "shownDistance": 0.1215824421818894,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00001780424754679813
+        },
+        {
+          "ms": 1084,
+          "shownDistance": 0.12158517545925918,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000015070970173793166
+        },
+        {
+          "ms": 1100,
+          "shownDistance": 0.12158748912860062,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000012757300832470847
+        },
+        {
+          "ms": 1117,
+          "shownDistance": 0.12158944760741974,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000010798822013618388
+        },
+        {
+          "ms": 1134,
+          "shownDistance": 0.12159110542395979,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000009141005484874427
+        },
+        {
+          "ms": 1150,
+          "shownDistance": 0.12159250873534688,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.00000773769408415567
+        },
+        {
+          "ms": 1167,
+          "shownDistance": 0.1215936966128055,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000065498166350319914
+        },
+        {
+          "ms": 1184,
+          "shownDistance": 0.1215947021293573,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000005544300082939117
+        },
+        {
+          "ms": 1200,
+          "shownDistance": 0.12159555328074134,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000004693148695345673
+        },
+        {
+          "ms": 1217,
+          "shownDistance": 0.12159627376483684,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000003972664602804339
+        },
+        {
+          "ms": 1234,
+          "shownDistance": 0.12159688364145893,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000003362787985393703
+        },
+        {
+          "ms": 1250,
+          "shownDistance": 0.1215973998908737,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000028465385686891197
+        },
+        {
+          "ms": 1267,
+          "shownDistance": 0.12159783688656489,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000024095428775916254
+        },
+        {
+          "ms": 1284,
+          "shownDistance": 0.12159820679542577,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000020396340112216526
+        },
+        {
+          "ms": 1300,
+          "shownDistance": 0.12159851991651749,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.000001726512916545248
+        },
+        {
+          "ms": 1317,
+          "shownDistance": 0.12159878496780152,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000014614616316431463
+        },
+        {
+          "ms": 1334,
+          "shownDistance": 0.12159900932887524,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000012371005628147416
+        },
+        {
+          "ms": 1350,
+          "shownDistance": 0.12159919924641827,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 0.0000010471830179527334
+        },
+        {
+          "ms": 1367,
+          "shownDistance": 0.12159936000814753,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 8.864212873127885e-7
+        },
+        {
+          "ms": 1384,
+          "shownDistance": 0.1215994960900133,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 7.503394202642878e-7
+        },
+        {
+          "ms": 1400,
+          "shownDistance": 0.12159961128082841,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 6.351486101952523e-7
+        },
+        {
+          "ms": 1417,
+          "shownDistance": 0.12159970878774118,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 5.376416911199534e-7
+        },
+        {
+          "ms": 1434,
+          "shownDistance": 0.12159979132556487,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 4.551038660723249e-7
+        },
+        {
+          "ms": 1450,
+          "shownDistance": 0.12159986119232258,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 3.852371112602342e-7
+        },
+        {
+          "ms": 1467,
+          "shownDistance": 0.12159992033326716,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 3.2609617443144045e-7
+        },
+        {
+          "ms": 1484,
+          "shownDistance": 0.12159997039498194,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 2.760344522129563e-7
+        },
+        {
+          "ms": 1500,
+          "shownDistance": 0.12160001277131016,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 2.3365812222176623e-7
+        },
+        {
+          "ms": 1517,
+          "shownDistance": 0.12160004864210805,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.9778733033298258e-7
+        },
+        {
+          "ms": 1534,
+          "shownDistance": 0.12160007900607184,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.6742336054177277e-7
+        },
+        {
+          "ms": 1550,
+          "shownDistance": 0.12160010470861948,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.4172081950132996e-7
+        },
+        {
+          "ms": 1567,
+          "shownDistance": 0.12160012646535279,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.1996408374439716e-7
+        },
+        {
+          "ms": 1584,
+          "shownDistance": 0.12160014488203785,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.0154740453287937e-7
+        },
+        {
+          "ms": 1600,
+          "shownDistance": 0.12160016047141653,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 8.595801815970857e-8
+        },
+        {
+          "ms": 1617,
+          "shownDistance": 0.12160017366754516,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 7.276189148000883e-8
+        },
+        {
+          "ms": 1634,
+          "shownDistance": 0.1216001848378312,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 6.159161140630155e-8
+        },
+        {
+          "ms": 1650,
+          "shownDistance": 0.12160019429326496,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 5.213616929338809e-8
+        },
+        {
+          "ms": 1667,
+          "shownDistance": 0.12160020229711677,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 4.413231451265621e-8
+        },
+        {
+          "ms": 1684,
+          "shownDistance": 0.12160020907224123,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 3.7357197712088305e-8
+        },
+        {
+          "ms": 1700,
+          "shownDistance": 0.12160021480725902,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 3.162218408585067e-8
+        },
+        {
+          "ms": 1717,
+          "shownDistance": 0.12160021966184331,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 2.67676009297994e-8
+        },
+        {
+          "ms": 1734,
+          "shownDistance": 0.12160022377115354,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 2.26582850062402e-8
+        },
+        {
+          "ms": 1750,
+          "shownDistance": 0.1216002272496155,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.9179823440054607e-8
+        },
+        {
+          "ms": 1767,
+          "shownDistance": 0.12160023019406196,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.6235370028634854e-8
+        },
+        {
+          "ms": 1784,
+          "shownDistance": 0.12160023268648956,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.3742944026076208e-8
+        },
+        {
+          "ms": 1800,
+          "shownDistance": 0.1216002347962899,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.1633154423646852e-8
+        },
+        {
+          "ms": 1817,
+          "shownDistance": 0.12160023658218222,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 9.847252622447465e-9
+        },
+        {
+          "ms": 1834,
+          "shownDistance": 0.12160023809391873,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 8.335519385282953e-9
+        },
+        {
+          "ms": 1850,
+          "shownDistance": 0.12160023937357778,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 7.055864451669984e-9
+        },
+        {
+          "ms": 1867,
+          "shownDistance": 0.12160024045677176,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 5.972660311643974e-9
+        },
+        {
+          "ms": 1884,
+          "shownDistance": 0.12160024137368453,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 5.055747802786104e-9
+        },
+        {
+          "ms": 1900,
+          "shownDistance": 0.12160024214983878,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 4.279602646578824e-9
+        },
+        {
+          "ms": 1917,
+          "shownDistance": 0.12160024280683501,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 3.6226054301224797e-9
+        },
+        {
+          "ms": 1934,
+          "shownDistance": 0.1216002433629626,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 3.0664692930881812e-9
+        },
+        {
+          "ms": 1950,
+          "shownDistance": 0.12160024383372559,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 2.5957151098594444e-9
+        },
+        {
+          "ms": 1967,
+          "shownDistance": 0.12160024423221216,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 2.197225403518452e-9
+        },
+        {
+          "ms": 1984,
+          "shownDistance": 0.12160024456952101,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.8599111495437747e-9
+        },
+        {
+          "ms": 2000,
+          "shownDistance": 0.1216002448550455,
+          "authorityDistance": 0.12160024642943768,
+          "reverse": 0,
+          "remainingOffset": 1.5743854668483487e-9
+        }
+      ]
+    },
+    {
+      "fps": 60,
+      "edgeSend": true,
+      "coalesced": true,
+      "tapMs": [
+        10,
+        42
+      ],
+      "movingMessages": 1,
+      "peakForward": 0.12919969558714683,
+      "finalForward": 1.0102496617037104e-9,
+      "authorityForward": 0,
+      "reverseFrames": 46,
+      "maxReverse": 0.0198345144112011,
+      "sent": [
+        {
+          "ms": 0,
+          "forward": 0,
+          "seq": 1
+        },
+        {
+          "ms": 10,
+          "forward": 1,
+          "seq": 2
+        },
+        {
+          "ms": 42,
+          "forward": 0,
+          "seq": 5
+        },
+        {
+          "ms": 67,
+          "forward": 0,
+          "seq": 7
+        },
+        {
+          "ms": 134,
+          "forward": 0,
+          "seq": 12
+        },
+        {
+          "ms": 200,
+          "forward": 0,
+          "seq": 17
+        },
+        {
+          "ms": 267,
+          "forward": 0,
+          "seq": 22
+        },
+        {
+          "ms": 334,
+          "forward": 0,
+          "seq": 27
+        },
+        {
+          "ms": 400,
+          "forward": 0,
+          "seq": 32
+        },
+        {
+          "ms": 467,
+          "forward": 0,
+          "seq": 37
+        },
+        {
+          "ms": 534,
+          "forward": 0,
+          "seq": 42
+        },
+        {
+          "ms": 600,
+          "forward": 0,
+          "seq": 47
+        },
+        {
+          "ms": 667,
+          "forward": 0,
+          "seq": 52
+        },
+        {
+          "ms": 734,
+          "forward": 0,
+          "seq": 57
+        },
+        {
+          "ms": 800,
+          "forward": 0,
+          "seq": 62
+        },
+        {
+          "ms": 867,
+          "forward": 0,
+          "seq": 67
+        },
+        {
+          "ms": 934,
+          "forward": 0,
+          "seq": 72
+        },
+        {
+          "ms": 1000,
+          "forward": 0,
+          "seq": 77
+        },
+        {
+          "ms": 1067,
+          "forward": 0,
+          "seq": 82
+        },
+        {
+          "ms": 1134,
+          "forward": 0,
+          "seq": 87
+        },
+        {
+          "ms": 1200,
+          "forward": 0,
+          "seq": 92
+        },
+        {
+          "ms": 1267,
+          "forward": 0,
+          "seq": 97
+        },
+        {
+          "ms": 1334,
+          "forward": 0,
+          "seq": 102
+        },
+        {
+          "ms": 1400,
+          "forward": 0,
+          "seq": 107
+        },
+        {
+          "ms": 1467,
+          "forward": 0,
+          "seq": 112
+        },
+        {
+          "ms": 1534,
+          "forward": 0,
+          "seq": 117
+        },
+        {
+          "ms": 1600,
+          "forward": 0,
+          "seq": 122
+        },
+        {
+          "ms": 1667,
+          "forward": 0,
+          "seq": 127
+        },
+        {
+          "ms": 1734,
+          "forward": 0,
+          "seq": 132
+        },
+        {
+          "ms": 1800,
+          "forward": 0,
+          "seq": 137
+        },
+        {
+          "ms": 1867,
+          "forward": 0,
+          "seq": 142
+        },
+        {
+          "ms": 1934,
+          "forward": 0,
+          "seq": 147
+        },
+        {
+          "ms": 2000,
+          "forward": 0,
+          "seq": 152
+        }
+      ],
+      "rows": [
+        {
+          "ms": 17,
+          "shownDistance": 0.06459984779357342,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 34,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 50,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 67,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 84,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 100,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 117,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 134,
+          "shownDistance": 0.12919969558714683,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0
+        },
+        {
+          "ms": 150,
+          "shownDistance": 0.10936518117594574,
+          "authorityDistance": 0,
+          "reverse": 0.0198345144112011,
+          "remainingOffset": 0.1093651811759503
+        },
+        {
+          "ms": 167,
+          "shownDistance": 0.09257562720479484,
+          "authorityDistance": 0,
+          "reverse": 0.016789553971150895,
+          "remainingOffset": 0.09257562720479293
+        },
+        {
+          "ms": 184,
+          "shownDistance": 0.07836357659914484,
+          "authorityDistance": 0,
+          "reverse": 0.014212050605650006,
+          "remainingOffset": 0.07836357659914357
+        },
+        {
+          "ms": 200,
+          "shownDistance": 0.06633333548823828,
+          "authorityDistance": 0,
+          "reverse": 0.012030241110906559,
+          "remainingOffset": 0.06633333548824188
+        },
+        {
+          "ms": 217,
+          "shownDistance": 0.05614995624183905,
+          "authorityDistance": 0,
+          "reverse": 0.010183379246399227,
+          "remainingOffset": 0.05614995624183477
+        },
+        {
+          "ms": 234,
+          "shownDistance": 0.04752991181211996,
+          "authorityDistance": 0,
+          "reverse": 0.008620044429719087,
+          "remainingOffset": 0.047529911812120795
+        },
+        {
+          "ms": 250,
+          "shownDistance": 0.040233201734622526,
+          "authorityDistance": 0,
+          "reverse": 0.007296710077497437,
+          "remainingOffset": 0.040233201734622075
+        },
+        {
+          "ms": 267,
+          "shownDistance": 0.03405667000220092,
+          "authorityDistance": 0,
+          "reverse": 0.0061765317324216085,
+          "remainingOffset": 0.034056670002194936
+        },
+        {
+          "ms": 284,
+          "shownDistance": 0.028828348767490297,
+          "authorityDistance": 0,
+          "reverse": 0.00522832123471062,
+          "remainingOffset": 0.028828348767488403
+        },
+        {
+          "ms": 300,
+          "shownDistance": 0.02440267039045807,
+          "authorityDistance": 0,
+          "reverse": 0.004425678377032227,
+          "remainingOffset": 0.024402670390453393
+        },
+        {
+          "ms": 317,
+          "shownDistance": 0.020656414524054867,
+          "authorityDistance": 0,
+          "reverse": 0.003746255866403203,
+          "remainingOffset": 0.0206564145240481
+        },
+        {
+          "ms": 334,
+          "shownDistance": 0.017485277396374954,
+          "authorityDistance": 0,
+          "reverse": 0.0031711371276799127,
+          "remainingOffset": 0.01748527739637177
+        },
+        {
+          "ms": 350,
+          "shownDistance": 0.014800967770668194,
+          "authorityDistance": 0,
+          "reverse": 0.00268430962570676,
+          "remainingOffset": 0.014800967770674335
+        },
+        {
+          "ms": 367,
+          "shownDistance": 0.01252874872857035,
+          "authorityDistance": 0,
+          "reverse": 0.002272219042097845,
+          "remainingOffset": 0.012528748728570797
+        },
+        {
+          "ms": 384,
+          "shownDistance": 0.010605356834474833,
+          "authorityDistance": 0,
+          "reverse": 0.0019233918940955164,
+          "remainingOffset": 0.010605356834481695
+        },
+        {
+          "ms": 400,
+          "shownDistance": 0.008977240746332882,
+          "authorityDistance": 0,
+          "reverse": 0.001628116088141951,
+          "remainingOffset": 0.008977240746326718
+        },
+        {
+          "ms": 417,
+          "shownDistance": 0.007599070231705696,
+          "authorityDistance": 0,
+          "reverse": 0.001378170514627186,
+          "remainingOffset": 0.007599070231708943
+        },
+        {
+          "ms": 434,
+          "shownDistance": 0.006432474077300299,
+          "authorityDistance": 0,
+          "reverse": 0.001166596154405397,
+          "remainingOffset": 0.006432474077301904
+        },
+        {
+          "ms": 450,
+          "shownDistance": 0.005444971752268657,
+          "authorityDistance": 0,
+          "reverse": 0.0009875023250316417,
+          "remainingOffset": 0.005444971752267318
+        },
+        {
+          "ms": 467,
+          "shownDistance": 0.004609069080842687,
+          "authorityDistance": 0,
+          "reverse": 0.0008359026714259699,
+          "remainingOffset": 0.004609069080839908
+        },
+        {
+          "ms": 484,
+          "shownDistance": 0.0039014927456832993,
+          "authorityDistance": 0,
+          "reverse": 0.0007075763351593878,
+          "remainingOffset": 0.003901492745689362
+        },
+        {
+          "ms": 500,
+          "shownDistance": 0.003302542309015166,
+          "authorityDistance": 0,
+          "reverse": 0.0005989504366681331,
+          "remainingOffset": 0.003302542309014217
+        },
+        {
+          "ms": 517,
+          "shownDistance": 0.0027955417102560887,
+          "authorityDistance": 0,
+          "reverse": 0.0005070005987590775,
+          "remainingOffset": 0.0027955417102585854
+        },
+        {
+          "ms": 534,
+          "shownDistance": 0.0023663749689006863,
+          "authorityDistance": 0,
+          "reverse": 0.00042916674135540234,
+          "remainingOffset": 0.0023663749689033444
+        },
+        {
+          "ms": 550,
+          "shownDistance": 0.002003093165413361,
+          "authorityDistance": 0,
+          "reverse": 0.0003632818034873253,
+          "remainingOffset": 0.0020030931654130262
+        },
+        {
+          "ms": 567,
+          "shownDistance": 0.001695581757772402,
+          "authorityDistance": 0,
+          "reverse": 0.0003075114076409591,
+          "remainingOffset": 0.0016955817577754184
+        },
+        {
+          "ms": 584,
+          "shownDistance": 0.0014352789710159186,
+          "authorityDistance": 0,
+          "reverse": 0.00026030278675648333,
+          "remainingOffset": 0.0014352789710147954
+        },
+        {
+          "ms": 600,
+          "shownDistance": 0.0012149374190784101,
+          "authorityDistance": 0,
+          "reverse": 0.00022034155193750848,
+          "remainingOffset": 0.0012149374190847805
+        },
+        {
+          "ms": 617,
+          "shownDistance": 0.00102842232213618,
+          "authorityDistance": 0,
+          "reverse": 0.00018651509694223023,
+          "remainingOffset": 0.0010284223221410358
+        },
+        {
+          "ms": 634,
+          "shownDistance": 0.0008705407011575517,
+          "authorityDistance": 0,
+          "reverse": 0.00015788162097862823,
+          "remainingOffset": 0.0008705407011619547
+        },
+        {
+          "ms": 650,
+          "shownDistance": 0.0007368967943079952,
+          "authorityDistance": 0,
+          "reverse": 0.00013364390684955652,
+          "remainingOffset": 0.0007368967943033289
+        },
+        {
+          "ms": 667,
+          "shownDistance": 0.0006237696695023942,
+          "authorityDistance": 0,
+          "reverse": 0.00011312712480560094,
+          "remainingOffset": 0.0006237696695082458
+        },
+        {
+          "ms": 684,
+          "shownDistance": 0.0005280096257820333,
+          "authorityDistance": 0,
+          "reverse": 0.00009576004372036095,
+          "remainingOffset": 0.0005280096257797881
+        },
+        {
+          "ms": 700,
+          "shownDistance": 0.00044695049878384907,
+          "authorityDistance": 0,
+          "reverse": 0.00008105912699818418,
+          "remainingOffset": 0.00044695049879082315
+        },
+        {
+          "ms": 717,
+          "shownDistance": 0.000378335429161325,
+          "authorityDistance": 0,
+          "reverse": 0.00006861506962252406,
+          "remainingOffset": 0.00037833542915717626
+        },
+        {
+          "ms": 734,
+          "shownDistance": 0.0003202540266613596,
+          "authorityDistance": 0,
+          "reverse": 0.000058081402499965407,
+          "remainingOffset": 0.0003202540266601973
+        },
+        {
+          "ms": 750,
+          "shownDistance": 0.0002710891808845872,
+          "authorityDistance": 0,
+          "reverse": 0.00004916484577677238,
+          "remainingOffset": 0.00027108918089147234
+        },
+        {
+          "ms": 767,
+          "shownDistance": 0.0002294720374464987,
+          "authorityDistance": 0,
+          "reverse": 0.00004161714343808853,
+          "remainingOffset": 0.0002294720374401972
+        },
+        {
+          "ms": 784,
+          "shownDistance": 0.0001942438860709217,
+          "authorityDistance": 0,
+          "reverse": 0.000035228151375577,
+          "remainingOffset": 0.00019424388606654168
+        },
+        {
+          "ms": 800,
+          "shownDistance": 0.00016442389973292393,
+          "authorityDistance": 0,
+          "reverse": 0.00002981998633799776,
+          "remainingOffset": 0.0001644238997307697
+        },
+        {
+          "ms": 817,
+          "shownDistance": 0.00013918182625616282,
+          "authorityDistance": 0,
+          "reverse": 0.000025242073476761107,
+          "remainingOffset": 0.0001391818262573433
+        },
+        {
+          "ms": 834,
+          "shownDistance": 0.00011781487236817156,
+          "authorityDistance": 0,
+          "reverse": 0.000021366953887991258,
+          "remainingOffset": 0.0001178148723637417
+        },
+        {
+          "ms": 850,
+          "shownDistance": 0.00009972813637659783,
+          "authorityDistance": 0,
+          "reverse": 0.000018086735991573732,
+          "remainingOffset": 0.0000997281363799774
+        },
+        {
+          "ms": 867,
+          "shownDistance": 0.00008441804490644245,
+          "authorityDistance": 0,
+          "reverse": 0.000015310091470155385,
+          "remainingOffset": 0.00008441804490304967
+        },
+        {
+          "ms": 884,
+          "shownDistance": 0.00007145833225763454,
+          "authorityDistance": 0,
+          "reverse": 0.000012959712648807908,
+          "remainingOffset": 0.00007145833226142679
+        },
+        {
+          "ms": 900,
+          "shownDistance": 0.00006048817235182469,
+          "authorityDistance": 0,
+          "reverse": 0.000010970159905809851,
+          "remainingOffset": 0.00006048817234724909
+        },
+        {
+          "ms": 917,
+          "shownDistance": 0.00005120213246812,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00005120213246398015
+        },
+        {
+          "ms": 934,
+          "shownDistance": 0.000043341669410779105,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000043341669406187624
+        },
+        {
+          "ms": 950,
+          "shownDistance": 0.00003668793108602131,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00003668793108247506
+        },
+        {
+          "ms": 967,
+          "shownDistance": 0.00003105566318595265,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00003105566318536146
+        },
+        {
+          "ms": 984,
+          "shownDistance": 0.000026288051344636187,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000026288051340766707
+        },
+        {
+          "ms": 1000,
+          "shownDistance": 0.000022252355051932682,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000022252355046220664
+        },
+        {
+          "ms": 1017,
+          "shownDistance": 0.000018836211879147413,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000018836211882403228
+        },
+        {
+          "ms": 1034,
+          "shownDistance": 0.000015944509129894868,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000015944509124621763
+        },
+        {
+          "ms": 1050,
+          "shownDistance": 0.000013496735590479148,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000013496735590807552
+        },
+        {
+          "ms": 1067,
+          "shownDistance": 0.000011424740023358027,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000011424740023299317
+        },
+        {
+          "ms": 1084,
+          "shownDistance": 0.0000096708336343454,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.00000967083364134924
+        },
+        {
+          "ms": 1100,
+          "shownDistance": 0.000008186183933389657,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000008186183935930859
+        },
+        {
+          "ms": 1117,
+          "shownDistance": 0.000006929455096837955,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000069294550983585896
+        },
+        {
+          "ms": 1134,
+          "shownDistance": 0.0000058656571013671055,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000005865657104210638
+        },
+        {
+          "ms": 1150,
+          "shownDistance": 0.000004965171541471136,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000004965171540782107
+        },
+        {
+          "ms": 1167,
+          "shownDistance": 0.000004202926973562171,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000004202926970219025
+        },
+        {
+          "ms": 1184,
+          "shownDistance": 0.0000035577008645759634,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000003557700871340283
+        },
+        {
+          "ms": 1200,
+          "shownDistance": 0.0000030115287614762565,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000030115287644910903
+        },
+        {
+          "ms": 1217,
+          "shownDistance": 0.000002549204069168809,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000002549204063124118
+        },
+        {
+          "ms": 1234,
+          "shownDistance": 0.0000021578546522960096,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000002157854652451465
+        },
+        {
+          "ms": 1250,
+          "shownDistance": 0.0000018265845227460886,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000018265845281387624
+        },
+        {
+          "ms": 1267,
+          "shownDistance": 0.0000015461704236940932,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.000001546170422037408
+        },
+        {
+          "ms": 1284,
+          "shownDistance": 0.0000013088050110354743,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000013088050058210736
+        },
+        {
+          "ms": 1300,
+          "shownDistance": 0.0000011078795267849273,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 0.0000011078795232867875
+        },
+        {
+          "ms": 1317,
+          "shownDistance": 9.377997685078299e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 9.377997698427911e-7
+        },
+        {
+          "ms": 1334,
+          "shownDistance": 7.93830366774273e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.938303667785466e-7
+        },
+        {
+          "ms": 1350,
+          "shownDistance": 6.719628942164491e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 6.719628981376354e-7
+        },
+        {
+          "ms": 1367,
+          "shownDistance": 5.688043103191376e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.688043130780416e-7
+        },
+        {
+          "ms": 1384,
+          "shownDistance": 4.814824592358491e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.814824560595215e-7
+        },
+        {
+          "ms": 1400,
+          "shownDistance": 4.075661053093427e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.075661025985363e-7
+        },
+        {
+          "ms": 1417,
+          "shownDistance": 3.449972609814722e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.4499725753455395e-7
+        },
+        {
+          "ms": 1434,
+          "shownDistance": 2.9203387441611994e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.920338736403806e-7
+        },
+        {
+          "ms": 1450,
+          "shownDistance": 2.472013420629082e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.4720133774224615e-7
+        },
+        {
+          "ms": 1467,
+          "shownDistance": 2.0925141086536314e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.0925141476732378e-7
+        },
+        {
+          "ms": 1484,
+          "shownDistance": 1.7712750377540942e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.7712749850804552e-7
+        },
+        {
+          "ms": 1500,
+          "shownDistance": 1.4993518959727226e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.499351949213773e-7
+        },
+        {
+          "ms": 1517,
+          "shownDistance": 1.2691739925685397e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.269174024188579e-7
+        },
+        {
+          "ms": 1534,
+          "shownDistance": 1.074332658390631e-7,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0743326171815102e-7
+        },
+        {
+          "ms": 1550,
+          "shownDistance": 9.09402899651468e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 9.094029617808201e-8
+        },
+        {
+          "ms": 1567,
+          "shownDistance": 7.69793047084022e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.697929877088618e-8
+        },
+        {
+          "ms": 1584,
+          "shownDistance": 6.516157213809493e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 6.516156960444966e-8
+        },
+        {
+          "ms": 1600,
+          "shownDistance": 5.515808254585863e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.5158079980038764e-8
+        },
+        {
+          "ms": 1617,
+          "shownDistance": 4.669030317927536e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.6690306683157656e-8
+        },
+        {
+          "ms": 1634,
+          "shownDistance": 3.952249016947462e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.952249133683106e-8
+        },
+        {
+          "ms": 1650,
+          "shownDistance": 3.345506627283612e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.3455065650629216e-8
+        },
+        {
+          "ms": 1667,
+          "shownDistance": 2.831910705936025e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.831910167827335e-8
+        },
+        {
+          "ms": 1684,
+          "shownDistance": 2.397160869804793e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.397160203597751e-8
+        },
+        {
+          "ms": 1700,
+          "shownDistance": 2.0291523128435074e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.029152867912646e-8
+        },
+        {
+          "ms": 1717,
+          "shownDistance": 1.7176404298879788e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.7176408196974328e-8
+        },
+        {
+          "ms": 1734,
+          "shownDistance": 1.453950915220048e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.453951563800011e-8
+        },
+        {
+          "ms": 1750,
+          "shownDistance": 1.2307424412938417e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.2307428786217532e-8
+        },
+        {
+          "ms": 1767,
+          "shownDistance": 1.0418020224278735e-8,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0418013547925813e-8
+        },
+        {
+          "ms": 1784,
+          "shownDistance": 8.818659580356325e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 8.818658077982027e-9
+        },
+        {
+          "ms": 1800,
+          "shownDistance": 7.464834084203176e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 7.46483417280316e-9
+        },
+        {
+          "ms": 1817,
+          "shownDistance": 6.318842338259856e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 6.3188457066168185e-9
+        },
+        {
+          "ms": 1834,
+          "shownDistance": 5.3487809736907366e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 5.348787413054655e-9
+        },
+        {
+          "ms": 1850,
+          "shownDistance": 4.527649366536934e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 4.527645344671833e-9
+        },
+        {
+          "ms": 1867,
+          "shownDistance": 3.832568040706974e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.832569041050772e-9
+        },
+        {
+          "ms": 1884,
+          "shownDistance": 3.2441960229334654e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 3.244199652631024e-9
+        },
+        {
+          "ms": 1900,
+          "shownDistance": 2.746148197729781e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.7461526453759897e-9
+        },
+        {
+          "ms": 1917,
+          "shownDistance": 2.324568981748598e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 2.3245680280707903e-9
+        },
+        {
+          "ms": 1934,
+          "shownDistance": 1.9677059981404454e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.967704354026936e-9
+        },
+        {
+          "ms": 1950,
+          "shownDistance": 1.6656258594593965e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.6656271673835315e-9
+        },
+        {
+          "ms": 1967,
+          "shownDistance": 1.4099299505687668e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.4099229576714793e-9
+        },
+        {
+          "ms": 1984,
+          "shownDistance": 1.1934702115468099e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.19347401717263e-9
+        },
+        {
+          "ms": 2000,
+          "shownDistance": 1.0102496617037104e-9,
+          "authorityDistance": 0,
+          "reverse": 0,
+          "remainingOffset": 1.0102507232757097e-9
+        }
+      ]
+    }
+  ],
+  "passed": true
+}

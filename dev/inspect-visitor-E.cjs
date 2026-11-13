@@ -1,0 +1,1 @@
+async page=>await page.evaluate(()=>({errors:qaErrors,notice:document.querySelector('#notice').textContent,prompt:document.querySelector('#interact span').textContent,dialog:document.querySelector('dialog[open]')?.id,stats:worldV1Review.stats(),camera:worldV1Review.cameraStats()}))

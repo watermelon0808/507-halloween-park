@@ -77,6 +77,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   if(cache.has(key)){const shared=cache.get(key);if(m!==shared)m.dispose();return shared;}cache.set(key,m);return m;
  }
  function prepare(gltf,id){
+  if(id.startsWith('npc-')){gltf.scene.visible=false;packs.set(id,gltf);return gltf;}
   if(id==='spirits'){
    gltf.scene.traverse(n=>{if(n.isMesh)n.material=shareMaterial(n.material,id);});
    spirits.install(gltf,world.spirits);packs.set(id,gltf);mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
@@ -114,7 +115,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   }
   gltf.scene.userData.authoredSource=true;scene.add(gltf.scene);packs.set(id,gltf);
   if(PHOTO_PROP_IDS.has(id))syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);
-  if(world[id]&&(['festival','icons','seasonal'].includes(id)||world.park?.components?.includes(id))){
+  if(world[id]&&(['festival','icons','seasonal'].includes(id)||world.park?.components?.includes(id)||world.life?.components?.includes(id))){
    if(world.spirits)spirits.registerAmbient(gltf.scene,world[id]);
    atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,world[id],{reducedMotion,hiddenAnimationTypes:world.spirits?['ghost']:[],nightEmissionMultiplier:world.park?.components?.includes(id)?1:2.1}));
   }
@@ -151,11 +152,11 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   // Landmark preview lights were authored for Cycles. Their converted WebGL
   // fill must preserve the stone/metal below the emissive inlays, not clip it.
   const styleLights=world.seasonal?(world.seasonal.lightMarkers||[]):[...(world.festival?.lightMarkers||[]),...(world.icons?.lightMarkers||[])];
-  const architectureLights=(world.park?.components||[]).flatMap(id=>world[id]?.lightMarkers||[]);
+  const architectureLights=[...(world.park?.components||[]),...(world.life?.components||[])].flatMap(id=>world[id]?.lightMarkers||[]);
   const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights];
   for(const candidate of candidates){const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
   const additions=world.seasonal?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons'];
-  await Promise.all([load('ride-carousel'),load('landscape'),...additions.filter(id=>world[id]).map(load),...(world.spirits?[load('spirits')]:[]),...(world.park?.components?.includes('arrival-landmarks')?[load('arrival-landmarks')]:[])]);spirits.setReducedMotion(reducedMotion);initialized=true;
+  await Promise.all([load('ride-carousel'),load('landscape'),...additions.filter(id=>world[id]).map(load),...(world.life?.components?.includes('life-common')?[load('life-common')]:[]),...(world.spirits?[load('spirits')]:[]),...(world.park?.components?.includes('arrival-landmarks')?[load('arrival-landmarks')]:[])]);spirits.setReducedMotion(reducedMotion);initialized=true;
  }
  function getRegion(position){
   if(position.y< -14&&position.x<0)return 'underground';if(isInDryCityAir(position)||position.y< -3&&position.x>130)return 'ocean';
@@ -168,6 +169,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   if(!force&&position.distanceToSquared(lastStreamPoint)<1600)return;lastStreamPoint.copy(position);currentRegion=getRegion(position);
   const wanted=world.regions.map(r=>({id:r.id,d:position.distanceTo(new THREE.Vector3(r.nativeOrigin[0],r.nativeOrigin[2],-r.nativeOrigin[1]))})).filter(r=>force||r.d<420||r.id===currentRegion).sort((a,b)=>a.d-b.d);
   for(const r of wanted)if(!packs.has(r.id)&&!pending.has(r.id)){await load(r.id);}
+  for(const id of world.life?.components||[])if(force||id==='life-'+currentRegion)await load(id);
   for(const landmark of world.park?.landmarks||[])if(force||landmark.regionId===currentRegion||position.distanceTo(new THREE.Vector3(...landmark.position))<340)await load(landmark.assetId);
   const rides={carousel:[-50,4,-170],ferris:[100,4,-220],pirate:[270,4,-225],coaster:[-180,5,-250]};
   for(const [id,p]of Object.entries(rides))if(force||position.distanceTo(new THREE.Vector3(...p))<290)await load('ride-'+id);

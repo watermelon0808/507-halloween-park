@@ -1,0 +1,1 @@
+async page=>page.evaluate(()=>{cancelAnimationFrame(window.pulseFrame);return{runs:window.pulseRuns,createdAt:new Date().toISOString(),fixture:{url:location.href,rendered:true,nativeKeys:true,realPublicWSS:true,forcedPositions:false}};})

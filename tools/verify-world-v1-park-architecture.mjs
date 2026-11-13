@@ -58,7 +58,7 @@ function nearbyNPC(npc,environment){
 function setFixturePosition(client,p,time){Object.assign(client.player,{position:{...p},mode:'walk',velocity:{x:0,y:0,z:0},grounded:true,updatedAt:time,action:null,ride:null});}
 
 export async function checkArchitectureCatalog(f){
- const {world}=f.catalog,park=world.park;assert.deepEqual(park.components,COMPONENTS);assert.equal(park.destinations.length,10);assert.equal(park.landmarks.length,7);assert.equal(new Set(park.destinations.map(d=>d.id)).size,10);
+ const {world}=f.catalog,park=world.park,guestCount=world.namedNPCs?.characters?.length||0;assert.deepEqual(park.components,COMPONENTS);assert.equal(park.destinations.length,10+guestCount+(world.life?1:0));assert.equal(park.landmarks.length,7);assert.equal(new Set(park.destinations.map(d=>d.id)).size,10+guestCount+(world.life?1:0));
  near(point(park.arrivalSpawn),{x:0,y:4.015,z:68},.003);assert.equal(park.wardrobe.customizationReady,false);near(point(park.entranceGuide.position),{x:7,y:4,z:40});near(WORLD_SPAWN,{x:0,y:4,z:-80});
  const architectureAssets=world.assets.filter(a=>a.kind==='park-architecture');assert.equal(architectureAssets.length,8);const evidence=[];
  for(const id of COMPONENTS){
@@ -111,7 +111,7 @@ export async function checkTenDestinations(f){
    await c.flush({type:'host',action:phase});c.player.giantUntil=giant?f.time+60:0;c.player.action=null;const before={...c.player.position},after=c.messages.length;
    c.send({type:'travel',destination:destination.id,position:{x:999,y:999,z:999},target:{x:999,y:999,z:999},yaw:999,targetYaw:999,role:'host'});
    const message=await c.wait(m=>m.type==='action'&&m.action.kind==='zone-transit'&&m.action.zoneId===destination.id,after),a=message.action,env=getWorldEnvironment(f.environment,phase);assert.ok(a.recoverAt-a.startAt>=5);assert.ok(worldDistance(a.target,point(destination.position))<=2.1);assert.equal(a.targetYaw,destination.yaw);assertLanding(a.target,env,{giant});
-   f.advance(2);near(c.player.position,before,.02);f.advance(a.endAt-f.time+.02);near(c.player.position,a.target,.02);assert.equal(c.player.yaw,destination.yaw);assert.equal(c.player.mode,'walk');assert.equal(c.player.action,null);assertLanding(c.player.position,env,{giant});
+   f.advance(2);near(c.player.position,before,.02);f.advance(a.endAt-f.time+.02);if(destination.id.startsWith('npc:')){const npc=[...f.app.rooms.values()].find(room=>room.players.has(c.player.id)).namedNPCs[destination.id.slice(4)];assert.ok(npc);if(!giant&&!['parade','depart','return'].includes(npc.phase))assert.ok(worldDistance(c.player.position,npc.position)<1.9,JSON.stringify({destination:destination.id,phase,giant,actual:c.player.position,npc:npc.position,npcPhase:npc.phase,distance:worldDistance(c.player.position,npc.position)}));}else{near(c.player.position,a.target,.02);assert.equal(c.player.yaw,destination.yaw);}assert.equal(c.player.mode,'walk');assert.equal(c.player.action,null);assertLanding(c.player.position,env,{giant});
    rows.push({destination:destination.id,phase,giant,position:c.player.position,yaw:c.player.yaw});
   }
   return {cases:rows,fixtures:'The private authority fixture selects normal or active giant state to test both landing dimensions, including a giant carried into daytime. Client messages never grant giant state or coordinates.'};
@@ -152,7 +152,7 @@ export async function checkActualCoreAndLandmarkTurnIn(f){
   for(const symbol of WORLD_REGION_TASKS.forest.sequence){
    const after=c.messages.length;c.send({type:'interact',npcId:core.id,choice:'step:'+symbol});const event=await c.wait(m=>m.type==='action'&&m.action.kind==='contact',after);f.advance(event.action.effectAt-f.time+.01);contacts.push({symbol,stage:c.player.quest.active.stage,effectAt:event.action.effectAt});assert.equal(c.player.quest.active.stage,contacts.length);f.advance(event.action.endAt-f.time+.2);
   }
-  setFixturePosition(c,nearbyNPC(host,env),f.time);const after=c.messages.length;c.send({type:'interact',npcId:host.id,choice:'finish'});await c.wait(m=>m.type==='notice'&&m.message.includes('区域印记已记录'),after);assert.equal(c.player.quest.active,null);assert.deepEqual(c.player.quest.completed,['forest']);
+  setFixturePosition(c,nearbyNPC(host,env),f.time);const after=c.messages.length;c.send({type:'interact',npcId:host.id,choice:'finish'});await c.wait(m=>m.type==='notice'&&/区域印记已记录|区印记已收入游园护照/.test(m.message),after);assert.equal(c.player.quest.active,null);assert.deepEqual(c.player.quest.completed,['forest']);
   return {region:'forest',contacts,returnedAtNewLandmarkGuide:true,method:'Real original mechanism contact actions and effect phases. No direct stage/total/completed mutation; authority positions and monotonic time are explicit test fixtures, not a claim of browser play.'};
  }finally{await c.close();}
 }

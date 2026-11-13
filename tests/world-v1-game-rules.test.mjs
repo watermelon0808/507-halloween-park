@@ -55,9 +55,9 @@ test('travel applies only after its visible preparation and transition, and clea
   let p=createWorldPlayer('t','T',epoch,{x:100,y:110,z:-820});p.mode='fly';p.fishing={phase:'waiting'};p.action={kind:'zone-transit',startAt:epoch,effectAt:epoch+3,recoverAt:epoch+5,endAt:epoch+5.7,target:{...WORLD_SPAWN}};
   assert.equal(applyWorldTransit(p,epoch+4.9).position.y,110);p=applyWorldTransit(p,epoch+5);assert.deepEqual(p.position,WORLD_SPAWN);assert.equal(p.mode,'walk');assert.equal(p.ride,null);assert.equal(p.fishing,null);assert.equal(p.action.applied,true);
 });
-test('seven authored-marker mission rule cycles complete only in order and return to their host',()=>{
+test('retained marker missions complete only in order; distinct ocean, underground and anime challenges use their dedicated rules',()=>{
   const layouts={};for(const id of Object.keys(WORLD_REGION_TASKS))layouts[id]=JSON.parse(fs.readFileSync(new URL(`../assets/production/world-v1/regions/${id}/layout.json`,import.meta.url)));const npcs=createWorldNPCs({layouts});
-  for(const[regionId,task]of Object.entries(WORLD_REGION_TASKS)){
+  for(const[regionId,task]of Object.entries(WORLD_REGION_TASKS).filter(([id])=>!['ocean','underground','anime'].includes(id))){
     const host=npcs.find(n=>n.id===regionId+'-host');let time=epoch,p=createWorldPlayer(regionId,regionId,time,host.position);p=interactWorldNPC(p,host,'start',time).player;
     while(p.quest.active.stage<p.quest.active.total){const stage=p.quest.active.stage;time+=5;p.action=null;
       if(task.type==='rings'){const n=npcs.find(n=>n.role==='wind-ring'&&n.sequence===stage);p.position={...n.position};p.mode='fly';p=advanceWorldQuest(p,time,npcs);}

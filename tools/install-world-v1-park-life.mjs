@@ -1,0 +1,4 @@
+import fs from'node:fs';import{createHash}from'node:crypto';import{gzipSync}from'node:zlib';
+const sha=b=>createHash('sha256').update(b).digest('hex'),folder='assets/production/world-v1/lived-in-park';
+for(const id of['common','sky','ocean','underground','forest','academy','ancient','anime']){const name='life-'+id,source=folder+'/staging/'+name,layout=JSON.parse(fs.readFileSync(source+'-layout.json')),glb=fs.readFileSync(source+'.glb');if(sha(glb)!==layout.runtimeSha256||sha(fs.readFileSync(layout.source))!==layout.sourceSha256)throw Error('Life source/export differs: '+name);fs.mkdirSync('assets/world-v1/'+name,{recursive:true});fs.writeFileSync('assets/world-v1/'+name+'.glb',glb);fs.writeFileSync('assets/world-v1/'+name+'.glb.gz',gzipSync(glb,{level:9}));fs.writeFileSync('assets/world-v1/'+name+'/layout.json',JSON.stringify(layout,null,2)+'\n');}
+console.log('Eight frozen life scenery models installed with verified source/export hashes.');

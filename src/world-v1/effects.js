@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {buildFireworkScore,fireworkDrawWindow,sampleFireworkParticle,fireworkCoreVertex,fireworkCoreFragment,fireworkTrailVertex,fireworkTrailFragment,createFireworkTrails,updateFireworkTrailWindow} from './fireworks.js';
+export {buildFireworkScore,fireworkDrawWindow,sampleFireworkParticle} from './fireworks.js';
 
 const TAU = Math.PI * 2;
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
@@ -29,109 +31,6 @@ const rand = (seed, i) => {
   n = Math.imul(n ^ n >>> 13, 1274126177);
   return ((n ^ n >>> 16) >>> 0) / 4294967296;
 };
-
-// All trajectories are sampled from show time. Joining late and dropped frames
-// never replay launches or integrate a different Euler trajectory.
-export function buildFireworkScore({ seed = 'twilight-v1', duration = 38, span = 230, quality = 'high' } = {}, target) {
-  const q = Object.hasOwn(VFX_QUALITY, quality) ? VFX_QUALITY[quality] : VFX_QUALITY.medium;
-  duration = clamp(Number.isFinite(duration) ? duration : 38, 12, 120);
-  span = clamp(Number.isFinite(span) ? span : 230, 150, 300);
-  const data = target || {};
-  for (const name of ['position', 'velocity', 'color', 'timing', 'shape']) {
-    const length = q.fireworks * (name === 'timing' ? 4 : 3);
-    if (!(data[name] instanceof Float32Array) || data[name].length !== length) data[name] = new Float32Array(length);
-  }
-  data.count = 0; data.duration = duration; data.span = span; data.seed = vfxHash(seed);
-  data.shells ||= []; data.shells.length = 0;
-  data.launchSites = Array.from({length:5},(_,i)=>[(i/4-.5)*span*.56,0,Math.sin(i*2)*span*.035]);
-  let shell;
-  function add(p, v, c, birth, life, drag, gravity, size, brightness, kind) {
-    if (data.count >= q.fireworks) return;
-    const i = data.count++, n = i * 3, t = i * 4;
-    data.position[n] = p[0]; data.position[n + 1] = p[1]; data.position[n + 2] = p[2];
-    data.velocity[n] = v[0]; data.velocity[n + 1] = v[1]; data.velocity[n + 2] = v[2];
-    data.color[n] = c[0]; data.color[n + 1] = c[1]; data.color[n + 2] = c[2];
-    data.timing[t] = birth; data.timing[t + 1] = life; data.timing[t + 2] = drag; data.timing[t + 3] = gravity;
-    data.shape[n] = size; data.shape[n + 1] = brightness; data.shape[n + 2] = kind;
-    // Use the actual float32 shader input, with conservative edge padding in
-    // the draw window. No currently visible star or trail may be trimmed.
-    shell.firstBirth = Math.min(shell.firstBirth, data.timing[t]);
-    shell.lastDeath = Math.max(shell.lastDeath, data.timing[t] + data.timing[t + 1]);
-    shell.particleCount++;
-  }
-  const shellCount = Math.min(28, Math.max(5, Math.floor((duration - 8) / 2.2)));
-  const colors = [[1, .5, .1], [.35, .65, 1], [1, .14, .19], [.3, 1, .62], [.8, .3, 1]];
-  for (let s = 0; s < shellCount; s++) {
-    const h = data.seed ^ Math.imul(s + 1, 4099), r = i => rand(h, i);
-    const finale = shellCount >= 8 && s >= shellCount - 4;
-    const launchAt = finale ? duration - 10 + (s - shellCount + 4) * .55 : .3 + s * (duration - 11) / Math.max(1, shellCount - (shellCount >= 8 ? 4 : 1));
-    const flight = 2.1 + r(0) * .65, height = span * (.36 + r(1) * .18);
-    const ground = data.launchSites[s % 5];
-    const drift = [(r(4) - .5) * 5, 0, (r(5) - .5) * 5];
-    const launchVelocity = (height + 4.9 * flight * flight) / flight;
-    const center = [ground[0] + drift[0] * flight, height + 1.25, ground[2] + drift[2] * flight];
-    const burstAt = launchAt + flight, willow = s % 3 === 1, multi = s % 3 === 2;
-    shell = { launchAt, burstAt, center, ground, type: willow ? 'willow' : multi ? 'double-break' : 'spherical-shell', firstParticle: data.count, particleCount: 0, firstBirth: Infinity, lastDeath: -Infinity };
-    data.shells.push(shell);
-    // An actual rising comet and a lingering, descending launch trail.
-    for (let k = 0; k < Math.ceil(flight * 36); k++) {
-      const age = Math.min(flight, k / 36), y = launchVelocity * age - 4.9 * age * age;
-      const p = [ground[0] + drift[0] * age, y + 1.25, ground[2] + drift[2] * age];
-      add(p, [(r(k + 30) - .5) * .8, -.9, (r(k + 130) - .5) * .8], [1, .53, .12], launchAt + age, .65, .8, 2.8, .16, .6, 1);
-      if (k % 3 === 0) add(p, [0, 0, 0], [1, .83, .48], launchAt + age, .13, .05, 0, .29, .85, 1);
-    }
-    const c = willow ? [1, .62, .2] : colors[s % colors.length];
-    const tailCount = willow ? q.trails : (quality === 'low' ? 3 : 5);
-    const stars = Math.min(q.stars, Math.max(24, Math.floor((q.fireworks / shellCount - 180) / (tailCount + .25 + (multi ? 2.1 : 0)))));
-    const life = willow ? 5.9 : 3.4 + r(7) * .9;
-    const drag = willow ? .36 : .65, radius = span * (willow ? .22 : .19);
-    const speed = radius * drag / (1 - Math.exp(-drag * 2.3));
-    for (let j = 0; j < stars; j++) {
-      const yy = 1 - 2 * (j + .5) / stars, rr = Math.sqrt(1 - yy * yy), a = j * 2.399963 + r(9) * TAU;
-      const v = [Math.cos(a) * rr * speed, yy * speed, Math.sin(a) * rr * speed];
-      const starLife = life * (.76 + r(j + 300) * .24);
-      for (let tail = 0; tail < tailCount; tail++) {
-        add(center, v, c, burstAt + tail * (willow ? .035 : .055), starLife, drag,
-          willow ? 4.1 : 4.8, (tail ? .17 : .28) * (willow ? 1 : .85), (tail ? .32 : .85) / (1 + tail * .18), 0);
-      }
-      // Long-lived gold embers separate from the bright first shell.
-      if (j % 4 === 0) add(center, v.map(n => n * .7), [1, .38, .045], burstAt + .55, 5.2, .72, 4.8, .12, .28, 2);
-    }
-    if (multi) {
-      for (let b = 0; b < 7; b++) {
-        const a = b / 7 * TAU, delay = .9 + r(b + 15) * .45;
-        const p = [center[0] + Math.cos(a) * radius * .48, center[1] + Math.sin(a) * radius * .35, center[2] + Math.sin(a * 2) * radius * .3];
-        for (let j = 0; j < Math.floor(stars * .3); j++) {
-          const yy = 1 - 2 * (j + .5) / Math.floor(stars * .3), rr = Math.sqrt(1 - yy * yy), angle = j * 2.399963;
-          add(p, [Math.cos(angle) * rr * 16, yy * 16, Math.sin(angle) * rr * 16], colors[(s + b + 1) % colors.length], burstAt + delay, 2.7, .8, 5.3, .19, .65, 0);
-        }
-      }
-    }
-  }
-  return data;
-}
-// Shells occupy contiguous ranges in the unchanged authored score. Submit only
-// the first-to-last live shell, retaining every particle within those shells.
-// This works for late joins, time jumps and rewinds without integrating state.
-export function fireworkDrawWindow(score, elapsed, out = {}) {
-  let first = score.count, last = 0;
-  for (const shell of score.shells) {
-    if (!shell.particleCount || elapsed < shell.firstBirth - .001 || elapsed >= shell.lastDeath + .001) continue;
-    first = Math.min(first, shell.firstParticle);
-    last = Math.max(last, shell.firstParticle + shell.particleCount);
-  }
-  out.start = last > first ? first : 0; out.count = Math.max(0, last - first);
-  return out;
-}
-export function sampleFireworkParticle(score, i, elapsed, out = {}) {
-  const n = i * 3, t = i * 4, age = elapsed - score.timing[t], life = score.timing[t + 1];
-  const drag = score.timing[t + 2], travel = (1 - Math.exp(-drag * Math.max(0, age))) / drag;
-  out.x = score.position[n] + score.velocity[n] * travel + .13 * Math.max(0, age) ** 2;
-  out.y = score.position[n + 1] + score.velocity[n + 1] * travel - .5 * score.timing[t + 3] * Math.max(0, age) ** 2;
-  out.z = score.position[n + 2] + score.velocity[n + 2] * travel;
-  out.visible = age >= 0 && age < life;
-  return out;
-}
 
 const sparkVertex = `
   attribute vec3 aVelocity; attribute vec4 aTiming; attribute vec3 aShape;
@@ -259,8 +158,10 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     fwGeometry.setAttribute(name, new THREE.BufferAttribute(new Float32Array(q.fireworks * size), size).setUsage(THREE.DynamicDrawUsage));
   const fwBuffers = { position: fwGeometry.attributes.position.array, velocity: fwGeometry.attributes.aVelocity.array, color: fwGeometry.attributes.color.array, timing: fwGeometry.attributes.aTiming.array, shape: fwGeometry.attributes.aShape.array };
   fwGeometry.setDrawRange(0, 0);
-  const fwMaterial = own(shader(sparkVertex, sparkFragment, {uTime:{value:0},uScale:{value:700},uMaxSize:{value:6},uGain:{value:reducedMotion?.5:.85}}));
+  const fwMaterial = own(shader(fireworkCoreVertex, fireworkCoreFragment, {uTime:{value:0},uScale:{value:700},uGain:{value:reducedMotion?.55:1.15}}));
   const fw = new THREE.Points(fwGeometry, fwMaterial);fw.name='fireworks-3d-ballistics';fw.frustumCulled=false;fw.visible=false;root.add(fw);
+  const trailGeometry=own(createFireworkTrails(q.fireworks)),trailMaterial=own(shader(fireworkTrailVertex,fireworkTrailFragment,{uTime:{value:0},uScale:{value:700},uGain:{value:reducedMotion?.5:1.1},uViewport:{value:new THREE.Vector2(1440,900)}}));trailMaterial.side=THREE.DoubleSide;
+  const fireworkTrails=new THREE.Mesh(trailGeometry,trailMaterial);fireworkTrails.name='fireworks-continuous-silken-trails';fireworkTrails.frustumCulled=false;fireworkTrails.visible=false;root.add(fireworkTrails);
 
   const sharedParticles=own(particleGeometry(q.particles,vfxHash(seed)));
   function uniforms() { return {uAge:{value:0},uActiveAge:{value:0},uPhase:{value:0},uWeight:{value:0},uRange:{value:18},uScale:{value:700},uKind:{value:0},uSeed:{value:0}}; }
@@ -326,7 +227,7 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     const started=performance.now();score=buildFireworkScore({seed:e.seed??e.id,duration:e.duration,span:e.span,quality},fwBuffers);cpu.scoreBuild=performance.now()-started;show={id:String(e.id),startAt:e.startAt};
     const names={position:'position',velocity:'aVelocity',color:'color',timing:'aTiming',shape:'aShape'};
     for(const [key,name]of Object.entries(names)){const a=fwGeometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,score.count*a.itemSize);a.needsUpdate=true;}
-    fwGeometry.setDrawRange(0,0);fw.position.copy(e.position);remember('show:'+e.id,e.startAt+score.duration+8);return true;
+    fwGeometry.setDrawRange(0,0);fw.position.copy(e.position);fireworkTrails.position.copy(e.position);trailGeometry.userData.windowStart=-1;trailGeometry.instanceCount=0;remember('show:'+e.id,e.startAt+score.duration+8);return true;
   }
   // A bounded impact pool also uses the ballistic GPU shader. It is only fed
   // confirmed hit events; no fabricated hit at the tip of a cosmetic stream.
@@ -360,7 +261,7 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     const camera=context?.camera,viewportHeight=context?.viewportHeight??(globalThis.innerHeight||900);
     if(camera?.isPerspectiveCamera)scale=viewportHeight/(2*Math.tan(camera.fov*Math.PI/360));
     fw.visible=!!show&&time>=show.startAt&&time<show.startAt+score.duration+6;
-    if(show){const elapsed=time-show.startAt;fireworkDrawWindow(score,elapsed,fireworkWindow);fwGeometry.setDrawRange(fireworkWindow.start,fireworkWindow.count);fw.visible&&=fireworkWindow.count>0;fwMaterial.uniforms.uTime.value=elapsed;fwMaterial.uniforms.uScale.value=scale;}
+    if(show){const elapsed=time-show.startAt;fireworkDrawWindow(score,elapsed,fireworkWindow);fwGeometry.setDrawRange(fireworkWindow.start,fireworkWindow.count);fw.visible&&=fireworkWindow.count>0;fwMaterial.uniforms.uTime.value=elapsed;fwMaterial.uniforms.uScale.value=scale;updateFireworkTrailWindow(trailGeometry,score,fireworkWindow);trailMaterial.uniforms.uTime.value=elapsed;trailMaterial.uniforms.uScale.value=scale;trailMaterial.uniforms.uViewport.value.set(context?.viewportWidth??globalThis.innerWidth??1440,viewportHeight);}fireworkTrails.visible=fw.visible;
     for(let i=0;i<activeSlots.length;){
       const s=activeSlots[i];if(time>=s.endAt){s.group.visible=false;s.getOrigin=s.getDirection=null;release(activeSlots,s);continue;}i++;
       const visible=time>=s.startAt;s.group.visible=visible;if(!visible)continue;
@@ -382,7 +283,7 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     if(profiling){cpu.last=performance.now()-started;cpu.total+=cpu.last;cpu.max=Math.max(cpu.max,cpu.last);cpu.frames++;}
   }
   function cancelActor(actorId,actionId) { if(actionId!==undefined)remember('cast:'+actionId,Infinity);for(let i=activeSlots.length-1;i>=0;i--){const s=activeSlots[i];if((actorId!==undefined&&s.actorId===actorId)||(actionId!==undefined&&s.id===String(actionId))){s.group.visible=false;s.getOrigin=s.getDirection=null;release(activeSlots,s);}} }
-  function reset(){for(const s of slots){s.active=false;s.activeIndex=-1;s.group.visible=false;s.getOrigin=s.getDirection=null;s.hasHit=false;}for(const s of impacts){s.active=false;s.activeIndex=-1;s.p.visible=false;}activeSlots.length=activeImpacts.length=0;show=null;score=null;fw.visible=false;fwGeometry.setDrawRange(0,0);seen.clear();clock=-Infinity;}
+  function reset(){for(const s of slots){s.active=false;s.activeIndex=-1;s.group.visible=false;s.getOrigin=s.getDirection=null;s.hasHit=false;}for(const s of impacts){s.active=false;s.activeIndex=-1;s.p.visible=false;}activeSlots.length=activeImpacts.length=0;show=null;score=null;fw.visible=fireworkTrails.visible=false;trailGeometry.instanceCount=0;fwGeometry.setDrawRange(0,0);seen.clear();clock=-Infinity;}
   async function loadArt(url=new URL('../../assets/world-v1/vfx.glb',import.meta.url).href){
     if(disposed)throw new Error('Effects disposed');if(promise)return promise;
     promise=new GLTFLoader().loadAsync(url).then(gltf=>{
@@ -403,6 +304,7 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
   }
   function placeLauncher(position,yaw=0){if(!art.rack||!finite(position))return null;let model=launchers.find(rack=>!rack.parent);if(!model){model=art.rack.clone(true);launchers.push(model);}model.position.copy(position);model.rotation.y=yaw;root.add(model);return model;}
   function getLaunchSites(){return score?score.launchSites.map(p=>({x:fw.position.x+p[0],y:fw.position.y+p[1],z:fw.position.z+p[2]})):[];}
+  function getFireworkCues(){return score&&show?score.shells.map((s,i)=>({id:show.id+':'+i,at:show.startAt+s.burstAt,position:{x:fw.position.x+s.center[0],y:fw.position.y+s.center[1],z:fw.position.z+s.center[2]},finale:s.finale,type:s.type})):[];}
   async function prewarm(renderer,camera){
     if(!renderer?.compileAsync||disposed)return;
     // compileAsync yields while the game's animation loop can still render.
@@ -415,8 +317,8 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     try{await renderer.compileAsync(warm,camera,scene);prewarmed=true;}finally{warm.clear();}
   }
   function setProfiling(value){profiling=!!value;cpu.frames=0;cpu.last=cpu.total=cpu.max=0;}
-  function getStats(){let casts=0,hits=0;for(const s of activeSlots)if(s.group.visible)casts++;for(const s of activeImpacts)if(s.p.visible)hits++;return {quality,actorCapacity:q.actors,particleCapacity:q.actors*q.particles,fireworkCapacity:q.fireworks,fireworkParticles:score?.count||0,fireworkScoreParticles:score?.count||0,visibleFireworkParticles:fw.visible?fwGeometry.drawRange.count:0,fireworkDrawStart:fwGeometry.drawRange.start,shells:score?.shells.length||0,activeCasts:casts,activeImpacts:hits,queuedCasts:activeSlots.length,queuedImpacts:activeImpacts.length,drawCallCeiling:q.actors*4+13+launchers.length*3,dynamicLights:0,requestedLightLimit:maxLights,reducedMotion,blenderArtLoaded:!!art.fire,prewarmed,profilingEnabled:profiling,updateCpuMs:cpu.last,updateCpuMeanMs:cpu.frames?cpu.total/cpu.frames:0,updateCpuMaxMs:cpu.max,profiledUpdates:cpu.frames,fireworkScoreBuildCpuMs:cpu.scoreBuild};}
+  function getStats(){let casts=0,hits=0;for(const s of activeSlots)if(s.group.visible)casts++;for(const s of activeImpacts)if(s.p.visible)hits++;return {quality,actorCapacity:q.actors,particleCapacity:q.actors*q.particles,fireworkCapacity:q.fireworks,fireworkParticles:score?.count||0,fireworkScoreParticles:score?.count||0,visibleFireworkParticles:fw.visible?fwGeometry.drawRange.count:0,fireworkDrawStart:fwGeometry.drawRange.start,shells:score?.shells.length||0,activeCasts:casts,activeImpacts:hits,queuedCasts:activeSlots.length,queuedImpacts:activeImpacts.length,drawCallCeiling:q.actors*4+14+launchers.length*3,dynamicLights:0,requestedLightLimit:maxLights,reducedMotion,blenderArtLoaded:!!art.fire,prewarmed,profilingEnabled:profiling,updateCpuMs:cpu.last,updateCpuMeanMs:cpu.frames?cpu.total/cpu.frames:0,updateCpuMaxMs:cpu.max,profiledUpdates:cpu.frames,fireworkScoreBuildCpuMs:cpu.scoreBuild};}
   function dispose(){if(disposed)return;reset();disposed=true;root.removeFromParent();for(const x of owned)x.dispose?.();root.clear();seen.clear();}
-  return {root,cast,aim,impact,fireworks,cancelActor,reset,update,loadArt,placeLauncher,getLaunchSites,prewarm,setProfiling,getStats,dispose};
+  return {root,cast,aim,impact,fireworks,cancelActor,reset,update,loadArt,placeLauncher,getLaunchSites,getFireworkCues,prewarm,setProfiling,getStats,dispose};
 }
 export const createWorldV1Effects = createWorldEffects;

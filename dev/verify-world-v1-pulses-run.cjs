@@ -1,0 +1,5 @@
+async page=>{
+ const pulses=[32,65,130,300,1500];
+ for(const hold of pulses){await page.waitForTimeout(500);const start=await page.evaluate(()=>performance.now());await page.keyboard.down('w');await page.waitForTimeout(hold);await page.keyboard.up('w');await page.waitForTimeout(1000);await page.evaluate(({start,hold})=>{const rows=window.pulseRows.filter(r=>r.at>=start),packets=window.pulsePackets.filter(r=>r.at>=start),reversed=rows.slice(1).filter((r,i)=>r.shown.z-rows[i].shown.z>.00001);window.pulseRuns.push({hold,rows,packets,summary:{frames:rows.length,reverseFrames:reversed.length,maxReverse:Math.max(0,...reversed.map((r)=>r.shown.z-rows[rows.indexOf(r)-1].shown.z)),distance:rows[0].shown.z-rows.at(-1).shown.z,movingPackets:packets.filter(r=>r.type==='send'&&r.m.forward>0).length}});},{start,hold});}
+ return await page.evaluate(()=>({runs:window.pulseRuns.map(r=>({hold:r.hold,...r.summary})),fixture:'Real published D1 local assets and actual public WSS; native keyboard edges only; clear external arrival.'}));
+}

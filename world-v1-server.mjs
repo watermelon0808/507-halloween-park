@@ -6,10 +6,14 @@ import crypto from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {WebSocketServer,WebSocket} from 'ws';
 import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,getWorldInputLease,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
+import {createDistinctRegionChallenge,advanceDistinctRegionChallenge} from './src/world-v1/distinct-region-challenges.js';
+import {createNamedNPCs,advanceNamedNPCs,interactNamedNPC,publicNamedNPCs} from './src/world-v1/named-npcs.js';
+import {createParkActivities,advanceParkActivities,interactParkActivity,publicParkActivities} from './src/world-v1/park-activities.js';
 import {createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from './src/world-v1/npcs.js';
 import {WORLD_V1_DATA as D,getWaterFootprint,getWaterVolume} from './src/world-v1/terrain-rules.js';
 import {getWorldEnvironment} from './src/world-v1/environment.js';
 import {getScheduledParade,createHostParade} from './src/world-v1/parade-rules.js';
+import {scheduleInputEdge,trimInputHistory} from './src/world-v1/input-edges.js';
 
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const json=p=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8').replace(/^\uFEFF/,''));}catch{return null;}};
@@ -41,7 +45,7 @@ function loadWorld(){
   worldColliders.push(...(manifest?.corrections?.colliders??[]));walkSurfaces.push(...(manifest?.corrections?.walkSurfaces??[]));
   for(const id of manifest?.seasonal?['seasonal']:['festival','icons']){worldColliders.push(...(manifest?.[id]?.colliders??[]));walkSurfaces.push(...(manifest?.[id]?.walkSurfaces??[]));}
   worldColliders.push(...(manifest?.photoProps?.colliders??[]));
-  const architecture=(manifest?.park?.components??[]).map(id=>manifest[id]).filter(Boolean);
+  const architecture=[...(manifest?.park?.components??[]),...(manifest?.life?.components??[])].map(id=>manifest[id]).filter(Boolean);
   for(const layout of architecture){worldColliders.push(...(layout.colliders??[]));walkSurfaces.push(...(layout.walkSurfaces??[]));}
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
   const phaseLayers=[manifest?.seasonal,...architecture].filter(Boolean);
@@ -56,6 +60,10 @@ function loadWorld(){
     for(const paths of [b.paths,b.exitPaths])if(paths)for(const key of Object.keys(paths))paths[key]=paths[key].map(project);
   }
   const npcs=createWorldNPCs({layouts,rides:rideDefs,park:world.park});for(const n of npcs){if(n.role==='wind-ring')continue;const ground=getWorldSurface(n.position,environment);if(ground)n.position.y=ground.height;}
+  for(const d of world.namedNPCs?.characters||[])npcs.push({id:d.id,characterId:d.id,assetId:d.assetId,name:d.name,regionId:d.regionId,role:'named-character',position:{...d.home},height:d.height,interactionRadius:d.id==='hagrid'?3.5:3.2,visibleNPC:true});
+  const h=world.namedNPCs?.characters?.find(d=>d.id==='hagrid');if(h)npcs.push({id:'hagrid-creature',characterId:'hagrid',assetId:h.assetId,isCreature:true,name:'微翼幼兽',regionId:'academy',role:'named-character',position:{...h.creaturePosition},height:.65,interactionRadius:2.5,visibleNPC:true});
+  const pads=world['life-common']?.featureMarkers?.filter(m=>m.kind==='duet-pad')||[];
+  for(const m of pads){const p=m.game||m.position;npcs.push({id:m.id==='duet-left'?'lake-duet-left':'lake-duet-right',name:'双人共鸣钟 · '+(m.id==='duet-left'?'月':'星'),regionId:'common',role:'park-activity',position:Array.isArray(p)?{x:p[0],y:p[1],z:p[2]}:p,interactionRadius:1.8,visibleNPC:false});}
   const assets=manifest?.assets??{terrain:'/assets/world-v1/terrain-base.glb',structures:'/assets/world-v1/terrain-structures.glb',water:'/assets/world-v1/terrain-water.glb',vfx:'/assets/world-v1/vfx.glb',skeleton:'/assets/park/skeleton-soldier.glb',broom:'/assets/park/broom-v1.glb',fishing:'/assets/park/fishing-action-props.glb'};
   return{world,assets,layouts,worldColliders,walkSurfaces,rideDefs,environment,npcs};
 }
@@ -65,7 +73,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   const paradeLeaderNpcId=resolveWorldParadeLeader(data.world,data.npcs);
   const clock=()=>{const n=now();if(Number.isFinite(n)&&n>=lastTime)lastTime=n;return lastTime;};
   const catalogWorld={...data.world,regions:Object.values(data.world.regions).map(({colliders,walkSurfaces,...region})=>region)};
-  for(const id of data.world.park?.components??[]){const{colliders,walkSurfaces,dayColliders,nightColliders,dayWalkSurfaces,nightWalkSurfaces,...appearance}=data.world[id];catalogWorld[id]=appearance;}
+  for(const id of [...(data.world.park?.components??[]),...(data.world.life?.components??[])]){const{colliders,walkSurfaces,dayColliders,nightColliders,dayWalkSurfaces,nightWalkSurfaces,...appearance}=data.world[id];catalogWorld[id]=appearance;}
   const apiPlain=Buffer.from(JSON.stringify({version:'1.0-dev',world:catalogWorld,assets:data.assets,npcs:data.npcs,worldColliders:data.worldColliders,walkSurfaces:data.walkSurfaces,dayColliders:data.environment.dayColliders,nightColliders:data.environment.nightColliders,dayWalkSurfaces:data.environment.dayWalkSurfaces,nightWalkSurfaces:data.environment.nightWalkSurfaces,rideDefs:data.rideDefs,limits:WORLD_LIMITS,serverTime:clock()})),apiGzip=gzipSync(apiPlain,{level:6});
   const environmentFor=(room,time)=>getWorldEnvironment(data.environment,getBeijingDayMode(time,room.dayMode));
   const server=http.createServer((req,res)=>{
@@ -90,8 +98,8 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     }
     if(scheduled&&scheduled.id!==room.paradeSuppressedId){room.parade=scheduled;announceParade(room,time);}
   }
-  function snapshot(room,type='state',id){const time=clock();updateParade(room,time);return{type,...(id?{id}:{}),time,room:room.id,hostId:room.hostId,dayMode:getBeijingDayMode(time,room.dayMode),timeMode:room.dayMode,players:[...room.players.values()].map(publicPlayer),rides:structuredClone(room.rides),fireworks:room.fireworks?{...room.fireworks}:null,parade:room.parade?{...room.parade}:null,arena:structuredClone(room.arena)};}
-  function newRoom(id){const r={id,players:new Map(),hostId:null,dayMode:'auto',rides:{},fireworks:null,lastFireworkSlot:null,parade:null,paradeLastAnnouncedId:null,paradeSuppressedId:null,arena:{phase:'waiting',queue:[],scores:[0,0],startAt:null,endAt:null}};rooms.set(id,r);return r;}
+  function snapshot(room,type='state',id){const time=clock();updateParade(room,time);return{type,...(id?{id}:{}),time,room:room.id,hostId:room.hostId,dayMode:getBeijingDayMode(time,room.dayMode),timeMode:room.dayMode,players:[...room.players.values()].map(publicPlayer),rides:structuredClone(room.rides),fireworks:room.fireworks?{...room.fireworks}:null,parade:room.parade?{...room.parade}:null,arena:structuredClone(room.arena),namedNPCs:publicNamedNPCs(room.namedNPCs),activities:publicParkActivities(room.activities)};}
+  function newRoom(id){const time=clock(),markers=data.world['life-common']?.featureMarkers?.filter(m=>m.kind==='duet-pad')||[],pads=markers.length===2?markers.map(m=>({id:m.id==='duet-left'?'lake-duet-left':'lake-duet-right',position:m.game||m.position,contactPosition:m.contactPosition})):undefined;const r={id,regionChallenges:new Map(),namedNPCs:createNamedNPCs(data.world.namedNPCs,time),activities:createParkActivities(time,{duetPads:pads??[{id:'lake-duet-left',position:[-55,4,-188.1],contactPosition:[-55,5.19,-189.2]},{id:'lake-duet-right',position:[-45,4,-188.1],contactPosition:[-45,5.19,-189.2]}]}),players:new Map(),hostId:null,dayMode:'auto',rides:{},fireworks:null,lastFireworkSlot:null,parade:null,paradeLastAnnouncedId:null,paradeSuppressedId:null,arena:{phase:'waiting',queue:[],scores:[0,0],startAt:null,endAt:null}};rooms.set(id,r);return r;}
   function actionEvent(room,p,event){if(event)emit(room,event);else if(p.action)emit(room,{type:'action',playerId:p.id,action:p.action});}
   function leave(s){clearTimeout(s.joinTimer);const r=s.room;if(!r)return;const wasArena=r.arena.queue.includes(s.id);r.players.delete(s.id);r.arena.queue=r.arena.queue.filter(id=>id!==s.id);if(wasArena&&r.arena.phase==='running'){r.arena.phase='waiting';for(const p of r.players.values())p.arena=null;emit(r,{type:'notice',message:'试炼成员离开，本轮结束。'});}for(const ride of Object.values(r.rides))for(const[key,id]of Object.entries(ride.seats??{}))if(id===s.id)delete ride.seats[key];if(r.hostId===s.id)r.hostId=r.players.keys().next().value??null;if(!r.players.size)rooms.delete(r.id);else emit(r,snapshot(r));s.room=null;}
   function join(s,m){
@@ -116,13 +124,15 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(typeof destination!=='string'||!(parkDestination|| (rideId?Object.hasOwn(data.rideDefs,rideId):['entry',...(Array.isArray(photo?.arrival)?['photo']:[]),...Object.keys(data.layouts)].includes(destination)))){notice(s,'目的地不存在。');return;}
     const p=s.room.players.get(s.id);
     if(p.action?.kind==='ride-recall'&&time<p.action.endAt){notice(s,'正在安全返回，请稍候。');return;}
-    const marker=data.layouts[destination]?.markers?.find(m=>m.role==='arrival'),target=parkDestination?{x:parkDestination.position[0],y:parkDestination.position[1],z:parkDestination.position[2]}:rideId?data.rideDefs[rideId].boarding?.entrance:destination==='entry'?WORLD_SPAWN:destination==='photo'?{x:photo.arrival[0],y:photo.arrival[1],z:photo.arrival[2]}:marker?{x:marker.game[0],y:marker.game[1],z:marker.game[2]}:null;
+    const marker=data.layouts[destination]?.markers?.find(m=>m.role==='arrival');let target=parkDestination?{x:parkDestination.position[0],y:parkDestination.position[1],z:parkDestination.position[2]}:rideId?data.rideDefs[rideId].boarding?.entrance:destination==='entry'?WORLD_SPAWN:destination==='photo'?{x:photo.arrival[0],y:photo.arrival[1],z:photo.arrival[2]}:marker?{x:marker.game[0],y:marker.game[1],z:marker.game[2]}:null;
+    const regionHost=marker&&data.npcs.find(n=>n.id===destination+'-host');let regionYaw;
+    if(regionHost&&target){const d=worldDistance(target,regionHost.position);if(d>2.8){const u=2.8/d;target={x:regionHost.position.x+(target.x-regionHost.position.x)*u,y:regionHost.position.y+(target.y-regionHost.position.y)*u,z:regionHost.position.z+(target.z-regionHost.position.z)*u};}regionYaw=Math.atan2(target.x-regionHost.position.x,target.z-regionHost.position.z);}
     if(!isWorldPoint(target)){notice(s,'目的地尚未就绪。');return;}
     const environment=environmentFor(s.room,time),next=rideId?data.rideDefs[rideId].boarding.path?.[1]:null,angle=next?Math.atan2(target.z-next.z,target.x-next.x):Math.PI/2;
     const giant=p.giantUntil>time,landing=safeWalkingLanding(target,environment,{skipExact:!!rideId,angle,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8});
     if(!landing){notice(s,'目的地缺少安全步面。');return;}const safe=forceWorldTravel(p,landing,time);
     if(p.ride){const r=s.room.rides[p.ride.id];if(r)delete r.seats[p.ride.seatIndex];}if(p.arena){s.room.arena.queue=s.room.arena.queue.filter(id=>id!==p.id);s.room.arena.phase='waiting';for(const q of s.room.players.values())q.arena=null;}
-    const q=structuredClone(p);q.fishing=null;q.ride=null;q.arena=null;q.action=createWorldAction('zone-transit',time,{windup:3,active:2,recovery:.7},{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...safe.position},zoneId:destination,...(Number.isFinite(parkDestination?.yaw)?{targetYaw:parkDestination.yaw}:destination==='entry'?{targetYaw:0}:{})});s.room.players.set(s.id,q);actionEvent(s.room,q);notice(s,'传送准备中，五秒后抵达。');
+    const q=structuredClone(p);q.fishing=null;q.ride=null;q.arena=null;q.action=createWorldAction('zone-transit',time,{windup:3,active:2,recovery:.7},{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...safe.position},zoneId:destination,...(Number.isFinite(parkDestination?.yaw)?{targetYaw:parkDestination.yaw}:Number.isFinite(regionYaw)?{targetYaw:regionYaw}:destination==='entry'?{targetYaw:0}:{})});s.room.players.set(s.id,q);actionEvent(s.room,q);notice(s,'传送准备中，五秒后抵达。');
   }
   function fishService(s,kind,time){
     const room=s.room,p=room.players.get(s.id);if(kind==='fish-cast'){
@@ -160,26 +170,30 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     }else{a.queue=a.queue.filter(id=>id!==p.id);p.arena=null;Object.assign(p,forceWorldTravel(p,D.transportNodes.academy,time));if(a.phase==='running'){a.phase='waiting';for(const q of room.players.values())q.arena=null;notice(s,'人数变化，本轮试炼结束。');}}
   }
   function interact(s,m,time){
+    const room=s.room,p=room.players.get(s.id),context={time,players:room.players,parade:room.parade,environment:environmentFor(room,time),dayMode:getBeijingDayMode(time,room.dayMode),definitions:data.world.namedNPCs};
+    advanceNamedNPCs(room.namedNPCs,context);
+    const named=interactNamedNPC(room.namedNPCs,m.npcId,p,context),activity=named.handled?null:interactParkActivity(room.activities,m.npcId,p,context),special=named.handled?named:activity;
+    if(special?.handled){if(special.error)notice(s,special.error);if(special.notice)notice(s,special.notice);if(special.event)actionEvent(room,p,special.event);return;}
     const npc=data.npcs.find(n=>n.id===m.npcId);
     // A seated guest is intentionally far from the ticket NPC. This one choice
     // authenticates against the session's current ride, never a client role/id.
     if(m.choice==='ride-leave'){recallRide(s,npc,time);return;}
-    const p=s.room.players.get(s.id),result=interactWorldNPC(p,npc,m.choice,time,{environment:environmentFor(s.room,time)});if(result.error){notice(s,result.error);return;}s.room.players.set(s.id,result.player);
+    const result=interactWorldNPC(p,npc,m.choice,time,{environment:environmentFor(s.room,time)});if(result.error){notice(s,result.error);return;}s.room.players.set(s.id,result.player);
     if(result.dialogue)send(s.ws,{type:'dialogue',npcId:npc.id,name:npc.name,role:npc.role,line:result.dialogue.text,choices:result.dialogue.choices});if(result.notice)notice(s,result.notice);if(result.event)actionEvent(s.room,result.player,result.event);
     if(result.service){const kind=result.service.kind;if(kind.startsWith('fish-'))fishService(s,kind,time);else if(kind==='ride-board')boardRide(s,result.service.rideId,time);else if(kind==='ride-leave'){const p=s.room.players.get(s.id);if(p.ride&&s.room.rides[p.ride.id]?.phase!=='running')exitRide(s.room,p,time);else notice(s,'设施运行中，请等待回站。');}else if(kind.startsWith('arena-'))arenaService(s,kind,time);}
   }
   function handle(s,m,time){
     if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.type!=='string')return;if(m.type==='join'){join(s,m);return;}if(!s.room){notice(s,'请先加入房间。');return;}const room=s.room,p=room.players.get(s.id);
-    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;const gap=time-s.inputAt;
+    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;const schedule=scheduleInputEdge(s,m,time);if(!schedule){notice(s,'无效移动时序。');return;}const gap=time-s.inputAt;
       // Learn application delivery gaps only during continuous held movement.
       // Idle/resume and long absences cannot inflate the next movement lease.
       s.heldInputGapSeconds=movingInput(v)&&movingInput(s.input)&&gap>=0&&gap<=2?Math.max(gap,(s.heldInputGapSeconds??0)*Math.exp(-gap/8)):0;
-      s.lastSeq=v.seq;s.input=v;s.inputAt=time;const frame={at:time,input:v,leaseSeconds:inputLease(s)},history=s.inputHistory;if(history.at(-1)?.at===time)history[history.length-1]=frame;else history.push(frame);if(history.length>96)history.splice(0,history.length-96);return;}
+      s.lastSeq=v.seq;s.input=v;s.inputAt=time;const frame={at:schedule.at,input:v,leaseSeconds:m.edgeSeq===undefined?inputLease(s):2},history=s.inputHistory;if(schedule.forceNeutral)history.splice(0,history.length);if(history.at(-1)?.at===frame.at)history[history.length-1]=frame;else history.push(frame);trimInputHistory(history,p.updatedAt);return;}
     if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null,inputLeaseSeconds:inputLease(s),transportRttMs:s.transportRttMs??null,inputReceiptGapSeconds:s.heldInputGapSeconds??0});return;}
     if(m.type==='cancel'||m.type==='action'&&m.kind==='cancel'){if(p.action?.kind==='zone-transit'&&time<p.action.recoverAt){p.action=null;notice(s,'传送已取消。');emit(room,{type:'action-cancelled',playerId:p.id});}return;}
     if(m.type==='action'){
       if(p.arena?.respawnAt&&p.arena.respawnAt>time){notice(s,'请等待复位。');return;}
-      const teaching=data.npcs.some(n=>n.role==='lesson'&&worldDistance(p.position,n.position)<=n.interactionRadius),trial=p.quest.active?.regionId==='anime'&&data.npcs.some(n=>n.id==='anime-core'&&worldDistance(p.position,n.position)<=n.interactionRadius);
+      const teaching=data.npcs.some(n=>n.role==='lesson'&&worldDistance(p.position,n.position)<=n.interactionRadius),trial=p.quest.active?.regionId==='anime'&&(p.quest.active.challenge?.targets?.some(t=>worldDistance(p.position,t.position)<26)||data.npcs.some(n=>n.id==='anime-core'&&worldDistance(p.position,n.position)<=n.interactionRadius));
       if(m.kind==='cast'&&getBeijingDayMode(time,room.dayMode)!=='night'&&!teaching&&!trial&&!p.arena){notice(s,'白天仅在元素教学点或当前试炼中开放施法。');return;}if(m.kind==='giant'&&getBeijingDayMode(time,room.dayMode)!=='night'){notice(s,'巨化在夜晚开放。');return;}
       const result=startWorldAction(p,m,time,environmentFor(room,time));if(result.error)notice(s,result.error);else{room.players.set(s.id,result.player);actionEvent(room,result.player,result.event);}return;}
     if(m.type==='interact'){interact(s,m,time);return;}if(m.type==='travel'){performTravel(s,m.destination,time);return;}
@@ -217,17 +231,26 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       updateParade(room,time);
       const slot=room.dayMode==='day'?null:getNightFireworkSlot(time);if(slot&&slot.id!==room.lastFireworkSlot&&(!room.fireworks||time>room.fireworks.startAt+room.fireworks.duration)){room.fireworks=slot;room.lastFireworkSlot=slot.id;}if(room.fireworks&&time>room.fireworks.startAt+room.fireworks.duration+8)room.fireworks=null;
       for(const s of sessions.values()){if(s.room!==room)continue;let p=room.players.get(s.id);
-        p=applyWorldTransit(p,time);if(p.action?.kind==='zone-transit'&&p.action.applied&&time>=p.action.endAt)p.action=null;const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success)p.quest.fish++;p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
+        const transit=p.action;if(transit?.kind==='zone-transit'&&!transit.applied&&time>=transit.recoverAt&&transit.zoneId?.startsWith('npc:')){const id=transit.zoneId.slice(4),npc=room.namedNPCs[id];if(npc){for(let i=0;i<16;i++){const cub=id==='hagrid'?room.namedNPCs['hagrid-creature']:null,away=cub?Math.atan2(npc.position.z-cub.position.z,npc.position.x-cub.position.x):0,angle=away+i*Math.PI/8,point={x:npc.position.x+Math.cos(angle)*1.32,y:npc.position.y,z:npc.position.z+Math.sin(angle)*1.32},landing=safeWalkingLanding(point,environmentFor(room,time),{radius:p.giantUntil>time?1.05:.35,bodyHeight:p.giantUntil>time?5.4:1.8});if(landing&&worldDistance(landing,npc.position)<1.55&&!Object.values(room.namedNPCs).some(other=>other.id!==id&&worldDistance(landing,other.position)<1.6)){transit.target=landing;transit.targetYaw=Math.atan2(landing.x-npc.position.x,landing.z-npc.position.z);break;}}}}
+        const beforeTravelEpoch=p.travelEpoch;p=applyWorldTransit(p,time);if(p.travelEpoch!==beforeTravelEpoch)notice(s,'已抵达，走近工作人员按 E 互动。');if(p.action?.kind==='zone-transit'&&p.action.applied&&time>=p.action.endAt)p.action=null;const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success)p.quest.fish++;p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
         const rideBefore=p.ride,history=s.inputHistory;
         p=advanceWorldPlayerToTime(p,p.arena?.respawnAt&&time<p.arena.respawnAt?zero(p):history,time,{...environmentFor(room,time),inputLeaseSeconds:inputLease(s)});
-        if(history.length>1)history.splice(0,history.length-1);
+        trimInputHistory(history,p.updatedAt);
         if(rideBefore&&!p.ride&&pending?.kind==='ride-recall'){const ride=room.rides[rideBefore.id];if(ride?.seats?.[rideBefore.seatIndex]===p.id)delete ride.seats[rideBefore.seatIndex];}
-        p=advanceWorldQuest(p,time,data.npcs);
+        const q=p.quest.active;
+        if(q&&['underground','ocean','anime'].includes(q.regionId)){
+          let challenge=room.regionChallenges.get(p.id);if(!challenge||challenge.startedAt!==q.startedAt||challenge.regionId!==q.regionId){challenge=createDistinctRegionChallenge(q.regionId,q.startedAt,{npcs:data.npcs,environment:environmentFor(room,time),timeOrigin:q.startedAt,stage:q.stage});room.regionChallenges.set(p.id,challenge);}
+          const result=advanceDistinctRegionChallenge(challenge,p,time,environmentFor(room,time));q.stage=result.stage;q.total=3;q.challenge=result.snapshot;if(result.completed)q.objectivesCompletedAt??=time;
+          if(result.failure?.checkpoint){const landing=safeWalkingLanding(result.failure.checkpoint,environmentFor(room,time));if(landing){const quest=p.quest;p=forceWorldTravel(p,landing,time);p.quest=quest;p.travelEpoch=(p.travelEpoch??0)+1;}notice(s,result.notice);}
+        }else{room.regionChallenges.delete(p.id);p=advanceWorldQuest(p,time,data.npcs);}
         if(p.fishing?.phase==='casting'&&time>=p.fishing.waterAt)p.fishing.phase='waiting';if(p.fishing?.phase==='waiting'&&time>=p.fishing.biteAt)p.fishing.phase='bite';if(p.fishing?.phase==='bite'&&time>p.fishing.biteEndAt)p.fishing.phase='missed';
         if(p.arena?.respawnAt&&time>=p.arena.respawnAt){const team=p.arena.team,target={x:-285+(team===0?-13:13),y:10,z:-675};target.y=getWorldSurface(target,environmentFor(room,time))?.height??target.y;const q=forceWorldTravel(p,target,time);p={...q,arena:{team,hp:100,respawnAt:null}};}
         if(p.arena){const center={x:-285,z:-675};if(Math.abs(p.position.x-center.x)>25||Math.abs(p.position.z-center.z)>18)p.position={x:Math.max(-310,Math.min(-260,p.position.x)),y:p.position.y,z:Math.max(-693,Math.min(-657,p.position.z))};}
         room.players.set(s.id,p);
       }
+      const context={time,players:room.players,parade:room.parade,environment:environmentFor(room,time),dayMode:getBeijingDayMode(time,room.dayMode),definitions:data.world.namedNPCs};
+      advanceNamedNPCs(room.namedNPCs,context);for(const p of room.players.values())p.npcHeldProp=room.namedNPCs.hagrid?._private.feedHolders[p.id]?{characterId:'hagrid',kind:'feed'}:null;
+      const activityResult=advanceParkActivities(room.activities,context);for(const n of activityResult.notices)for(const session of sessions.values())if(session.room===room&&session.id===n.playerId)notice(session,n.text);for(const event of activityResult.events)emit(room,event);
       for(const p of room.players.values())updateCombat(room,p,time);
       for(const[id,r]of Object.entries(room.rides)){if(r.phase==='boarding'&&time>=r.departAt){r.phase='running';r.startAt=r.departAt;}if(r.phase==='running'&&time>=r.startAt+data.rideDefs[id].duration){r.phase='exiting';for(const p of room.players.values())if(p.ride?.id===id&&p.action?.kind!=='ride-recall')exitRide(room,p,time);}if(r.phase==='exiting'&&![...room.players.values()].some(p=>p.ride?.id===id)){r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;}}
       if(room.arena.phase==='running'&&time>=room.arena.endAt){room.arena.phase='finished';for(const p of room.players.values())p.arena=null;emit(room,{type:'notice',message:'试炼结束：'+room.arena.scores.join(' : ')});room.arena.queue=[];}

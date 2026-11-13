@@ -8,11 +8,14 @@ import { buildFireworkScore, fireworkDrawWindow, sampleFireworkParticle, createW
 const options = { quality: 'high', seed: 'same-show-score', duration: 38, span: 230 };
 const cast = (id, overrides = {}) => ({ id, actorId: id, element: 'fire', startAt: 100, effectAt: 100.55, recoverAt: 102.05, endAt: 102.35, position: { x: 0, y: 2, z: 0 }, direction: { x: 0, y: 0, z: -1 }, ...overrides });
 
-test('bounded firework draw windows preserve all original trajectories and every live edge particle', () => {
+test('bounded firework draw windows preserve the complete reauthored score and every live edge particle', () => {
   const score = buildFireworkScore(options), digest = crypto.createHash('sha256');
   for (const name of ['position', 'velocity', 'color', 'timing', 'shape']) digest.update(Buffer.from(score[name].buffer));
-  assert.equal(score.count, 25192);
-  assert.equal(digest.digest('hex'), '3f55f4fd76919af0e1cf2d1814db4dee995b071798afb40b470b8ff0144c2bfe', 'The pre-optimization float32 trajectory/color/size data must remain byte-identical');
+  // The user requested new shell shapes and silk trails. The former byte
+  // snapshot described the superseded visual score, so validate a deterministic
+  // rebuild plus the stronger live-window coverage below.
+  const rebuilt=buildFireworkScore(options),again=crypto.createHash('sha256');for(const name of['position','velocity','color','timing','shape'])again.update(Buffer.from(rebuilt[name].buffer));
+  assert.equal(digest.digest('hex'),again.digest('hex'));assert.equal(score.count,rebuilt.count);assert(score.shells.every(s=>s.particleCount>0));
   const window = {};
   for (const quality of ['low', 'medium', 'high']) for (const duration of [12, 38, 120]) {
     const data = buildFireworkScore({ ...options, quality, duration });

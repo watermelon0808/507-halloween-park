@@ -1,0 +1,11 @@
+import test from'node:test';import assert from'node:assert/strict';
+import{createWorldPlayer,advanceWorldPlayer}from'../src/world-v1/game-rules.js';import{createWorldPrediction}from'../src/world-v1/motion.js';
+const controls=(seq,forward)=>({seq,forward,strafe:0,lift:0,yaw:0,pitch:0,sprint:false});
+test('a short tap is retained while old neutral snapshots have not consumed its release edge, then the actual ack reconciles without recoil',()=>{
+ const p=createWorldPlayer('pulse','Pulse',1000),prediction=createWorldPrediction();prediction.receive(p,{});prediction.noteInputEdge(10,1000);prediction.advance(controls(10,1),1000.032,.032,{});prediction.noteInputEdge(11,1000.032);prediction.setInput(controls(11,0));const expected=prediction.presentation().z;
+ for(let i=1;i<=8;i++){const t=1000.032+i*.05;prediction.receive({...p,lastSeq:9,updatedAt:t,quest:{...p.quest,fish:i}},{});const state=prediction.advance(controls(12+i,0),t+.016,.016,{});assert.ok(Math.abs(prediction.presentation().z-expected)<1e-7);assert.equal(state.quest.fish,i);}
+ const accepted=advanceWorldPlayer(p,controls(10,1),.032,1000.032,{});accepted.updatedAt=1000.5;accepted.lastSeq=11;accepted.velocity={x:0,y:0,z:0};prediction.receive(accepted,{});prediction.advance(controls(30,0),1000.516,.016,{});assert.ok(Math.abs(prediction.presentation().z-expected)<1e-7);assert.ok(prediction.stats().deferredSnapshots>=8);assert.equal(prediction.stats().hardSnaps,0);
+});
+test('pending control edges cannot hide authoritative walls, travel, ride boarding or a mode change',()=>{
+ for(const type of['wall','travel','ride','mode']){const p=createWorldPlayer(type,type,1000),prediction=createWorldPrediction();prediction.receive(p,{});prediction.noteInputEdge(40,1000);prediction.advance(controls(40,1),1000.05,.05,{});const authority={...p,lastSeq:1,updatedAt:1000.06};if(type==='wall')authority.blocked='wall';if(type==='travel'){authority.travelEpoch=1;authority.position={x:40,y:4,z:-80};}if(type==='ride')authority.ride={id:'carousel'};if(type==='mode')authority.mode='fly';const state=prediction.receive(authority,{});assert.equal(prediction.stats().deferredSnapshots,0);assert.equal(state.blocked,authority.blocked);assert.equal(state.travelEpoch,authority.travelEpoch);assert.equal(state.ride?.id,authority.ride?.id);assert.equal(state.mode,authority.mode);}
+});

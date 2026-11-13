@@ -1,0 +1,465 @@
+{
+  "scope": "Independent CPU rules plus current actual terrain/architecture validation. No runtime client/server/core/snapshots changed.",
+  "sourceSha256": "d3fd75413a66cbc6d7cc4f4f35c8ee4c999acf57bf39b28c096afd30cfdcfd44",
+  "tests": {
+    "tests": 10,
+    "pass": 10,
+    "fail": 0
+  },
+  "targets": {
+    "underground": {
+      "layout": {
+        "regionId": "underground",
+        "available": true,
+        "checkpoint": {
+          "x": -235,
+          "y": -50.03142480754482,
+          "z": -600
+        },
+        "timeOrigin": 0,
+        "targets": [
+          {
+            "id": "lava-gate-0",
+            "position": {
+              "x": -229,
+              "y": -50,
+              "z": -600
+            },
+            "normal": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "radius": 3,
+            "hazardRadius": 2.1,
+            "checkpoint": {
+              "x": -225.8,
+              "y": -50,
+              "z": -600
+            },
+            "phaseOffset": 0
+          },
+          {
+            "id": "lava-gate-1",
+            "position": {
+              "x": -223,
+              "y": -50,
+              "z": -600
+            },
+            "normal": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "radius": 3,
+            "hazardRadius": 2.1,
+            "checkpoint": {
+              "x": -219.8,
+              "y": -50,
+              "z": -600
+            },
+            "phaseOffset": 1.1
+          },
+          {
+            "id": "lava-gate-2",
+            "position": {
+              "x": -217,
+              "y": -50,
+              "z": -600
+            },
+            "normal": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "radius": 3,
+            "hazardRadius": 2.1,
+            "checkpoint": {
+              "x": -213.8,
+              "y": -50,
+              "z": -600
+            },
+            "phaseOffset": 2.2
+          }
+        ]
+      },
+      "visible": {
+        "regionId": "underground",
+        "available": true,
+        "reason": null,
+        "stage": 0,
+        "total": 3,
+        "completed": false,
+        "failures": 0,
+        "notice": "",
+        "targets": [
+          {
+            "id": "lava-gate-0",
+            "position": {
+              "x": -229,
+              "y": -50,
+              "z": -600
+            },
+            "normal": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "radius": 3,
+            "hazardRadius": 2.1,
+            "checkpoint": {
+              "x": -225.8,
+              "y": -50,
+              "z": -600
+            },
+            "phaseOffset": 0,
+            "active": true,
+            "completed": false,
+            "hazard": {
+              "phase": "warning",
+              "secondsRemaining": 1.3
+            }
+          },
+          {
+            "id": "lava-gate-1",
+            "position": {
+              "x": -223,
+              "y": -50,
+              "z": -600
+            },
+            "normal": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "radius": 3,
+            "hazardRadius": 2.1,
+            "checkpoint": {
+              "x": -219.8,
+              "y": -50,
+              "z": -600
+            },
+            "phaseOffset": 1.1,
+            "active": false,
+            "completed": false,
+            "hazard": {
+              "phase": "warning",
+              "secondsRemaining": 0.2000000000000004
+            }
+          },
+          {
+            "id": "lava-gate-2",
+            "position": {
+              "x": -217,
+              "y": -50,
+              "z": -600
+            },
+            "normal": {
+              "x": 1,
+              "y": 0,
+              "z": 0
+            },
+            "radius": 3,
+            "hazardRadius": 2.1,
+            "checkpoint": {
+              "x": -213.8,
+              "y": -50,
+              "z": -600
+            },
+            "phaseOffset": 2.2,
+            "active": false,
+            "completed": false,
+            "hazard": {
+              "phase": "erupting",
+              "secondsRemaining": 0.5499999999999998
+            }
+          }
+        ],
+        "checkpoint": {
+          "x": -235,
+          "y": -50.03142480754482,
+          "z": -600
+        },
+        "cooldownUntil": 0,
+        "telegraph": null
+      },
+      "createCPUms": 99.07390000000001
+    },
+    "ocean": {
+      "layout": {
+        "regionId": "ocean",
+        "available": true,
+        "checkpoint": {
+          "x": 350,
+          "y": -38,
+          "z": -101
+        },
+        "timeOrigin": 0,
+        "targets": [
+          {
+            "id": "ocean-gate-0",
+            "position": {
+              "x": 255,
+              "y": -31,
+              "z": -90
+            },
+            "normal": {
+              "x": -0.8944271909999159,
+              "y": 0.4472135954999579,
+              "z": 0
+            },
+            "radius": 2.3,
+            "waterId": "bay",
+            "depth": 31
+          },
+          {
+            "id": "ocean-gate-1",
+            "position": {
+              "x": 239,
+              "y": -23,
+              "z": -96
+            },
+            "normal": {
+              "x": -0.847998304005088,
+              "y": 0.423999152002544,
+              "z": -0.31799936400190804
+            },
+            "radius": 2.3,
+            "waterId": "bay",
+            "depth": 23
+          },
+          {
+            "id": "ocean-gate-2",
+            "position": {
+              "x": 221,
+              "y": -14,
+              "z": -107
+            },
+            "normal": {
+              "x": -0.7848372963545053,
+              "y": 0.39241864817725264,
+              "z": -0.4796227922166421
+            },
+            "radius": 2.3,
+            "waterId": "bay",
+            "depth": 14
+          }
+        ]
+      },
+      "visible": {
+        "regionId": "ocean",
+        "available": true,
+        "reason": null,
+        "stage": 0,
+        "total": 3,
+        "completed": false,
+        "failures": 0,
+        "notice": "",
+        "targets": [
+          {
+            "id": "ocean-gate-0",
+            "position": {
+              "x": 255,
+              "y": -31,
+              "z": -90
+            },
+            "normal": {
+              "x": -0.8944271909999159,
+              "y": 0.4472135954999579,
+              "z": 0
+            },
+            "radius": 2.3,
+            "waterId": "bay",
+            "depth": 31,
+            "active": true,
+            "completed": false
+          },
+          {
+            "id": "ocean-gate-1",
+            "position": {
+              "x": 239,
+              "y": -23,
+              "z": -96
+            },
+            "normal": {
+              "x": -0.847998304005088,
+              "y": 0.423999152002544,
+              "z": -0.31799936400190804
+            },
+            "radius": 2.3,
+            "waterId": "bay",
+            "depth": 23,
+            "active": false,
+            "completed": false
+          },
+          {
+            "id": "ocean-gate-2",
+            "position": {
+              "x": 221,
+              "y": -14,
+              "z": -107
+            },
+            "normal": {
+              "x": -0.7848372963545053,
+              "y": 0.39241864817725264,
+              "z": -0.4796227922166421
+            },
+            "radius": 2.3,
+            "waterId": "bay",
+            "depth": 14,
+            "active": false,
+            "completed": false
+          }
+        ],
+        "checkpoint": {
+          "x": 350,
+          "y": -38,
+          "z": -101
+        },
+        "cooldownUntil": 0,
+        "telegraph": null
+      },
+      "createCPUms": 44.418000000000006
+    },
+    "anime": {
+      "layout": {
+        "regionId": "anime",
+        "available": true,
+        "checkpoint": {
+          "x": 206,
+          "y": 4,
+          "z": -652
+        },
+        "timeOrigin": 0,
+        "targets": [
+          {
+            "id": "anime-target-0",
+            "position": {
+              "x": 199,
+              "y": 5.3,
+              "z": -659
+            },
+            "radius": 0.85,
+            "element": "fire",
+            "templateId": "lantern-warden",
+            "modelHeight": 2.3
+          },
+          {
+            "id": "anime-target-1",
+            "position": {
+              "x": 206,
+              "y": 5.3,
+              "z": -662
+            },
+            "radius": 0.85,
+            "element": "lightning",
+            "templateId": "bell",
+            "modelHeight": 2.3
+          },
+          {
+            "id": "anime-target-2",
+            "position": {
+              "x": 213,
+              "y": 5.3,
+              "z": -659
+            },
+            "radius": 0.85,
+            "element": "shadow",
+            "templateId": "veil",
+            "modelHeight": 2.3
+          }
+        ]
+      },
+      "visible": {
+        "regionId": "anime",
+        "available": true,
+        "reason": null,
+        "stage": 0,
+        "total": 3,
+        "completed": false,
+        "failures": 0,
+        "notice": "",
+        "targets": [
+          {
+            "id": "anime-target-0",
+            "position": {
+              "x": 199,
+              "y": 5.3,
+              "z": -659
+            },
+            "radius": 0.85,
+            "element": "fire",
+            "templateId": "lantern-warden",
+            "modelHeight": 2.3,
+            "active": true,
+            "completed": false,
+            "modelPosition": {
+              "x": 199,
+              "y": 4.15,
+              "z": -659
+            }
+          },
+          {
+            "id": "anime-target-1",
+            "position": {
+              "x": 206,
+              "y": 5.434635357569263,
+              "z": -662
+            },
+            "radius": 0.85,
+            "element": "lightning",
+            "templateId": "bell",
+            "modelHeight": 2.3,
+            "active": false,
+            "completed": false,
+            "modelPosition": {
+              "x": 206,
+              "y": 4.284635357569263,
+              "z": -662
+            }
+          },
+          {
+            "id": "anime-target-2",
+            "position": {
+              "x": 213,
+              "y": 5.445487588292109,
+              "z": -659
+            },
+            "radius": 0.85,
+            "element": "shadow",
+            "templateId": "veil",
+            "modelHeight": 2.3,
+            "active": false,
+            "completed": false,
+            "modelPosition": {
+              "x": 213,
+              "y": 4.29548758829211,
+              "z": -659
+            }
+          }
+        ],
+        "checkpoint": {
+          "x": 206,
+          "y": 4,
+          "z": -652
+        },
+        "cooldownUntil": 0,
+        "telegraph": null
+      },
+      "createCPUms": 66.56849999999997
+    }
+  },
+  "API": {
+    "create": "createDistinctRegionChallenge(regionId,time,{npcs,environment,targets?,checkpoint?,stage?})",
+    "advance": "advanceDistinctRegionChallenge(state,player,time,environment) -> handled/stage/total/completed/notice/failure/snapshot",
+    "public": "publicDistinctRegionChallenge(state,time)"
+  },
+  "limits": [
+    "Private state belongs in room.regionChallenges, never player.q.distinct; player is fully serialized.",
+    "Only public snapshot may be attached to active quest. Original three quest progression branches must be skipped.",
+    "Module grants no quest.completed stamps, reward inventory or forced camera/movement.",
+    "Client uses actual existing Blender models and supplied visible marker data; no client artwork/screenshots were produced in this task.",
+    "Creation validates the route and should not run per frame.",
+    "Not a multi-device or WebSocket gameplay test."
+  ]
+}

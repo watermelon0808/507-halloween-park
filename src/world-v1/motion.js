@@ -28,6 +28,7 @@ export function createWorldClock(epochSeconds,monotonicMs){
 // the displayed body or the camera that follows it.
 export function createWorldPrediction(){
  let state=null,history=[],lastAuthority=-Infinity,authorityPosition=null,authorityVelocity=null,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0,boundedCorrections=0,presentationClamps=0;
+ let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0;
  function integrate(player,input,to,environment){
   let p=player;
   while(to-p.updatedAt>1e-6){const dt=Math.min(.05,to-p.updatedAt);p=advanceWorldPlayer(p,input,dt,p.updatedAt+dt,environment);steps++;}
@@ -51,10 +52,15 @@ export function createWorldPrediction(){
   // the last rendered frame would manufacture a fresh one-frame lag at 20Hz.
   const aligned=old&&gap>0&&gap<=.25?integrate(copy(old),lastInput??zero(old),authority.updatedAt,environment):old;
   const shown=aligned?{x:aligned.position.x+offset.x,y:aligned.position.y+offset.y,z:aligned.position.z+offset.z}:null;
+  const hard=!old||gap>.5||old.id!==authority.id||old.travelEpoch!==authority.travelEpoch||!!relocated||!!old.ride||!!authority.ride;
+  // Receipt of an older stationary snapshot does not acknowledge a short tap.
+  // Keep that speculative locomotion until the corresponding edge is actually
+  // consumed, while still accepting inventory/quest/server action fields.
+  const pending=!hard&&authority.lastSeq<pendingEdgeSeq&&authority.updatedAt-pendingEdgeAt<5&&!authority.blocked&&old.mode===authority.mode&&old.action?.id===authority.action?.id;
+  if(pending){const kept=aligned??old;state={...copy(authority),position:{...kept.position},velocity:{...kept.velocity},yaw:kept.yaw,pitch:kept.pitch,grounded:kept.grounded,updatedAt:kept.updatedAt,action:kept.action?copy(kept.action):null};deferredSnapshots++;constrainPresentation(environment);history=history.filter(frame=>frame.to>state.updatedAt-2);return state;}
   let next=copy(authority);
   for(const frame of history){if(frame.to<=next.updatedAt||frame.from>=target)continue;const end=Math.min(frame.to,target);if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);next=integrate(next,frame.input,end,environment);}
   if(target>next.updatedAt)next=integrate(next,lastInput??zero(next),target,environment);
-  const hard=!old||gap>.5||old.id!==next.id||old.travelEpoch!==next.travelEpoch||!!relocated||!!old.ride||!!next.ride;
   state=next;lastCorrection=shown?distance(shown,next.position):0;
   if(hard){offset={x:0,y:0,z:0};if(old)snaps++;}
   else offset={x:shown.x-next.position.x,y:shown.y-next.position.y,z:shown.z-next.position.z};
@@ -79,7 +85,7 @@ export function createWorldPrediction(){
   advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,setInput:input=>{lastInput={...input};},stats:()=>({historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
+ return {receive,advance,presentation,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){
