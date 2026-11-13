@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "1.0-dev",
   "status": "authored-draft; integrated visual and gameplay review pending",
-  "coordinateContract": "All GLBs already in world game coordinates X,H,-N. Never translate region origins twice.",
+  "coordinateContract": "All GLBs already in world game coordinates X,H,-N. Never translate region origins twice. User-photo GLBs retain source local coordinates and use their explicit placement metadata.",
   "regions": [
     {
       "id": "common",
@@ -2560,7 +2560,7 @@
       "url": "/assets/world-v1/rides/coaster.glb",
       "kind": "ride",
       "bytes": 7950796,
-      "sha256": "66f23076d34e32d92ceed05a9fdf3f625ca32a44758802a8829b8316e3dcf622"
+      "sha256": "fd416684b4a4ecd74628c0676659a8d86bafc13d86236382f6167dc1dcabb237"
     },
     {
       "id": "vfx",
@@ -2589,6 +2589,20 @@
       "kind": "seasonal",
       "bytes": 43933720,
       "sha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49"
+    },
+    {
+      "id": "user-photo-sofa",
+      "url": "/assets/world-v1/user-photo-sofa.glb",
+      "kind": "user-photo",
+      "bytes": 64119840,
+      "sha256": "4872bf20e421f4f03bc663ddaa8f2236dd8c0434bcd767983d218ba61993e3c8"
+    },
+    {
+      "id": "user-photo-figure",
+      "url": "/assets/world-v1/user-photo-figure.glb",
+      "kind": "user-photo",
+      "bytes": 63839232,
+      "sha256": "f402111dafe02ce557439d4e2f8e0f25ee95410ea6763240a4eabff919d9b15b"
     }
   ],
   "practicals": {
@@ -56567,5 +56581,83 @@
     "dayHalloweenPumpkins": 0,
     "nightGhosts": 25,
     "nightBats": 28
+  },
+  "photoProps": {
+    "name": "湖畔合照打卡区",
+    "center": [
+      -25,
+      4,
+      -218
+    ],
+    "arrival": [
+      -25,
+      4,
+      -212
+    ],
+    "models": [
+      {
+        "id": "user-photo-sofa",
+        "url": "/assets/world-v1/user-photo-sofa.glb",
+        "position": [
+          -25,
+          4,
+          -219
+        ],
+        "rotationY": 0,
+        "scale": 2.141632691170521
+      },
+      {
+        "id": "user-photo-figure",
+        "url": "/assets/world-v1/user-photo-figure.glb",
+        "position": [
+          -25.49257552790481,
+          4.005,
+          -218.25267627806494
+        ],
+        "rotationY": 0,
+        "scale": 1.415267688374694
+      }
+    ],
+    "colliders": [
+      {
+        "id": "user-photo:sofa:solid",
+        "gameBounds": {
+          "minX": -26.05,
+          "maxX": -23.95,
+          "minY": 4,
+          "maxY": 5.091600012449037,
+          "minZ": -219.61011173010488,
+          "maxZ": -218.38988826989512
+        },
+        "kind": "static photo prop outer AABB",
+        "sourceAsset": "user-photo-sofa",
+        "note": "Measured original geometry outer bounds; seated figure overlaps its supporting sofa intentionally."
+      },
+      {
+        "id": "user-photo:figure:solid",
+        "gameBounds": {
+          "minX": -25.990627265834885,
+          "maxX": -24.994523789974732,
+          "minY": 4.005,
+          "maxY": 5.3907253574772245,
+          "minZ": -218.5901779517354,
+          "maxZ": -217.91517460439448
+        },
+        "kind": "static photo prop outer AABB",
+        "sourceAsset": "user-photo-figure",
+        "note": "Measured original geometry outer bounds; seated figure overlaps its supporting sofa intentionally."
+      }
+    ],
+    "sourceHashes": {
+      "figure": "f402111dafe02ce557439d4e2f8e0f25ee95410ea6763240a4eabff919d9b15b",
+      "sofa": "4872bf20e421f4f03bc663ddaa8f2236dd8c0434bcd767983d218ba61993e3c8"
+    },
+    "streaming": {
+      "bootPreload": false,
+      "loadDistanceMetres": 75,
+      "releaseDistanceMetres": 130,
+      "loadOnMapSelection": true,
+      "note": "Spawn is more than 130m away; keep original near-photo quality without making both large models part of first entry."
+    }
   }
 }

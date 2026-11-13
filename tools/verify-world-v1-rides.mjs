@@ -26,7 +26,13 @@ for(const [id,ride]of Object.entries(contract.rides)){
  }
  let maxPositionError=0,maxQuaternionError=0,comparisons=0;
  for(const seat of ride.seats){
-  assert.equal(seat.samples.length,Math.round(ride.duration/.125)+1);
+  if(id==='coaster'){
+   assert.equal(ride.sampling?.kind,'base-grid-plus-source-motion-keys','Coaster pose extraction must retain source motion knots');
+   assert.equal(seat.samples.length,ride.sampling.sampleCount);const times=seat.samples.map(s=>s.time),contains=t=>times.some(v=>Math.abs(v-t)<1e-8);
+   for(let n=0;n<=Math.round(ride.duration/.125);n++)assert.ok(contains(n*.125),'Missing base-grid time');
+   for(const t of ride.sampling.nativeMotionKeyTimes)assert.ok(contains(t),'Missing authored motion knot');
+   for(let n=1;n<times.length;n++)assert.ok(times[n]>times[n-1]&&times[n]-times[n-1]<=.125+1e-8,'Invalid nonuniform sampling gap');
+  }else assert.equal(seat.samples.length,Math.round(ride.duration/.125)+1);
   const i=g.nodes.findIndex(n=>n.name===seat.id);assert.ok(i>=0,'Missing actual seat '+seat.id);
   for(const sampleIndex of [0,1,43,Math.floor((seat.samples.length-1)/2),seat.samples.length-1]){
    const sample=seat.samples[sampleIndex],m=transforms(sample.time)(i),p=new Vector3(),q=new Quaternion(),s=new Vector3();m.decompose(p,q,s);
@@ -42,5 +48,5 @@ for(const [id,ride]of Object.entries(contract.rides)){
  records.push({id,passed:true,bytes:bytes.length,seatComparisons:comparisons,maxPositionError,maxQuaternionError,boardableSeatIndices:listed,hinges:ride.hinges.length,start:ride.animation.start,duration:ride.duration});
 }
 assert.equal(sha(fs.readFileSync(contract.source)),contract.sourceSha256);
-fs.writeFileSync('output/world-v1-rides-export-verification.json',JSON.stringify({passed:true,timestamp:new Date().toISOString(),source:contract.source,sourceSha256:contract.sourceSha256,scope:'Actual glTF animation channels evaluated independently against Blender .125-second authority tables; no browser or visual approval.',records},null,2));
+fs.writeFileSync('output/world-v1-rides-export-verification.json',JSON.stringify({passed:true,timestamp:new Date().toISOString(),source:contract.source,sourceSha256:contract.sourceSha256,scope:'Actual glTF animation channels evaluated independently against Blender authority tables; coaster includes every source motion knot in addition to the .125-second base grid. No browser or visual approval.',records},null,2));
 console.log(JSON.stringify({passed:true,records},null,2));

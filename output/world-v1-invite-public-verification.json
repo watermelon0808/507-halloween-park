@@ -1,0 +1,42 @@
+{
+  "checkedAt": "2026-11-13T15:23:55.914Z",
+  "scope": "Current copied public invitation: real HTTPS and two real public WSS clients from this computer, no claim of two physical networks or classroom capacity.",
+  "game": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=INVITE_QA",
+  "checks": [
+    {
+      "id": "copied-public-url-serves-game",
+      "passed": true,
+      "url": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=INVITE_QA",
+      "status": 200
+    },
+    {
+      "id": "public-share-config-served",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "id": "two-public-clients-use-copied-room",
+      "passed": true,
+      "room": "INVITE_QA",
+      "playerIds": [
+        "2cb25569-efaf-4ef3-a0f3-3e1c4cfb640e",
+        "326e344b-466a-4c5f-b841-48ceab7b1ea0"
+      ]
+    },
+    {
+      "id": "second-public-client-sees-first-client-moving",
+      "passed": true,
+      "before": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80
+      },
+      "observed": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80.24
+      }
+    }
+  ],
+  "passed": true
+}

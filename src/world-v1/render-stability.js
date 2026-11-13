@@ -30,10 +30,11 @@ export function calibratedEmission(base,nightBlend,ordinaryLamp=false){
  return ordinaryLamp?Math.min(2,intensity):intensity;
 }
 
-// This exact authored fixture is a street lantern, not a magical carrier.
-// Its Cycles preview power clips nearby stone/bone under WebGL's inverse-square
-// lighting; convert only these 22 common-street sockets to a small practical.
+// Exact ordinary-fixture contracts only. Cycles preview powers clip nearby
+// stone/bone and the coaster canopy under WebGL inverse-square lighting.
 export function calibrateOrdinaryLampMarker(marker){
- if(!/^socket-common-\d+$/.test(marker.id||'')||marker.sourceObject!=='Carnival promenade lantern')return marker;
- return {...marker,candela:Math.min(45,marker.candela),dayCandela:Math.min(5,marker.dayCandela||0),ordinaryLamp:true};
+ if(/^socket-common-\d+$/.test(marker.id||'')&&marker.sourceObject==='Carnival promenade lantern')return {...marker,candela:Math.min(45,marker.candela),dayCandela:Math.min(5,marker.dayCandela||0),ordinaryLamp:true};
+ if(/^fixture-coaster-platform-[0-3]$/.test(marker.id||'')&&marker.sourceObject==='W1_PRACTICAL_'+marker.id.slice(8)&&marker.binding?.ride==='coaster'&&marker.binding.node==='W1 coaster passenger station')return {...marker,candela:Math.min(20,marker.candela),dayCandela:Math.min(2,marker.dayCandela||0),ordinaryLamp:true};
+ if(/^fixture-coaster-(queue-left|queue-right|stair-side)$/.test(marker.id||'')&&marker.sourceObject==='W1_PRACTICAL_'+marker.id.slice(8)&&!marker.binding)return {...marker,candela:Math.min(45,marker.candela),dayCandela:Math.min(5,marker.dayCandela||0),ordinaryLamp:true};
+ return marker;
 }

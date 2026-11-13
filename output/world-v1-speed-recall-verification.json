@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "testCount": 31,
+  "passCount": 31,
+  "failCount": 0,
+  "recordedAt": "2026-11-13T15:57:45.429Z",
+  "command": "node --test tests/world-v1-speed-recall.test.mjs tests/world-v1-ride-recall-server.test.mjs tests/world-v1-game-rules.test.mjs tests/world-v1-server.test.mjs",
+  "scope": "Shared movement rules plus real loopback WebSocket clients on isolated ephemeral servers. Clock and player fixture positions are injected. This is not browser FPS, public-network latency, or twenty-device testing.",
+  "measurements": {
+    "realWebSocketSpeedMeasurementsMetresPerSecond": [
+      {
+        "label": "fly",
+        "sprint": false,
+        "horizontal": 13.000000000000114,
+        "vertical": 8.000000000000007
+      },
+      {
+        "label": "fly",
+        "sprint": true,
+        "horizontal": 20,
+        "vertical": 11.999999999999993
+      },
+      {
+        "label": "swim",
+        "sprint": false,
+        "horizontal": 3.2000000000005002,
+        "vertical": 0
+      },
+      {
+        "label": "swim",
+        "sprint": true,
+        "horizontal": 5.599999999999454,
+        "vertical": 0
+      },
+      {
+        "label": "dive",
+        "sprint": false,
+        "horizontal": 3.2000000000005002,
+        "vertical": -2.400000000000002
+      },
+      {
+        "label": "dive",
+        "sprint": true,
+        "horizontal": 5.599999999999454,
+        "vertical": -4.0000000000000036
+      },
+      {
+        "label": "giant",
+        "sprint": false,
+        "horizontal": 4.799999999999898,
+        "vertical": 0
+      },
+      {
+        "label": "giant",
+        "sprint": true,
+        "horizontal": 8.000000000000114,
+        "vertical": 0
+      }
+    ],
+    "injectedFixturePositions": true,
+    "realTakeoffDiveGiantActions": true
+  },
+  "recall": {
+    "request": {
+      "type": "interact",
+      "npcId": "ride:<current-authoritative-ride-id>",
+      "choice": "ride-leave"
+    },
+    "actionKind": "ride-recall",
+    "fadeOpaqueAfterSeconds": 0.35,
+    "returnAfterSeconds": 0.7,
+    "completeAfterSeconds": 1.1,
+    "seatAttachedUntilReturn": true,
+    "targetFromValidatedServerExitOrEntrance": true,
+    "returnWalkMode": true,
+    "returnVelocityZero": true,
+    "travelEpochIncrementsOnce": true,
+    "onlyRequestersSeatReleased": true,
+    "otherPassengersKeepOriginalStartAndContinue": true,
+    "repeatedRequestsDoNotRestart": true,
+    "cancelAndMapCannotInterruptFade": true,
+    "ignoresSpoofedRolePlayerIdCoordinatesAndPhaseTimes": true,
+    "capacitiesPreserved": {
+      "ferrisBoardableSeats": 1,
+      "ferrisOtherPassengerFacility": "carousel",
+      "carouselSameFacilityPassengers": 2,
+      "pirateSameFacilityPassengers": 2,
+      "coasterSameFacilityPassengers": 2
+    },
+    "additionalRealSocketBoundaries": [
+      "boarding",
+      "last 0.1 seconds of normal exiting",
+      "last 0.1 seconds of running"
+    ],
+    "pureRuleLateFrameReturnChecked": true
+  },
+  "movementSafety": {
+    "horizontalDiagonalNormalized": true,
+    "thinWallsSweptForFlightDiveAndGiant": true,
+    "thinCeilingSweptForBoostedLift": true,
+    "giantWindupRemainsDeliberatelyLocked": true,
+    "modeSpeedFiniteAndServerControlled": true
+  },
+  "regressions": {
+    "originalFullRideCycles": true,
+    "originalBoardingRoutesAndSeatsUnchanged": true,
+    "publicMapTravelAndPhotoDestination": true,
+    "originalPhotoPropCollidersPreserved": true,
+    "expiredZoneTransitAfterLateFirstTickCleared": true
+  },
+  "sources": [
+    {
+      "path": "world-v1-server.mjs",
+      "bytes": 30586,
+      "sha256": "95ca54b4d8a33e922390fb1355e5c327f08fa20c9fdf17b87e39db1adaff3b41"
+    },
+    {
+      "path": "src/world-v1/game-rules.js",
+      "bytes": 21031,
+      "sha256": "518bf05cf88bed3fa03e7a81cb9e9011a28b37d3ded944345ee936cd89be9ae7"
+    },
+    {
+      "path": "tests/world-v1-game-rules.test.mjs",
+      "bytes": 10576,
+      "sha256": "7ee736440334e8470525027e8c4b5f31c073bee8d316d27a4bb984af01e2b249"
+    },
+    {
+      "path": "tests/world-v1-server.test.mjs",
+      "bytes": 20765,
+      "sha256": "dddc0bd280aa0c57e159116d39833acb285b38bf81a9e82dcd7b92fc290d8839"
+    },
+    {
+      "path": "tests/world-v1-speed-recall.test.mjs",
+      "bytes": 5897,
+      "sha256": "ba26fbd434709ee238025af55c54b55013cb1e6c40cb17351a5b12ccf5ceac8b"
+    },
+    {
+      "path": "tests/world-v1-ride-recall-server.test.mjs",
+      "bytes": 12534,
+      "sha256": "61f76556c9d574b5d4a5f0b58e7758176c597cd61963b13355ebf537e64b4ca9"
+    },
+    {
+      "path": "assets/world-v1/rides/layout.json",
+      "bytes": 12493739,
+      "sha256": "72607cc2b7fceab4a4a9d2d69923fd2f5da8562f8c27e53a3dbf440a60afee8d"
+    }
+  ],
+  "localRawLog": {
+    "path": ".git/ride-speed-authority-tests.log",
+    "sha256": "2ea50f0d8a4d67a3e7c0158218ec98afb0b9605212d74671c60ac460f39ba397",
+    "includedInBackup": false
+  }
+}

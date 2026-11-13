@@ -1,0 +1,22 @@
+✔ 3D body turns to actual movement while aim, fishing, flight and seats keep their own direction (0.5437ms)
+✔ network arrival jitter cannot move the action clock backwards or change its rate per state packet (0.9132ms)
+✔ 20Hz delayed authoritative packets replay local inputs without backwards walking or frame-rate lost movement (46.7542ms)
+✔ small authority corrections stay continuous, real travel snaps, and camera arm expands without bouncing (2.1909ms)
+✔ focus loss clears prediction input even while background rendering is suspended (21.7521ms)
+✔ 8 FPS prediction keeps real-time walking, simultaneous climbing and moving aimed casting aligned with 60 FPS (32.8125ms)
+✔ pitched mobile casts steer release hands without changing anticipation or snapping at release (1.1625ms)
+✔ a cast into a different lake lands at its authoritative water time and retrieves along the same line (0.4073ms)
+✔ coaster enters first person once after full seating and respects subsequent V or a pre-seat manual choice (0.7613ms)
+✔ seated head offsets cross 2pi without a full revolution and do not alter the vehicle quaternion (0.8319ms)
+✔ coaster chase heading follows the short yaw arc and reduced motion keeps a level reference (0.2435ms)
+✔ camera obstruction skips only the occupied vehicle and still sees station/tunnel and hidden phase rules (1.574ms)
+✔ early return fades before server relocation, stays opaque through it and recovers on the absolute timeline (0.1061ms)
+✔ camera and seated avatars stop with the rendered cycle while waiting for the server end snapshot (0.868ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 166.6227

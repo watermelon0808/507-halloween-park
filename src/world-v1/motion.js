@@ -25,15 +25,16 @@ export function createWorldClock(epochSeconds,monotonicMs){
 // time. Rendering has its own decaying error, so a 20Hz packet never teleports
 // the displayed body or the camera that follows it.
 export function createWorldPrediction(){
- let state=null,history=[],lastAuthority=-Infinity,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0;
+ let state=null,history=[],lastAuthority=-Infinity,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0;
  function integrate(player,input,to,environment){
   let p=player;
-  while(to-p.updatedAt>1e-6){const dt=Math.min(.05,to-p.updatedAt);p=advanceWorldPlayer(p,input,dt,p.updatedAt+dt,environment);}
+  while(to-p.updatedAt>1e-6){const dt=Math.min(.05,to-p.updatedAt);p=advanceWorldPlayer(p,input,dt,p.updatedAt+dt,environment);steps++;}
   return p;
  }
  function presentation(){return state?{x:state.position.x+offset.x,y:state.position.y+offset.y,z:state.position.z+offset.z}:null;}
  function receive(authority,environment){
   if(!authority||authority.updatedAt<lastAuthority)return state;
+  const startSteps=steps;
   lastAuthority=authority.updatedAt;
   const old=state,target=Math.max(authority.updatedAt,old?.updatedAt??authority.updatedAt),gap=old?authority.updatedAt-old.updatedAt:0;
   // Compare both trajectories at the same time. Comparing a newer packet to
@@ -48,17 +49,20 @@ export function createWorldPrediction(){
   if(hard){offset={x:0,y:0,z:0};if(old)snaps++;}
   else offset={x:shown.x-next.position.x,y:shown.y-next.position.y,z:shown.z-next.position.z};
   history=history.filter(frame=>frame.to>authority.updatedAt-.05);
+  replaySteps=steps-startSteps;
   return state;
  }
  function advance(input,time,dt,environment){
   if(!state)return null;
+  const startSteps=steps;requestedTime=time;
   const from=state.updatedAt,to=Math.max(from,Math.min(time,from+.25));lastInput={...input};
   if(to>from){history.push({from,to,input:lastInput});state=integrate(state,lastInput,to,environment);}
   const decay=Math.exp(-Math.max(0,dt)*10);offset.x*=decay;offset.y*=decay;offset.z*=decay;
   history=history.filter(frame=>frame.to>state.updatedAt-2);
+  advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,setInput:input=>{lastInput={...input};},stats:()=>({historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps})};
+ return {receive,advance,presentation,setInput:input=>{lastInput={...input};},stats:()=>({historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){

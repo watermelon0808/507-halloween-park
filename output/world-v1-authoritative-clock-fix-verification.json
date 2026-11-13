@@ -1,0 +1,131 @@
+{
+  "checkedAt": "2026-11-13T16:30:57.898Z",
+  "passed": true,
+  "rootCause": "A requested 50ms interval actually ran near 62ms on this Windows host. The old server integrated a fixed .05 seconds but timestamped each result with actual wall time, slowing authority to about 80% and creating disagreement with the elapsed-time client predictor.",
+  "comparison": [
+    {
+      "fixture": "unmodified-real-clock",
+      "sprint": false,
+      "nominalMetresPerSecond": 13,
+      "beforeMetresPerSecond": 10.50597433791515,
+      "afterMetresPerSecond": 13,
+      "beforeMedianTimerMs": 62.00003623962402,
+      "afterMedianTimerMs": 62.00003623962402,
+      "beforeRatio": 0.8081518721473192,
+      "afterRatio": 1,
+      "oldFixedStepPredictedRatio": 0.8081518721473123
+    },
+    {
+      "fixture": "unmodified-real-clock",
+      "sprint": true,
+      "nominalMetresPerSecond": 20,
+      "beforeMetresPerSecond": 16.096577582451882,
+      "afterMetresPerSecond": 20,
+      "beforeMedianTimerMs": 62.00003623962402,
+      "afterMedianTimerMs": 62.00003623962402,
+      "beforeRatio": 0.8048288791225942,
+      "afterRatio": 1,
+      "oldFixedStepPredictedRatio": 0.8048288791225943
+    },
+    {
+      "fixture": "bounded-event-loop-jitter",
+      "sprint": false,
+      "nominalMetresPerSecond": 13,
+      "beforeMetresPerSecond": 10.41811888232033,
+      "afterMetresPerSecond": 13,
+      "beforeMedianTimerMs": 62.00003623962402,
+      "afterMedianTimerMs": 61.00010871887207,
+      "beforeRatio": 0.801393760178487,
+      "afterRatio": 1,
+      "oldFixedStepPredictedRatio": 0.8013937601784801
+    },
+    {
+      "fixture": "bounded-event-loop-jitter",
+      "sprint": true,
+      "nominalMetresPerSecond": 20,
+      "beforeMetresPerSecond": 16.061453391079915,
+      "afterMetresPerSecond": 20,
+      "beforeMedianTimerMs": 62.00003623962402,
+      "afterMedianTimerMs": 62.99996376037598,
+      "beforeRatio": 0.8030726695539958,
+      "afterRatio": 1,
+      "oldFixedStepPredictedRatio": 0.8030726695539958
+    }
+  ],
+  "fix": {
+    "perPlayerActualElapsed": true,
+    "maximumCatchUpSeconds": 0.25,
+    "nominalMaximumPhysicsStepSeconds": 0.05,
+    "timestampedInputHistoryMaximumFrames": 96,
+    "receivedAndExpiredInputBoundarySplits": true,
+    "maximumSubstepsWithWorstCaseInputBoundaries": 198,
+    "latestInputRetainedAfterTick": true,
+    "clientCoordinatesSpeedAndInputTimestampsIgnored": true,
+    "absoluteTimeRideAndActionPhasesPreserved": true
+  },
+  "regressions": {
+    "tests": 35,
+    "pass": 35,
+    "fail": 0,
+    "command": "node --test tests/world-v1-authoritative-clock.test.mjs tests/world-v1-speed-recall.test.mjs tests/world-v1-ride-recall-server.test.mjs tests/world-v1-game-rules.test.mjs tests/world-v1-server.test.mjs",
+    "checks": [
+      "irregular elapsed flight/dive/giant speeds",
+      "input changes are not applied before server receipt",
+      ".35 second stale-input timeout",
+      "thin-wall swept collision",
+      "six-hour suspension bounded to .25 seconds",
+      "absolute native seat pose",
+      "late recall settles exactly once",
+      "real WS irregular timing",
+      "all four native ride cycles and early-return boundaries",
+      "photo and public map travel",
+      "existing action/cast/jump/flight phases"
+    ],
+    "localRawLog": {
+      "path": ".git/authoritative-clock-regression.log",
+      "sha256": "0fe01f581a305db4159116a9867402b2f1649f879e25dd12958612769b5904d8",
+      "includedInBackup": false
+    }
+  },
+  "evidence": [
+    {
+      "path": "output/world-v1-authoritative-clock-before-verification.json",
+      "sha256": "a041329c85b08170bc152933c9b039f87fae3a7615eec0aa213d0231f6dc35dc"
+    },
+    {
+      "path": "output/world-v1-authoritative-clock-after-verification.json",
+      "sha256": "b62e6322d9ab16471107037facf74afeb8a107a5aea565c425e12cb13d5a70fb"
+    }
+  ],
+  "finalSources": [
+    {
+      "path": "world-v1-server.mjs",
+      "sha256": "38f2a2f994ecb09ece55eb2a185978a61acf3fe7a4e5b120f42fc82c85eb78f5"
+    },
+    {
+      "path": "src/world-v1/game-rules.js",
+      "sha256": "7b0d7efc40952e5be9ee9c8ca7ead5ae41a442ab10a379e7abae2ad696f08adf"
+    },
+    {
+      "path": "tests/world-v1-authoritative-clock.test.mjs",
+      "sha256": "59d3432b3312c611b0d049472e1c5d134c09b8c002b8161eebdbadb6cf272b43"
+    },
+    {
+      "path": "tools/verify-world-v1-authoritative-clock.mjs",
+      "sha256": "2c1dcf32b9149e0043e654d0d267b3478fadeca9145644b75a8843007a04cee4"
+    }
+  ],
+  "preservation": {
+    "beforeMeasurementsRetained": true,
+    "earlierFailedLiveSmokeReportsUntouched": true,
+    "mainServerNotRestartedByThisTask": true,
+    "legacy017Untouched": true,
+    "photoAndRideRecallPreserved": true
+  },
+  "limitations": [
+    "Real-clock measurement used one loopback WebSocket and an isolated server on this computer, with clear-space positions/modes set as explicit authority fixtures.",
+    "The separate jitter fixture stalled only the isolated Node process. No GPU or live server load was generated.",
+    "The .25s catch-up cap intentionally drops stale movement after long suspension; it does not promise nominal travel through arbitrary multi-second stalls.",
+    "This is authority timing evidence, not browser FPS, visual jitter acceptance, public-network or twenty-device testing. Main-server browser validation follows deployment."
+  ]
+}

@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {WebSocketServer,WebSocket} from 'ws';
-import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayer,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
+import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
 import {createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from './src/world-v1/npcs.js';
 import {WORLD_V1_DATA as D,getWaterFootprint,getWaterVolume} from './src/world-v1/terrain-rules.js';
 import {getWorldEnvironment} from './src/world-v1/environment.js';
@@ -36,6 +36,7 @@ function loadWorld(){
   worldColliders.push(...(manifest?.practicals?.colliders??[]));
   worldColliders.push(...(manifest?.corrections?.colliders??[]));walkSurfaces.push(...(manifest?.corrections?.walkSurfaces??[]));
   for(const id of manifest?.seasonal?['seasonal']:['festival','icons']){worldColliders.push(...(manifest?.[id]?.colliders??[]));walkSurfaces.push(...(manifest?.[id]?.walkSurfaces??[]));}
+  worldColliders.push(...(manifest?.photoProps?.colliders??[]));
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
   const environment={colliders:worldColliders,walkSurfaces,rides:rideDefs,dayColliders:manifest?.seasonal?.dayColliders??[],nightColliders:manifest?.seasonal?.nightColliders??[],dayWalkSurfaces:manifest?.seasonal?.dayWalkSurfaces??[],nightWalkSurfaces:manifest?.seasonal?.nightWalkSurfaces??[]};
   // Shallow final paving is an authored support. Reproject walking endpoints
@@ -73,17 +74,25 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   function join(s,m){
     if(s.room){notice(s,'已经进入房间。');return;}if(typeof m.room!=='string'||!/^[a-zA-Z0-9_-]{1,32}$/.test(m.room)||typeof m.name!=='string'){notice(s,'房间名请用1–32位字母、数字、下划线或连字符。');return;}
     const name=m.name.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24);if(!name){notice(s,'请填写昵称。');return;}let room=rooms.get(m.room);if(!room&&rooms.size>=32){notice(s,'房间数量已满。');return;}room??=newRoom(m.room);if(room.players.size>=20){notice(s,'本房间已满20人。');return;}
-    clearTimeout(s.joinTimer);s.id=crypto.randomUUID();s.room=room;s.inputAt=-Infinity;s.lastSeq=-1;const p=createWorldPlayer(s.id,name,clock());const floor=getWorldSurface(p.position,environmentFor(room,clock()));if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;send(s.ws,snapshot(room,'welcome',s.id));emit(room,snapshot(room));
+    clearTimeout(s.joinTimer);s.id=crypto.randomUUID();s.room=room;s.inputAt=-Infinity;s.inputHistory=[];s.lastSeq=-1;const p=createWorldPlayer(s.id,name,clock());const floor=getWorldSurface(p.position,environmentFor(room,clock()));if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;send(s.ws,snapshot(room,'welcome',s.id));emit(room,snapshot(room));
+  }
+  function safeWalkingLanding(target,environment,{skipExact=false,angle=Math.PI/2}={}){
+    if(!isWorldPoint(target))return null;
+    const check=point=>{const floor=getWorldSurface(point,environment);if(!floor||Math.abs(floor.height-target.y)>.7)return null;const q={...point,y:floor.height};if(getWaterVolume(q)||data.npcs.some(n=>n.visibleNPC!==false&&worldDistance(q,n.position)<1.2)||resolveWorldStep(q,q,environment).blocked)return null;return q;};
+    let landing=skipExact?null:check(target);
+    if(!landing)for(const radius of[1.8,1.6,2]){for(let i=0;i<16&&!landing;i++){const a=angle+i*Math.PI/8;landing=check({x:target.x+Math.cos(a)*radius,y:target.y,z:target.z+Math.sin(a)*radius});}if(landing)break;}
+    return landing;
   }
   function performTravel(s,destination,time){
     const rideId=typeof destination==='string'&&destination.startsWith('ride:')?destination.slice(5):null;
-    if(typeof destination!=='string'||!(rideId?Object.hasOwn(data.rideDefs,rideId):['entry',...Object.keys(data.layouts)].includes(destination))){notice(s,'目的地不存在。');return;}
+    const photo=data.world.photoProps;
+    if(typeof destination!=='string'||!(rideId?Object.hasOwn(data.rideDefs,rideId):['entry',...(Array.isArray(photo?.arrival)?['photo']:[]),...Object.keys(data.layouts)].includes(destination))){notice(s,'目的地不存在。');return;}
     const p=s.room.players.get(s.id);
-    const marker=data.layouts[destination]?.markers?.find(m=>m.role==='arrival'),target=rideId?data.rideDefs[rideId].boarding?.entrance:destination==='entry'?WORLD_SPAWN:marker?{x:marker.game[0],y:marker.game[1],z:marker.game[2]}:null;
+    if(p.action?.kind==='ride-recall'&&time<p.action.endAt){notice(s,'正在安全返回，请稍候。');return;}
+    const marker=data.layouts[destination]?.markers?.find(m=>m.role==='arrival'),target=rideId?data.rideDefs[rideId].boarding?.entrance:destination==='entry'?WORLD_SPAWN:destination==='photo'?{x:photo.arrival[0],y:photo.arrival[1],z:photo.arrival[2]}:marker?{x:marker.game[0],y:marker.game[1],z:marker.game[2]}:null;
     if(!isWorldPoint(target)){notice(s,'目的地尚未就绪。');return;}
-    const environment=environmentFor(s.room,time),check=point=>{const floor=getWorldSurface(point,environment);if(!floor||Math.abs(floor.height-target.y)>.7)return null;const q={...point,y:floor.height};if(getWaterVolume(q)||data.npcs.some(n=>n.visibleNPC!==false&&worldDistance(q,n.position)<1.2)||resolveWorldStep(q,q,environment).blocked)return null;return q;};
-    let landing=rideId?null:check(target);
-    if(!landing){const next=rideId?data.rideDefs[rideId].boarding.path?.[1]:null,angle=next?Math.atan2(target.z-next.z,target.x-next.x):Math.PI/2;for(const radius of[1.8,1.6,2]){for(let i=0;i<16&&!landing;i++){const a=angle+i*Math.PI/8;landing=check({x:target.x+Math.cos(a)*radius,y:target.y,z:target.z+Math.sin(a)*radius});}if(landing)break;}}
+    const environment=environmentFor(s.room,time),next=rideId?data.rideDefs[rideId].boarding.path?.[1]:null,angle=next?Math.atan2(target.z-next.z,target.x-next.x):Math.PI/2;
+    const landing=safeWalkingLanding(target,environment,{skipExact:!!rideId,angle});
     if(!landing){notice(s,'目的地缺少安全步面。');return;}const safe=forceWorldTravel(p,landing,time);
     if(p.ride){const r=s.room.rides[p.ride.id];if(r)delete r.seats[p.ride.seatIndex];}if(p.arena){s.room.arena.queue=s.room.arena.queue.filter(id=>id!==p.id);s.room.arena.phase='waiting';for(const q of s.room.players.values())q.arena=null;}
     const q=structuredClone(p);q.fishing=null;q.ride=null;q.arena=null;q.action=createWorldAction('zone-transit',time,{windup:3,active:2,recovery:.7},{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...safe.position},zoneId:destination});s.room.players.set(s.id,q);actionEvent(s.room,q);notice(s,'传送准备中，五秒后抵达。');
@@ -106,6 +115,17 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     p.ride={id,seatIndex:seat.index,phase:'boarding',path:pathPoints,boardAt,sitAt,readyAt,startAt:ride.startAt};p.action=createWorldAction('ride-board',sitAt-.3,{windup:.3,active:.8,recovery:.15},{id:`${p.id}:board:${time}`,actorId:p.id,origin:{...p.position}});for(const other of room.players.values())if(other.ride?.id===id)other.ride.startAt=ride.startAt;actionEvent(room,p);
   }
   function exitRide(room,p,time){const r=p.ride,def=data.rideDefs[r?.id];if(!r||!def)return;const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v,seatPath=def.boarding.paths?.[r.seatIndex],pathPoints=def.boarding.exitPaths?.[r.seatIndex]?.map(toPoint)??(seatPath?[...seatPath].reverse().map(toPoint):def.boarding.exitPath?.map(toPoint))??[...r.path].reverse();r.phase='exiting';r.exitOrigin={...p.position};r.exitPath=pathPoints;r.standStartAt=time+.1;r.standEndAt=time+.8;r.exitAt=time+.95;r.exitEndAt=r.exitAt+worldPathLength(pathPoints)/3+.15;p.action=createWorldAction('ride-leave',time,{windup:.1,active:.7,recovery:.15},{id:`${p.id}:leave:${time}`,actorId:p.id});actionEvent(room,p);}
+  function recallRide(s,npc,time){
+    const room=s.room,p=room.players.get(s.id),r=p.ride;
+    if(!r||npc?.role!=='ride-ticket'||npc.rideId!==r.id){notice(s,'只能提前结束自己正在乘坐的设施。');return;}
+    if(p.action?.kind==='ride-recall'&&time<p.action.endAt){notice(s,'正在安全返回，请稍候。');return;}
+    const def=data.rideDefs[r.id],environment=environmentFor(room,time),toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v;
+    const endpoints=[def?.boarding?.exit,def?.boarding?.exitPaths?.[r.seatIndex]?.at(-1),def?.boarding?.exitPath?.at(-1),def?.boarding?.entrance].map(toPoint);
+    let target=null;for(const endpoint of endpoints){target=safeWalkingLanding(endpoint,environment);if(target)break;}
+    if(!target){notice(s,'设施出口暂不可安全到达，请等待正常回站。');return;}
+    p.action=createWorldAction('ride-recall',time,{windup:.35,active:.35,recovery:.4},{id:`${p.id}:ride-recall:${time}`,actorId:p.id,rideId:r.id,origin:{...p.position},target});
+    actionEvent(room,p);notice(s,'正在安全送回设施出口，同学可继续乘坐。');
+  }
   function arenaService(s,kind,time){
     const room=s.room,a=room.arena,p=room.players.get(s.id);if(kind==='arena-join'){
       if(a.phase==='running'||p.ride||p.mode!=='walk'){notice(s,'请等待下一轮地面试炼。');return;}if(!a.queue.includes(p.id))a.queue.push(p.id);notice(s,`三对三排队：${a.queue.length}/6。`);
@@ -113,13 +133,17 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     }else{a.queue=a.queue.filter(id=>id!==p.id);p.arena=null;Object.assign(p,forceWorldTravel(p,D.transportNodes.academy,time));if(a.phase==='running'){a.phase='waiting';for(const q of room.players.values())q.arena=null;notice(s,'人数变化，本轮试炼结束。');}}
   }
   function interact(s,m,time){
-    const npc=data.npcs.find(n=>n.id===m.npcId),p=s.room.players.get(s.id),result=interactWorldNPC(p,npc,m.choice,time,{environment:environmentFor(s.room,time)});if(result.error){notice(s,result.error);return;}s.room.players.set(s.id,result.player);
+    const npc=data.npcs.find(n=>n.id===m.npcId);
+    // A seated guest is intentionally far from the ticket NPC. This one choice
+    // authenticates against the session's current ride, never a client role/id.
+    if(m.choice==='ride-leave'){recallRide(s,npc,time);return;}
+    const p=s.room.players.get(s.id),result=interactWorldNPC(p,npc,m.choice,time,{environment:environmentFor(s.room,time)});if(result.error){notice(s,result.error);return;}s.room.players.set(s.id,result.player);
     if(result.dialogue)send(s.ws,{type:'dialogue',npcId:npc.id,name:npc.name,role:npc.role,line:result.dialogue.text,choices:result.dialogue.choices});if(result.notice)notice(s,result.notice);if(result.event)actionEvent(s.room,result.player,result.event);
     if(result.service){const kind=result.service.kind;if(kind.startsWith('fish-'))fishService(s,kind,time);else if(kind==='ride-board')boardRide(s,result.service.rideId,time);else if(kind==='ride-leave'){const p=s.room.players.get(s.id);if(p.ride&&s.room.rides[p.ride.id]?.phase!=='running')exitRide(s.room,p,time);else notice(s,'设施运行中，请等待回站。');}else if(kind.startsWith('arena-'))arenaService(s,kind,time);}
   }
   function handle(s,m,time){
     if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.type!=='string')return;if(m.type==='join'){join(s,m);return;}if(!s.room){notice(s,'请先加入房间。');return;}const room=s.room,p=room.players.get(s.id);
-    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;s.lastSeq=v.seq;s.input=v;s.inputAt=time;return;}
+    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;s.lastSeq=v.seq;s.input=v;s.inputAt=time;const frame={at:time,input:v},history=s.inputHistory;if(history.at(-1)?.at===time)history[history.length-1]=frame;else history.push(frame);if(history.length>96)history.splice(0,history.length-96);return;}
     if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null});return;}
     if(m.type==='cancel'||m.type==='action'&&m.kind==='cancel'){if(p.action?.kind==='zone-transit'&&time<p.action.recoverAt){p.action=null;notice(s,'传送已取消。');emit(room,{type:'action-cancelled',playerId:p.id});}return;}
     if(m.type==='action'){
@@ -148,16 +172,20 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   function tick(){
     const time=clock();for(const room of rooms.values()){
       const slot=room.dayMode==='day'?null:getNightFireworkSlot(time);if(slot&&slot.id!==room.lastFireworkSlot&&(!room.fireworks||time>room.fireworks.startAt+room.fireworks.duration)){room.fireworks=slot;room.lastFireworkSlot=slot.id;}if(room.fireworks&&time>room.fireworks.startAt+room.fireworks.duration+8)room.fireworks=null;
-      for(const s of sessions.values()){if(s.room!==room)continue;let p=room.players.get(s.id),input=time-s.inputAt<=WORLD_LIMITS.inputTimeout?s.input:zero(p);if(p.arena?.respawnAt&&time<p.arena.respawnAt)input=zero(p);
-        p=applyWorldTransit(p,time);const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success)p.quest.fish++;p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
-        p=advanceWorldPlayer(p,input,.05,time,environmentFor(room,time));p=advanceWorldQuest(p,time,data.npcs);
+      for(const s of sessions.values()){if(s.room!==room)continue;let p=room.players.get(s.id);
+        p=applyWorldTransit(p,time);if(p.action?.kind==='zone-transit'&&p.action.applied&&time>=p.action.endAt)p.action=null;const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success)p.quest.fish++;p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
+        const rideBefore=p.ride,history=s.inputHistory;
+        p=advanceWorldPlayerToTime(p,p.arena?.respawnAt&&time<p.arena.respawnAt?zero(p):history,time,environmentFor(room,time));
+        if(history.length>1)history.splice(0,history.length-1);
+        if(rideBefore&&!p.ride&&pending?.kind==='ride-recall'){const ride=room.rides[rideBefore.id];if(ride?.seats?.[rideBefore.seatIndex]===p.id)delete ride.seats[rideBefore.seatIndex];}
+        p=advanceWorldQuest(p,time,data.npcs);
         if(p.fishing?.phase==='casting'&&time>=p.fishing.waterAt)p.fishing.phase='waiting';if(p.fishing?.phase==='waiting'&&time>=p.fishing.biteAt)p.fishing.phase='bite';if(p.fishing?.phase==='bite'&&time>p.fishing.biteEndAt)p.fishing.phase='missed';
         if(p.arena?.respawnAt&&time>=p.arena.respawnAt){const team=p.arena.team,target={x:-285+(team===0?-13:13),y:10,z:-675};target.y=getWorldSurface(target,environmentFor(room,time))?.height??target.y;const q=forceWorldTravel(p,target,time);p={...q,arena:{team,hp:100,respawnAt:null}};}
         if(p.arena){const center={x:-285,z:-675};if(Math.abs(p.position.x-center.x)>25||Math.abs(p.position.z-center.z)>18)p.position={x:Math.max(-310,Math.min(-260,p.position.x)),y:p.position.y,z:Math.max(-693,Math.min(-657,p.position.z))};}
         room.players.set(s.id,p);
       }
       for(const p of room.players.values())updateCombat(room,p,time);
-      for(const[id,r]of Object.entries(room.rides)){if(r.phase==='boarding'&&time>=r.departAt){r.phase='running';r.startAt=r.departAt;}if(r.phase==='running'&&time>=r.startAt+data.rideDefs[id].duration){r.phase='exiting';for(const p of room.players.values())if(p.ride?.id===id)exitRide(room,p,time);}if(r.phase==='exiting'&&![...room.players.values()].some(p=>p.ride?.id===id)){r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;}}
+      for(const[id,r]of Object.entries(room.rides)){if(r.phase==='boarding'&&time>=r.departAt){r.phase='running';r.startAt=r.departAt;}if(r.phase==='running'&&time>=r.startAt+data.rideDefs[id].duration){r.phase='exiting';for(const p of room.players.values())if(p.ride?.id===id&&p.action?.kind!=='ride-recall')exitRide(room,p,time);}if(r.phase==='exiting'&&![...room.players.values()].some(p=>p.ride?.id===id)){r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;}}
       if(room.arena.phase==='running'&&time>=room.arena.endAt){room.arena.phase='finished';for(const p of room.players.values())p.arena=null;emit(room,{type:'notice',message:'试炼结束：'+room.arena.scores.join(' : ')});room.arena.queue=[];}
       emit(room,snapshot(room));
     }

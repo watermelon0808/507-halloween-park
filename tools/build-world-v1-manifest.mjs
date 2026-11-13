@@ -23,5 +23,14 @@ asset('vfx','assets/world-v1/vfx.glb','effects');
 const document={schemaVersion:1,version:'1.0-dev',status:'authored-draft; integrated visual and gameplay review pending',coordinateContract:'All GLBs already in world game coordinates X,H,-N. Never translate region origins twice.',regions,assets};
 const additions=fs.existsSync(path.join(root,'assets/world-v1/seasonal/layout.json'))?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons'];
 for(const id of additions)if(fs.existsSync(path.join(root,`assets/world-v1/${id}/layout.json`))){document[id]=JSON.parse(fs.readFileSync(path.join(root,`assets/world-v1/${id}/layout.json`),'utf8'));asset(id,`assets/world-v1/${id}.glb`,id);}
+const photoLayout=path.join(root,'assets/world-v1/user-photo/layout.json');
+if(fs.existsSync(photoLayout)){
+ const layout=JSON.parse(fs.readFileSync(photoLayout,'utf8'));
+ document.photoProps={name:'湖畔合照打卡区',center:[-25,layout.groundY,-218],arrival:layout.arrivalGame,
+  models:layout.placements.map(m=>({id:m.id,url:'/'+m.runtime,position:m.positionGame,rotationY:m.rotationY,scale:m.uniformScale})),
+  colliders:layout.colliders,sourceHashes:layout.sourceHashes,streaming:layout.streaming};
+ for(const model of document.photoProps.models)asset(model.id,model.url.replace(/^\//,''),'user-photo');
+ document.coordinateContract+=' User-photo GLBs retain source local coordinates and use their explicit placement metadata.';
+}
 fs.writeFileSync(path.join(root,'assets/world-v1/world.json'),JSON.stringify(document,null,2)+'\n');
 console.log(JSON.stringify({regions:regions.length,assets:assets.length,totalBytes:assets.reduce((s,a)=>s+a.bytes,0)}));

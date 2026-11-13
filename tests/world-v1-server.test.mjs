@@ -94,3 +94,17 @@ test('trusted ride map destinations land safely beside frozen Blender entrances 
   }
   const position=structuredClone(room.players.get(c.welcome.id).position);c.send({type:'travel',destination:'ride:__proto__',position:{x:0,y:999,z:0}});await c.wait(m=>m.type==='notice'&&m.message==='目的地不存在。');assert.deepEqual(room.players.get(c.welcome.id).position,position);c.ws.close();
 });
+
+test('photo map travel uses the configured safe arrival and ignores forged client coordinates',async t=>{
+  let time=1.79e9;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});t.after(()=>app.close());
+  const catalog=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json()),photo=catalog.world.photoProps;
+  assert.ok(photo?.models?.length===2);assert.deepEqual(photo.models.map(m=>m.id).sort(),['user-photo-figure','user-photo-sofa']);
+  const c=await connect(app.port,'photo-map','Visitor'),room=app.rooms.get('photo-map');t.after(()=>c.ws.close());
+  c.send({type:'travel',destination:'photo',position:{x:999,y:999,z:999}});
+  const message=await c.wait(m=>m.type==='action'&&m.action.kind==='zone-transit'&&m.action.zoneId==='photo'),a=message.action;
+  assert.ok(worldDistance(a.target,{x:photo.arrival[0],y:photo.arrival[1],z:photo.arrival[2]})<.2);
+  const environment={colliders:catalog.worldColliders,walkSurfaces:catalog.walkSurfaces};
+  assert.equal(resolveWorldStep(a.target,a.target,environment).blocked,false);assert.ok(a.recoverAt-a.startAt>=5);
+  time=a.endAt+.1;app.tick();const p=room.players.get(c.welcome.id);assert.deepEqual(p.position,a.target);assert.equal(p.mode,'walk');assert.equal(p.action,null);
+  c.send({type:'travel',destination:'photo:__proto__'});await c.wait(m=>m.type==='notice'&&m.message==='目的地不存在。');assert.deepEqual(room.players.get(p.id).position,a.target);
+});

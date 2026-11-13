@@ -7208,7 +7208,12 @@
       "output/world-v1-seasonal-browser-verification.json",
       "output/world-v1-seasonal-controls-verification.json",
       "output/world-v1-seasonal-motion-verification.json",
-      "output/world-v1-seasonal-main-smoke-verification.json"
+      "output/world-v1-seasonal-main-smoke-verification.json",
+      "output/world-v1-world-performance-optimized-verification.json",
+      "output/world-v1-user-photo-browser-verification.json",
+      "output/world-v1-invite-browser-verification.json",
+      "output/world-v1-ride-camera-browser-verification.json",
+      "output/world-v1-performance-main-verification.json"
     ],
     "remaining": [
       "Actual final day/night art review",
@@ -7259,6 +7264,63 @@
       "scopeDocument": "docs/1.0昼夜布景与移动稳定修正.md",
       "formalRelease": false,
       "userArtApproved": false
+    },
+    "performanceCheckpoint": {
+      "dateLocal": "2026-11-14",
+      "stage": "integrated-under-review",
+      "formalRelease": false,
+      "userArtApproved": false,
+      "scopeDocument": "docs/1.0性能与邀请入口.md",
+      "comparison": "output/world-v1-world-performance-comparison-verification.json",
+      "sourceGeometryAndTextureResolutionRetained": true,
+      "qualitySettingsRetained": true,
+      "worldsMeasured": 8,
+      "realDevicesAccepted": 0,
+      "notes": "Frame timing improves most in forest/ancient/anime; not every short regional sample improves. One local headless client, not universal60FPS."
+    },
+    "userPhotoProps": {
+      "scopeDocument": "docs/1.0合照模型与设施操作修正.md",
+      "sourceManifest": "assets/production/world-v1/user-photo/manifest.json",
+      "layout": "assets/production/world-v1/user-photo/layout.json",
+      "sourceBytesRetained": true,
+      "generatorAttributionRetained": true,
+      "riggedPlayableCharacter": false,
+      "placement": "Seated source figure on left front cushion; right photo space retained.",
+      "nearFullGeometryTriangles": 3787600,
+      "bootPreload": false,
+      "loadMetres": 75,
+      "hideMetres": 130,
+      "gpuMemoryReleasedAtDistance": false,
+      "verifiedBrowserReport": "output/world-v1-user-photo-browser-verification.json"
+    },
+    "coasterMotion": {
+      "source": "assets/production/world-v1/common/coaster-motion-r2/editable.blend",
+      "sourceSha256": "c040aa8389296c7fbdaf52109f89cf9e5034b5d54fc8ac222a15b25f572652a0",
+      "runtimeSha256": "fd416684b4a4ecd74628c0676659a8d86bafc13d86236382f6167dc1dcabb237",
+      "originalMasterRetained": true,
+      "geometryTexturesUVTranslationTimeBytesRetained": true,
+      "durationSeconds": 90,
+      "laps": 2,
+      "poseSamplesPerSeat": 1081,
+      "denseEyeErrorMetres": 0.00752,
+      "scopeDocument": "docs/1.0合照模型与设施操作修正.md",
+      "browserReport": "output/world-v1-ride-camera-browser-verification.json"
+    },
+    "authoritativeClock": {
+      "report": "output/world-v1-authoritative-clock-fix-verification.json",
+      "realClockVerified": true,
+      "previousTickDtSeconds": 0.05,
+      "observedPreviousMedianMilliseconds": 62,
+      "maximumCatchupSeconds": 0.25,
+      "maximumPhysicsStepSeconds": 0.05,
+      "inputReceiptHistoryBound": 96
+    },
+    "currentCodeChecks": {
+      "fullSuitePassed": 484,
+      "finalRideBrowserPassed": 13,
+      "mainBrowserPassed": 7,
+      "publicDeploymentPassed": 22,
+      "formalRelease": false
     }
   }
 }

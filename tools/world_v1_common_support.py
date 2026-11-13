@@ -59,15 +59,30 @@ def ride_contract(roots,step=.125):
         duration=90 if id=='coaster'else 42
         seats=sorted((o for o in root.children_recursive if o.get('role')=='seat_hip_anchor'),key=lambda o:int(o.get('seat_index',0)))
         rows=[{'id':o.name,'index':int(o.get('seat_index',i)),'samples':[]}for i,o in enumerate(seats)]
-        for n in range(round(duration/step)+1):
-            t=n*step;frame=1+t*24;scene.frame_set(math.floor(frame),subframe=frame%1);bpy.context.view_layer.update()
+        sample_frames={round(1+n*step*24,9)for n in range(round(duration/step)+1)};motion_keys=set()
+        if id=='coaster':
+            for obj in [root]+list(root.children_recursive):
+                if not obj.animation_data or not obj.animation_data.action:continue
+                for layer in obj.animation_data.action.layers:
+                    for strip in layer.strips:
+                        for bag in strip.channelbags:
+                            for curve in bag.fcurves:
+                                if curve.data_path in ['location','rotation_quaternion']:
+                                    motion_keys.update(float(k.co.x)for k in curve.keyframe_points if 1<=k.co.x<=1+24*duration)
+            if not motion_keys:raise RuntimeError('Coaster source motion keys are missing; do not fall back to a uniform-only pose table')
+            sample_frames.update(motion_keys)
+        for frame in sorted(sample_frames):
+            t=(frame-1)/24;scene.frame_set(math.floor(frame),subframe=frame%1);bpy.context.view_layer.update()
             for obj,row in zip(seats,rows):
                 p=obj.matrix_world.translation;q=obj.matrix_world.to_quaternion().normalized();up=q@Vector((0,0,1));forward=q@Vector((0,1,0));rotation=(basis@q@basis.conjugated()).normalized();eye=next((o for o in obj.children if o.get('role')=='eye_anchor'),None)
-                row['samples'].append({'time':round(t,6),'position':game(p),'rotation':[round(v,8)for v in[rotation.x,rotation.y,rotation.z,rotation.w]],'eye':game(eye.matrix_world.translation if eye else p+up*.67),'foot':game(p-up*.94),'forward':game(forward),'up':game(up)})
+                row['samples'].append({'time':round(t,9),'position':game(p),'rotation':[round(v,8)for v in[rotation.x,rotation.y,rotation.z,rotation.w]],'eye':game(eye.matrix_world.translation if eye else p+up*.67),'foot':game(p-up*.94),'forward':game(forward),'up':game(up)})
         scene.frame_set(1);bpy.context.view_layer.update();markers=[]
         for obj in root.children_recursive:
             if obj.get('role') in ['entrance','exit']:markers.append({'name':obj.name,'role':obj.get('role'),'position':game(obj.matrix_world.translation)})
         result[id]={'duration':duration,'period':duration,'sampleStep':step,'startFrame':1,'endFrame':1+24*duration,'fps':24,'positionMeaning':'Actual seat hip anchor; foot is avatar root offset .94m along actual up; eye is actual authored eye anchor','seats':rows,'markers':markers,'sourceInterpolation':'Blender evaluated world transform at every .125 second; runtime table interpolation must use quaternion slerp.'}
+        if id=='coaster':
+            result[id]['sampling']={'kind':'base-grid-plus-source-motion-keys','baseStepSeconds':step,'maximumStepSeconds':step,'sampleCount':len(sample_frames),'nativeMotionKeyTimes':[round((f-1)/24,9)for f in sorted(motion_keys)]}
+            result[id]['sourceInterpolation']='Blender evaluated on the .125-second base grid plus every original motion key; nonuniform times preserve speed-curve knots; runtime quaternion slerp.'
     return {'schemaVersion':1,'coordinates':'Game X,H,-N; positions absolute metres; quaternions XYZW; local forward -Z and up +Y','nativeBasis':'C=rotationX(-PI/2); qGame=C*qNative*inverse(C)','rides':result,'status':'authored-derived; authority pose table; browser/visual approval pending'}
 
 def prepare_doors(roots):

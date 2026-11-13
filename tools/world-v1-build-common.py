@@ -219,8 +219,11 @@ for train_index in range(2):
     for car_index in range(2):
         car=rv.group('car-coaster-%02d-%02d'%(train_index,car_index),parent=train);rv.coaster_cart(car);car.rotation_mode='QUATERNION'
         shell=next(o for o in car.children if o.name.startswith('Coaster_sculpted_cast_car_shell'));bm=bmesh.new();bm.from_mesh(shell.data);bm.faces.ensure_lookup_table();bmesh.ops.delete(bm,geom=[bm.faces[i]for i in[8,9,10,11]],context='FACES');bm.to_mesh(shell.data);bm.free();shell['w1_geometry_revision']='Open middle cockpit and genuine left boarding aperture; original donor unchanged'
+        previous_rotation=None
         for frame in range(1,2162,4):
-            p,t=pose((frame-1)/2160*2-train_index*.07-car_index*.002);car.location=p;car.rotation_quaternion=t.to_track_quat('Y','Z');car.keyframe_insert('location',frame=frame);car.keyframe_insert('rotation_quaternion',frame=frame)
+            p,t=pose((frame-1)/2160*2-train_index*.07-car_index*.002);car.location=p;rotation=t.to_track_quat('Y','Z')
+            if previous_rotation is not None and rotation.dot(previous_rotation)<0:rotation.negate()
+            car.rotation_quaternion=rotation;previous_rotation=rotation.copy();car.keyframe_insert('location',frame=frame);car.keyframe_insert('rotation_quaternion',frame=frame)
 seats=[o for o in rv.MARKERS if o.get('role')=='seat_hip_anchor']
 for i,s in enumerate(seats):
     s.name='seat-coaster-%02d'%i;s['seat_index']=i

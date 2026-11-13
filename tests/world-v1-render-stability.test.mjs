@@ -41,3 +41,16 @@ test('only the exact common promenade fixture receives the Cycles-to-WebGL power
  assert.equal(calibrated.candela,45);assert.equal(calibrated.dayCandela,5);assert.equal(calibrated.range,18);assert.equal(marker.candela,450);
  for(const other of [{...marker,id:'ghost-26'},{...marker,id:'socket-sky-26'},{...marker,sourceObject:'magical lantern spirit'},{...marker,id:'icon-common-light'}])assert.equal(calibrateOrdinaryLampMarker(other),other);
 });
+
+test('only the four actual coaster platform sockets receive the canopy calibration',()=>{
+ for(let i=0;i<4;i++){
+  const marker={id:'fixture-coaster-platform-'+i,sourceObject:'W1_PRACTICAL_coaster-platform-'+i,candela:250,dayCandela:30,range:18,binding:{ride:'coaster',node:'W1 coaster passenger station'}};
+  const result=calibrateOrdinaryLampMarker(marker);assert.equal(result.candela,20);assert.equal(result.dayCandela,2);assert.equal(result.range,18);assert.equal(result.binding,marker.binding);assert.equal(marker.candela,250);
+  for(const other of [{...marker,sourceObject:'magic effect'},{...marker,id:'fixture-coaster-platform-4'},{...marker,binding:{ride:'pirate',node:'W1 coaster passenger station'}},{...marker,binding:{ride:'coaster',node:'some other node'}},{...marker,id:'icon-coaster-platform-0'}])assert.equal(calibrateOrdinaryLampMarker(other),other);
+ }
+});
+
+test('queue/stair calibration preserves festival, ghost, skill and unrelated regional light strengths',()=>{
+ for(const suffix of ['queue-left','queue-right','stair-side']){const marker={id:'fixture-coaster-'+suffix,sourceObject:'W1_PRACTICAL_coaster-'+suffix,candela:450,dayCandela:30};const result=calibrateOrdinaryLampMarker(marker);assert.equal(result.candela,45);assert.equal(result.dayCandela,5);assert.equal(marker.candela,450);assert.equal(calibrateOrdinaryLampMarker({...marker,candela:12,dayCandela:1}).candela,12);}
+ for(const marker of [{id:'festival-coaster-246',candela:45},{id:'ghost-light',candela:500},{id:'fire-skill',candela:900},{id:'fixture-sky-platform-0',sourceObject:'W1_PRACTICAL_sky-platform-0',candela:250},{id:'fixture-coaster-queue-left',sourceObject:'wrong source',candela:450}])assert.equal(calibrateOrdinaryLampMarker(marker),marker);
+});

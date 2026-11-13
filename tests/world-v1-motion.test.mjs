@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createWorldPlayer,advanceWorldPlayer} from '../src/world-v1/game-rules.js';
+import {createWorldPlayer,advanceWorldPlayer,startWorldAction} from '../src/world-v1/game-rules.js';
 import {createWorldClock,createWorldPrediction,locomotionFacing,cameraArmLength} from '../src/world-v1/motion.js';
 
 const controls=(seq,forward=1,strafe=0)=>({seq,forward,strafe,lift:0,yaw:0,pitch:0,sprint:false});
@@ -53,4 +53,10 @@ test('focus loss clears prediction input even while background rendering is susp
  const p=createWorldPlayer('a','A',1000),prediction=createWorldPrediction();prediction.receive(p,{});prediction.advance(controls(1),1000.1,.1,{});const stopped=structuredClone(advanceWorldPlayer(p,controls(1),.1,1000.1,{}));prediction.receive(stopped,{});prediction.setInput(controls(2,0));const before=prediction.presentation();
  for(let i=1;i<=100;i++)prediction.receive({...stopped,updatedAt:1000.1+i*.05,velocity:{x:0,y:0,z:0}},{});
  near(prediction.presentation().z,before.z,.001);assert.ok(prediction.stats().remainingDisplayError<.001);
+});
+
+test('8 FPS prediction keeps real-time walking, simultaneous climbing and moving aimed casting aligned with 60 FPS',()=>{
+ const start=1790000000;
+ function run(fps,fly){const prediction=createWorldPrediction(),p=createWorldPlayer('a','A',start);if(fly){p.mode='fly';p.position={x:0,y:110,z:-900};}const casting=startWorldAction(p,{kind:'cast',element:'fire',direction:{x:0,y:0,z:-1}},start,{}).player;prediction.receive(casting,{});let state;for(let i=1;i<=fps;i++)state=prediction.advance({...controls(i),yaw:.4,pitch:.2,lift:fly?1:0},start+i/fps,1/fps,{});return{state,stats:prediction.stats()};}
+ for(const fly of [false,true]){const low=run(8,fly),high=run(60,fly);near(low.state.position.x,high.state.position.x,.001);near(low.state.position.y,high.state.position.y,.001);near(low.state.position.z,high.state.position.z,.001);near(low.state.updatedAt,start+1);assert.equal(low.stats.simulationLagMs,0);assert.ok(low.stats.lastAdvanceSteps>=3);assert.equal(low.state.action.element,'fire');near(low.state.action.direction.x,-Math.sin(.4)*Math.cos(.2));if(fly)near(low.state.position.y,118,.001);else near(low.state.position.z,createWorldPlayer('a','A',start).position.z-Math.cos(.4)*4.8,.001);}
 });

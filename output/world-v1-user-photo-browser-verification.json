@@ -1,0 +1,656 @@
+{
+  "checkedAt": "2026-11-13T15:49:40.426Z",
+  "origin": "http://127.0.0.1:8795",
+  "passed": true,
+  "checks": [
+    {
+      "id": "two-dense-models-not-in-first-load",
+      "passed": true,
+      "evidence": [
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water",
+        "common",
+        "practicals",
+        "ride-carousel",
+        "corrections",
+        "landscape",
+        "seasonal"
+      ]
+    },
+    {
+      "id": "same-authoritative-photo-arrival",
+      "passed": true,
+      "evidence": {
+        "x": -25,
+        "y": 4,
+        "z": -212
+      }
+    },
+    {
+      "id": "pair-visible-after-both-assets-ready",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "user-photo-figure",
+          "loaded": true,
+          "visible": true,
+          "position": [
+            -25.49257552790481,
+            4.005,
+            -218.25267627806494
+          ],
+          "scale": [
+            1.415267688374694,
+            1.415267688374694,
+            1.415267688374694
+          ]
+        },
+        {
+          "id": "user-photo-sofa",
+          "loaded": true,
+          "visible": true,
+          "position": [
+            -25,
+            4,
+            -219
+          ],
+          "scale": [
+            2.141632691170521,
+            2.141632691170521,
+            2.141632691170521
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dense-render-meshes-use-cheap-camera-only-proxies",
+      "passed": true,
+      "evidence": {
+        "reflection": {
+          "draws": 2,
+          "updates": 1
+        },
+        "ridePoseSamples": 3,
+        "ridePoseSkips": 1970,
+        "spatialInstances": {
+          "terrain-base": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "terrain-structures": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "terrain-water": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "common": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "practicals": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "corrections": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "landscape": {
+            "sourceMeshes": 56,
+            "chunkMeshes": 465,
+            "instances": 1951,
+            "cellSize": 64
+          },
+          "seasonal": {
+            "sourceMeshes": 52,
+            "chunkMeshes": 554,
+            "instances": 2548,
+            "cellSize": 64
+          },
+          "ocean": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "forest": {
+            "sourceMeshes": 6,
+            "chunkMeshes": 154,
+            "instances": 316,
+            "cellSize": 64
+          },
+          "user-photo-figure": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "user-photo-sofa": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          },
+          "ancient": {
+            "sourceMeshes": 0,
+            "chunkMeshes": 0,
+            "instances": 0,
+            "cellSize": 64
+          }
+        },
+        "staticBatches": {
+          "practicals": {
+            "sourceMeshes": 199,
+            "batchMeshes": 37,
+            "triangles": 6876,
+            "cellSize": 64,
+            "proxyLayer": 31
+          },
+          "corrections": {
+            "sourceMeshes": 123,
+            "batchMeshes": 15,
+            "triangles": 1488,
+            "cellSize": 64,
+            "proxyLayer": 31
+          }
+        }
+      }
+    },
+    {
+      "id": "photo-pair-hidden-in-far-regions",
+      "passed": true,
+      "evidence": [
+        {
+          "id": "user-photo-figure",
+          "loaded": true,
+          "visible": false,
+          "position": [
+            -25.49257552790481,
+            4.005,
+            -218.25267627806494
+          ],
+          "scale": [
+            1.415267688374694,
+            1.415267688374694,
+            1.415267688374694
+          ]
+        },
+        {
+          "id": "user-photo-sofa",
+          "loaded": true,
+          "visible": false,
+          "position": [
+            -25,
+            4,
+            -219
+          ],
+          "scale": [
+            2.141632691170521,
+            2.141632691170521,
+            2.141632691170521
+          ]
+        }
+      ]
+    },
+    {
+      "id": "no-browser-errors",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "nearStats": {
+    "calls": 3692,
+    "triangles": 38171482,
+    "geometries": 1343,
+    "textures": 134,
+    "loaded": [
+      "terrain-base",
+      "terrain-structures",
+      "terrain-water",
+      "common",
+      "practicals",
+      "ride-carousel",
+      "corrections",
+      "landscape",
+      "seasonal",
+      "ocean",
+      "forest",
+      "user-photo-figure",
+      "user-photo-sofa",
+      "ride-ferris",
+      "ride-coaster"
+    ],
+    "loading": [
+      "ancient"
+    ],
+    "practicalsBound": 16,
+    "lightCandidates": 489,
+    "ordinaryLampLightCandidates": 22,
+    "nightBlend": 8.319870839133949e-7,
+    "visibleLightSlots": 8,
+    "activePointLights": 4,
+    "activeLandmarkLights": 0,
+    "ordinaryLampMaterials": 11,
+    "shadowAnchorGame": [
+      -24.957939275119138,
+      2.8774939670892223,
+      -206.53114831954957
+    ],
+    "shadowTexelMetres": [
+      0.0830078125,
+      0.0830078125
+    ],
+    "renderWork": {
+      "reflection": {
+        "draws": 2,
+        "updates": 1
+      },
+      "ridePoseSamples": 3,
+      "ridePoseSkips": 773,
+      "spatialInstances": {
+        "terrain-base": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        },
+        "terrain-structures": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        },
+        "terrain-water": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        },
+        "common": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        },
+        "practicals": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        },
+        "corrections": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        },
+        "landscape": {
+          "sourceMeshes": 56,
+          "chunkMeshes": 465,
+          "instances": 1951,
+          "cellSize": 64
+        },
+        "seasonal": {
+          "sourceMeshes": 52,
+          "chunkMeshes": 554,
+          "instances": 2548,
+          "cellSize": 64
+        },
+        "ocean": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        },
+        "forest": {
+          "sourceMeshes": 6,
+          "chunkMeshes": 154,
+          "instances": 316,
+          "cellSize": 64
+        },
+        "user-photo-figure": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        },
+        "user-photo-sofa": {
+          "sourceMeshes": 0,
+          "chunkMeshes": 0,
+          "instances": 0,
+          "cellSize": 64
+        }
+      },
+      "staticBatches": {
+        "practicals": {
+          "sourceMeshes": 199,
+          "batchMeshes": 37,
+          "triangles": 6876,
+          "cellSize": 64,
+          "proxyLayer": 31
+        },
+        "corrections": {
+          "sourceMeshes": 123,
+          "batchMeshes": 15,
+          "triangles": 1488,
+          "cellSize": 64,
+          "proxyLayer": 31
+        }
+      }
+    },
+    "photoProps": {
+      "near": true,
+      "ready": true,
+      "visible": true,
+      "cameraProxies": {
+        "user-photo-figure": {
+          "triangles": 12,
+          "sourceMeshes": 1,
+          "boundsLocal": {
+            "min": [
+              -0.3519134521484411,
+              4.440892098500627e-16,
+              -0.2384719699621201
+            ],
+            "max": [
+              0.351913452148434,
+              0.9791259765625007,
+              0.2384719699621201
+            ]
+          }
+        },
+        "user-photo-sofa": {
+          "triangles": 12,
+          "sourceMeshes": 1,
+          "boundsLocal": {
+            "min": [
+              -0.4902801513671875,
+              0,
+              -0.284881591796875
+            ],
+            "max": [
+              0.4902801513671875,
+              0.50970458984375,
+              0.284881591796875
+            ]
+          }
+        }
+      }
+    },
+    "atmosphere": {
+      "seasonal": {
+        "animatedNodes": 56,
+        "nightNodes": 1,
+        "visibleNightNodes": 0,
+        "dayNodes": 1,
+        "visibleDayNodes": 1
+      }
+    },
+    "effects": {
+      "quality": "medium",
+      "actorCapacity": 20,
+      "particleCapacity": 4480,
+      "fireworkCapacity": 20000,
+      "fireworkParticles": 0,
+      "fireworkScoreParticles": 0,
+      "visibleFireworkParticles": 0,
+      "fireworkDrawStart": 0,
+      "shells": 0,
+      "activeCasts": 0,
+      "activeImpacts": 0,
+      "queuedCasts": 0,
+      "queuedImpacts": 0,
+      "drawCallCeiling": 93,
+      "dynamicLights": 0,
+      "requestedLightLimit": 0,
+      "reducedMotion": false,
+      "blenderArtLoaded": true,
+      "prewarmed": true,
+      "profilingEnabled": false,
+      "updateCpuMs": 0,
+      "updateCpuMeanMs": 0,
+      "updateCpuMaxMs": 0,
+      "profiledUpdates": 0,
+      "fireworkScoreBuildCpuMs": 0
+    },
+    "cpu": {
+      "enabled": true,
+      "scope": "Main-thread CPU durations; render is command submission, not a GPU timer.",
+      "timing": {
+        "frameInterval": {
+          "samples": 180,
+          "meanMs": 27.68555555555556,
+          "p95Ms": 33.399999999999636,
+          "maxMs": 262.5
+        },
+        "stage": {
+          "samples": 180,
+          "meanMs": 0.12111111415757073,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.30000007152557373
+        },
+        "effects": {
+          "samples": 180,
+          "meanMs": 0.0033333328035142686,
+          "p95Ms": 0,
+          "maxMs": 0.10000002384185791
+        },
+        "fishing": {
+          "samples": 180,
+          "meanMs": 0.01944444179534912,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "renderSubmit": {
+          "samples": 180,
+          "meanMs": 24.793333336379792,
+          "p95Ms": 29.299999952316284,
+          "maxMs": 260.2000000476837
+        },
+        "frameCpu": {
+          "samples": 180,
+          "meanMs": 26.268333337042066,
+          "p95Ms": 30.899999976158142,
+          "maxMs": 261.60000002384186
+        },
+        "replay": {
+          "samples": 161,
+          "meanMs": 0.5763975159722086,
+          "p95Ms": 0.8999999761581421,
+          "maxMs": 9
+        },
+        "prediction": {
+          "samples": 180,
+          "meanMs": 0.42111110819710623,
+          "p95Ms": 0.5999999046325684,
+          "maxMs": 1.399999976158142
+        },
+        "rides": {
+          "samples": 180,
+          "meanMs": 0.0033333341280619303,
+          "p95Ms": 0,
+          "maxMs": 0.10000002384185791
+        },
+        "actors": {
+          "samples": 180,
+          "meanMs": 0.0511111146873898,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.20000004768371582
+        },
+        "camera": {
+          "samples": 180,
+          "meanMs": 0.7538888918028938,
+          "p95Ms": 0.8999999761581421,
+          "maxMs": 1
+        },
+        "npcs": {
+          "samples": 180,
+          "meanMs": 0.0611111044883728,
+          "p95Ms": 0.19999992847442627,
+          "maxMs": 0.20000004768371582
+        },
+        "hudAudio": {
+          "samples": 180,
+          "meanMs": 0.029444446828630236,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        }
+      },
+      "counts": {
+        "players": 1,
+        "playerPosed": 1,
+        "npcs": 33,
+        "npcNearby": 1,
+        "npcPosed": 0,
+        "fishingPlayers": 1,
+        "frameDeltaMs": 41.80000000000109,
+        "prediction": {
+          "historyFrames": 3,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 1,
+          "integrationSteps": 488,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    "fps": 26,
+    "ready": true,
+    "playing": true,
+    "self": {
+      "id": "ad4e1042-2a74-4aaf-aa8d-8aadc1d6f453",
+      "name": "游园同学",
+      "position": {
+        "x": -25,
+        "y": 4,
+        "z": -212
+      },
+      "yaw": 0,
+      "pitch": -0.12,
+      "mode": "walk",
+      "action": null,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "giantUntil": 0,
+      "ride": null,
+      "quest": {
+        "completed": [],
+        "active": null,
+        "fish": 0
+      },
+      "cooldowns": {},
+      "grounded": true,
+      "lastSeq": 312,
+      "updatedAt": 1794584965.9466002,
+      "blocked": null,
+      "fishing": null,
+      "arena": null,
+      "travelEpoch": 1
+    },
+    "npcs": 33,
+    "presentation": {
+      "position": {
+        "x": -25,
+        "y": 4,
+        "z": -212
+      },
+      "bodyYaw": 0,
+      "camera": [
+        -25,
+        6.858417140089057,
+        -206.53955250280373
+      ],
+      "prediction": {
+        "historyFrames": 3,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 1,
+        "integrationSteps": 488,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "clock": {
+        "anchored": true,
+        "bestRttMs": 5.600000023841858,
+        "clockCorrectionSeconds": 0
+      }
+    },
+    "controls": {
+      "yaw": 0,
+      "pitch": -0.12,
+      "firstPerson": false,
+      "pointerLocked": false,
+      "dragging": false,
+      "pointerLockFailed": false
+    },
+    "photo": [
+      {
+        "id": "user-photo-figure",
+        "loaded": true,
+        "visible": true,
+        "position": [
+          -25.49257552790481,
+          4.005,
+          -218.25267627806494
+        ],
+        "scale": [
+          1.415267688374694,
+          1.415267688374694,
+          1.415267688374694
+        ]
+      },
+      {
+        "id": "user-photo-sofa",
+        "loaded": true,
+        "visible": true,
+        "position": [
+          -25,
+          4,
+          -219
+        ],
+        "scale": [
+          2.141632691170521,
+          2.141632691170521,
+          2.141632691170521
+        ]
+      }
+    ]
+  },
+  "closeCameraCpu": {
+    "samples": 85,
+    "meanMs": 0.48352941204519834,
+    "p95Ms": 0.6000000238418579,
+    "maxMs": 0.6999999284744263
+  },
+  "limits": [
+    "Actual normal map travel and local WebGL views; static sitting figure and sofa, not a newly rigged playable avatar.",
+    "Original near geometry and4k maps retained; dense pair loads only near photo area, and hides at long distance.",
+    "Two source GLBs and local ground/seat alignment are checked independently."
+  ],
+  "artifacts": [
+    "output/playwright/world-v1-user-photo/game-day.png",
+    "output/playwright/world-v1-user-photo/game-night.png"
+  ]
+}

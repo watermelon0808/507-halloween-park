@@ -1,0 +1,150 @@
+{
+  "checkedAt": "2026-11-13T16:25:07.552Z",
+  "phase": "before",
+  "scope": "One real loopback WebSocket and an isolated server using its default real wall clock/setInterval. Mode/clear-space positions are authoritative fixtures; no browser FPS or external-device claim. Jitter fixture deliberately stalls only this isolated Node process for 18ms per 42ms, not the live server.",
+  "serverSHA256": "95ca54b4d8a33e922390fb1355e5c327f08fa20c9fdf17b87e39db1adaff3b41",
+  "rulesSHA256": "518bf05cf88bed3fa03e7a81cb9e9011a28b37d3ded944345ee936cd89be9ae7",
+  "rows": [
+    {
+      "fixture": "unmodified-real-clock",
+      "sprint": false,
+      "nominalMetresPerSecond": 13,
+      "observedMetresPerSecond": 10.50597433791515,
+      "nominalRatio": 0.8081518721473192,
+      "elapsedSeconds": 1.4229998588562012,
+      "samples": 24,
+      "stateIntervalMilliseconds": {
+        "min": 60.99987030029297,
+        "median": 62.00003623962402,
+        "mean": 61.86956944672958,
+        "p95": 62.99996376037598,
+        "max": 63.00020217895508
+      },
+      "first": {
+        "time": 1794587100.336,
+        "updatedAt": 1794587100.335,
+        "position": {
+          "x": 0,
+          "y": 40,
+          "z": -83.25000000000003
+        }
+      },
+      "last": {
+        "time": 1794587101.759,
+        "updatedAt": 1794587101.758,
+        "position": {
+          "x": 0,
+          "y": 40,
+          "z": -98.20000000000016
+        }
+      },
+      "speedWithinHalfPercent": false
+    },
+    {
+      "fixture": "unmodified-real-clock",
+      "sprint": true,
+      "nominalMetresPerSecond": 20,
+      "observedMetresPerSecond": 16.096577582451882,
+      "nominalRatio": 0.8048288791225942,
+      "elapsedSeconds": 1.4910001754760742,
+      "samples": 25,
+      "stateIntervalMilliseconds": {
+        "min": 60.99987030029297,
+        "median": 62.00003623962402,
+        "mean": 62.16667095820109,
+        "p95": 64.00012969970703,
+        "max": 65.00005722045898
+      },
+      "first": {
+        "time": 1794587102.195,
+        "updatedAt": 1794587102.195,
+        "position": {
+          "x": 0,
+          "y": 40,
+          "z": -85
+        }
+      },
+      "last": {
+        "time": 1794587103.687,
+        "updatedAt": 1794587103.686,
+        "position": {
+          "x": 0,
+          "y": 40,
+          "z": -109
+        }
+      },
+      "speedWithinHalfPercent": false
+    },
+    {
+      "fixture": "bounded-event-loop-jitter",
+      "sprint": false,
+      "nominalMetresPerSecond": 13,
+      "observedMetresPerSecond": 10.41811888232033,
+      "nominalRatio": 0.801393760178487,
+      "elapsedSeconds": 1.434999942779541,
+      "samples": 24,
+      "stateIntervalMilliseconds": {
+        "min": 58.99977684020996,
+        "median": 62.00003623962402,
+        "mean": 62.39130185998005,
+        "p95": 65.99998474121094,
+        "max": 66.00022315979004
+      },
+      "first": {
+        "time": 1794587104.079,
+        "updatedAt": 1794587104.078,
+        "position": {
+          "x": 0,
+          "y": 40,
+          "z": -82.60000000000002
+        }
+      },
+      "last": {
+        "time": 1794587105.514,
+        "updatedAt": 1794587105.513,
+        "position": {
+          "x": 0,
+          "y": 40,
+          "z": -97.55000000000015
+        }
+      },
+      "speedWithinHalfPercent": false
+    },
+    {
+      "fixture": "bounded-event-loop-jitter",
+      "sprint": true,
+      "nominalMetresPerSecond": 20,
+      "observedMetresPerSecond": 16.061453391079915,
+      "nominalRatio": 0.8030726695539958,
+      "elapsedSeconds": 1.431999921798706,
+      "samples": 24,
+      "stateIntervalMilliseconds": {
+        "min": 59.00001525878906,
+        "median": 62.00003623962402,
+        "mean": 62.21739105556322,
+        "p95": 65.99998474121094,
+        "max": 65.99998474121094
+      },
+      "first": {
+        "time": 1794587105.962,
+        "updatedAt": 1794587105.961,
+        "position": {
+          "x": 0,
+          "y": 40,
+          "z": -85
+        }
+      },
+      "last": {
+        "time": 1794587107.393,
+        "updatedAt": 1794587107.393,
+        "position": {
+          "x": 0,
+          "y": 40,
+          "z": -108
+        }
+      },
+      "speedWithinHalfPercent": false
+    }
+  ],
+  "allSpeedsWithinHalfPercent": false
+}

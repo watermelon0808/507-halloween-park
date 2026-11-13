@@ -1,0 +1,169 @@
+{
+  "checkedAt": "2026-11-13T15:18:15.562875+00:00",
+  "passed": true,
+  "scope": "CPU-only real-geometry FX microbenchmark and analytic draw-range verification; no WebGL/browser FPS or classroom-device claim. Embedded bitmap decode is stubbed only in Node benchmark/tests.",
+  "beforeModuleSha256": "c1e393f9f9bcbfd4ba6baf764458c252b2753599779a422eb4d8184e6f121c6d",
+  "afterModuleSha256": "ebc1d40621c36274c5a9c4f5b1a9dc34e5ce580412f2788147d8aecf0f65e859",
+  "cpuUpdate": [
+    {
+      "workload": "idle-no-casts",
+      "framesPerRun": 100000,
+      "runsPerVersion": 3,
+      "beforeMedianMeanCpuMs": 7.495500000000036e-05,
+      "afterMedianMeanCpuMs": 2.7027999999999393e-05,
+      "changePercent": -63.94103128543891
+    },
+    {
+      "workload": "24-loaded-art-casts-stationary-all-phases",
+      "framesPerRun": 100000,
+      "runsPerVersion": 3,
+      "beforeMedianMeanCpuMs": 0.0031996679999999984,
+      "afterMedianMeanCpuMs": 0.0016937540000000013,
+      "changePercent": -47.06469546215413
+    },
+    {
+      "workload": "24-loaded-art-casts-moving-and-steering",
+      "framesPerRun": 100000,
+      "runsPerVersion": 3,
+      "beforeMedianMeanCpuMs": 0.0037331469999999944,
+      "afterMedianMeanCpuMs": 0.0027744049999999932,
+      "changePercent": -25.681871086244467
+    }
+  ],
+  "showBuild": {
+    "showsPerRun": 100,
+    "runsPerVersion": 3,
+    "beforeMedianMeanMs": 2.9016740000000003,
+    "afterMedianMeanMs": 0.6698669999999981,
+    "changePercent": -76.91446385775942
+  },
+  "fireworkScore": {
+    "count": 25192,
+    "duration": 38,
+    "shells": 13,
+    "trajectoryArraySha256": "3f55f4fd76919af0e1cf2d1814db4dee995b071798afb40b470b8ff0144c2bfe"
+  },
+  "submittedVertices": {
+    "sampledShowSeconds": 44,
+    "samples": 2641,
+    "beforeMean": 25182.461188943584,
+    "afterMean": 4950.562287012495,
+    "beforePeak": 25192,
+    "afterPeak": 11921,
+    "meanReductionPercent": 80.34122935852652
+  },
+  "profileEvidence": {
+    "before": "Local .git/fx-perf/effects-baseline.cpuprofile",
+    "after": "Local .git/fx-perf/effects-after.cpuprofile",
+    "beforeHotFunctions": [
+      {
+        "function": "add",
+        "line": 43,
+        "selfSamples": 53
+      },
+      {
+        "function": "buildFireworkScore",
+        "line": 33,
+        "selfSamples": 43
+      },
+      {
+        "function": "update",
+        "line": 313,
+        "selfSamples": 36
+      },
+      {
+        "function": "update",
+        "line": 313,
+        "selfSamples": 25
+      },
+      {
+        "function": "orient",
+        "line": 253,
+        "selfSamples": 13
+      },
+      {
+        "function": "orient",
+        "line": 253,
+        "selfSamples": 7
+      },
+      {
+        "function": "fireworks",
+        "line": 281,
+        "selfSamples": 6
+      },
+      {
+        "function": "",
+        "line": 6,
+        "selfSamples": 4
+      }
+    ],
+    "afterHotFunctions": [
+      {
+        "function": "update",
+        "line": 358,
+        "selfSamples": 75
+      },
+      {
+        "function": "update",
+        "line": 358,
+        "selfSamples": 55
+      },
+      {
+        "function": "orient",
+        "line": 297,
+        "selfSamples": 38
+      },
+      {
+        "function": "orient",
+        "line": 297,
+        "selfSamples": 31
+      },
+      {
+        "function": "buildFireworkScore",
+        "line": 35,
+        "selfSamples": 23
+      },
+      {
+        "function": "add",
+        "line": 48,
+        "selfSamples": 16
+      },
+      {
+        "function": "createWorldEffects",
+        "line": 246,
+        "selfSamples": 1
+      },
+      {
+        "function": "update",
+        "line": 358,
+        "selfSamples": 1
+      }
+    ],
+    "note": "Sampling profiles identify hotspots; differently sized profiled runs are not used for direct timing comparisons. Interleaved unprofiled runs above provide the timing comparison."
+  },
+  "automatedTests": {
+    "command": "node --test tests/world-v1-effects.test.mjs tests/world-v1-effects-performance.test.mjs",
+    "passed": 7,
+    "coverage": [
+      "Every live particle birth/last-frame edge under all quality tiers and 12/38/120-second scores lies inside draw range.",
+      "Exact before/after float32 position/velocity/color/timing/shape arrays unchanged for default high show.",
+      "Long and short shows reuse the same GPU arrays and update only used buffer prefixes.",
+      "Moving origin, steering, impact feedback, recovery, expired pool reuse and cancellation.",
+      "Actual Blender geometry bound before prewarm; detached warmup leaves live effect visibility unchanged even on compile failure.",
+      "Detached launch rack instances reused across 80 repeated five-rack shows; disposal clears actor callbacks."
+    ]
+  },
+  "qualityPreserved": {
+    "shaderSourcesChanged": false,
+    "blenderAssetsChanged": false,
+    "particleCapacityReduced": false,
+    "actionTimingsChanged": false,
+    "dynamicLightsAdded": false
+  },
+  "browserVerification": "Delegated to root seven-region operation/rendering QA; not claimed by this CPU report.",
+  "limitations": [
+    "FX CPU update is already a small absolute component; these timings do not identify the whole-scene FPS bottleneck.",
+    "80% fewer submitted fireworks vertices does not mean 80% higher FPS; fragment work and all visible particles remain.",
+    "No 20-device/network or universal 60fps claim."
+  ]
+}

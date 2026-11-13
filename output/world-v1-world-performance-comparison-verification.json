@@ -1,0 +1,165 @@
+{
+  "checkedAt": "2026-11-13T15:44:05.932Z",
+  "passed": true,
+  "baseline": "output/world-v1-world-performance-baseline-verification.json",
+  "optimized": "output/world-v1-world-performance-optimized-verification.json",
+  "rows": [
+    {
+      "id": "common",
+      "meanMs": [
+        26.85773951465536,
+        24.1603038362556
+      ],
+      "p95mean": [
+        36.28571428571532,
+        28.02857142857361
+      ],
+      "over50": [
+        1,
+        0
+      ],
+      "calls": [
+        7539.214145506121,
+        6841.173724066981
+      ]
+    },
+    {
+      "id": "sky",
+      "meanMs": [
+        4.401471514672814,
+        4.711275894696368
+      ],
+      "p95mean": [
+        6.585714285715118,
+        7.22857142857226
+      ],
+      "over50": [
+        0,
+        0
+      ],
+      "calls": [
+        373.4707918845525,
+        327.3655629800929
+      ]
+    },
+    {
+      "id": "ocean",
+      "meanMs": [
+        10.129245719536335,
+        11.160274130978602
+      ],
+      "p95mean": [
+        13.4,
+        12.70000000000291
+      ],
+      "over50": [
+        0,
+        0
+      ],
+      "calls": [
+        1845.2470889390381,
+        2070.8870532006963
+      ]
+    },
+    {
+      "id": "underground",
+      "meanMs": [
+        6.651408071775719,
+        7.132111022122537
+      ],
+      "p95mean": [
+        8.400000000006653,
+        9.57142857143065
+      ],
+      "over50": [
+        0,
+        0
+      ],
+      "calls": [
+        607.1600404195533,
+        515.2511985684154
+      ]
+    },
+    {
+      "id": "forest",
+      "meanMs": [
+        23.418598794099047,
+        17.380278484352974
+      ],
+      "p95mean": [
+        29.199999999999168,
+        20.88571428571387
+      ],
+      "over50": [
+        0,
+        0
+      ],
+      "calls": [
+        3891.984688644689,
+        3024.079815854816
+      ]
+    },
+    {
+      "id": "academy",
+      "meanMs": [
+        8.132788198949413,
+        6.8839494434944415
+      ],
+      "p95mean": [
+        11.942857142862133,
+        9.57142857143273
+      ],
+      "over50": [
+        0,
+        0
+      ],
+      "calls": [
+        835.6459475674939,
+        640.4855800805451
+      ]
+    },
+    {
+      "id": "ancient",
+      "meanMs": [
+        20.874503456060673,
+        14.326169299984647
+      ],
+      "p95mean": [
+        23.285714285718445,
+        17.87142857143356
+      ],
+      "over50": [
+        0,
+        0
+      ],
+      "calls": [
+        2989.5538198480967,
+        2331.3240796761347
+      ]
+    },
+    {
+      "id": "anime",
+      "meanMs": [
+        12.433937332221534,
+        8.432899549831935
+      ],
+      "p95mean": [
+        15.528571428581406,
+        10.785714285718443
+      ],
+      "over50": [
+        0,
+        0
+      ],
+      "calls": [
+        1148.7496073487061,
+        754.6353754747935
+      ]
+    }
+  ],
+  "limits": [
+    "Sequential single-client headless samples; other desktop workload and browser scheduling are not fully controlled.",
+    "Same viewport,medium quality,source models,textures,shadows and pixel ratio. Photo models were absent from both measurement catalogs and are checked separately.",
+    "Average frames per second is not a minimum guarantee; compare tail frame intervals and action continuity too."
+  ]
+}

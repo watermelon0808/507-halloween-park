@@ -3,7 +3,9 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const TAU = Math.PI * 2;
 const clamp = (n, a = 0, b = 1) => Math.min(b, Math.max(a, n));
-const finite = p => p && ['x', 'y', 'z'].every(k => Number.isFinite(p[k]));
+const finite = p => p && Number.isFinite(p.x) && Number.isFinite(p.y) && Number.isFinite(p.z);
+const PHASE_NAMES = ['windup', 'active', 'recovery'];
+const ELEMENT_KIND = { fire: 0, water: 1, lightning: 2, ice: 3, shadow: 4 };
 export const VFX_QUALITY = Object.freeze({
   low: Object.freeze({ fireworks: 10000, stars: 100, trails: 10, actors: 20, particles: 128, shards: 16 }),
   medium: Object.freeze({ fireworks: 20000, stars: 160, trails: 16, actors: 20, particles: 224, shards: 24 }),
@@ -30,22 +32,32 @@ const rand = (seed, i) => {
 
 // All trajectories are sampled from show time. Joining late and dropped frames
 // never replay launches or integrate a different Euler trajectory.
-export function buildFireworkScore({ seed = 'twilight-v1', duration = 38, span = 230, quality = 'high' } = {}) {
+export function buildFireworkScore({ seed = 'twilight-v1', duration = 38, span = 230, quality = 'high' } = {}, target) {
   const q = Object.hasOwn(VFX_QUALITY, quality) ? VFX_QUALITY[quality] : VFX_QUALITY.medium;
   duration = clamp(Number.isFinite(duration) ? duration : 38, 12, 120);
   span = clamp(Number.isFinite(span) ? span : 230, 150, 300);
-  const data = {
-    position: new Float32Array(q.fireworks * 3), velocity: new Float32Array(q.fireworks * 3),
-    color: new Float32Array(q.fireworks * 3), timing: new Float32Array(q.fireworks * 4),
-    shape: new Float32Array(q.fireworks * 3), count: 0, duration, span, seed: vfxHash(seed), shells: [],
-    launchSites: Array.from({length:5},(_,i)=>[(i/4-.5)*span*.56,0,Math.sin(i*2)*span*.035]),
-  };
+  const data = target || {};
+  for (const name of ['position', 'velocity', 'color', 'timing', 'shape']) {
+    const length = q.fireworks * (name === 'timing' ? 4 : 3);
+    if (!(data[name] instanceof Float32Array) || data[name].length !== length) data[name] = new Float32Array(length);
+  }
+  data.count = 0; data.duration = duration; data.span = span; data.seed = vfxHash(seed);
+  data.shells ||= []; data.shells.length = 0;
+  data.launchSites = Array.from({length:5},(_,i)=>[(i/4-.5)*span*.56,0,Math.sin(i*2)*span*.035]);
+  let shell;
   function add(p, v, c, birth, life, drag, gravity, size, brightness, kind) {
     if (data.count >= q.fireworks) return;
     const i = data.count++, n = i * 3, t = i * 4;
-    data.position.set(p, n); data.velocity.set(v, n); data.color.set(c, n);
-    data.timing.set([birth, life, drag, gravity], t);
-    data.shape.set([size, brightness, kind], n);
+    data.position[n] = p[0]; data.position[n + 1] = p[1]; data.position[n + 2] = p[2];
+    data.velocity[n] = v[0]; data.velocity[n + 1] = v[1]; data.velocity[n + 2] = v[2];
+    data.color[n] = c[0]; data.color[n + 1] = c[1]; data.color[n + 2] = c[2];
+    data.timing[t] = birth; data.timing[t + 1] = life; data.timing[t + 2] = drag; data.timing[t + 3] = gravity;
+    data.shape[n] = size; data.shape[n + 1] = brightness; data.shape[n + 2] = kind;
+    // Use the actual float32 shader input, with conservative edge padding in
+    // the draw window. No currently visible star or trail may be trimmed.
+    shell.firstBirth = Math.min(shell.firstBirth, data.timing[t]);
+    shell.lastDeath = Math.max(shell.lastDeath, data.timing[t] + data.timing[t + 1]);
+    shell.particleCount++;
   }
   const shellCount = Math.min(28, Math.max(5, Math.floor((duration - 8) / 2.2)));
   const colors = [[1, .5, .1], [.35, .65, 1], [1, .14, .19], [.3, 1, .62], [.8, .3, 1]];
@@ -59,7 +71,8 @@ export function buildFireworkScore({ seed = 'twilight-v1', duration = 38, span =
     const launchVelocity = (height + 4.9 * flight * flight) / flight;
     const center = [ground[0] + drift[0] * flight, height + 1.25, ground[2] + drift[2] * flight];
     const burstAt = launchAt + flight, willow = s % 3 === 1, multi = s % 3 === 2;
-    data.shells.push({ launchAt, burstAt, center, ground, type: willow ? 'willow' : multi ? 'double-break' : 'spherical-shell' });
+    shell = { launchAt, burstAt, center, ground, type: willow ? 'willow' : multi ? 'double-break' : 'spherical-shell', firstParticle: data.count, particleCount: 0, firstBirth: Infinity, lastDeath: -Infinity };
+    data.shells.push(shell);
     // An actual rising comet and a lingering, descending launch trail.
     for (let k = 0; k < Math.ceil(flight * 36); k++) {
       const age = Math.min(flight, k / 36), y = launchVelocity * age - 4.9 * age * age;
@@ -96,6 +109,19 @@ export function buildFireworkScore({ seed = 'twilight-v1', duration = 38, span =
     }
   }
   return data;
+}
+// Shells occupy contiguous ranges in the unchanged authored score. Submit only
+// the first-to-last live shell, retaining every particle within those shells.
+// This works for late joins, time jumps and rewinds without integrating state.
+export function fireworkDrawWindow(score, elapsed, out = {}) {
+  let first = score.count, last = 0;
+  for (const shell of score.shells) {
+    if (!shell.particleCount || elapsed < shell.firstBirth - .001 || elapsed >= shell.lastDeath + .001) continue;
+    first = Math.min(first, shell.firstParticle);
+    last = Math.max(last, shell.firstParticle + shell.particleCount);
+  }
+  out.start = last > first ? first : 0; out.count = Math.max(0, last - first);
+  return out;
 }
 export function sampleFireworkParticle(score, i, elapsed, out = {}) {
   const n = i * 3, t = i * 4, age = elapsed - score.timing[t], life = score.timing[t + 1];
@@ -221,14 +247,18 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
   if (!scene?.add) throw new TypeError('A Three.js scene or group is required');
   quality = Object.hasOwn(VFX_QUALITY, quality) ? quality : 'medium';
   const q = VFX_QUALITY[quality], root = new THREE.Group();root.name = 'WORLD_V1_EFFECTS';scene.add(root);
-  const slots = [], impacts = [], launchers = [], seen = new Map(), art = {}, owned = new Set();
+  const slots = [], impacts = [], activeSlots = [], activeImpacts = [], launchers = [], seen = new Map(), art = {}, owned = new Set();
   const forward = new THREE.Vector3(0, 0, 1), aimVector = new THREE.Vector3();
-  let disposed = false, clock = -Infinity, promise, score, show, scale = 700;
+  let disposed = false, clock = -Infinity, promise, score, show, scale = 700, prewarmed = false, profiling = false;
+  const cpu = { frames: 0, last: 0, total: 0, max: 0, scoreBuild: 0 };
+  const fireworkWindow = { start: 0, count: 0 };
   const remember = (id, endAt) => { seen.set(String(id), endAt);if (seen.size > 256) seen.delete(seen.keys().next().value); };
   const own = value => { owned.add(value);return value; };
   const fwGeometry = own(new THREE.BufferGeometry());
   for (const [name, size] of [['position', 3], ['aVelocity', 3], ['color', 3], ['aTiming', 4], ['aShape', 3]])
     fwGeometry.setAttribute(name, new THREE.BufferAttribute(new Float32Array(q.fireworks * size), size).setUsage(THREE.DynamicDrawUsage));
+  const fwBuffers = { position: fwGeometry.attributes.position.array, velocity: fwGeometry.attributes.aVelocity.array, color: fwGeometry.attributes.color.array, timing: fwGeometry.attributes.aTiming.array, shape: fwGeometry.attributes.aShape.array };
+  fwGeometry.setDrawRange(0, 0);
   const fwMaterial = own(shader(sparkVertex, sparkFragment, {uTime:{value:0},uScale:{value:700},uMaxSize:{value:6},uGain:{value:reducedMotion?.5:.85}}));
   const fw = new THREE.Points(fwGeometry, fwMaterial);fw.name='fireworks-3d-ballistics';fw.frustumCulled=false;fw.visible=false;root.add(fw);
 
@@ -244,17 +274,31 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     beam.visible=instance.visible=false;beam.frustumCulled=instance.frustumCulled=false;group.add(beam,instance);
     const ringMat=own(new THREE.MeshBasicMaterial({color:0xdda04a,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:true}));
     const ring=new THREE.Mesh(own(new THREE.BufferGeometry()),ringMat);ring.visible=false;group.add(ring);
-    const slot={group,u,points,beam,instance,ring,vm,dark,active:false,direction:new THREE.Vector3(0,0,-1),seq:-1,index};
+    const slot={group,u,points,beam,instance,ring,vm,dark,active:false,activeIndex:-1,direction:new THREE.Vector3(0,0,-1),oriented:false,origin:new THREE.Vector3(),aimOutput:new THREE.Vector3(),hit:new THREE.Vector3(),hasHit:false,kind:0,seq:-1,index};
     slots.push(slot);return slot;
   }
   // Preallocate all actor buffers; no per-frame or per-cast geometry construction.
   for(let i=0;i<q.actors;i++)makeSlot(i);
 
+  function activate(list, slot) { if(slot.activeIndex<0){slot.activeIndex=list.length;list.push(slot);}slot.active=true; }
+  function release(list, slot) {
+    const index=slot.activeIndex;if(index<0)return;
+    const last=list.pop();if(last!==slot){list[index]=last;last.activeIndex=index;}
+    slot.activeIndex=-1;slot.active=false;
+  }
+  function bindSlotArt(slot) {
+    slot.hasVolume=slot.kind===0||slot.kind===1||slot.kind===4;
+    slot.beam.material=slot.kind===4?slot.dark:slot.vm;
+    if(art.fire)slot.beam.geometry=slot.kind===1?art.water:art.fire;
+    if(slot.boltGeometry)slot.instance.geometry=slot.kind===3?slot.iceGeometry:slot.boltGeometry;
+    if(art.rune)slot.ring.geometry=art.rune;
+  }
+
   function orient(slot, direction) {
     if(!finite(direction))return false;
     const max=Math.max(Math.abs(direction.x),Math.abs(direction.y),Math.abs(direction.z));if(max<1e-10)return false;
-    aimVector.set(direction.x/max,direction.y/max,direction.z/max).normalize();if(slot.direction.distanceToSquared(aimVector)>1e-8)slot.hit=null;slot.direction.copy(aimVector);
-    slot.group.quaternion.setFromUnitVectors(forward,aimVector);return true;
+    aimVector.set(direction.x/max,direction.y/max,direction.z/max).normalize();const delta=slot.direction.distanceToSquared(aimVector);if(delta>1e-8)slot.hasHit=false;
+    if(!slot.oriented||delta>1e-16){slot.direction.copy(aimVector);slot.group.quaternion.setFromUnitVectors(forward,aimVector);slot.oriented=true;}return true;
   }
   function cast(e) {
     if(disposed||!e||!Object.hasOwn(ELEMENT_TIMINGS,e.element)||!String(e.id??'')||!finite(e.position)||!finite(e.direction))return false;
@@ -263,78 +307,82 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     const id=String(e.actionId??e.id);if(seen.has('cast:'+id))return false;
     if(Math.hypot(e.direction.x,e.direction.y,e.direction.z)<1e-10)return false;
     const slot=slots.find(s=>!s.active||s.endAt<=clock);if(!slot)return false;
-    slot.active=true;slot.id=id;slot.actorId=e.actorId;slot.element=e.element;
+    activate(activeSlots,slot);slot.id=id;slot.actorId=e.actorId;slot.element=e.element;
     for(const k of times)slot[k]=e[k];slot.range=clamp(e.range??(e.element==='lightning'?28:20),2,60);slot.seq=-1;
     slot.getOrigin=typeof e.getOrigin==='function'?e.getOrigin:null;slot.getDirection=typeof e.getDirection==='function'?e.getDirection:null;
-    slot.group.position.copy(e.position);orient(slot,e.direction);slot.group.userData.actionId=id;slot.hit=null;
-    const kind=Object.keys(PALETTE).indexOf(e.element);slot.u.uKind.value=kind;
+    slot.group.position.copy(e.position);orient(slot,e.direction);slot.group.userData.actionId=id;slot.hasHit=false;
+    slot.kind=ELEMENT_KIND[e.element];slot.u.uKind.value=slot.kind;bindSlotArt(slot);
     slot.u.uSeed.value=(vfxHash(id)&65535)/65536;
-    slot.beam.material=e.element==='shadow'?slot.dark:slot.vm;
     slot.ring.material.color.fromArray(PALETTE[e.element]);remember('cast:'+id,e.endAt);return true;
   }
   function aim(e) {
     const slot=slots.find(s=>s.active&&s.id===String(e?.actionId)&&s.endAt>clock);if(!slot)return false;
     if(e.seq!==undefined&&(!Number.isSafeInteger(e.seq)||e.seq<=slot.seq))return false;
     if(!orient(slot,e.direction))return false;
-    if(finite(e.position))slot.group.position.copy(e.position);if(e.seq!==undefined)slot.seq=e.seq;slot.hit=null;return true;
+    if(finite(e.position))slot.group.position.copy(e.position);if(e.seq!==undefined)slot.seq=e.seq;slot.hasHit=false;return true;
   }
   function fireworks(e) {
     if(disposed||!e||!String(e.id??'')||!Number.isFinite(e.startAt)||!finite(e.position)||seen.has('show:'+e.id))return false;
-    score=buildFireworkScore({seed:e.seed??e.id,duration:e.duration,span:e.span,quality});show={id:String(e.id),startAt:e.startAt};
+    const started=performance.now();score=buildFireworkScore({seed:e.seed??e.id,duration:e.duration,span:e.span,quality},fwBuffers);cpu.scoreBuild=performance.now()-started;show={id:String(e.id),startAt:e.startAt};
     const names={position:'position',velocity:'aVelocity',color:'color',timing:'aTiming',shape:'aShape'};
-    for(const [key,name]of Object.entries(names)){fwGeometry.attributes[name].array.set(score[key]);fwGeometry.attributes[name].needsUpdate=true;}
-    fwGeometry.setDrawRange(0,score.count);fw.position.copy(e.position);remember('show:'+e.id,e.startAt+score.duration+8);return true;
+    for(const [key,name]of Object.entries(names)){const a=fwGeometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,score.count*a.itemSize);a.needsUpdate=true;}
+    fwGeometry.setDrawRange(0,0);fw.position.copy(e.position);remember('show:'+e.id,e.startAt+score.duration+8);return true;
   }
   // A bounded impact pool also uses the ballistic GPU shader. It is only fed
   // confirmed hit events; no fabricated hit at the tip of a cosmetic stream.
   for(let i=0;i<12;i++){
     const g=own(new THREE.BufferGeometry()),count=128;
     for(const[name,size]of[['position',3],['aVelocity',3],['color',3],['aTiming',4],['aShape',3]])g.setAttribute(name,new THREE.BufferAttribute(new Float32Array(count*size),size).setUsage(THREE.DynamicDrawUsage));
+    for(let j=0;j<count;j++)g.attributes.aShape.setXYZ(j,.075,.55,0);
+    g.attributes.position.setUsage(THREE.StaticDrawUsage);g.attributes.aShape.setUsage(THREE.StaticDrawUsage);g.setDrawRange(0,count);
     const m=own(shader(sparkVertex,sparkFragment,{uTime:{value:0},uScale:{value:700},uMaxSize:{value:7},uGain:{value:.65}}));
-    const p=new THREE.Points(g,m);p.frustumCulled=false;p.visible=false;root.add(p);impacts.push({g,m,p,active:false});
+    const p=new THREE.Points(g,m);p.frustumCulled=false;p.visible=false;root.add(p);impacts.push({g,m,p,active:false,activeIndex:-1});
   }
   function impact(e) {
     if(disposed||!e||!String(e.id??'')||!finite(e.position)||!Number.isFinite(e.startAt)||!Object.hasOwn(PALETTE,e.element)||seen.has('hit:'+e.id))return false;
     const s=impacts.find(x=>!x.active||x.startAt+1.4<=clock);if(!s)return false;
-    s.active=true;s.startAt=e.startAt;s.p.position.copy(e.position);const h=vfxHash(e.id),c=PALETTE[e.element];
+    activate(activeImpacts,s);s.startAt=e.startAt;s.p.position.copy(e.position);const h=vfxHash(e.id),c=PALETTE[e.element];
     const normal=finite(e.normal)&&Math.hypot(e.normal.x,e.normal.y,e.normal.z)>1e-8?aimVector.copy(e.normal).normalize():null;
+    const recolor=s.element!==e.element;s.element=e.element;
     for(let i=0;i<128;i++){
       const yy=rand(h,i*3)*2-1,a=rand(h,i*3+1)*TAU,rr=Math.sqrt(1-yy*yy),speed=2+rand(h,i*3+2)*6;
       let vx=Math.cos(a)*rr*speed,vy=yy*speed,vz=Math.sin(a)*rr*speed;
       if(normal){const dot=vx*normal.x+vy*normal.y+vz*normal.z;if(dot<0){vx-=2*dot*normal.x;vy-=2*dot*normal.y;vz-=2*dot*normal.z;}}
-      s.g.attributes.position.setXYZ(i,0,0,0);s.g.attributes.aVelocity.setXYZ(i,vx,vy,vz);
-      s.g.attributes.color.setXYZ(i,...c);s.g.attributes.aTiming.setXYZW(i,0,1.1+rand(h,i)*.3,1.5,3);
-      s.g.attributes.aShape.setXYZ(i,.075,.55,0);
+      s.g.attributes.aVelocity.setXYZ(i,vx,vy,vz);
+      if(recolor)s.g.attributes.color.setXYZ(i,c[0],c[1],c[2]);s.g.attributes.aTiming.setXYZW(i,0,1.1+rand(h,i)*.3,1.5,3);
     }
-    for(const a of Object.values(s.g.attributes))a.needsUpdate=true;
-    const castSlot=slots.find(x=>x.active&&x.id===String(e.actionId));if(castSlot){castSlot.hit=new THREE.Vector3().copy(e.position);castSlot.hitAt=e.startAt;}
+    s.g.attributes.aVelocity.needsUpdate=s.g.attributes.aTiming.needsUpdate=true;if(recolor)s.g.attributes.color.needsUpdate=true;
+    const castSlot=slots.find(x=>x.active&&x.id===String(e.actionId));if(castSlot){castSlot.hit.copy(e.position);castSlot.hasHit=true;castSlot.hitAt=e.startAt;}
     remember('hit:'+e.id,e.startAt+1.4);return true;
   }
-  function update(time,{camera,viewportHeight=globalThis.innerHeight||900}={}) {
-    if(disposed||!Number.isFinite(time))return;clock=time;
+  function update(time,context) {
+    if(disposed||!Number.isFinite(time))return;const started=profiling?performance.now():0;clock=time;
+    const camera=context?.camera,viewportHeight=context?.viewportHeight??(globalThis.innerHeight||900);
     if(camera?.isPerspectiveCamera)scale=viewportHeight/(2*Math.tan(camera.fov*Math.PI/360));
     fw.visible=!!show&&time>=show.startAt&&time<show.startAt+score.duration+6;
-    if(show){fwMaterial.uniforms.uTime.value=time-show.startAt;fwMaterial.uniforms.uScale.value=scale;}
-    for(const s of slots){
-      const visible=s.active&&time>=s.startAt&&time<s.endAt;s.group.visible=visible;if(!visible)continue;
-      const p=s.getOrigin?.();if(finite(p))s.group.position.copy(p);const d=s.getDirection?.();if(d)orient(s,d);
+    if(show){const elapsed=time-show.startAt;fireworkDrawWindow(score,elapsed,fireworkWindow);fwGeometry.setDrawRange(fireworkWindow.start,fireworkWindow.count);fw.visible&&=fireworkWindow.count>0;fwMaterial.uniforms.uTime.value=elapsed;fwMaterial.uniforms.uScale.value=scale;}
+    for(let i=0;i<activeSlots.length;){
+      const s=activeSlots[i];if(time>=s.endAt){s.group.visible=false;s.getOrigin=s.getDirection=null;release(activeSlots,s);continue;}i++;
+      const visible=time>=s.startAt;s.group.visible=visible;if(!visible)continue;
+      const p=s.getOrigin?.(s.origin);if(finite(p))s.group.position.copy(p);const d=s.getDirection?.(s.aimOutput);if(d)orient(s,d);
       const phase=time<s.effectAt?0:time<s.recoverAt?1:2;
       const progress=phase===0?clamp((time-s.startAt)/(s.effectAt-s.startAt)):1;
-      const hasHit=!!s.hit&&time>=s.hitAt;
+      const hasHit=s.hasHit&&time>=s.hitAt;
       const fade=phase===2?1-clamp((time-s.recoverAt)/(s.endAt-s.recoverAt)):phase===0?progress:hasHit?1:Math.min(1,(time-s.effectAt)*12);
       const u=s.u;u.uAge.value=time-s.startAt;u.uActiveAge.value=Math.max(0,time-s.effectAt);u.uPhase.value=phase;u.uWeight.value=fade*(reducedMotion?.6:1);u.uScale.value=scale;
       const length=hasHit?Math.max(.02,Math.min(s.range,s.group.position.distanceTo(s.hit))):s.range;u.uRange.value=length;
       const front=hasHit?1:clamp((time-s.effectAt)*24/length);s.beam.scale.set(s.element==='fire'?.7:s.element==='shadow'?.85:.22,s.element==='fire'?.7:s.element==='shadow'?.85:.22,Math.max(.001,length*front));
-      s.beam.visible=phase>0&&!!art.fire&&['fire','water','shadow'].includes(s.element);s.beam.geometry=s.element==='water'?art.water||s.beam.geometry:art.fire||s.beam.geometry;
-      s.instance.visible=phase>0&&!!art.bolt&&['lightning','ice'].includes(s.element);s.instance.geometry=s.element==='ice'?s.iceGeometry||s.instance.geometry:s.boltGeometry||s.instance.geometry;
+      s.beam.visible=phase>0&&!!art.fire&&s.hasVolume;
+      s.instance.visible=phase>0&&!!art.bolt&&!s.hasVolume;
       u.uRange.value=length*Math.max(.001,front);
       s.ring.visible=!!art.rune&&fade>.005;s.ring.scale.setScalar((phase===0?.16+progress*.26:.42+Math.sin(u.uAge.value*5)*.02));s.ring.rotation.z=u.uAge.value*(s.element==='shadow'?-1:1);s.ring.material.opacity=fade*(phase===0?.65:.23);
-      s.group.userData.phase=['windup','active','recovery'][phase];
+      s.group.userData.phase=PHASE_NAMES[phase];
     }
-    for(const s of impacts){const age=time-s.startAt;s.p.visible=s.active&&age>=0&&age<1.4;if(s.p.visible){s.m.uniforms.uTime.value=age;s.m.uniforms.uScale.value=scale;}}
+    for(let i=0;i<activeImpacts.length;){const s=activeImpacts[i],age=time-s.startAt;if(age>=1.4){s.p.visible=false;release(activeImpacts,s);continue;}i++;s.p.visible=age>=0;if(s.p.visible){s.m.uniforms.uTime.value=age;s.m.uniforms.uScale.value=scale;}}
+    if(profiling){cpu.last=performance.now()-started;cpu.total+=cpu.last;cpu.max=Math.max(cpu.max,cpu.last);cpu.frames++;}
   }
-  function cancelActor(actorId,actionId) { if(actionId!==undefined)remember('cast:'+actionId,Infinity);for(const s of slots)if((actorId!==undefined&&s.actorId===actorId)||(actionId!==undefined&&s.id===String(actionId))){s.active=false;s.group.visible=false;s.getOrigin=s.getDirection=null;} }
-  function reset(){for(const s of slots){s.active=false;s.group.visible=false;s.getOrigin=s.getDirection=null;}for(const s of impacts){s.active=false;s.p.visible=false;}show=null;score=null;fw.visible=false;seen.clear();clock=-Infinity;}
+  function cancelActor(actorId,actionId) { if(actionId!==undefined)remember('cast:'+actionId,Infinity);for(let i=activeSlots.length-1;i>=0;i--){const s=activeSlots[i];if((actorId!==undefined&&s.actorId===actorId)||(actionId!==undefined&&s.id===String(actionId))){s.group.visible=false;s.getOrigin=s.getDirection=null;release(activeSlots,s);}} }
+  function reset(){for(const s of slots){s.active=false;s.activeIndex=-1;s.group.visible=false;s.getOrigin=s.getDirection=null;s.hasHit=false;}for(const s of impacts){s.active=false;s.activeIndex=-1;s.p.visible=false;}activeSlots.length=activeImpacts.length=0;show=null;score=null;fw.visible=false;fwGeometry.setDrawRange(0,0);seen.clear();clock=-Infinity;}
   async function loadArt(url=new URL('../../assets/world-v1/vfx.glb',import.meta.url).href){
     if(disposed)throw new Error('Effects disposed');if(promise)return promise;
     promise=new GLTFLoader().loadAsync(url).then(gltf=>{
@@ -348,20 +396,27 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
       const bolts=own(instancedGeometry(art.bolt,96,vfxHash(seed),true)),ice=own(instancedGeometry(art.ice,q.shards,vfxHash(seed)));
       for(const s of slots){
         s.boltGeometry=bolts;s.iceGeometry=ice;
-        s.beam.geometry.dispose();s.instance.geometry.dispose();s.ring.geometry.dispose();s.ring.geometry=art.rune;
+        for(const mesh of [s.beam,s.instance,s.ring]){owned.delete(mesh.geometry);mesh.geometry.dispose();}bindSlotArt(s);
       }
       root.userData.blenderArtLoaded=true;return {source:'assets/production/world-v1/vfx/editable.blend',templates:Object.keys(art),visualApproved:false};
     }).catch(e=>{promise=null;throw e;});return promise;
   }
-  function placeLauncher(position,yaw=0){if(!art.rack||!finite(position))return null;const model=art.rack.clone(true);model.position.copy(position);model.rotation.y=yaw;root.add(model);launchers.push(model);return model;}
+  function placeLauncher(position,yaw=0){if(!art.rack||!finite(position))return null;let model=launchers.find(rack=>!rack.parent);if(!model){model=art.rack.clone(true);launchers.push(model);}model.position.copy(position);model.rotation.y=yaw;root.add(model);return model;}
   function getLaunchSites(){return score?score.launchSites.map(p=>({x:fw.position.x+p[0],y:fw.position.y+p[1],z:fw.position.z+p[2]})):[];}
   async function prewarm(renderer,camera){
     if(!renderer?.compileAsync||disposed)return;
-    const saved=[];root.traverse(o=>{saved.push([o,o.visible]);o.visible=true;});
-    try{await renderer.compileAsync(root,camera,scene);}finally{for(const[o,visible]of saved)o.visible=visible;}
+    // compileAsync yields while the game's animation loop can still render.
+    // Detached shallow clones share the real templates/materials without ever
+    // exposing every pooled cast at once in the live scene during loading.
+    const warm=new THREE.Group();
+    const add=o=>{if(o.isMesh||o.isPoints){const copy=o.clone(false);copy.visible=true;warm.add(copy);}};
+    root.traverse(add);art.rack?.traverse(add);
+    if(art.fire)warm.add(new THREE.Mesh(art.fire,slots[0].dark));
+    try{await renderer.compileAsync(warm,camera,scene);prewarmed=true;}finally{warm.clear();}
   }
-  function getStats(){return {quality,actorCapacity:q.actors,particleCapacity:q.actors*q.particles,fireworkCapacity:q.fireworks,fireworkParticles:score?.count||0,shells:score?.shells.length||0,activeCasts:slots.filter(s=>s.group.visible).length,activeImpacts:impacts.filter(s=>s.p.visible).length,drawCallCeiling:q.actors*4+13+launchers.length*3,dynamicLights:0,requestedLightLimit:maxLights,reducedMotion,blenderArtLoaded:!!art.fire};}
-  function dispose(){if(disposed)return;disposed=true;root.removeFromParent();for(const x of owned)x.dispose?.();root.clear();seen.clear();}
-  return {root,cast,aim,impact,fireworks,cancelActor,reset,update,loadArt,placeLauncher,getLaunchSites,prewarm,getStats,dispose};
+  function setProfiling(value){profiling=!!value;cpu.frames=0;cpu.last=cpu.total=cpu.max=0;}
+  function getStats(){let casts=0,hits=0;for(const s of activeSlots)if(s.group.visible)casts++;for(const s of activeImpacts)if(s.p.visible)hits++;return {quality,actorCapacity:q.actors,particleCapacity:q.actors*q.particles,fireworkCapacity:q.fireworks,fireworkParticles:score?.count||0,fireworkScoreParticles:score?.count||0,visibleFireworkParticles:fw.visible?fwGeometry.drawRange.count:0,fireworkDrawStart:fwGeometry.drawRange.start,shells:score?.shells.length||0,activeCasts:casts,activeImpacts:hits,queuedCasts:activeSlots.length,queuedImpacts:activeImpacts.length,drawCallCeiling:q.actors*4+13+launchers.length*3,dynamicLights:0,requestedLightLimit:maxLights,reducedMotion,blenderArtLoaded:!!art.fire,prewarmed,profilingEnabled:profiling,updateCpuMs:cpu.last,updateCpuMeanMs:cpu.frames?cpu.total/cpu.frames:0,updateCpuMaxMs:cpu.max,profiledUpdates:cpu.frames,fireworkScoreBuildCpuMs:cpu.scoreBuild};}
+  function dispose(){if(disposed)return;reset();disposed=true;root.removeFromParent();for(const x of owned)x.dispose?.();root.clear();seen.clear();}
+  return {root,cast,aim,impact,fireworks,cancelActor,reset,update,loadArt,placeLauncher,getLaunchSites,prewarm,setProfiling,getStats,dispose};
 }
 export const createWorldV1Effects = createWorldEffects;
