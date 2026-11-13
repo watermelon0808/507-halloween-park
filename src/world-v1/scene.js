@@ -1,0 +1,139 @@
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { Water } from 'three/addons/objects/Water.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { createSky } from '../sky.js';
+import { createParkRendering } from '../park-rendering.js';
+import { WORLD_V1_DATA as TERRAIN } from './terrain-data.js';
+import { getWaterVolume, isInDryCityAir } from './terrain-rules.js';
+
+const lerp=THREE.MathUtils.lerp;
+const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
+const qident=new THREE.Quaternion();
+const hingeRotation=new THREE.Quaternion(),hingeAxis=new THREE.Vector3();
+
+export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onError=()=>{}}={}) {
+ const renderer=new THREE.WebGLRenderer({canvas,antialias:quality!=='low',powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio,quality==='high'?1.5:quality==='low'?1:1.25));
+ renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;
+ renderer.shadowMap.enabled=quality!=='low';renderer.shadowMap.type=THREE.PCFShadowMap;
+ const scene=new THREE.Scene();scene.fog=new THREE.FogExp2('#a7adb3',.00068);
+ const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.06,2400);scene.add(camera);
+ const post=createParkRendering({renderer,scene,camera});post.setQuality(quality==='low');
+ const sky=createSky(scene),ambient=new THREE.HemisphereLight('#d5e1ec','#4c4941',2.2);
+ const sun=new THREE.DirectionalLight('#ffe0b6',3.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:1,far:640});sun.shadow.bias=-.00015;sun.shadow.normalBias=.04;
+ scene.add(ambient,sun,sun.target);
+ const loader=new GLTFLoader(),packs=new Map(),pending=new Map(),ridePacks=new Map(),emissives=new Map();
+ const occluders=[],lights=[],waterFallbacks=[],mapEvents=new EventTarget();let world=null,nightBlend=0,clock=0,water=null,disposed=false;
+ let initialized=false,streamClock=0,lastStreamPoint=new THREE.Vector3(Infinity,Infinity,Infinity),currentRegion='common';
+ const lampPool=Array.from({length:12},()=>{const p=new THREE.PointLight('#e6ab65',0,20,2);scene.add(p);return p;});
+ const cache=new Map(),textureCache=new Map();
+ function shareMaterial(m){
+  // Authored image names identify source maps; include sampler and dimensions.
+  // Different zone tints remain different materials even when maps are shared.
+  for(const channel of ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap']){
+   const t=m[channel];if(!t?.image)continue;
+   const im=t.image,w=im.width||im.naturalWidth,h=im.height||im.naturalHeight;
+   if(!(w>0&&h>0))throw new Error('材质贴图未解码：'+m.name);
+   const k=[t.name,w,h,t.colorSpace,t.flipY,t.wrapS,t.wrapT,t.repeat.x,t.repeat.y,t.offset.x,t.offset.y].join('|');
+   // Unnamed embedded images cannot be assumed identical.
+   if(t.name){if(textureCache.has(k)){const old=t;m[channel]=textureCache.get(k);if(old!==m[channel])old.dispose();}else textureCache.set(k,t);}
+   m[channel].anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);
+  }
+  const key=[m.name,m.type,m.color?.getHex(),m.emissive?.getHex(),m.roughness,m.metalness,m.opacity,m.transmission,m.side,...['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].map(c=>m[c]?.uuid||'')].join('|');
+  if(cache.has(key)){const shared=cache.get(key);if(m!==shared)m.dispose();return shared;}cache.set(key,m);return m;
+ }
+ function prepare(gltf,id){
+  gltf.scene.name='authored:'+id;gltf.scene.updateMatrixWorld(true);let meshes=0,mapped=0;
+  gltf.scene.traverse(n=>{
+   if(!n.isMesh)return;meshes++;n.castShadow=true;n.receiveShadow=true;n.frustumCulled=true;
+   if(!n.geometry.boundingSphere)n.geometry.computeBoundingSphere();if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
+   const mats=[n.material].flat().map(shareMaterial);n.material=Array.isArray(n.material)?mats:mats[0];
+   for(const m of mats){if(m.map)mapped++;if(m.emissive?.getHex()&&!emissives.has(m))emissives.set(m,m.emissiveIntensity||1);}
+   if(id==='terrain-base'||id==='landscape')n.castShadow=false;
+   // The flattened dome must not occlude the third-person camera ray.
+   const role=n.userData.role||'';if(role!=='dome-shell'&&!(mats.some(m=>m.transmission>.3||m.transparent))&&!['terrain-water','landscape'].includes(id))occluders.push(n);
+  });
+  if(!meshes)throw new Error('场景模型为空：'+id);
+  if(id!=='terrain-water'&&!mapped)throw new Error('场景缺少实贴材质：'+id);
+  gltf.scene.userData.authoredSource=true;scene.add(gltf.scene);packs.set(id,gltf);
+  if(gltf.animations.length){const mixer=new THREE.AnimationMixer(gltf.scene);const actions=gltf.animations.map(c=>mixer.clipAction(c).play());ridePacks.set(id.replace('ride-',''),{gltf,mixer,actions});}
+  mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
+ }
+ async function load(id){
+  if(packs.has(id))return packs.get(id);if(pending.has(id))return pending.get(id);
+  const info=world.assets.find(a=>a.id===id);if(!info)throw new Error('未登记的场景：'+id);
+  const task=loader.loadAsync(info.url,e=>onProgress(id,e.loaded,info.bytes)).then(g=>prepare(g,id)).catch(e=>{onError(id,e);throw e;}).finally(()=>pending.delete(id));pending.set(id,task);return task;
+ }
+ function normalTexture(){
+  // Water normals are engine waves, not a substitute for authored visible art.
+  const n=128,data=new Uint8Array(n*n*4);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   const u=x/n*Math.PI*2,v=y/n*Math.PI*2,i=(y*n+x)*4;
+   let dx=0,dy=0;for(let k=1;k<=12;k++){const a=(k*7)%17-8,b=(k*11)%19-9,f=Math.cos(u*a+v*b+k*2.399963);dx+=a*f*.002;dy+=b*f*.002;}
+   const r=1/Math.hypot(dx,dy,1);data.set([Math.round((dx*r*.5+.5)*255),Math.round((dy*r*.5+.5)*255),Math.round((r*.5+.5)*255),255],i);
+  }
+  const t=new THREE.DataTexture(data,n,n);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
+ }
+ function installWater(gltf){
+  const parts=[];gltf.scene.updateMatrixWorld(true);
+  gltf.scene.traverse(n=>{if(!n.isMesh)return;
+   if(n.userData.waterLevel===0&&!n.userData.variableWaterLevel){const g=n.geometry.clone().applyMatrix4(n.matrixWorld);for(const k of Object.keys(g.attributes))if(!['position','normal','uv'].includes(k))g.deleteAttribute(k);parts.push(g.index?g.toNonIndexed():g);n.visible=false;n.castShadow=false;waterFallbacks.push(n);for(const m of [n.material].flat()){m.transparent=true;m.opacity=.78;m.roughness=.16;m.metalness=.25;m.depthWrite=false;m.side=THREE.DoubleSide;}}
+   else{for(const m of [n.material].flat()){m.transparent=true;m.opacity=.78;m.roughness=.15;m.metalness=.25;m.depthWrite=false;m.side=THREE.DoubleSide;}n.castShadow=false;}
+  });
+  if(parts.length){const geometry=mergeGeometries(parts);for(const g of parts)g.dispose();if(!geometry)throw new Error('水系合并失败');geometry.rotateX(Math.PI/2);
+   water=new Water(geometry,{textureWidth:quality==='high'?1024:512,textureHeight:quality==='high'?1024:512,waterNormals:normalTexture(),sunDirection:new THREE.Vector3(.4,.8,.3),sunColor:0xffdfb0,waterColor:0x17343a,distortionScale:1.6,alpha:.92,fog:true});water.rotation.x=-Math.PI/2;water.name='shared-reflection-connected-H0-waters';water.material.uniforms.size.value=4;scene.add(water);
+  }
+ }
+ async function init(data){world=data;await Promise.all([load('terrain-base'),load('terrain-structures')]);const w=await load('terrain-water');installWater(w);await load('common');
+  for(const r of world.regions)for(const l of r.lightMarkers||[]){const p=l.game||l.position;lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:l.candela||140});}
+  await Promise.all([load('ride-carousel'),load('landscape')]);initialized=true;
+ }
+ function getRegion(position){
+  if(position.y< -14&&position.x<0)return 'underground';if(isInDryCityAir(position)||position.y< -3&&position.x>130)return 'ocean';
+  if(position.y>72&&position.z<-700)return 'sky';let best='common',d=Infinity;
+  for(const r of world?.regions||[]){if(['ocean','sky','underground'].includes(r.id))continue;const [x,n,h]=r.nativeOrigin;const dist=Math.hypot(position.x-x,position.z+n);if(dist<d){d=dist;best=r.id;}}return best;
+ }
+ async function stream(position,force=false){
+  if(!world||!initialized)return;streamClock++;if(!force&&streamClock%50)return;
+  if(!force&&position.distanceToSquared(lastStreamPoint)<1600)return;lastStreamPoint.copy(position);currentRegion=getRegion(position);
+  const wanted=world.regions.map(r=>({id:r.id,d:position.distanceTo(new THREE.Vector3(r.nativeOrigin[0],r.nativeOrigin[2],-r.nativeOrigin[1]))})).filter(r=>force||r.d<420||r.id===currentRegion).sort((a,b)=>a.d-b.d);
+  for(const r of wanted)if(!packs.has(r.id)&&!pending.has(r.id)){await load(r.id);}
+  const rides={carousel:[-50,4,-170],ferris:[100,4,-220],pirate:[270,4,-225],coaster:[-180,5,-250]};
+  for(const [id,p]of Object.entries(rides))if(force||position.distanceTo(new THREE.Vector3(...p))<290)await load('ride-'+id);
+ }
+ function update(dt,time,dayMode,player,rideStates={}){
+  clock=time;const night=dayMode==='night'?1:0;nightBlend=lerp(nightBlend,night,1-Math.exp(-dt*1.6));
+  const city=isInDryCityAir(camera.position),wet=!!getWaterVolume(camera.position)&&!city,underground=camera.position.y< -15&&camera.position.x<50;
+  sun.position.copy(camera.position).add(new THREE.Vector3(-180,340,120));sun.target.position.set(camera.position.x,camera.position.y-4,camera.position.z);
+  sun.intensity=lerp(3.1,.42,nightBlend)*(underground?.05:1);sun.color.set(lerpColor('#ffe4bf','#9caed3',nightBlend));
+  ambient.intensity=lerp(2.05,.58,nightBlend)*(underground?.3:wet?.55:city?.65:1);ambient.color.set(wet||city?'#5598ae':lerpColor('#d2e3ed','#62739c',nightBlend));
+  renderer.toneMappingExposure=lerp(1.05,.95,nightBlend);
+  scene.fog.color.set(wet?'#0b4151':city?'#143844':underground?'#15141b':lerpColor('#a8b5bd','#101827',nightBlend));scene.fog.density=wet?.013:city?.003:underground?.004:.0007+nightBlend*.0004;
+  sky.update(camera,nightBlend,time,wet||underground||city);
+  for(const [m,base]of emissives)m.emissiveIntensity=base*lerp(.15,2.1,nightBlend);
+  const near=lights.filter(l=>l.position.distanceToSquared(camera.position)<1600).sort((a,b)=>a.position.distanceToSquared(camera.position)-b.position.distanceToSquared(camera.position));
+  for(let i=0;i<lampPool.length;i++){const l=lampPool[i],source=near[i];l.visible=!!source&&(nightBlend>.02||underground||wet);if(source){l.position.copy(source.position);l.color.set(source.color);l.intensity=source.intensity*(underground||wet?1:nightBlend);}}
+  for(const n of waterFallbacks)n.visible=wet||quality==='low';
+  if(water){water.visible=!wet&&quality!=='low';water.material.uniforms.time.value=((time%10000)+10000)%10000*.38;water.material.uniforms.sunColor.value.copy(sun.color).multiplyScalar(lerp(1,.2,nightBlend));}
+  for(const [id,p]of ridePacks){const r=rideStates[id],def=world?.rides?.[id];const start=def?.animation?.glTFStart??def?.animation?.start??0;const duration=def?.duration||(id==='coaster'?90:42);
+   let elapsed=r?.startAt?Math.max(0,time-r.startAt):0;elapsed=Math.min(duration,elapsed);p.mixer.setTime(start+elapsed);
+   const remaining=r?.startAt?Math.max(0,r.startAt-time):3,open=r?.phase==='running'?0:r?.phase==='boarding'?THREE.MathUtils.smoothstep(remaining,0,.8):r?.phase==='exiting'?THREE.MathUtils.smoothstep(time-(r.startAt+duration),0,.8):1;
+   for(const [index,h]of(def?.hinges||def?.animation?.hinges||[]).entries()){
+    const n=p.gltf.scene.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(h.name));if(!n)continue;
+    const amount=(id==='ferris'||id==='coaster')&&index!==0?0:open;
+    n.quaternion.fromArray(h.closedRotation).multiply(hingeRotation.setFromAxisAngle(hingeAxis.fromArray(h.axis),h.openAngle*amount));
+   }
+  }
+  stream(player.position).catch(e=>onError('stream',e));
+ }
+ function render(dt){post.render(dt,true);}
+ function setQuality(value){quality=value;post.setQuality(value==='low');renderer.shadowMap.enabled=value!=='low';renderer.setPixelRatio(Math.min(devicePixelRatio,value==='high'?1.5:value==='low'?1:1.25));resize();}
+ function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);post.resize(innerWidth,innerHeight);}
+ function stats(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],nightBlend};}
+ function lerpColor(a,b,t){return new THREE.Color(a).lerp(new THREE.Color(b),t);}
+ function dispose(){if(disposed)return;disposed=true;post.dispose();sky.dispose();renderer.dispose();}
+ return{renderer,scene,camera,init,load,stream,update,render,resize,setQuality,stats,dispose,getRegion,events:mapEvents,occluders,packs,ridePacks};
+}

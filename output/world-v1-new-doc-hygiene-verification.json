@@ -1,0 +1,161 @@
+{
+  "passed": true,
+  "auditedAt": "2026-11-13T10:22:51.467254+00:00",
+  "sources": [
+    {
+      "source": "docs/1.0连续世界制作试玩.md",
+      "sha256": "7bca54a3c51a8ef1d6fa38a478f11063f9e4ec358a787e43cd423ff9cf460ccc",
+      "selectedCharacters": 1228,
+      "selection": "reader prose only; fenced/inline code omitted from LayerA extract; no source changes",
+      "metadataInspection": {
+        "ok": true,
+        "kind": "container",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-eor_78hp\\input.md",
+          "format": "markdown",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {},
+          "details": {
+            "has_frontmatter": false,
+            "keys": []
+          },
+          "notes": [],
+          "suspicious_total": 0,
+          "layer_a_hits": []
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "bytesUnchanged": true
+    },
+    {
+      "source": "assets/production/world-v1/README.md",
+      "sha256": "333aaa7442a090f2cf59885fa4022128183bf373610fdd74c418d9c6f4705d5b",
+      "selectedCharacters": 916,
+      "selection": "reader prose only; fenced/inline code omitted from LayerA extract; no source changes",
+      "metadataInspection": {
+        "ok": true,
+        "kind": "container",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-cdniz6p7\\input.md",
+          "format": "markdown",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {},
+          "details": {
+            "has_frontmatter": false,
+            "keys": []
+          },
+          "notes": [],
+          "suspicious_total": 0,
+          "layer_a_hits": []
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "bytesUnchanged": true
+    }
+  ],
+  "LayerA": {
+    "length": 2190,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  },
+  "sourceFilesUnchanged": true,
+  "command": "Watermarks-Text.cmd inspect --json output/world-v1-new-doc-reader-body.txt",
+  "LayerB": false,
+  "cleanRequests": 0,
+  "projectHistorySegmentsPending": true
+}

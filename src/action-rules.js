@@ -151,5 +151,11 @@ export function getActionPose(action, time) {
   } else if (action.kind.startsWith('broom-')) {
     pose.left = [-.08, 1.15, -.36]; pose.right = [.08, 1.15, -.36];
   }
+  if(action.kind.startsWith('element-')&&Number.isFinite(action.aimPitch)){
+    // Keep anticipation intact; steer the release around the shoulder rather
+    // than snapping the hands when the player looks up or down.
+    const angle=Math.max(-1.3,Math.min(1.3,action.aimPitch))*release,c=Math.cos(angle),s=Math.sin(angle);
+    for(const side of ['left','right'])if(pose[side]){const [x,y,z]=pose[side],dy=y-1.45;pose[side]=[x,1.45+dy*c-z*s,dy*s+z*c];}
+  }
   return pose;
 }

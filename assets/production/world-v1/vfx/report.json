@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "stage": "authored-v1-awaiting-visual-review",
+  "userApproved": false,
+  "gameIntegrated": false,
+  "coordinateSystem": "GLB local/game Y-up; cast +Z; rune XY; rack ground Y0",
+  "templates": [
+    "VFX_FIRE_VOLUME",
+    "VFX_WATER_VOLUME",
+    "VFX_BOLT_SEGMENT",
+    "VFX_ICE_SHARD",
+    "VFX_RUNE_RING",
+    "VFX_LAUNCH_RACK"
+  ],
+  "credits": "Original local Blender geometry; rack wood maps Poly Haven wood_planks, Amal Kumar, CC0. Author/license records retained in entrance-lake-v2/textures/README.md. Engine particles/lightning/firework trajectories are runtime systems.",
+  "source": "assets/production/world-v1/vfx/editable.blend",
+  "runtime": "assets/world-v1/vfx.glb",
+  "glbBytes": 581312,
+  "glbSha256": "e70c3660ed642fbb269dd472e7c0835f94b4413d59cfea9a3c9e59d476c8124c",
+  "sourceSha256": "5d633411dcf0b9d3a22f315c47d1692130b3349d559756b45b6f7ef8ab073b70",
+  "meshObjects": 37,
+  "uvMeshes": 37,
+  "blenderVersion": "5.2.2 LTS",
+  "verification": {
+    "reducedMotion": "output/playwright/world-v1-vfx/reduced-motion-verification.json",
+    "browser": "output/playwright/world-v1-vfx/browser-verification.json",
+    "scope": "Independent single-browser VFX preview only; actor integration and 20 physical devices not verified",
+    "hygiene": "output/playwright/world-v1-vfx/delivery-hygiene.json",
+    "video": "output/playwright/world-v1-vfx/firework-cycle.webm",
+    "source": "output/playwright/world-v1-vfx/source-verification.json"
+  }
+}

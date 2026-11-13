@@ -1,0 +1,1585 @@
+{
+  "schemaVersion": 2,
+  "checkedAt": "2026-11-13T09:57:01.485Z",
+  "method": "Actual Node shared terrain calls; exported AABB vs .35m cylinder/1.8m body. Supports <=.65m treated as steps. 1m public-road longitudinal samples plus center/half/edge lanes. Authored path clearWidth center and edges. Door inward floor normal plus side bays. GLB actual vertices, excluding intentional shell/ribs/airlock/reef. Read-only sources.",
+  "body": {
+    "radius": 0.35,
+    "height": 1.8
+  },
+  "shared": {
+    "dataSha256": "4893c6d44f993b2a407864f86b4cad3fda1149f8303cdbf1abd5849082a4d0db",
+    "rulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7"
+  },
+  "regions": [
+    {
+      "id": "sky",
+      "hashes": {
+        "layoutSha256": "d126c402ecf001ddaf7742d0da3f2845f3e3552264f85cf28eeb8b55bfd4a9e0",
+        "reportSha256": "292fe8a844767975d96e7bd9c578d205080f26c0be8fe457bdb25ddc5011f44a",
+        "sourceSha256": "32c86c89a81dff763f362e9aa5a48d081ecf75c8fdc8b62307cdd48297230fb1",
+        "reportedSourceSha256": "32c86c89a81dff763f362e9aa5a48d081ecf75c8fdc8b62307cdd48297230fb1",
+        "runtimeSha256": "a6dbc62487bc34cecc6320a539c09758edb93bde15dcc06555ac94f3fceded7a",
+        "reportedRuntimeSha256": "a6dbc62487bc34cecc6320a539c09758edb93bde15dcc06555ac94f3fceded7a"
+      },
+      "sourceMatchesReport": true,
+      "runtimeMatchesReport": true,
+      "solids": 175,
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "point": {
+            "x": 100,
+            "y": 100,
+            "z": -820
+          },
+          "sharedSurface": {
+            "id": "sky-floor",
+            "height": 100
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 100,
+            "y": 100,
+            "z": -820
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "point": {
+            "x": 100,
+            "y": 100,
+            "z": -816
+          },
+          "sharedSurface": {
+            "id": "sky-floor",
+            "height": 100
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 100,
+            "y": 100,
+            "z": -816
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "point": {
+            "x": 100,
+            "y": 100,
+            "z": -832
+          },
+          "sharedSurface": {
+            "id": "sky-floor",
+            "height": 100
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 100,
+            "y": 100,
+            "z": -832
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        }
+      ],
+      "doors": [],
+      "authoredPaths": []
+    },
+    {
+      "id": "forest",
+      "hashes": {
+        "layoutSha256": "48521f1050f9f725bb636e95147c7c1a20790568ae5bb7470be936941a56ab08",
+        "reportSha256": "dc25892d731b61d1e4248327895f527165e687daf29bbec049d0d0251f0eb013",
+        "sourceSha256": "d93a251674c964f95208e3238a469e1e24b13b0bde1124b9a6b1dabb89d3c43d",
+        "reportedSourceSha256": "d93a251674c964f95208e3238a469e1e24b13b0bde1124b9a6b1dabb89d3c43d",
+        "runtimeSha256": "ceeceee82bc92e6c8f8ee488d6c4157ea1c0182154e6e55ae734a639766b7e39",
+        "reportedRuntimeSha256": "ceeceee82bc92e6c8f8ee488d6c4157ea1c0182154e6e55ae734a639766b7e39"
+      },
+      "sourceMatchesReport": true,
+      "runtimeMatchesReport": true,
+      "solids": 210,
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "point": {
+            "x": -280,
+            "y": 8,
+            "z": -350
+          },
+          "sharedSurface": {
+            "id": "road:west-gate:forest",
+            "height": 8
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": -280,
+            "y": 8,
+            "z": -350
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "point": {
+            "x": -280,
+            "y": 8,
+            "z": -346
+          },
+          "sharedSurface": {
+            "id": "road:west-gate:forest",
+            "height": 8
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": -280,
+            "y": 8,
+            "z": -346
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "mother-tree-door",
+          "role": "building-entrance",
+          "point": {
+            "x": -335,
+            "y": 9.487442016601562,
+            "z": -388.6000061035156
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 8.090719891928664
+          },
+          "authoredSurface": {
+            "id": "Mother-tree connected threshold stair tread 15",
+            "height": 9.487442016601562
+          },
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": -335,
+            "y": 9.487442016601562,
+            "z": -388.6000061035156
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "point": {
+            "x": -304,
+            "y": 7.5724101066589355,
+            "z": -358
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 7.572410457819685
+          },
+          "authoredSurface": {
+            "id": "Mother-tree approach worn plank",
+            "height": 7.75325870513916
+          },
+          "unsupportedGap": -0.1808485984802246,
+          "effectiveWalkPoint": {
+            "x": -304,
+            "y": 7.75325870513916,
+            "z": -358
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        }
+      ],
+      "doors": [
+        {
+          "id": "mother-tree-door",
+          "floor": "Mother-tree heartwood chamber",
+          "inward": {
+            "x": 0,
+            "z": -1
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        }
+      ],
+      "authoredPaths": [
+        {
+          "id": "mother-tree-side-walk",
+          "clearWidth": 3.5,
+          "conflictCount": 0,
+          "centerConflictCount": 0,
+          "conflicts": []
+        }
+      ]
+    },
+    {
+      "id": "underground",
+      "hashes": {
+        "layoutSha256": "20d77591cee9de564caf0e3b18158f3a63b7de1294d80ec6983cdce0d78fcefa",
+        "reportSha256": "dbd5dcc934687bb6ee0f6ddcbabdf8163c4da845b49895374cb32ca3d904d3d5",
+        "sourceSha256": "0e48f31bf420e19c0e3aeb55f77674581c3509ea9dc92d277a5b4a93414d0b1d",
+        "reportedSourceSha256": "0e48f31bf420e19c0e3aeb55f77674581c3509ea9dc92d277a5b4a93414d0b1d",
+        "runtimeSha256": "6b7b930ed2b5abb005bd2b42f3a115996bef01f756206ad6353c416fc850f48b",
+        "reportedRuntimeSha256": "6b7b930ed2b5abb005bd2b42f3a115996bef01f756206ad6353c416fc850f48b"
+      },
+      "sourceMatchesReport": true,
+      "runtimeMatchesReport": true,
+      "solids": 71,
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "point": {
+            "x": -260,
+            "y": -50,
+            "z": -575
+          },
+          "sharedSurface": {
+            "id": "road:forest:underground",
+            "height": -50
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": -260,
+            "y": -50,
+            "z": -575
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "point": {
+            "x": -260,
+            "y": -50,
+            "z": -571
+          },
+          "sharedSurface": {
+            "id": "road:forest:underground",
+            "height": -50
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": -260,
+            "y": -50,
+            "z": -571
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "point": {
+            "x": -235,
+            "y": -50,
+            "z": -600
+          },
+          "sharedSurface": {
+            "id": "cave-floor",
+            "height": -50.03142480754482
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0.03142480754482335,
+          "effectiveWalkPoint": {
+            "x": -235,
+            "y": -50,
+            "z": -600
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "mine-control-entry",
+          "role": "core-play",
+          "point": {
+            "x": -235,
+            "y": -50,
+            "z": -600
+          },
+          "sharedSurface": {
+            "id": "cave-floor",
+            "height": -50.03142480754482
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0.03142480754482335,
+          "effectiveWalkPoint": {
+            "x": -235,
+            "y": -50,
+            "z": -600
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        }
+      ],
+      "doors": [],
+      "authoredPaths": []
+    },
+    {
+      "id": "ocean",
+      "hashes": {
+        "layoutSha256": "80b5d1b03731973b4679dd96ff960f1857bae6d9318038591d2997882f0c79f0",
+        "reportSha256": "64d72ae9690c5c308d632015a04d67cbf34ac1bddbc221b6dbbbcfb4b8384aa7",
+        "sourceSha256": "86ba10eb6f6665f40e3be79d56581a949bbefe95f2d4eaa185afc500cfbad868",
+        "reportedSourceSha256": "86ba10eb6f6665f40e3be79d56581a949bbefe95f2d4eaa185afc500cfbad868",
+        "runtimeSha256": "9da2c2bacaf4d81f257353f8edfe4c1af9a56345a6ff86a08e45745db3673348",
+        "reportedRuntimeSha256": "9da2c2bacaf4d81f257353f8edfe4c1af9a56345a6ff86a08e45745db3673348"
+      },
+      "sourceMatchesReport": true,
+      "runtimeMatchesReport": true,
+      "solids": 387,
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "point": {
+            "x": 350,
+            "y": -38,
+            "z": -90
+          },
+          "sharedSurface": {
+            "id": "dry-city-floor",
+            "height": -38
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 350,
+            "y": -38,
+            "z": -90
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": true
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "point": {
+            "x": 350,
+            "y": -38,
+            "z": -86
+          },
+          "sharedSurface": {
+            "id": "dry-city-floor",
+            "height": -38
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 350,
+            "y": -38,
+            "z": -86
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": true
+        },
+        {
+          "id": "gate-wet",
+          "role": "airlock-wet",
+          "point": {
+            "x": 269,
+            "y": -38,
+            "z": -90
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": -55.86727692307692
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 17.867276923076922,
+          "effectiveWalkPoint": {
+            "x": 269,
+            "y": -38,
+            "z": -90
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": false
+        },
+        {
+          "id": "gate-dry",
+          "role": "airlock-dry",
+          "point": {
+            "x": 288,
+            "y": -38,
+            "z": -90
+          },
+          "sharedSurface": {
+            "id": "dry-city-floor",
+            "height": -38
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 288,
+            "y": -38,
+            "z": -90
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": true
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "point": {
+            "x": 350,
+            "y": -38,
+            "z": -101
+          },
+          "sharedSurface": {
+            "id": "dry-city-floor",
+            "height": -38
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 350,
+            "y": -38,
+            "z": -101
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": true
+        },
+        {
+          "id": "palace-door",
+          "role": "building-entrance",
+          "point": {
+            "x": 350,
+            "y": -38,
+            "z": -103
+          },
+          "sharedSurface": {
+            "id": "dry-city-floor",
+            "height": -38
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 350,
+            "y": -38,
+            "z": -103
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": true
+        }
+      ],
+      "doors": [
+        {
+          "id": "palace-door",
+          "floor": "Marine palace interior floor",
+          "inward": {
+            "x": 0,
+            "z": -1
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        }
+      ],
+      "authoredPaths": []
+    },
+    {
+      "id": "academy",
+      "hashes": {
+        "layoutSha256": "2e366cbb3e1a76773848b41882f562ee09798aa5dfc9873b72a99a117639f61f",
+        "reportSha256": "105a49978adbfea0db496ae56ccd6198db8bb8e48e33491470d5e7b7af6a363e",
+        "sourceSha256": "8574628cd6d219a76a42c809c1e8ce4f1d5f8ef3d6f75ac412582496c639ae67",
+        "reportedSourceSha256": "8574628cd6d219a76a42c809c1e8ce4f1d5f8ef3d6f75ac412582496c639ae67",
+        "runtimeSha256": "fcc80f3d2a7d4f67847fa4e9b869edc5bca60293b0629060f16c6335e25fa8a7",
+        "reportedRuntimeSha256": "fcc80f3d2a7d4f67847fa4e9b869edc5bca60293b0629060f16c6335e25fa8a7"
+      },
+      "sourceMatchesReport": true,
+      "runtimeMatchesReport": true,
+      "solids": 476,
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "point": {
+            "x": -130,
+            "y": 10,
+            "z": -675
+          },
+          "sharedSurface": {
+            "id": "road:forest:academy",
+            "height": 10
+          },
+          "authoredSurface": {
+            "id": "Academy terraced cloister courtyard",
+            "height": 10.045000076293945
+          },
+          "unsupportedGap": -0.04500007629394531,
+          "effectiveWalkPoint": {
+            "x": -130,
+            "y": 10.045000076293945,
+            "z": -675
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "point": {
+            "x": -130,
+            "y": 10,
+            "z": -671
+          },
+          "sharedSurface": {
+            "id": "road:forest:academy",
+            "height": 10.039819004524887
+          },
+          "authoredSurface": {
+            "id": "Academy terraced cloister courtyard",
+            "height": 10.045000076293945
+          },
+          "unsupportedGap": -0.04500007629394531,
+          "effectiveWalkPoint": {
+            "x": -130,
+            "y": 10.045000076293945,
+            "z": -671
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "Academy great library-door",
+          "role": "building-entrance",
+          "point": {
+            "x": -130,
+            "y": 10,
+            "z": -715.5
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 8.9209978604745
+          },
+          "authoredSurface": {
+            "id": "Academy terraced cloister courtyard",
+            "height": 10.045000076293945
+          },
+          "unsupportedGap": -0.04500007629394531,
+          "effectiveWalkPoint": {
+            "x": -130,
+            "y": 10.045000076293945,
+            "z": -715.5
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "Low west reading wing-door",
+          "role": "building-entrance",
+          "point": {
+            "x": -170.31683349609375,
+            "y": 10,
+            "z": -701.0791015625
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 8.54568172662629
+          },
+          "authoredSurface": {
+            "id": "Low west reading wing grounded entrance steps tread 6",
+            "height": 9.870582580566406
+          },
+          "unsupportedGap": 0.12941741943359375,
+          "effectiveWalkPoint": {
+            "x": -170.31683349609375,
+            "y": 10,
+            "z": -701.0791015625
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [
+            "w1:academy:Low west reading wing bearing finished floor bearing base:100"
+          ],
+          "airBodyInside": null
+        },
+        {
+          "id": "East lecture wing-door",
+          "role": "building-entrance",
+          "point": {
+            "x": -85.25570678710938,
+            "y": 10,
+            "z": -700.622314453125
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 8.358677505466979
+          },
+          "authoredSurface": {
+            "id": "East lecture wing grounded entrance steps tread 7",
+            "height": 9.867868423461914
+          },
+          "unsupportedGap": 0.13213157653808594,
+          "effectiveWalkPoint": {
+            "x": -85.25570678710938,
+            "y": 10,
+            "z": -700.622314453125
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [
+            "w1:academy:East lecture wing bearing finished floor bearing base:165"
+          ],
+          "airBodyInside": null
+        },
+        {
+          "id": "greenhouse-door",
+          "role": "building-entrance",
+          "point": {
+            "x": -65,
+            "y": 10,
+            "z": -731
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 6.357313635062759
+          },
+          "authoredSurface": {
+            "id": "Conservatory courtyard north approach",
+            "height": 10.045000076293945
+          },
+          "unsupportedGap": -0.04500007629394531,
+          "effectiveWalkPoint": {
+            "x": -65,
+            "y": 10.045000076293945,
+            "z": -731
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "point": {
+            "x": -130,
+            "y": 10,
+            "z": -689
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 9.848125983406675
+          },
+          "authoredSurface": {
+            "id": "Academy terraced cloister courtyard",
+            "height": 10.045000076293945
+          },
+          "unsupportedGap": -0.04500007629394531,
+          "effectiveWalkPoint": {
+            "x": -130,
+            "y": 10.045000076293945,
+            "z": -689
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        }
+      ],
+      "doors": [
+        {
+          "id": "Academy great library-door",
+          "floor": "Academy great library bearing finished floor",
+          "inward": {
+            "x": 0,
+            "z": -1
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        },
+        {
+          "id": "Low west reading wing-door",
+          "floor": "Low west reading wing bearing finished floor",
+          "inward": {
+            "x": 0.11971209982845252,
+            "z": -0.9928086488113721
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 10,
+              "firstConflict": {
+                "point": {
+                  "x": -172.05424863151364,
+                  "y": 10.045000076293945,
+                  "z": -701.2885977371998
+                },
+                "blockers": [
+                  "w1:academy:Low west reading wing open deep entrance reveal pier:115"
+                ]
+              }
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 10,
+              "firstConflict": {
+                "point": {
+                  "x": -168.57941836067386,
+                  "y": 10.045000076293945,
+                  "z": -700.8696053878002
+                },
+                "blockers": [
+                  "w1:academy:Low west reading wing open deep entrance reveal pier:116"
+                ]
+              }
+            }
+          ],
+          "hasOpenApproachLane": true
+        },
+        {
+          "id": "East lecture wing-door",
+          "floor": "East lecture wing bearing finished floor",
+          "inward": {
+            "x": -0.1395434599926938,
+            "z": -0.9902159475454169
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 10,
+              "firstConflict": {
+                "point": {
+                  "x": -86.98858469531386,
+                  "y": 10.045000076293945,
+                  "z": -700.3781133981378
+                },
+                "blockers": [
+                  "w1:academy:East lecture wing open deep entrance reveal pier:182"
+                ]
+              }
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 10,
+              "firstConflict": {
+                "point": {
+                  "x": -83.52282887890489,
+                  "y": 10.045000076293945,
+                  "z": -700.8665155081122
+                },
+                "blockers": [
+                  "w1:academy:East lecture wing open deep entrance reveal pier:183"
+                ]
+              }
+            }
+          ],
+          "hasOpenApproachLane": true
+        },
+        {
+          "id": "greenhouse-door",
+          "floor": "Conservatory real bearing interior",
+          "inward": {
+            "x": 0,
+            "z": -1
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        }
+      ],
+      "authoredPaths": []
+    },
+    {
+      "id": "ancient",
+      "hashes": {
+        "layoutSha256": "217166002d039da16bfe302bf86c9f9655635b65795cf5d460d129ff68f785d0",
+        "reportSha256": "1fb77726fba211601476f0d15d1087872275eb96e467fef9b5d7d5e78646b6cf",
+        "sourceSha256": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f",
+        "reportedSourceSha256": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f",
+        "runtimeSha256": "d873f8d41db29f9a4544079f66dc72b8a47d661bae4af99d8f9c1ebc0f347015",
+        "reportedRuntimeSha256": "d873f8d41db29f9a4544079f66dc72b8a47d661bae4af99d8f9c1ebc0f347015"
+      },
+      "sourceMatchesReport": true,
+      "runtimeMatchesReport": true,
+      "solids": 47,
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "point": {
+            "x": 300,
+            "y": 4,
+            "z": -380
+          },
+          "sharedSurface": {
+            "id": "road:anime:ancient",
+            "height": 4
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 300,
+            "y": 4,
+            "z": -380
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "point": {
+            "x": 300,
+            "y": 4,
+            "z": -376
+          },
+          "sharedSurface": {
+            "id": "road:anime:ancient",
+            "height": 4.209150326797386
+          },
+          "authoredSurface": null,
+          "unsupportedGap": -0.20915032679738577,
+          "effectiveWalkPoint": {
+            "x": 300,
+            "y": 4.209150326797386,
+            "z": -376
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "MOON TEA-door",
+          "role": "building-entrance",
+          "point": {
+            "x": 275,
+            "y": 4,
+            "z": -353
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 4
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 275,
+            "y": 4,
+            "z": -353
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "PAPER WORKS-door",
+          "role": "building-entrance",
+          "point": {
+            "x": 277,
+            "y": 4,
+            "z": -383
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 4.026174469558315
+          },
+          "authoredSurface": null,
+          "unsupportedGap": -0.02617446955831504,
+          "effectiveWalkPoint": {
+            "x": 277,
+            "y": 4.026174469558315,
+            "z": -383
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "HERBAL HOUSE-door",
+          "role": "building-entrance",
+          "point": {
+            "x": 278,
+            "y": 4,
+            "z": -407
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 4
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 278,
+            "y": 4,
+            "z": -407
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "NIGHT MARKET-door",
+          "role": "building-entrance",
+          "point": {
+            "x": 318,
+            "y": 4,
+            "z": -327
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 4
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 318,
+            "y": 4,
+            "z": -327
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "point": {
+            "x": 316,
+            "y": 4,
+            "z": -358
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 4
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 316,
+            "y": 4,
+            "z": -358
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        }
+      ],
+      "doors": [
+        {
+          "id": "MOON TEA-door",
+          "floor": "MOON TEA floor",
+          "inward": {
+            "x": -1,
+            "z": 0
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 8,
+              "firstConflict": {
+                "point": {
+                  "x": 274.2,
+                  "y": 4.079999923706055,
+                  "z": -353
+                },
+                "blockers": [
+                  "w1:ancient:MOON TEA carved timber column:2"
+                ]
+              }
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        },
+        {
+          "id": "PAPER WORKS-door",
+          "floor": "PAPER WORKS floor",
+          "inward": {
+            "x": -1,
+            "z": 0
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 8,
+              "firstConflict": {
+                "point": {
+                  "x": 276.2,
+                  "y": 4.079999923706055,
+                  "z": -383
+                },
+                "blockers": [
+                  "w1:ancient:PAPER WORKS carved timber column:11"
+                ]
+              }
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        },
+        {
+          "id": "HERBAL HOUSE-door",
+          "floor": "HERBAL HOUSE floor",
+          "inward": {
+            "x": -1,
+            "z": 0
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 8,
+              "firstConflict": {
+                "point": {
+                  "x": 277.2,
+                  "y": 4.079999923706055,
+                  "z": -407
+                },
+                "blockers": [
+                  "w1:ancient:HERBAL HOUSE carved timber column:20"
+                ]
+              }
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        },
+        {
+          "id": "NIGHT MARKET-door",
+          "floor": "NIGHT MARKET floor",
+          "inward": {
+            "x": 0,
+            "z": -1
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 8,
+              "firstConflict": {
+                "point": {
+                  "x": 318,
+                  "y": 4.079999923706055,
+                  "z": -327.8
+                },
+                "blockers": [
+                  "w1:ancient:NIGHT MARKET carved timber column:29"
+                ]
+              }
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        }
+      ],
+      "authoredPaths": []
+    },
+    {
+      "id": "anime",
+      "hashes": {
+        "layoutSha256": "8cbb3a0e032562eec03bcffae6fcd16f47d6cd43f8ec747a23fcdbc786ac2de2",
+        "reportSha256": "f75d245789b64ea38e8e77b1c86c2593c34fe19aa4cd1035655d773a6d971612",
+        "sourceSha256": "ab379de20b1763e80f29a2859b86cdd140f99e401a3c6a4274dda99701fbada0",
+        "reportedSourceSha256": "ab379de20b1763e80f29a2859b86cdd140f99e401a3c6a4274dda99701fbada0",
+        "runtimeSha256": "9327389fae55ec4d3b8b972f8d88e744588d3ca981361c04bfc50d2a2213053f",
+        "reportedRuntimeSha256": "9327389fae55ec4d3b8b972f8d88e744588d3ca981361c04bfc50d2a2213053f"
+      },
+      "sourceMatchesReport": true,
+      "runtimeMatchesReport": true,
+      "solids": 64,
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "point": {
+            "x": 230,
+            "y": 4,
+            "z": -690
+          },
+          "sharedSurface": {
+            "id": "road:academy:anime",
+            "height": 4
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 230,
+            "y": 4,
+            "z": -690
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "point": {
+            "x": 230,
+            "y": 4,
+            "z": -686
+          },
+          "sharedSurface": {
+            "id": "road:academy:anime",
+            "height": 4.059243182656399
+          },
+          "authoredSurface": null,
+          "unsupportedGap": -0.05924318265639883,
+          "effectiveWalkPoint": {
+            "x": 230,
+            "y": 4.059243182656399,
+            "z": -686
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "point": {
+            "x": 206,
+            "y": 4,
+            "z": -652
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 4
+          },
+          "authoredSurface": null,
+          "unsupportedGap": 0,
+          "effectiveWalkPoint": {
+            "x": 206,
+            "y": 4,
+            "z": -652
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        },
+        {
+          "id": "station-door",
+          "role": "building-entrance",
+          "point": {
+            "x": 191,
+            "y": 4,
+            "z": -700
+          },
+          "sharedSurface": {
+            "id": "ground",
+            "height": 4.060627128664814
+          },
+          "authoredSurface": null,
+          "unsupportedGap": -0.06062712866481412,
+          "effectiveWalkPoint": {
+            "x": 191,
+            "y": 4.060627128664814,
+            "z": -700
+          },
+          "effectiveBlockers": [],
+          "lowSupportCandidates": [],
+          "airBodyInside": null
+        }
+      ],
+      "doors": [
+        {
+          "id": "station-door",
+          "floor": "Station actual waiting hall",
+          "inward": {
+            "x": 0,
+            "z": -1
+          },
+          "lanes": [
+            {
+              "offset": 0,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 0.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.25,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": -1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            },
+            {
+              "offset": 1.75,
+              "blockedSamples": 0,
+              "firstConflict": null
+            }
+          ],
+          "hasOpenApproachLane": true
+        }
+      ],
+      "authoredPaths": []
+    }
+  ],
+  "publicRoadConflicts": [],
+  "publicRoadSampleCount": 23855,
+  "publicRoadCenterConflictCount": 0,
+  "oceanAirEnvelope": {
+    "intentionalExcluded": {
+      "shell": 5180,
+      "boundaryStructure": 8159,
+      "airlock": 8616,
+      "reef": 36058,
+      "foundation": 12393,
+      "exteriorRuins": 1422
+    },
+    "buildingCandidateOutsideVertices": 0,
+    "outside": []
+  },
+  "snapshotStable": true,
+  "snapshotFileCount": 30
+}

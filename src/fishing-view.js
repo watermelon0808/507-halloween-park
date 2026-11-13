@@ -10,9 +10,11 @@ const bobPoint = new THREE.Vector3(-5.8,LAKE.surface+.07,18.5);
 // The hand, shaft, projectile and line all sample this same absolute-time pose.
 export function getFishingPose(state,time){
   const action=state.action,kind=action?.kind||'',fishing=state.fishing;
+  const destination=fishing?.target??action?.target;
+  const waterTarget=destination&&['x','y','z'].every(k=>Number.isFinite(destination[k]))?new THREE.Vector3(destination.x,destination.y+.07,destination.z):bobPoint;
   const active=!!fishing||kind.startsWith('fishing-')&&time<action.endAt;
   const origin=new THREE.Vector3(state.x??state.position?.x??0,state.y??state.position?.y??0,state.z??state.position?.z??0);
-  const facing=Math.atan2(origin.x-bobPoint.x,origin.z-bobPoint.z);
+  const facing=Math.atan2(origin.x-waterTarget.x,origin.z-waterTarget.z);
   const forward=new THREE.Vector3(-Math.sin(facing),0,-Math.cos(facing)),right=new THREE.Vector3(Math.cos(facing),0,-Math.sin(facing));
   let angle=.62,lift=0;
   if(kind==='fishing-cast'&&time<action.endAt){
@@ -30,23 +32,24 @@ export function getFishingPose(state,time){
   const grip=origin.clone().addScaledVector(right,.18).addScaledVector(forward,.34);grip.y+=1.16+lift;
   const direction=forward.clone().multiplyScalar(Math.sin(angle)).addScaledVector(up,Math.cos(angle));
   const tip=grip.clone().addScaledVector(direction,1.85);
-  const bob=bobPoint.clone();
+  const bob=waterTarget.clone();
   const release=fishing?.releaseAt??(kind==='fishing-cast'?action.effectAt:-Infinity);
+  const flightTime=Number.isFinite(fishing?.waterAt)&&Number.isFinite(release)?Math.max(.1,fishing.waterAt-release):.55;
   if(time<release)bob.copy(tip);
-  else if(time<release+.55){
-    const p=clamp((time-release)/.55),start=action?.kind==='fishing-cast'?action.origin:fishing?.origin;
+  else if(time<release+flightTime){
+    const p=clamp((time-release)/flightTime),start=action?.kind==='fishing-cast'?action.origin:fishing?.origin;
     const castOrigin=start?new THREE.Vector3(start.x,start.y,start.z):origin;
     const releaseTip=castOrigin.clone().addScaledVector(right,.18).addScaledVector(forward,.34+Math.sin(1.04)*1.85);releaseTip.y+=1.16+Math.cos(1.04)*1.85;
-    bob.lerpVectors(releaseTip,bobPoint,p);bob.y+=Math.sin(p*Math.PI)*.8;
+    bob.lerpVectors(releaseTip,waterTarget,p);bob.y+=Math.sin(p*Math.PI)*.8;
   }
   else bob.y+=Math.sin(time*(fishing&&time>=fishing.biteAt?16:2))*(fishing&&time>=fishing.biteAt?.08:.018);
   if(['fishing-reel','fishing-stow'].includes(kind)&&time>=action.effectAt){
-    bob.lerpVectors(bobPoint,tip,smooth((time-action.effectAt)/Math.max(.001,(action.recoverAt??action.endAt)-action.effectAt)));
+    bob.lerpVectors(waterTarget,tip,smooth((time-action.effectAt)/Math.max(.001,(action.recoverAt??action.endAt)-action.effectAt)));
   }
   const inverse=new THREE.Quaternion().setFromAxisAngle(up,-facing);
   const rightHand=grip.clone().sub(origin).applyQuaternion(inverse);
   const leftHand=grip.clone().addScaledVector(direction,.20).sub(origin).applyQuaternion(inverse);
-  return {active,facing,origin,grip,direction,tip,bob,handTargets:{left:leftHand,right:rightHand},releaseAt:release};
+  return {active,facing,origin,grip,direction,tip,bob,waterTarget,flightTime,handTargets:{left:leftHand,right:rightHand},releaseAt:release};
 }
 
 export async function loadFishingView({scene,renderer,getState}){
@@ -84,7 +87,7 @@ export async function loadFishingView({scene,renderer,getState}){
     for(const state of players){
       const id=state.id,pose=getFishingPose(state,time),catchEvent=catches.get(id),catchActive=catchEvent&&time<catchEvent.endAt+.2;
       if(!pose.active&&!catchActive)continue;
-      live.add(id);const view=actor(id);view.group.visible=true;view.lastSeen=time;
+      live.add(id);const view=actor(id),bobPoint=pose.waterTarget;view.group.visible=true;view.lastSeen=time;
       view.rod.visible=view.bob.visible=view.line.visible=pose.active||!!catchActive;
       view.rod.position.copy(pose.grip);view.rod.quaternion.setFromUnitVectors(up,pose.direction);
       const action=state.action,equip=action?.kind==='fishing-cast'?smooth((time-action.startAt)/.18):action?.kind==='fishing-stow'?1-smooth((time-action.recoverAt)/Math.max(.001,action.endAt-action.recoverAt)):1;
@@ -104,8 +107,8 @@ export async function loadFishingView({scene,renderer,getState}){
       const positions=view.line.geometry.attributes.position;
       for(let i=0;i<=32;i++){const p=i/32;positions.setXYZ(i,THREE.MathUtils.lerp(pose.tip.x,lineEnd.x,p),THREE.MathUtils.lerp(pose.tip.y,lineEnd.y,p)-Math.sin(p*Math.PI)*.12,THREE.MathUtils.lerp(pose.tip.z,lineEnd.z,p));}
       positions.needsUpdate=true;view.line.geometry.computeBoundingSphere();
-      const landing=Math.max(0,time-pose.releaseAt-.55),splash=landing<.65;
-      view.ripple.visible=splash||!!catchActive;view.ripple.position.copy(bobPoint);view.ripple.position.y=LAKE.surface+.035;
+      const landing=Math.max(0,time-pose.releaseAt-pose.flightTime),splash=landing<.65;
+      view.ripple.visible=splash||!!catchActive;view.ripple.position.copy(bobPoint);view.ripple.position.y=bobPoint.y-.035;
       const rippleAge=catchActive?clamp((time-catchEvent.startAt)/.7):landing/.65;
       view.ripple.scale.setScalar(.15+rippleAge*.85);view.ripple.material.opacity=(1-rippleAge)*.5;
     }

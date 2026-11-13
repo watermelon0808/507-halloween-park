@@ -1,0 +1,156 @@
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import crypto from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+import {WebSocketServer,WebSocket} from 'ws';
+import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayer,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
+import {createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from './src/world-v1/npcs.js';
+import {WORLD_V1_DATA as D,getWaterFootprint,getWaterVolume} from './src/world-v1/terrain-rules.js';
+
+const ROOT=path.dirname(fileURLToPath(import.meta.url));
+const json=p=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8').replace(/^\uFEFF/,''));}catch{return null;}};
+const send=(ws,v)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(v));};
+const zero=p=>({seq:p.lastSeq<0?0:p.lastSeq,forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false});
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const parkFiles=new Set(['skeleton-soldier.glb','broom-v1.glb','fishing-action-props.glb']);
+const acceptsGzip=req=>(req.headers['accept-encoding']??'').split(',').some(part=>{const[token,...params]=part.trim().split(';');return token==='gzip'&&!params.some(p=>/^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(p));});
+function staticFile(raw){
+  let p;try{p=decodeURIComponent(raw.split('?')[0]);}catch{return null;}if(p.includes('\0')||p.includes('\\')||p.split('/').some(s=>s==='..'||s==='.')||p.includes(':'))return null;
+  if(p==='/')p='/public/world-v1.html';let relative,base;
+  if(p.startsWith('/public/')){relative=p.slice(1);base='public';}
+  else if(p.startsWith('/src/')){relative=p.slice(1);base='src';}
+  else if(p.startsWith('/assets/world-v1/')){relative=p.slice(1);base='assets/world-v1';}
+  else if(p.startsWith('/assets/park/')&&parkFiles.has(p.slice('/assets/park/'.length).replace(/\.gz$/,''))){relative=p.slice(1);base='assets/park';}
+  else if(p.startsWith('/vendor/three/build/')){relative='node_modules/three/build/'+p.slice('/vendor/three/build/'.length);base='node_modules/three/build';}
+  else if(p.startsWith('/vendor/three/examples/jsm/')){relative='node_modules/three/examples/jsm/'+p.slice('/vendor/three/examples/jsm/'.length);base='node_modules/three/examples/jsm';}
+  else return null;
+  try{const real=fs.realpathSync(path.join(ROOT,relative)),root=fs.realpathSync(path.join(ROOT,base)),r=path.relative(root,real);if(r.startsWith('..')||path.isAbsolute(r)||!fs.statSync(real).isFile())return null;return real;}catch{return null;}
+}
+function loadWorld(){
+  const manifest=json('assets/world-v1/world.json'),layouts={};for(const id of ['common','sky','forest','underground','ocean','academy','ancient','anime']){const fromManifest=Array.isArray(manifest?.regions)?manifest.regions.find(r=>r.id===id):manifest?.regions?.[id];layouts[id]=fromManifest?.colliders?fromManifest:json(`assets/production/world-v1/regions/${id}/layout.json`);}
+  const world=manifest??{version:'1.0-dev',regions:Object.values(layouts).filter(Boolean)},worldColliders=Object.values(layouts).filter(Boolean).flatMap(l=>l.colliders??[]),walkSurfaces=Object.values(layouts).filter(Boolean).flatMap(l=>l.walkSurfaces??[]);
+  worldColliders.push(...(json('assets/world-v1/terrain-extra-colliders.json')?.boxes??[]));
+  const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
+  const environment={colliders:worldColliders,walkSurfaces,rides:rideDefs};
+  const npcs=createWorldNPCs({layouts,rides:rideDefs});for(const n of npcs){if(n.role==='wind-ring')continue;const ground=getWorldSurface(n.position,environment);if(ground)n.position.y=ground.height;}
+  const assets=manifest?.assets??{terrain:'/assets/world-v1/terrain-base.glb',structures:'/assets/world-v1/terrain-structures.glb',water:'/assets/world-v1/terrain-water.glb',vfx:'/assets/world-v1/vfx.glb',skeleton:'/assets/park/skeleton-soldier.glb',broom:'/assets/park/broom-v1.glb',fishing:'/assets/park/fishing-action-props.glb'};
+  return{world,assets,layouts,worldColliders,walkSurfaces,rideDefs,environment,npcs};
+}
+export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date.now()/1000}={}){
+  if(!Number.isInteger(port)||port<0||port>65535||typeof now!=='function')throw new TypeError('Invalid server options');
+  const data=loadWorld(),rooms=new Map(),sessions=new Map(),wss=new WebSocketServer({noServer:true,maxPayload:8192,perMessageDeflate:false});let lastTime=now();if(!Number.isFinite(lastTime))throw new TypeError('now must return epoch seconds');
+  const clock=()=>{const n=now();if(Number.isFinite(n)&&n>=lastTime)lastTime=n;return lastTime;};
+  const catalogWorld={...data.world,regions:Object.values(data.world.regions).map(({colliders,walkSurfaces,...region})=>region)};
+  const apiPlain=Buffer.from(JSON.stringify({version:'1.0-dev',world:catalogWorld,assets:data.assets,npcs:data.npcs,worldColliders:data.worldColliders,walkSurfaces:data.walkSurfaces,rideDefs:data.rideDefs,limits:WORLD_LIMITS,serverTime:clock()})),apiGzip=gzipSync(apiPlain,{level:6});
+  const server=http.createServer((req,res)=>{
+    const raw=req.url??'/';if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
+    if(raw.split('?')[0]==='/api/world'){const compressed=acceptsGzip(req),body=compressed?apiGzip:apiPlain;res.writeHead(200,{'Content-Type':mime['.json'],'Cache-Control':'no-cache','Date':new Date().toUTCString(),'Vary':'Accept-Encoding','Content-Length':body.length,...(compressed?{'Content-Encoding':'gzip'}:{}),'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:body);return;}
+    let file=staticFile(raw);if(!file){res.writeHead(404);res.end('Not found');return;}const contentType=mime[path.extname(file)]??'application/octet-stream',originalStat=fs.statSync(file);let compressed=false;if(path.extname(file)==='.glb'&&acceptsGzip(req)){const candidate=staticFile(raw.split('?')[0]+'.gz');if(candidate&&fs.statSync(candidate).mtimeMs>=originalStat.mtimeMs){file=candidate;compressed=true;}}const stat=fs.statSync(file),headers={'Content-Type':contentType,'Content-Length':stat.size,'Vary':'Accept-Encoding',...(compressed?{'Content-Encoding':'gzip'}:{}),'Cache-Control':raw.startsWith('/vendor/')?'public, max-age=3600':'no-cache','X-Content-Type-Options':'nosniff'};res.writeHead(200,headers);if(req.method==='HEAD')res.end();else fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
+  });
+  function notice(session,message){send(session.ws,{type:'notice',message});}
+  function emit(room,message){for(const s of sessions.values())if(s.room===room)send(s.ws,message);}
+  function publicPlayer(p){return structuredClone(p);}
+  function snapshot(room,type='state',id){const time=clock();return{type,...(id?{id}:{}),time,room:room.id,hostId:room.hostId,dayMode:getBeijingDayMode(time,room.dayMode),timeMode:room.dayMode,players:[...room.players.values()].map(publicPlayer),rides:structuredClone(room.rides),fireworks:room.fireworks?{...room.fireworks}:null,arena:structuredClone(room.arena)};}
+  function newRoom(id){const r={id,players:new Map(),hostId:null,dayMode:'auto',rides:{},fireworks:null,lastFireworkSlot:null,arena:{phase:'waiting',queue:[],scores:[0,0],startAt:null,endAt:null}};rooms.set(id,r);return r;}
+  function actionEvent(room,p,event){if(event)emit(room,event);else if(p.action)emit(room,{type:'action',playerId:p.id,action:p.action});}
+  function leave(s){clearTimeout(s.joinTimer);const r=s.room;if(!r)return;const wasArena=r.arena.queue.includes(s.id);r.players.delete(s.id);r.arena.queue=r.arena.queue.filter(id=>id!==s.id);if(wasArena&&r.arena.phase==='running'){r.arena.phase='waiting';for(const p of r.players.values())p.arena=null;emit(r,{type:'notice',message:'试炼成员离开，本轮结束。'});}for(const ride of Object.values(r.rides))for(const[key,id]of Object.entries(ride.seats??{}))if(id===s.id)delete ride.seats[key];if(r.hostId===s.id)r.hostId=r.players.keys().next().value??null;if(!r.players.size)rooms.delete(r.id);else emit(r,snapshot(r));s.room=null;}
+  function join(s,m){
+    if(s.room){notice(s,'已经进入房间。');return;}if(typeof m.room!=='string'||!/^[a-zA-Z0-9_-]{1,32}$/.test(m.room)||typeof m.name!=='string'){notice(s,'房间名请用1–32位字母、数字、下划线或连字符。');return;}
+    const name=m.name.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24);if(!name){notice(s,'请填写昵称。');return;}let room=rooms.get(m.room);if(!room&&rooms.size>=32){notice(s,'房间数量已满。');return;}room??=newRoom(m.room);if(room.players.size>=20){notice(s,'本房间已满20人。');return;}
+    clearTimeout(s.joinTimer);s.id=crypto.randomUUID();s.room=room;s.inputAt=-Infinity;s.lastSeq=-1;const p=createWorldPlayer(s.id,name,clock());const floor=getWorldSurface(p.position,data.environment);if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;send(s.ws,snapshot(room,'welcome',s.id));emit(room,snapshot(room));
+  }
+  function performTravel(s,destination,time){
+    const rideId=typeof destination==='string'&&destination.startsWith('ride:')?destination.slice(5):null;
+    if(typeof destination!=='string'||!(rideId?Object.hasOwn(data.rideDefs,rideId):['entry',...Object.keys(data.layouts)].includes(destination))){notice(s,'目的地不存在。');return;}
+    const p=s.room.players.get(s.id);
+    const marker=data.layouts[destination]?.markers?.find(m=>m.role==='arrival'),target=rideId?data.rideDefs[rideId].boarding?.entrance:destination==='entry'?WORLD_SPAWN:marker?{x:marker.game[0],y:marker.game[1],z:marker.game[2]}:null;
+    if(!isWorldPoint(target)){notice(s,'目的地尚未就绪。');return;}
+    const check=point=>{const floor=getWorldSurface(point,data.environment);if(!floor||Math.abs(floor.height-target.y)>.7)return null;const q={...point,y:floor.height};if(getWaterVolume(q)||data.npcs.some(n=>n.visibleNPC!==false&&worldDistance(q,n.position)<1.2)||resolveWorldStep(q,q,data.environment).blocked)return null;return q;};
+    let landing=rideId?null:check(target);
+    if(!landing){const next=rideId?data.rideDefs[rideId].boarding.path?.[1]:null,angle=next?Math.atan2(target.z-next.z,target.x-next.x):Math.PI/2;for(const radius of[1.8,1.6,2]){for(let i=0;i<16&&!landing;i++){const a=angle+i*Math.PI/8;landing=check({x:target.x+Math.cos(a)*radius,y:target.y,z:target.z+Math.sin(a)*radius});}if(landing)break;}}
+    if(!landing){notice(s,'目的地缺少安全步面。');return;}const safe=forceWorldTravel(p,landing,time);
+    if(p.ride){const r=s.room.rides[p.ride.id];if(r)delete r.seats[p.ride.seatIndex];}if(p.arena){s.room.arena.queue=s.room.arena.queue.filter(id=>id!==p.id);s.room.arena.phase='waiting';for(const q of s.room.players.values())q.arena=null;}
+    const q=structuredClone(p);q.fishing=null;q.ride=null;q.arena=null;q.action=createWorldAction('zone-transit',time,{windup:3,active:2,recovery:.7},{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...safe.position},zoneId:destination});s.room.players.set(s.id,q);actionEvent(s.room,q);notice(s,'传送准备中，五秒后抵达。');
+  }
+  function fishService(s,kind,time){
+    const room=s.room,p=room.players.get(s.id);if(kind==='fish-cast'){
+      if(p.fishing){notice(s,'请先收竿。');return;}let target=null;for(let radius=4;radius<=20&&!target;radius+=2)for(let i=0;i<16;i++){const angle=i*Math.PI/8,x=p.position.x+Math.cos(angle)*radius,z=p.position.z+Math.sin(angle)*radius,w=getWaterFootprint(x,z);if(w?.inside&&w.depth>.5){target={x,y:w.surface,z};break;}}
+      if(!target){notice(s,'附近没有可垂钓水面。');return;}p.action=createWorldAction('fishing-cast',time,{windup:.5,active:.85,recovery:.35},{id:`${p.id}:fish:${time}`,actorId:p.id,origin:{...p.position},target});const delay=3+parseInt(crypto.createHash('sha256').update(p.action.id).digest('hex').slice(0,4),16)%5000/1000;
+      p.fishing={phase:'casting',target,origin:{...p.position},castAt:time,releaseAt:p.action.effectAt,waterAt:p.action.recoverAt,biteAt:p.action.endAt+delay,biteEndAt:p.action.endAt+delay+2.5};actionEvent(room,p);
+    }else if(kind==='fish-reel'){
+      const f=p.fishing;if(!f){notice(s,'请先抛竿。');return;}const success=time>=f.biteAt&&time<=f.biteEndAt;p.action=createWorldAction('fishing-reel',time,{windup:.3,active:.65,recovery:.5},{id:`${p.id}:reel:${time}`,actorId:p.id,origin:{...p.position},target:f.target,success,species:success?'月鳞鱼':null});f.phase='retrieving';actionEvent(room,p);
+    }else{p.action=createWorldAction('fishing-stow',time,{windup:.2,active:.25,recovery:.2},{id:`${p.id}:stow:${time}`,actorId:p.id});p.fishing=null;actionEvent(room,p);}
+  }
+  function boardRide(s,id,time){
+    const room=s.room,p=room.players.get(s.id),def=data.rideDefs[id],boarding=def?.boarding;if(!def||!boarding||!Array.isArray(boarding.path)||boarding.path.length<2){notice(s,'本设施尚缺已验证的实际登乘路径，暂不开放。');return;}
+    const ride=room.rides[id]??={id,phase:'idle',seats:{},startAt:null,departAt:null};if(ride.phase==='running'||ride.phase==='exiting'||p.mode!=='walk'||p.giantUntil>time||p.ride){notice(s,'请等本轮结束并在地面排队。');return;}
+    const allowed=boarding.boardableSeatIndices??def.boardableSeatIndices??def.seats.map(x=>x.index),seat=def.seats.find(x=>allowed.includes(x.index)&&!ride.seats[x.index]);if(!seat){notice(s,'当前站台可登座位已满。');return;}const pose=getRideSeatPose(def,seat.index,0);if(!pose){notice(s,'座位真实姿态数据无效。');return;}
+    const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v,provided=(boarding.paths?.[seat.index]??boarding.path).map(toPoint);if(!provided.every(isWorldPoint)||worldDistance(provided[0],p.position)>5){notice(s,'请先走到设施入口。');return;}
+    const pathPoints=[{...p.position},...provided],walk=worldPathLength(pathPoints),boardAt=time+.3,sitAt=boardAt+Math.max(.35,walk/3),readyAt=sitAt+.8;ride.phase='boarding';ride.seats[seat.index]=p.id;ride.departAt=Math.max(ride.departAt??0,readyAt+1);ride.startAt=ride.departAt;
+    p.ride={id,seatIndex:seat.index,phase:'boarding',path:pathPoints,boardAt,sitAt,readyAt,startAt:ride.startAt};p.action=createWorldAction('ride-board',sitAt-.3,{windup:.3,active:.8,recovery:.15},{id:`${p.id}:board:${time}`,actorId:p.id,origin:{...p.position}});for(const other of room.players.values())if(other.ride?.id===id)other.ride.startAt=ride.startAt;actionEvent(room,p);
+  }
+  function exitRide(room,p,time){const r=p.ride,def=data.rideDefs[r?.id];if(!r||!def)return;const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v,seatPath=def.boarding.paths?.[r.seatIndex],pathPoints=def.boarding.exitPaths?.[r.seatIndex]?.map(toPoint)??(seatPath?[...seatPath].reverse().map(toPoint):def.boarding.exitPath?.map(toPoint))??[...r.path].reverse();r.phase='exiting';r.exitOrigin={...p.position};r.exitPath=pathPoints;r.standStartAt=time+.1;r.standEndAt=time+.8;r.exitAt=time+.95;r.exitEndAt=r.exitAt+worldPathLength(pathPoints)/3+.15;p.action=createWorldAction('ride-leave',time,{windup:.1,active:.7,recovery:.15},{id:`${p.id}:leave:${time}`,actorId:p.id});actionEvent(room,p);}
+  function arenaService(s,kind,time){
+    const room=s.room,a=room.arena,p=room.players.get(s.id);if(kind==='arena-join'){
+      if(a.phase==='running'||p.ride||p.mode!=='walk'){notice(s,'请等待下一轮地面试炼。');return;}if(!a.queue.includes(p.id))a.queue.push(p.id);notice(s,`三对三排队：${a.queue.length}/6。`);
+      if(a.queue.length===6){a.phase='running';a.startAt=time+3;a.endAt=a.startAt+90;a.scores=[0,0];for(let i=0;i<6;i++){const q=room.players.get(a.queue[i]),target={x:-285+(i<3?-13:13),y:10,z:-675+((i%3)-1)*7},floor=getWorldSurface(target,data.environment);Object.assign(q,forceWorldTravel(q,{...target,y:floor?.height??10},time));q.arena={team:i<3?0:1,hp:100,respawnAt:null};}}
+    }else{a.queue=a.queue.filter(id=>id!==p.id);p.arena=null;Object.assign(p,forceWorldTravel(p,D.transportNodes.academy,time));if(a.phase==='running'){a.phase='waiting';for(const q of room.players.values())q.arena=null;notice(s,'人数变化，本轮试炼结束。');}}
+  }
+  function interact(s,m,time){
+    const npc=data.npcs.find(n=>n.id===m.npcId),p=s.room.players.get(s.id),result=interactWorldNPC(p,npc,m.choice,time,{environment:data.environment});if(result.error){notice(s,result.error);return;}s.room.players.set(s.id,result.player);
+    if(result.dialogue)send(s.ws,{type:'dialogue',npcId:npc.id,name:npc.name,role:npc.role,line:result.dialogue.text,choices:result.dialogue.choices});if(result.notice)notice(s,result.notice);if(result.event)actionEvent(s.room,result.player,result.event);
+    if(result.service){const kind=result.service.kind;if(kind.startsWith('fish-'))fishService(s,kind,time);else if(kind==='ride-board')boardRide(s,result.service.rideId,time);else if(kind==='ride-leave'){const p=s.room.players.get(s.id);if(p.ride&&s.room.rides[p.ride.id]?.phase!=='running')exitRide(s.room,p,time);else notice(s,'设施运行中，请等待回站。');}else if(kind.startsWith('arena-'))arenaService(s,kind,time);}
+  }
+  function handle(s,m,time){
+    if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.type!=='string')return;if(m.type==='join'){join(s,m);return;}if(!s.room){notice(s,'请先加入房间。');return;}const room=s.room,p=room.players.get(s.id);
+    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;s.lastSeq=v.seq;s.input=v;s.inputAt=time;return;}
+    if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null});return;}
+    if(m.type==='cancel'||m.type==='action'&&m.kind==='cancel'){if(p.action?.kind==='zone-transit'&&time<p.action.recoverAt){p.action=null;notice(s,'传送已取消。');emit(room,{type:'action-cancelled',playerId:p.id});}return;}
+    if(m.type==='action'){
+      if(p.arena?.respawnAt&&p.arena.respawnAt>time){notice(s,'请等待复位。');return;}
+      const teaching=data.npcs.some(n=>n.role==='lesson'&&worldDistance(p.position,n.position)<=n.interactionRadius),trial=p.quest.active?.regionId==='anime'&&data.npcs.some(n=>n.id==='anime-core'&&worldDistance(p.position,n.position)<=n.interactionRadius);
+      if(m.kind==='cast'&&getBeijingDayMode(time,room.dayMode)!=='night'&&!teaching&&!trial&&!p.arena){notice(s,'白天仅在元素教学点或当前试炼中开放施法。');return;}if(m.kind==='giant'&&getBeijingDayMode(time,room.dayMode)!=='night'){notice(s,'巨化在夜晚开放。');return;}
+      const result=startWorldAction(p,m,time,data.environment);if(result.error)notice(s,result.error);else{room.players.set(s.id,result.player);actionEvent(room,result.player,result.event);}return;}
+    if(m.type==='interact'){interact(s,m,time);return;}if(m.type==='travel'){performTravel(s,m.destination,time);return;}
+    if(m.type==='host'){if(room.hostId!==p.id){notice(s,'只有主持人可调整演出。');return;}if(['day','night','auto'].includes(m.action))room.dayMode=m.action;else if(m.action==='fireworks')room.fireworks={id:'host:'+crypto.randomUUID(),startAt:time+3,seed:crypto.randomBytes(4).readUInt32LE(),position:{x:0,y:4,z:-190},span:240,duration:65};else{notice(s,'未知主持指令。');return;}emit(room,snapshot(room));return;}
+    notice(s,'未知消息。');
+  }
+  server.on('upgrade',(req,socket,head)=>{if(req.url!=='/ws'){socket.destroy();return;}wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));});
+  wss.on('connection',ws=>{
+    if(sessions.size>=640){ws.close(1013,'Server full');return;}const s={ws,room:null,id:null,tokens:80,tokenAt:clock(),lastSeq:-1};sessions.set(ws,s);s.joinTimer=setTimeout(()=>{if(!s.room)ws.close(1008,'Join required');},10000);s.joinTimer.unref();
+    ws.on('message',(raw,binary)=>{const time=clock();s.tokens=Math.min(80,s.tokens+Math.max(0,time-s.tokenAt)*50);s.tokenAt=time;if(binary||raw.length>8192||s.tokens<1){ws.close(1008,'Message limit');return;}s.tokens--;let m;try{m=JSON.parse(raw.toString());}catch{notice(s,'消息格式错误。');return;}try{handle(s,m,time);}catch(error){notice(s,'请求未能执行。');console.error('World v1 request failed:',error.message);}});
+    ws.on('close',()=>{leave(s);sessions.delete(ws);});ws.on('error',()=>{});
+  });
+  function updateCombat(room,p,time){
+    const a=p.action;if(!a?.element||time<a.effectAt||time>=a.recoverAt||time-(a.lastTraceAt??-Infinity)<.09)return;a.lastTraceAt=time;a.hitIds??=[];const origin={x:p.position.x,y:p.position.y+1.3,z:p.position.z},d=normalizeWorldDirection(a.direction??worldLookDirection(p.yaw,p.pitch));if(!d)return;
+    const obstruction=traceWorldRay(origin,d,22,data.environment);let nearest=null;
+    for(const target of room.players.values()){if(target.id===p.id||!p.arena||!target.arena||p.arena.team===target.arena.team||target.arena.respawnAt||a.hitIds.includes(target.id)||time<room.arena.startAt)continue;const c={x:target.position.x,y:target.position.y+.9,z:target.position.z},v={x:c.x-origin.x,y:c.y-origin.y,z:c.z-origin.z},t=v.x*d.x+v.y*d.y+v.z*d.z;if(t<0||t>22||Math.hypot(v.x-d.x*t,v.y-d.y*t,v.z-d.z*t)>.85)continue;if(!nearest||t<nearest.distance)nearest={target,distance:t};}
+    if(!nearest||obstruction&&obstruction.distance<nearest.distance){if(obstruction&&(!a.lastWorldHit||worldDistance(a.lastWorldHit,obstruction.position)>1||time-(a.lastWorldHitAt??0)>.4)){a.lastWorldHit=obstruction.position;a.lastWorldHitAt=time;emit(room,{type:'impact',id:`${a.id}:world:${time}`,actionId:a.id,actorId:p.id,element:a.element,position:obstruction.position,startAt:time,normal:obstruction.normal});}return;}const impact={x:origin.x+d.x*nearest.distance,y:origin.y+d.y*nearest.distance,z:origin.z+d.z*nearest.distance};
+    const target=nearest.target;a.hitIds.push(target.id);target.arena.hp-=({fire:22,water:14,lightning:18,ice:12,shadow:18})[a.element];emit(room,{type:'impact',id:`${a.id}:hit:${target.id}`,actionId:a.id,actorId:p.id,targetId:target.id,element:a.element,position:impact,startAt:time,normal:{x:-d.x,y:-d.y,z:-d.z}});
+    if(target.arena.hp<=0){room.arena.scores[p.arena.team]++;target.arena.hp=0;target.arena.respawnAt=time+3;target.action=null;}
+  }
+  function tick(){
+    const time=clock();for(const room of rooms.values()){
+      const slot=room.dayMode==='day'?null:getNightFireworkSlot(time);if(slot&&slot.id!==room.lastFireworkSlot&&(!room.fireworks||time>room.fireworks.startAt+room.fireworks.duration)){room.fireworks=slot;room.lastFireworkSlot=slot.id;}if(room.fireworks&&time>room.fireworks.startAt+room.fireworks.duration+8)room.fireworks=null;
+      for(const s of sessions.values()){if(s.room!==room)continue;let p=room.players.get(s.id),input=time-s.inputAt<=WORLD_LIMITS.inputTimeout?s.input:zero(p);if(p.arena?.respawnAt&&time<p.arena.respawnAt)input=zero(p);
+        p=applyWorldTransit(p,time);const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success)p.quest.fish++;p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
+        p=advanceWorldPlayer(p,input,.05,time,data.environment);p=advanceWorldQuest(p,time,data.npcs);
+        if(p.fishing?.phase==='casting'&&time>=p.fishing.waterAt)p.fishing.phase='waiting';if(p.fishing?.phase==='waiting'&&time>=p.fishing.biteAt)p.fishing.phase='bite';if(p.fishing?.phase==='bite'&&time>p.fishing.biteEndAt)p.fishing.phase='missed';
+        if(p.arena?.respawnAt&&time>=p.arena.respawnAt){const team=p.arena.team,target={x:-285+(team===0?-13:13),y:10,z:-675};target.y=getWorldSurface(target,data.environment)?.height??target.y;const q=forceWorldTravel(p,target,time);p={...q,arena:{team,hp:100,respawnAt:null}};}
+        if(p.arena){const center={x:-285,z:-675};if(Math.abs(p.position.x-center.x)>25||Math.abs(p.position.z-center.z)>18)p.position={x:Math.max(-310,Math.min(-260,p.position.x)),y:p.position.y,z:Math.max(-693,Math.min(-657,p.position.z))};}
+        room.players.set(s.id,p);
+      }
+      for(const p of room.players.values())updateCombat(room,p,time);
+      for(const[id,r]of Object.entries(room.rides)){if(r.phase==='boarding'&&time>=r.departAt){r.phase='running';r.startAt=r.departAt;}if(r.phase==='running'&&time>=r.startAt+data.rideDefs[id].duration){r.phase='exiting';for(const p of room.players.values())if(p.ride?.id===id)exitRide(room,p,time);}if(r.phase==='exiting'&&![...room.players.values()].some(p=>p.ride?.id===id)){r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;}}
+      if(room.arena.phase==='running'&&time>=room.arena.endAt){room.arena.phase='finished';for(const p of room.players.values())p.arena=null;emit(room,{type:'notice',message:'试炼结束：'+room.arena.scores.join(' : ')});room.arena.queue=[];}
+      emit(room,snapshot(room));
+    }
+  }
+  const interval=setInterval(tick,50);interval.unref();
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve();});}).catch(error=>{clearInterval(interval);wss.close();throw error;});
+  let closed=false;async function close(){if(closed)return;closed=true;clearInterval(interval);for(const ws of sessions.keys())ws.terminate();await new Promise(resolve=>wss.close(()=>resolve()));await new Promise(resolve=>server.close(()=>resolve()));}
+  return{server,wss,port:server.address().port,address:server.address(),close,rooms,tick};
+}
+if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){const app=await createWorldV1Server({port:Number(process.env.WORLD_V1_PORT??8790),host:process.env.WORLD_V1_HOST??'0.0.0.0'});console.log(`World 1.0 development server: http://127.0.0.1:${app.port}`);for(const signal of['SIGINT','SIGTERM'])process.on(signal,async()=>{await app.close();process.exit(0);});}

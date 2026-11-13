@@ -1,0 +1,48 @@
+{
+  "auditedAt": "2026-11-13T10:20:54.035275+00:00",
+  "passed": true,
+  "mode": "read-only semantic reader extraction; LayerA only; no LayerB/model/clean",
+  "command": "Watermarks-Text.cmd inspect --json output/world-v1-reader-body.txt",
+  "readerCharacters": 3789,
+  "suspiciousTotal": 0,
+  "sourceFilesUnchanged": true,
+  "sources": [
+    {
+      "source": "public/world-v1.html",
+      "sourceSHA256": "abfb42bcf0dd4a4f92baa84fb6c4f00c4c3f7aae4a2d4d09ca68b94955df12f4",
+      "selection": "HTML visible text only; excludes script/style/attributes",
+      "characters": 374
+    },
+    {
+      "source": "assets/production/world-v1/README.md",
+      "sourceSHA256": "333aaa7442a090f2cf59885fa4022128183bf373610fdd74c418d9c6f4705d5b",
+      "selection": "Markdown reader prose; fenced and inline code excluded",
+      "characters": 916
+    },
+    {
+      "source": "assets/production/world-v1/regions/README.md",
+      "sourceSHA256": "dee695a9be1ef399936614d59b6f8b4bfbfc52f83ec38ccbc2cc68bc18f0bfc5",
+      "selection": "Markdown reader prose; fenced and inline code excluded",
+      "characters": 1544
+    },
+    {
+      "source": "assets/production/world-v1/vfx/README.md",
+      "sourceSHA256": "95a2dd83b0c03b27190a2812b89a0324ba91635563c97c8b40592ab9aed927b4",
+      "selection": "Markdown reader prose; fenced and inline code excluded",
+      "characters": 806
+    }
+  ],
+  "inspection": {
+    "length": 3789,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  },
+  "finalRootDocsPending": true
+}

@@ -1,0 +1,78 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {WORLD_SPAWN,createWorldPlayer,validateWorldInput,startWorldAction,advanceWorldPlayer,getWorldActionState,getWorldSurface,getRideSeatPose,worldPathLength,getBeijingDayMode,getNightFireworkSlot,traceWorldRay,getWorldCollidersInBounds} from '../src/world-v1/game-rules.js';
+import {WORLD_REGION_TASKS,createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from '../src/world-v1/npcs.js';
+const epoch=1.79e9,input=(seq=1,values={})=>({seq,forward:0,strafe:0,lift:0,yaw:0,pitch:0,sprint:false,...values});
+test('input accepts only bounded finite controls and safe monotonic sequence values',()=>{
+  for(const changes of [{yaw:NaN},{pitch:Infinity},{forward:2},{lift:'1'},{sprint:1},{seq:-1},{seq:2**54}])assert.equal(validateWorldInput(input(1,changes)),null);
+  assert.ok(Math.abs(validateWorldInput(input(1,{yaw:Math.PI*4})).yaw)<1e-12);
+});
+test('epoch clock preserves action phases, moving aim and horizontal movement during all five casts',()=>{
+  for(const element of ['fire','water','lightning','ice','shadow']){
+    let p=createWorldPlayer('a','A',epoch),result=startWorldAction(p,{kind:'cast',element,direction:{x:0,y:0,z:-1}},epoch);assert.ok(!result.error);p=result.player;const a=p.action;
+    for(const [time,phase]of[[epoch+.017,'windup'],[a.effectAt+.123,'active'],[a.recoverAt+.057,'recovery']]){const old=p.position.x;p=advanceWorldPlayer(p,input(1,{strafe:1,yaw:.4,pitch:.2}),.05,time);assert.equal(getWorldActionState(p.action,time).phase,phase);assert.ok(p.position.x>old);assert.ok(Math.abs(p.action.direction.y-Math.sin(.2))<1e-8);assert.ok(time-a.startAt<4);}
+    const old=structuredClone(p);assert.deepEqual(advanceWorldPlayer(p,input(2,{forward:1}),.05,p.updatedAt),old);assert.deepEqual(advanceWorldPlayer(p,input(2,{forward:1}),4,p.updatedAt+4),old);
+  }
+});
+test('jump has anticipation, a sampled arc, landing and recovery without locking sideways control',()=>{
+  let p=startWorldAction(createWorldPlayer('j','J',epoch),{kind:'jump'},epoch).player;
+  p=advanceWorldPlayer(p,input(1,{strafe:1}),.05,epoch+.1);assert.equal(p.position.y,4);p=advanceWorldPlayer(p,input(2,{strafe:1}),.05,epoch+.32);assert.ok(p.position.y>4.8);assert.ok(p.position.x>.4);
+  for(let i=1;i<=25;i++)p=advanceWorldPlayer(p,input(2+i),.05,epoch+.32+i*.05);assert.equal(p.position.y,4);assert.equal(p.action,null);assert.equal(p.grounded,true);
+});
+test('region AABBs stop swept movement and a real authored deck supports feet',()=>{
+  const env={colliders:[{id:'thin-wall',minX:-1,maxX:1,minZ:-81.1,maxZ:-81,minY:3,maxY:10}],walkSurfaces:[]};let p=createWorldPlayer('c','C',epoch);for(let i=1;i<=20;i++)p=advanceWorldPlayer(p,input(i,{forward:1}),.05,epoch+i*.05,env);assert.ok(p.position.z>-80.66);assert.equal(p.blocked,'thin-wall');
+  const surface={id:'deck',gameVertices:[[-2,4.4,-78],[2,4.4,-78],[2,4.4,-85],[-2,4.4,-85]]};p=createWorldPlayer('d','D',epoch);p=advanceWorldPlayer(p,input(),.05,epoch+.05,{walkSurfaces:[surface]});assert.ok(Math.abs(p.position.y-4.4)<1e-8);assert.equal(getWorldSurface(p.position,{walkSurfaces:[surface]}).id,'deck');
+});
+test('takeoff/landing use real phase contact, descent starts immediately and steering remains live',()=>{
+  let p=createWorldPlayer('b','B',epoch);p=startWorldAction(p,{kind:'broom'},epoch).player;
+  for(let i=1;i<=45;i++)p=advanceWorldPlayer(p,input(i),.05,epoch+i*.05);assert.equal(p.mode,'fly');assert.ok(p.position.y>5.5);
+  const time=epoch+2.3;p=startWorldAction(p,{kind:'broom'},time).player;assert.equal(p.action.kind,'broom-land');const y=p.position.y;p=advanceWorldPlayer(p,input(46,{strafe:.2}),.05,time+.05);assert.ok(p.position.y<y);assert.ok(p.position.x>0);assert.equal(p.mode,'fly');assert.ok(p.action.effectAt>time+.05);
+  let contact=null;for(let i=2;i<=40;i++){p=advanceWorldPlayer(p,input(46+i),.05,time+i*.05);if(p.action?.groundContact&&!contact)contact={time:time+i*.05,effectAt:p.action.effectAt};}assert.ok(contact);assert.ok(Math.abs(contact.time-contact.effectAt)<.001);assert.equal(p.mode,'walk');assert.equal(p.position.y,4);
+});
+test('giant checks actual 3x avatar height and flight is blocked inside dry ocean city',()=>{
+  const p=createWorldPlayer('g','G',epoch);assert.ok(startWorldAction(p,{kind:'giant'},epoch,{colliders:[{id:'ceiling',minX:-2,maxX:2,minZ:-82,maxZ:-78,minY:8,maxY:9}]}).error);
+  const city=createWorldPlayer('o','O',epoch,{x:350,y:-38,z:-90});assert.ok(startWorldAction(city,{kind:'broom'},epoch).error);
+});
+test('continuous flight uses lift and water supports actual diving',()=>{
+  let p=createWorldPlayer('f','F',epoch,{x:100,y:110,z:-820});p.mode='fly';for(let i=1;i<=10;i++)p=advanceWorldPlayer(p,input(i,{forward:1,lift:1}),.05,epoch+i*.05);assert.ok(p.position.z<-826);assert.ok(p.position.y>113);
+  p=createWorldPlayer('w','W',epoch,{x:50,y:-2,z:-345});p.mode='dive';p=advanceWorldPlayer(p,input(1,{lift:-1}),.05,epoch+.05);assert.equal(p.mode,'dive');assert.ok(p.position.y<-2);
+});
+test('ride samples interpolate the real foot/eye and shortest quaternion with native looping',()=>{
+  const sample=(time,x,rotation=[0,0,0,1])=>({time,foot:[x,4,0],eye:[x,5.6,0],rotation,forward:[0,0,-1],up:[0,1,0]});const ride={duration:2,seats:[{index:0,samples:[sample(0,0),sample(1,10),sample(2,0,[0,0,0,-1])]}]};
+  assert.equal(getRideSeatPose(ride,0,.5).position.x,5);assert.equal(getRideSeatPose(ride,0,2.5).position.x,5);assert.equal(getRideSeatPose(ride,0,.5).eye.y,5.6);assert.equal(getRideSeatPose({},0,1),null);
+  assert.equal(worldPathLength([{x:0,y:0,z:0},{x:3,y:0,z:4}]),5);
+});
+test('Beijing day/night and deterministic hourly nighttime fireworks use seconds',()=>{
+  const t=Date.parse('2026-11-13T12:00:07Z')/1000;assert.equal(getBeijingDayMode(t),'night');assert.equal(getBeijingDayMode(t,'day'),'day');assert.deepEqual(getNightFireworkSlot(t),getNightFireworkSlot(t+.5));assert.equal(getNightFireworkSlot(t+100),null);assert.equal(getNightFireworkSlot(Date.parse('2026-11-13T04:00:07Z')/1000),null);
+});
+test('NPCs derive exact authored markers, enforce proximity and settle an actual timed sequence',()=>{
+  const layouts={};for(const id of ['sky','forest','underground','ocean','academy','ancient','anime'])layouts[id]=JSON.parse(fs.readFileSync(new URL(`../assets/production/world-v1/regions/${id}/layout.json`,import.meta.url)));
+  const npcs=createWorldNPCs({layouts}),host=npcs.find(n=>n.id==='forest-host'),core=npcs.find(n=>n.id==='forest-core');let p=createWorldPlayer('q','Q',epoch,host.position);p=interactWorldNPC(p,host,'start',epoch).player;assert.equal(p.quest.active.stage,0);assert.ok(interactWorldNPC(p,core,'step:root',epoch+1).error);p.position={...core.position};p=interactWorldNPC(p,core,'step:root',epoch+1).player;p=advanceWorldQuest(p,epoch+1.3,npcs);assert.equal(p.quest.active.stage,1);p=advanceWorldQuest(p,epoch+1.4,npcs);assert.equal(p.quest.active.stage,1);
+  assert.equal(npcs.filter(n=>n.role==='wind-ring').length,6);assert.equal(npcs.filter(n=>n.role==='lesson').length,3);
+});
+test('travel applies only after its visible preparation and transition, and clears flight/fishing',()=>{
+  let p=createWorldPlayer('t','T',epoch,{x:100,y:110,z:-820});p.mode='fly';p.fishing={phase:'waiting'};p.action={kind:'zone-transit',startAt:epoch,effectAt:epoch+3,recoverAt:epoch+5,endAt:epoch+5.7,target:{...WORLD_SPAWN}};
+  assert.equal(applyWorldTransit(p,epoch+4.9).position.y,110);p=applyWorldTransit(p,epoch+5);assert.deepEqual(p.position,WORLD_SPAWN);assert.equal(p.mode,'walk');assert.equal(p.ride,null);assert.equal(p.fishing,null);assert.equal(p.action.applied,true);
+});
+test('seven authored-marker mission rule cycles complete only in order and return to their host',()=>{
+  const layouts={};for(const id of Object.keys(WORLD_REGION_TASKS))layouts[id]=JSON.parse(fs.readFileSync(new URL(`../assets/production/world-v1/regions/${id}/layout.json`,import.meta.url)));const npcs=createWorldNPCs({layouts});
+  for(const[regionId,task]of Object.entries(WORLD_REGION_TASKS)){
+    const host=npcs.find(n=>n.id===regionId+'-host');let time=epoch,p=createWorldPlayer(regionId,regionId,time,host.position);p=interactWorldNPC(p,host,'start',time).player;
+    while(p.quest.active.stage<p.quest.active.total){const stage=p.quest.active.stage;time+=5;p.action=null;
+      if(task.type==='rings'){const n=npcs.find(n=>n.role==='wind-ring'&&n.sequence===stage);p.position={...n.position};p.mode='fly';p=advanceWorldQuest(p,time,npcs);}
+      else if(task.type==='elements'){const element=task.sequence[stage],n=regionId==='academy'?npcs.find(n=>n.role==='lesson'&&n.element===element):npcs.find(n=>n.id==='anime-core');p.position={...n.position};p=startWorldAction(p,{kind:'cast',element},time).player;p=advanceWorldQuest(p,p.action.effectAt+.01,npcs);}
+      else{const n=task.type==='sequence'?npcs.find(n=>n.id===regionId+'-core'):npcs.find(n=>n.markerId===task.sequence[stage]);p.position={...n.position};const choice=task.type==='sequence'?'step:'+task.sequence[stage]:'deliver';p=interactWorldNPC(p,n,choice,time).player;assert.ok(p.action);p=advanceWorldQuest(p,p.action.effectAt+.01,npcs);}
+      assert.equal(p.quest.active.stage,stage+1,regionId);
+    }
+    p.action=null;p.position={...host.position};p=interactWorldNPC(p,host,'finish',time+5).player;assert.ok(p.quest.completed.includes(regionId));assert.equal(p.quest.active,null);
+  }
+});
+test('directed skills hit actual solid rays and downward ground before their full range',()=>{
+  const origin={x:0,y:5.3,z:-80},env={colliders:[{id:'wall',minX:-2,maxX:2,minY:4,maxY:8,minZ:-85,maxZ:-84}]};const hit=traceWorldRay(origin,{x:0,y:0,z:-1},22,env);assert.equal(hit.id,'wall');assert.equal(hit.distance,4);assert.ok(traceWorldRay(origin,{x:0,y:-1,z:0},22,{}).distance<2);
+});
+test('immutable spatial index retains cross-cell vertical solids and ray hits while discarding distant boxes',()=>{
+  const colliders=Array.from({length:100},(_,i)=>({id:'far'+i,minX:200+i,maxX:201+i,minY:0,maxY:2,minZ:200,maxZ:201}));colliders.push({id:'cross-cell',gameBounds:{minX:15.8,maxX:16.2,minY:15.8,maxY:16.2,minZ:-.2,maxZ:.2}});
+  const bounds={minX:15.9,maxX:16.3,minY:16,maxY:17.8,minZ:-.35,maxZ:.35};assert.deepEqual(getWorldCollidersInBounds(colliders,bounds).map(x=>x.id),['cross-cell']);assert.deepEqual(getWorldCollidersInBounds(colliders,bounds).map(x=>x.id),['cross-cell']);assert.equal(getWorldCollidersInBounds(colliders,{...bounds,maxX:Infinity}).length,0);
+  assert.equal(traceWorldRay({x:12,y:16,z:0},{x:1,y:0,z:0},8,{colliders}).id,'cross-cell');
+});

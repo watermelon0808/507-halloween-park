@@ -1,0 +1,2573 @@
+{
+  "schemaVersion": 1,
+  "version": "1.0-dev",
+  "status": "authored-draft; integrated visual and gameplay review pending",
+  "coordinateContract": "All GLBs already in world game coordinates X,H,-N. Never translate region origins twice.",
+  "regions": [
+    {
+      "id": "common",
+      "name": "暮光大街与月蚀湖",
+      "nativeOrigin": [
+        0,
+        0,
+        0
+      ],
+      "gameOrigin": [
+        0,
+        0,
+        0
+      ],
+      "units": "metres",
+      "nativeToGame": "(X,N,H)->(X,H,-N); already applied by glTF export",
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "native": [
+            0,
+            90,
+            4
+          ],
+          "game": [
+            0,
+            4,
+            -90
+          ],
+          "clearRadius": 10
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "native": [
+            0,
+            86,
+            4
+          ],
+          "game": [
+            0,
+            4,
+            -86
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "native": [
+            0,
+            102,
+            4
+          ],
+          "game": [
+            0,
+            4,
+            -102
+          ],
+          "clearRadius": 6
+        },
+        {
+          "id": "light-Carnival promenade lantern",
+          "role": "light_socket",
+          "native": [
+            11,
+            200,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -200
+          ],
+          "clearRadius": 0
+        },
+        {
+          "id": "market-0",
+          "role": "merchant",
+          "native": [
+            -31.40399169921875,
+            67.05979919433594,
+            4
+          ],
+          "game": [
+            -31.40399169921875,
+            4,
+            -67.05979919433594
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "market-1",
+          "role": "merchant",
+          "native": [
+            33.40399169921875,
+            77.05979919433594,
+            4
+          ],
+          "game": [
+            33.40399169921875,
+            4,
+            -77.05979919433594
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "market-2",
+          "role": "merchant",
+          "native": [
+            -33.52204513549805,
+            112.03831481933594,
+            4
+          ],
+          "game": [
+            -33.52204513549805,
+            4,
+            -112.03831481933594
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "market-3",
+          "role": "merchant",
+          "native": [
+            34.640865325927734,
+            125.02157592773438,
+            4
+          ],
+          "game": [
+            34.640865325927734,
+            4,
+            -125.02157592773438
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "market-4",
+          "role": "merchant",
+          "native": [
+            -29.70050048828125,
+            177.01498413085938,
+            4
+          ],
+          "game": [
+            -29.70050048828125,
+            4,
+            -177.01498413085938
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "market-5",
+          "role": "merchant",
+          "native": [
+            39.40399169921875,
+            187.05979919433594,
+            4
+          ],
+          "game": [
+            39.40399169921875,
+            4,
+            -187.05979919433594
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "carousel ticket",
+          "role": "ticket",
+          "native": [
+            -56.5,
+            147,
+            4
+          ],
+          "game": [
+            -56.5,
+            4,
+            -147
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "carousel safe exit",
+          "role": "exit",
+          "native": [
+            -43.5,
+            148,
+            4
+          ],
+          "game": [
+            -43.5,
+            4,
+            -148
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "ferris ticket",
+          "role": "ticket",
+          "native": [
+            93.5,
+            197,
+            4
+          ],
+          "game": [
+            93.5,
+            4,
+            -197
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "ferris safe exit",
+          "role": "exit",
+          "native": [
+            106.5,
+            198,
+            4
+          ],
+          "game": [
+            106.5,
+            4,
+            -198
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "pirate ticket",
+          "role": "ticket",
+          "native": [
+            263.5,
+            202,
+            4
+          ],
+          "game": [
+            263.5,
+            4,
+            -202
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "pirate safe exit",
+          "role": "exit",
+          "native": [
+            276.5,
+            203,
+            4
+          ],
+          "game": [
+            276.5,
+            4,
+            -203
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "coaster ticket",
+          "role": "ticket",
+          "native": [
+            -206.5,
+            227,
+            5
+          ],
+          "game": [
+            -206.5,
+            5,
+            -227
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "coaster safe exit",
+          "role": "exit",
+          "native": [
+            -193.5,
+            228,
+            5
+          ],
+          "game": [
+            -193.5,
+            5,
+            -228
+          ],
+          "clearRadius": 3
+        }
+      ],
+      "lightMarkers": [
+        {
+          "id": "E2 gate lantern light_socket",
+          "position": {
+            "x": -6.199999809265137,
+            "y": 8.549999237060547,
+            "z": 1.2599999904632568
+          },
+          "native": [
+            -6.199999809265137,
+            -1.2599999904632568,
+            8.549999237060547
+          ],
+          "game": [
+            -6.199999809265137,
+            8.549999237060547,
+            1.2599999904632568
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 gate lantern light_socket.001",
+          "position": {
+            "x": 6.199999809265137,
+            "y": 8.549999237060547,
+            "z": 1.2599999904632568
+          },
+          "native": [
+            6.199999809265137,
+            -1.2599999904632568,
+            8.549999237060547
+          ],
+          "game": [
+            6.199999809265137,
+            8.549999237060547,
+            1.2599999904632568
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2_ticket_house_west front opening interior light_socket",
+          "position": {
+            "x": -9.300000190734863,
+            "y": 6.650000095367432,
+            "z": 0.1499999761581421
+          },
+          "native": [
+            -9.300000190734863,
+            -0.1499999761581421,
+            6.650000095367432
+          ],
+          "game": [
+            -9.300000190734863,
+            6.650000095367432,
+            0.1499999761581421
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 E2_ticket_house_west wall lantern light_socket",
+          "position": {
+            "x": -12.199999809265137,
+            "y": 6.599999904632568,
+            "z": 1.6299999952316284
+          },
+          "native": [
+            -12.199999809265137,
+            -1.6299999952316284,
+            6.599999904632568
+          ],
+          "game": [
+            -12.199999809265137,
+            6.599999904632568,
+            1.6299999952316284
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2_ticket_house_east front opening interior light_socket",
+          "position": {
+            "x": 10.699999809265137,
+            "y": 6.650000095367432,
+            "z": 0.1499999761581421
+          },
+          "native": [
+            10.699999809265137,
+            -0.1499999761581421,
+            6.650000095367432
+          ],
+          "game": [
+            10.699999809265137,
+            6.650000095367432,
+            0.1499999761581421
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 E2_ticket_house_east wall lantern light_socket",
+          "position": {
+            "x": 7.800000190734863,
+            "y": 6.599999904632568,
+            "z": 1.6299999952316284
+          },
+          "native": [
+            7.800000190734863,
+            -1.6299999952316284,
+            6.599999904632568
+          ],
+          "game": [
+            7.800000190734863,
+            6.599999904632568,
+            1.6299999952316284
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 E2_shop_APOTHECARY wall lantern light_socket",
+          "position": {
+            "x": -17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -42.400001525878906
+          },
+          "native": [
+            -17.3700008392334,
+            42.400001525878906,
+            6.599999904632568
+          ],
+          "game": [
+            -17.3700008392334,
+            6.599999904632568,
+            -42.400001525878906
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 E2_shop_CLOCKWORK wall lantern light_socket",
+          "position": {
+            "x": -17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -87.12000274658203
+          },
+          "native": [
+            -17.3700008392334,
+            87.12000274658203,
+            6.599999904632568
+          ],
+          "game": [
+            -17.3700008392334,
+            6.599999904632568,
+            -87.12000274658203
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 E2_shop_LANTERNS wall lantern light_socket",
+          "position": {
+            "x": -17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -132.44000244140625
+          },
+          "native": [
+            -17.3700008392334,
+            132.44000244140625,
+            6.599999904632568
+          ],
+          "game": [
+            -17.3700008392334,
+            6.599999904632568,
+            -132.44000244140625
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 E2_shop_CURIOS wall lantern light_socket",
+          "position": {
+            "x": 17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -57.91999816894531
+          },
+          "native": [
+            17.3700008392334,
+            57.91999816894531,
+            6.599999904632568
+          ],
+          "game": [
+            17.3700008392334,
+            6.599999904632568,
+            -57.91999816894531
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 E2_shop_BOOKS wall lantern light_socket",
+          "position": {
+            "x": 17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -112.80000305175781
+          },
+          "native": [
+            17.3700008392334,
+            112.80000305175781,
+            6.599999904632568
+          ],
+          "game": [
+            17.3700008392334,
+            6.599999904632568,
+            -112.80000305175781
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "E2 E2_shop_TAILOR wall lantern light_socket",
+          "position": {
+            "x": 17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -152.32000732421875
+          },
+          "native": [
+            17.3700008392334,
+            152.32000732421875,
+            6.599999904632568
+          ],
+          "game": [
+            17.3700008392334,
+            6.599999904632568,
+            -152.32000732421875
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            10,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -10
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            29,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -29
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            48,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -48
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            67,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -67
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            86,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -86
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            105,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -105
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            124,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -124
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            143,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -143
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            162,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -162
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            181,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -181
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            -11,
+            200,
+            6.599999904632568
+          ],
+          "game": [
+            -11,
+            6.599999904632568,
+            -200
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            10,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -10
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            29,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -29
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            48,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -48
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            67,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -67
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            86,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -86
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            105,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -105
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            124,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -124
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            143,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -143
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            162,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -162
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            181,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -181
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Carnival promenade lantern",
+          "native": [
+            11,
+            200,
+            6.599999904632568
+          ],
+          "game": [
+            11,
+            6.599999904632568,
+            -200
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        }
+      ],
+      "authoredPaths": [],
+      "sharedTerrainSha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe",
+      "sharedSurfaceRulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7",
+      "layoutSource": "assets/production/world-v1/regions/common/layout.json",
+      "asset": "/assets/world-v1/regions/common.glb"
+    },
+    {
+      "id": "sky",
+      "name": "坠月天域",
+      "nativeOrigin": [
+        100,
+        820,
+        100
+      ],
+      "gameOrigin": [
+        0,
+        0,
+        0
+      ],
+      "units": "metres",
+      "nativeToGame": "(X,N,H)->(X,H,-N); already applied by glTF export",
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "native": [
+            100,
+            820,
+            100
+          ],
+          "game": [
+            100,
+            100,
+            -820
+          ],
+          "clearRadius": 10
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "native": [
+            100,
+            816,
+            100
+          ],
+          "game": [
+            100,
+            100,
+            -816
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "native": [
+            100,
+            832,
+            100
+          ],
+          "game": [
+            100,
+            100,
+            -832
+          ],
+          "clearRadius": 6
+        },
+        {
+          "id": "airship-mooring",
+          "role": "transport-reservation",
+          "native": [
+            22,
+            770,
+            100
+          ],
+          "game": [
+            22,
+            100,
+            -770
+          ],
+          "clearRadius": 5
+        },
+        {
+          "id": "wind-ring-0",
+          "role": "wind-ring",
+          "native": [
+            60,
+            808,
+            108
+          ],
+          "game": [
+            60,
+            108,
+            -808
+          ],
+          "clearRadius": 3.2,
+          "normalNative": [
+            0.9731846451759338,
+            -0.23002547025680542,
+            0
+          ],
+          "sequence": 0
+        },
+        {
+          "id": "wind-ring-1",
+          "role": "wind-ring",
+          "native": [
+            115,
+            795,
+            113
+          ],
+          "game": [
+            115,
+            113,
+            -795
+          ],
+          "clearRadius": 3.2,
+          "normalNative": [
+            0.9578263163566589,
+            0.2873479127883911,
+            0
+          ],
+          "sequence": 1
+        },
+        {
+          "id": "wind-ring-2",
+          "role": "wind-ring",
+          "native": [
+            175,
+            813,
+            119
+          ],
+          "game": [
+            175,
+            119,
+            -813
+          ],
+          "clearRadius": 3.2,
+          "normalNative": [
+            0.1888473927974701,
+            0.9820064306259155,
+            0
+          ],
+          "sequence": 2
+        },
+        {
+          "id": "wind-ring-3",
+          "role": "wind-ring",
+          "native": [
+            185,
+            865,
+            114
+          ],
+          "game": [
+            185,
+            114,
+            -865
+          ],
+          "clearRadius": 3.2,
+          "normalNative": [
+            -0.9657548069953918,
+            0.2594565153121948,
+            0
+          ],
+          "sequence": 3
+        },
+        {
+          "id": "wind-ring-4",
+          "role": "wind-ring",
+          "native": [
+            118,
+            883,
+            121
+          ],
+          "game": [
+            118,
+            121,
+            -883
+          ],
+          "clearRadius": 3.2,
+          "normalNative": [
+            -0.9005516767501831,
+            -0.4347490668296814,
+            0
+          ],
+          "sequence": 4
+        },
+        {
+          "id": "wind-ring-5",
+          "role": "wind-ring",
+          "native": [
+            60,
+            855,
+            111
+          ],
+          "game": [
+            60,
+            111,
+            -855
+          ],
+          "clearRadius": 3.2,
+          "normalNative": [
+            0,
+            -0.9999999403953552,
+            0
+          ],
+          "sequence": 5
+        },
+        {
+          "id": "light-Air-harbor lantern",
+          "role": "light_socket",
+          "native": [
+            35,
+            783,
+            102.5999984741211
+          ],
+          "game": [
+            35,
+            102.5999984741211,
+            -783
+          ],
+          "clearRadius": 0
+        }
+      ],
+      "lightMarkers": [
+        {
+          "id": "Air-harbor lantern",
+          "native": [
+            78,
+            785,
+            102.5999984741211
+          ],
+          "game": [
+            78,
+            102.5999984741211,
+            -785
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Air-harbor lantern",
+          "native": [
+            122,
+            785,
+            102.5999984741211
+          ],
+          "game": [
+            122,
+            102.5999984741211,
+            -785
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Air-harbor lantern",
+          "native": [
+            77,
+            826,
+            102.5999984741211
+          ],
+          "game": [
+            77,
+            102.5999984741211,
+            -826
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Air-harbor lantern",
+          "native": [
+            123,
+            826,
+            102.5999984741211
+          ],
+          "game": [
+            123,
+            102.5999984741211,
+            -826
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Air-harbor lantern",
+          "native": [
+            35,
+            783,
+            102.5999984741211
+          ],
+          "game": [
+            35,
+            102.5999984741211,
+            -783
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        }
+      ],
+      "authoredPaths": [],
+      "sharedTerrainSha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe",
+      "sharedSurfaceRulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7",
+      "layoutSource": "assets/production/world-v1/regions/sky/layout.json",
+      "asset": "/assets/world-v1/regions/sky.glb"
+    },
+    {
+      "id": "ocean",
+      "name": "沉冠海国",
+      "nativeOrigin": [
+        350,
+        90,
+        -38
+      ],
+      "gameOrigin": [
+        0,
+        0,
+        0
+      ],
+      "units": "metres",
+      "nativeToGame": "(X,N,H)->(X,H,-N); already applied by glTF export",
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "native": [
+            350,
+            90,
+            -38
+          ],
+          "game": [
+            350,
+            -38,
+            -90
+          ],
+          "clearRadius": 10
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "native": [
+            350,
+            86,
+            -38
+          ],
+          "game": [
+            350,
+            -38,
+            -86
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "gate-wet",
+          "role": "airlock-wet",
+          "native": [
+            269,
+            90,
+            -38
+          ],
+          "game": [
+            269,
+            -38,
+            -90
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "gate-dry",
+          "role": "airlock-dry",
+          "native": [
+            288,
+            90,
+            -38
+          ],
+          "game": [
+            288,
+            -38,
+            -90
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "light-Marine street caged lamp",
+          "role": "light_socket",
+          "native": [
+            375,
+            97,
+            -35.400001525878906
+          ],
+          "game": [
+            375,
+            -35.400001525878906,
+            -97
+          ],
+          "clearRadius": 0
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "native": [
+            350,
+            101,
+            -38
+          ],
+          "game": [
+            350,
+            -38,
+            -101
+          ],
+          "clearRadius": 5
+        },
+        {
+          "id": "palace-door",
+          "role": "building-entrance",
+          "native": [
+            350,
+            103,
+            -38
+          ],
+          "game": [
+            350,
+            -38,
+            -103
+          ],
+          "clearRadius": 4
+        }
+      ],
+      "lightMarkers": [
+        {
+          "id": "Marine street caged lamp",
+          "native": [
+            304,
+            74,
+            -35.400001525878906
+          ],
+          "game": [
+            304,
+            -35.400001525878906,
+            -74
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Marine street caged lamp",
+          "native": [
+            325,
+            71,
+            -35.400001525878906
+          ],
+          "game": [
+            325,
+            -35.400001525878906,
+            -71
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Marine street caged lamp",
+          "native": [
+            375,
+            71,
+            -35.400001525878906
+          ],
+          "game": [
+            375,
+            -35.400001525878906,
+            -71
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Marine street caged lamp",
+          "native": [
+            394,
+            81,
+            -35.400001525878906
+          ],
+          "game": [
+            394,
+            -35.400001525878906,
+            -81
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Marine street caged lamp",
+          "native": [
+            325,
+            97,
+            -35.400001525878906
+          ],
+          "game": [
+            325,
+            -35.400001525878906,
+            -97
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Marine street caged lamp",
+          "native": [
+            375,
+            97,
+            -35.400001525878906
+          ],
+          "game": [
+            375,
+            -35.400001525878906,
+            -97
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        }
+      ],
+      "authoredPaths": [],
+      "sharedTerrainSha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe",
+      "sharedSurfaceRulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7",
+      "layoutSource": "assets/production/world-v1/regions/ocean/layout.json",
+      "asset": "/assets/world-v1/regions/ocean.glb"
+    },
+    {
+      "id": "underground",
+      "name": "灰烬深城",
+      "nativeOrigin": [
+        -260,
+        575,
+        -50
+      ],
+      "gameOrigin": [
+        0,
+        0,
+        0
+      ],
+      "units": "metres",
+      "nativeToGame": "(X,N,H)->(X,H,-N); already applied by glTF export",
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "native": [
+            -260,
+            575,
+            -50
+          ],
+          "game": [
+            -260,
+            -50,
+            -575
+          ],
+          "clearRadius": 10
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "native": [
+            -260,
+            571,
+            -50
+          ],
+          "game": [
+            -260,
+            -50,
+            -571
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "native": [
+            -235,
+            600,
+            -50
+          ],
+          "game": [
+            -235,
+            -50,
+            -600
+          ],
+          "clearRadius": 5
+        },
+        {
+          "id": "mine-control-entry",
+          "role": "core-play",
+          "native": [
+            -235,
+            600,
+            -50
+          ],
+          "game": [
+            -235,
+            -50,
+            -600
+          ],
+          "clearRadius": 5
+        },
+        {
+          "id": "light-Mine inspection lantern",
+          "role": "light_socket",
+          "native": [
+            -312,
+            591,
+            -47.400001525878906
+          ],
+          "game": [
+            -312,
+            -47.400001525878906,
+            -591
+          ],
+          "clearRadius": 0
+        }
+      ],
+      "lightMarkers": [
+        {
+          "id": "Mine inspection lantern",
+          "native": [
+            -282,
+            563,
+            -47.400001525878906
+          ],
+          "game": [
+            -282,
+            -47.400001525878906,
+            -563
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Mine inspection lantern",
+          "native": [
+            -235,
+            595,
+            -47.400001525878906
+          ],
+          "game": [
+            -235,
+            -47.400001525878906,
+            -595
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Mine inspection lantern",
+          "native": [
+            -223,
+            607,
+            -47.400001525878906
+          ],
+          "game": [
+            -223,
+            -47.400001525878906,
+            -607
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Mine inspection lantern",
+          "native": [
+            -337,
+            610,
+            -47.400001525878906
+          ],
+          "game": [
+            -337,
+            -47.400001525878906,
+            -610
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Mine inspection lantern",
+          "native": [
+            -312,
+            591,
+            -47.400001525878906
+          ],
+          "game": [
+            -312,
+            -47.400001525878906,
+            -591
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        }
+      ],
+      "authoredPaths": [
+        {
+          "id": "regional-mine-rail-reservation",
+          "nativePoints": [
+            [
+              -290,
+              550,
+              -50
+            ],
+            [
+              -245,
+              540,
+              -50
+            ],
+            [
+              -188,
+              563,
+              -50
+            ],
+            [
+              -178,
+              620,
+              -50
+            ],
+            [
+              -223,
+              651,
+              -50
+            ],
+            [
+              -272,
+              630,
+              -50
+            ]
+          ],
+          "gauge": 1.5,
+          "status": "authored scenic rails; trajectory/vehicle contract pending integration"
+        }
+      ],
+      "sharedTerrainSha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe",
+      "sharedSurfaceRulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7",
+      "layoutSource": "assets/production/world-v1/regions/underground/layout.json",
+      "asset": "/assets/world-v1/regions/underground.glb"
+    },
+    {
+      "id": "forest",
+      "name": "噬影密林",
+      "nativeOrigin": [
+        -280,
+        350,
+        8
+      ],
+      "gameOrigin": [
+        0,
+        0,
+        0
+      ],
+      "units": "metres",
+      "nativeToGame": "(X,N,H)->(X,H,-N); already applied by glTF export",
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "native": [
+            -280,
+            350,
+            8
+          ],
+          "game": [
+            -280,
+            8,
+            -350
+          ],
+          "clearRadius": 10
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "native": [
+            -280,
+            346,
+            8
+          ],
+          "game": [
+            -280,
+            8,
+            -346
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "mother-tree-door",
+          "role": "building-entrance",
+          "native": [
+            -335,
+            388.6000061035156,
+            9.487442016601562
+          ],
+          "game": [
+            -335,
+            9.487442016601562,
+            -388.6000061035156
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "light-Forest path lantern",
+          "role": "light_socket",
+          "native": [
+            -330,
+            378,
+            9.153374671936035
+          ],
+          "game": [
+            -330,
+            9.153374671936035,
+            -378
+          ],
+          "clearRadius": 0
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "native": [
+            -304,
+            358,
+            7.5724101066589355
+          ],
+          "game": [
+            -304,
+            7.5724101066589355,
+            -358
+          ],
+          "clearRadius": 5
+        }
+      ],
+      "lightMarkers": [
+        {
+          "id": "Forest path lantern",
+          "native": [
+            -297,
+            347,
+            10.588727951049805
+          ],
+          "game": [
+            -297,
+            10.588727951049805,
+            -347
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Forest path lantern",
+          "native": [
+            -312,
+            363,
+            10.050965309143066
+          ],
+          "game": [
+            -312,
+            10.050965309143066,
+            -363
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Forest path lantern",
+          "native": [
+            -330,
+            378,
+            9.153374671936035
+          ],
+          "game": [
+            -330,
+            9.153374671936035,
+            -378
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        }
+      ],
+      "authoredPaths": [
+        {
+          "id": "mother-tree-side-walk",
+          "nativePoints": [
+            [
+              -292,
+              346,
+              7.8826799392700195
+            ],
+            [
+              -302,
+              354,
+              7.657104969024658
+            ],
+            [
+              -314,
+              365,
+              7.146359920501709
+            ],
+            [
+              -335,
+              381,
+              6.64597225189209
+            ]
+          ],
+          "clearWidth": 3.5,
+          "status": "authored connected side walk"
+        }
+      ],
+      "sharedTerrainSha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe",
+      "sharedSurfaceRulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7",
+      "layoutSource": "assets/production/world-v1/regions/forest/layout.json",
+      "asset": "/assets/world-v1/regions/forest.glb"
+    },
+    {
+      "id": "academy",
+      "name": "黑月学院",
+      "nativeOrigin": [
+        -130,
+        675,
+        10
+      ],
+      "gameOrigin": [
+        0,
+        0,
+        0
+      ],
+      "units": "metres",
+      "nativeToGame": "(X,N,H)->(X,H,-N); already applied by glTF export",
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "native": [
+            -130,
+            675,
+            10
+          ],
+          "game": [
+            -130,
+            10,
+            -675
+          ],
+          "clearRadius": 10
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "native": [
+            -130,
+            671,
+            10
+          ],
+          "game": [
+            -130,
+            10,
+            -671
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "Academy great library-door",
+          "role": "building-entrance",
+          "native": [
+            -130,
+            715.5,
+            10
+          ],
+          "game": [
+            -130,
+            10,
+            -715.5
+          ],
+          "clearRadius": 2.6
+        },
+        {
+          "id": "Low west reading wing-door",
+          "role": "building-entrance",
+          "native": [
+            -170.31683349609375,
+            701.0791015625,
+            10
+          ],
+          "game": [
+            -170.31683349609375,
+            10,
+            -701.0791015625
+          ],
+          "clearRadius": 1.75
+        },
+        {
+          "id": "East lecture wing-door",
+          "role": "building-entrance",
+          "native": [
+            -85.25570678710938,
+            700.622314453125,
+            10
+          ],
+          "game": [
+            -85.25570678710938,
+            10,
+            -700.622314453125
+          ],
+          "clearRadius": 1.9
+        },
+        {
+          "id": "greenhouse-door",
+          "role": "building-entrance",
+          "native": [
+            -65,
+            731,
+            10
+          ],
+          "game": [
+            -65,
+            10,
+            -731
+          ],
+          "clearRadius": 3
+        },
+        {
+          "id": "element-lesson-0",
+          "role": "mechanism-reservation",
+          "native": [
+            -141,
+            691,
+            10
+          ],
+          "game": [
+            -141,
+            10,
+            -691
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "element-lesson-1",
+          "role": "mechanism-reservation",
+          "native": [
+            -130,
+            694,
+            10
+          ],
+          "game": [
+            -130,
+            10,
+            -694
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "element-lesson-2",
+          "role": "mechanism-reservation",
+          "native": [
+            -119,
+            691,
+            10
+          ],
+          "game": [
+            -119,
+            10,
+            -691
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "native": [
+            -130,
+            689,
+            10
+          ],
+          "game": [
+            -130,
+            10,
+            -689
+          ],
+          "clearRadius": 6
+        },
+        {
+          "id": "light-Academy shielded courtyard lamp",
+          "role": "light_socket",
+          "native": [
+            -57,
+            726,
+            12.600000381469727
+          ],
+          "game": [
+            -57,
+            12.600000381469727,
+            -726
+          ],
+          "clearRadius": 0
+        }
+      ],
+      "lightMarkers": [
+        {
+          "id": "Academy shielded courtyard lamp",
+          "native": [
+            -144,
+            665,
+            12.600000381469727
+          ],
+          "game": [
+            -144,
+            12.600000381469727,
+            -665
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Academy shielded courtyard lamp",
+          "native": [
+            -116,
+            665,
+            12.600000381469727
+          ],
+          "game": [
+            -116,
+            12.600000381469727,
+            -665
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Academy shielded courtyard lamp",
+          "native": [
+            -145,
+            706,
+            12.600000381469727
+          ],
+          "game": [
+            -145,
+            12.600000381469727,
+            -706
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Academy shielded courtyard lamp",
+          "native": [
+            -115,
+            706,
+            12.600000381469727
+          ],
+          "game": [
+            -115,
+            12.600000381469727,
+            -706
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Academy shielded courtyard lamp",
+          "native": [
+            -69,
+            726,
+            12.600000381469727
+          ],
+          "game": [
+            -69,
+            12.600000381469727,
+            -726
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Academy shielded courtyard lamp",
+          "native": [
+            -57,
+            726,
+            12.600000381469727
+          ],
+          "game": [
+            -57,
+            12.600000381469727,
+            -726
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        }
+      ],
+      "authoredPaths": [],
+      "sharedTerrainSha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe",
+      "sharedSurfaceRulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7",
+      "layoutSource": "assets/production/world-v1/regions/academy/layout.json",
+      "asset": "/assets/world-v1/regions/academy.glb"
+    },
+    {
+      "id": "ancient",
+      "name": "灯尽古都",
+      "nativeOrigin": [
+        300,
+        380,
+        4
+      ],
+      "gameOrigin": [
+        0,
+        0,
+        0
+      ],
+      "units": "metres",
+      "nativeToGame": "(X,N,H)->(X,H,-N); already applied by glTF export",
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "native": [
+            300,
+            380,
+            4
+          ],
+          "game": [
+            300,
+            4,
+            -380
+          ],
+          "clearRadius": 10
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "native": [
+            300,
+            376,
+            4
+          ],
+          "game": [
+            300,
+            4,
+            -376
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "MOON TEA-door",
+          "role": "building-entrance",
+          "native": [
+            275,
+            353,
+            4
+          ],
+          "game": [
+            275,
+            4,
+            -353
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "PAPER WORKS-door",
+          "role": "building-entrance",
+          "native": [
+            277,
+            383,
+            4
+          ],
+          "game": [
+            277,
+            4,
+            -383
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "HERBAL HOUSE-door",
+          "role": "building-entrance",
+          "native": [
+            278,
+            407,
+            4
+          ],
+          "game": [
+            278,
+            4,
+            -407
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "NIGHT MARKET-door",
+          "role": "building-entrance",
+          "native": [
+            318,
+            327,
+            4
+          ],
+          "game": [
+            318,
+            4,
+            -327
+          ],
+          "clearRadius": 2
+        },
+        {
+          "id": "light-Ancient street lantern",
+          "role": "light_socket",
+          "native": [
+            288,
+            422,
+            6.599999904632568
+          ],
+          "game": [
+            288,
+            6.599999904632568,
+            -422
+          ],
+          "clearRadius": 0
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "native": [
+            316,
+            358,
+            4
+          ],
+          "game": [
+            316,
+            4,
+            -358
+          ],
+          "clearRadius": 5
+        }
+      ],
+      "lightMarkers": [
+        {
+          "id": "Ancient street lantern",
+          "native": [
+            290,
+            367,
+            6.599999904632568
+          ],
+          "game": [
+            290,
+            6.599999904632568,
+            -367
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Ancient street lantern",
+          "native": [
+            290,
+            396,
+            6.599999904632568
+          ],
+          "game": [
+            290,
+            6.599999904632568,
+            -396
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Ancient street lantern",
+          "native": [
+            311,
+            356,
+            6.599999904632568
+          ],
+          "game": [
+            311,
+            6.599999904632568,
+            -356
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Ancient street lantern",
+          "native": [
+            336,
+            358,
+            6.599999904632568
+          ],
+          "game": [
+            336,
+            6.599999904632568,
+            -358
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Ancient street lantern",
+          "native": [
+            288,
+            422,
+            6.599999904632568
+          ],
+          "game": [
+            288,
+            6.599999904632568,
+            -422
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        }
+      ],
+      "authoredPaths": [],
+      "sharedTerrainSha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe",
+      "sharedSurfaceRulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7",
+      "layoutSource": "assets/production/world-v1/regions/ancient/layout.json",
+      "asset": "/assets/world-v1/regions/ancient.glb"
+    },
+    {
+      "id": "anime",
+      "name": "结界之都",
+      "nativeOrigin": [
+        230,
+        690,
+        4
+      ],
+      "gameOrigin": [
+        0,
+        0,
+        0
+      ],
+      "units": "metres",
+      "nativeToGame": "(X,N,H)->(X,H,-N); already applied by glTF export",
+      "markers": [
+        {
+          "id": "region-arrival",
+          "role": "arrival",
+          "native": [
+            230,
+            690,
+            4
+          ],
+          "game": [
+            230,
+            4,
+            -690
+          ],
+          "clearRadius": 10
+        },
+        {
+          "id": "region-host",
+          "role": "npc",
+          "native": [
+            230,
+            686,
+            4
+          ],
+          "game": [
+            230,
+            4,
+            -686
+          ],
+          "clearRadius": 4
+        },
+        {
+          "id": "core-play-entrance",
+          "role": "core-play",
+          "native": [
+            206,
+            652,
+            4
+          ],
+          "game": [
+            206,
+            4,
+            -652
+          ],
+          "clearRadius": 5
+        },
+        {
+          "id": "station-door",
+          "role": "building-entrance",
+          "native": [
+            191,
+            700,
+            4
+          ],
+          "game": [
+            191,
+            4,
+            -700
+          ],
+          "clearRadius": 5
+        },
+        {
+          "id": "light-Shielded city wall lantern",
+          "role": "light_socket",
+          "native": [
+            274,
+            712,
+            6.599999904632568
+          ],
+          "game": [
+            274,
+            6.599999904632568,
+            -712
+          ],
+          "clearRadius": 0
+        }
+      ],
+      "lightMarkers": [
+        {
+          "id": "Shielded city wall lantern",
+          "native": [
+            204,
+            678,
+            6.599999904632568
+          ],
+          "game": [
+            204,
+            6.599999904632568,
+            -678
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Shielded city wall lantern",
+          "native": [
+            248,
+            668,
+            6.599999904632568
+          ],
+          "game": [
+            248,
+            6.599999904632568,
+            -668
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Shielded city wall lantern",
+          "native": [
+            198,
+            648,
+            6.599999904632568
+          ],
+          "game": [
+            198,
+            6.599999904632568,
+            -648
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        },
+        {
+          "id": "Shielded city wall lantern",
+          "native": [
+            274,
+            712,
+            6.599999904632568
+          ],
+          "game": [
+            274,
+            6.599999904632568,
+            -712
+          ],
+          "color": "#e6ab65",
+          "candela": 140
+        }
+      ],
+      "authoredPaths": [],
+      "sharedTerrainSha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe",
+      "sharedSurfaceRulesSha256": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7",
+      "layoutSource": "assets/production/world-v1/regions/anime/layout.json",
+      "asset": "/assets/world-v1/regions/anime.glb"
+    }
+  ],
+  "assets": [
+    {
+      "id": "common",
+      "url": "/assets/world-v1/regions/common.glb",
+      "kind": "region",
+      "bytes": 102980272,
+      "sha256": "f371aa7c59bc9b87b5bdc8f48a3239934c39207159a1e3de1f2c1e3dc2bd77a0"
+    },
+    {
+      "id": "sky",
+      "url": "/assets/world-v1/regions/sky.glb",
+      "kind": "region",
+      "bytes": 12666664,
+      "sha256": "a6dbc62487bc34cecc6320a539c09758edb93bde15dcc06555ac94f3fceded7a"
+    },
+    {
+      "id": "ocean",
+      "url": "/assets/world-v1/regions/ocean.glb",
+      "kind": "region",
+      "bytes": 16456068,
+      "sha256": "9da2c2bacaf4d81f257353f8edfe4c1af9a56345a6ff86a08e45745db3673348"
+    },
+    {
+      "id": "underground",
+      "url": "/assets/world-v1/regions/underground.glb",
+      "kind": "region",
+      "bytes": 14373972,
+      "sha256": "6b7b930ed2b5abb005bd2b42f3a115996bef01f756206ad6353c416fc850f48b"
+    },
+    {
+      "id": "forest",
+      "url": "/assets/world-v1/regions/forest.glb",
+      "kind": "region",
+      "bytes": 14750096,
+      "sha256": "ceeceee82bc92e6c8f8ee488d6c4157ea1c0182154e6e55ae734a639766b7e39"
+    },
+    {
+      "id": "academy",
+      "url": "/assets/world-v1/regions/academy.glb",
+      "kind": "region",
+      "bytes": 26873940,
+      "sha256": "fcc80f3d2a7d4f67847fa4e9b869edc5bca60293b0629060f16c6335e25fa8a7"
+    },
+    {
+      "id": "ancient",
+      "url": "/assets/world-v1/regions/ancient.glb",
+      "kind": "region",
+      "bytes": 15267640,
+      "sha256": "d873f8d41db29f9a4544079f66dc72b8a47d661bae4af99d8f9c1ebc0f347015"
+    },
+    {
+      "id": "anime",
+      "url": "/assets/world-v1/regions/anime.glb",
+      "kind": "region",
+      "bytes": 42400528,
+      "sha256": "9327389fae55ec4d3b8b972f8d88e744588d3ca981361c04bfc50d2a2213053f"
+    },
+    {
+      "id": "terrain-base",
+      "url": "/assets/world-v1/terrain-base.glb",
+      "kind": "terrain",
+      "bytes": 9941984,
+      "sha256": "3e8070ec484d0f7a5f1e1170f9b0d025a30e41a4aa7c0aa068e6455898f63999"
+    },
+    {
+      "id": "terrain-structures",
+      "url": "/assets/world-v1/terrain-structures.glb",
+      "kind": "terrain",
+      "bytes": 30333968,
+      "sha256": "13bdfbd85e64dc99bb76f6ce69fd59c698521a97144e7f5f14f101c36cbb835e"
+    },
+    {
+      "id": "terrain-water",
+      "url": "/assets/world-v1/terrain-water.glb",
+      "kind": "terrain",
+      "bytes": 827204,
+      "sha256": "b2e7886da3401f632a687b8ff850bc9c23fc7f3c82fe1fc9b0adefbc65351ae0"
+    },
+    {
+      "id": "landscape",
+      "url": "/assets/world-v1/landscape.glb",
+      "kind": "landscape",
+      "bytes": 9795896,
+      "sha256": "d770b8454700754e4e2bb291786c9b586d8b9ebd291e2c19484da758497e52f8"
+    },
+    {
+      "id": "ride-ferris",
+      "url": "/assets/world-v1/rides/ferris.glb",
+      "kind": "ride",
+      "bytes": 7944484,
+      "sha256": "2579e35a10238d167f30f7da9dd975581c3a1093110eab21be400842f5ebfe89"
+    },
+    {
+      "id": "ride-carousel",
+      "url": "/assets/world-v1/rides/carousel.glb",
+      "kind": "ride",
+      "bytes": 8706324,
+      "sha256": "7de5acc8e4e5836af59b99d203246de5f54c831b1f25b42879b2d2a6369736fc"
+    },
+    {
+      "id": "ride-pirate",
+      "url": "/assets/world-v1/rides/pirate.glb",
+      "kind": "ride",
+      "bytes": 6165956,
+      "sha256": "3a92fd462a596956fce664c6f6851470517bdbcda29ed86431a7d4991c5ce86b"
+    },
+    {
+      "id": "ride-coaster",
+      "url": "/assets/world-v1/rides/coaster.glb",
+      "kind": "ride",
+      "bytes": 7950796,
+      "sha256": "66f23076d34e32d92ceed05a9fdf3f625ca32a44758802a8829b8316e3dcf622"
+    },
+    {
+      "id": "vfx",
+      "url": "/assets/world-v1/vfx.glb",
+      "kind": "effects",
+      "bytes": 581312,
+      "sha256": "e70c3660ed642fbb269dd472e7c0835f94b4413d59cfea9a3c9e59d476c8124c"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#10151d"><title>暮光乐园 · 连续世界</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/src/world-v1/world.css">
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="game" aria-label="万圣节游乐园三维世界" tabindex="0"></canvas>
+<header id="hud"><div><small>TWILIGHT PARK / 制作试玩</small><strong id="region">暮光大街</strong><span id="connection">正在连接</span></div><nav aria-label="游园工具"><button id="map-button">地图 <kbd>M</kbd></button><button id="view-button">视角 <kbd>V</kbd></button><button id="settings-button">设置</button></nav></header>
+<section id="objective" aria-live="polite"><small id="time-label">白昼游园</small><p id="objective-text">走近工作人员，按 E 交谈</p><div id="ride-state"></div></section>
+<div id="crosshair" aria-hidden="true">+</div><div id="npc-labels" aria-hidden="true"></div>
+<button id="interact" hidden><kbd>E</kbd> <span></span></button>
+<footer id="controls"><div><kbd>W A S D</kbd> 移动　<kbd>Shift</kbd> 加速　<kbd>Space</kbd> 跳跃 / 上升　<kbd>Ctrl</kbd> 下降　<kbd>R</kbd> 潜水 / 上浮</div><div id="skills"><button data-action="broom"><kbd>F</kbd> 扫帚</button><button data-element="fire"><kbd>Z</kbd> 火焰</button><button data-element="water"><kbd>X</kbd> 水流</button><button data-element="lightning"><kbd>C</kbd> 雷电</button><button data-element="ice"><kbd>1</kbd> 寒冰</button><button data-element="shadow"><kbd>2</kbd> 暗影</button><button data-action="giant"><kbd>G</kbd> 巨化</button></div></footer>
+<div id="notice" role="status" hidden></div>
+<div id="loading" class="scrim"><div class="welcome"><small>月蚀之夜 · 七域异景</small><h1>暮光乐园</h1><p>沿着水岸，走进同一个世界。</p><div class="load-bar"><i></i></div><p id="load-text">正在准备场景</p><label>你的名字 <input id="player-name" maxlength="18" value="游园同学" autocomplete="nickname"></label><button id="enter" class="primary" disabled>准备中</button><p class="hint">鼠标查看方向；点击场景后锁定视角，Esc 释放鼠标。<br>本场景为 1.0 制作试玩，画面与玩法仍在逐项验收。</p></div></div>
+<dialog id="dialogue"><button class="close" aria-label="关闭对话">×</button><small id="npc-role"></small><h2 id="npc-name"></h2><p id="npc-line"></p><div id="npc-choices"></div></dialog>
+<dialog id="map"><button class="close" aria-label="关闭地图">×</button><small>公共道路 · 水路 · 空中通道</small><h2>七域游园图</h2><p>点击目的地前往到达点，再找工作人员参加项目。</p><div class="map-layout"><svg id="world-map" viewBox="-560 -970 1120 1100" role="img" aria-label="连续世界地图"></svg><div id="destinations"></div></div></dialog>
+<dialog id="settings"><button class="close" aria-label="关闭设置">×</button><small>游园设置</small><h2>视野与画质</h2><label>画质 <select id="quality"><option value="high">精细</option><option value="medium" selected>均衡</option><option value="low">流畅</option></select></label><label><input type="checkbox" id="reduced-motion"> 减少镜头晃动</label><label><input type="checkbox" id="mute"> 静音</label><div id="host-controls" hidden><p>房主控制</p><button data-host="day">切换白天</button><button data-host="night">切换万圣夜</button><button data-host="auto">现实时间</button><button data-host="fireworks">湖上烟花</button></div><p id="diagnostics"></p></dialog>
+<script type="module" src="/src/world-v1/client.js"></script>
+</body></html>

@@ -1,0 +1,75 @@
+import {WORLD_V1_DATA as D} from './terrain-data.js';
+import {worldDistance,createWorldAction,forceWorldTravel,getWorldSurface,isWorldPoint} from './game-rules.js';
+
+export const WORLD_REGION_TASKS=Object.freeze({
+  sky:{name:'逐风环线',brief:'骑扫帚按顺序飞过六个真实风环，再向向导交回记录。',type:'rings'},
+  forest:{name:'根影记忆',brief:'在树纹台依次触碰根、月、枭；选错会重置本轮。',type:'sequence',sequence:['root','moon','owl']},
+  underground:{name:'矿站复压',brief:'在控制台按通风、排水、点火顺序复位，再返回站长。',type:'sequence',sequence:['vent','drain','ignite']},
+  ocean:{name:'沉冠潮序',brief:'在内城依次校准西潮、东潮、冠潮，再返回领航员。',type:'sequence',sequence:['west','east','crown']},
+  academy:{name:'三系入门',brief:'在三处教学点依次释放火、水、雷。移动与转向保持有效。',type:'elements',sequence:['fire','water','lightning']},
+  ancient:{name:'水街送笺',brief:'依次到纸坊、药铺、茶馆送笺，再返回街口。',type:'deliveries',sequence:['PAPER WORKS-door','HERBAL HOUSE-door','MOON TEA-door']},
+  anime:{name:'道场三连',brief:'在道场入口依次完成火、雷、暗影三次施法，再返回导师。',type:'elements',sequence:['fire','lightning','shadow']},
+});
+const names={sky:'观风师',forest:'守林人',underground:'矿站站长',ocean:'沉冠领航员',academy:'元素导师',ancient:'水街信使',anime:'道场导师'};
+const rideNames={ferris:'月蚀摩天轮售票员',carousel:'幻夜旋转木马售票员',pirate:'幽灵海盗船售票员',coaster:'暗林过山车售票员'};
+const choice=(id,label)=>({id,label});
+const position=m=>Array.isArray(m.game)?{x:m.game[0],y:m.game[1],z:m.game[2]}:m.position;
+export function createWorldNPCs({layouts={},rides={}}={}){
+  const commonHost=layouts.common?.markers?.find(m=>m.id==='region-host');
+  const list=[{id:'entry-guide',regionId:'common',name:'园区引路人',role:'guide',position:commonHost?position(commonHost):{x:6,y:4,z:-84},interactionRadius:4,visibleNPC:true,choices:[choice('travel-menu','查看区域传送'),choice('return','回入口'),...Object.keys(WORLD_REGION_TASKS).map(id=>choice('travel:'+id,names[id]+'所在区域'))]}];
+  for(const[id,task]of Object.entries(WORLD_REGION_TASKS)){
+    const layout=layouts[id],host=layout?.markers?.find(m=>m.id==='region-host');if(!host)continue;
+    list.push({id:id+'-host',regionId:id,name:names[id],role:'region-host',position:position(host),interactionRadius:4,visibleNPC:true,brief:task.brief,choices:[choice('start','开始：'+task.name),choice('status','查看任务进度'),choice('finish','交回记录'),choice('return','返回入口'),choice('travel-menu','查看区域传送'),...Object.keys(WORLD_REGION_TASKS).filter(x=>x!==id).map(x=>choice('travel:'+x,'前往'+names[x]+'所在区域'))]});
+    const core=layout.markers.find(m=>m.id==='core-play-entrance');
+    if(core)list.push({id:id+'-core',regionId:id,name:task.name,role:'mechanism',position:position(core),interactionRadius:3.5,visibleNPC:false,brief:task.brief,choices:task.type==='sequence'?task.sequence.map(x=>choice('step:'+x,({root:'树根',moon:'月纹',owl:'枭纹',vent:'通风',drain:'排水',ignite:'点火',west:'西潮',east:'东潮',crown:'冠潮'})[x])):[choice('status','查看目标')]});
+    if(id==='ancient')for(const m of layout.markers.filter(m=>task.sequence.includes(m.id)))list.push({id:id+':'+m.id,markerId:m.id,regionId:id,name:m.id.replace('-door',''),role:'delivery',position:position(m),interactionRadius:3,visibleNPC:false,choices:[choice('deliver','递交信笺')]});
+    if(id==='academy')for(const m of layout.markers.filter(m=>/^element-lesson-/.test(m.id)))list.push({id:id+':'+m.id,markerId:m.id,regionId:id,name:'元素教学点',role:'lesson',element:task.sequence[Number(m.id.at(-1))],position:position(m),interactionRadius:3,visibleNPC:false,choices:[choice('status','在此释放对应元素')]});
+    if(id==='sky')for(const m of layout.markers.filter(m=>m.role==='wind-ring'))list.push({id:id+':'+m.id,markerId:m.id,sequence:m.sequence,regionId:id,name:'风环'+(m.sequence+1),role:'wind-ring',position:position(m),interactionRadius:3.2,visibleNPC:false,choices:[]});
+  }
+  list.push({id:'moon-fisher',regionId:'common',name:'月湖钓手',role:'fishing',position:{x:-24,y:8,z:-330},interactionRadius:4,visibleNPC:true,choices:[choice('fish-cast','抛竿'),choice('fish-reel','收线'),choice('fish-stow','收竿'),choice('return','返回入口')]});
+  const arenaPosition={x:-224,y:10,z:-675};arenaPosition.y=getWorldSurface(arenaPosition)?.height??arenaPosition.y;
+  list.push({id:'academy-arena',regionId:'academy',name:'三对三试炼裁判',role:'arena',position:arenaPosition,interactionRadius:4,visibleNPC:true,choices:[choice('arena-join','加入三对三排队'),choice('arena-leave','退出试炼'),choice('status','查看排队'),choice('return','返回入口')]});
+  for(const[id,ride]of Object.entries(rides)){const entrance=ride.boarding?.entrance??ride.entrance;if(!isWorldPoint(entrance))continue;list.push({id:'ride:'+id,regionId:'common',name:rideNames[id]??ride.name??'游乐设施售票员',role:'ride-ticket',rideId:id,position:{...entrance},interactionRadius:4,visibleNPC:true,choices:[choice('ride-board','排队登乘'),choice('ride-leave','下车')]});}
+  return list;
+}
+export function interactWorldNPC(state,npc,choiceId,time,{environment={}}={}){
+  const error=message=>({player:state,error:message});if(!npc||worldDistance(state.position,npc.position)>npc.interactionRadius)return error('请走到交互点附近。');
+  if(!choiceId)return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:npc.brief??'请选择服务。',choices:npc.choices}};
+  if(!npc.choices.some(c=>c.id===choiceId))return error('无效的选项。');
+  if(choiceId==='status')return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:questStatus(state),choices:npc.choices}};
+  if(choiceId==='travel-menu')return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:'区域传送包含三秒准备与两秒过渡；抵达会中止当前动作。',choices:npc.choices}};
+  if(state.ride||state.action&&time<state.action.endAt)return error('当前动作尚未结束。');
+  const p=structuredClone(state);
+  if(choiceId==='return'||choiceId.startsWith('travel:')){
+    const id=choiceId==='return'?'entry':choiceId.slice(7),target=id==='ocean'?D.transportNodes.dome:D.transportNodes[id];if(!target)return error('目的地不存在。');const floor=getWorldSurface(target,environment);if(!floor||Math.abs(floor.height-target.y)>.7)return error('目的地暂不可用。');
+    p.fishing=null;p.action=createWorldAction('zone-transit',time,{windup:3,active:2,recovery:.7},{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...target},zoneId:id});return{player:p,event:{type:'action',playerId:p.id,action:p.action}};
+  }
+  const task=WORLD_REGION_TASKS[npc.regionId];
+  if(choiceId==='start'&&npc.role==='region-host'){p.quest.active={regionId:npc.regionId,stage:0,total:task.type==='rings'?6:task.sequence.length,startedAt:time,lastAt:time};return{player:p,notice:task.brief};}
+  if(choiceId==='finish'){
+    const q=p.quest.active;if(!q||q.regionId!==npc.regionId||q.stage<q.total)return error('请先完成本区目标，再返回交回记录。');if(!p.quest.completed.includes(npc.regionId))p.quest.completed.push(npc.regionId);p.quest.active=null;return{player:p,notice:task.name+'完成，区域印记已记录。'};
+  }
+  if(choiceId.startsWith('step:')||choiceId==='deliver'){
+    const q=p.quest.active;if(!q||q.regionId!==npc.regionId)return error('请先向区域向导领取任务。');if(time-q.lastAt<.6)return error('请完成上一步再操作。');p.action=createWorldAction('contact',time,{windup:.28,active:.22,recovery:.25},{id:`${p.id}:interact:${time}`,actorId:p.id,origin:{...p.position},npcId:npc.id,choice:choiceId,questRegion:npc.regionId});return{player:p,event:{type:'action',playerId:p.id,action:p.action}};
+  }
+  return{player:p,service:{kind:choiceId,npcId:npc.id,rideId:npc.rideId}};
+}
+export function questStatus(p){const q=p.quest.active;return q?`${WORLD_REGION_TASKS[q.regionId].name}：${q.stage}/${q.total}；${WORLD_REGION_TASKS[q.regionId].brief}`:'已记录区域：'+(p.quest.completed.join('、')||'无')+'。先向区域向导领取任务。';}
+export function advanceWorldQuest(state,time,npcs){
+  let p=state,q=p.quest.active;if(!q)return p;const task=WORLD_REGION_TASKS[q.regionId],a=p.action;let advance=false,reset=false;
+  if(task.type==='rings'){
+    const n=npcs.find(n=>n.regionId===q.regionId&&n.role==='wind-ring'&&n.sequence===q.stage);advance=!!n&&p.mode==='fly'&&worldDistance(p.position,n.position)<=n.interactionRadius;
+  }else if(a&&time>=a.effectAt&&time<a.endAt&&!a.questApplied){
+    const n=npcs.find(n=>n.id===a.npcId);
+    if(a.kind==='contact'&&n&&worldDistance(p.position,n.position)<=n.interactionRadius){
+      if(task.type==='sequence'){advance=a.choice==='step:'+task.sequence[q.stage];reset=!advance;}
+      else if(task.type==='deliveries')advance=n.markerId===task.sequence[q.stage];
+    }else if(task.type==='elements'&&a.element===task.sequence[q.stage]){
+      const point=q.regionId==='academy'?npcs.find(n=>n.role==='lesson'&&n.element===a.element):npcs.find(n=>n.id==='anime-core');advance=!!point&&worldDistance(p.position,point.position)<=point.interactionRadius;
+    }
+    if(advance||reset){p=structuredClone(p);p.action.questApplied=true;q=p.quest.active;}
+  }
+  if(advance||reset){if(p===state){p=structuredClone(p);q=p.quest.active;}q.stage=reset?0:Math.min(q.total,q.stage+1);q.lastAt=time;if(q.stage===q.total)q.objectivesCompletedAt=time;}
+  return p;
+}
+export function applyWorldTransit(state,time){const a=state.action;if(a?.kind!=='zone-transit'||time<a.recoverAt||a.applied)return state;const p=forceWorldTravel(state,a.target,time);p.action={...a,applied:true};p.travelEpoch=(state.travelEpoch??0)+1;return p;}

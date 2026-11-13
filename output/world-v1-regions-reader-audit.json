@@ -1,0 +1,77 @@
+{
+  "date": "2026-11-13T09:39:11.652145+00:00",
+  "path": "assets\\production\\world-v1\\regions\\README.md",
+  "beforeSHA256": "dee695a9be1ef399936614d59b6f8b4bfbfc52f83ec38ccbc2cc68bc18f0bfc5",
+  "afterSHA256": "dee695a9be1ef399936614d59b6f8b4bfbfc52f83ec38ccbc2cc68bc18f0bfc5",
+  "mode": "read-only metadata audit; retained ordinary Blender/exporter attribution",
+  "readerLayerA": {
+    "suspicious": 0,
+    "command": "Watermarks-Text.cmd inspect; no rewriting"
+  },
+  "service": {
+    "ok": true,
+    "kind": "container",
+    "report": {
+      "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-vjnvz0fs\\input.md",
+      "format": "markdown",
+      "has_c2pa": false,
+      "has_ai_metadata": false,
+      "findings": [],
+      "findings_confidence": [],
+      "tools": {},
+      "details": {
+        "has_frontmatter": false,
+        "keys": []
+      },
+      "notes": [],
+      "suspicious_total": 0,
+      "layer_a_hits": []
+    },
+    "suspicious": {
+      "verdict": false,
+      "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+      "classes": {
+        "provenance": {
+          "present": false,
+          "strength": "definitive",
+          "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+          "signals": {
+            "has_c2pa": false,
+            "has_ai_metadata": false
+          }
+        },
+        "layer_a_unicode": {
+          "present": false,
+          "strength": "deterministic",
+          "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+          "signals": {
+            "suspicious_total": 0
+          }
+        },
+        "watermark_detector": {
+          "present": false,
+          "strength": "scheme_specific",
+          "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+          "signals": {
+            "detected_any": false,
+            "detectors": [],
+            "synthid": null
+          }
+        },
+        "stylometry": {
+          "present": false,
+          "strength": "heuristic",
+          "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+          "signals": {
+            "score": null,
+            "density_tier": null
+          }
+        }
+      }
+    }
+  },
+  "notSupported": [
+    ".blend",
+    ".glb; exporter/tool metadata retained, no binary-wide cleanup"
+  ]
+}

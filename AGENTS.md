@@ -24,6 +24,8 @@ On 2026-11-13 the user explicitly retained all eight art directions in `output/a
 
 ## Version records and backups
 
+On 2026-11-13 the user approved starting a separate 1.0 continuous-world production from the revised masterplan, including detailed Blender scenery and large smooth effects. Development and integration of this separate `world-v1` preview are authorized. This does not approve the art or authorize replacing the frozen public 0.17 installation. Preserve V1/V2 masters and the live 0.17 service. Record the new source, runtime, renders and actual gameplay checks separately; a connected authored draft is not a completed 1.0 release. The new world entry is `/public/world-v1.html` on its separate development server, not `server.mjs`.
+
 The user requested ongoing development records, iteration logs, creative reflections, and a GitHub backup for each meaningful version on 2026-11-13. The authorized destination is the private repository `watermelon0808/507-halloween-park`. Read `docs/project-history/版本记录与备份规则.md` before recording or backing up a milestone.
 
 - After a substantial feature, interaction, map, art-direction, asset, or architecture change, update `docs/project-history/迭代日志.md` with the reason, actual files, verification evidence, remaining issues, and approval status. Keep `开发过程.md` and `创作总结.md` current when the change adds a useful lesson.

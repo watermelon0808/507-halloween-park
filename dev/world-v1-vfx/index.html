@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>World 1.0 · VFX 独立检查</title>
+<link rel="icon" href="data:,">
+<style>body{margin:0;background:#080e17;color:#eee;font:14px system-ui}canvas{display:block}aside{position:fixed;left:16px;top:16px;max-width:390px;background:#101927e8;padding:16px;border:1px solid #516075;border-radius:8px}h1{font-size:18px;margin:0 0 8px}p{margin:8px 0;color:#b9c6d4}button,select,input{font:inherit}button,select{background:#233246;color:#fff;border:1px solid #66788f;padding:7px;border-radius:4px;margin:3px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e5b578}label{display:block}input[type=range]{width:100%}pre{font:12px monospace;white-space:pre-wrap;max-height:180px;overflow:auto}.status{color:#a4d6b4}@media(max-width:600px){aside{left:8px;top:8px;right:8px;max-width:none;padding:10px}pre{max-height:90px}}</style>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<aside><h1>World 1.0 · VFX 独立检查</h1><p>真实 WebGL 预览；资产未批准，未接入0.17游戏。</p>
+<button id="fireworks">烟花全景</button><button id="skills">技能近景</button><button id="rack">发射架近景</button>
+<label>质量 <select id="quality"><option>high</option><option>medium</option><option>low</option></select></label>
+<label><input id="reduced" type="checkbox"> 减少强光；无镜头震动</label>
+<div id="elements"><button data-element="fire">1 火</button><button data-element="water">2 水</button><button data-element="lightning">3 雷</button><button data-element="ice">4 冰</button><button data-element="shadow">5 暗影</button></div>
+<label>绝对演出时刻 <output id="time-label">0.00</output>s<input id="timeline" type="range" min="0" max="38" step="0.01" value="0"></label>
+<button id="play">暂停</button><button id="restart">重放同一 seed</button>
+<button id="record">录制12秒WebM</button>
+<p>技能近景：移动鼠标更新方向；WASD移动起点。按1–5施法。执行前先蓄能，真实命中按钮只用于独立事件检查。</p><button id="hit">确认命中事件</button>
+<p class="status" id="status">载入Blender模板…</p><pre id="stats"></pre></aside>
+<script type="module" src="./preview.js"></script></html>

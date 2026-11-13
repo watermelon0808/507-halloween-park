@@ -1,0 +1,33 @@
+async page=>{
+ const out='output/playwright/world-v1';
+ const failures=[],errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+ const checks=[],read=()=>page.evaluate(()=>window.worldV1Review.stats());
+ const check=(id,pass,evidence)=>{checks.push({id,pass:!!pass,evidence});if(!pass)failures.push(id);};
+ await page.waitForFunction(()=>window.worldV1Review?.stats().ready,{timeout:120000});
+ if(!(await read()).playing)await page.getByRole('button',{name:'进入乐园',exact:true}).click();
+ await page.waitForFunction(()=>window.worldV1Review.stats().playing);
+ const before=await read();
+ await page.keyboard.down('w');await page.keyboard.press('Space');await page.waitForTimeout(400);const jump=await read();await page.waitForTimeout(800);await page.keyboard.up('w');const landed=await read();
+ check('run-jump-horizontal-continuity',jump.self.position.y>before.self.position.y+.5&&jump.self.position.z<before.self.position.z-.5,{before:before.self.position,air:jump.self.position,landed:landed.self.position});
+ check('jump-settles',Math.abs(landed.self.position.y-before.self.position.y)<.2,landed.self);
+ await page.keyboard.press('f');await page.waitForTimeout(450);const mount=await read();await page.waitForTimeout(1750);const flying=await read();
+ check('broom-preparation-and-lift',mount.self.action?.kind==='broom-takeoff'&&mount.self.mode==='walk'&&flying.self.mode==='fly',{mount:mount.self.action,flying:flying.self.position});
+ await page.keyboard.down('w');await page.keyboard.down('Space');await page.waitForTimeout(650);await page.keyboard.up('Space');await page.keyboard.up('w');const climbing=await read();
+ check('flight-lift-and-forward-together',climbing.self.position.y>flying.self.position.y+2&&climbing.self.position.z<flying.self.position.z-2,{from:flying.self.position,to:climbing.self.position});
+ await page.keyboard.press('f');await page.waitForTimeout(300);const descending=await read();await page.keyboard.down('d');await page.waitForTimeout(500);await page.keyboard.up('d');const steering=await read();await page.waitForTimeout(3200);const grounded=await read();
+ check('landing-starts-continuously-and-can-steer',descending.self.position.y<climbing.self.position.y&&steering.self.position.x>descending.self.position.x+.5,{from:climbing.self.position,descending:descending.self.position,steering:steering.self.position});
+ check('landing-contact-and-recovery',grounded.self.mode==='walk'&&!grounded.self.action,{position:grounded.self.position,action:grounded.self.action});
+ await page.keyboard.press('n');await page.waitForTimeout(1500);
+ await page.locator('#game').click({position:{x:700,y:450}});
+ await page.mouse.move(700,450);await page.keyboard.down('a');await page.keyboard.press('z');await page.waitForTimeout(250);const prep=await read();await page.mouse.move(865,380,{steps:8});await page.waitForTimeout(500);const active=await read();await page.keyboard.up('a');await page.keyboard.press('Escape');
+ check('fire-windup-and-moving-steered-release',prep.self.action?.kind==='element-fire'&&active.effects.activeCasts>0&&Math.abs(active.self.position.x-prep.self.position.x)>.3&&Math.abs(active.self.yaw-prep.self.yaw)>.05,{preparation:prep.self,active:active.self,effects:active.effects});
+ await page.screenshot({path:out+'/mobile-fire-night.png'});await page.waitForTimeout(2000);
+ await page.getByRole('button',{name:'地图 M'}).click();await page.getByRole('button',{name:'灯尽古都',exact:true}).click();await page.waitForTimeout(6500);const ancient=await read();
+ check('map-travel-to-actual-arrival',ancient.self.position.x>200&&ancient.self.position.z< -300,{position:ancient.self.position,action:ancient.self.action});
+ await page.getByRole('button',{name:'地图 M'}).click();await page.getByRole('button',{name:'暮光大街与月蚀湖',exact:true}).click();await page.waitForTimeout(6500);const returned=await read();
+ check('map-return-from-distant-zone',Math.hypot(returned.self.position.x,returned.self.position.z+80)<6,returned.self.position);
+ await page.screenshot({path:out+'/return-night.png'});
+ check('runtime-no-browser-errors',errors.length===0,errors);
+ const report={time:new Date().toISOString(),scope:'Real browser inputs and public UI. Review hook reads diagnostics only.',checks,errors,failures,stats:await read()};
+ await page.evaluate(report=>window.browserVerification=report,report);return report;
+}
