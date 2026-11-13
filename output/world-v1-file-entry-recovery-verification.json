@@ -1,0 +1,120 @@
+{
+  "checkedAt": "2026-11-13T13:18:33.689018+00:00",
+  "status": "Recovered in a new Chrome HTTP tab; actual 3D scene, joined CLASS507 room and host state observed by parent CUA.",
+  "recoveryObservedByThisAgent": false,
+  "causeConfirmed": true,
+  "cause": "User opened the local HTML file directly with file:// instead of the running HTTP game URL.",
+  "workingLocalEntry": "http://127.0.0.1:8790/public/world-v1.html?room=CLASS507",
+  "workingPublicEntry": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=CLASS507",
+  "checks": [
+    {
+      "id": "correct-http-origin-loads-css-and-js",
+      "passed": true,
+      "evidence": "Real browser loaded the same public HTTP entry with CSS and executed module graph; separate HEAD checks returned text/css and text/javascript."
+    },
+    {
+      "id": "public-cold-load-eventually-ready",
+      "passed": true,
+      "evidence": {
+        "notReadyAtMs": 110967.29999995232,
+        "readyObservedAtMs": 125975.89999997616
+      }
+    },
+    {
+      "id": "real-public-enter-and-wss",
+      "passed": true,
+      "evidence": {
+        "position": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80.84814453125057
+        },
+        "ready": true,
+        "playing": true,
+        "loaded": [
+          "terrain-base",
+          "terrain-structures",
+          "terrain-water",
+          "common",
+          "practicals",
+          "ride-carousel",
+          "corrections",
+          "landscape",
+          "festival",
+          "icons",
+          "ocean",
+          "forest",
+          "ride-ferris",
+          "ride-coaster"
+        ],
+        "connection": "RECOVERY_QA · 1 / 20 人 · 房主"
+      }
+    },
+    {
+      "id": "actual-keyboard-movement",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80
+        },
+        "after": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80.84814453125057
+        }
+      }
+    },
+    {
+      "id": "file-entry-cause-confirmed-by-parent-cua",
+      "passed": true,
+      "evidence": {
+        "observationOwner": "parent agent CUA, not this browser probe",
+        "chromeTabId": 1371861538,
+        "url": "file:///C:/Users/ROG/Desktop/507/halloween-park/public/world-v1.html",
+        "effect": "Absolute /src paths resolve against the file origin; normal HTTP game startup and stylesheet are unavailable."
+      }
+    }
+  ],
+  "publicColdLoadSeparateIssue": {
+    "observedReadyAtMs": 125975.89999997616,
+    "bootGlbRawMB": 208.13,
+    "bootGlbGzipMB": 123.81,
+    "apiGzipBytes": 2144716,
+    "apiDecodedBytes": 20902425,
+    "note": "This slow public first load is a separate issue. It does not explain a completely unstyled file-entry page. Ready was first observed within the sampling interval, not timed exactly."
+  },
+  "errorScopes": {
+    "firstProbePageErrors": [],
+    "firstProbeFailedRequests": [],
+    "enterProbePageErrors": []
+  },
+  "screenshots": [
+    "output/playwright/world-v1/recovery-public-first.png",
+    "output/playwright/world-v1/recovery-public-progress.png",
+    "output/playwright/world-v1/recovery-public-playing.png"
+  ],
+  "probeRoom": "RECOVERY_QA",
+  "ownBrowserClosed": true,
+  "productionCodeChanged": false,
+  "serversOrTunnelsRestarted": false,
+  "old017Modified": false,
+  "limitations": [
+    "One computer through the public tunnel; not a different-operator or twenty-device test.",
+    "Final recovery of the actual user Chrome tab is owned and verified by the parent agent."
+  ],
+  "parentRecovery": {
+    "checkedAt": "2026-11-13T13:24:01.569684+00:00",
+    "browser": "Chrome",
+    "tabId": "1371861545",
+    "url": "http://127.0.0.1:8790/public/world-v1.html?room=CLASS507",
+    "actualEnterObserved": true,
+    "actual3DSceneObserved": true,
+    "roomStatus": "CLASS507 / 1 of 20 / host",
+    "openedNewHttpTab": true,
+    "originalFilePageContentAccessed": false,
+    "desktopShortcut": "C:/Users/ROG/Desktop/本机游乐园试玩.url",
+    "productionCodeChanged": false
+  }
+}
