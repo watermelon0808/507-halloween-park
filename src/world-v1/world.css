@@ -5,3 +5,15 @@
 #invite{max-height:90vh;overflow-y:auto}#invite label{display:block;margin:20px 0 8px;color:#b7b3aa}#invite-link{width:100%;background:#10151d;border:1px solid #56606a;border-radius:6px;color:#f2ebdd;padding:12px;font-size:13px}#invite-copy{margin-top:12px}.invite-room{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid #3c4653}.invite-room strong{color:#d6a45e;overflow-wrap:anywhere}#invite-status{min-height:48px;font-size:13px}#invite-qr-box{text-align:center}#invite-qr-box img{display:block;width:180px;height:180px;border-radius:6px;margin:0 auto;background:#f2ebdd}#invite-qr-box p{font-size:12px;margin-top:10px}
 
 #ride-exit{margin-top:10px;border-color:#d6a45e;font-size:12px}#ride-recall-screen{position:fixed;inset:0;z-index:20;background:#05080d;opacity:0;pointer-events:none}
+
+#skills{width:min(100%,960px);align-items:stretch;justify-content:center}
+#skills button{flex:1 1 120px;min-width:0;max-width:142px;display:flex;flex-direction:column;gap:5px;text-align:center;align-items:center;background:#171d26f5}
+#skills .skill-timing{white-space:pre-line;font-size:11px;line-height:1.45;letter-spacing:0;color:#c4bcae;font-variant-numeric:tabular-nums}
+#skills .skill-state{white-space:pre-line;font-size:12px;line-height:1.5;min-height:36px;color:#b7b3aa;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#skills button[data-phase="windup"],#skills button[data-phase="active"],#skills button[data-phase="recovery"],#skills button[data-phase="buff"]{border-color:#d6a45e}
+#skills button[data-phase="active"] .skill-state,#skills button[data-phase="buff"] .skill-state{color:#eed1a1}
+#skills button[data-phase="cooldown"] .skill-state{color:#9fbfe0}
+#skill-help{margin:0;text-align:center;color:#b7b3aa;font-size:11px;line-height:1.5;max-width:90vw}
+#controls{gap:8px}#interact{bottom:240px}
+@media(max-width:800px){#skills{width:min(100%,580px);flex-wrap:wrap}#skills button{flex:1 1 22%;max-width:142px}#skills .skill-state{font-size:11px}#skill-help{font-size:10px}#interact{bottom:315px}}
+@media(max-height:600px) and (min-width:801px){#controls>div:first-child{display:none}#controls{bottom:8px}#interact{bottom:205px}}

@@ -8,7 +8,8 @@ import { getWorldSurface, resolveWorldStep, WORLD_LIMITS } from '../src/world-v1
 import { getWorldEnvironment } from '../src/world-v1/environment.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const controlsBuild = process.argv.includes('--controls');
+const wanHudBuild = process.argv.includes('--wan-hud');
+const controlsBuild = process.argv.includes('--controls') || wanHudBuild;
 if (!controlsBuild && WORLD_LIMITS.flySpeed !== 13) throw new Error('Historical 5a97 speed contract differs; use --controls for the current build.');
 const read = relative => fs.readFileSync(path.join(root, relative));
 const json = relative => JSON.parse(read(relative).toString('utf8').replace(/^\uFEFF/, ''));
@@ -77,6 +78,7 @@ try {
   }
   if (checks.some(row => !row.passed)) throw new Error('One or more public resource requests failed');
   const html = responses.get('/public/world-v1.html').bytes.toString('utf8');
+  if(wanHudBuild)check('published-C-build-and-skill-timing-markup',html.includes('20261114C')&&html.includes('skill-timing')&&html.includes('skill-state'));
   check('html-invite-and-safe-ride-exit-controls', html.includes('id="invite-button"') && html.includes('id="ride-exit"'), { ids: ['invite-button', 'ride-exit'] });
   const remoteAccess = JSON.parse(responses.get('/assets/world-v1/preview/access.json').bytes);
   check('published-access-matches-current-origin', remoteAccess.publicOrigin === origin && remoteAccess.qrUrl === access.qrUrl && remoteAccess.qrRoom === access.qrRoom);
@@ -153,6 +155,6 @@ const report = { checkedAt: new Date().toISOString(), passed: !failure && checks
     'The complete API seat/collision/manifest metadata and the small HTML/access/QR bodies were actually downloaded.',
     'Two WSS clients ran on one computer through the public tunnel. This is not testing separate physical networks, external classmates, twenty devices, gameplay FPS, or classroom capacity.',
     'Temporary public access depends on the current computer, server, and tunnel remaining online.'] };
-fs.writeFileSync(path.join(root, controlsBuild?'output/world-v1-controls-public-verification.json':'output/world-v1-performance-public-verification.json'), JSON.stringify(report, null, 2) + '\n');
+fs.writeFileSync(path.join(root, wanHudBuild?'output/world-v1-wan-hud-public-verification.json':controlsBuild?'output/world-v1-controls-public-verification.json':'output/world-v1-performance-public-verification.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ passed: report.passed, checks: checks.length, origin, failure, clientsClosed: clients.every(c => c.ws.readyState === WebSocket.CLOSED) }));
 if (!report.passed) process.exitCode = 1;

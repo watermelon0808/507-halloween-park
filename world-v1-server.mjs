@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 import {gzipSync} from 'node:zlib';
 import {WebSocketServer,WebSocket} from 'ws';
-import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
+import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,getWorldInputLease,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
 import {createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from './src/world-v1/npcs.js';
 import {WORLD_V1_DATA as D,getWaterFootprint,getWaterVolume} from './src/world-v1/terrain-rules.js';
 import {getWorldEnvironment} from './src/world-v1/environment.js';
@@ -14,6 +14,8 @@ const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const json=p=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8').replace(/^\uFEFF/,''));}catch{return null;}};
 const send=(ws,v)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(v));};
 const zero=p=>({seq:p.lastSeq<0?0:p.lastSeq,forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false});
+const movingInput=v=>v&&Math.abs(v.forward)+Math.abs(v.strafe)+Math.abs(v.lift)>0;
+const inputLease=s=>getWorldInputLease(s.transportRttMs,s.heldInputGapSeconds);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const parkFiles=new Set(['skeleton-soldier.glb','broom-v1.glb','fishing-action-props.glb']);
 const acceptsGzip=req=>(req.headers['accept-encoding']??'').split(',').some(part=>{const[token,...params]=part.trim().split(';');return token==='gzip'&&!params.some(p=>/^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(p));});
@@ -143,8 +145,12 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   }
   function handle(s,m,time){
     if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.type!=='string')return;if(m.type==='join'){join(s,m);return;}if(!s.room){notice(s,'请先加入房间。');return;}const room=s.room,p=room.players.get(s.id);
-    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;s.lastSeq=v.seq;s.input=v;s.inputAt=time;const frame={at:time,input:v},history=s.inputHistory;if(history.at(-1)?.at===time)history[history.length-1]=frame;else history.push(frame);if(history.length>96)history.splice(0,history.length-96);return;}
-    if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null});return;}
+    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;const gap=time-s.inputAt;
+      // Learn application delivery gaps only during continuous held movement.
+      // Idle/resume and long absences cannot inflate the next movement lease.
+      s.heldInputGapSeconds=movingInput(v)&&movingInput(s.input)&&gap>=0&&gap<=2?Math.max(gap,(s.heldInputGapSeconds??0)*Math.exp(-gap/8)):0;
+      s.lastSeq=v.seq;s.input=v;s.inputAt=time;const frame={at:time,input:v,leaseSeconds:inputLease(s)},history=s.inputHistory;if(history.at(-1)?.at===time)history[history.length-1]=frame;else history.push(frame);if(history.length>96)history.splice(0,history.length-96);return;}
+    if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null,inputLeaseSeconds:inputLease(s),transportRttMs:s.transportRttMs??null,inputReceiptGapSeconds:s.heldInputGapSeconds??0});return;}
     if(m.type==='cancel'||m.type==='action'&&m.kind==='cancel'){if(p.action?.kind==='zone-transit'&&time<p.action.recoverAt){p.action=null;notice(s,'传送已取消。');emit(room,{type:'action-cancelled',playerId:p.id});}return;}
     if(m.type==='action'){
       if(p.arena?.respawnAt&&p.arena.respawnAt>time){notice(s,'请等待复位。');return;}
@@ -156,10 +162,17 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     notice(s,'未知消息。');
   }
   server.on('upgrade',(req,socket,head)=>{if(req.url!=='/ws'){socket.destroy();return;}wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));});
+  function probeTransport(s){
+    const at=performance.now();if(s.ws.readyState!==WebSocket.OPEN||s.transportProbe&&at-s.transportProbe.at<5000)return;
+    const probe={token:crypto.randomBytes(8),at};s.transportProbe=probe;
+    s.ws.ping(probe.token,false,error=>{if(error&&s.transportProbe===probe)s.transportProbe=null;});
+  }
   wss.on('connection',ws=>{
     if(sessions.size>=640){ws.close(1013,'Server full');return;}const s={ws,room:null,id:null,tokens:80,tokenAt:clock(),lastSeq:-1};sessions.set(ws,s);s.joinTimer=setTimeout(()=>{if(!s.room)ws.close(1008,'Join required');},10000);s.joinTimer.unref();
     ws.on('message',(raw,binary)=>{const time=clock();s.tokens=Math.min(80,s.tokens+Math.max(0,time-s.tokenAt)*50);s.tokenAt=time;if(binary||raw.length>8192||s.tokens<1){ws.close(1008,'Message limit');return;}s.tokens--;let m;try{m=JSON.parse(raw.toString());}catch{notice(s,'消息格式错误。');return;}try{handle(s,m,time);}catch(error){notice(s,'请求未能执行。');console.error('World v1 request failed:',error.message);}});
+    ws.on('pong',data=>{const probe=s.transportProbe;if(!probe||!data.equals(probe.token))return;const measured=Math.max(0,performance.now()-probe.at);s.transportRttMs=s.transportRttMs===undefined?measured:s.transportRttMs*.8+measured*.2;s.transportProbe=null;});
     ws.on('close',()=>{leave(s);sessions.delete(ws);});ws.on('error',()=>{});
+    probeTransport(s);
   });
   function updateCombat(room,p,time){
     const a=p.action;if(!a?.element||time<a.effectAt||time>=a.recoverAt||time-(a.lastTraceAt??-Infinity)<.09)return;a.lastTraceAt=time;a.hitIds??=[];const origin={x:p.position.x,y:p.position.y+1.3,z:p.position.z},d=normalizeWorldDirection(a.direction??worldLookDirection(p.yaw,p.pitch));if(!d)return;
@@ -175,7 +188,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       for(const s of sessions.values()){if(s.room!==room)continue;let p=room.players.get(s.id);
         p=applyWorldTransit(p,time);if(p.action?.kind==='zone-transit'&&p.action.applied&&time>=p.action.endAt)p.action=null;const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success)p.quest.fish++;p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
         const rideBefore=p.ride,history=s.inputHistory;
-        p=advanceWorldPlayerToTime(p,p.arena?.respawnAt&&time<p.arena.respawnAt?zero(p):history,time,environmentFor(room,time));
+        p=advanceWorldPlayerToTime(p,p.arena?.respawnAt&&time<p.arena.respawnAt?zero(p):history,time,{...environmentFor(room,time),inputLeaseSeconds:inputLease(s)});
         if(history.length>1)history.splice(0,history.length-1);
         if(rideBefore&&!p.ride&&pending?.kind==='ride-recall'){const ride=room.rides[rideBefore.id];if(ride?.seats?.[rideBefore.seatIndex]===p.id)delete ride.seats[rideBefore.seatIndex];}
         p=advanceWorldQuest(p,time,data.npcs);
@@ -191,8 +204,9 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     }
   }
   const interval=setInterval(tick,50);interval.unref();
-  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve();});}).catch(error=>{clearInterval(interval);wss.close();throw error;});
-  let closed=false;async function close(){if(closed)return;closed=true;clearInterval(interval);for(const ws of sessions.keys())ws.terminate();await new Promise(resolve=>wss.close(()=>resolve()));await new Promise(resolve=>server.close(()=>resolve()));}
+  const transportInterval=setInterval(()=>{for(const s of sessions.values())probeTransport(s);},2000);transportInterval.unref();
+  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,host,()=>{server.off('error',reject);resolve();});}).catch(error=>{clearInterval(interval);clearInterval(transportInterval);wss.close();throw error;});
+  let closed=false;async function close(){if(closed)return;closed=true;clearInterval(interval);clearInterval(transportInterval);for(const ws of sessions.keys())ws.terminate();await new Promise(resolve=>wss.close(()=>resolve()));await new Promise(resolve=>server.close(()=>resolve()));}
   return{server,wss,port:server.address().port,address:server.address(),close,rooms,tick};
 }
 if(process.argv[1]&&pathToFileURL(path.resolve(process.argv[1])).href===import.meta.url){const app=await createWorldV1Server({port:Number(process.env.WORLD_V1_PORT??8790),host:process.env.WORLD_V1_HOST??'0.0.0.0'});console.log(`World 1.0 development server: http://127.0.0.1:${app.port}`);for(const signal of['SIGINT','SIGTERM'])process.on(signal,async()=>{await app.close();process.exit(0);});}

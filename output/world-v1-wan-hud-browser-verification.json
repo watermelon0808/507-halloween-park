@@ -1,0 +1,72 @@
+{
+  "checkedAt": "2026-11-13T18:25:35.991Z",
+  "scope": "Real8796 game UI, native keyboard casting/moving, authority giant buff and actual cooldown countdown. No forced player state, local browser only; separate WAN wire report covers network.",
+  "passed": true,
+  "checks": [
+    {
+      "id": "real-keyboard-cast-preparation-visible",
+      "passed": true,
+      "evidence": "Z 火焰\n释放 1.5秒\n共享CD2.45秒\n准备 0.5秒\n共享冷却 2.4秒"
+    },
+    {
+      "id": "current-shared-cooldown-on-all-five-elements",
+      "passed": true,
+      "evidence": [
+        "释放 1.5秒\n共享冷却 1.9秒",
+        "共享冷却 1.9秒",
+        "共享冷却 1.9秒",
+        "共享冷却 1.9秒",
+        "共享冷却 1.9秒"
+      ]
+    },
+    {
+      "id": "cast-keeps-real-keyboard-movement",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80.10108046531677
+        },
+        "position": {
+          "x": 0,
+          "y": 4.05999994277954,
+          "z": -83.31265044212344
+        },
+        "blocked": null
+      }
+    },
+    {
+      "id": "recovery-separate-from-cooldown",
+      "passed": true,
+      "evidence": "Z 火焰\n释放 1.5秒\n共享CD2.45秒\n收招 0.2秒\n共享冷却 0.3秒"
+    },
+    {
+      "id": "cooldown-expiry-restores-ready-label",
+      "passed": true,
+      "evidence": "Z 火焰\n释放 1.5秒\n共享CD2.45秒\n可释放"
+    },
+    {
+      "id": "giant-effect-and-cooldown-shown-independently",
+      "passed": true,
+      "evidence": "G 巨化\n持续 15秒\n冷却 45秒\n变身 0.3秒\n巨化 15.0秒\n冷却 44.1秒"
+    },
+    {
+      "id": "held-W-repeat-resumes-after-control-reset",
+      "passed": true,
+      "evidence": {
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -3.799999999999866
+        }
+      }
+    },
+    {
+      "id": "no-uncaught-browser-errors",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "errors": []
+}

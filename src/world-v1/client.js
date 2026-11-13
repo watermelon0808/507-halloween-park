@@ -6,6 +6,7 @@ import { createWorldClock, createWorldPrediction, locomotionFacing, flightTurnBa
 import { createClientProfiler } from './client-performance.js';
 import { createActorPoseVisibility, hasFishingPose, writeText, placeLabel } from './actor-work.js';
 import { getInviteDetails } from './invite.js';
+import { createSkillHud } from './skill-hud.js';
 import { STATIC_CAMERA_PROXY_LAYER } from './static-batches.js';
 import { createRideCamera, getBoundedRideSeat, rideRecallOpacity, isCameraObstacle } from './ride-camera.js';
 import { createSkeleton, createFirstPersonHands } from '../avatar.js';
@@ -22,6 +23,8 @@ const elements=new Map(),$=s=>{let node=elements.get(s);if(!node){node=document.
 const cpu=createClientProfiler({enabled:params.has('review')||params.has('profile')});
 const quality=localStorage.getItem('world-v1-quality')||'medium';$('#quality').value=quality;
 const keys=new Set(),actors=new Map(),npcActors=new Map(),seenActions=new Set(),seenShows=new Set();
+const heldControlCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','ControlLeft','ControlRight','KeyT','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+const skillHud=createSkillHud($('#skills'));
 const stage=createWorldScene($('#game'),{quality,onProgress:(id,loaded,total)=>{if(!ready)$('#load-text').textContent=`正在准备 ${label(id)} · ${Math.min(100,Math.round(loaded/total*100))}%`;},onError:(id,error)=>{console.error('Authored scene failed',id,error);notify('场景载入失败，请刷新重试：'+label(id),9000);}});
 const effects=createWorldEffects(stage.scene,{quality,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});
 const audio=createRideAudio();let lastSoundAction=null;
@@ -101,7 +104,7 @@ updateLookHint();
 addEventListener('keydown',e=>{
  if(!playing||e.target.matches('input,select,textarea'))return;
  if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
- if(e.repeat)return;
+ if(e.repeat){if(heldControlCodes.has(e.code)&&!anyDialog()&&document.hasFocus()&&!document.hidden)keys.add(e.code);return;}
  if(e.code==='KeyM'){if($('#map').open)$('#map').close();else openDialog('#map');return;}
  if(e.code==='Escape'){release();return;}if(anyDialog())return;
  keys.add(e.code);
@@ -141,7 +144,7 @@ function connect(){
     for(const show of shows)if(!seenShows.has(show.id)){seenShows.add(show.id);effects.fireworks(show);for(const rack of fireworkRacks)rack.removeFromParent();fireworkRacks=effects.getLaunchSites().map(p=>effects.placeLauncher(p)).filter(Boolean);}
     $('#host-controls').hidden=self?.id!==hostId;
     $('#connection').textContent=`${room} · ${players.length} / 20 人${self?.id===hostId?' · 房主':''}`;
-    if(m.type==='welcome'&&!welcomed){welcomed=true;resolve(m);}
+    if(m.type==='welcome'&&!welcomed){welcomed=true;const joinedSocket=ws;for(const delay of[0,250,750])setTimeout(()=>{if(ws===joinedSocket&&ws.readyState===WebSocket.OPEN)send({type:'ping',echo:performance.now()});},delay);resolve(m);}
    }
   };
   ws.onerror=()=>{if(!welcomed)reject(new Error('无法连接试玩服务器'));};
@@ -255,6 +258,7 @@ function frame(t){
  frameTimer.update(t);const dt=Math.max(0,frameTimer.getDelta());frameDelta=dt;frameAt=t;const time=now();frameCount++;if(t-fpsAt>1000){fps=Math.round(frameCount*1000/(t-fpsAt));fpsAt=t;frameCount=0;}
  if(playing&&predicted){if(!anyDialog())turnLook((Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*750*dt,(Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp')))*550*dt);const i=input();if(t-sendAt>50){send(i);sendAt=t;}if(t-pingAt>5000){send({type:'ping',echo:t});pingAt=t;}
   frameInput=i;predicted=prediction.advance(i,time,dt,environment());
+  skillHud.update({player:predicted,time,dayMode,canCastByDay:dayMode==='night'||!!predicted.arena||api.npcs.some(n=>(n.role==='lesson'||predicted.quest?.active?.regionId==='anime'&&n.id==='anime-core')&&Math.hypot(predicted.position.x-n.position.x,predicted.position.y-n.position.y,predicted.position.z-n.position.z)<=n.interactionRadius)});
   cpu.end('prediction',segment);segment=cpu.start();stage.sampleRides(time,network?.rides||{});updateRideView(dt,time);cpu.end('rides',segment);segment=cpu.start();updateActors(dt,time);cpu.end('actors',segment);segment=cpu.start();updateCamera(dt,time);cpu.end('camera',segment);segment=cpu.start();updateNPCs(dt,time);cpu.end('npcs',segment);segment=cpu.start();
   const region=stage.getRegion(predicted.position);writeText($('#region'),label(region));writeText($('#time-label'),dayMode==='night'?'万圣夜 · 百鬼巡游':'白昼 · 自由游园');
   const quest=predicted.quest,q=quest?.active,task=q&&WORLD_REGION_TASKS[q.regionId];writeText($('#objective-text'),task?`${task.name} ${q.stage}/${q.total} · ${q.stage===q.total?'返回向导交回记录':task.brief}`:'靠近工作人员，按 E 交谈与参加项目');

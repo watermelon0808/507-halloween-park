@@ -3,7 +3,11 @@ import {WORLD_V1_DATA as D,getGroundSurface,getWaterVolume,isInDryCityAir,resolv
 export const WORLD_LIMITS=Object.freeze({roomCapacity:20,tickRate:20,radius:.35,bodyHeight:1.8,walkSpeed:3.8,sprintSpeed:8,flySpeed:10.4,flySprintSpeed:20,flyLiftSpeed:6.4,flySprintLiftSpeed:12,swimSpeed:2.6,swimSprintSpeed:5.6,swimLiftSpeed:1.9,swimSprintLiftSpeed:4,inputTimeout:.35});
 export const WORLD_SPAWN=Object.freeze({...D.transportNodes.entry});
 export const WORLD_ELEMENTS=Object.freeze({fire:{windup:.55,active:1.5,recovery:.3},water:{windup:.75,active:1.5,recovery:.35},lightning:{windup:.9,active:.8,recovery:.4},ice:{windup:.8,active:1.25,recovery:.4},shadow:{windup:.9,active:1.4,recovery:.5}});
+export const WORLD_GIANT=Object.freeze({windup:.95,active:.25,recovery:.3,duration:15,cooldown:45});
+export const WORLD_INPUT_GRACE=Object.freeze({warmup:.75,maximum:2});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+// Native server-measured RTT, plus bounded delivery/scheduling tolerance.
+export const getWorldInputLease=(rttMs,receiptGapSeconds=0)=>clamp(Math.max(Number.isFinite(rttMs)&&rttMs>=0?rttMs*.001*1.5+.25:WORLD_INPUT_GRACE.warmup,Number.isFinite(receiptGapSeconds)&&receiptGapSeconds>0?receiptGapSeconds+.15:0),WORLD_LIMITS.inputTimeout,WORLD_INPUT_GRACE.maximum);
 export const isWorldPoint=p=>!!p&&['x','y','z'].every(k=>typeof p[k]==='number'&&Number.isFinite(p[k]));
 export const worldDistance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const copy=s=>({...s,position:{...s.position},velocity:{...(s.velocity??{x:0,y:0,z:0})},cooldowns:{...s.cooldowns},quest:structuredClone(s.quest??{}),action:s.action?structuredClone(s.action):null,ride:s.ride?structuredClone(s.ride):null});
@@ -77,7 +81,7 @@ export function startWorldAction(state,message,time,environment={}){
     if(p.mode!=='walk'||!p.grounded)return fail('需要在地面起跳。');phases={windup:.12,active:.75,recovery:.14};p.cooldowns.jump=time+1.05;
   }else if(kind==='giant'){
     if(p.mode!=='walk'||p.giantUntil>time)return fail('当前无法变大。');
-    if(blockAt(p.position,environment.colliders??[],1.05,5.4)||resolveTerrainStep(p.position,p.position,{bodyHeight:5.4,radius:1.05}).blocked)return fail('这里没有足够空间变大。');phases={windup:.95,active:.25,recovery:.3};p.cooldowns.giant=time+45;
+    if(blockAt(p.position,environment.colliders??[],1.05,5.4)||resolveTerrainStep(p.position,p.position,{bodyHeight:5.4,radius:1.05}).blocked)return fail('这里没有足够空间变大。');phases=WORLD_GIANT;p.cooldowns.giant=time+WORLD_GIANT.cooldown;
   }else if(kind==='dive'){
     if(!['swim','dive'].includes(p.mode))return fail('需要先进入水域。');phases={windup:.45,active:.65,recovery:.3};details.targetMode=p.mode==='swim'?'dive':'swim';
   }else if(p.mode==='fly'){
@@ -113,7 +117,7 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
   if(a?.kind==='ride-recall'&&!a.applied&&time>=a.recoverAt&&isWorldPoint(a.target)){
     const arrived=forceWorldTravel(p,a.target,time);arrived.action=time<a.endAt?{...a,applied:true}:null;arrived.travelEpoch=(p.travelEpoch??0)+1;return arrived;
   }
-  if(a&&time>=a.effectAt){if(a.kind==='giant'&&!a.applied){p.giantUntil=a.effectAt+15;a.applied=true;}if(a.kind==='dive'&&!a.applied){p.mode=a.targetMode;a.applied=true;}}
+  if(a&&time>=a.effectAt){if(a.kind==='giant'&&!a.applied){p.giantUntil=a.effectAt+WORLD_GIANT.duration;a.applied=true;}if(a.kind==='dive'&&!a.applied){p.mode=a.targetMode;a.applied=true;}}
   const giant=p.giantUntil>time,radius=giant?1.05:.35,bodyHeight=giant?5.4:1.8;
   if(p.ride){const r=p.ride,definition=rides[r.id],elapsed=r.startAt===null||r.startAt===undefined?0:Math.max(0,Math.min(time-r.startAt,definition?.duration??0)),pose=getRideSeatPose(definition,r.seatIndex,elapsed);if(pose){
     if(r.phase==='boarding'){p.position=sampleWorldPath(r.path,(time-r.boardAt)*3);if(time>=r.sitAt){const u=clamp((time-r.sitAt)/Math.max(.001,r.readyAt-r.sitAt),0,1),blend=u*u*(3-2*u);p.position=interpolatePoint(r.path.at(-1),pose.position,blend);if(time>=r.readyAt)r.phase='seated';}}
@@ -154,13 +158,14 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
 export function advanceWorldPlayerToTime(state,input,time,environment={}){
   if(!Number.isFinite(time)||!Number.isFinite(state.updatedAt)||time<=state.updatedAt)return state;
   const start=Math.max(state.updatedAt,time-.25),history=Array.isArray(input)?input.slice(-96):null;
+  const inputLease=Number.isFinite(environment.inputLeaseSeconds)?clamp(environment.inputLeaseSeconds,WORLD_LIMITS.inputTimeout,WORLD_INPUT_GRACE.maximum):WORLD_LIMITS.inputTimeout;
   let p=state.updatedAt<start?{...state,updatedAt:start}:state;
   let cursor=-1;
   for(let i=0;p.updatedAt<time&&i<6+(history?.length??0)*2;i++){
     const from=p.updatedAt;let sample=time-from<=.050001?time:from+.05,controls=input;
     if(history){
       while(cursor+1<history.length&&history[cursor+1].at<=from)cursor++;
-      const frame=history[cursor],next=history[cursor+1]?.at,expiry=frame?frame.at+WORLD_LIMITS.inputTimeout:-Infinity;
+      const frame=history[cursor],next=history[cursor+1]?.at,lease=Number.isFinite(frame?.leaseSeconds)?clamp(frame.leaseSeconds,WORLD_LIMITS.inputTimeout,WORLD_INPUT_GRACE.maximum):inputLease,expiry=frame?frame.at+lease:-Infinity;
       if(next>from)sample=Math.min(sample,next);if(expiry>from)sample=Math.min(sample,expiry);
       controls=frame&&from<expiry?frame.input:{seq:Math.max(0,p.lastSeq),forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false};
     }

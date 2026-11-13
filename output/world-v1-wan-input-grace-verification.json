@@ -1,0 +1,144 @@
+{
+  "checkedAt": "2026-11-13T18:25:02.178Z",
+  "passed": true,
+  "scope": "Backend rule/real loopback-WebSocket tests only. Native transport RTT uses real monotonic time. Session isolation/expiry use an explicitly injected simulation clock; the 600ms-cadence nominal-speed case uses the default real clock. Full-stack C public deployment remains to be verified separately.",
+  "changes": {
+    "sharedDefaultTimeoutSeconds": 0.35,
+    "initialServerGraceSeconds": 0.75,
+    "maximumSeconds": 2,
+    "nativeRttMeasurement": "Random 8-byte native WS ping token, echoed pong must match this session; monotonic RTT, EWMA .8 previous+.2 sample; probe each2s. Application self-reported RTT/lease/timestamps are not trusted.",
+    "nativePolicySeconds": "clamp(.35,2,.25+1.5*smoothedNativeRttSeconds)",
+    "receiptFallback": "Only consecutive held movement inputs learn trusted server-receipt gaps <=2s. Recent maximum gap decays with an8s time constant. Gap+.15s is a lower bound for the next input lease; idle, resume and >2s absence clear learning.",
+    "leaseFrozenAtInputReceipt": true,
+    "latePongCannotRenewAnExpiredInput": true,
+    "explicitZeroTakesEffectAtActualReceipt": true,
+    "pongAloneDoesNotRefreshInput": true,
+    "disconnectRemovesPlayer": true,
+    "speedAndCollisionSweepUnchanged": true,
+    "actualElapsedPhysicsAndCatchUpCapUnchanged": true,
+    "applicationPongDiagnostics": [
+      "inputLeaseSeconds",
+      "transportRttMs",
+      "inputReceiptGapSeconds"
+    ],
+    "publicApiLimitsInputTimeoutMeaning": "The shared .35s default; per-session trusted transport grace is diagnostic in application pong, not a user-selectable movement speed."
+  },
+  "observations": {
+    "nativeSessionIsolation": {
+      "slow": {
+        "type": "pong",
+        "time": 1790000000,
+        "echo": 2,
+        "inputLeaseSeconds": 1.1505494499999998,
+        "transportRttMs": 600.3662999999999,
+        "inputReceiptGapSeconds": 0
+      },
+      "fast": {
+        "type": "pong",
+        "time": 1790000000,
+        "echo": 1,
+        "inputLeaseSeconds": 0.35,
+        "transportRttMs": 1.1660000000001673,
+        "inputReceiptGapSeconds": 0
+      },
+      "nativePongsKeptAlive": 2,
+      "explicitStopImmediate": true,
+      "staleInputStoppedWithinTwoSeconds": true
+    },
+    "smallNativeRttApplicationGapFallback": {
+      "lowNativeRttWithLearnedGap": {
+        "type": "pong",
+        "time": 1790000000.625,
+        "echo": 3,
+        "inputLeaseSeconds": 0.775,
+        "transportRttMs": 5.90059999999994,
+        "inputReceiptGapSeconds": 0.625
+      },
+      "explicitIdleCleared": {
+        "type": "pong",
+        "time": 1790000001.875,
+        "echo": 6,
+        "inputLeaseSeconds": 0.35,
+        "transportRttMs": 5.90059999999994,
+        "inputReceiptGapSeconds": 0
+      },
+      "resumedWithoutInflation": {
+        "type": "pong",
+        "time": 1790000004.875,
+        "echo": 7,
+        "inputLeaseSeconds": 0.35,
+        "transportRttMs": 5.90059999999994,
+        "inputReceiptGapSeconds": 0
+      },
+      "longAbsenceNotLearned": {
+        "type": "pong",
+        "time": 1790000006.975,
+        "echo": 8,
+        "inputLeaseSeconds": 0.35,
+        "transportRttMs": 5.90059999999994,
+        "inputReceiptGapSeconds": 0
+      }
+    },
+    "realClockSixHundredMillisecondInputCadence": {
+      "measuredNativeTransportRttMs": 662.8756999999996,
+      "serverLeaseSeconds": 1.2443135499999993,
+      "inputCadenceMs": 600,
+      "actualAuthoritySpeed": 3.8000000000000416,
+      "samples": 41
+    }
+  },
+  "tests": {
+    "count": 40,
+    "pass": 40,
+    "fail": 0,
+    "command": "node --test tests/world-v1-wan-input-grace.test.mjs tests/world-v1-authoritative-clock.test.mjs tests/world-v1-speed-recall.test.mjs tests/world-v1-ride-recall-server.test.mjs tests/world-v1-game-rules.test.mjs tests/world-v1-server.test.mjs tests/world-v1-locomotion-tuning.test.mjs",
+    "coverage": [
+      "bounded lease and unchanged default",
+      "thin-wall swept collision",
+      "native nonce check and per-session RTT isolation",
+      "untrusted message fields ignored",
+      "explicit stop",
+      "idle/background resume excludes gap learning",
+      "old frozen lease never renewed by later RTT",
+      "no input expires within hard2s despite native pongs",
+      "socket disconnect removes only own player",
+      "600ms real control gaps retain nominal3.8m/s",
+      "all existing jump/giant/aim/flight/ride recall/photo/map regressions"
+    ],
+    "localRawLog": {
+      "path": ".git/wan-input-grace-tests.log",
+      "sha256": "ddf2a32cce9a32b3b11a1a9ab4f7b6efd1bbd84d6523e6b4a3db1e8a45595ee2",
+      "includedInBackup": false
+    }
+  },
+  "finalSources": [
+    {
+      "path": "src/world-v1/game-rules.js",
+      "sha256": "227ab0fae51a7ca2c882b8a836f30724f61a81d573ebe714e8e867de03976e98"
+    },
+    {
+      "path": "world-v1-server.mjs",
+      "sha256": "432869d92b4b76100c580b7423b5fd6946c4413c3e9aaa8ad977e20d0388f995"
+    },
+    {
+      "path": "tests/world-v1-wan-input-grace.test.mjs",
+      "sha256": "dbbea34998b0afad6005b05737dbd102b7b6f8318a6dac42d1cf3762fd6ffd5a"
+    }
+  ],
+  "preservedEvidence": [
+    {
+      "path": "output/world-v1-wan-input-audit-verification.json",
+      "sha256": "29d4331d186901798a83a695e75d6de911e073fc8185fe8f218f614700e20470"
+    },
+    {
+      "path": "output/world-v1-rubberband-public-wire-verification.json",
+      "sha256": "300d999d37e0d4bad3f96d9ca5d6d444471c679dcabcb20007d1ca17840c172c"
+    }
+  ],
+  "limits": [
+    "Cloudflare native control-frame RTT behavior is not asserted here. The low-native-RTT application-gap test independently covers that policy edge; actual deployed C RTT and behavior must still be measured.",
+    "An unseen first delivery burst can exceed the initial grace before receipt-gap learning; the lease is deliberately finite and does not promise arbitrary outage compensation.",
+    "This task did not restart the live B server, change CLASS507, alter model assets or run GPU/browser rendering.",
+    "Backend grace and client presentation/clock fixes are separate; a C client connected to an old B server does not validate the new server grace."
+  ]
+}

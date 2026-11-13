@@ -1,4 +1,4 @@
-import {advanceWorldPlayer} from './game-rules.js';
+import {WORLD_LIMITS,advanceWorldPlayer,resolveWorldStep} from './game-rules.js';
 
 const copy=p=>structuredClone(p);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
@@ -13,10 +13,12 @@ export function createWorldClock(epochSeconds,monotonicMs){
    const rtt=receivedMs-sentMs;if(![serverTime,sentMs,receivedMs].every(Number.isFinite)||rtt<0||rtt>20000)return;
    const candidate=serverTime+rtt/2000-receivedMs/1000;
    if(!anchored){offset=target=candidate;last=serverTime+rtt/2000;lastMs=receivedMs;anchored=true;}
-   else if(rtt<=bestRtt*1.5+4)target=candidate;
+   else if(rtt<=bestRtt+4)target=candidate;
    bestRtt=Math.min(bestRtt,rtt);
   },
-  now(ms){const dt=Math.max(0,ms-lastMs)/1000;lastMs=Math.max(lastMs,ms);offset+=Math.max(-dt*.01,Math.min(dt*.01,target-offset));last=Math.max(last,ms/1000+offset);return last;},
+  // A slow/asymmetric welcome can be hundreds of ms off. Better early pings
+  // must settle in seconds, without reversing time or freezing action clocks.
+  now(ms){const dt=Math.max(0,ms-lastMs)/1000;lastMs=Math.max(lastMs,ms);offset+=Math.max(-dt*.1,Math.min(dt*.1,target-offset));last=Math.max(last,ms/1000+offset);return last;},
   stats:()=>({anchored,bestRttMs:Number.isFinite(bestRtt)?bestRtt:null,clockCorrectionSeconds:target-offset}),
  };
 }
@@ -25,17 +27,25 @@ export function createWorldClock(epochSeconds,monotonicMs){
 // time. Rendering has its own decaying error, so a 20Hz packet never teleports
 // the displayed body or the camera that follows it.
 export function createWorldPrediction(){
- let state=null,history=[],lastAuthority=-Infinity,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0;
+ let state=null,history=[],lastAuthority=-Infinity,authorityPosition=null,authorityVelocity=null,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0,boundedCorrections=0,presentationClamps=0;
  function integrate(player,input,to,environment){
   let p=player;
   while(to-p.updatedAt>1e-6){const dt=Math.min(.05,to-p.updatedAt);p=advanceWorldPlayer(p,input,dt,p.updatedAt+dt,environment);steps++;}
   return p;
  }
  function presentation(){return state?{x:state.position.x+offset.x,y:state.position.y+offset.y,z:state.position.z+offset.z}:null;}
+ function constrainPresentation(environment){
+  if(Math.hypot(offset.x,offset.y,offset.z)<.001||state.ride)return;
+  const intended=presentation(),giant=state.giantUntil>state.updatedAt;
+  const safe=resolveWorldStep(state.position,intended,{...environment,mode:state.mode,airborne:state.mode!=='walk'||!state.grounded,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8});
+  if(safe.blocked||distance(safe.position,intended)>.001){offset={x:safe.position.x-state.position.x,y:safe.position.y-state.position.y,z:safe.position.z-state.position.z};presentationClamps++;}
+ }
  function receive(authority,environment){
   if(!authority||authority.updatedAt<lastAuthority)return state;
   const startSteps=steps;
-  lastAuthority=authority.updatedAt;
+  const authorityGap=Math.max(0,authority.updatedAt-lastAuthority),speed=Math.max(Math.hypot(WORLD_LIMITS.flySprintSpeed,WORLD_LIMITS.flySprintLiftSpeed),Math.hypot(authority.velocity?.x||0,authority.velocity?.y||0,authority.velocity?.z||0),Math.hypot(authorityVelocity?.x||0,authorityVelocity?.y||0,authorityVelocity?.z||0));
+  const relocated=authorityPosition&&distance(authorityPosition,authority.position)>4+speed*authorityGap;
+  lastAuthority=authority.updatedAt;authorityPosition={...authority.position};authorityVelocity=authority.velocity;
   const old=state,target=Math.max(authority.updatedAt,old?.updatedAt??authority.updatedAt),gap=old?authority.updatedAt-old.updatedAt:0;
   // Compare both trajectories at the same time. Comparing a newer packet to
   // the last rendered frame would manufacture a fresh one-frame lag at 20Hz.
@@ -44,10 +54,11 @@ export function createWorldPrediction(){
   let next=copy(authority);
   for(const frame of history){if(frame.to<=next.updatedAt||frame.from>=target)continue;const end=Math.min(frame.to,target);if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);next=integrate(next,frame.input,end,environment);}
   if(target>next.updatedAt)next=integrate(next,lastInput??zero(next),target,environment);
-  const hard=!old||gap>.5||old.id!==next.id||old.travelEpoch!==next.travelEpoch||distance(old.position,next.position)>4||!!old.ride||!!next.ride;
+  const hard=!old||gap>.5||old.id!==next.id||old.travelEpoch!==next.travelEpoch||!!relocated||!!old.ride||!!next.ride;
   state=next;lastCorrection=shown?distance(shown,next.position):0;
   if(hard){offset={x:0,y:0,z:0};if(old)snaps++;}
   else offset={x:shown.x-next.position.x,y:shown.y-next.position.y,z:shown.z-next.position.z};
+  constrainPresentation(environment);
   history=history.filter(frame=>frame.to>authority.updatedAt-.05);
   replaySteps=steps-startSteps;
   return state;
@@ -55,14 +66,20 @@ export function createWorldPrediction(){
  function advance(input,time,dt,environment){
   if(!state)return null;
   const startSteps=steps;requestedTime=time;
-  const from=state.updatedAt,to=Math.max(from,Math.min(time,from+.25));lastInput={...input};
+  const from=state.updatedAt,to=Math.max(from,Math.min(time,from+.25)),before=state.position;lastInput={...input};
   if(to>from){history.push({from,to,input:lastInput});state=integrate(state,lastInput,to,environment);}
-  const decay=Math.exp(-Math.max(0,dt)*10);offset.x*=decay;offset.y*=decay;offset.z*=decay;
+  // Fast exponential error removal can exceed this frame's real movement and
+  // visibly walk backwards on WAN. Bound its speed and opposite-travel part.
+  const amount=1-Math.exp(-Math.max(0,dt)*10),length=Math.hypot(offset.x,offset.y,offset.z),factor=length?Math.min(amount,Math.max(0,dt)*4/length):0;
+  const correction={x:-offset.x*factor,y:-offset.y*factor,z:-offset.z*factor},move={x:state.position.x-before.x,y:state.position.y-before.y,z:state.position.z-before.z};let bounded=factor<amount&&length>.000001;
+  for(const axis of ['x','y','z'])if(Math.abs(move[axis])>.000001&&correction[axis]*move[axis]<0&&Math.abs(correction[axis])>Math.abs(move[axis])*.5){correction[axis]=-move[axis]*.5;bounded=true;}if(bounded)boundedCorrections++;
+  offset.x+=correction.x;offset.y+=correction.y;offset.z+=correction.z;
+  constrainPresentation(environment);
   history=history.filter(frame=>frame.to>state.updatedAt-2);
   advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,setInput:input=>{lastInput={...input};},stats:()=>({historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
+ return {receive,advance,presentation,setInput:input=>{lastInput={...input};},stats:()=>({historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){
