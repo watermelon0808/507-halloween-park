@@ -1,0 +1,31 @@
+{
+  "auditedAt": "2026-11-13T12:25:37.060410+00:00",
+  "scope": "Only new pointer-look UI and new festival/icons loading labels. No whole-code cleanup, statistical rewrite, history scan or source changes.",
+  "readerCharacters": 199,
+  "readerText": "鼠标跟随\nWASD 移动；按住鼠标拖动场景，或用方向键自由看向。\n点击场景可开启鼠标跟随，Esc 释放；浏览器不支持时仍可拖动。\n本场景为 1.0 制作试玩，画面与玩法仍在逐项验收。\n释放鼠标\n移动鼠标看向 · Esc 释放\n拖动场景看向 · 方向键转向 · 点击场景或“鼠标跟随”可隐藏光标\n当前浏览器未开启鼠标跟随。按住鼠标拖动场景，或使用方向键，也可以自由转向。\n万圣节街景布置\n七域主题地标",
+  "bodySHA256": "923464b16fead90c65743be84c045fd4856beac5b13e0f08467599f7dc42bd06",
+  "sources": [
+    {
+      "path": "src/world-v1/client.js",
+      "sha256": "9297b2b2c5ff64767bcf60e65c5e6862e5ab33fb7a626e4949ffb07f691dc87c"
+    },
+    {
+      "path": "public/world-v1.html",
+      "sha256": "f9583b23c4540913d89c4dbf370ff3855dd911495407335bf696c0e483e21102"
+    }
+  ],
+  "LayerA": {
+    "length": 208,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  },
+  "rewrites": 0,
+  "sourceBytesChangedByAudit": false
+}

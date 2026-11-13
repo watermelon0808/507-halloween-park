@@ -1,0 +1,254 @@
+{
+  "time": "2026-11-13T12:40:52.762Z",
+  "scope": "Real WebGL model/material loading, public host day/night UI messages and keyboard movement. Explicit review-camera views are for art framing, not a player-control test.",
+  "checks": [
+    {
+      "id": "new-authored-packs-loaded",
+      "passed": true,
+      "evidence": [
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water",
+        "common",
+        "practicals",
+        "corrections",
+        "ride-carousel",
+        "landscape",
+        "festival",
+        "icons",
+        "forest",
+        "ancient",
+        "ocean",
+        "academy",
+        "ride-ferris",
+        "ride-coaster",
+        "underground",
+        "anime",
+        "sky",
+        "ride-pirate"
+      ]
+    },
+    {
+      "id": "day-hides-night-creatures",
+      "passed": true,
+      "evidence": {
+        "festival": {
+          "animatedNodes": 53,
+          "nightNodes": 53,
+          "visibleNightNodes": 0
+        },
+        "icons": {
+          "animatedNodes": 3,
+          "nightNodes": 0,
+          "visibleNightNodes": 0
+        }
+      }
+    },
+    {
+      "id": "night-creatures-appear-and-move",
+      "passed": true,
+      "evidence": {
+        "atmosphere": {
+          "festival": {
+            "animatedNodes": 53,
+            "nightNodes": 53,
+            "visibleNightNodes": 35
+          },
+          "icons": {
+            "animatedNodes": 3,
+            "nightNodes": 0,
+            "visibleNightNodes": 0
+          }
+        },
+        "before": {
+          "position": [
+            -6.987148118066688,
+            6.565266544590642,
+            -20.80210004006289
+          ],
+          "quaternion": [
+            0,
+            -0.12346502346934148,
+            0,
+            0.9923489245117944
+          ],
+          "visible": true
+        },
+        "after": {
+          "position": [
+            -6.676181635913002,
+            6.639817295902537,
+            -20.690273913095048
+          ],
+          "quaternion": [
+            0,
+            -0.10632240662300424,
+            0,
+            0.9943317081587475
+          ],
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "dressing-keeps-main-street-walkable",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -80
+        },
+        "after": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -82.80510742511746
+        },
+        "blocked": null
+      }
+    },
+    {
+      "id": "reduced-motion-freezes-decoration",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "position": [
+            -6.372203330301031,
+            7.337029810285635,
+            -19.6444551415204
+          ],
+          "quaternion": [
+            0,
+            0.05484050781345806,
+            0,
+            0.9984951270300532
+          ],
+          "visible": true
+        },
+        "after": {
+          "position": [
+            -6.372203330301031,
+            7.337029810285635,
+            -19.6444551415204
+          ],
+          "quaternion": [
+            0,
+            0.05484050781345806,
+            0,
+            0.9984951270300532
+          ],
+          "visible": true
+        }
+      }
+    },
+    {
+      "id": "no-uncaught-runtime-errors",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "passed": 6,
+  "failed": [],
+  "stats": {
+    "calls": 8119,
+    "triangles": 56754428,
+    "geometries": 1409,
+    "textures": 112,
+    "loaded": [
+      "terrain-base",
+      "terrain-structures",
+      "terrain-water",
+      "common",
+      "practicals",
+      "corrections",
+      "ride-carousel",
+      "landscape",
+      "festival",
+      "icons",
+      "forest",
+      "ancient",
+      "ocean",
+      "academy",
+      "ride-ferris",
+      "ride-coaster",
+      "underground",
+      "anime",
+      "sky",
+      "ride-pirate"
+    ],
+    "loading": [],
+    "practicalsBound": 17,
+    "lightCandidates": 489,
+    "nightBlend": 0.9999990876195975,
+    "atmosphere": {
+      "festival": {
+        "animatedNodes": 53,
+        "nightNodes": 53,
+        "visibleNightNodes": 36
+      },
+      "icons": {
+        "animatedNodes": 3,
+        "nightNodes": 0,
+        "visibleNightNodes": 0
+      }
+    },
+    "effects": {
+      "quality": "medium",
+      "actorCapacity": 20,
+      "particleCapacity": 4480,
+      "fireworkCapacity": 20000,
+      "fireworkParticles": 0,
+      "shells": 0,
+      "activeCasts": 0,
+      "activeImpacts": 0,
+      "drawCallCeiling": 93,
+      "dynamicLights": 0,
+      "requestedLightLimit": 0,
+      "reducedMotion": false,
+      "blenderArtLoaded": true
+    },
+    "fps": 37,
+    "ready": true,
+    "playing": true,
+    "self": {
+      "id": "d5cef759-93b6-4639-bb02-af12898daae1",
+      "name": "游园同学",
+      "position": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -82.87999968225907
+      },
+      "yaw": 0,
+      "pitch": -0.12,
+      "mode": "walk",
+      "action": null,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "giantUntil": 0,
+      "ride": null,
+      "quest": {
+        "completed": [],
+        "active": null,
+        "fish": 0
+      },
+      "cooldowns": {},
+      "grounded": true,
+      "lastSeq": 1162,
+      "updatedAt": 1794573652.7404878,
+      "blocked": null
+    },
+    "npcs": 33,
+    "controls": {
+      "yaw": 0,
+      "pitch": -0.12,
+      "firstPerson": false,
+      "pointerLocked": false,
+      "dragging": false,
+      "pointerLockFailed": false
+    }
+  }
+}

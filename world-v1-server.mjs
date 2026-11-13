@@ -34,6 +34,7 @@ function loadWorld(){
   worldColliders.push(...(json('assets/world-v1/terrain-extra-colliders.json')?.boxes??[]));
   worldColliders.push(...(manifest?.practicals?.colliders??[]));
   worldColliders.push(...(manifest?.corrections?.colliders??[]));walkSurfaces.push(...(manifest?.corrections?.walkSurfaces??[]));
+  for(const id of ['festival','icons']){worldColliders.push(...(manifest?.[id]?.colliders??[]));walkSurfaces.push(...(manifest?.[id]?.walkSurfaces??[]));}
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
   const environment={colliders:worldColliders,walkSurfaces,rides:rideDefs};
   // Shallow final paving is an authored support. Reproject only nearby walking

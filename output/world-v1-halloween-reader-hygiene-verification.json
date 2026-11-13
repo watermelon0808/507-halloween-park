@@ -1,0 +1,109 @@
+{
+  "auditedAt": "2026-11-13T12:57:28.715608+00:00",
+  "scope": "Final selected reader prose for this Halloween/landmark/control revision only. New documents and gallery reader fields plus explicit new history/manifest/old-review increments; no historical rewrite or mixed-file cleanup.",
+  "final": true,
+  "sources": [
+    {
+      "path": "docs/1.0万圣节氛围与主题地标.md",
+      "sha256": "0cd90517abc5ac8b46bcb3f004b6bd8751de634ed78e752a1dc1f8df68b9712b",
+      "selection": "New document reader prose only; fenced/inline code, link targets and URLs protected",
+      "readerText": "# 1.0制作试玩：万圣节布景、主题地标与视角修正\n\n日期：2026年11月13日。该阶段继续使用独立的  试玩，不是正式1.0发布，也不表示美术已经获得用户批准。\n\n## 本轮解决的问题\n\n此前连续世界虽然有道路、建筑和设施，但节庆装饰与区域地标不足。主街显得空旷，项目门前缺少对应主题，夜间也缺少幽灵、蝙蝠和南瓜灯。另一项确定的控制缺陷是：只有浏览器允许锁定鼠标时才能转向；浏览器拒绝该功能后，没有可用的看向方式。\n\n新增可见模型均先在Blender制作，再导出游戏模型。原R4总装、组件源、入口湖畔V2和冻结的公共0.17保留。本轮增补是独立组件，不把旧总装里的历史图片当成新布景的完整世界渲染。\n\n## 街景和项目布置\n\n布景组件包含成组南瓜灯、真实悬挂支架、彩旗、店铺挂幡、蛛网、灯饰、糖果与面具推车，以及四个设施候乘区和七区到达处的主题道具。南瓜具有外壳、开孔、内腔、表情与弯曲瓜蒂；推车包含车轮、轴和货品。布置避让路口、登乘路线和NPC互动位置。\n\n最终布景记录615个模板部件放置实例，其中408个是不同尺度的南瓜，包括悬挂小灯。25组幽灵与28只蝙蝠属于夜间氛围模型；白天隐藏，夜间渐显。幽灵漂浮、蝙蝠绕行和翼根振翅使用同一绝对时钟，减少动态设置可以冻结布景动作。这些氛围模型目前没有新增对话或战斗AI，不能当作已完成的百鬼巡游玩法。\n\n源文件：布景Blender源。运行模型：festival.glb。摆放、灯位和动画节点记录在对应组件的 。\n\n## 八处地标\n\n| 区域 | 本轮地标 | 造型与辨认方式 |\n| --- | --- | --- |\n| 公共主街 | 月蚀南瓜钟楼 | 巨型雕空南瓜、钟面、月牙和乐园纹章 |\n| 坠月天域 | 坠月星仪塔 | 高耸悬浮结构、月牙与转动星仪 |\n| 沉冠海国 | 沉冠潮汐王座 | 破损王冠、潮汐纹样与海国石座 |\n| 灰烬深城 | 锁魂熔炉巨像 | 锁链、熔炉、巨颅与余烬结构 |\n| 噬影密林 | 鹿角噬影古树 | 弯曲树根、不对称分叉、空心树躯与幽光眼睛 |\n| 黑月学院 | 黑月天书仪式台 | 哥特基座、书页、悬浮天书与仪式构件 |\n| 灯尽古都 | 百鬼照夜面楼 | 百鬼面具、牌楼、灯饰与古都屋面 |\n| 结界之都 | 裂界封印纪念门 | 断裂封印、悬浮碎片与红黑结界结构 |\n\n地标是辨认区域和合影的场景建筑，尚不是八个新增游乐项目。地图用菱形标示地标，原有圆点和列表仍把玩家送到服务器校验过的到达点。\n\n源文件：地标Blender源。该文件包含隐藏的可编辑雕刻工具集合，应保留工具依赖及其隐藏状态。运行模型：icons.glb。\n\n## 控制方式\n\n- WASD按视线方向前进、后退和横移，不需要先锁定鼠标。\n- 按住鼠标左键或右键拖动场景可以转向；四个方向键可以改变看向。\n- 点击场景或“鼠标跟随”按钮可尝试启用原生鼠标锁定，Esc释放。拒绝或不支持时会提示，并保留拖动转向。\n- 地图、对话和设置打开时暂停角色输入。失焦、切换到后台或退出鼠标锁定时清除输入，避免持续移动。\n- V切换第一、第三人称；飞行的水平移动、上升、下降和转向可以同时操作。\n\n本轮实际浏览器检查包含原生锁定和明确拒绝分支。拒绝分支在测试页使用API拒绝夹具；这不能表述为已经验证所有内嵌浏览器或所有同学的设备。\n\n## 验证和审阅范围\n\n完整代码回归415项通过、零失败。新模型的实际GLB节点、局部动画轴、材质图与UV有独立检查；新增碰撞体通过23,855个道路车道样点、1,491个原设施登乘路径样点及44个标记点的净空检查。它们检查实际数据，不代表所有边缘位置都已人工走遍。\n\n真实WebGL检查覆盖模型和材质加载、白天隐藏夜间角色、夜间出现与移动、主街通行及减少动态设置。日夜过渡检查等待实际渐变完成，避免把尚未淡出的极低透明度节点误判为白天仍在显示。美术截图使用明确的审阅机位；它们不能替代正常玩家控制检查。\n\n证据分别在 、、、 和 。\n\n新的日夜审阅页为 万圣节布景与地标：三组带环境的布景日夜图、八组独立地标日夜图和三组地标近景，共28张实际Blender图。独立地标图不含整座世界的环境，不能当成游戏全景。原20张R4整园图继续作为布景增补前的基底记录。\n\n建筑立面密度、完整巡游与更多可进入场所仍需继续制作；七区完整深度玩法、正式人物、全部旧设施迁移及20台真实设备验收继续按原范围推进。本轮不把摆件数量、自动测试数量或单机运行结果当作这些工作的完成证明。"
+    },
+    {
+      "path": "assets/production/world-v1/festival/README.md",
+      "sha256": "71f480344332630ea6ea71085e12c1276823ab5b861cc8d925a864537a8c666f",
+      "selection": "New document reader prose only; fenced/inline code, link targets and URLs protected",
+      "readerText": "# Halloween festival dressing\n\nThis is a Blender-authored addition to the separate 1.0 development world. It does not replace the protected 0.17 installation or any previous master. The assets are exported for runtime review; user visual approval is pending.\n\n contains individually editable placements and .  is the matching runtime contract. The game derivative is .\n\nThe set includes three actual carved, thick-rind pumpkin variants with cavity lighting and bent stems; two folded cloth ghost variants; bats with separate membrane wings and hinge roots; witch hats; paper lanterns; harvest barrels, straw bales and candles; skull masks; sewn flags and banners; geometric cobweb threads; two confectionery/mask carts with jars, sweets, wheels and spokes; and four differently dressed ride entrances.\n\nThe common boulevard has repeated harvest displays, five suspended festival canopies, six dressed shop facades and two concession carts. The seven regions use different local motifs: suspended lanterns in the sky harbor, shipwreck shrines in the ocean city, harvest mine lamps underground, witch offerings in the forest, hats and candles at the academy, red paper lanterns in the ancient city, and paper wards in the anime city.\n\nWorld coordinates are authored as Blender X,N,H metres and exported as game X,H,-N. The GLB must not receive another regional origin transform. Static templates use shared geometry and GPU instances; other static details are batched by material and 64-metre cell. Runtime meshes retain UVs and normal/roughness maps where applicable.\n\n contains 25 ghost roots and 28 bat roots. All ambient creatures are night-only. A bat's two  explicitly rotate around game-local Y; roots preserve their rest transforms. They are ambient decorations, not conversational or combat NPCs. Their visible movement is an engine responsibility; no unrelated baked ride animation is reused.\n\nR3 relocates complete visible displays and their light/collision metadata away from intersecting public roads. It checks every road's full width and avatar margin, rather than only the road that originally placed a prop. Exact relocations are recorded in . Existing ride seats, track geometry and boarding paths are unchanged.\n\nR4 rounds the folded ghost hoods and places their facial marks against the actual cloth profile. R5 adds physical brackets and suspension cords to regional paper lanterns, grounded procession-lantern supports, and real end poles for regional carnival canopies.\n\nThe day/night images are actual Blender renders, with common architecture, terrain and landscape appended for review context only. Review lights are offline lighting, not a claim of identical runtime lighting. The studio motif board renders the actual template meshes. These contextual assets are not duplicated into  or the editable festival source.\n\nModeling and rind surface maps are original work in . Wood, metal and fabric maps reuse the project's existing credited PBR library. Preserve , its source credits and its licenses. No external model download or paid generation was used for this pack.\n\nBuild with the locally installed Blender using . The optional  produces review images;  renders the saved source.  renders the studio board. The generator refuses to overwrite a source whose hash no longer matches its report; previous generated sources are retained locally in .\n\nThis is an atmospheric dressing pass. It does not complete the remaining attractions, full NPC stories, all dungeons, final regional architecture, or real 20-device performance testing."
+    },
+    {
+      "path": "assets/production/world-v1/icons/README.md",
+      "sha256": "59a1dd84d41c066f29a592464f78be6a66743d910867c8d9202a84abee42e6c0",
+      "selection": "New document reader prose only; fenced/inline code, link targets and URLs protected",
+      "readerText": "# 八处主题地标制作稿\n\n本包为独立1.0-dev世界新增八处区域地标，尚待用户美术确认。公共区南瓜钟楼、天空星仪、海国王冠、地心熔炉、森林古树、学院天书、古都面楼和动漫封印使用不同轮廓。它们是场景地标，不代表八个完整新项目已经制作完成。\n\n可编辑源为 ，模型导出到 ；源目录与运行目录各有一致的 。所有游戏模型已经转换到世界X、H、−N坐标，不能再按园区原点平移。\n\n保留  隐藏集合，它是雕空几何的可编辑依赖。导出只选地标可见对象，不把切割工具作为游戏模型。动画父节点保留一次世界平移，子网格采用局部坐标；移动枢轴不能重复加上绝对原点。\n\n 中有22张实际Blender日夜图：八组地标和三组近景。它们是独立模型审阅，不是完整世界或当前游戏的截图。实际游戏中的背景、玻璃、补光、碰撞和可见性需另行核对。实时补光按WebGL结果校准，Blender母版中的预览灯保留。\n\n 记录来源、源与导出哈希和最终图片；生成器为 ，实际几何核对为 。现有项目PBR图的作者与许可继续沿用入口湖畔V2的来源记录，原贴图和许可未覆盖。"
+    },
+    {
+      "path": "public/world-v1-festival-review.html",
+      "sha256": "6363afa956a0f481386687fad2a91cf3065507ebe41a191fcde468cda1c4a787",
+      "selection": "New review page visible text and exact Chinese UI messages; executable code protected",
+      "readerText": "暮光乐园 · 万圣节布景与地标审阅\n万圣节布景与八组地标\n28张实际 Blender 日夜渲染，展示本轮新增的街景布置与独立地标模型。当前属于制作审阅稿。\n进入制作试玩\n扫码加入\n白天\n夜晚\n日夜并排\n白天 · 实际 Blender 渲染\n夜晚 · 实际 Blender 渲染\n街景图含已有建筑背景；地标图单独检视模型，两类图片都不是游戏截图，也不是新增布景与八区地标合并后的完整世界渲染。整体游戏效果、交互与多人性能需要分别验收。\n查看此前R4基础场景的20张日夜图\n白天\n夜晚\n · 白天\n · 夜晚\n这张图片没有载入成功，请刷新页面重试。\n审阅图片尚未载入，请刷新页面重试。"
+    },
+    {
+      "path": "assets/world-v1/festival-review/index.json",
+      "sha256": "dfaa4bc3ea5b2470ccd28a24988234a7c89f4efd6eeabeeafc502a26699f81e5",
+      "selection": "Only new gallery title, labels, names, group, description and context; source identifiers, hashes, dimensions and URLs protected",
+      "readerText": "暮光乐园 · 万圣节布景与地标审阅\n万圣节布景工程\n八组地标模型工程\n主街万圣节布置\n街景布置\n在已有主街建筑中查看南瓜灯、节庆旗幡和悬挂装饰。此处是带建筑背景的布景渲染，没有合并本轮八组地标。\n带建筑背景的实际 Blender 布景渲染\n路边装饰近景\n街景布置\n近看南瓜、收获节道具与夜间幽灵布置。幽灵是氛围模型，其对话和战斗玩法尚未实现。\n带建筑背景的实际 Blender 布景渲染\n建筑立面装饰\n街景布置\n查看店铺外墙、檐口与窗边的节庆装饰。场景中的基础建筑保留，立面精修仍需继续。\n带建筑背景的实际 Blender 布景渲染\n公共区 · 月蚀南瓜钟楼\n独立地标\n巨型镂空南瓜、钟面和月蚀纹章，作为公共游园区的集合与拍照地标。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n天空城 · 坠月星仪塔\n独立地标\n月牙、交叠星仪和悬挑支架形成高耸轮廓，区别于地面的街区建筑。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n海洋世界 · 潮汐王座\n独立地标\n海冠、三叉戟、海珠和侵蚀石座，按海底空气穹顶的高度制作。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n地心城 · 锁魂熔炉\n独立地标\n镂空巨像、锻造铁链和烟囱组成地心地标；炉光从眼眶与口部透出。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n森林 · 鹿角噬影古树\n独立地标\n不对称曲枝、分叉树冠、弯曲盘根与树洞幽光，采用独立的森林轮廓。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n学院 · 黑月天书台\n独立地标\n曲面书页、分层书边、石质讲台与月牙，展示魔法学院的知识和仪式主题。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n古都 · 百鬼照夜面楼\n独立地标\n双层瓦檐、兽面、角牙、纸灯和流苏，形成百鬼古都的戏台式地标。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n动漫城 · 裂界封印门\n独立地标\n碎裂悬环、斜切立柱与封印符号，呼应常驻结界城市的主题。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n南瓜钟楼 · 雕刻近景\n模型近景\n检查南瓜外壳厚度、真实开孔、切缘和内部灯焰，不以黑色贴片代替孔洞。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n黑月天书 · 书页近景\n模型近景\n检查曲面页叠、装订、书封边缘与发光符文，观察模型近距离的细节。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。\n百鬼面楼 · 面具近景\n模型近景\n检查凸起眉骨、鼻梁、独立牙齿、檐口和纸灯构件。\n独立模型的实际 Blender 渲染；底面与预览灯光用于检视模型，背景不是完整园区。"
+    },
+    {
+      "path": "public/world-v1.html",
+      "sha256": "53d970d08bc579b4d9d4339182915eb5d0860a913d511712890caaf5ba21cd3a",
+      "selection": "Only new look button, revised loading controls hint and revised reduced-motion label",
+      "readerText": "鼠标跟随\nWASD 移动；按住鼠标拖动场景，或用方向键自由看向。\n点击场景可开启鼠标跟随，Esc 释放；浏览器不支持时仍可拖动。\n本场景为 1.0 制作试玩，画面与玩法仍在逐项验收。\n减少镜头与布景动态"
+    },
+    {
+      "path": "src/world-v1/client.js",
+      "sha256": "da7587d1a9e0a13ebaae87e54f4b2ed2622e7d5ed4de11e6faf4ba6c32651e4c",
+      "selection": "Only current new look-state/denied-API reader messages and new package labels; all code/identifiers protected",
+      "readerText": "万圣节街景布置\n七域主题地标\n释放鼠标\n鼠标跟随\n移动鼠标看向 · Esc 释放\n拖动场景看向 · 方向键转向 · 点击场景或“鼠标跟随”可隐藏光标\n当前浏览器未开启鼠标跟随。按住鼠标拖动场景，或使用方向键，也可以自由转向。"
+    },
+    {
+      "path": "docs/project-history/迭代日志.md",
+      "sha256": "f25b32485b2552b2b7f8a6cb05bfe08b1366e5ed024a58b731da371d72eb6e7e",
+      "selection": "Only added current revision section/table rows/paragraph from Git diff; all historical prose and non-prose spans excluded",
+      "readerText": "## 连续世界制作检查点：万圣节布景、八处地标与自由看向\n\n日期：北京时间2026年11月13日。用户指出主街、立面和设施缺少万圣节布置，各区没有醒目地标，人物看向也像被锁住。\n\n- 变化：在Blender新增独立布景和地标组件，保留可编辑源、UV和真实表面贴图。布景覆盖主街、店铺立面、四处设施候乘区和七区到达处；八处大型地标有不同轮廓。25组幽灵和28只蝙蝠在夜间渐显并活动，减少动态设置可冻结其姿态。它们是氛围角色，尚未增加对话或巡游AI。\n- 控制修正：相机原先只在鼠标锁定成功时接收转向，拒绝后没有回退。现在支持拖动、方向键和可选原生鼠标锁定；WASD随视线改变方向。失焦、后台、打开菜单及释放锁定时发送停止输入。\n- 制作修正：实际检查发现并修复路口摆件侵入、森林地标占路、动画子物体重复平移、平面内剪刀式振翅、无支架悬挂、车轮朝向、月牙轮廓和过于规整的森林分叉。合并到实时环境后另校准地标补光与海底背景，避免发光盖住材质。\n- 验证：完整代码回归415项零失败；控制检查15项通过，包含真实窗口失焦。新模型174项实际GLB变换检查通过；23,855个道路车道样点、1,491个原登乘路径样点及44个标记点没有新增碰撞阻挡。真实WebGL完成六项模型、日夜与布景动作检查。另有28张实际Blender日夜图及审阅页桌面、手机检查；独立地标图明确标为模型审阅，未冒充整园游戏全景。\n- 状态：本次仍是独立1.0-dev的制作检查点，用户美术验收和正式1.0发布均未完成。原R4总装、及公共0.17保留；本轮未重录四项设施完整运行，原实乘证据继续作为历史记录。后续完整玩法、建筑密度和真实20台设备测试仍待推进。\n\n来源：本轮说明、实际新增日夜图、布景源、地标源；、、、、。"
+    },
+    {
+      "path": "docs/project-history/开发过程.md",
+      "sha256": "ca82e169cd6d74e8d48047e26f4be2e83423cbb3732d7b47696309aaa020a468",
+      "selection": "Only added current revision section/table rows/paragraph from Git diff; all historical prose and non-prose spans excluded",
+      "readerText": "## 用主题布置和地标恢复游乐园的辨识度\n\n用户看到R4制作试玩后指出，世界虽然连通，主街、设施入口和建筑立面仍缺少万圣节装饰，区域也没有便于记住的大地标。后续在Blender另做布景和八处地标，以成组道具、沿街悬挂、主题候乘区和区域轮廓补足空间。夜间幽灵与蝙蝠随日夜渐变活动，但目前仍是氛围模型，不当作已完成的巡游NPC。\n\n新增内容也带来实际使用问题：只避让装饰所沿的那条路，会漏掉交叉道路；动画子网格在父级坐标变换后可能重复平移；看似悬挂的灯饰还缺实际支架。这些问题分别通过全路网样点、实际GLB层级和日夜近景检查修正。海国地标还需要在真实WebGL画面里校准补光，独立Blender图不能保证合并后的效果。\n\n人物看向的问题则来自输入依赖：原代码只处理锁定鼠标后的位移，浏览器拒绝锁定就无法转向。修正后增加拖动和方向键回退，并在失焦时立即发送停止输入。测试分别记录原生锁定、拒绝夹具和真正窗口失焦的范围。\n\n证据：万圣节布景与地标说明、新增实际日夜图、本轮迭代记录。"
+    },
+    {
+      "path": "docs/project-history/创作总结.md",
+      "sha256": "da382d33af282f7e61da80c80fdc692b8c0d83c42b857e755f06e480e3b11d38",
+      "selection": "Only added current revision section/table rows/paragraph from Git diff; all historical prose and non-prose spans excluded",
+      "readerText": "## 装饰需要围绕游玩位置与主题组织\n\n连续世界有道路和建筑，并不会自然形成游乐园的氛围。主街装饰要照顾行走时的近景与上方视野，设施门前的道具要对应项目，地标则要帮助玩家辨认区域。本轮把这几类布景分开设计，再一起检查；摆件数量增加本身不是质量证明。\n\n实际修正也说明，独立模型、合并渲染和可玩空间必须分别核对。树枝在独立图里像规整梯子，就需要重新塑形；灯光在游戏里盖住材质，就要调实时照明；装饰压到路口，就要移动真实模型和碰撞体，不能只删除碰撞来掩盖。浏览器控制同样需要回退路径，不能把一个可被拒绝的鼠标权限当作转向的唯一前提。\n\n依据：本轮制作说明、新增审阅页、迭代记录。"
+    },
+    {
+      "path": "docs/project-history/README.md",
+      "sha256": "ca2e153dcdeaffa746a83322f05afc8668ef075c105b3f79d4be89d57a2743cc",
+      "selection": "Only added current revision section/table rows/paragraph from Git diff; all historical prose and non-prose spans excluded",
+      "readerText": "| 万圣节布景、八处地标与自由看向 | 本轮说明、新增28张实际日夜图 |"
+    },
+    {
+      "path": "assets/production/world-v1/README.md",
+      "sha256": "a8b1d6083ec6f6f621db10edaa1100a29dd02d7a97bbe30441ab8cc674240457",
+      "selection": "Only added current revision section/table rows/paragraph from Git diff; all historical prose and non-prose spans excluded",
+      "readerText": "|  | 万圣节主街、立面、候乘与区域到达处布景，含夜间幽灵和蝙蝠模板 |\n|  | 公共区及七区的八处主题地标；保留隐藏雕刻依赖集合和独立动画枢轴 |\n\n万圣节布景与地标后来作为独立组件接入1.0-dev；原R4总装继续保留，不含这两批后加组件。当前新增组件的28张实际日夜图位于 ，其中街景图带环境，地标图是独立模型审阅。合并后的实际浏览器画面另有截图与验证记录，不能把三者混为同一份总装成果。详见 本轮说明。"
+    },
+    {
+      "path": "public/world-v1-review.html",
+      "sha256": "4386c7cb8b1b1936a6c1223202385eb742b30b97154759b661079f84dac05f66",
+      "selection": "Only revised R4 header paragraph and new review-link aside; old R4 body, code and image data excluded",
+      "readerText": "这里保留R4基础场景的20张日夜图，早于本轮万圣节布景与八组地标制作。\n新增内容请看：\n万圣节街景布置与八组地标的28张实际日夜图\n。下方R4原图保持不变。"
+    },
+    {
+      "path": "assets/production/manifest.json",
+      "sha256": "1af92d88232b659f166035f488f93692d10782ee191eae4e1853e6f942de27bc",
+      "selection": "Only revised worldV1Production technicalArtChecks reader statement; hashes, paths, counts, statuses, IDs and all prior manifest fields protected",
+      "readerText": "R4 retained. New dressing and eight icons exported, checked in actual WebGL and rendered separately; user art approval pending."
+    }
+  ],
+  "readerCharacters": 9600,
+  "bodySHA256": "ddcbf3fade2ed1fd4aaa8412e23d9b7d587757f9b98be2b5c218518707ccb855",
+  "LayerA": {
+    "length": 9830,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  },
+  "LayerBUsed": false,
+  "rewrites": 0,
+  "sourceFilesChangedByAudit": false,
+  "allSelectedSourceHashesStillMatch": true
+}

@@ -1,0 +1,136 @@
+{
+  "checkedAt": "2026-11-13T12:41:42.106875+00:00",
+  "revision": "halloween-dressing-r5-physical-supports",
+  "source": "assets/production/world-v1/festival/editable.blend",
+  "sourceSha256": "26e05be280d7166cd82ef28cc851d710280ff3b8936d4068f50d79e71595af56",
+  "runtime": "assets/world-v1/festival.glb",
+  "runtimeSha256": "d9792c5e9f06a8d22fb7b10706e84783b1a475b8e39fe41c00995e03e77bd69d",
+  "sourceRuntimeLayoutsIdentical": true,
+  "images": [
+    {
+      "path": "assets/production/world-v1/festival/boulevard-day.png",
+      "sha256": "4087b776db2656f822f9b60b368eb6efd3927bb7e34fcc8ee5ea5e19b59783b6",
+      "pixels": [
+        1400,
+        900
+      ],
+      "actualBlenderRender": true,
+      "pngChunkCrcsVerified": true
+    },
+    {
+      "path": "assets/production/world-v1/festival/boulevard-night.png",
+      "sha256": "b443c8ceae75f705df01eae6a534fc33db0e9a1f8883301c77a0c8497a0c3b76",
+      "pixels": [
+        1400,
+        900
+      ],
+      "actualBlenderRender": true,
+      "pngChunkCrcsVerified": true
+    },
+    {
+      "path": "assets/production/world-v1/festival/street-close-day.png",
+      "sha256": "903fb73a181d6e61ad69a93ddca647f39c068ee337e34297d4ad15d2270d3ee1",
+      "pixels": [
+        1400,
+        900
+      ],
+      "actualBlenderRender": true,
+      "pngChunkCrcsVerified": true
+    },
+    {
+      "path": "assets/production/world-v1/festival/street-close-night.png",
+      "sha256": "944850f5ea9ecb9eca2f3873a907e4925439381c47ec39efaa9af608fbebb12e",
+      "pixels": [
+        1400,
+        900
+      ],
+      "actualBlenderRender": true,
+      "pngChunkCrcsVerified": true
+    },
+    {
+      "path": "assets/production/world-v1/festival/facade-day.png",
+      "sha256": "47af47da73adc8f6bd50d367227d251536222b7b0b1834f7c1f10b9bf26749c4",
+      "pixels": [
+        1400,
+        900
+      ],
+      "actualBlenderRender": true,
+      "pngChunkCrcsVerified": true
+    },
+    {
+      "path": "assets/production/world-v1/festival/facade-night.png",
+      "sha256": "ac6bea0d0875a77cd7de0610e5c5f53b9d3c384b0ae267cc1e2f663b321a23fa",
+      "pixels": [
+        1400,
+        900
+      ],
+      "actualBlenderRender": true,
+      "pngChunkCrcsVerified": true
+    },
+    {
+      "path": "assets/production/world-v1/festival/authored-motif-board.png",
+      "sha256": "27bec9304a7d2384f7e6b37a4ad696a77a94772b8ef4486fda91cd1853f0ea3a",
+      "pixels": [
+        1500,
+        1500
+      ],
+      "actualBlenderRender": true,
+      "pngChunkCrcsVerified": true
+    }
+  ],
+  "imageHashesVerified": true,
+  "manualVisualReview": {
+    "performed": true,
+    "observations": [
+      "Carved pumpkin apertures show actual rind thickness and warm inner cavity; three face shapes are distinguishable",
+      "Ghost hood silhouette rounded after reviewing the earlier flat-ended shape; cloth folds and facial marks now follow the mesh",
+      "Day images hide ghost and bat child meshes; night images show them; the same camera is used in each pair",
+      "Concession cart wheels and spokes are connected and meet the pavement after orientation correction",
+      "Banners, geometric cobwebs and suspended pumpkin pennants are visible on actual shop facades",
+      "Regional paper lanterns now have modeled clamps, brackets and suspension cords; regional canopies have grounded end poles"
+    ],
+    "visualApproval": "pending-user-review"
+  },
+  "counts": {
+    "sourceMeshes": 1802,
+    "placedTemplateObjects": 615,
+    "totalPumpkinPlacements": 408,
+    "nightGhosts": 25,
+    "nightBats": 28,
+    "staticSpatialBatches": 115,
+    "gpuInstanceGroups": 35,
+    "triangleOccurrences": 1952812,
+    "colliders": 131
+  },
+  "perRegionTemplateParts": {
+    "common": 378,
+    "forest": 40,
+    "academy": 47,
+    "anime": 48,
+    "ancient": 28,
+    "sky": 41,
+    "ocean": 14,
+    "underground": 19
+  },
+  "motionContract": {
+    "roots": 53,
+    "nightRoots": 53,
+    "batWingNodes": 56,
+    "allWingAxesGameLocalY": true
+  },
+  "independentRootRouteQa": {
+    "report": "output/world-v1-atmosphere-asset-verification.json",
+    "currentFestivalHashMatched": true,
+    "passed": true,
+    "roadLaneSamples": 23855,
+    "boardingSamples": 1491,
+    "markers": 44
+  },
+  "limitations": [
+    "Authored atmospheric dressing; ambient spirits do not yet have NPC conversation or combat AI",
+    "Full detailed facades and remaining rides still need their separate production passes",
+    "20-device performance not tested"
+  ],
+  "formalRelease": false,
+  "geometryFrozen": true
+}

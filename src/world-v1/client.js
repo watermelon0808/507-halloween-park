@@ -24,15 +24,18 @@ const projected=new THREE.Vector3(),tmp=new THREE.Vector3(),ray=new THREE.Raycas
 let yaw=0,pitch=-.12,firstPerson=false,playing=false,ready=false,ws=null,network=null,self=null,predicted=null,api=null;
 let dayMode='day',inputSeq=0,sendAt=0,clockOffset=0,nearest=null,noticeTimer=null,hostId=null,frameAt=performance.now(),fps=0,frameCount=0,fpsAt=0;
 let reviewCamera=null,lastCamera=false,previousSelfPosition=null,fireworkRacks=[],fishingView=null,rideLookId=null,rideLookYaw=0;
+let lookDrag=null,suppressLookClick=false,pointerLockFailed=false;
 const room=(params.get('room')||'CLASS507').slice(0,32);
 const now=()=>Date.now()/1000+clockOffset;
 const send=message=>{if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify(message));};
-const label=id=>({common:'暮光大街',sky:'坠月天域',ocean:'沉冠海国',underground:'灰烬深城',forest:'噬影密林',academy:'黑月学院',ancient:'灯尽古都',anime:'结界之都',landscape:'水岸绿化',practicals:'园区灯具',corrections:'建筑与候乘铺装',vfx:'烟花与元素','terrain-base':'山体与河床','terrain-structures':'道路、桥梁与港口','terrain-water':'连续湖河水系','ride-ferris':'月蚀摩天轮','ride-carousel':'幻夜旋转木马','ride-pirate':'幽灵海盗船','ride-coaster':'暗林过山车'})[id]||id;
+const label=id=>({common:'暮光大街',sky:'坠月天域',ocean:'沉冠海国',underground:'灰烬深城',forest:'噬影密林',academy:'黑月学院',ancient:'灯尽古都',anime:'结界之都',landscape:'水岸绿化',practicals:'园区灯具',corrections:'建筑与候乘铺装',festival:'万圣节街景布置',icons:'七域主题地标',vfx:'烟花与元素','terrain-base':'山体与河床','terrain-structures':'道路、桥梁与港口','terrain-water':'连续湖河水系','ride-ferris':'月蚀摩天轮','ride-carousel':'幻夜旋转木马','ride-pirate':'幽灵海盗船','ride-coaster':'暗林过山车'})[id]||id;
 function notify(message,duration=4200){$('#notice').textContent=message;$('#notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').hidden=true,duration);}
-function release(){document.exitPointerLock?.();keys.clear();}
+function endLookDrag(){if(lookDrag&&$('#game').hasPointerCapture?.(lookDrag.id))$('#game').releasePointerCapture(lookDrag.id);lookDrag=null;$('#game').classList.remove('looking');}
+function stopControls(){keys.clear();endLookDrag();if(playing)send(input());}
+function release(){document.exitPointerLock?.();stopControls();}
 function anyDialog(){return [...document.querySelectorAll('dialog')].some(d=>d.open);}
 function openDialog(id){release();if(!$(id).open)$(id).showModal();}
-for(const d of document.querySelectorAll('dialog')){d.querySelector('.close').onclick=()=>d.close();d.addEventListener('close',()=>keys.clear());}
+for(const d of document.querySelectorAll('dialog')){d.querySelector('.close').onclick=()=>d.close();d.addEventListener('close',()=>{keys.clear();$('#game').focus();});}
 function aim(){return direction.set(0,0,-1).applyEuler(look.set(pitch,yaw,0,'YXZ')).normalize();}
 function action(kind,element){if(!playing||anyDialog())return;send({type:'action',kind,element,direction:{x:aim().x,y:direction.y,z:direction.z}});}
 for(const b of document.querySelectorAll('[data-element]'))b.onclick=()=>action('cast',b.dataset.element);
@@ -42,13 +45,28 @@ $('#map-button').onclick=()=>openDialog('#map');$('#settings-button').onclick=()
 $('#interact').onclick=()=>{if(nearest)send({type:'interact',npcId:nearest.id});};
 $('#quality').onchange=e=>{stage.setQuality(e.target.value);localStorage.setItem('world-v1-quality',e.target.value);notify('画质已调整；特效密度在下次进入时应用。');};
 $('#reduced-motion').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('#reduced-motion').onchange=e=>stage.setReducedMotion(e.target.checked);
 $('#mute').checked=localStorage.getItem('world-v1-muted')==='true';audio.setMuted($('#mute').checked);$('#mute').onchange=e=>{audio.setMuted(e.target.checked);localStorage.setItem('world-v1-muted',e.target.checked);};
-$('#game').addEventListener('click',()=>{if(playing&&!anyDialog())$('#game').requestPointerLock();});
-document.addEventListener('mousemove',e=>{if(document.pointerLockElement!==$('#game'))return;yaw-=e.movementX*.002;pitch=THREE.MathUtils.clamp(pitch-e.movementY*.002,-1.35,1.25);});
-addEventListener('blur',()=>keys.clear());
+function turnLook(dx,dy){yaw=Math.atan2(Math.sin(yaw-dx*.002),Math.cos(yaw-dx*.002));pitch=THREE.MathUtils.clamp(pitch-dy*.002,-1.35,1.25);}
+function updateLookHint(){const locked=document.pointerLockElement===$('#game');$('#look-button').textContent=locked?'释放鼠标':'鼠标跟随';$('#look-button').setAttribute('aria-pressed',String(locked));$('#look-status').textContent=locked?'移动鼠标看向 · Esc 释放':'拖动场景看向 · 方向键转向 · 点击场景或“鼠标跟随”可隐藏光标';}
+function pointerLockFallback(){pointerLockFailed=true;updateLookHint();notify('当前浏览器未开启鼠标跟随。按住鼠标拖动场景，或使用方向键，也可以自由转向。',6500);}
+async function requestLookLock(){if(!playing||anyDialog())return;$('#game').focus();if(typeof $('#game').requestPointerLock!=='function'){pointerLockFallback();return;}try{await $('#game').requestPointerLock();}catch{pointerLockFallback();}}
+$('#look-button').onclick=()=>{if(document.pointerLockElement===$('#game'))release();else{pointerLockFailed=false;requestLookLock();}};
+$('#game').addEventListener('click',()=>{if(suppressLookClick){suppressLookClick=false;return;}if(!pointerLockFailed)requestLookLock();});
+$('#game').addEventListener('pointerdown',e=>{if(!playing||anyDialog()||document.pointerLockElement===$('#game')||![0,2].includes(e.button))return;lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0};suppressLookClick=false;$('#game').focus();$('#game').setPointerCapture?.(e.pointerId);$('#game').classList.add('looking');e.preventDefault();});
+$('#game').addEventListener('pointermove',e=>{if(!lookDrag||lookDrag.id!==e.pointerId||document.pointerLockElement===$('#game'))return;if(!playing||anyDialog()){endLookDrag();return;}const dx=e.clientX-lookDrag.x,dy=e.clientY-lookDrag.y;lookDrag.distance+=Math.hypot(dx,dy);turnLook(dx,dy);lookDrag.x=e.clientX;lookDrag.y=e.clientY;e.preventDefault();});
+$('#game').addEventListener('pointerup',e=>{if(lookDrag?.id!==e.pointerId)return;suppressLookClick=lookDrag.distance>4;endLookDrag();});
+$('#game').addEventListener('pointercancel',endLookDrag);
+$('#game').addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('mousemove',e=>{if(document.pointerLockElement===$('#game')&&playing&&!anyDialog())turnLook(e.movementX,e.movementY);});
+document.addEventListener('pointerlockchange',()=>{endLookDrag();if(document.pointerLockElement!==$('#game'))stopControls();updateLookHint();});
+document.addEventListener('pointerlockerror',pointerLockFallback);
+addEventListener('blur',stopControls);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopControls();});
+updateLookHint();
 addEventListener('keydown',e=>{
  if(!playing||e.target.matches('input,select,textarea'))return;
- if(['Space','ArrowUp','ArrowDown'].includes(e.code))e.preventDefault();
+ if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
  if(e.repeat)return;
  if(e.code==='KeyM'){if($('#map').open)$('#map').close();else openDialog('#map');return;}
  if(e.code==='Escape'){release();return;}if(anyDialog())return;
@@ -127,10 +145,11 @@ function buildMap(){
  for(const r of WORLD_V1_DATA.roads)append('polyline',{points:r.points.map(p=>p.x+','+p.z).join(' '),fill:'none',stroke:r.layer==='sky'?'#778797':r.layer==='cave'?'#9c685a':'#b3a280','stroke-width':6,'stroke-dasharray':r.layer==='ground'?'none':'9 6'});
  for(const r of api.world.regions){const x=r.nativeOrigin[0],z=-r.nativeOrigin[1];const b=document.createElement('button');b.textContent=r.name||label(r.id);b.onclick=()=>travel(r.id);$('#destinations').append(b);const c=append('circle',{cx:x,cy:z,r:15,fill:r.id==='ocean'?'#68afbb':r.id==='sky'?'#b7c9df':'#d6a45e',stroke:'#f2ebdd','stroke-width':2,class:'map-node',tabindex:0});c.addEventListener('click',()=>travel(r.id));c.addEventListener('keydown',e=>{if(e.key==='Enter')travel(r.id);});const t=append('text',{x:x+21,y:z+6});t.textContent=label(r.id);}
  for(const [id,r]of Object.entries(api.rideDefs||{})){if(!r.boarding?.entrance)continue;const b=document.createElement('button');b.textContent=label('ride-'+id);b.onclick=()=>travel('ride:'+id);$('#destinations').append(b);const p=r.boarding.entrance;const c=append('circle',{cx:p.x,cy:p.z,r:9,fill:'#d19380',stroke:'#f2ebdd','stroke-width':2,class:'map-node',tabindex:0});c.addEventListener('click',()=>travel('ride:'+id));c.addEventListener('keydown',e=>{if(e.key==='Enter')travel('ride:'+id);});}
+ for(const icon of api.world.icons?.landmarks||[]){const[x,,z]=icon.position;const diamond=append('path',{d:`M ${x} ${z-9} l 9 9 -9 9 -9 -9 Z`,fill:icon.color||'#d6a45e',stroke:'#f2ebdd','stroke-width':2,role:'img','aria-label':icon.name});const title=document.createElementNS(ns,'title');title.textContent=icon.name;diamond.append(title);}
  const p=append('circle',{id:'map-player',cx:0,cy:0,r:8,fill:'#fff',stroke:'#10151d','stroke-width':3});p.style.pointerEvents='none';
 }
 async function travel(id){$('#map').close();notify('正在准备目的地……');try{await stage.load(id.startsWith('ride:')?'ride-'+id.slice(5):id);send({type:'travel',destination:id==='common'?'entry':id});lastCamera=false;}catch{notify('目的地载入失败，暂时无法传送。');}}
-function input(){const blocked=anyDialog()||!playing;return{type:'input',seq:++inputSeq,forward:blocked?0:Number(keys.has('KeyW')||keys.has('ArrowUp'))-Number(keys.has('KeyS')||keys.has('ArrowDown')),strafe:blocked?0:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),lift:blocked?0:Number(keys.has('Space'))-Number(keys.has('ControlLeft')||keys.has('ControlRight')||keys.has('KeyT')),yaw,pitch,sprint:!blocked&&(keys.has('ShiftLeft')||keys.has('ShiftRight'))};}
+function input(){const blocked=anyDialog()||!playing;return{type:'input',seq:++inputSeq,forward:blocked?0:Number(keys.has('KeyW'))-Number(keys.has('KeyS')),strafe:blocked?0:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),lift:blocked?0:Number(keys.has('Space'))-Number(keys.has('ControlLeft')||keys.has('ControlRight')||keys.has('KeyT')),yaw,pitch,sprint:!blocked&&(keys.has('ShiftLeft')||keys.has('ShiftRight'))};}
 function getSeat(p,time){if(!p.ride||['boarding','exiting'].includes(p.ride.phase))return null;const id=typeof p.ride==='string'?p.ride:p.ride.id||p.ride.rideId;const def=api.rideDefs?.[id]||api.world.rides?.[id];const state=network?.rides?.[id];return def&&getRideSeatPose(def,p.ride.seatIndex??p.ride.seat??0,Math.max(0,time-(p.ride.startAt??state?.startAt??time)));}
 function updateActors(dt,time){
  for(const [id,a]of actors){const p=id===self?.id?predicted:a.target;if(!p)continue;const local=id===self?.id;
@@ -176,7 +195,7 @@ function updateNPCs(dt,time){
 }
 function frame(t){
  const dt=Math.min(.05,Math.max(0,(t-frameAt)/1000));frameAt=t;const time=now();frameCount++;if(t-fpsAt>1000){fps=Math.round(frameCount*1000/(t-fpsAt));fpsAt=t;frameCount=0;}
- if(playing&&predicted){const i=input();if(t-sendAt>50){send(i);sendAt=t;}
+ if(playing&&predicted){if(!anyDialog())turnLook((Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*750*dt,(Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp')))*550*dt);const i=input();if(t-sendAt>50){send(i);sendAt=t;}
   predicted=advanceWorldPlayer(predicted,i,dt,time,{colliders:api.worldColliders||[],walkSurfaces:api.walkSurfaces||[],rides:api.rideDefs||api.world.rides||{}});
   stage.sampleRides(time,network?.rides||{});updateActors(dt,time);updateCamera(dt,time);updateNPCs(dt,time);
   const region=stage.getRegion(predicted.position);$('#region').textContent=label(region);$('#time-label').textContent=dayMode==='night'?'万圣夜 · 百鬼巡游':'白昼 · 自由游园';
@@ -204,7 +223,7 @@ async function boot(){
   createNPCs();buildMap();
   $('#enter').onclick=async()=>{if(!ready)return;audio.unlock();$('#enter').disabled=true;$('#enter').textContent='正在入园';try{await connect();playing=true;$('#loading').hidden=true;document.body.classList.add('playing');stage.stream(new THREE.Vector3(self.position.x,self.position.y,self.position.z)).catch(console.error);$('#game').focus();}catch(error){notify(error.message,8000);$('#enter').disabled=false;$('#enter').textContent='重新连接';}};
   if(params.has('review')){
-   window.worldV1Review={async loadAll(){await stage.stream(new THREE.Vector3(0,4,-400),true);return stage.stats();},setCamera(position,target){reviewCamera={position:new THREE.Vector3(...position),target:new THREE.Vector3(...target)};},clearCamera(){reviewCamera=null;lastCamera=false;},setDay(mode){dayMode=mode;},stats:()=>({...stage.stats(),effects:effects.getStats(),fps,ready,playing,self:predicted,npcs:api.npcs.length}),stage,effects,send,enter:()=>$('#enter').click()};
+   window.worldV1Review={async loadAll(){await stage.stream(new THREE.Vector3(0,4,-400),true);return stage.stats();},setCamera(position,target){reviewCamera={position:new THREE.Vector3(...position),target:new THREE.Vector3(...target)};},clearCamera(){reviewCamera=null;lastCamera=false;},setDay(mode){dayMode=mode;},stats:()=>({...stage.stats(),effects:effects.getStats(),fps,ready,playing,self:predicted,npcs:api.npcs.length,controls:{yaw,pitch,firstPerson,pointerLocked:document.pointerLockElement===$('#game'),dragging:!!lookDrag,pointerLockFailed}}),stage,effects,send,enter:()=>$('#enter').click()};
   }
  }catch(error){console.error(error);$('#load-text').textContent='准备失败：'+error.message;$('#enter').textContent='刷新后重试';notify(error.message,15000);}
 }

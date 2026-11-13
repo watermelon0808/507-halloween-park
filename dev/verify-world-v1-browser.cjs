@@ -19,7 +19,7 @@ async page=>{
  check('landing-contact-and-recovery',grounded.self.mode==='walk'&&!grounded.self.action,{position:grounded.self.position,action:grounded.self.action});
  await page.keyboard.press('n');await page.waitForTimeout(1500);
  await page.locator('#game').click({position:{x:700,y:450}});
- await page.mouse.move(700,450);await page.keyboard.down('a');await page.keyboard.press('z');await page.waitForTimeout(250);const prep=await read();await page.mouse.move(865,380,{steps:8});await page.waitForTimeout(500);const active=await read();await page.keyboard.up('a');await page.keyboard.press('Escape');
+ await page.mouse.move(700,450);const mouseCaptured=await page.evaluate(()=>document.pointerLockElement===document.querySelector('#game'));if(!mouseCaptured)await page.mouse.down();await page.keyboard.down('a');await page.keyboard.press('z');await page.waitForTimeout(250);const prep=await read();await page.mouse.move(865,380,{steps:8});await page.waitForTimeout(500);const active=await read();if(!mouseCaptured)await page.mouse.up();await page.keyboard.up('a');await page.keyboard.press('Escape');
  check('fire-windup-and-moving-steered-release',prep.self.action?.kind==='element-fire'&&active.effects.activeCasts>0&&Math.abs(active.self.position.x-prep.self.position.x)>.3&&Math.abs(active.self.yaw-prep.self.yaw)>.05,{preparation:prep.self,active:active.self,effects:active.effects});
  await page.screenshot({path:out+'/mobile-fire-night.png'});await page.waitForTimeout(2000);
  await page.getByRole('button',{name:'地图 M'}).click();await page.getByRole('button',{name:'灯尽古都',exact:true}).click();await page.waitForTimeout(6500);const ancient=await read();

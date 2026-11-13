@@ -7197,11 +7197,14 @@
     "runtime": "assets/world-v1",
     "entry": "/public/world-v1.html",
     "developmentPort": 8790,
-    "artReview": "/public/world-v1-review.html",
+    "artReview": "/public/world-v1-festival-review.html",
+    "baseArtReview": "/public/world-v1-review.html",
     "scope": "New continuous terrain, common street, seven authored representative environments, four authored rides, shared timed effects and limited region task loops.",
     "verifiedBrowserReports": [
       "output/world-v1-browser-interaction-verification.json",
-      "output/world-v1-rides-browser-verification.json"
+      "output/world-v1-rides-browser-verification.json",
+      "output/world-v1-controls-browser-verification.json",
+      "output/world-v1-atmosphere-browser-verification.json"
     ],
     "remaining": [
       "Actual final day/night art review",
@@ -7211,9 +7214,29 @@
       "Twenty real devices and cross-network performance"
     ],
     "notes": "Frozen public 0.17 and original V1/V2 masters remain intact. First render report serialization was recovered with explicit log and frozen-input evidence; no invented historical success.",
-    "currentReviewSource": "assets/production/world-v1/master/world-v1-lighting-r4.blend",
-    "reviewImageCount": 20,
-    "technicalArtChecks": "R4 exported, physically checked and rendered; user art approval pending",
+    "baseWorldReviewSource": "assets/production/world-v1/master/world-v1-lighting-r4.blend",
+    "baseReviewImageCount": 20,
+    "currentReviewComponents": [
+      "assets/production/world-v1/festival/editable.blend",
+      "assets/production/world-v1/icons/editable.blend"
+    ],
+    "latestReviewImageCount": 28,
+    "technicalArtChecks": "R4 retained. New dressing and eight icons exported, checked in actual WebGL and rendered separately; user art approval pending.",
+    "halloweenDressing": {
+      "dateLocal": "2026-11-13",
+      "stage": "integrated-under-review",
+      "scopeDocument": "docs/1.0万圣节氛围与主题地标.md",
+      "festivalSourceSha256": "26e05be280d7166cd82ef28cc851d710280ff3b8936d4068f50d79e71595af56",
+      "festivalRuntimeSha256": "d9792c5e9f06a8d22fb7b10706e84783b1a475b8e39fe41c00995e03e77bd69d",
+      "iconsSourceSha256": "80e76966c2cefd0acb81388747312e6a3311d38740c27b82dd92840391206d46",
+      "iconsRuntimeSha256": "dc6c6c08267fe60e0ef604a9e7b40fb6d383046fedafa77a71bb7b8c577e3a71",
+      "landmarks": 8,
+      "decorativeGhosts": 25,
+      "decorativeBats": 28,
+      "interactiveSpiritAIComplete": false,
+      "formalRelease": false,
+      "userArtApproved": false
+    },
     "publicPreview": "https://navy-experimental-fuji-drinking.trycloudflare.com"
   }
 }

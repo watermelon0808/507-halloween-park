@@ -1,0 +1,108 @@
+{
+  "checkedAt": "2026-11-13T13:02:31.021Z",
+  "passed": true,
+  "origin": "https://navy-experimental-fuji-drinking.trycloudflare.com",
+  "game": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=CLASS507",
+  "review": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1-festival-review.html",
+  "formalRelease": false,
+  "checks": [
+    {
+      "id": "published-two-new-packages",
+      "passed": true,
+      "evidence": [
+        "common",
+        "sky",
+        "ocean",
+        "underground",
+        "forest",
+        "academy",
+        "ancient",
+        "anime",
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water",
+        "landscape",
+        "ride-ferris",
+        "ride-carousel",
+        "ride-pirate",
+        "ride-coaster",
+        "vfx",
+        "practicals",
+        "corrections",
+        "festival",
+        "icons"
+      ]
+    },
+    {
+      "id": "public-model-headers-and-local-binary-festival",
+      "passed": true,
+      "evidence": {
+        "httpStatus": 200,
+        "contentEncoding": "gzip",
+        "transferredLength": 7465031,
+        "rawBytes": 13823300,
+        "localSha256": "d9792c5e9f06a8d22fb7b10706e84783b1a475b8e39fe41c00995e03e77bd69d",
+        "bodyDownloadedByThisCheck": false
+      }
+    },
+    {
+      "id": "public-model-headers-and-local-binary-icons",
+      "passed": true,
+      "evidence": {
+        "httpStatus": 200,
+        "contentEncoding": "gzip",
+        "transferredLength": 19229536,
+        "rawBytes": 25366204,
+        "localSha256": "dc6c6c08267fe60e0ef604a9e7b40fb6d383046fedafa77a71bb7b8c577e3a71",
+        "bodyDownloadedByThisCheck": false
+      }
+    },
+    {
+      "id": "http-/public/world-v1.html",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "id": "http-/public/world-v1-festival-review.html",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "id": "http-/assets/world-v1/festival-review/index.json",
+      "passed": true,
+      "evidence": {
+        "status": 200
+      }
+    },
+    {
+      "id": "http-/assets/production/world-v1/icons/editable.blend",
+      "passed": true,
+      "evidence": {
+        "status": 404
+      }
+    },
+    {
+      "id": "http-/.env",
+      "passed": true,
+      "evidence": {
+        "status": 404
+      }
+    },
+    {
+      "id": "two-public-sockets-share-night",
+      "passed": true,
+      "evidence": {
+        "clients": 2,
+        "scope": "Two sockets on this computer via the public tunnel, not twenty devices or different network operators."
+      }
+    }
+  ],
+  "limitations": [
+    "An earlier full public model-body request exceeded its 60-second timeout. This report verifies public model headers and local binary SHA, not a completed full public model download.",
+    "Temporary tunnel first-load bandwidth is limited. Twenty devices and different network operators have not been tested."
+  ]
+}
