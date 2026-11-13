@@ -1,0 +1,147 @@
+{
+  "passed": true,
+  "auditedAt": "2026-11-13T11:11:52.346329+00:00",
+  "sources": [
+    {
+      "source": "assets/world-v1/review/index.json",
+      "sourceSHA256": "193be4c0ad687106a6470e1fc1270f591694163c0e435553af6195d33f14acda",
+      "selection": "views[].name and views[].description only; IDs, paths, hashes and other fields protected",
+      "fields": [
+        {
+          "pointer": "/views/0/name",
+          "text": "公共入口"
+        },
+        {
+          "pointer": "/views/0/description",
+          "text": "铁艺门楼、售票亭与主街轴线。入口和主街的建筑、铺装、植物仍需继续统一精修。"
+        },
+        {
+          "pointer": "/views/1/name",
+          "text": "月蚀湖畔"
+        },
+        {
+          "pointer": "/views/1/description",
+          "text": "湖河、桥梁与摩天轮上下客区域。夜景采用真实灯具与冷暖照明；水岸布景仍处于制作阶段。"
+        },
+        {
+          "pointer": "/views/2/name",
+          "text": "连续世界总览"
+        },
+        {
+          "pointer": "/views/2/description",
+          "text": "共享入口与地面环路连接七区及湖河水系。可观察整体空间，空地密度与远景层次仍需完善。"
+        },
+        {
+          "pointer": "/views/3/name",
+          "text": "坠月天域"
+        },
+        {
+          "pointer": "/views/3/description",
+          "text": "空中飞行港与观星平台样板，包含石刃和风环。目前尚缺完整城市建筑密度。"
+        },
+        {
+          "pointer": "/views/4/name",
+          "text": "沉冠海国"
+        },
+        {
+          "pointer": "/views/4/description",
+          "text": "空气穹顶包裹的海底王城与古殿。冷海色和暖灯引导城内步行，外围海域另供游泳探索。"
+        },
+        {
+          "pointer": "/views/5/name",
+          "text": "灰烬深城"
+        },
+        {
+          "pointer": "/views/5/description",
+          "text": "地下矿站、断层与工坊，使用矿灯与炉火区分路径和机械节点。"
+        },
+        {
+          "pointer": "/views/6/name",
+          "text": "噬影密林"
+        },
+        {
+          "pointer": "/views/6/description",
+          "text": "扭干树林、树根通道与林冠栈道。树冠形态、近景生态与追逐内容仍需继续深化。"
+        },
+        {
+          "pointer": "/views/7/name",
+          "text": "黑月学院"
+        },
+        {
+          "pointer": "/views/7/description",
+          "text": "车站、城堡和魔法教学区域。学院生活场景与完整魁地奇玩法仍在后续制作范围。"
+        },
+        {
+          "pointer": "/views/8/name",
+          "text": "灯尽古都"
+        },
+        {
+          "pointer": "/views/8/description",
+          "text": "牌坊、瓦檐、水街与戏台，以纸灯暖色引路；巡游、身份推理与更丰富的街巷内容尚待完成。"
+        },
+        {
+          "pointer": "/views/9/name",
+          "text": "结界之都"
+        },
+        {
+          "pointer": "/views/9/description",
+          "text": "都市立面、车站与道场样板。常驻城市和独立地图池的完整玩法仍需继续迁移。"
+        }
+      ]
+    },
+    {
+      "source": "assets/production/world-v1/README.md",
+      "sourceSHA256": "ba453e7dc58216fd7acd28708ea91a44644159d5185e5d29826faad672978cb7",
+      "selection": "Changed current-master paragraph and new practicals row only",
+      "segments": [
+        {
+          "startLine": 5,
+          "endLineInclusive": 5,
+          "text": "`master/world-v1-lighting-v2.blend` 是当前总装审阅场景。`tools/build-world-v1-master.py` 先读取各包的冻结来源，建立配对日夜相机；`tools/world-v1-refine-master-lighting.py` 再生成照明修订稿和独立灯具包。对应报告记录输入哈希与实际图片。首轮本机总装 `master/world-v1.blend` 可重新生成，Git排除这个汇总副本；当前组件源和照明修订总装纳入备份。总装使用实际模型，不用概念图当场景背景。\n"
+        },
+        {
+          "startLine": 16,
+          "endLineInclusive": 16,
+          "text": "| practicals/editable.blend | 实际灯具与运动绑定；和总装修订稿、运行灯位、灯柱碰撞采用同源数据 |\n"
+        }
+      ]
+    },
+    {
+      "source": "docs/project-history/迭代日志.md",
+      "sourceSHA256": "e2dcdb7d93beb260410356275c685fb922a210a89acdc887310fd5960c4d650a",
+      "selection": "Only the two updated verification/art-state bullets in the new1.0 checkpoint",
+      "segments": [
+        {
+          "startLine": 223,
+          "endLineInclusive": 223,
+          "text": "- 验证：最终完整代码回归413项、零失败；真实键鼠和地图的10项浏览器交互检查通过。四设施均按真实时间完成实乘，实际座位与眼位的最大采样误差为0.000774米；范围和结果见独立报告。地形有364次真实Blender射线核对，七区道路与路缘有23,855个样点检查，均保留对应证据。\n"
+        },
+        {
+          "startLine": 224,
+          "endLineInclusive": 224,
+          "text": "- 美术状态：Blender首轮20张实际日夜图完成。首轮报告写出时出现Collection不可序列化错误，随后修正构建器并用现有输出、冻结来源和日志恢复报告，没有把失败藏成成功。另完成照明修订的20张同机位日夜图和独立灯具包，修正自遮光并核对新增灯柱净空；所有图仍待用户审阅。天空密度、森林树冠与海国内部明暗等缺口仍明确保留。\n"
+        }
+      ]
+    }
+  ],
+  "readerCharacters": 1141,
+  "LayerA": {
+    "length": 1141,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  },
+  "indexReaderFieldsSHA256": "63889468c9973d4cd64d1da32d5ea0f7175311c76fe9c41d227264c725a775fc",
+  "cleanRequests": 0,
+  "LayerB": false,
+  "sourceFilesUnchangedAfterInspect": true,
+  "command": "Watermarks-Text.cmd inspect --json output/world-v1-r3-index-reader-body.txt",
+  "scope": "Only index names/descriptions, revised README master paragraph/new practicals table row, and2 updated current-checkpoint log bullets. Existing historical prose not inspected again.",
+  "R4ImagesPending": true
+}

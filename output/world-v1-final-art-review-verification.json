@@ -1,0 +1,913 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUtc": "2026-11-13T11:07:53.905749+00:00",
+  "revision": "lighting-v2-r3-collision-fixed",
+  "completed": true,
+  "technicalValidationPassed": true,
+  "visualArtApproved": false,
+  "userApproved": false,
+  "disposition": "under-review checkpoint; substantial visible art issues remain; not 1.0 art acceptance",
+  "scope": {
+    "readOnly": true,
+    "sourceOrPngModified": false,
+    "renderRunByThisReview": false,
+    "imageCountActuallyViewed": 20,
+    "offlineBlenderNotRuntimeScreenshots": true
+  },
+  "artifactIntegrity": {
+    "passed": true,
+    "renderReport": "assets/production/world-v1/master/lighting-v2-report.json",
+    "renderReportSha256": "d179e4b4eae195f0e819fbeb841b2250d5befb93bbaeeed2806994808c77166f",
+    "source": {
+      "path": "assets/production/world-v1/master/world-v1-lighting-v2.blend",
+      "exists": true,
+      "bytes": 891168167,
+      "expectedSha256": "254e2f77fe576b94fa01023a79283efd077bd9b2e1b2e452e045c90804201575",
+      "actualSha256": "254e2f77fe576b94fa01023a79283efd077bd9b2e1b2e452e045c90804201575",
+      "matches": true
+    },
+    "originalMaster": {
+      "path": "assets/production/world-v1/master/world-v1.blend",
+      "exists": true,
+      "bytes": 890995749,
+      "expectedSha256": "a00b81f3d1193804f7f5c38234f69f06841ab66a75fc9adc58b61785c2094bf4",
+      "actualSha256": "a00b81f3d1193804f7f5c38234f69f06841ab66a75fc9adc58b61785c2094bf4",
+      "matches": true
+    },
+    "frozenInputCount": 11,
+    "frozenInputs": [
+      {
+        "path": "assets/production/world-v1/terrain/editable-visual-v2.blend",
+        "exists": true,
+        "bytes": 81487004,
+        "expectedSha256": "f8663cfa05c565e5a6241577046086b7964ec79dc462b29b3690d7cca9e521a4",
+        "actualSha256": "f8663cfa05c565e5a6241577046086b7964ec79dc462b29b3690d7cca9e521a4",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/landscape/editable.blend",
+        "exists": true,
+        "bytes": 147414780,
+        "expectedSha256": "e9012ff2e35b97ddcb8ca4933ba17f4f15efb5d4a3442335c8139c561bea5e51",
+        "actualSha256": "e9012ff2e35b97ddcb8ca4933ba17f4f15efb5d4a3442335c8139c561bea5e51",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/regions/common/editable.blend",
+        "exists": true,
+        "bytes": 396758136,
+        "expectedSha256": "ff2d6ee2c82590f06f37252a2873236e612bb990ca1e460e5e587a601030f87c",
+        "actualSha256": "ff2d6ee2c82590f06f37252a2873236e612bb990ca1e460e5e587a601030f87c",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/regions/sky/editable.blend",
+        "exists": true,
+        "bytes": 105321306,
+        "expectedSha256": "32c86c89a81dff763f362e9aa5a48d081ecf75c8fdc8b62307cdd48297230fb1",
+        "actualSha256": "32c86c89a81dff763f362e9aa5a48d081ecf75c8fdc8b62307cdd48297230fb1",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/regions/forest/editable.blend",
+        "exists": true,
+        "bytes": 107899116,
+        "expectedSha256": "d93a251674c964f95208e3238a469e1e24b13b0bde1124b9a6b1dabb89d3c43d",
+        "actualSha256": "d93a251674c964f95208e3238a469e1e24b13b0bde1124b9a6b1dabb89d3c43d",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/regions/ocean/editable.blend",
+        "exists": true,
+        "bytes": 106879974,
+        "expectedSha256": "86ba10eb6f6665f40e3be79d56581a949bbefe95f2d4eaa185afc500cfbad868",
+        "actualSha256": "86ba10eb6f6665f40e3be79d56581a949bbefe95f2d4eaa185afc500cfbad868",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/regions/underground/editable.blend",
+        "exists": true,
+        "bytes": 105362466,
+        "expectedSha256": "0e48f31bf420e19c0e3aeb55f77674581c3509ea9dc92d277a5b4a93414d0b1d",
+        "actualSha256": "0e48f31bf420e19c0e3aeb55f77674581c3509ea9dc92d277a5b4a93414d0b1d",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/regions/academy/editable.blend",
+        "exists": true,
+        "bytes": 106099065,
+        "expectedSha256": "8574628cd6d219a76a42c809c1e8ce4f1d5f8ef3d6f75ac412582496c639ae67",
+        "actualSha256": "8574628cd6d219a76a42c809c1e8ce4f1d5f8ef3d6f75ac412582496c639ae67",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/regions/ancient/editable.blend",
+        "exists": true,
+        "bytes": 107434698,
+        "expectedSha256": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f",
+        "actualSha256": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/regions/anime/editable.blend",
+        "exists": true,
+        "bytes": 108182060,
+        "expectedSha256": "ab379de20b1763e80f29a2859b86cdd140f99e401a3c6a4274dda99701fbada0",
+        "actualSha256": "ab379de20b1763e80f29a2859b86cdd140f99e401a3c6a4274dda99701fbada0",
+        "matches": true
+      },
+      {
+        "path": "assets/production/world-v1/common/rides-editable.blend",
+        "exists": true,
+        "bytes": 102363244,
+        "expectedSha256": "3c6bf68f8e523d7052099d4233101dcfbe75c97b1ef752946ca346e015e4b68c",
+        "actualSha256": "3c6bf68f8e523d7052099d4233101dcfbe75c97b1ef752946ca346e015e4b68c",
+        "matches": true
+      }
+    ],
+    "practicalSource": {
+      "path": "assets/production/world-v1/practicals/editable.blend",
+      "exists": true,
+      "bytes": 11520956,
+      "expectedSha256": "4729a743c79aa4a6ebcd0b075895089bb0f519abaf40110a93ee61e3e2bc9173",
+      "actualSha256": "4729a743c79aa4a6ebcd0b075895089bb0f519abaf40110a93ee61e3e2bc9173",
+      "matches": true
+    },
+    "practicalRuntime": {
+      "path": "assets/world-v1/practicals.glb",
+      "exists": true,
+      "bytes": 767936,
+      "expectedSha256": "cacae497204e8b7bad2e0891ccc81500e2119374139f11e909e6e457544ed974",
+      "actualSha256": "cacae497204e8b7bad2e0891ccc81500e2119374139f11e909e6e457544ed974",
+      "matches": true
+    },
+    "renderCompletionLog": {
+      "path": "output/world-v1-lighting-v2-final-r3.txt",
+      "sha256": "386d2ffe222acfc00243398b6d92bc674d66b54c123b3d1bccc909a113f54c7e",
+      "containsReadyMarker": true
+    },
+    "images": [
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/entrance-day.png",
+        "exists": true,
+        "bytes": 2144609,
+        "expectedSha256": "eacd93fff7193704f50decf7cb01cab16417ea0432f1c49890394b24f6b6147a",
+        "actualSha256": "eacd93fff7193704f50decf7cb01cab16417ea0432f1c49890394b24f6b6147a",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "entrance",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_entrance",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/entrance-night.png",
+        "exists": true,
+        "bytes": 1999299,
+        "expectedSha256": "4c2208749182240067f843f547de663c15705eb5b75c7e8f43519568302e5f13",
+        "actualSha256": "4c2208749182240067f843f547de663c15705eb5b75c7e8f43519568302e5f13",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "entrance",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_entrance",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/park-lake-day.png",
+        "exists": true,
+        "bytes": 2212701,
+        "expectedSha256": "bf4cd5a9d31b613b974369c1596a463381df4bc26dad602bb1c0299dd688e0d3",
+        "actualSha256": "bf4cd5a9d31b613b974369c1596a463381df4bc26dad602bb1c0299dd688e0d3",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "park-lake",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_park-lake",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/park-lake-night.png",
+        "exists": true,
+        "bytes": 2017986,
+        "expectedSha256": "34010ae58d0fbf4bb89f7cbfc9eaee9d9021c7027a54279ad18798095d6d6228",
+        "actualSha256": "34010ae58d0fbf4bb89f7cbfc9eaee9d9021c7027a54279ad18798095d6d6228",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "park-lake",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_park-lake",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/overview-day.png",
+        "exists": true,
+        "bytes": 1768470,
+        "expectedSha256": "fd686b9626aa72478e8934fd4a590230812acc529d595da78f6aa639fa3bc2c9",
+        "actualSha256": "fd686b9626aa72478e8934fd4a590230812acc529d595da78f6aa639fa3bc2c9",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "overview",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_overview",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/overview-night.png",
+        "exists": true,
+        "bytes": 1598974,
+        "expectedSha256": "54824f717567203847fcd045f33599894d74daec9a89bd44bb336c2cbcf614ae",
+        "actualSha256": "54824f717567203847fcd045f33599894d74daec9a89bd44bb336c2cbcf614ae",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "overview",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_overview",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/sky-day.png",
+        "exists": true,
+        "bytes": 1764512,
+        "expectedSha256": "d2e0f474acbf18821f788176db80d327ff4e927b27312c6f8d28624376af8b7f",
+        "actualSha256": "d2e0f474acbf18821f788176db80d327ff4e927b27312c6f8d28624376af8b7f",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "sky",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_sky",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/sky-night.png",
+        "exists": true,
+        "bytes": 1706317,
+        "expectedSha256": "56ba06cc671eebe3d7bb367c91f1adadc1cac0d550ad3255b73963346bbfe1c5",
+        "actualSha256": "56ba06cc671eebe3d7bb367c91f1adadc1cac0d550ad3255b73963346bbfe1c5",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "sky",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_sky",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/forest-day.png",
+        "exists": true,
+        "bytes": 2430077,
+        "expectedSha256": "8b962008ab02da789d8d60abed4657379331152116156a69fe1f489ee1de0f37",
+        "actualSha256": "8b962008ab02da789d8d60abed4657379331152116156a69fe1f489ee1de0f37",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "forest",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_forest",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/forest-night.png",
+        "exists": true,
+        "bytes": 2088328,
+        "expectedSha256": "2216e0a99a0c5d09dc59bb48711dbc3a6c3c3f350a8c2fbc52eaef789512822c",
+        "actualSha256": "2216e0a99a0c5d09dc59bb48711dbc3a6c3c3f350a8c2fbc52eaef789512822c",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "forest",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_forest",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/ocean-day.png",
+        "exists": true,
+        "bytes": 1733842,
+        "expectedSha256": "92bbb4e76b1bb144ef3bd266a394bbca26b0c46a65916e1c97c18b60fb5da85a",
+        "actualSha256": "92bbb4e76b1bb144ef3bd266a394bbca26b0c46a65916e1c97c18b60fb5da85a",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "ocean",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_ocean",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/ocean-night.png",
+        "exists": true,
+        "bytes": 1477266,
+        "expectedSha256": "9215114c0b219b6964c52d6030549cf40833a815b25b2bbc84809f917b12a03b",
+        "actualSha256": "9215114c0b219b6964c52d6030549cf40833a815b25b2bbc84809f917b12a03b",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "ocean",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_ocean",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/underground-day.png",
+        "exists": true,
+        "bytes": 850630,
+        "expectedSha256": "ff83f37a7edfd6ad8029899cb4694577428a4a56b46f03f753adea84461eede1",
+        "actualSha256": "ff83f37a7edfd6ad8029899cb4694577428a4a56b46f03f753adea84461eede1",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "underground",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_underground",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/underground-night.png",
+        "exists": true,
+        "bytes": 949453,
+        "expectedSha256": "4adb524620a788a698592da6068eb3273dacd9a42bd9c7be99ddd7dcaa65a0cd",
+        "actualSha256": "4adb524620a788a698592da6068eb3273dacd9a42bd9c7be99ddd7dcaa65a0cd",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "underground",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_underground",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/academy-day.png",
+        "exists": true,
+        "bytes": 2062417,
+        "expectedSha256": "28b8629f91b94ec7dd0c3d6d21e8fcc8ed39d5047cf2587555a3668d62f32f84",
+        "actualSha256": "28b8629f91b94ec7dd0c3d6d21e8fcc8ed39d5047cf2587555a3668d62f32f84",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "academy",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_academy",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/academy-night.png",
+        "exists": true,
+        "bytes": 1856930,
+        "expectedSha256": "21d66e6d45c89170ad968057359c8677565a771151515b1c509e2e755ccc1367",
+        "actualSha256": "21d66e6d45c89170ad968057359c8677565a771151515b1c509e2e755ccc1367",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "academy",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_academy",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/ancient-day.png",
+        "exists": true,
+        "bytes": 1877113,
+        "expectedSha256": "1501595ff9d1151a1809029fb20bdf5e62540288bda0b4d0b90ad27d66e519cd",
+        "actualSha256": "1501595ff9d1151a1809029fb20bdf5e62540288bda0b4d0b90ad27d66e519cd",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "ancient",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_ancient",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/ancient-night.png",
+        "exists": true,
+        "bytes": 1734836,
+        "expectedSha256": "f9c33604a7bd69263a3624ff00aa41cd816c5227d8d4b4f8618fa574d692b42c",
+        "actualSha256": "f9c33604a7bd69263a3624ff00aa41cd816c5227d8d4b4f8618fa574d692b42c",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "ancient",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_ancient",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/anime-day.png",
+        "exists": true,
+        "bytes": 1955458,
+        "expectedSha256": "c9e2b8833754d2a99ee00dc2201f3b0b234bc21508684743aa8a1faa3048b516",
+        "actualSha256": "c9e2b8833754d2a99ee00dc2201f3b0b234bc21508684743aa8a1faa3048b516",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "anime",
+        "night": false,
+        "cameraFromRenderReport": "W1_CAM_anime",
+        "actuallyViewed": true
+      },
+      {
+        "path": "assets/production/world-v1/master/lighting-v2/anime-night.png",
+        "exists": true,
+        "bytes": 1686405,
+        "expectedSha256": "e37f9d2953b549bc9fd4cebb2dd0e1452ed920910f175451bba23cd16acf47e0",
+        "actualSha256": "e37f9d2953b549bc9fd4cebb2dd0e1452ed920910f175451bba23cd16acf47e0",
+        "matches": true,
+        "pngDecodePassed": true,
+        "format": "PNG",
+        "dimensions": [
+          1600,
+          900
+        ],
+        "dimensionsMatch": true,
+        "view": "anime",
+        "night": true,
+        "cameraFromRenderReport": "W1_CAM_anime",
+        "actuallyViewed": true
+      }
+    ],
+    "sameNamedCameraPairs": [
+      {
+        "view": "entrance",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_entrance",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "park-lake",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_park-lake",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "overview",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_overview",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "sky",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_sky",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "forest",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_forest",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "ocean",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_ocean",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "underground",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_underground",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "academy",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_academy",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "ancient",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_ancient",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      },
+      {
+        "view": "anime",
+        "count": 2,
+        "hasDayAndNight": true,
+        "sameNamedCamera": true,
+        "camera": "W1_CAM_anime",
+        "scope": "same camera name in actual render report; no new Blender camera transform extraction"
+      }
+    ]
+  },
+  "visualReview": {
+    "completed": true,
+    "acceptance": "not-approved",
+    "perView": [
+      {
+        "view": "entrance",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/entrance-day.png",
+          "assets/production/world-v1/master/lighting-v2/entrance-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "Stone entrance pillars, iron arch and ticket-house thickness are legible. R3 night has clearer cold ambient/warm fixture contrast and a readable walking route."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "composition",
+            "observation": "The floating-island underside fills the central entrance vista like a large dark roof. The arch no longer frames a composed distant park landmark.",
+            "nextRevision": "Coordinate the entrance view cone and island silhouette rather than adding more small entrance ornaments."
+          },
+          {
+            "priority": "high",
+            "category": "layout-and-operation",
+            "observation": "The long street and widely separated shop houses still read as a sparse sample-building display; planting and small operational clusters are insufficient for a working theme park.",
+            "nextRevision": "Create a few dense, intentional shop/queue/seating scenes at the street edges while preserving the clear main route."
+          }
+        ],
+        "coverageLimit": "Offline renders omit live staff/crowds and do not establish whether runtime NPCs or attraction rules work."
+      },
+      {
+        "view": "park-lake",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/park-lake-day.png",
+          "assets/production/world-v1/master/lighting-v2/park-lake-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "Ferris cabins, brass queue structure and boarding stairs are visible; the night route is easier to follow than the initial unlit result. Water has visible reflections."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "geometry-placement",
+            "observation": "The wheel-front queue reads as grass rather than a finished paving surface. Read-only source inspection finds boarding approach top h-.05 against the shared terrain, consistent with a buried queue slab.",
+            "sourceEvidence": "tools/world-v1-build-common.py:117; RegionKit.deck treats p.z as top, tools/world_v1_region_kit.py:175",
+            "nextRevision": "Raise the authored queue top to a verified ground offset and keep the walk-surface metadata consistent in a future source revision."
+          },
+          {
+            "priority": "medium",
+            "category": "landscape",
+            "observation": "Shore/bridge connections have abrupt hard edges and large generic grass gaps. The lake does not yet have enough integrated shoreline activity or layered planting."
+          },
+          {
+            "priority": "medium",
+            "category": "night-lighting",
+            "observation": "Lamp heads and stairs are visible, but much of the ground remains dominated by blue ambient; warm practical spill is still weak."
+          }
+        ],
+        "coverageLimit": "The close camera crops the wheel and is not a complete attraction-silhouette or all-seat camera audit."
+      },
+      {
+        "view": "overview",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/overview-day.png",
+          "assets/production/world-v1/master/lighting-v2/overview-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "Connected road/water routes and the intended multi-level world arrangement can be understood. Night circulation points are more legible."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "scene-density",
+            "observation": "Large flat grass/brown ground expanses, isolated building clusters and a hard rectangular terrain boundary make the world read as a planning model."
+          },
+          {
+            "priority": "high",
+            "category": "water-and-topography",
+            "observation": "Angular canal banks, abrupt bridge abutments and broad uncomposed slopes need authored transitions, not additional map area."
+          }
+        ],
+        "coverageLimit": "This master covers representative region scenes and four core rides; the image does not verify that all legacy rides, two pools or final characters have migrated."
+      },
+      {
+        "view": "sky",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/sky-day.png",
+          "assets/production/world-v1/master/lighting-v2/sky-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "The paired stone blades, high-level platform and armillary/ring structures distinguish a floating setting from the ground regions."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "modeling",
+            "observation": "Two stone blades, bare columns and isolated arch ribs remain blockout-like; the huge plain platform lacks a convincing inhabited sky-port ensemble."
+          },
+          {
+            "priority": "high",
+            "category": "layout-and-material",
+            "observation": "Repeated pale paving and sparse objects provide little near/mid/far scale or weathered edge detail. Night light cannot substitute for the missing architecture/occupation."
+          }
+        ],
+        "coverageLimit": "An airship exists in the authored source but is outside this review camera, so these images do not demonstrate that part."
+      },
+      {
+        "view": "forest",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/forest-day.png",
+          "assets/production/world-v1/master/lighting-v2/forest-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "Tree hollow, roots, raised timber route and grove outline identify a forest setting. The entrance remains discernible at night."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "organic-modeling",
+            "observation": "Large smooth tubular trunks and abrupt branch/prong forms still dominate; scattered flat leaves do not form convincing layered crowns. The central hollow reads partly as a barrel-shaped structure."
+          },
+          {
+            "priority": "high",
+            "category": "landscape-and-circulation",
+            "observation": "Broad stone ramps/roads and a large retaining wall overpower the natural ecology. Near-path understory, fallen wood and soil transitions are sparse."
+          },
+          {
+            "priority": "medium",
+            "category": "night-readability",
+            "observation": "Much of the trunk/crown structure becomes silhouette, limiting inspection of bark and understory detail."
+          }
+        ],
+        "coverageLimit": "The render is not evidence that runtime beasts, NPCs or forest mission actions are absent; those systems are outside this offline view."
+      },
+      {
+        "view": "ocean",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/ocean-day.png",
+          "assets/production/world-v1/master/lighting-v2/ocean-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "Rotunda, columns, arcades, shell/spiral motifs and the dome establish a separate marine architectural language. Entry and some side corridors are readable."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "night-and-day-readability",
+            "observation": "The day view is already dark; at night the upper temple/shell crown and dome remain largely black. This pair is insufficient to approve the full modeled detail."
+          },
+          {
+            "priority": "high",
+            "category": "material-and-enclosure",
+            "observation": "The dome appears as a dark faceted ceiling in this camera rather than a convincing transparent aquatic boundary; exact optical cause needs a later render/runtime check."
+          },
+          {
+            "priority": "medium",
+            "category": "city-density",
+            "observation": "The broad circular interior floor and side arcades are sparse; market/urban activity and believable attachment of the large spiral ornaments need further design."
+          }
+        ],
+        "coverageLimit": "External coral, ruins and wildlife are not covered by this interior camera. Their existence in the source does not provide visual acceptance here."
+      },
+      {
+        "view": "underground",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/underground-day.png",
+          "assets/production/world-v1/master/lighting-v2/underground-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "A warm furnace opening and a small stair portion are visible."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "review-blocking-lighting",
+            "observation": "Both day and night are almost entirely black. Mine supports, rails, veins, workshop and cavern materials cannot be meaningfully reviewed from this pair.",
+            "nextRevision": "Use localized authored work lamps/furnace spill and a useful operating-path view; do not solve it with an unmotivated studio fill or exposure lift."
+          }
+        ],
+        "coverageLimit": "Files decode correctly, but the majority of underground art remains visually unreviewable. The visible furnace alone cannot justify acceptance of hidden geometry."
+      },
+      {
+        "view": "academy",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/academy-day.png",
+          "assets/production/world-v1/master/lighting-v2/academy-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "Asymmetric towers, hall/cloister ensemble and a clear entrance form a recognizable academy composition. Ground paths are visible at night."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "geometry-enclosure",
+            "observation": "The large main gabled roof and wing ends show open triangular gaps above the wall: sky is visible through the gable and the dark roof underside reads unfinished.",
+            "sourceEvidence": "tools/world_v1_region_civil.py:8-33 hall walls stop at h; tools/world_v1_region_kit.py:165-173 roof creates strips/verges without gable wall closure.",
+            "nextRevision": "Author appropriate front/back gable closures and integrate their windows/stonework while retaining real entrances."
+          },
+          {
+            "priority": "medium",
+            "category": "architectural-hierarchy",
+            "observation": "Regular arch/window repetition and simple cylindrical tower/cone forms need stronger Gothic hierarchy, cornice details and room-specific use cues."
+          },
+          {
+            "priority": "medium",
+            "category": "inhabitation-and-composition",
+            "observation": "Teaching plinths appear plain and most upper windows dark; a very large island underside intrudes at the upper-right of the composition."
+          }
+        ],
+        "coverageLimit": "These exterior views do not establish the quality or completeness of library/conservatory interiors."
+      },
+      {
+        "view": "ancient",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/ancient-day.png",
+          "assets/production/world-v1/master/lighting-v2/ancient-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "Swept double eaves, red curtains, stepped theatre platform and warm lanterns differentiate the theatre from the other regions."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "urban-layout",
+            "observation": "The theatre is isolated on a broad flat forecourt, with hard segmented canal banks and unrelated distant slab buildings exposed. It does not yet read as an inhabited old water-street district."
+          },
+          {
+            "priority": "high",
+            "category": "architecture-and-night-readability",
+            "observation": "The enormous thin swept roof, simple posts and curtain wall lack convincing brackets, fascia, ridge/edge treatment and detailed stage use. The night eaves/stage are nearly black."
+          }
+        ],
+        "coverageLimit": "This camera mainly covers one theatre, not the whole ancient-city streets, evidence props or mission route."
+      },
+      {
+        "view": "anime",
+        "evidence": [
+          "assets/production/world-v1/master/lighting-v2/anime-day.png",
+          "assets/production/world-v1/master/lighting-v2/anime-night.png"
+        ],
+        "actuallyViewedDayAndNight": true,
+        "readableProgress": [
+          "Station canopy, windowed tower, cable poles and a small stall provide a recognizable contemporary vocabulary. Some windows and wall lamps illuminate at night."
+        ],
+        "issues": [
+          {
+            "priority": "high",
+            "category": "scene-layout",
+            "observation": "One repeated-window rectangular tower, empty ground, narrow paving strips and a lone stall still read as a sparse prototype rather than an urban street valley."
+          },
+          {
+            "priority": "high",
+            "category": "composition",
+            "observation": "The floating-island underside occupies much of the upper frame like an oversized ceiling. The foreground and station have insufficient mid-scale street structure to balance it."
+          },
+          {
+            "priority": "medium",
+            "category": "surface-and-operation",
+            "observation": "The broad grass/brown patches, simple stall, blank station recess and uniformly repeated facade do not establish shop corners, station operation or a distinctive barrier narrative."
+          }
+        ],
+        "coverageLimit": "The station camera is not a full city, combat target, interior or player-operation verification."
+      }
+    ],
+    "nextWorkPriorities": [
+      "Fix academy roof/gable enclosure and buried queue paving as authored geometry/height defects.",
+      "Make underground and ocean structural details visible with motivated local practicals and suitable close operating-path cameras.",
+      "Recompose island sightlines and replace sky blockout-like emptiness with an inhabited air-port ensemble.",
+      "Develop organic forest silhouettes/understory and reduce the visual dominance of stone ramps/retaining walls.",
+      "Build intentional near/mid/far occupation at main street, ancient water street and anime station instead of spreading more isolated buildings over more flat ground."
+    ]
+  },
+  "existingFixtureClearance": {
+    "path": "output/world-v1-practicals-verification.json",
+    "sha256": "89881bf4d6de92492a0cc3d12a1eac07ab85fb9212131a91c207f5589b300bf9",
+    "passed": true,
+    "fixtureGroups": 43,
+    "newColumnColliders": 26,
+    "roadSamples": 23855,
+    "boardingPathSamples": 1491,
+    "errors": [],
+    "resampled": false,
+    "scope": "Existing road/boarding/NPC/door/stair geometric clearance report reused. It is not a dedicated moving third-person-camera swept-volume test; runtime camera acceptance belongs to the parent runtime QA."
+  },
+  "limits": [
+    "File hashes, decoding, dimensions, geometric clearance and working rides are technical evidence, not a substitute for artistic approval.",
+    "Twenty images show ten selected cameras, not every facade, interior, attraction seat or navigation path.",
+    "A dark or out-of-frame element is recorded as unreviewable/not covered, not invented as absent.",
+    "No claim of complete 1.0 quality, whole-park asset migration, user art approval, 20-device performance, or runtime lighting parity is made by this offline review.",
+    "This review reads originals only. PNG metadata hygiene is handled separately by the parent delivery audit; this report does not claim removal of invisible image watermarks."
+  ]
+}

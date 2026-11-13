@@ -21,5 +21,6 @@ asset('landscape','assets/world-v1/landscape.glb','landscape');
 for(const id of ['ferris','carousel','pirate','coaster'])asset('ride-'+id,`assets/world-v1/rides/${id}.glb`,'ride');
 asset('vfx','assets/world-v1/vfx.glb','effects');
 const document={schemaVersion:1,version:'1.0-dev',status:'authored-draft; integrated visual and gameplay review pending',coordinateContract:'All GLBs already in world game coordinates X,H,-N. Never translate region origins twice.',regions,assets};
+for(const id of ['practicals','corrections'])if(fs.existsSync(path.join(root,`assets/world-v1/${id}/layout.json`))){document[id]=JSON.parse(fs.readFileSync(path.join(root,`assets/world-v1/${id}/layout.json`),'utf8'));asset(id,`assets/world-v1/${id}.glb`,id);}
 fs.writeFileSync(path.join(root,'assets/world-v1/world.json'),JSON.stringify(document,null,2)+'\n');
 console.log(JSON.stringify({regions:regions.length,assets:assets.length,totalBytes:assets.reduce((s,a)=>s+a.bytes,0)}));

@@ -21,7 +21,7 @@ async function fixture(t) {
   const app = await createParkServer({ port: 0, host: '127.0.0.1', now: () => now }); t.after(() => app.close());
   const a = connect(app, 'A'), wa = await a.next(m => m.type === 'welcome'), b = connect(app, 'B'), wb = await b.next(m => m.type === 'welcome');
   const room = app.rooms.get('TRANSFER'), p = room.players.get(wa.id), q = room.players.get(wb.id);
-  const flush = async client => { client.send({ type: 'ping' }); await client.next(m => m.type === 'pong' && m.time === now / 1000); };
+  const flush = async client => { const first=client.events.length;client.send({ type: 'ping' }); await client.next(m => m.type === 'pong' && m.time === now / 1000 && client.events.indexOf(m)>=first); };
   const advance = async time => { now = time * 1000 + .001; await flush(a); };
   const reserve = async (client, player, id) => { Object.assign(player, ALL_TICKET_NPCS[id].position); client.send({ type: 'ride', action: 'board', rideId: id }); return client.next(m => m.type === 'ride' && m.rideId === id && m.phase === 'boarding'); };
   return { app, a, b, p, q, room, advance, flush, reserve, time: () => now / 1000 };
@@ -129,7 +129,9 @@ test('teleport and disconnection cancel every reservation phase without a phanto
     assert.equal(room.seats.pirate[own.seatIndex], null); assert.equal(room.seats.pirate[other.seatIndex], rider.id); assert.equal(room.rideSessions.pirate.runId, own.session.runId);
     if (oldAction) await advance(Math.max(time(), oldAction.endAt) + .01);
     assert.equal(a.events.filter(m => m.type === 'ride' && m.completed).length, previousCompleted);
-    await peer.close(); await flush(a); assert.equal(room.seats.pirate[other.seatIndex], null); assert.equal(room.rideSessions.pirate, null);
+    await peer.close();
+    const deadline=Date.now()+2000;while(room.seats.pirate[other.seatIndex]!==null&&Date.now()<deadline)await new Promise(resolve=>setTimeout(resolve,5));
+    await flush(a); assert.equal(room.seats.pirate[other.seatIndex], null); assert.equal(room.rideSessions.pirate, null);
   }
 });
 

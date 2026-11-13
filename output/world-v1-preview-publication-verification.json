@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-11-13T11:37:02.661Z",
+  "status": "temporary-production-preview; not formal 1.0 release",
+  "origin": "https://navy-experimental-fuji-drinking.trycloudflare.com",
+  "game": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=CLASS507",
+  "review": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1-review.html",
+  "qr": "/assets/world-v1/preview/join.png",
+  "checks": [
+    {
+      "path": "/public/world-v1.html",
+      "status": 200,
+      "bytes": 3856,
+      "passed": true
+    },
+    {
+      "path": "/public/world-v1-review.html",
+      "status": 200,
+      "bytes": 4092,
+      "passed": true
+    },
+    {
+      "path": "/assets/world-v1/review/index.json",
+      "status": 200,
+      "bytes": 3443,
+      "passed": true
+    },
+    {
+      "path": "/assets/world-v1/review/entrance-night.png",
+      "status": 200,
+      "bytes": 1988172,
+      "passed": true
+    },
+    {
+      "path": "/assets/production/world-v1/master/world-v1-lighting-v2.blend",
+      "status": 404,
+      "bytes": 9,
+      "passed": true
+    },
+    {
+      "path": "/.env",
+      "status": 404,
+      "bytes": 9,
+      "passed": true
+    },
+    {
+      "type": "two-real-public-wss-clients",
+      "passed": true,
+      "sharedFirework": {
+        "id": "host:d12ba958-f52d-40fa-9bda-a501f7cf0b7f",
+        "startAt": 1794569825.245,
+        "seed": 3825877315
+      }
+    }
+  ],
+  "passed": true,
+  "limits": [
+    "Same computer tested its public HTTPS and WSS endpoints. This is not a different-operator or twenty-device acceptance test.",
+    "Computer, development server and this new tunnel must stay running. The frozen 0.17 tunnel was not restarted."
+  ],
+  "sourceSha256": "1ec0b05fa777f8527599b0882eb71e13d6173d7dfa6007bdd5353a5a4801b552"
+}

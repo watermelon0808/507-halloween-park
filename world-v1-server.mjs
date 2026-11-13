@@ -32,8 +32,17 @@ function loadWorld(){
   const manifest=json('assets/world-v1/world.json'),layouts={};for(const id of ['common','sky','forest','underground','ocean','academy','ancient','anime']){const fromManifest=Array.isArray(manifest?.regions)?manifest.regions.find(r=>r.id===id):manifest?.regions?.[id];layouts[id]=fromManifest?.colliders?fromManifest:json(`assets/production/world-v1/regions/${id}/layout.json`);}
   const world=manifest??{version:'1.0-dev',regions:Object.values(layouts).filter(Boolean)},worldColliders=Object.values(layouts).filter(Boolean).flatMap(l=>l.colliders??[]),walkSurfaces=Object.values(layouts).filter(Boolean).flatMap(l=>l.walkSurfaces??[]);
   worldColliders.push(...(json('assets/world-v1/terrain-extra-colliders.json')?.boxes??[]));
+  worldColliders.push(...(manifest?.practicals?.colliders??[]));
+  worldColliders.push(...(manifest?.corrections?.colliders??[]));walkSurfaces.push(...(manifest?.corrections?.walkSurfaces??[]));
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
   const environment={colliders:worldColliders,walkSurfaces,rides:rideDefs};
+  // Shallow final paving is an authored support. Reproject only nearby walking
+  // waypoints; real seat/eye samples and animation timing remain unmodified.
+  for(const ride of Object.values(rideDefs)){
+    const b=ride.boarding;if(!b)continue;const project=raw=>{const p=Array.isArray(raw)?{x:raw[0],y:raw[1],z:raw[2]}:raw,h=getWorldSurface(p,environment,.16);return h&&h.height>p.y&&h.height-p.y<=.16?{...p,y:h.height}:{...p};};
+    if(b.path)b.path=b.path.map(project);if(b.exitPath)b.exitPath=b.exitPath.map(project);
+    for(const paths of [b.paths,b.exitPaths])if(paths)for(const key of Object.keys(paths))paths[key]=paths[key].map(project);
+  }
   const npcs=createWorldNPCs({layouts,rides:rideDefs});for(const n of npcs){if(n.role==='wind-ring')continue;const ground=getWorldSurface(n.position,environment);if(ground)n.position.y=ground.height;}
   const assets=manifest?.assets??{terrain:'/assets/world-v1/terrain-base.glb',structures:'/assets/world-v1/terrain-structures.glb',water:'/assets/world-v1/terrain-water.glb',vfx:'/assets/world-v1/vfx.glb',skeleton:'/assets/park/skeleton-soldier.glb',broom:'/assets/park/broom-v1.glb',fishing:'/assets/park/fishing-action-props.glb'};
   return{world,assets,layouts,worldColliders,walkSurfaces,rideDefs,environment,npcs};

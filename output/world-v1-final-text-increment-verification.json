@@ -1,0 +1,92 @@
+{
+  "passed": true,
+  "auditedAt": "2026-11-13T11:39:08.267997+00:00",
+  "scope": "Only the four explicitly fixed final reader increments; no historical prose, index fields, images or gzip re-scan.",
+  "sources": [
+    {
+      "source": "assets/production/world-v1/README.md",
+      "sourceSHA256": "e86dd01cf87e6cdf76ddbc6ceb7980e52d79bd33d5f0eeed91d378f465f5f345",
+      "segments": [
+        {
+          "startLine": 5,
+          "endLineInclusive": 5,
+          "text": "`master/world-v1-lighting-r4.blend` 是当前总装审阅场景。`tools/build-world-v1-master.py` 读取各包的冻结来源；照明工具和 `tools/world-v1-correct-master-r4.py` 再制作独立灯具、山墙与候乘铺面修正包。对应报告记录输入哈希与实际图片。首轮本机总装和R3汇总可重新生成，Git排除这两个汇总副本；当前组件源和R4总装纳入备份。总装使用实际模型，不用概念图当场景背景。\n"
+        },
+        {
+          "startLine": 17,
+          "endLineInclusive": 17,
+          "text": "| corrections/editable.blend | 六处山墙、四处浅铺面与透光下照构件；原组件及R3总装保留 |\n"
+        }
+      ],
+      "selection": "Only currentR4 master paragraph and new corrections table row"
+    },
+    {
+      "source": "docs/project-history/迭代日志.md",
+      "sourceSHA256": "3890d713e0d35548ed66bc6759a792f0017ed1fae2a7c8ced401be1d6eedcc54",
+      "segments": [
+        {
+          "startLine": 223,
+          "endLineInclusive": 223,
+          "text": "- 验证：最终完整代码回归413项、零失败；真实键鼠和地图的10项浏览器交互检查通过。四设施均按真实时间完成实乘，R4另复核完整摩天轮；座位与眼位的采样误差均低于0.02米，范围和结果见独立报告。地形有364次真实Blender射线核对，七区道路与路缘有23,855个样点检查，均保留对应证据。\n"
+        },
+        {
+          "startLine": 224,
+          "endLineInclusive": 224,
+          "text": "- 美术状态：Blender首轮20张实际日夜图完成。首轮报告写出时出现Collection不可序列化错误，随后修正构建器并用现有输出、冻结来源和日志恢复报告，没有把失败藏成成功。R4又补齐六处山墙、四处候乘浅铺面和真实透光下照构件，并完成20张实际日夜图；天空相机改为展示已建空艇，R4每组日夜保持同机位。原组件及R3保留。所有图仍待用户审阅，天空密度、森林树冠与海国内部明暗层次仍需精修。\n"
+        }
+      ],
+      "selection": "Only the final two updated bullets; all other historical text excluded"
+    },
+    {
+      "source": "docs/1.0连续世界制作试玩.md",
+      "sourceSHA256": "17bc96c902fbdf461d38f8ce900cd86221c8c6f87a987cce09212d040c72cb2a",
+      "segments": [
+        {
+          "startLine": 7,
+          "endLineInclusive": 7,
+          "text": "另有供同学试用的独立临时公网入口和二维码，当前地址记录在 `output/world-v1-preview-publication-verification.json`。本机、开发服务与新隧道需保持运行；已经验证本机通过公网地址访问HTTPS和两个WSS客户端同步，仍需同学使用不同网络与实际设备试玩。\n"
+        }
+      ],
+      "selection": "Only the new temporary-public/host-must-run paragraph"
+    },
+    {
+      "source": "public/world-v1-review.html",
+      "sourceSHA256": "0c9a86da33c277edeff33860978f5e548dbda04f063eeeb9649040254ffb33ee",
+      "selection": "Only new visible header text",
+      "text": "扫码加入",
+      "line": 4,
+      "otherStaticBodySignatureUnchanged": true,
+      "previousStaticBodySHA256": "fc91169106edad498567aecf0e07ce4488ca21a6cd8e0e203035402eaadff961"
+    }
+  ],
+  "readerCharacters": 808,
+  "bodySHA256": "691baef71add15d84c9aa851e054bde0697a3143d8415b3a3d88e4aee3dd4d26",
+  "LayerA": {
+    "length": 808,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  },
+  "LayerB": false,
+  "cleanRequests": 0,
+  "sourceFilesUnchangedAfterInspect": true,
+  "command": "Watermarks-Text.cmd inspect --json output/world-v1-final-increment-reader-body.txt",
+  "protectedCodeNumbersSourceReferencesUnchanged": true,
+  "otherStaticReviewBodySignatureUnchanged": true,
+  "reusedChecks": [
+    "output/world-v1-r4-deliverable-metadata-verification.json",
+    "output/world-v1-review-r4-copy-verification.json",
+    "output/world-v1-candidate-inventory-verification.json",
+    "output/world-v1-preview-qr-metadata-verification.json"
+  ],
+  "service8765LeftUntouched": true,
+  "gitIndexMutated": false,
+  "commitOrPushPerformed": false,
+  "artOr20RealDeviceApprovalClaimed": false
+}

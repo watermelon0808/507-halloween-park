@@ -27,7 +27,7 @@ let reviewCamera=null,lastCamera=false,previousSelfPosition=null,fireworkRacks=[
 const room=(params.get('room')||'CLASS507').slice(0,32);
 const now=()=>Date.now()/1000+clockOffset;
 const send=message=>{if(ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify(message));};
-const label=id=>({common:'暮光大街',sky:'坠月天域',ocean:'沉冠海国',underground:'灰烬深城',forest:'噬影密林',academy:'黑月学院',ancient:'灯尽古都',anime:'结界之都','terrain-base':'山体与河床','terrain-structures':'道路、桥梁与港口','terrain-water':'连续湖河水系','ride-ferris':'月蚀摩天轮','ride-carousel':'幻夜旋转木马','ride-pirate':'幽灵海盗船','ride-coaster':'暗林过山车'})[id]||id;
+const label=id=>({common:'暮光大街',sky:'坠月天域',ocean:'沉冠海国',underground:'灰烬深城',forest:'噬影密林',academy:'黑月学院',ancient:'灯尽古都',anime:'结界之都',landscape:'水岸绿化',practicals:'园区灯具',corrections:'建筑与候乘铺装',vfx:'烟花与元素','terrain-base':'山体与河床','terrain-structures':'道路、桥梁与港口','terrain-water':'连续湖河水系','ride-ferris':'月蚀摩天轮','ride-carousel':'幻夜旋转木马','ride-pirate':'幽灵海盗船','ride-coaster':'暗林过山车'})[id]||id;
 function notify(message,duration=4200){$('#notice').textContent=message;$('#notice').hidden=false;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').hidden=true,duration);}
 function release(){document.exitPointerLock?.();keys.clear();}
 function anyDialog(){return [...document.querySelectorAll('dialog')].some(d=>d.open);}
@@ -84,7 +84,7 @@ function connect(){
      else{const prior={...predicted.position};predicted={...structuredClone(p),position:{x:THREE.MathUtils.lerp(prior.x,p.position.x,.25),y:THREE.MathUtils.lerp(prior.y,p.position.y,.4),z:THREE.MathUtils.lerp(prior.z,p.position.z,.25)}};}
     }
     for(const player of players)updateNetworkActor(player);
-    const active=new Set(players.map(p=>p.id));for(const [id,a]of actors)if(!active.has(id)){a.avatar.dispose();actors.delete(id);effects.cancelActor(id);}
+    const active=new Set(players.map(p=>p.id));for(const [id,a]of actors)if(!active.has(id)){a.avatar.dispose();a.label?.remove();actors.delete(id);effects.cancelActor(id);}
     const shows=Array.isArray(m.fireworks)?m.fireworks:m.fireworks?[m.fireworks]:[];
     for(const show of shows)if(!seenShows.has(show.id)){seenShows.add(show.id);effects.fireworks(show);for(const rack of fireworkRacks)rack.removeFromParent();fireworkRacks=effects.getLaunchSites().map(p=>effects.placeLauncher(p)).filter(Boolean);}
     $('#host-controls').hidden=self?.id!==hostId;
@@ -97,7 +97,7 @@ function connect(){
  });
 }
 function updateNetworkActor(player){
- let a=actors.get(player.id);if(!a){const avatar=createSkeleton({accent:player.accent||0xd8a06e});stage.scene.add(avatar.group);a={avatar,target:player,display:new THREE.Vector3(player.position.x,player.position.y,player.position.z),yaw:player.yaw||0};actors.set(player.id,a);}a.target=player;
+ let a=actors.get(player.id);if(!a){const avatar=createSkeleton({accent:player.accent||0xd8a06e});stage.scene.add(avatar.group);let label=null;if(player.id!==self?.id){label=document.createElement('div');label.className='npc-label player-label';label.textContent=player.name;label.style.color='#bdd9ed';label.style.borderColor='#7096b3';label.hidden=true;$('#npc-labels').append(label);}a={avatar,label,target:player,display:new THREE.Vector3(player.position.x,player.position.y,player.position.z),yaw:player.yaw||0};actors.set(player.id,a);}a.target=player;
  const action=player.action,element=action?.element||action?.kind?.replace('element-','');
  if(a.castId&&action?.id!==a.castId){effects.cancelActor(player.id,a.castId);a.castId=null;}
  if(action?.kind==='fishing-reel'&&action.success&&!seenActions.has(action.id)){seenActions.add(action.id);fishingView?.handle({type:'catch',id:player.id,startAt:action.effectAt,endAt:action.recoverAt,fish:{id:'silver'}});}
@@ -163,6 +163,7 @@ function updateCamera(dt,time){
  firstHands.update(dt,{active:firstPerson,seated:isSeated(p,time),action:posed,time,broom:p.mode==='fly',handTargets:targets,handGrip:fishing.active?1:null,gripAxis:fishing.active?fishing.direction:broomView.getGripAxis(),mode:p.mode});
 }
 function updateNPCs(dt,time){
+ for(const a of actors.values())if(a.label){projected.copy(a.avatar.group.position);const distance=projected.distanceTo(stage.camera.position);projected.y+=a.avatar.group.scale.y*2.2;projected.project(stage.camera);a.label.hidden=!playing||distance>60||projected.z>1||projected.z< -1||Math.abs(projected.x)>1||Math.abs(projected.y)>1;a.label.style.left=((projected.x*.5+.5)*innerWidth)+'px';a.label.style.top=((-projected.y*.5+.5)*innerHeight)+'px';}
  nearest=null;let distance=Infinity;
  for(const n of npcActors.values()){
   const p=n.avatar?.group.position||tmp.set(n.position.x,n.position.y,n.position.z),d=predicted?p.distanceTo(new THREE.Vector3(predicted.position.x,predicted.position.y,predicted.position.z)):Infinity;
@@ -177,7 +178,7 @@ function frame(t){
  const dt=Math.min(.05,Math.max(0,(t-frameAt)/1000));frameAt=t;const time=now();frameCount++;if(t-fpsAt>1000){fps=Math.round(frameCount*1000/(t-fpsAt));fpsAt=t;frameCount=0;}
  if(playing&&predicted){const i=input();if(t-sendAt>50){send(i);sendAt=t;}
   predicted=advanceWorldPlayer(predicted,i,dt,time,{colliders:api.worldColliders||[],walkSurfaces:api.walkSurfaces||[],rides:api.rideDefs||api.world.rides||{}});
-  updateActors(dt,time);updateCamera(dt,time);updateNPCs(dt,time);
+  stage.sampleRides(time,network?.rides||{});updateActors(dt,time);updateCamera(dt,time);updateNPCs(dt,time);
   const region=stage.getRegion(predicted.position);$('#region').textContent=label(region);$('#time-label').textContent=dayMode==='night'?'万圣夜 · 百鬼巡游':'白昼 · 自由游园';
   const quest=predicted.quest,q=quest?.active,task=q&&WORLD_REGION_TASKS[q.regionId];$('#objective-text').textContent=task?`${task.name} ${q.stage}/${q.total} · ${q.stage===q.total?'返回向导交回记录':task.brief}`:'靠近工作人员，按 E 交谈与参加项目';
   const r=predicted.ride,remaining=r?Math.max(0,Math.ceil((r.startAt||time)+(api.rideDefs?.[r.id]?.duration||0)-time)):0;$('#ride-state').textContent=r?(r.phase==='boarding'?'正在沿入口登乘':r.phase==='exiting'?'起身与离场':r.phase==='seated'?`等待发车 · ${Math.max(0,Math.ceil(r.startAt-time))} 秒`:`运行中 · 剩余 ${remaining} 秒 · V 切换视角`):predicted.mode==='fly'?'扫帚飞行 · Space 上升 / Ctrl 下降':predicted.mode==='dive'?'水下探索 · Space 上游 / Ctrl 下潜':'';

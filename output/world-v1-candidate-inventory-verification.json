@@ -1,26 +1,34 @@
 {
-  "auditedAt": "2026-11-13T10:19:24.531324+00:00",
+  "auditedAt": "2026-11-13T11:30:44.206327+00:00",
   "readOnly": true,
   "production": {
-    "files": 350,
-    "bytes": 5554904738
+    "files": 437,
+    "bytes": 9275596631
   },
   "runtime": {
-    "files": 37,
-    "bytes": 567658842
+    "files": 65,
+    "bytes": 594877349
   },
   "productionSubdirectories": {
     "assets/production/world-v1/common": {
       "files": 17,
       "bytes": 311838006
     },
+    "assets/production/world-v1/corrections": {
+      "files": 12,
+      "bytes": 35842528
+    },
     "assets/production/world-v1/landscape": {
       "files": 22,
       "bytes": 321931199
     },
     "assets/production/world-v1/master": {
-      "files": 0,
-      "bytes": 0
+      "files": 68,
+      "bytes": 3672604388
+    },
+    "assets/production/world-v1/practicals": {
+      "files": 7,
+      "bytes": 12244529
     },
     "assets/production/world-v1/regions": {
       "files": 239,
@@ -40,6 +48,20 @@
       "path": "assets/production/world-v1/common/ride-runtime-textures",
       "files": 12,
       "bytes": 4812850,
+      "reason": "Regenerable derived runtime texture/cache; not original credited photo/source.",
+      "condition": "Only omit after checking generation/verification scripts: older export checkers may assert these files exist."
+    },
+    {
+      "path": "assets/production/world-v1/corrections/runtime-textures",
+      "files": 8,
+      "bytes": 5257146,
+      "reason": "Regenerable derived runtime texture/cache; not original credited photo/source.",
+      "condition": "Only omit after checking generation/verification scripts: older export checkers may assert these files exist."
+    },
+    {
+      "path": "assets/production/world-v1/practicals/runtime-textures",
+      "files": 4,
+      "bytes": 548319,
       "reason": "Regenerable derived runtime texture/cache; not original credited photo/source.",
       "condition": "Only omit after checking generation/verification scripts: older export checkers may assert these files exist."
     },
@@ -165,6 +187,14 @@
       "condition": "Optional omission from this milestone only, preserving local files and all original0.17/V1/V2/user sources. Root decides whether any specific revision belongs in version history."
     },
     {
+      "path": "assets/production/world-v1/master/history",
+      "files": 2,
+      "bytes": 891184261,
+      "alreadyIgnored": false,
+      "reason": "Generator-created prior-iteration source copies; canonical current editable.blend/report and generation scripts remain.",
+      "condition": "Optional omission from this milestone only, preserving local files and all original0.17/V1/V2/user sources. Root decides whether any specific revision belongs in version history."
+    },
+    {
       "path": "assets/production/world-v1/regions/academy/history",
       "files": 3,
       "bytes": 318296449,
@@ -229,15 +259,165 @@
       "condition": "Optional omission from this milestone only, preserving local files and all original0.17/V1/V2/user sources. Root decides whether any specific revision belongs in version history."
     }
   ],
-  "filesCheckedForIgnoreAndLFS": 428,
+  "filesCheckedForIgnoreAndLFS": 553,
   "lfsMissing": [],
   "ignoredSourceRuntimeOrTests": [],
   "ignoredOtherFiles": [
     {
       "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/common/history/rides-24272ee968c51746fda5f79954d2d2fcf8a66903f1431f3e6684308ce7bbbca4.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/common/history/rides-e800e0bf54e4b68e8ea88168177528df77ec472a33118dce2e99316ca18e33d3.blend"
+    },
+    {
+      "source": ".gitignore",
       "line": "8",
       "pattern": "*.blend[0-9]",
       "path": "assets/production/world-v1/landscape/editable.blend1"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/master/history/lighting-v2-612f1135641b6597263e376963a12d3271ad7635bb2d6c8ce67da934e30f54d1-report.json"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/master/history/lighting-v2-612f1135641b6597263e376963a12d3271ad7635bb2d6c8ce67da934e30f54d1.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "13",
+      "pattern": "/assets/production/world-v1/master/world-v1-lighting-v2.blend",
+      "path": "assets/production/world-v1/master/world-v1-lighting-v2.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "12",
+      "pattern": "/assets/production/world-v1/master/world-v1.blend",
+      "path": "assets/production/world-v1/master/world-v1.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/academy/history/2c64775c461b92f72277811e2a0595d34a11267a58587bf04c728f699c310981-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/academy/history/55468f1008f3da2dc8287e82f57e5c83954181e2fccb46159e686d0d84e3d4d7-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/academy/history/727f5e1094d676248baed65b01b7bd1aea83d0fc0f45e70af03781f157208f73-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/ancient/history/cbcd7ec16a372ad28ad8c0967413cf0699433b28220e28d37e7748becfe3a356-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/ancient/history/cf54194a47ae72e15b533d3504001caab457ae1fcf1edbc3c445a6632837c9ed-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/anime/history/a80232f36c0af704c3a136e71763a4ec0bbd803b50a01daa3c594032e4209356-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/common/history/0f6ac3b43f01d81b56e3b4063c38fa22767c1de412799971c5edcfc8fcc4a251-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/common/history/663f4faff3273b6f1455b42f79400f74533b74512f5fe18383f56b52a08091ea-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/common/history/74af22db481d68c62504860408676efc91d863e63a34334d1ba8b491f788884b-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/common/history/cd43c3aaefe5bbcbd61df44ae73beab74ada719ad202cae50e511eaa81a220d6-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/common/history/ee15cb18791014079349f976025440970c6cfd6ab99c4190efcf8e676a326347-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/forest/history/2a4f6ae9e59ec04e0652db0118eba332b32bcffd648a934be6ec76feb97f70df-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/forest/history/63cfa365c2ca1b4a8499360a8a7e8390df34ff0f1d6d4573f0a0d14b7b7511b5-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/forest/history/7f6ce057cda1dd56b72020b90a56030e4099a62e6c4e5f203cf66451467608a5-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/forest/history/cd8962df452147274bde41b634f74e74aa8450b548fee3d318cf2629507809ce-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/ocean/history/8e77336220483aa3d477b764f1b351053cf292f3041feeb6e1b00925d75387e7-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/sky/history/a164e3d14872b737285e66a39d70cf25e2622003807533f234e5a3359d11b95a-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/sky/history/d05dff5bd2e6e742ea9a579d2532e91e48da53e0a7d3e4283e3a6857eddfbc71-editable.blend"
+    },
+    {
+      "source": ".gitignore",
+      "line": "11",
+      "pattern": "/assets/production/world-v1/**/history/",
+      "path": "assets/production/world-v1/regions/underground/history/69afe994050b5e745835ea221f0e6d38d795eb787df65b063457f29a5f1e5de7-editable.blend"
     },
     {
       "source": ".gitignore",
@@ -248,8 +428,20 @@
   ],
   "gzip": [
     {
+      "path": "assets/world-v1/corrections.glb.gz",
+      "bytes": 5375794,
+      "lfs": true,
+      "decodedMatchesCurrentGLB": true
+    },
+    {
       "path": "assets/world-v1/landscape.glb.gz",
       "bytes": 7876837,
+      "lfs": true,
+      "decodedMatchesCurrentGLB": true
+    },
+    {
+      "path": "assets/world-v1/practicals.glb.gz",
+      "bytes": 559410,
       "lfs": true,
       "decodedMatchesCurrentGLB": true
     },
@@ -353,6 +545,14 @@
   "ignoredEvidence": [
     {
       "path": "output/world-v1-landscape-preview-metadata-audit.json",
+      "pattern": "/output/*"
+    },
+    {
+      "path": "output/world-v1-practicals-reader-audit.json",
+      "pattern": "/output/*"
+    },
+    {
+      "path": "output/world-v1-practicals-verification.initial-r2.json",
       "pattern": "/output/*"
     },
     {
@@ -1315,5 +1515,32 @@
   "indexMutated": false,
   "filesDeleted": false,
   "committedOrPushed": false,
-  "note": "Attributes/ignore are checked in the working tree only. This does not prove that a future commit includes files or that LFS objects were uploaded."
+  "note": "Attributes/ignore are checked in the working tree only. This does not prove that a future commit includes files or that LFS objects were uploaded.",
+  "R4MasterBackupPolicy": {
+    "currentMaster": {
+      "path": "assets/production/world-v1/master/world-v1-lighting-r4.blend",
+      "sha256": "1ec0b05fa777f8527599b0882eb71e13d6173d7dfa6007bdd5353a5a4801b552",
+      "matchesRenderReport": true,
+      "ignored": false,
+      "lfsCovered": true
+    },
+    "localRegenerableBaselineAssemblies": [
+      {
+        "path": "assets/production/world-v1/master/world-v1.blend",
+        "retainedOnDisk": true,
+        "bytes": 890995749,
+        "ignored": true
+      },
+      {
+        "path": "assets/production/world-v1/master/world-v1-lighting-v2.blend",
+        "retainedOnDisk": true,
+        "bytes": 891168167,
+        "ignored": true
+      }
+    ],
+    "frozenComponentSourceCount": 11,
+    "frozenComponentsHashCheckReference": "output/world-v1-r4-deliverable-metadata-verification.json",
+    "policy": "CurrentR4 master plus all original11 component sources/credits are retained for backup. Local baseline/R3 aggregate assemblies are rebuildable and intentionally excluded from Git; no file deleted."
+  },
+  "refreshedForR4At": "2026-11-13T11:31:22.755045+00:00"
 }

@@ -3,7 +3,7 @@ async page=>{
  const failures=[],errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
  const checks=[],read=()=>page.evaluate(()=>window.worldV1Review.stats());
  const check=(id,pass,evidence)=>{checks.push({id,pass:!!pass,evidence});if(!pass)failures.push(id);};
- await page.waitForFunction(()=>window.worldV1Review?.stats().ready,{timeout:120000});
+ await page.waitForFunction(()=>window.worldV1Review?.stats().ready,null,{timeout:120000});
  if(!(await read()).playing)await page.getByRole('button',{name:'进入乐园',exact:true}).click();
  await page.waitForFunction(()=>window.worldV1Review.stats().playing);
  const before=await read();

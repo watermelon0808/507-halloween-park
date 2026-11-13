@@ -1,0 +1,714 @@
+{
+  "checkedAt": "2026-11-13T11:24:06.797Z",
+  "method": "Independent GLB binary POSITION/index/UV extraction and world transforms, welded-edge manifold/volume/thickness, 837 authoritative terrain/support samples per queue, exact GLB triangle downward intersections plus separate Blender CPU evaluated full-scene rays. No save/render/browser/GPU/service.",
+  "hashes": {
+    "readyMasterExpected": "1ec0b05fa777f8527599b0882eb71e13d6173d7dfa6007bdd5353a5a4801b552",
+    "masterSha256": "1ec0b05fa777f8527599b0882eb71e13d6173d7dfa6007bdd5353a5a4801b552",
+    "reportMasterSha256": "1ec0b05fa777f8527599b0882eb71e13d6173d7dfa6007bdd5353a5a4801b552",
+    "correctionsSourceSha256": "d257e3a7093171d66661d3f7dbb6a459f4095358f0205579b7d9b3c5e2e1a5ce",
+    "layoutCorrectionsSourceSha256": "d257e3a7093171d66661d3f7dbb6a459f4095358f0205579b7d9b3c5e2e1a5ce",
+    "runtimeSha256": "34290f4fa9f04d3ebfd5df931447021198a9ee31866e13afb351186e803f47df",
+    "layoutRuntimeSha256": "34290f4fa9f04d3ebfd5df931447021198a9ee31866e13afb351186e803f47df",
+    "reportRuntimeSha256": "34290f4fa9f04d3ebfd5df931447021198a9ee31866e13afb351186e803f47df",
+    "layoutSha256": "b6e3376da2def1dc4a599d1731a3c3e39c74454e99f76a16dbd435ead374f53a",
+    "reportSha256": "86fcdf40cf87ecf4df94045a75fd6b247f3dbd0b9b222b153e33c7f1b2e0480a",
+    "r3Expected": "254e2f77fe576b94fa01023a79283efd077bd9b2e1b2e452e045c90804201575",
+    "r3Actual": "254e2f77fe576b94fa01023a79283efd077bd9b2e1b2e452e045c90804201575"
+  },
+  "hashesMatch": true,
+  "snapshotStable": true,
+  "runtimeLayoutMirrorIdentical": true,
+  "materialSourceCredits": [
+    {
+      "path": "assets/production/entrance-lake-v2/textures/sources.json",
+      "expectedSha256": "d3bf3d2d85f39e08c1988738ed35a72641f4bbbe975af105af4c04e0d65848bd",
+      "actualSha256": "d3bf3d2d85f39e08c1988738ed35a72641f4bbbe975af105af4c04e0d65848bd",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/entrance-lake-v2/textures/baked/material-bake-report.json",
+      "expectedSha256": "f96592221cf33a996d7db220ca5ad327d45e6d030f3959decd27a7018f5456b8",
+      "actualSha256": "f96592221cf33a996d7db220ca5ad327d45e6d030f3959decd27a7018f5456b8",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/seven-zones-v3/materials/sources.json",
+      "expectedSha256": "520e44949a68cb4e0112520a73c14c92273370fcb2d2a9988bd6eb3bf39c890b",
+      "actualSha256": "520e44949a68cb4e0112520a73c14c92273370fcb2d2a9988bd6eb3bf39c890b",
+      "unchanged": true
+    }
+  ],
+  "counts": {
+    "actualGLBMeshNodes": 130,
+    "expectedSourceMeshes": 130,
+    "gables": 6,
+    "queues": 4,
+    "colliders": 292,
+    "walkSurfaces": 4
+  },
+  "gables": [
+    {
+      "object": "R4 Academy great library front solid gable closure",
+      "closedEveryWeldedEdgeUsedTwice": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "weldToleranceMetres": 0.00001,
+      "degenerateTriangles": 0,
+      "signedVolume": 49.91565530654043,
+      "actualThicknessAlongLargestFaceNormal": 0.3599853515625,
+      "uvPresent": true,
+      "uvFinite": true,
+      "uvArea": 76.54656857077498,
+      "triangles": 16,
+      "passed": true
+    },
+    {
+      "object": "R4 Academy great library rear solid gable closure",
+      "closedEveryWeldedEdgeUsedTwice": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "weldToleranceMetres": 0.00001,
+      "degenerateTriangles": 0,
+      "signedVolume": 49.91565530654043,
+      "actualThicknessAlongLargestFaceNormal": 0.3599853515625,
+      "uvPresent": true,
+      "uvFinite": true,
+      "uvArea": 76.54656857077498,
+      "triangles": 16,
+      "passed": true
+    },
+    {
+      "object": "R4 Low west reading wing front solid gable closure",
+      "closedEveryWeldedEdgeUsedTwice": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "weldToleranceMetres": 0.00001,
+      "degenerateTriangles": 0,
+      "signedVolume": 19.207692574835367,
+      "actualThicknessAlongLargestFaceNormal": 0.36001190744048017,
+      "uvPresent": true,
+      "uvFinite": true,
+      "uvArea": 30.47164247953333,
+      "triangles": 16,
+      "passed": true
+    },
+    {
+      "object": "R4 Low west reading wing rear solid gable closure",
+      "closedEveryWeldedEdgeUsedTwice": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "weldToleranceMetres": 0.00001,
+      "degenerateTriangles": 0,
+      "signedVolume": 19.207692574835367,
+      "actualThicknessAlongLargestFaceNormal": 0.3600119074403665,
+      "uvPresent": true,
+      "uvFinite": true,
+      "uvArea": 30.47164247953333,
+      "triangles": 16,
+      "passed": true
+    },
+    {
+      "object": "R4 East lecture wing front solid gable closure",
+      "closedEveryWeldedEdgeUsedTwice": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "weldToleranceMetres": 0.00001,
+      "degenerateTriangles": 0,
+      "signedVolume": 25.308081150832248,
+      "actualThicknessAlongLargestFaceNormal": 0.3600296487815058,
+      "uvPresent": true,
+      "uvFinite": true,
+      "uvArea": 39.33247036494504,
+      "triangles": 16,
+      "passed": true
+    },
+    {
+      "object": "R4 East lecture wing rear solid gable closure",
+      "closedEveryWeldedEdgeUsedTwice": true,
+      "boundaryEdges": 0,
+      "nonManifoldEdges": 0,
+      "weldToleranceMetres": 0.00001,
+      "degenerateTriangles": 0,
+      "signedVolume": 25.308073854460947,
+      "actualThicknessAlongLargestFaceNormal": 0.3600296174797677,
+      "uvPresent": true,
+      "uvFinite": true,
+      "uvArea": 39.33245827920473,
+      "triangles": 16,
+      "passed": true
+    }
+  ],
+  "queues": [
+    {
+      "ride": "ferris",
+      "object": "R4 ferris grounded queue finished paving",
+      "existingSource": "ferris boarding approach",
+      "actualExistingTop": 3.950000047683716,
+      "reportedExistingTop": 3.950000047683716,
+      "actualGLBTop": 4.065000057220459,
+      "actualSlabThickness": 0.09000015258789062,
+      "independentSupportSamples": 837,
+      "addedHeightAboveActualExistingOrTerrain": {
+        "minimum": 0.06500005722045898,
+        "maximum": 0.06500005722045898
+      },
+      "reportedAddedRange": [
+        0.06500000000000039,
+        0.06500000000000039
+      ],
+      "passed": true
+    },
+    {
+      "ride": "carousel",
+      "object": "R4 carousel grounded queue finished paving",
+      "existingSource": "carousel boarding approach",
+      "actualExistingTop": 3.950000047683716,
+      "reportedExistingTop": 3.950000047683716,
+      "actualGLBTop": 4.065000057220459,
+      "actualSlabThickness": 0.09000015258789062,
+      "independentSupportSamples": 837,
+      "addedHeightAboveActualExistingOrTerrain": {
+        "minimum": 0.06500005722045898,
+        "maximum": 0.06537482318774313
+      },
+      "reportedAddedRange": [
+        0.06500000000000039,
+        0.06537476596728453
+      ],
+      "passed": true
+    },
+    {
+      "ride": "pirate",
+      "object": "R4 pirate grounded queue finished paving",
+      "existingSource": "pirate boarding approach",
+      "actualExistingTop": 3.950000047683716,
+      "reportedExistingTop": 3.950000047683716,
+      "actualGLBTop": 4.045000076293945,
+      "actualSlabThickness": 0.08999991416931152,
+      "independentSupportSamples": 837,
+      "addedHeightAboveActualExistingOrTerrain": {
+        "minimum": 0.05044070432776815,
+        "maximum": 0.09500002861022949
+      },
+      "reportedAddedRange": [
+        0.05044067571753841,
+        0.09499999999999975
+      ],
+      "passed": true
+    },
+    {
+      "ride": "coaster",
+      "object": "R4 coaster grounded queue finished paving",
+      "existingSource": "coaster boarding approach",
+      "actualExistingTop": 4.949999809265137,
+      "reportedExistingTop": 4.949999809265137,
+      "actualGLBTop": 5.014999866485596,
+      "actualSlabThickness": 0.09000015258789062,
+      "independentSupportSamples": 837,
+      "addedHeightAboveActualExistingOrTerrain": {
+        "minimum": 0.06500005722045898,
+        "maximum": 0.06500005722045898
+      },
+      "reportedAddedRange": [
+        0.06500000000000039,
+        0.06500000000000039
+      ],
+      "passed": true
+    }
+  ],
+  "lightMarkers": {
+    "count": 142,
+    "uniqueCount": 142,
+    "originalCount": 142,
+    "missingOriginalIds": [],
+    "unchangedNonOverrides": true,
+    "passed": true
+  },
+  "staticGeometry": true,
+  "bindings": [],
+  "authorRaysAllTrue": true,
+  "independentGLBRays": [
+    {
+      "id": "socket-ocean-0",
+      "gameSource": {
+        "x": 304.2188720703125,
+        "y": -35.86000061035156,
+        "z": -74
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-ocean-1",
+      "gameSource": {
+        "x": 325.2188720703125,
+        "y": -35.86000061035156,
+        "z": -71
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-ocean-2",
+      "gameSource": {
+        "x": 375.2188720703125,
+        "y": -35.86000061035156,
+        "z": -71
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-ocean-3",
+      "gameSource": {
+        "x": 394.2188720703125,
+        "y": -35.86000061035156,
+        "z": -81
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-ocean-4",
+      "gameSource": {
+        "x": 325.2188720703125,
+        "y": -35.86000061035156,
+        "z": -97
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-ocean-5",
+      "gameSource": {
+        "x": 375.2188720703125,
+        "y": -35.86000061035156,
+        "z": -97
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-underground-0",
+      "gameSource": {
+        "x": -281.7811279296875,
+        "y": -47.86000061035156,
+        "z": -563
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-underground-1",
+      "gameSource": {
+        "x": -234.7811279296875,
+        "y": -47.86000061035156,
+        "z": -595
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-underground-2",
+      "gameSource": {
+        "x": -222.7811279296875,
+        "y": -47.86000061035156,
+        "z": -607
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-underground-3",
+      "gameSource": {
+        "x": -336.7811279296875,
+        "y": -47.86000061035156,
+        "z": -610
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "socket-underground-4",
+      "gameSource": {
+        "x": -311.7811279296875,
+        "y": -47.86000061035156,
+        "z": -591
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "fixture-ocean-palace-west",
+      "gameSource": {
+        "x": 344.2188720703125,
+        "y": -35.86000061035156,
+        "z": -106
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "fixture-ocean-palace-east",
+      "gameSource": {
+        "x": 356.2188720703125,
+        "y": -35.86000061035156,
+        "z": -106
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "fixture-mine-workshop-west",
+      "gameSource": {
+        "x": -231.7811279296875,
+        "y": -47.86000061035156,
+        "z": -608
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    },
+    {
+      "id": "fixture-mine-workshop-east",
+      "gameSource": {
+        "x": -204.7811279296875,
+        "y": -47.86000061035156,
+        "z": -608
+      },
+      "firstGLBHit": null,
+      "downward1_7mUnblocked": true
+    }
+  ],
+  "independentBlenderSceneRays": [
+    {
+      "id": "socket-ocean-0",
+      "sourceNative": [
+        304.2188720703125,
+        74,
+        -35.86000061035156
+      ],
+      "actualLightNative": [
+        304.2188720703125,
+        74,
+        -35.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-ocean-1",
+      "sourceNative": [
+        325.2188720703125,
+        71,
+        -35.86000061035156
+      ],
+      "actualLightNative": [
+        325.2188720703125,
+        71,
+        -35.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-ocean-2",
+      "sourceNative": [
+        375.2188720703125,
+        71,
+        -35.86000061035156
+      ],
+      "actualLightNative": [
+        375.2188720703125,
+        71,
+        -35.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-ocean-3",
+      "sourceNative": [
+        394.2188720703125,
+        81,
+        -35.86000061035156
+      ],
+      "actualLightNative": [
+        394.2188720703125,
+        81,
+        -35.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-ocean-4",
+      "sourceNative": [
+        325.2188720703125,
+        97,
+        -35.86000061035156
+      ],
+      "actualLightNative": [
+        325.2188720703125,
+        97,
+        -35.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-ocean-5",
+      "sourceNative": [
+        375.2188720703125,
+        97,
+        -35.86000061035156
+      ],
+      "actualLightNative": [
+        375.2188720703125,
+        97,
+        -35.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-underground-0",
+      "sourceNative": [
+        -281.7811279296875,
+        563,
+        -47.86000061035156
+      ],
+      "actualLightNative": [
+        -281.7811279296875,
+        563,
+        -47.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-underground-1",
+      "sourceNative": [
+        -234.7811279296875,
+        595,
+        -47.86000061035156
+      ],
+      "actualLightNative": [
+        -234.7811279296875,
+        595,
+        -47.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-underground-2",
+      "sourceNative": [
+        -222.7811279296875,
+        607,
+        -47.86000061035156
+      ],
+      "actualLightNative": [
+        -222.7811279296875,
+        607,
+        -47.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-underground-3",
+      "sourceNative": [
+        -336.7811279296875,
+        610,
+        -47.86000061035156
+      ],
+      "actualLightNative": [
+        -336.7811279296875,
+        610,
+        -47.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "socket-underground-4",
+      "sourceNative": [
+        -311.7811279296875,
+        591,
+        -47.86000061035156
+      ],
+      "actualLightNative": [
+        -311.7811279296875,
+        591,
+        -47.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "fixture-ocean-palace-west",
+      "sourceNative": [
+        344.2188720703125,
+        106,
+        -35.86000061035156
+      ],
+      "actualLightNative": [
+        344.2188720703125,
+        106,
+        -35.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "fixture-ocean-palace-east",
+      "sourceNative": [
+        356.2188720703125,
+        106,
+        -35.86000061035156
+      ],
+      "actualLightNative": [
+        356.2188720703125,
+        106,
+        -35.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "fixture-mine-workshop-west",
+      "sourceNative": [
+        -231.7811279296875,
+        608,
+        -47.86000061035156
+      ],
+      "actualLightNative": [
+        -231.7811279296875,
+        608,
+        -47.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    },
+    {
+      "id": "fixture-mine-workshop-east",
+      "sourceNative": [
+        -204.7811279296875,
+        608,
+        -47.86000061035156
+      ],
+      "actualLightNative": [
+        -204.7811279296875,
+        608,
+        -47.86000061035156
+      ],
+      "actualLightMatchesLayout": true,
+      "downward1_7mUnblocked": true,
+      "hitObject": null,
+      "distance": null
+    }
+  ],
+  "preservedInputs": [
+    {
+      "path": "assets/production/world-v1/terrain/editable-visual-v2.blend",
+      "expectedSha256": "f8663cfa05c565e5a6241577046086b7964ec79dc462b29b3690d7cca9e521a4",
+      "actualSha256": "f8663cfa05c565e5a6241577046086b7964ec79dc462b29b3690d7cca9e521a4",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/landscape/editable.blend",
+      "expectedSha256": "e9012ff2e35b97ddcb8ca4933ba17f4f15efb5d4a3442335c8139c561bea5e51",
+      "actualSha256": "e9012ff2e35b97ddcb8ca4933ba17f4f15efb5d4a3442335c8139c561bea5e51",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/regions/common/editable.blend",
+      "expectedSha256": "ff2d6ee2c82590f06f37252a2873236e612bb990ca1e460e5e587a601030f87c",
+      "actualSha256": "ff2d6ee2c82590f06f37252a2873236e612bb990ca1e460e5e587a601030f87c",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/regions/sky/editable.blend",
+      "expectedSha256": "32c86c89a81dff763f362e9aa5a48d081ecf75c8fdc8b62307cdd48297230fb1",
+      "actualSha256": "32c86c89a81dff763f362e9aa5a48d081ecf75c8fdc8b62307cdd48297230fb1",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/regions/forest/editable.blend",
+      "expectedSha256": "d93a251674c964f95208e3238a469e1e24b13b0bde1124b9a6b1dabb89d3c43d",
+      "actualSha256": "d93a251674c964f95208e3238a469e1e24b13b0bde1124b9a6b1dabb89d3c43d",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/regions/ocean/editable.blend",
+      "expectedSha256": "86ba10eb6f6665f40e3be79d56581a949bbefe95f2d4eaa185afc500cfbad868",
+      "actualSha256": "86ba10eb6f6665f40e3be79d56581a949bbefe95f2d4eaa185afc500cfbad868",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/regions/underground/editable.blend",
+      "expectedSha256": "0e48f31bf420e19c0e3aeb55f77674581c3509ea9dc92d277a5b4a93414d0b1d",
+      "actualSha256": "0e48f31bf420e19c0e3aeb55f77674581c3509ea9dc92d277a5b4a93414d0b1d",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/regions/academy/editable.blend",
+      "expectedSha256": "8574628cd6d219a76a42c809c1e8ce4f1d5f8ef3d6f75ac412582496c639ae67",
+      "actualSha256": "8574628cd6d219a76a42c809c1e8ce4f1d5f8ef3d6f75ac412582496c639ae67",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/regions/ancient/editable.blend",
+      "expectedSha256": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f",
+      "actualSha256": "ae89d8ab022b16d4ed3920c6b19c942c9d30adbdd25ea3db369ec20eb2ea472f",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/regions/anime/editable.blend",
+      "expectedSha256": "ab379de20b1763e80f29a2859b86cdd140f99e401a3c6a4274dda99701fbada0",
+      "actualSha256": "ab379de20b1763e80f29a2859b86cdd140f99e401a3c6a4274dda99701fbada0",
+      "unchanged": true
+    },
+    {
+      "path": "assets/production/world-v1/common/rides-editable.blend",
+      "expectedSha256": "3c6bf68f8e523d7052099d4233101dcfbe75c97b1ef752946ca346e015e4b68c",
+      "actualSha256": "3c6bf68f8e523d7052099d4233101dcfbe75c97b1ef752946ca346e015e4b68c",
+      "unchanged": true
+    }
+  ],
+  "r3Unchanged": true,
+  "limits": [
+    "Geometry and occlusion only; not rendered lighting/appearance acceptance.",
+    "The queue height definition includes the existing real bearing platform, not only terrain/seabed.",
+    "Only the specified 1.7m direct downward rays are asserted, not all emission angles."
+  ],
+  "passed": true
+}

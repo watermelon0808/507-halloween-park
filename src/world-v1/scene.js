@@ -29,7 +29,13 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
  const occluders=[],lights=[],waterFallbacks=[],mapEvents=new EventTarget();let world=null,nightBlend=0,clock=0,water=null,disposed=false;
  let initialized=false,streamClock=0,lastStreamPoint=new THREE.Vector3(Infinity,Infinity,Infinity),currentRegion='common';
  const lampPool=Array.from({length:12},()=>{const p=new THREE.PointLight('#e6ab65',0,20,2);scene.add(p);return p;});
- const cache=new Map(),textureCache=new Map();
+ const cache=new Map(),textureCache=new Map(),boundFixtures=new Map();
+ function nodeNamed(root,name){return root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name));}
+ function attachPracticals(){
+  for(const id of ['practicals','corrections']){const pack=packs.get(id);if(!pack)continue;
+   for(const b of world[id]?.bindings||[]){const key=id+':'+b.rootNode;if(boundFixtures.has(key))continue;const ride=ridePacks.get(b.ride),target=ride&&nodeNamed(ride.gltf.scene,b.node),root=nodeNamed(pack.scene,b.rootNode);if(!root||!target)continue;target.add(root);root.matrix.fromArray(b.localMatrixGameColumnMajor);root.matrix.decompose(root.position,root.quaternion,root.scale);boundFixtures.set(key,root);}
+  }
+ }
  function shareMaterial(m){
   // Authored image names identify source maps; include sampler and dimensions.
   // Different zone tints remain different materials even when maps are shared.
@@ -51,7 +57,8 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
    if(!n.isMesh)return;meshes++;n.castShadow=true;n.receiveShadow=true;n.frustumCulled=true;
    if(!n.geometry.boundingSphere)n.geometry.computeBoundingSphere();if(!n.geometry.boundingBox)n.geometry.computeBoundingBox();
    const mats=[n.material].flat().map(shareMaterial);n.material=Array.isArray(n.material)?mats:mats[0];
-   for(const m of mats){if(m.map)mapped++;if(m.emissive?.getHex()&&!emissives.has(m))emissives.set(m,m.emissiveIntensity||1);}
+   if(n.userData.runtime_cast_shadow===false)n.castShadow=false;
+   for(const m of mats){if(['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].some(channel=>m[channel]))mapped++;if(m.emissive?.getHex()&&!emissives.has(m))emissives.set(m,m.emissiveIntensity||1);}
    if(id==='terrain-base'||id==='landscape')n.castShadow=false;
    // The flattened dome must not occlude the third-person camera ray.
    const role=n.userData.role||'';if(role!=='dome-shell'&&!(mats.some(m=>m.transmission>.3||m.transparent))&&!['terrain-water','landscape'].includes(id))occluders.push(n);
@@ -60,7 +67,7 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   if(id!=='terrain-water'&&!mapped)throw new Error('场景缺少实贴材质：'+id);
   gltf.scene.userData.authoredSource=true;scene.add(gltf.scene);packs.set(id,gltf);
   if(gltf.animations.length){const mixer=new THREE.AnimationMixer(gltf.scene);const actions=gltf.animations.map(c=>mixer.clipAction(c).play());ridePacks.set(id.replace('ride-',''),{gltf,mixer,actions});}
-  mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
+  attachPracticals();mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
  }
  async function load(id){
   if(packs.has(id))return packs.get(id);if(pending.has(id))return pending.get(id);
@@ -88,13 +95,14 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   }
  }
  async function init(data){world=data;await Promise.all([load('terrain-base'),load('terrain-structures')]);const w=await load('terrain-water');installWater(w);await load('common');
-  for(const r of world.regions)for(const l of r.lightMarkers||[]){const p=l.game||l.position;lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:l.candela||140});}
-  await Promise.all([load('ride-carousel'),load('landscape')]);initialized=true;
+  const candidates=world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[]);
+  for(const l of candidates){const p=l.game||l.position;lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:l.candela||140,day:l.dayCandela||0,range:l.range||20,binding:l.binding});}
+  await Promise.all([load('ride-carousel'),load('landscape'),...(world.practicals?[load('practicals')]:[]),...(world.corrections?[load('corrections')]:[])]);initialized=true;
  }
  function getRegion(position){
   if(position.y< -14&&position.x<0)return 'underground';if(isInDryCityAir(position)||position.y< -3&&position.x>130)return 'ocean';
   if(position.y>72&&position.z<-700)return 'sky';let best='common',d=Infinity;
-  for(const r of world?.regions||[]){if(['ocean','sky','underground'].includes(r.id))continue;const [x,n,h]=r.nativeOrigin;const dist=Math.hypot(position.x-x,position.z+n);if(dist<d){d=dist;best=r.id;}}return best;
+  for(const r of world?.regions||[]){if(['ocean','sky','underground'].includes(r.id))continue;const o=TERRAIN.zones.find(z=>z.id===r.id)?.origin||{x:r.nativeOrigin[0],z:-r.nativeOrigin[1]};const dist=Math.hypot(position.x-o.x,position.z-o.z);if(dist<d){d=dist;best=r.id;}}return best;
  }
  async function stream(position,force=false){
   if(!world||!initialized)return;streamClock++;if(!force&&streamClock%50)return;
@@ -103,6 +111,19 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   for(const r of wanted)if(!packs.has(r.id)&&!pending.has(r.id)){await load(r.id);}
   const rides={carousel:[-50,4,-170],ferris:[100,4,-220],pirate:[270,4,-225],coaster:[-180,5,-250]};
   for(const [id,p]of Object.entries(rides))if(force||position.distanceTo(new THREE.Vector3(...p))<290)await load('ride-'+id);
+ }
+ let rideSampleTime=null,rideSampleState=null;
+ function sampleRides(time,rideStates={}){
+  if(rideSampleTime===time&&rideSampleState===rideStates)return;rideSampleTime=time;rideSampleState=rideStates;
+  for(const [id,p]of ridePacks){const r=rideStates[id],def=world?.rides?.[id];const start=def?.animation?.glTFStart??def?.animation?.start??0,duration=def?.duration||(id==='coaster'?90:42);
+   const elapsed=r?.startAt?Math.max(0,Math.min(duration,time-r.startAt)):0;p.mixer.setTime(start+elapsed);
+   const remaining=r?.startAt?Math.max(0,r.startAt-time):3,open=r?.phase==='running'?0:r?.phase==='boarding'?THREE.MathUtils.smoothstep(remaining,0,.8):r?.phase==='exiting'?THREE.MathUtils.smoothstep(time-(r.startAt+duration),0,.8):1;
+   for(const [index,h]of(def?.hinges||def?.animation?.hinges||[]).entries()){
+    const n=nodeNamed(p.gltf.scene,h.name);if(!n)continue;const amount=(id==='ferris'||id==='coaster')&&index!==0?0:open;
+    n.quaternion.fromArray(h.closedRotation).multiply(hingeRotation.setFromAxisAngle(hingeAxis.fromArray(h.axis),h.openAngle*amount));
+   }
+   p.gltf.scene.updateMatrixWorld(true);
+  }
  }
  function update(dt,time,dayMode,player,rideStates={}){
   clock=time;const night=dayMode==='night'?1:0;nightBlend=lerp(nightBlend,night,1-Math.exp(-dt*1.6));
@@ -114,26 +135,20 @@ export function createWorldScene(canvas,{quality='medium',onProgress=()=>{},onEr
   scene.fog.color.set(wet?'#0b4151':city?'#143844':underground?'#15141b':lerpColor('#a8b5bd','#101827',nightBlend));scene.fog.density=wet?.013:city?.003:underground?.004:.0007+nightBlend*.0004;
   sky.update(camera,nightBlend,time,wet||underground||city);
   for(const [m,base]of emissives)m.emissiveIntensity=base*lerp(.15,2.1,nightBlend);
-  const near=lights.filter(l=>l.position.distanceToSquared(camera.position)<1600).sort((a,b)=>a.position.distanceToSquared(camera.position)-b.position.distanceToSquared(camera.position));
-  for(let i=0;i<lampPool.length;i++){const l=lampPool[i],source=near[i];l.visible=!!source&&(nightBlend>.02||underground||wet);if(source){l.position.copy(source.position);l.color.set(source.color);l.intensity=source.intensity*(underground||wet?1:nightBlend);}}
   for(const n of waterFallbacks)n.visible=wet||quality==='low';
   if(water){water.visible=!wet&&quality!=='low';water.material.uniforms.time.value=((time%10000)+10000)%10000*.38;water.material.uniforms.sunColor.value.copy(sun.color).multiplyScalar(lerp(1,.2,nightBlend));}
-  for(const [id,p]of ridePacks){const r=rideStates[id],def=world?.rides?.[id];const start=def?.animation?.glTFStart??def?.animation?.start??0;const duration=def?.duration||(id==='coaster'?90:42);
-   let elapsed=r?.startAt?Math.max(0,time-r.startAt):0;elapsed=Math.min(duration,elapsed);p.mixer.setTime(start+elapsed);
-   const remaining=r?.startAt?Math.max(0,r.startAt-time):3,open=r?.phase==='running'?0:r?.phase==='boarding'?THREE.MathUtils.smoothstep(remaining,0,.8):r?.phase==='exiting'?THREE.MathUtils.smoothstep(time-(r.startAt+duration),0,.8):1;
-   for(const [index,h]of(def?.hinges||def?.animation?.hinges||[]).entries()){
-    const n=p.gltf.scene.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(h.name));if(!n)continue;
-    const amount=(id==='ferris'||id==='coaster')&&index!==0?0:open;
-    n.quaternion.fromArray(h.closedRotation).multiply(hingeRotation.setFromAxisAngle(hingeAxis.fromArray(h.axis),h.openAngle*amount));
-   }
-  }
+  sampleRides(time,rideStates);
+  for(const l of lights)if(l.binding){const pack=ridePacks.get(l.binding.ride);l.node||=pack&&nodeNamed(pack.gltf.scene,l.binding.node);if(l.node){const p=l.binding.localPosition;l.position.set(p.x,p.y,p.z);l.node.localToWorld(l.position);}}
+  const near=lights.filter(l=>l.position.distanceToSquared(camera.position)<1600).sort((a,b)=>a.position.distanceToSquared(camera.position)-b.position.distanceToSquared(camera.position));
+  const lightingBudget=quality==='high'?12:quality==='low'?4:8;
+  for(let i=0;i<lampPool.length;i++){const l=lampPool[i],source=near[i];l.visible=i<lightingBudget&&!!source&&(nightBlend>.02||underground||wet||city||source.day>0);if(source){l.position.copy(source.position);if(Array.isArray(source.color))l.color.fromArray(source.color);else l.color.set(source.color);l.distance=source.range;l.intensity=lerp(source.day,source.intensity,nightBlend);}}
   stream(player.position).catch(e=>onError('stream',e));
  }
  function render(dt){post.render(dt,true);}
  function setQuality(value){quality=value;post.setQuality(value==='low');renderer.shadowMap.enabled=value!=='low';renderer.setPixelRatio(Math.min(devicePixelRatio,value==='high'?1.5:value==='low'?1:1.25));resize();}
  function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);post.resize(innerWidth,innerHeight);}
- function stats(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],nightBlend};}
+ function stats(){return {calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],practicalsBound:boundFixtures.size,lightCandidates:lights.length,nightBlend};}
  function lerpColor(a,b,t){return new THREE.Color(a).lerp(new THREE.Color(b),t);}
  function dispose(){if(disposed)return;disposed=true;post.dispose();sky.dispose();renderer.dispose();}
- return{renderer,scene,camera,init,load,stream,update,render,resize,setQuality,stats,dispose,getRegion,events:mapEvents,occluders,packs,ridePacks};
+ return{renderer,scene,camera,init,load,stream,update,sampleRides,render,resize,setQuality,stats,dispose,getRegion,events:mapEvents,occluders,packs,ridePacks};
 }

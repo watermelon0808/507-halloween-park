@@ -2,7 +2,7 @@
 
 2026年11月13日。此目录保存新世界的实际 Blender 源文件。用户已同意按连续总平面开始制作；模型与整体画面仍处于审阅阶段，不能作为已获美术批准的正式1.0发布。
 
-`master/world-v1.blend` 是总装场景；`tools/build-world-v1-master.py` 读取各包的冻结来源，建立配对日夜相机并选择性渲染。其 `report.json` 记录输入哈希与输出图片。总装使用实际模型，不用概念图当场景背景。
+`master/world-v1-lighting-r4.blend` 是当前总装审阅场景。`tools/build-world-v1-master.py` 读取各包的冻结来源；照明工具和 `tools/world-v1-correct-master-r4.py` 再制作独立灯具、山墙与候乘铺面修正包。对应报告记录输入哈希与实际图片。首轮本机总装和R3汇总可重新生成，Git排除这两个汇总副本；当前组件源和R4总装纳入备份。总装使用实际模型，不用概念图当场景背景。
 
 | 源包 | 作用 |
 | --- | --- |
@@ -13,6 +13,8 @@
 | regions/sky、ocean、underground、forest、academy、ancient、anime | 七个不同环境的可编辑建筑与场景，各自含布局、碰撞、灯位和交互标记 |
 | common/rides-editable.blend | 四项设施、实际座位与眼位、门铰链和压杆、原生运动动画 |
 | vfx/editable.blend | 元素载体、符纹和烟花发射架；轨迹、粒子与时间同步由游戏引擎负责 |
+| practicals/editable.blend | 实际灯具与运动绑定；和总装修订稿、运行灯位、灯柱碰撞采用同源数据 |
+| corrections/editable.blend | 六处山墙、四处浅铺面与透光下照构件；原组件及R3总装保留 |
 
 运行模型在 `assets/world-v1`，世界资源表在 `world.json`。所有 GLB 已输出为世界坐标 X、H、−N，导入时不再按园区原点移动或缩放。源照片、作者、许可与V2原件保留；衍生贴图只用于浏览器传输，不能覆盖源照片。
 

@@ -4,7 +4,7 @@ Default: CPU apply/save/export only. No render is launched without --render.
 After that: Blender -b --python this-file -- --reuse --render --gpu --views entrance,park-lake
 """
 from pathlib import Path
-import bpy,math,json,hashlib,sys,argparse,datetime,array
+import bpy,math,json,hashlib,sys,argparse,datetime,array,struct,shutil
 from mathutils import Vector,Matrix
 
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'tools'))
@@ -20,6 +20,11 @@ def game(p):return {'x':p[0],'y':p[2],'z':-p[1]}
 def bbox(obj):return [obj.matrix_world@Vector(p)for p in obj.bound_box]
 def centroid(obj):return sum(bbox(obj),Vector())/8
 def vector(p):return Vector((p['x'],-p['z'],p['y']))
+def ride_id(obj):
+    while obj:
+        if obj.name.startswith('ride-'):return obj.name[5:]
+        obj=obj.parent
+    return None
 def geometry_signature(objects):
     h=hashlib.sha256();seen=set()
     for obj in sorted(objects,key=lambda o:o.name):
@@ -40,6 +45,11 @@ PROFILES={
 }
 if not args.reuse:
     before_master=sha(SOURCE);old_report=json.loads((MASTER/'report.json').read_text(encoding='utf-8'));assert before_master==old_report['sha256'],'Original master differs from first-render report'
+    if TARGET.exists():
+        prior=json.loads((MASTER/'lighting-v2-report.json').read_text(encoding='utf-8'));previous_sha=sha(TARGET);assert previous_sha==prior['sourceSha256'],'Lighting derivative was manually edited; refusing overwrite'
+        archive=MASTER/'history';archive.mkdir(exist_ok=True);archived=archive/('lighting-v2-'+previous_sha+'.blend')
+        if not archived.exists():shutil.copy2(TARGET,archived)
+        write(archive/('lighting-v2-'+previous_sha+'-report.json'),prior)
     frozen={entry['path']:sha(ROOT/entry['path'])for entry in old_report['inputs']}
     for entry in old_report['inputs']:assert frozen[entry['path']]==entry['sha256'],entry['path']
     print('LIGHT_V2_OPENING_ORIGINAL_MASTER',flush=True);bpy.ops.wm.open_mainfile(filepath=str(SOURCE));scene=bpy.context.scene;scene.frame_set(1);bpy.context.view_layer.update()
@@ -79,8 +89,10 @@ if not args.reuse:
         else:data.shadow_soft_size=radius
         obj=bpy.data.objects.new(data.name,data);(collection or lights).objects.link(obj);obj.location=p
         if area:obj.rotation_euler=Vector(area['normal']).to_track_quat('-Z','Y').to_euler()
+        if binding and collection is None:
+            obj.parent=bpy.data.objects[binding['node']];obj.matrix_world=Matrix.Translation(Vector(p))
         obj['w1_lighting_v2']=True;obj['day_energy']=day;obj['night_energy']=night;obj['region']=region;obj['source_object']=source_object or''
-        marker={'id':id,'region':region,'native':list(p),'game':[p[0],p[2],-p[1]],'position':game(p),'color':[float(v)for v in color],'candela':round(night*2.5,2),'dayCandela':round(day*2.5,2),'previewWatts':{'day':day,'night':night},'sourceKind':owner or'existing-authored-fixture','sourceObject':source_object,'range':22 if region in['ocean','underground']else18}
+        marker={'id':id,'region':region,'native':list(p),'game':[p[0],p[2],-p[1]],'position':game(p),'color':[float(v)for v in color],'candela':round(night*2.5,2),'dayCandela':round(day*2.5,2),'previewWatts':{'day':day,'night':night},'sourceKind':owner or'existing-authored-fixture','sourceObject':source_object,'range':22 if region in['ocean','underground']else 18}
         if binding:marker['binding']=binding
         if area:marker['previewArea']=area;marker['runtimeApproximation']='Point pool at the actual emissive panel; offline area emitter is panel-sized.'
         markers.append(marker);counts[region]=counts.get(region,0)+1;return obj
@@ -91,11 +103,11 @@ if not args.reuse:
             p=m.get('native')
             if p is None:p=vector(m['position'])
             night=None
-            if region=='common'and'E2 'in m['id']:night=110 if'gate'in m['id']else85
+            if region=='common'and'E2 'in m['id']:night=110 if'gate'in m['id']else 85
             add_light('socket-'+region+'-'+str(i),p,region,night=night,source_object=m['id'])
     for obj in originals:
         name=obj.name.lower()
-        if any(w in name for w in['flame diffuser','restrained_amber_bulb','pleated paper lantern'])and any(m and m.get('e2_emission')for m in obj.data.materials):emitter_policy(obj,night=8 if'restrained_amber_bulb'in name else2.8)
+        if any(w in name for w in['flame diffuser','restrained_amber_bulb','pleated paper lantern'])and any(m and m.get('e2_emission')for m in obj.data.materials):emitter_policy(obj,night=8 if'restrained_amber_bulb'in name else 2.8)
     # A single already-authored eight-part caged-lantern template. No primitive
     # approximation and no old landscape placement map is introduced.
     reference=Vector((-11,10,6.6));template=[o for o in originals if o.name.startswith('Carnival promenade lantern')and(centroid(o)-reference).length<3.5]
@@ -122,11 +134,11 @@ if not args.reuse:
         if hanging:delta=Vector(p)-reference;parts=head
         else:delta=Vector(p)-Vector((reference.x,reference.y,template_floor));parts=template
         for old in parts:
-            obj=old.copy();obj.data=old.data;obj.name='W1_FIXTURE_'+id+'__'+old.name;practicals.objects.link(obj);obj.parent=group;obj.matrix_world=Matrix.Translation(delta)@old.matrix_world;obj['w1_fixture_id']=id;obj['source_mesh']=old.name;obj['w1_source_pack']='assets/production/world-v1/regions/common/editable.blend';selection.append(obj)
+            obj=old.copy();obj.data=old.data;obj.name='W1_FIXTURE_'+id+'__'+old.name;practicals.objects.link(obj);obj.parent=group;obj.matrix_world=Matrix.Translation(delta)@old.matrix_world;obj['w1_fixture_id']=id;obj['source_mesh']=old.name;obj['w1_source_pack']='assets/production/world-v1/regions/common/editable.blend';obj['w1_m2_private_material_mesh']=False;selection.append(obj)
             if any(m and m.get('e2_emission')for m in obj.data.materials):emitter_policy(obj,color=color or PROFILES[region]['color'])
         emitter=Vector(p)if hanging else Vector(p)+Vector((0,0,2.6));binding=None
         if bind:
-            target=bpy.data.objects[bind];local=target.matrix_world.inverted()@emitter;binding={'node':bind,'localNative':list(local),'localPosition':game(local)};bindings.append({'rootNode':group.name,'node':bind,'localMatrixNative':[v for row in target.matrix_world.inverted()for v in row],'attachPreservingWorldPoseAtTimeZero':True})
+            target=bpy.data.objects[bind];inverse=target.matrix_world.inverted();local=inverse@emitter;binding={'ride':ride_id(target),'node':bind,'localNative':list(local),'localPosition':game(local)};basis=Matrix.Rotation(-math.pi/2,4,'X');game_matrix=basis@inverse@basis.inverted();bindings.append({'rootNode':group.name,'ride':ride_id(target),'node':bind,'localMatrixNative':[v for row in inverse for v in row],'nativeMatrixOrder':'row-major','localMatrixGameColumnMajor':[game_matrix[row][column]for column in range(4)for row in range(4)],'attachPreservingWorldPoseAtTimeZero':True})
         point=add_light('fixture-'+id,emitter,region,color=color,night=night,owner='new-instance-of-authored-caged-lantern',collection=practicals,source_object=group.name,binding=binding);point.parent=group
         fixture_records.append({'id':id,'rootNode':group.name,'region':region,'hanging':hanging,'nativeBaseOrEmitter':list(p),'binding':binding,'sourceTemplateMeshNames':[o.name for o in parts]})
         if not hanging:new_colliders.append({'id':'w1-practical:'+id,'minX':p[0]-.34,'maxX':p[0]+.34,'minY':p[2],'maxY':p[2]+3.02,'minZ':-p[1]-.34,'maxZ':-p[1]+.34})
@@ -134,11 +146,11 @@ if not args.reuse:
       ('ferris-queue-left',(92,196),'common'),('ferris-queue-right',(108,207),'common'),('ferris-stair-side',(96,212),'common'),
       ('carousel-queue-left',(-58,146),'common'),('carousel-queue-right',(-42,157),'common'),('carousel-stair-side',(-54,162),'common'),
       ('pirate-queue-left',(262,201),'common'),('pirate-queue-right',(278,212),'common'),('pirate-stair-side',(266,216),'common'),
-      ('coaster-queue-left',(-208,226),'common'),('coaster-queue-right',(-192,237),'common'),('coaster-stair-side',(-197,243),'common'),
+      ('coaster-queue-left',(-208,226),'common'),('coaster-queue-right',(-190,245),'common'),('coaster-stair-side',(-197,243),'common'),
       ('sky-observatory-west',(86,856),'sky'),('sky-observatory-east',(114,856),'sky'),
       ('forest-door',(-339,386),'forest'),('forest-hollow',(-339,399.5),'forest'),
       ('ocean-palace-west',(344,106),'ocean'),('ocean-palace-east',(356,106),'ocean'),
-      ('mine-workshop-west',(-229,608),'underground'),('mine-workshop-east',(-205,608),'underground'),
+      ('mine-workshop-west',(-232,608),'underground'),('mine-workshop-east',(-205,608),'underground'),
       ('academy-library-west',(-136,710),'academy'),('academy-library-east',(-124,710),'academy'),
       ('ancient-stage-west',(312,362),'ancient'),('ancient-stage-east',(336,362),'ancient'),
       ('anime-station-west',(181,698),'anime'),('anime-station-east',(201,698),'anime'),
@@ -148,8 +160,6 @@ if not args.reuse:
         new_fixture(id,(x,n,floor_at(x,n,region)),region,color=color,night=75 if id=='forest-hollow'else None)
     # Hanging heads touch real roofs/yard bars. They remain separate named nodes
     # in the runtime pack and carry explicit attachments for animated owners.
-    for obj in originals:
-        if obj.name.startswith('Ferris_cabin_body')and obj.type=='EMPTY':pass
     bodies=[o for o in scene.objects if o.type=='EMPTY'and o.name.startswith('Ferris_cabin_body')]
     assert len(bodies)==8,len(bodies)
     for i,body in enumerate(sorted(bodies,key=lambda o:o.name)):
@@ -164,7 +174,7 @@ if not args.reuse:
     bulbs=sorted((o for o in originals if o.name.startswith('Ferris_restrained_amber_bulb')),key=lambda o:math.atan2((centroid(o)-Vector((100,220,21))).z,(centroid(o)-Vector((100,220,21))).x))
     assert len(bulbs)==96,len(bulbs)
     for i,obj in enumerate(bulbs[::8]):
-        p=centroid(obj);power=85 if p.z<12 else8;add_light('ferris-rim-'+str(i),p,'common',night=power,day=1,radius=.08,source_object=obj.name,binding={'node':obj.parent.name,'localNative':list(obj.parent.matrix_world.inverted()@p),'localPosition':game(obj.parent.matrix_world.inverted()@p)})
+        p=centroid(obj);power=85 if p.z<12 else 8;add_light('ferris-rim-'+str(i),p,'common',night=power,day=1,radius=.08,source_object=obj.name,binding={'ride':ride_id(obj),'node':obj.parent.name,'localNative':list(obj.parent.matrix_world.inverted()@p),'localPosition':game(obj.parent.matrix_world.inverted()@p)})
     for i,obj in enumerate(o for o in originals if'pleated paper lantern'in o.name.lower()):
         p=centroid(obj);emitter_policy(obj,.8,3.3,(1,.52,.23));add_light('ancient-paper-'+str(i),p,'ancient',night=65,day=18,radius=.19,source_object=obj.name)
     for i,obj in enumerate(o for o in originals if'banked embers behind actual furnace opening'in o.name.lower()):
@@ -208,16 +218,17 @@ if not args.reuse:
     for obj in practicals.all_objects:
         if obj.type!='LIGHT':obj.select_set(True)
     glb=RUNTIME/'practicals.glb';bpy.ops.export_scene.gltf(filepath=str(glb),export_format='GLB',use_selection=True,export_yup=True,export_extras=True,export_gpu_instances=True,export_animations=False,export_cameras=False,export_lights=False)
+    glb_bytes=glb.read_bytes();json_bytes=struct.unpack_from('<I',glb_bytes,12)[0];gltf=json.loads(glb_bytes[20:20+json_bytes]);emitter_materials=[m['name']for m in gltf.get('materials',[])if m.get('extras',{}).get('w1_m2_night_emission')is not None]
     layout={'schemaVersion':1,'source':source.relative_to(ROOT).as_posix(),'sourceSha256':practical_source_sha,'runtime':glb.relative_to(ROOT).as_posix(),'runtimeSha256':sha(glb),'coordinates':'Absolute game X,H,-N; GLB already Y-up. No second translation/scale.','collection':'WORLD_V1_PRACTICALS','fixtures':fixture_records,'bindings':bindings,'lightMarkers':markers,'colliders':new_colliders,'diffuserPolicy':{'runtimeCastShadow':False,'appliesOnlyTo':'Small luminous diffusers; never metal cages, caps, walls or terrain','existingRuntimeRecommendation':'For pure emissive diffuser material batches, disable mesh castShadow so their inside source can escape.'},'runtimePointPool':{'suggestedActive':8,'markersAreCandidatesNotSimultaneouslyActive':True,'previewWattsAreNotThreeCandela':True},'status':'Blender-authored derived practicals; export produced; not visually approved or integrated','textures':texture_report}
-    write(PACK/'layout.json',layout);write(RUNTIME/'practicals/layout.json',layout)
+    layout['diffuserPolicy']['materialNames']=emitter_materials;write(PACK/'layout.json',layout);write(RUNTIME/'practicals/layout.json',layout)
     for p,expected in frozen.items():assert sha(ROOT/p)==expected,p
     assert sha(SOURCE)==before_master
-    report={'status':'lighting-v2 authored; actual image review pending','source':TARGET.relative_to(ROOT).as_posix(),'sourceSha256':target_sha,'originalMaster':SOURCE.relative_to(ROOT).as_posix(),'originalMasterSha256':before_master,'originalMasterUnchanged':True,'frozenInputChecks':frozen,'originalMeshGeometryAndMatricesUnchanged':True,'originalMeshSignature':original_signature,'newFixtureSource':source.relative_to(ROOT).as_posix(),'practicalsLayout':'assets/world-v1/practicals/layout.json','existingSocketCount':original_socket_count,'original72CapActuallyTriggered':False,'lightCountsByRegion':counts,'pointAndAreaLights':len(markers),'newFixtureGroups':len(fixture_records),'newColumns':len(new_colliders),'hangingBoundFixtures':len(bindings),'diffusersWithSelfShadowFixed':emitter_objects,'dayExterior':{'hdrStrength':.6,'hdrTint':[1,1,1],'sun':2.4,'exposure':scene.view_settings.exposure},'night':{'hdrStrength':.3,'hdrTint':[.12,.26,.65],'moonEnergy':.70,'moonColor':[.33,.48,1]},'removedUnmotivatedStudioAreaLights':['W1_PREVIEW_city_air_fill','W1_PREVIEW_foundry_worklight','W1_PREVIEW_cave_read_fill'],'dayNotPixelIdentical':'Added real fixture instances, fixed diffuser self-shadow and kept operating interior practicals on. Outdoor sun/HDR/exposure remain unchanged.','rendered':[],'visibleArtApproved':False,'gpuRenderPerformed':False}
+    report={'revision':'lighting-v2-r3-collision-fixed','status':'lighting-v2 authored; actual image review pending','source':TARGET.relative_to(ROOT).as_posix(),'sourceSha256':target_sha,'originalMaster':SOURCE.relative_to(ROOT).as_posix(),'originalMasterSha256':before_master,'originalMasterUnchanged':True,'frozenInputChecks':frozen,'originalMeshGeometryAndMatricesUnchanged':True,'originalMeshSignature':original_signature,'newFixtureSource':source.relative_to(ROOT).as_posix(),'practicalsLayout':'assets/world-v1/practicals/layout.json','existingSocketCount':original_socket_count,'original72CapActuallyTriggered':False,'lightCountsByRegion':counts,'pointAndAreaLights':len(markers),'newFixtureGroups':len(fixture_records),'newColumns':len(new_colliders),'hangingBoundFixtures':len(bindings),'diffusersWithSelfShadowFixed':emitter_objects,'dayExterior':{'hdrStrength':.6,'hdrTint':[1,1,1],'sun':2.4,'exposure':scene.view_settings.exposure},'night':{'hdrStrength':.3,'hdrTint':[.12,.26,.65],'moonEnergy':.70,'moonColor':[.33,.48,1]},'removedUnmotivatedStudioAreaLights':['W1_PREVIEW_city_air_fill','W1_PREVIEW_foundry_worklight','W1_PREVIEW_cave_read_fill'],'dayNotPixelIdentical':'Added real fixture instances, fixed diffuser self-shadow and kept operating interior practicals on. Outdoor sun/HDR/exposure remain unchanged.','rendered':[],'visibleArtApproved':False,'gpuRenderPerformed':False}
     write(MASTER/'lighting-v2-report.json',report);print('LIGHT_V2_APPLY_READY '+json.dumps({'source':str(TARGET),'practicalsBytes':glb.stat().st_size,'newFixtures':len(fixture_records),'lights':len(markers)}),flush=True)
 else:report=json.loads((MASTER/'lighting-v2-report.json').read_text(encoding='utf-8'));assert sha(TARGET)==report['sourceSha256']
 
 if args.render:
-    bpy.ops.wm.open_mainfile(filepath=str(TARGET));scene=bpy.context.scene;scene.cycles.samples=args.samples;scene.render.resolution_x=args.width;scene.render.resolution_y=round(args.width*9/16);scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG'
+    bpy.ops.wm.open_mainfile(filepath=str(TARGET));scene=bpy.context.scene;scene.cycles.samples=args.samples;scene.render.resolution_x=args.width;scene.render.resolution_y=round(args.width*9/16);scene.render.resolution_percentage=100;scene.render.image_settings.file_format='PNG';scene.render.use_persistent_data=True
     if args.gpu:
         prefs=bpy.context.preferences.addons['cycles'].preferences;prefs.compute_device_type='OPTIX';prefs.get_devices()
         for d in prefs.devices:d.use=d.type=='OPTIX'
