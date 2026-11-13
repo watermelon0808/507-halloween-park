@@ -1,0 +1,200 @@
+{
+  "checkedAt": "2026-11-13T17:08:50.661464+00:00",
+  "scope": "Only the new build-B flight screenshot, selected publisher/launcher reader diagnostics and byte-preservation records of explicitly identified failed/baseline attempts. No historical media scan, runtime/source edit or live service restart.",
+  "service": {
+    "ok": true,
+    "version": "5a62be6338d2812372b1da440e55c82922f97d53"
+  },
+  "capabilities": {
+    "ok": true,
+    "version": "5a62be6338d2812372b1da440e55c82922f97d53",
+    "tools": {
+      "c2patool": false,
+      "exiftool": true,
+      "qpdf": true,
+      "ghostscript": false,
+      "ffmpeg": true
+    },
+    "pixel_backends": {
+      "ctrlregen": false,
+      "diffusion": false
+    },
+    "scorers": {
+      "synthid": false,
+      "synthid_http": false,
+      "stylometry": true
+    },
+    "text_detectors": {
+      "markllm": false,
+      "gumbel": false,
+      "claude-text": false
+    },
+    "text_generators": {
+      "synthid_http": false,
+      "markllm": false
+    },
+    "harnesses": {
+      "markllm": false
+    }
+  },
+  "records": [
+    {
+      "file": "output/playwright/world-v1-jump/flying-toward-camera.png",
+      "bytes": 1106919,
+      "sha256Before": "c580c6f42b9fee315420c26f69d3298e64b1cdd542970ae34534dc747167464d",
+      "sha256After": "c580c6f42b9fee315420c26f69d3298e64b1cdd542970ae34534dc747167464d",
+      "modified": false,
+      "inspection": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-wgnskd6k\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "confirmedSuspicious": [],
+  "metadataMutationPerformed": false,
+  "failureEvidencePreserved": [
+    {
+      "file": "output/world-v1-input-flight-background-attempt-verification.json",
+      "bytes": 25006,
+      "sha256": "91be74d9430b40196d41feb24436831afaefb2ea37bec954d74d7895d1745ee2",
+      "unchanged": true
+    },
+    {
+      "file": "output/playwright/world-v1-jump/input-flight-fixture-failure.txt",
+      "bytes": 160,
+      "sha256": "84456a247506b4e2af7f25cd99f4a8e19b0d5a74e5a2603cb9f8e43b096bbfb0",
+      "unchanged": true
+    },
+    {
+      "file": "output/world-v1-jump-before-verification.json",
+      "bytes": 44268,
+      "sha256": "5535146000be70c87d22bee13e27bec1fc0f59e3ad755532fc2e941bef488052",
+      "unchanged": true
+    }
+  ],
+  "sourceReadOnlyRecords": [
+    {
+      "file": "tools/publish-world-v1-preview.mjs",
+      "sha256": "99b8c8e0a924a0aa809ad768ef2a42303d79bf8655b51e257e1eebf1f45cc457",
+      "modified": false
+    },
+    {
+      "file": "Start-World-1.0.ps1",
+      "sha256": "095ff57c5d4857fd4c51498bd9eaf8418a43094744cabb01fe7f7d633b2b81c0",
+      "modified": false
+    },
+    {
+      "file": "tests/world-v1-preview-publish.test.mjs",
+      "sha256": "195df240413a6a61024f0a3191c64c8a00ba926c6ef410ba3fdf57a2ab356af5",
+      "modified": false
+    }
+  ],
+  "readerText": {
+    "characters": 627,
+    "extractedProseOnly": true,
+    "pathsCommandsIdentifiersExcluded": true,
+    "layerAAudit": {
+      "length": 637,
+      "suspicious_total": 0,
+      "hits": [],
+      "notes": [
+        "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+        "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+        "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+        "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+        "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+      ]
+    }
+  },
+  "operationalReview": {
+    "blockersFound": [],
+    "notes": [
+      "New builds refuse existing destinations; old snapshots are retained.",
+      "Only a complete verified copy switches the pointer; the launcher verifies its report and shared lock fingerprint.",
+      "The launcher uses the published world-v1 server; malformed pointers fail closed.",
+      "The dependency junction reuses pinned root packages; do not modify root node_modules while a published server is running.",
+      "Publication switches the next-launch pointer only; main-process restart remains an explicit deployment step."
+    ],
+    "readOnlyLauncherCheck": {
+      "passed": true,
+      "option": "-Check; no server launch",
+      "selectedBuild": "20261114B",
+      "selectedEntry": ".runtime/world-v1-published/20261114B/world-v1-server.mjs",
+      "reportHashMatches": true,
+      "dependencyLockMatches": true,
+      "publishedFiles": 263,
+      "publishedBytes": 1017987863
+    }
+  },
+  "limitations": [
+    "The PNG inspection is selective metadata inspection, not a claim about every pixel or hidden watermark.",
+    "c2patool availability is reported by the local service; unavailable capabilities are not treated as passed checks.",
+    "No jump PNG was generated in this build-B evidence directory; jump checks are recorded separately in the actual browser report."
+  ],
+  "passedWithinDeclaredScope": true
+}

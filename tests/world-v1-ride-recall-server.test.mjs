@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { WebSocket } from 'ws';
 import { createWorldV1Server } from '../world-v1-server.mjs';
-import { WORLD_SPAWN, getWorldSurface, resolveWorldStep, getRideSeatPose, worldDistance } from '../src/world-v1/game-rules.js';
+import { WORLD_LIMITS, WORLD_SPAWN, getWorldSurface, resolveWorldStep, getRideSeatPose, worldDistance } from '../src/world-v1/game-rules.js';
 import { getWaterFootprint } from '../src/world-v1/terrain-rules.js';
 import { getWorldEnvironment } from '../src/world-v1/environment.js';
 
@@ -48,20 +48,20 @@ test('real sockets accelerate flight, surface swim, dive and giant walking throu
     measurements.push({ label, sprint, horizontal, vertical }); return { horizontal, vertical };
   }
   const flyStart = { x: 0, y: self().position.y, z: -100 };
-  for (const sprint of [false, true]) { const actual = await measure('fly', 'fly', flyStart, sprint, 1); assert(Math.abs(actual.horizontal - (sprint ? 20 : 13)) < .0001); assert(Math.abs(actual.vertical - (sprint ? 12 : 8)) < .0001); }
+  for (const sprint of [false, true]) { const actual = await measure('fly', 'fly', flyStart, sprint, 1); assert(Math.abs(actual.horizontal - (sprint ? WORLD_LIMITS.flySprintSpeed : WORLD_LIMITS.flySpeed)) < .0001); assert(Math.abs(actual.vertical - (sprint ? WORLD_LIMITS.flySprintLiftSpeed : WORLD_LIMITS.flyLiftSpeed)) < .0001); }
   const water = getWaterFootprint(50, -345); assert(water?.depth > 3);
   self().position = { x: 50, y: water.surface - 1.25, z: -345 }; self().mode = 'swim'; self().action = null;
   client.send({ type: 'action', kind: 'dive' }); const diving = await client.wait(m => m.type === 'action' && m.action.kind === 'dive');
   time = diving.action.endAt + .01; app.tick(); assert.equal(self().mode, 'dive');
   for (const mode of ['swim', 'dive']) for (const sprint of [false, true]) {
     const point = { x: 50, y: mode === 'swim' ? water.surface - 1.25 : -5, z: -345 }, actual = await measure(mode, mode, point, sprint, mode === 'dive' ? -1 : 0);
-    assert(Math.abs(actual.horizontal - (sprint ? 5.6 : 3.2)) < .0001); if (mode === 'dive') assert(Math.abs(actual.vertical + (sprint ? 4 : 2.4)) < .0001);
+    assert(Math.abs(actual.horizontal - (sprint ? WORLD_LIMITS.swimSprintSpeed : WORLD_LIMITS.swimSpeed)) < .0001); if (mode === 'dive') assert(Math.abs(actual.vertical + (sprint ? WORLD_LIMITS.swimSprintLiftSpeed : WORLD_LIMITS.swimLiftSpeed)) < .0001);
   }
   const ground = { ...WORLD_SPAWN, y: getWorldSurface(WORLD_SPAWN, env).height };
   Object.assign(self(), { position: { ...ground }, mode: 'walk', action: null, giantUntil: 0, grounded: true });
   client.send({ type: 'action', kind: 'giant' }); const giant = await client.wait(m => m.type === 'action' && m.action.kind === 'giant');
   time = giant.action.endAt + .01; app.tick(); assert(self().giantUntil > time);
-  for (const sprint of [false, true]) { const actual = await measure('giant', 'walk', ground, sprint, 0, true); assert(Math.abs(actual.horizontal - (sprint ? 8 : 4.8)) < .0001); }
+  for (const sprint of [false, true]) { const actual = await measure('giant', 'walk', ground, sprint, 0, true); assert(Math.abs(actual.horizontal - (sprint ? WORLD_LIMITS.sprintSpeed : WORLD_LIMITS.walkSpeed)) < .0001); }
   t.diagnostic(JSON.stringify({ realWebSocketSpeedMeasurementsMetresPerSecond: measurements, injectedFixturePositions: true, realTakeoffDiveGiantActions: true }));
   client.ws.close();
 });

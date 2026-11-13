@@ -13,8 +13,8 @@ function run(mode, sprint, position, options = {}) {
 
 test('Shift boosts actual flight and underwater horizontal/lift speed, keeping finite input caps', () => {
   for (const [mode, position, normal, fast, normalLift, fastLift] of [
-    ['fly', { x: 100, y: 110, z: -820 }, 13, 20, 8, 12],
-    ['dive', { x: 50, y: -5, z: -345 }, 3.2, 5.6, 2.4, 4],
+    ['fly', { x: 100, y: 110, z: -820 }, WORLD_LIMITS.flySpeed, WORLD_LIMITS.flySprintSpeed, WORLD_LIMITS.flyLiftSpeed, WORLD_LIMITS.flySprintLiftSpeed],
+    ['dive', { x: 50, y: -5, z: -345 }, WORLD_LIMITS.swimSpeed, WORLD_LIMITS.swimSprintSpeed, WORLD_LIMITS.swimLiftSpeed, WORLD_LIMITS.swimSprintLiftSpeed],
   ]) {
     for (const sprint of [false, true]) {
       const p = run(mode, sprint, position, { input: { lift: 1 } });
@@ -25,7 +25,7 @@ test('Shift boosts actual flight and underwater horizontal/lift speed, keeping f
       assert(Math.abs(Math.hypot(diagonal.position.x - position.x, diagonal.position.z - position.z) / .25 - (sprint ? fast : normal)) < .0001);
     }
   }
-  assert.equal(WORLD_LIMITS.flySprintSpeed, 20); assert.equal(WORLD_LIMITS.swimSprintSpeed, 5.6);
+  assert(WORLD_LIMITS.flySprintSpeed > WORLD_LIMITS.flySpeed); assert(WORLD_LIMITS.swimSprintSpeed > WORLD_LIMITS.swimSpeed);
 });
 
 test('boosted flight, dive and giant movement still sweep through thin walls and ceilings', () => {
@@ -45,7 +45,7 @@ test('boosted flight, dive and giant movement still sweep through thin walls and
   assert(p.position.y + WORLD_LIMITS.bodyHeight <= ceiling.minY); assert.equal(p.blocked, 'thin-ceiling');
 });
 
-test('giant preparation intentionally holds movement, then normal/Shift movement is 4.8/8 with its large body', () => {
+test('giant preparation intentionally holds movement, then normal/Shift movement follows the walking limits with its large body', () => {
   const started = startWorldAction(createWorldPlayer('giant', 'giant', epoch), { kind: 'giant' }, epoch);
   assert(!started.error);
   let p = advanceWorldPlayer(started.player, input(1, { sprint: true }), .05, epoch + .5);
@@ -55,7 +55,7 @@ test('giant preparation intentionally holds movement, then normal/Shift movement
   for (const sprint of [false, true]) {
     let q = structuredClone(active);
     for (let i = 1; i <= 5; i++) q = advanceWorldPlayer(q, input(i, { sprint }), .05, epoch + i * .05);
-    assert(Math.abs((active.position.z - q.position.z) / .25 - (sprint ? 8 : 4.8)) < .0001);
+    assert(Math.abs((active.position.z - q.position.z) / .25 - (sprint ? WORLD_LIMITS.sprintSpeed : WORLD_LIMITS.walkSpeed)) < .0001);
   }
   const q = advanceWorldPlayer(p, input(3, { sprint: true }), .05, p.action.endAt + .01);
   assert(q.position.z < p.position.z); assert.equal(q.action, null);

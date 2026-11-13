@@ -1,0 +1,191 @@
+{
+  "passed": true,
+  "scope": "Selected new B reader prose and actual evidence/link checks for the four assigned documentation files only.",
+  "layerBInvoked": false,
+  "filesModifiedByHygiene": 0,
+  "skillScript": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\skills\\clean-user-facing-text\\scripts\\text_unicode.py",
+  "skillScriptSha256": "ed86ed9715f40e306371731f97bf6f2a63f6a7719674630afac89eb3741bc6fd",
+  "rows": [
+    {
+      "path": "docs/1.0合照模型与设施操作修正.md",
+      "sha256": "b650c6fda63a30dd2643e0d05e4d43a7141b5cbed68885dde7667508ea818794",
+      "selection": "Only added/modified prose from the current diff; inline code and Markdown link destinations protected.",
+      "selectedProseSha256": "b7fa8573f79a81fa56e28580b4693f3773523ad4a31d7b46bc0036864f174ecd",
+      "inspection": {
+        "length": 1338,
+        "suspicious_total": 0,
+        "hits": [],
+        "notes": [
+          "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+          "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+          "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+          "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+          "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+        ]
+      },
+      "links": [
+        {
+          "target": "1.0性能与邀请入口.md",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-input-flight-browser-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-locomotion-tuning-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-jump-before-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-jump-after-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-unit-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-buildB-full-tests.txt",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-publication-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-main-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-public-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../tools/publish-world-v1-preview.mjs",
+          "exists": true
+        },
+        {
+          "target": "../Start-World-1.0.ps1",
+          "exists": true
+        }
+      ],
+      "modifiedByHygiene": false
+    },
+    {
+      "path": "docs/1.0性能与邀请入口.md",
+      "sha256": "c6d9109080f2be4c5cb2f286a76fa01b371cfd3fee2de7368bd540e3f9f87291",
+      "selection": "Only added/modified prose from the current diff; inline code and Markdown link destinations protected.",
+      "selectedProseSha256": "a55ff88125b0f6423939d05759fe295e7dfb2e9134f4083f7a45c05f0dc0ec32",
+      "inspection": {
+        "length": 763,
+        "suspicious_total": 0,
+        "hits": [],
+        "notes": [
+          "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+          "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+          "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+          "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+          "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+        ]
+      },
+      "links": [
+        {
+          "target": "../tools/publish-world-v1-preview.mjs",
+          "exists": true
+        },
+        {
+          "target": "../Start-World-1.0.ps1",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-input-flight-browser-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-locomotion-tuning-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-jump-after-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-unit-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-publication-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-main-verification.json",
+          "exists": true
+        },
+        {
+          "target": "../output/world-v1-controls-public-verification.json",
+          "exists": true
+        }
+      ],
+      "modifiedByHygiene": false
+    },
+    {
+      "path": "docs/project-history/迭代日志.md",
+      "sha256": "42368cea649caa8dbba8668642966f571c7805e3e5119b37e59e37fd32aed839",
+      "selection": "Only added/modified prose from the current diff; inline code and Markdown link destinations protected.",
+      "selectedProseSha256": "b6157682971b66e1880d2890eb10bfe1d40a68c8cbb4272af31a188e81ddc9c2",
+      "inspection": {
+        "length": 762,
+        "suspicious_total": 0,
+        "hits": [],
+        "notes": [
+          "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+          "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+          "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+          "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+          "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+        ]
+      },
+      "links": [
+        {
+          "target": "../1.0合照模型与设施操作修正.md",
+          "exists": true
+        },
+        {
+          "target": "../1.0性能与邀请入口.md",
+          "exists": true
+        }
+      ],
+      "modifiedByHygiene": false
+    },
+    {
+      "path": "assets/production/manifest.json",
+      "sha256": "808932a9c84207caa4f7facfbad2899365a66b830aa10817381440990baeb36b",
+      "selection": "Only controlsBuildB.notes reader-facing description; JSON identifiers, paths, hashes and exact numeric fields were not transformed.",
+      "inspection": {
+        "length": 346,
+        "suspicious_total": 0,
+        "hits": [],
+        "notes": [
+          "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+          "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+          "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+          "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+          "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+        ]
+      },
+      "modifiedByHygiene": false
+    }
+  ],
+  "evidenceCounts": {
+    "world-v1-input-flight-browser-verification.json": 34,
+    "world-v1-controls-main-verification.json": 8,
+    "world-v1-controls-public-verification.json": 22,
+    "speedWindows": 15,
+    "fullSuite": 487,
+    "snapshotFiles": 263
+  }
+}

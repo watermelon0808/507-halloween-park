@@ -1,6 +1,6 @@
 import {WORLD_V1_DATA as D,getGroundSurface,getWaterVolume,isInDryCityAir,resolveTerrainStep} from './terrain-rules.js';
 
-export const WORLD_LIMITS=Object.freeze({roomCapacity:20,tickRate:20,radius:.35,bodyHeight:1.8,walkSpeed:4.8,sprintSpeed:8,flySpeed:13,flySprintSpeed:20,flyLiftSpeed:8,flySprintLiftSpeed:12,swimSpeed:3.2,swimSprintSpeed:5.6,swimLiftSpeed:2.4,swimSprintLiftSpeed:4,inputTimeout:.35});
+export const WORLD_LIMITS=Object.freeze({roomCapacity:20,tickRate:20,radius:.35,bodyHeight:1.8,walkSpeed:3.8,sprintSpeed:8,flySpeed:10.4,flySprintSpeed:20,flyLiftSpeed:6.4,flySprintLiftSpeed:12,swimSpeed:2.6,swimSprintSpeed:5.6,swimLiftSpeed:1.9,swimSprintLiftSpeed:4,inputTimeout:.35});
 export const WORLD_SPAWN=Object.freeze({...D.transportNodes.entry});
 export const WORLD_ELEMENTS=Object.freeze({fire:{windup:.55,active:1.5,recovery:.3},water:{windup:.75,active:1.5,recovery:.35},lightning:{windup:.9,active:.8,recovery:.4},ice:{windup:.8,active:1.25,recovery:.4},shadow:{windup:.9,active:1.4,recovery:.5}});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));

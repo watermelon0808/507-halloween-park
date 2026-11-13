@@ -1,0 +1,572 @@
+{
+  "checkedAt": "2026-11-13T16:53:43.372Z",
+  "passed": true,
+  "limits": {
+    "roomCapacity": 20,
+    "tickRate": 20,
+    "radius": 0.35,
+    "bodyHeight": 1.8,
+    "walkSpeed": 3.8,
+    "sprintSpeed": 8,
+    "flySpeed": 10.4,
+    "flySprintSpeed": 20,
+    "flyLiftSpeed": 6.4,
+    "flySprintLiftSpeed": 12,
+    "swimSpeed": 2.6,
+    "swimSprintSpeed": 5.6,
+    "swimLiftSpeed": 1.9,
+    "swimSprintLiftSpeed": 4,
+    "inputTimeout": 0.35
+  },
+  "scope": "An isolated default real-clock server and real loopback WebSocket, continuously held/released controls. Each mode has explicit authority fixture positions/modes; no injected clock. Three measurement windows per mode exclude the first 200ms of a control transition. No browser FPS or external-device claim.",
+  "actualElapsedTimeFixRetained": true,
+  "toggleSprintAdded": false,
+  "fixtureRevision": 3,
+  "priorFixtureReports": [
+    "output/world-v1-locomotion-tuning-fixture-failure.json",
+    "output/world-v1-locomotion-tuning-bottom-contact-fixture.json"
+  ],
+  "fixtureCorrection": "The first tool fixture started below the lakebed; the second reached the ordinary bottom limit during its final continuous descent. Both diagnostic reports are retained. The final dive line starts inside measured water at x40,z-300 and heads toward deeper water, so all three full-speed windows stay clear of bottom/surface limits.",
+  "serverSHA256": "38f2a2f994ecb09ece55eb2a185978a61acf3fe7a4e5b120f42fc82c85eb78f5",
+  "rulesSHA256": "6de2f9f6306b30a2409e4a8ea016e27d380b8c9b6e9f1a9c838732746097df0f",
+  "previousClockReportsPreserved": [
+    {
+      "path": "output/world-v1-authoritative-clock-before-verification.json",
+      "sha256": "a041329c85b08170bc152933c9b039f87fae3a7615eec0aa213d0231f6dc35dc"
+    },
+    {
+      "path": "output/world-v1-authoritative-clock-after-verification.json",
+      "sha256": "b62e6322d9ab16471107037facf74afeb8a107a5aea565c425e12cb13d5a70fb"
+    },
+    {
+      "path": "output/world-v1-authoritative-clock-fix-verification.json",
+      "sha256": "0ba204db334350f57d7ad0f6ad38370c2e285ddee6f8786656be20141ee1d34d"
+    }
+  ],
+  "rows": [
+    {
+      "label": "walk",
+      "mode": "walk",
+      "giant": false,
+      "stage": "normal",
+      "heldShift": false,
+      "expectedHorizontal": 3.8,
+      "observedHorizontal": 3.799999999999925,
+      "expectedVertical": null,
+      "observedVertical": 0,
+      "samples": 12,
+      "elapsedSeconds": 0.685999870300293,
+      "actualTickMeanMilliseconds": 62.45454874905673,
+      "start": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80.92720074653623
+      },
+      "end": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -83.53400025367729
+      },
+      "endMode": "walk",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "walk",
+      "mode": "walk",
+      "giant": false,
+      "stage": "held",
+      "heldShift": true,
+      "expectedHorizontal": 8,
+      "observedHorizontal": 8,
+      "expectedVertical": null,
+      "observedVertical": 0,
+      "samples": 13,
+      "elapsedSeconds": 0.7450001239776611,
+      "actualTickMeanMilliseconds": 61.999996503194176,
+      "start": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -85.29979958534233
+      },
+      "end": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -91.25980057716362
+      },
+      "endMode": "walk",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "walk",
+      "mode": "walk",
+      "giant": false,
+      "stage": "released",
+      "heldShift": false,
+      "expectedHorizontal": 3.8,
+      "observedHorizontal": 3.7999999999999496,
+      "expectedVertical": null,
+      "observedVertical": 0,
+      "samples": 12,
+      "elapsedSeconds": 0.6790001392364502,
+      "actualTickMeanMilliseconds": 61.727263710715555,
+      "start": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -92.26899938583364
+      },
+      "end": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -94.84919991493211
+      },
+      "endMode": "walk",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "giant",
+      "mode": "walk",
+      "giant": true,
+      "stage": "normal",
+      "heldShift": false,
+      "expectedHorizontal": 3.8,
+      "observedHorizontal": 3.79999999999995,
+      "expectedVertical": null,
+      "observedVertical": -1.2966109399894867e-15,
+      "samples": 12,
+      "elapsedSeconds": 0.684999942779541,
+      "actualTickMeanMilliseconds": 62.18181956898082,
+      "start": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80.87780070304869
+      },
+      "end": {
+        "x": 0,
+        "y": 4.05999994277954,
+        "z": -83.48080048561091
+      },
+      "endMode": "walk",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "giant",
+      "mode": "walk",
+      "giant": true,
+      "stage": "held",
+      "heldShift": true,
+      "expectedHorizontal": 8,
+      "observedHorizontal": 8,
+      "expectedVertical": null,
+      "observedVertical": 0,
+      "samples": 13,
+      "elapsedSeconds": 0.7480001449584961,
+      "actualTickMeanMilliseconds": 62.33334541320801,
+      "start": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -85.27159972190852
+      },
+      "end": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -91.25560088157648
+      },
+      "endMode": "walk",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "giant",
+      "mode": "walk",
+      "giant": true,
+      "stage": "released",
+      "heldShift": false,
+      "expectedHorizontal": 3.8,
+      "observedHorizontal": 3.799999999999938,
+      "expectedVertical": null,
+      "observedVertical": 0,
+      "samples": 12,
+      "elapsedSeconds": 0.690000057220459,
+      "actualTickMeanMilliseconds": 62.81820210543546,
+      "start": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -92.28039946556083
+      },
+      "end": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -94.90239968299854
+      },
+      "endMode": "walk",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "fly",
+      "mode": "fly",
+      "giant": false,
+      "stage": "normal",
+      "heldShift": false,
+      "expectedHorizontal": 10.4,
+      "observedHorizontal": 10.400000000000041,
+      "expectedVertical": 6.4,
+      "observedVertical": 6.399999999999979,
+      "samples": 12,
+      "elapsedSeconds": 0.681999921798706,
+      "actualTickMeanMilliseconds": 62.00001456520774,
+      "start": {
+        "x": 0,
+        "y": 41.60639953613281,
+        "z": -82.61039924621582
+      },
+      "end": {
+        "x": 0,
+        "y": 45.97119903564452,
+        "z": -89.70319843292239
+      },
+      "endMode": "fly",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "fly",
+      "mode": "fly",
+      "giant": false,
+      "stage": "held",
+      "heldShift": true,
+      "expectedHorizontal": 20,
+      "observedHorizontal": 20,
+      "expectedVertical": 12,
+      "observedVertical": 12,
+      "samples": 12,
+      "elapsedSeconds": 0.684999942779541,
+      "actualTickMeanMilliseconds": 62.27274374528365,
+      "start": {
+        "x": 0,
+        "y": 48.76800041198729,
+        "z": -94.35600070953372
+      },
+      "end": {
+        "x": 0,
+        "y": 56.98799972534178,
+        "z": -108.05599956512454
+      },
+      "endMode": "fly",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "fly",
+      "mode": "fly",
+      "giant": false,
+      "stage": "released",
+      "heldShift": false,
+      "expectedHorizontal": 10.4,
+      "observedHorizontal": 10.40000000000005,
+      "expectedVertical": 6.4,
+      "observedVertical": 6.399999999999967,
+      "samples": 12,
+      "elapsedSeconds": 0.6840000152587891,
+      "actualTickMeanMilliseconds": 62.18181956898082,
+      "start": {
+        "x": 0,
+        "y": 59.324799156188945,
+        "z": -111.88479862213138
+      },
+      "end": {
+        "x": 0,
+        "y": 63.70239925384517,
+        "z": -118.99839878082282
+      },
+      "endMode": "fly",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "swim",
+      "mode": "swim",
+      "giant": false,
+      "stage": "normal",
+      "heldShift": false,
+      "expectedHorizontal": 2.6,
+      "observedHorizontal": 2.6000000000001493,
+      "expectedVertical": null,
+      "observedVertical": 0,
+      "samples": 12,
+      "elapsedSeconds": 0.6860001087188721,
+      "actualTickMeanMilliseconds": 62.36364624717019,
+      "start": {
+        "x": 50,
+        "y": -1.25,
+        "z": -345.64479975700385
+      },
+      "end": {
+        "x": 50,
+        "y": -1.25,
+        "z": -347.428400039673
+      },
+      "endMode": "swim",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "swim",
+      "mode": "swim",
+      "giant": false,
+      "stage": "held",
+      "heldShift": true,
+      "expectedHorizontal": 5.6,
+      "observedHorizontal": 5.600000000000033,
+      "expectedVertical": null,
+      "observedVertical": 0,
+      "samples": 12,
+      "elapsedSeconds": 0.6840000152587891,
+      "actualTickMeanMilliseconds": 62.18181956898082,
+      "start": {
+        "x": 50,
+        "y": -1.25,
+        "z": -348.74059925079365
+      },
+      "end": {
+        "x": 50,
+        "y": -1.25,
+        "z": -352.5709993362429
+      },
+      "endMode": "swim",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "swim",
+      "mode": "swim",
+      "giant": false,
+      "stage": "released",
+      "heldShift": false,
+      "expectedHorizontal": 2.6,
+      "observedHorizontal": 2.6000000000002323,
+      "expectedVertical": null,
+      "observedVertical": 0,
+      "samples": 12,
+      "elapsedSeconds": 0.684999942779541,
+      "actualTickMeanMilliseconds": 62.27272207086737,
+      "start": {
+        "x": 50,
+        "y": -1.25,
+        "z": -353.5763995647434
+      },
+      "end": {
+        "x": 50,
+        "y": -1.25,
+        "z": -355.35739941597035
+      },
+      "endMode": "swim",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "dive",
+      "mode": "dive",
+      "giant": false,
+      "stage": "normal",
+      "heldShift": false,
+      "expectedHorizontal": 2.6,
+      "observedHorizontal": 2.6000000000001005,
+      "expectedVertical": -1.9,
+      "observedVertical": -1.8999999999999984,
+      "samples": 12,
+      "elapsedSeconds": 0.6800000667572021,
+      "actualTickMeanMilliseconds": 61.818187887018375,
+      "start": {
+        "x": 40,
+        "y": -2.6730996847152713,
+        "z": -300.6473995685578
+      },
+      "end": {
+        "x": 40,
+        "y": -3.965099811553954,
+        "z": -302.41539974212657
+      },
+      "endMode": "dive",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "dive",
+      "mode": "dive",
+      "giant": false,
+      "stage": "held",
+      "heldShift": true,
+      "expectedHorizontal": 5.6,
+      "observedHorizontal": 5.60000000000015,
+      "expectedVertical": -4,
+      "observedVertical": -4,
+      "samples": 12,
+      "elapsedSeconds": 0.684999942779541,
+      "actualTickMeanMilliseconds": 62.363624572753906,
+      "start": {
+        "x": 40,
+        "y": -4.896000313758849,
+        "z": -303.7168004512788
+      },
+      "end": {
+        "x": 40,
+        "y": -7.636000084877013,
+        "z": -307.55280013084433
+      },
+      "endMode": "dive",
+      "blocked": null,
+      "passed": true
+    },
+    {
+      "label": "dive",
+      "mode": "dive",
+      "giant": false,
+      "stage": "released",
+      "heldShift": false,
+      "expectedHorizontal": 2.6,
+      "observedHorizontal": 2.600000000000217,
+      "expectedVertical": -1.9,
+      "observedVertical": -1.9000000000000021,
+      "samples": 12,
+      "elapsedSeconds": 0.6809999942779541,
+      "actualTickMeanMilliseconds": 61.90909038890492,
+      "start": {
+        "x": 40,
+        "y": -8.36319992542267,
+        "z": -308.5559998989107
+      },
+      "end": {
+        "x": 40,
+        "y": -9.657099914550784,
+        "z": -310.32659988403356
+      },
+      "endMode": "dive",
+      "blocked": null,
+      "passed": true
+    }
+  ],
+  "regressions": {
+    "tests": 36,
+    "passed": 36,
+    "failed": 0,
+    "command": "node --test tests/world-v1-locomotion-tuning.test.mjs tests/world-v1-authoritative-clock.test.mjs tests/world-v1-speed-recall.test.mjs tests/world-v1-ride-recall-server.test.mjs tests/world-v1-game-rules.test.mjs tests/world-v1-server.test.mjs",
+    "preserved": [
+      "real elapsed integration and bounded input history",
+      "exact held/released controls and timeout",
+      "swept collision",
+      "native ride tables and full cycles",
+      "ride recall and other passengers",
+      "photo arrival and safe map travel",
+      "jump/cast/flight phase logic"
+    ],
+    "localRawLog": {
+      "path": ".git/locomotion-tuning-tests.log",
+      "sha256": "e29b7099714912067f55d3392c6ebbeebaa64d7549e80ac9be58a880a10fa26c",
+      "includedInBackup": false
+    }
+  },
+  "jumpCheck": [
+    {
+      "phase": "before",
+      "path": "output/world-v1-jump-before-verification.json",
+      "sha256": "5535146000be70c87d22bee13e27bec1fc0f59e3ad755532fc2e941bef488052",
+      "passed": true,
+      "rows": [
+        {
+          "label": "stand",
+          "accepted": true,
+          "peakHeightMetres": 1.1236480472102812,
+          "passed": true
+        },
+        {
+          "label": "repeat",
+          "accepted": true,
+          "peakHeightMetres": 1.12319997482291,
+          "passed": true
+        },
+        {
+          "label": "walking",
+          "accepted": true,
+          "peakHeightMetres": 1.1236480472102812,
+          "passed": true
+        },
+        {
+          "label": "giant",
+          "accepted": true,
+          "peakHeightMetres": 1.1229519916992103,
+          "passed": true
+        }
+      ]
+    },
+    {
+      "phase": "after",
+      "path": "output/world-v1-jump-after-verification.json",
+      "sha256": "a07c681ad8d6f50c0c033d81533421643ab95fcaaaa80d69e764aa5c924b06ae",
+      "passed": true,
+      "rows": [
+        {
+          "label": "stand",
+          "accepted": true,
+          "peakHeightMetres": 1.1234320670769193,
+          "passed": true
+        },
+        {
+          "label": "repeat",
+          "accepted": true,
+          "peakHeightMetres": 1.1200000572202953,
+          "passed": true
+        },
+        {
+          "label": "walking",
+          "accepted": true,
+          "peakHeightMetres": 1.1182720902706933,
+          "passed": true
+        },
+        {
+          "label": "giant",
+          "accepted": true,
+          "peakHeightMetres": 1.1211279738158737,
+          "passed": true
+        }
+      ]
+    }
+  ],
+  "jumpPhysicsModified": false,
+  "jumpConclusion": "No backend jump failure reproduced in real-clock standing, repeated, walking or giant jumps, before or after tuning. Existing preparation, sampled arc, landing and recovery are retained; this is not a claim about every browser or previously opened version.",
+  "sourceChange": "Only WORLD_LIMITS normal movement constants changed in runtime rules. Server implementation and action/aim protocol remain byte-identical to the elapsed-clock checkpoint.",
+  "newAndUpdatedChecks": [
+    {
+      "path": "tests/world-v1-locomotion-tuning.test.mjs",
+      "sha256": "d93f86ccc8bdb9fb2e30f3b745ae54f194ae67e6ea0e859a02e8186b8d45aeeb"
+    },
+    {
+      "path": "tests/world-v1-authoritative-clock.test.mjs",
+      "sha256": "da2b43ae533b4fb6ab2ed7bdf13fde15a88fbb534170d00add7951c3ac26d7a8"
+    },
+    {
+      "path": "tests/world-v1-speed-recall.test.mjs",
+      "sha256": "06b76c831b8ae9d1b9c653e38c5ee2c9e7669d41fda63fe02a1cd0618159223a"
+    },
+    {
+      "path": "tests/world-v1-ride-recall-server.test.mjs",
+      "sha256": "70da52ae54ae8a7f0d87010781b660dc2af528252a45d8c755aec90fef28f8d6"
+    },
+    {
+      "path": "tests/world-v1-game-rules.test.mjs",
+      "sha256": "738f2bfbc174a215eaae5ad438eab3a169f081b345e88b4589169fc0b6591377"
+    },
+    {
+      "path": "tools/verify-world-v1-locomotion-tuning.mjs",
+      "sha256": "e2f1cb72560f523d392bb608dcfe94a3d518c0b1493fde29f528051cccc17aa6"
+    },
+    {
+      "path": "tools/verify-world-v1-jump-real-clock.mjs",
+      "sha256": "f03a89675036deecfeeadd4fe6fa57a44621523c68e65dfa3b40d1c03121100e"
+    }
+  ]
+}

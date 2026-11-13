@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {WORLD_SPAWN,createWorldPlayer,validateWorldInput,startWorldAction,advanceWorldPlayer,getWorldActionState,getWorldSurface,getRideSeatPose,worldPathLength,getBeijingDayMode,getNightFireworkSlot,traceWorldRay,getWorldCollidersInBounds} from '../src/world-v1/game-rules.js';
+import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,validateWorldInput,startWorldAction,advanceWorldPlayer,getWorldActionState,getWorldSurface,getRideSeatPose,worldPathLength,getBeijingDayMode,getNightFireworkSlot,traceWorldRay,getWorldCollidersInBounds} from '../src/world-v1/game-rules.js';
 import {WORLD_REGION_TASKS,createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from '../src/world-v1/npcs.js';
 const epoch=1.79e9,input=(seq=1,values={})=>({seq,forward:0,strafe:0,lift:0,yaw:0,pitch:0,sprint:false,...values});
 test('input accepts only bounded finite controls and safe monotonic sequence values',()=>{
@@ -17,7 +17,7 @@ test('epoch clock preserves action phases, moving aim and horizontal movement du
 });
 test('jump has anticipation, a sampled arc, landing and recovery without locking sideways control',()=>{
   let p=startWorldAction(createWorldPlayer('j','J',epoch),{kind:'jump'},epoch).player;
-  p=advanceWorldPlayer(p,input(1,{strafe:1}),.05,epoch+.1);assert.equal(p.position.y,4);p=advanceWorldPlayer(p,input(2,{strafe:1}),.05,epoch+.32);assert.ok(p.position.y>4.8);assert.ok(p.position.x>.4);
+  p=advanceWorldPlayer(p,input(1,{strafe:1}),.05,epoch+.1);assert.equal(p.position.y,4);p=advanceWorldPlayer(p,input(2,{strafe:1}),.05,epoch+.32);assert.ok(p.position.y>4.8);assert.ok(Math.abs(p.position.x-WORLD_LIMITS.walkSpeed*.1)<1e-8);
   for(let i=1;i<=25;i++)p=advanceWorldPlayer(p,input(2+i),.05,epoch+.32+i*.05);assert.equal(p.position.y,4);assert.equal(p.action,null);assert.equal(p.grounded,true);
 });
 test('region AABBs stop swept movement and a real authored deck supports feet',()=>{
@@ -35,7 +35,7 @@ test('giant checks actual 3x avatar height and flight is blocked inside dry ocea
   const city=createWorldPlayer('o','O',epoch,{x:350,y:-38,z:-90});assert.ok(startWorldAction(city,{kind:'broom'},epoch).error);
 });
 test('continuous flight uses lift and water supports actual diving',()=>{
-  let p=createWorldPlayer('f','F',epoch,{x:100,y:110,z:-820});p.mode='fly';for(let i=1;i<=10;i++)p=advanceWorldPlayer(p,input(i,{forward:1,lift:1}),.05,epoch+i*.05);assert.ok(p.position.z<-826);assert.ok(p.position.y>113);
+  let p=createWorldPlayer('f','F',epoch,{x:100,y:110,z:-820});p.mode='fly';for(let i=1;i<=10;i++)p=advanceWorldPlayer(p,input(i,{forward:1,lift:1}),.05,epoch+i*.05);assert.ok(Math.abs(p.position.z-(-820-WORLD_LIMITS.flySpeed*.5))<1e-8);assert.ok(Math.abs(p.position.y-(110+WORLD_LIMITS.flyLiftSpeed*.5))<1e-8);
   p=createWorldPlayer('w','W',epoch,{x:50,y:-2,z:-345});p.mode='dive';p=advanceWorldPlayer(p,input(1,{lift:-1}),.05,epoch+.05);assert.equal(p.mode,'dive');assert.ok(p.position.y<-2);
 });
 test('ride samples interpolate the real foot/eye and shortest quaternion with native looping',()=>{

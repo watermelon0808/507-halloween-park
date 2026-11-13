@@ -7016,7 +7016,7 @@
       "hygieneAndProtection": "output/entrance-v2-final-hygiene-summary.json"
     }
   ],
-  "updatedOn": "2026-11-12",
+  "updatedOn": "2026-11-14",
   "runtimeIntegration": {
     "version": "0.17.0",
     "integrationAuthorizedByUser": true,
@@ -7315,11 +7315,66 @@
       "maximumPhysicsStepSeconds": 0.05,
       "inputReceiptHistoryBound": 96
     },
+    "controlsBuildB": {
+      "build": "20261114B",
+      "dateLocal": "2026-11-14",
+      "stage": "integrated-under-review",
+      "scopeDocument": "docs/1.0合照模型与设施操作修正.md",
+      "normalAndHeldShiftSpeedsMetresPerSecond": {
+        "walkAndGiant": [3.8, 8],
+        "flightHorizontal": [10.4, 20],
+        "flightVertical": [6.4, 12],
+        "swimAndDiveHorizontal": [2.6, 5.6],
+        "diveVertical": [1.9, 4]
+      },
+      "shiftHeldOnly": true,
+      "mapAndBlurClearControls": true,
+      "bodyAndBroomFaceHorizontalVelocity": true,
+      "hoverCameraIndependent": true,
+      "aimAndInputProtocolChanged": false,
+      "actualElapsedIntegrationRetained": true,
+      "jumpPhysicsChanged": false,
+      "jumpStandingRepeatedWalkingGiantVerified": true,
+      "inputBrowserReport": "output/world-v1-input-flight-browser-verification.json",
+      "realClockSpeedReport": "output/world-v1-locomotion-tuning-verification.json",
+      "jumpBeforeReport": "output/world-v1-jump-before-verification.json",
+      "jumpAfterReport": "output/world-v1-jump-after-verification.json",
+      "publication": {
+        "publisher": "tools/publish-world-v1-preview.mjs",
+        "launcher": "Start-World-1.0.ps1",
+        "relativeRoot": ".runtime/world-v1-published/20261114B",
+        "entry": "world-v1-server.mjs",
+        "files": 263,
+        "bytes": 1017987863,
+        "sourceAndTargetHashesChecked": true,
+        "snapshotRehashedAfterRestart": true,
+        "report": "output/world-v1-controls-publication-verification.json"
+      },
+      "notes": "Comfort tuning changes normal movement constants while keeping the actual elapsed-time fix. Real standing/repeated/walking/giant jumps passed before and after tuning; no speculative jump physics repair. Existing 5a timing and failed-attempt evidence retained. One-computer browser and protocol checks do not accept twenty devices or regional art.",
+      "formalRelease": false,
+      "userArtApproved": false
+    },
     "currentCodeChecks": {
-      "fullSuitePassed": 484,
-      "finalRideBrowserPassed": 13,
-      "mainBrowserPassed": 7,
+      "build": "20261114B",
+      "fullSuitePassed": 487,
+      "fullSuiteReport": "output/world-v1-controls-unit-verification.json",
+      "fullSuiteLog": "output/world-v1-controls-buildB-full-tests.txt",
+      "inputFlightBrowserPassed": 34,
+      "realClockSpeedWindowsPassed": 15,
+      "mainBrowserPassed": 8,
+      "mainBrowserReport": "output/world-v1-controls-main-verification.json",
       "publicDeploymentPassed": 22,
+      "publicDeploymentReport": "output/world-v1-controls-public-verification.json",
+      "historicalCheckpoint5a": {
+        "fullSuitePassed": 484,
+        "finalRideBrowserPassed": 13,
+        "mainBrowserPassed": 7,
+        "publicDeploymentPassed": 22,
+        "nominalFlightBeforeComfortTuning": [13, 20],
+        "clockReport": "output/world-v1-authoritative-clock-fix-verification.json",
+        "mainBrowserReport": "output/world-v1-performance-main-verification.json",
+        "publicDeploymentReport": "output/world-v1-performance-public-verification.json"
+      },
       "formalRelease": false
     }
   }

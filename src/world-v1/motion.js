@@ -67,11 +67,15 @@ export function createWorldPrediction(){
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){
  if(player.ride)return player.yaw;
- if(player.action?.element||player.action?.kind?.startsWith('broom-')||player.mode==='fly'||player.fishing)return lookYaw;
+ if(player.action?.element||player.action?.kind?.startsWith('broom-')||player.fishing)return lookYaw;
  const v=player.velocity||{};if(Math.hypot(v.x||0,v.z||0)>.12)return Math.atan2(-v.x,-v.z);
  if(input&&!player.blocked&&Math.hypot(input.forward,input.strafe)>.01){const x=-Math.sin(lookYaw)*input.forward+Math.cos(lookYaw)*input.strafe,z=-Math.cos(lookYaw)*input.forward-Math.sin(lookYaw)*input.strafe;return Math.atan2(-x,-z);}
  return previousYaw;
 }
+
+// Bank into the body's actual smooth turn, then level out on a straight leg.
+// A held strafe key alone is not a turn after the broom has faced that way.
+export function flightTurnBank(turnRadians,dt){return dt>0?Math.max(-1,Math.min(1,turnRadians/dt/3)):0;}
 
 export function cameraArmLength(current,desired,dt,reset=false){
  if(reset||!Number.isFinite(current))return desired;

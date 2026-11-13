@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { createWorldScene } from './scene.js';
 import { createWorldEffects } from './effects.js';
 import { getWorldEnvironment } from './environment.js';
-import { createWorldClock, createWorldPrediction, locomotionFacing, cameraArmLength } from './motion.js';
+import { createWorldClock, createWorldPrediction, locomotionFacing, flightTurnBank, cameraArmLength } from './motion.js';
 import { createClientProfiler } from './client-performance.js';
 import { createActorPoseVisibility, hasFishingPose, writeText, placeLabel } from './actor-work.js';
 import { getInviteDetails } from './invite.js';
@@ -206,13 +206,13 @@ function updateActors(dt,time){
  posedPlayers=0;
  for(const [id,a]of actors){const p=id===self?.id?predicted:a.target;if(!p)continue;const local=id===self?.id;
   const seat=getSeat(p,time),shown=seat?.position||(local?prediction.presentation():p.position),desired=actorDesired.set(shown.x,shown.y,shown.z),displacement=a.display.distanceTo(desired);a.display.lerp(desired,seat||local?1:1-Math.exp(-dt*14));a.avatar.group.position.copy(a.display);
-  if(seat){a.yaw=seat.yaw;a.avatar.group.quaternion.fromArray(seat.rotation);}else{const targetYaw=locomotionFacing(p,local?yaw:p.yaw||0,a.yaw,local?frameInput:null);let diff=THREE.MathUtils.euclideanModulo(targetYaw-a.yaw+Math.PI,Math.PI*2)-Math.PI;a.yaw+=diff*(1-Math.exp(-dt*14));a.avatar.group.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,a.yaw);}
+  let flightBank=0;if(seat){a.yaw=seat.yaw;a.avatar.group.quaternion.fromArray(seat.rotation);}else{const targetYaw=locomotionFacing(p,local?yaw:p.yaw||0,a.yaw,local?frameInput:null);const diff=THREE.MathUtils.euclideanModulo(targetYaw-a.yaw+Math.PI,Math.PI*2)-Math.PI,turn=diff*(1-Math.exp(-dt*14));a.yaw+=turn;if(p.mode==='fly')flightBank=flightTurnBank(turn,dt);a.avatar.group.quaternion.setFromAxisAngle(THREE.Object3D.DEFAULT_UP,a.yaw);}
   const giant=p.giantUntil>time?3:1;const s=THREE.MathUtils.lerp(a.avatar.group.scale.x,giant,1-Math.exp(-dt*4));a.avatar.group.scale.setScalar(s);a.avatar.group.visible=!local||!firstPerson;
   const moving=Math.hypot(p.velocity?.x||0,p.velocity?.z||0)>.1||p.ride&&['boarding','exiting'].includes(p.ride.phase)&&displacement>.0005||local&&(keys.has('KeyW')||keys.has('KeyA')||keys.has('KeyS')||keys.has('KeyD'));
   const fishing=fishingPose(p,time);if(fishing.active)a.avatar.group.rotation.y=fishing.facing;
   const posed=playerPose(p,time);if(posed?.kind?.startsWith('element-'))posed.aimPitch=local?pitch:p.pitch;
   const running=moving&&(local?!!frameInput?.sprint:Math.hypot(p.velocity?.x||0,p.velocity?.z||0)>(api.limits.walkSpeed+.5));
-  a.avatar.update(dt,{time,moving,running,seated:isSeated(p,time),broom:p.mode==='fly',flightMoving:moving,flightBank:local?(Number(keys.has('KeyA'))-Number(keys.has('KeyD'))):0,action:posed,mode:p.mode,handTargets:fishing.active?fishing.handTargets:null,handGrip:fishing.active?1:null,gripAxis:fishing.active?fishing.direction:null});
+  a.avatar.update(dt,{time,moving,running,seated:isSeated(p,time),broom:p.mode==='fly',flightMoving:moving,flightBank,action:posed,mode:p.mode,handTargets:fishing.active?fishing.handTargets:null,handGrip:fishing.active?1:null,gripAxis:fishing.active?fishing.direction:null});
   posedPlayers++;
  }
 }

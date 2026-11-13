@@ -1,0 +1,1 @@
+async page=>page.evaluate(()=>({hasFocus:document.hasFocus(),visibilityState:document.visibilityState,userAgent:navigator.userAgent,build:document.querySelector('#hud small').textContent}))

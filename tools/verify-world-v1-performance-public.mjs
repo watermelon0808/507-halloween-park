@@ -4,10 +4,12 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import WebSocket from 'ws';
 import { publicInviteOrigin } from '../src/world-v1/invite.js';
-import { getWorldSurface, resolveWorldStep } from '../src/world-v1/game-rules.js';
+import { getWorldSurface, resolveWorldStep, WORLD_LIMITS } from '../src/world-v1/game-rules.js';
 import { getWorldEnvironment } from '../src/world-v1/environment.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const controlsBuild = process.argv.includes('--controls');
+if (!controlsBuild && WORLD_LIMITS.flySpeed !== 13) throw new Error('Historical 5a97 speed contract differs; use --controls for the current build.');
 const read = relative => fs.readFileSync(path.join(root, relative));
 const json = relative => JSON.parse(read(relative).toString('utf8').replace(/^\uFEFF/, ''));
 const digest = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
@@ -83,7 +85,8 @@ try {
 
   publicCatalog = JSON.parse(responses.get('/api/world').bytes);
   const limits = publicCatalog.limits;
-  check('published-shift-flight-dive-limits', limits.flySpeed === 13 && limits.flySprintSpeed === 20 && limits.flyLiftSpeed === 8 && limits.flySprintLiftSpeed === 12 && limits.swimSpeed === 3.2 && limits.swimSprintSpeed === 5.6 && limits.swimLiftSpeed === 2.4 && limits.swimSprintLiftSpeed === 4, { limits });
+  const speedKeys=['walkSpeed','sprintSpeed','flySpeed','flySprintSpeed','flyLiftSpeed','flySprintLiftSpeed','swimSpeed','swimSprintSpeed','swimLiftSpeed','swimSprintLiftSpeed'];
+  check('published-shift-flight-dive-limits', speedKeys.every(key=>limits[key]===WORLD_LIMITS[key]), { limits });
   const assets = publicCatalog.world?.assets;
   check('published-22-asset-manifest-matches-local', Array.isArray(assets) && assets.length === 22 && JSON.stringify(assets) === JSON.stringify(manifest.assets), { assetCount: assets?.length, manifestSHA256: digest(Buffer.from(JSON.stringify(assets))), interpretation: 'Remote API manifest declaration, not downloaded GLB byte verification.' });
   const photo = publicCatalog.world.photoProps;
@@ -150,6 +153,6 @@ const report = { checkedAt: new Date().toISOString(), passed: !failure && checks
     'The complete API seat/collision/manifest metadata and the small HTML/access/QR bodies were actually downloaded.',
     'Two WSS clients ran on one computer through the public tunnel. This is not testing separate physical networks, external classmates, twenty devices, gameplay FPS, or classroom capacity.',
     'Temporary public access depends on the current computer, server, and tunnel remaining online.'] };
-fs.writeFileSync(path.join(root, 'output/world-v1-performance-public-verification.json'), JSON.stringify(report, null, 2) + '\n');
+fs.writeFileSync(path.join(root, controlsBuild?'output/world-v1-controls-public-verification.json':'output/world-v1-performance-public-verification.json'), JSON.stringify(report, null, 2) + '\n');
 console.log(JSON.stringify({ passed: report.passed, checks: checks.length, origin, failure, clientsClosed: clients.every(c => c.ws.readyState === WebSocket.CLOSED) }));
 if (!report.passed) process.exitCode = 1;

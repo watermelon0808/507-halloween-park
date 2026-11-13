@@ -1,0 +1,281 @@
+{
+  "checkedAt": "2026-11-13T17:09:09.806Z",
+  "passed": true,
+  "origin": "https://navy-experimental-fuji-drinking.trycloudflare.com",
+  "game": "https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=CLASS507",
+  "qaRoom": "PUBLIC_PERF_mwf8e4vo",
+  "scope": "Read-only public HTTPS/API/HEAD and two real WSS clients from this computer. Dedicated QA room only; no GPU, server restart, classroom-room changes, or host actions.",
+  "localAccessSHA256": "44fbfee8989e0ccd3435476aa0da525c8f0b0d3c19505e5482b56dbc0008b153",
+  "localManifestSHA256": "95fadc134bf69c31bdf6ae06982e5c55615f710b198d66164b58e03b14bb32d5",
+  "checks": [
+    {
+      "id": "public-http",
+      "url": "/public/world-v1.html",
+      "status": 200,
+      "responseBodyBytes": 5128,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/api/world",
+      "status": 200,
+      "responseBodyBytes": 21924834,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/world-v1/preview/access.json",
+      "status": 200,
+      "responseBodyBytes": 154,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/world-v1/preview/join.png",
+      "status": 200,
+      "responseBodyBytes": 5642,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/user-photo/source-figure.glb",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/user-photo/source-sofa.glb",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "public-http",
+      "url": "/assets/production/world-v1/common/coaster-motion-r2/editable.blend",
+      "status": 404,
+      "responseBodyBytes": 9,
+      "passed": true
+    },
+    {
+      "id": "html-invite-and-safe-ride-exit-controls",
+      "passed": true,
+      "ids": [
+        "invite-button",
+        "ride-exit"
+      ]
+    },
+    {
+      "id": "published-access-matches-current-origin",
+      "passed": true
+    },
+    {
+      "id": "published-qr-png-matches-local",
+      "passed": true,
+      "sha256": "650704927366f4d1dc126590318992d03803d8ba49c9913d48fd691322f70d6e",
+      "bytes": 5642
+    },
+    {
+      "id": "published-shift-flight-dive-limits",
+      "passed": true,
+      "limits": {
+        "roomCapacity": 20,
+        "tickRate": 20,
+        "radius": 0.35,
+        "bodyHeight": 1.8,
+        "walkSpeed": 3.8,
+        "sprintSpeed": 8,
+        "flySpeed": 10.4,
+        "flySprintSpeed": 20,
+        "flyLiftSpeed": 6.4,
+        "flySprintLiftSpeed": 12,
+        "swimSpeed": 2.6,
+        "swimSprintSpeed": 5.6,
+        "swimLiftSpeed": 1.9,
+        "swimSprintLiftSpeed": 4,
+        "inputTimeout": 0.35
+      }
+    },
+    {
+      "id": "published-22-asset-manifest-matches-local",
+      "passed": true,
+      "assetCount": 22,
+      "manifestSHA256": "f1b6b843277c78b165dfe3be68452a36d8cf7bcd06d9e493bfbf85370493c245",
+      "interpretation": "Remote API manifest declaration, not downloaded GLB byte verification."
+    },
+    {
+      "id": "published-original-photo-models-and-arrival",
+      "passed": true,
+      "ids": [
+        "user-photo-sofa",
+        "user-photo-figure"
+      ],
+      "arrival": [
+        -25,
+        4,
+        -212
+      ],
+      "sourceHashes": {
+        "figure": "f402111dafe02ce557439d4e2f8e0f25ee95410ea6763240a4eabff919d9b15b",
+        "sofa": "4872bf20e421f4f03bc663ddaa8f2236dd8c0434bcd767983d218ba61993e3c8"
+      }
+    },
+    {
+      "id": "published-photo-arrival-has-clear-day-night-support",
+      "passed": true,
+      "phases": [
+        {
+          "phase": "day",
+          "floorY": 4,
+          "blocked": false,
+          "passed": true
+        },
+        {
+          "phase": "night",
+          "floorY": 4,
+          "blocked": false,
+          "passed": true
+        }
+      ],
+      "scope": "Shared collision solver against the actual downloaded API collision metadata."
+    },
+    {
+      "id": "published-coaster-1081-sample-seats-and-repaired-hash",
+      "passed": true,
+      "durationSeconds": 90,
+      "seats": 8,
+      "samplesPerSeat": [
+        1081,
+        1081,
+        1081,
+        1081,
+        1081,
+        1081,
+        1081,
+        1081
+      ],
+      "seatTableSHA256": "1261469f89cdaff9dbbced646ef1ecd84078f7a7809e5dcf9545ac23be6adf8a",
+      "declaredRuntimeSHA256": "fd416684b4a4ecd74628c0676659a8d86bafc13d86236382f6167dc1dcabb237"
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "user-photo-figure",
+      "url": "/assets/world-v1/user-photo-figure.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 36071724,
+      "localSHA256": "f402111dafe02ce557439d4e2f8e0f25ee95410ea6763240a4eabff919d9b15b",
+      "localBytes": 63839232,
+      "localGzipBytes": 36071724,
+      "localGzipSHA256": "68880bded77966d6caee46fc052d8b2c25d2670aee0e289ed0a7b3c30dd66684",
+      "declaredRuntimeSHA256": "f402111dafe02ce557439d4e2f8e0f25ee95410ea6763240a4eabff919d9b15b",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "user-photo-sofa",
+      "url": "/assets/world-v1/user-photo-sofa.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 35922450,
+      "localSHA256": "4872bf20e421f4f03bc663ddaa8f2236dd8c0434bcd767983d218ba61993e3c8",
+      "localBytes": 64119840,
+      "localGzipBytes": 35922450,
+      "localGzipSHA256": "5fe15150e06c5578e5eca608d621c1eee3341d318a2f5a20559be618c04ead8b",
+      "declaredRuntimeSHA256": "4872bf20e421f4f03bc663ddaa8f2236dd8c0434bcd767983d218ba61993e3c8",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false
+    },
+    {
+      "id": "public-new-model-gzip-head",
+      "assetId": "ride-coaster",
+      "url": "/assets/world-v1/rides/coaster.glb",
+      "status": 200,
+      "encoding": "gzip",
+      "publicContentLength": 6336211,
+      "localSHA256": "fd416684b4a4ecd74628c0676659a8d86bafc13d86236382f6167dc1dcabb237",
+      "localBytes": 7950796,
+      "localGzipBytes": 6336211,
+      "localGzipSHA256": "5881e2d6783bded986879efe4b49ea01223331df936c195429093808c0c1fece",
+      "declaredRuntimeSHA256": "fd416684b4a4ecd74628c0676659a8d86bafc13d86236382f6167dc1dcabb237",
+      "passed": true,
+      "remoteBodyDownloaded": false,
+      "remoteGlbBytesHashVerified": false
+    },
+    {
+      "id": "two-real-public-wss-clients-share-isolated-qa-room",
+      "passed": true,
+      "room": "PUBLIC_PERF_mwf8e4vo",
+      "playerIds": [
+        "6a683919-0f17-4e84-b846-7515d246ae90",
+        "cbacb07b-63ef-4f9c-95c4-2919840d0423"
+      ]
+    },
+    {
+      "id": "public-wss-peer-sees-authoritative-movement",
+      "passed": true,
+      "senderId": "6a683919-0f17-4e84-b846-7515d246ae90",
+      "receiverId": "cbacb07b-63ef-4f9c-95c4-2919840d0423",
+      "axis": "z",
+      "initial": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80
+      },
+      "observed": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80.06459984779357
+      },
+      "lastSeq": 1
+    },
+    {
+      "id": "public-wss-peer-sees-authoritative-movement",
+      "passed": true,
+      "senderId": "cbacb07b-63ef-4f9c-95c4-2919840d0423",
+      "receiverId": "6a683919-0f17-4e84-b846-7515d246ae90",
+      "axis": "x",
+      "initial": {
+        "x": 0,
+        "y": 4.059999942779541,
+        "z": -80
+      },
+      "observed": {
+        "x": 0.14439949989318848,
+        "y": 4.059999942779541,
+        "z": -80
+      },
+      "lastSeq": 1
+    },
+    {
+      "id": "public-wss-clients-close-cleanly",
+      "passed": true,
+      "bRemovedFromRemainingClientState": true,
+      "closes": [
+        {
+          "graceful": true,
+          "code": 1000,
+          "reason": "Public QA complete"
+        },
+        {
+          "graceful": true,
+          "code": 1000,
+          "reason": "Public QA complete"
+        }
+      ],
+      "errors": [
+        [],
+        []
+      ]
+    }
+  ],
+  "limits": [
+    "Remote large GLBs were checked with HEAD only: declared hash plus compressed response headers match local files, but remote GLB bodies were not downloaded or hashed.",
+    "The complete API seat/collision/manifest metadata and the small HTML/access/QR bodies were actually downloaded.",
+    "Two WSS clients ran on one computer through the public tunnel. This is not testing separate physical networks, external classmates, twenty devices, gameplay FPS, or classroom capacity.",
+    "Temporary public access depends on the current computer, server, and tunnel remaining online."
+  ]
+}

@@ -1,0 +1,982 @@
+{
+  "checkedAt": "2026-11-13T17:01:16.027Z",
+  "scope": "One real8793 browser with native keys, a real blank-tab blur, normal map travel and host UI; no forced player position/mode/clock. Functional verification, not FPS/device-capacity benchmarking.",
+  "limits": {
+    "roomCapacity": 20,
+    "tickRate": 20,
+    "radius": 0.35,
+    "bodyHeight": 1.8,
+    "walkSpeed": 3.8,
+    "sprintSpeed": 8,
+    "flySpeed": 10.4,
+    "flySprintSpeed": 20,
+    "flyLiftSpeed": 6.4,
+    "flySprintLiftSpeed": 12,
+    "swimSpeed": 2.6,
+    "swimSprintSpeed": 5.6,
+    "swimLiftSpeed": 1.9,
+    "swimSprintLiftSpeed": 4,
+    "inputTimeout": 0.35
+  },
+  "checks": [
+    {
+      "id": "standing-Space-launches-and-lands",
+      "passed": true,
+      "evidence": {
+        "height": 1.122004530122922,
+        "distance": 0,
+        "frames": 2,
+        "after": {
+          "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+          "name": "游园同学",
+          "position": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": -80
+          },
+          "yaw": 0,
+          "pitch": -0.12,
+          "mode": "walk",
+          "action": null,
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "giantUntil": 0,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794589233.995
+          },
+          "grounded": true,
+          "lastSeq": 2,
+          "updatedAt": 1794589234.468,
+          "blocked": null
+        }
+      }
+    },
+    {
+      "id": "release-and-press-Space-jumps-again",
+      "passed": false,
+      "evidence": {
+        "height": 0,
+        "distance": 0,
+        "frames": 2,
+        "after": {
+          "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+          "name": "游园同学",
+          "position": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": -80
+          },
+          "yaw": 0,
+          "pitch": -0.12,
+          "mode": "walk",
+          "action": null,
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "giantUntil": 0,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794589235.5579998
+          },
+          "grounded": true,
+          "lastSeq": 5,
+          "updatedAt": 1794589236.47175,
+          "blocked": null
+        }
+      }
+    },
+    {
+      "id": "walking-jump-keeps-horizontal-motion",
+      "passed": false,
+      "evidence": {
+        "height": 0,
+        "distance": 1.4098001956939896,
+        "frames": 2,
+        "after": {
+          "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+          "name": "游园同学",
+          "position": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": -81.40980019569399
+          },
+          "yaw": 0,
+          "pitch": -0.12,
+          "mode": "walk",
+          "action": null,
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": -3.8000000000001353
+          },
+          "giantUntil": 0,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794589237.559
+          },
+          "grounded": true,
+          "lastSeq": 7,
+          "updatedAt": 1794589238.502,
+          "blocked": null
+        }
+      }
+    },
+    {
+      "id": "walk-normal-without-Shift",
+      "passed": true,
+      "evidence": {
+        "mean": 3.800000000000058,
+        "expected": 3.8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 8,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "left-Shift-only-while-held",
+      "passed": true,
+      "evidence": {
+        "mean": 8,
+        "expected": 8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 9,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": true
+        }
+      }
+    },
+    {
+      "id": "left-Shift-release-restores-walk",
+      "passed": true,
+      "evidence": {
+        "mean": 3.8000000000003276,
+        "expected": 3.8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 10,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "right-Shift-only-while-held",
+      "passed": true,
+      "evidence": {
+        "mean": 8,
+        "expected": 8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 11,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": true
+        }
+      }
+    },
+    {
+      "id": "right-Shift-release-restores-walk",
+      "passed": true,
+      "evidence": {
+        "mean": 3.7999999999998315,
+        "expected": 3.8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 12,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "map-clears-movement-and-sprint",
+      "passed": true,
+      "evidence": {
+        "state": {
+          "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+          "name": "游园同学",
+          "position": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": -91.83199706077582
+          },
+          "yaw": 0,
+          "pitch": -0.12,
+          "mode": "walk",
+          "action": null,
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "giantUntil": 0,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794589237.559
+          },
+          "grounded": true,
+          "lastSeq": 13,
+          "updatedAt": 1794589243.958,
+          "blocked": null
+        },
+        "lastPacket": {
+          "type": "input",
+          "seq": 13,
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "closing-map-does-not-resume-held-old-keys",
+      "passed": true,
+      "evidence": {
+        "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+        "name": "游园同学",
+        "position": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": -91.83199706077582
+        },
+        "yaw": 0,
+        "pitch": -0.12,
+        "mode": "walk",
+        "action": null,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "giantUntil": 0,
+        "ride": null,
+        "quest": {
+          "completed": [],
+          "active": null,
+          "fish": 0
+        },
+        "cooldowns": {
+          "jump": 1794589237.559
+        },
+        "grounded": true,
+        "lastSeq": 15,
+        "updatedAt": 1794589245.688,
+        "blocked": null
+      }
+    },
+    {
+      "id": "real-tab-blur-clears-Shift-and-movement",
+      "passed": true,
+      "evidence": {
+        "blurred": true,
+        "state": {
+          "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+          "name": "游园同学",
+          "position": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": -91.83199706077582
+          },
+          "yaw": 0,
+          "pitch": -0.12,
+          "mode": "walk",
+          "action": null,
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "giantUntil": 0,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794589237.559
+          },
+          "grounded": true,
+          "lastSeq": 33,
+          "updatedAt": 1794589246.306,
+          "blocked": null
+        },
+        "lastPacket": {
+          "type": "input",
+          "seq": 33,
+          "forward": 0,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "fresh-W-after-blur-is-not-sprinting",
+      "passed": true,
+      "evidence": {
+        "mean": 3.7999999999997898,
+        "expected": 3.8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 62,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "broom-summon-mount-lift-completes",
+      "passed": true,
+      "evidence": {
+        "self": {
+          "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+          "name": "游园同学",
+          "position": {
+            "x": 0,
+            "y": 5.659999942779541,
+            "z": -80
+          },
+          "yaw": 0,
+          "pitch": -0.12,
+          "mode": "fly",
+          "action": null,
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "giantUntil": 0,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794589237.559
+          },
+          "grounded": true,
+          "lastSeq": 521,
+          "updatedAt": 1794589255.19405,
+          "blocked": null,
+          "fishing": null,
+          "arena": null,
+          "travelEpoch": 1
+        },
+        "bodyYaw": 0,
+        "controls": {
+          "yaw": 0,
+          "pitch": -0.12,
+          "firstPerson": false,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": false
+        },
+        "bank": 0,
+        "broomVisible": true,
+        "broomOwned": true,
+        "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114B"
+      }
+    },
+    {
+      "id": "flying-Space-is-ascent-not-a-ground-jump",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "self": {
+            "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+            "name": "游园同学",
+            "position": {
+              "x": 0,
+              "y": 5.659999942779541,
+              "z": -80
+            },
+            "yaw": 0,
+            "pitch": -0.12,
+            "mode": "fly",
+            "action": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "giantUntil": 0,
+            "ride": null,
+            "quest": {
+              "completed": [],
+              "active": null,
+              "fish": 0
+            },
+            "cooldowns": {
+              "jump": 1794589237.559
+            },
+            "grounded": true,
+            "lastSeq": 522,
+            "updatedAt": 1794589255.2123501,
+            "blocked": null,
+            "fishing": null,
+            "arena": null,
+            "travelEpoch": 1
+          },
+          "bodyYaw": 0,
+          "controls": {
+            "yaw": 0,
+            "pitch": -0.12,
+            "firstPerson": false,
+            "pointerLocked": false,
+            "dragging": false,
+            "pointerLockFailed": false
+          },
+          "bank": 0,
+          "broomVisible": true,
+          "broomOwned": true,
+          "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114B"
+        },
+        "after": {
+          "self": {
+            "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+            "name": "游园同学",
+            "position": {
+              "x": 0,
+              "y": 8.853600406646727,
+              "z": -80
+            },
+            "yaw": 0,
+            "pitch": -0.12,
+            "mode": "fly",
+            "action": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "giantUntil": 0,
+            "ride": null,
+            "quest": {
+              "completed": [],
+              "active": null,
+              "fish": 0
+            },
+            "cooldowns": {
+              "jump": 1794589237.559
+            },
+            "grounded": true,
+            "lastSeq": 552,
+            "updatedAt": 1794589255.76655,
+            "blocked": null,
+            "fishing": null,
+            "arena": null,
+            "travelEpoch": 1
+          },
+          "bodyYaw": 0,
+          "controls": {
+            "yaw": 0,
+            "pitch": -0.12,
+            "firstPerson": false,
+            "pointerLocked": false,
+            "dragging": false,
+            "pointerLockFailed": false
+          },
+          "bank": 0,
+          "broomVisible": true,
+          "broomOwned": true,
+          "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114B"
+        }
+      }
+    },
+    {
+      "id": "flying-Ctrl-descends",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "x": 0,
+          "y": 8.853600406646727,
+          "z": -80
+        },
+        "after": {
+          "x": 0,
+          "y": 7.080802249908445,
+          "z": -80
+        }
+      }
+    },
+    {
+      "id": "flying-body-faces-w",
+      "passed": true,
+      "evidence": {
+        "bodyYaw": 0,
+        "lookYaw": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": -10.4
+        },
+        "bankDuringTurn": 0,
+        "bankOnStraight": 0
+      }
+    },
+    {
+      "id": "flying-straight-w-levels-bank",
+      "passed": true,
+      "evidence": {
+        "bankDuringTurn": 0,
+        "bankOnStraight": 0
+      }
+    },
+    {
+      "id": "flying-body-faces-s",
+      "passed": true,
+      "evidence": {
+        "bodyYaw": -3.1415672411084747,
+        "lookYaw": 0,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 10.400000000000166
+        },
+        "bankDuringTurn": -0.11907713829529584,
+        "bankOnStraight": -0.0003184186011638384
+      }
+    },
+    {
+      "id": "flying-straight-s-levels-bank",
+      "passed": true,
+      "evidence": {
+        "bankDuringTurn": -0.11907713829529584,
+        "bankOnStraight": -0.0003184186011638384
+      }
+    },
+    {
+      "id": "flying-body-faces-a",
+      "passed": true,
+      "evidence": {
+        "bodyYaw": -4.712373843929753,
+        "lookYaw": 0,
+        "velocity": {
+          "x": -10.39999999999997,
+          "y": 0,
+          "z": 0
+        },
+        "bankDuringTurn": -0.11681412335991735,
+        "bankOnStraight": -0.00020572620708667936
+      }
+    },
+    {
+      "id": "flying-straight-a-levels-bank",
+      "passed": true,
+      "evidence": {
+        "bankDuringTurn": -0.11681412335991735,
+        "bankOnStraight": -0.00020572620708667936
+      }
+    },
+    {
+      "id": "flying-body-faces-d",
+      "passed": true,
+      "evidence": {
+        "bodyYaw": -1.5708217391791657,
+        "lookYaw": 0,
+        "velocity": {
+          "x": 10.400000000000015,
+          "y": 0,
+          "z": 0
+        },
+        "bankDuringTurn": 0.12102321863327817,
+        "bankOnStraight": 0.00031855579183247447
+      }
+    },
+    {
+      "id": "flying-straight-d-levels-bank",
+      "passed": true,
+      "evidence": {
+        "bankDuringTurn": 0.12102321863327817,
+        "bankOnStraight": 0.00031855579183247447
+      }
+    },
+    {
+      "id": "flying-normal-without-Shift",
+      "passed": true,
+      "evidence": {
+        "mean": 10.39999999999988,
+        "expected": 10.4,
+        "lastPacket": {
+          "type": "input",
+          "seq": 832,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "flying-left-Shift-held",
+      "passed": true,
+      "evidence": {
+        "mean": 20,
+        "expected": 20,
+        "lastPacket": {
+          "type": "input",
+          "seq": 869,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": true
+        }
+      }
+    },
+    {
+      "id": "flying-release-restores-normal",
+      "passed": true,
+      "evidence": {
+        "mean": 10.400000000000594,
+        "expected": 10.4,
+        "lastPacket": {
+          "type": "input",
+          "seq": 898,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": 0,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "hover-camera-can-look-without-turning-body",
+      "passed": true,
+      "evidence": {
+        "before": {
+          "self": {
+            "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+            "name": "游园同学",
+            "position": {
+              "x": -0.04160194396972665,
+              "y": 9.013602542877198,
+              "z": -103.55655727386477
+            },
+            "yaw": 0,
+            "pitch": -0.12,
+            "mode": "fly",
+            "action": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "giantUntil": 0,
+            "ride": null,
+            "quest": {
+              "completed": [],
+              "active": null,
+              "fish": 0
+            },
+            "cooldowns": {
+              "jump": 1794589237.559
+            },
+            "grounded": true,
+            "lastSeq": 902,
+            "updatedAt": 1794589262.1675,
+            "blocked": null,
+            "fishing": null,
+            "arena": null,
+            "travelEpoch": 1
+          },
+          "bodyYaw": -2.3932077667017235E-11,
+          "controls": {
+            "yaw": 0,
+            "pitch": -0.12,
+            "firstPerson": false,
+            "pointerLocked": false,
+            "dragging": false,
+            "pointerLockFailed": false
+          },
+          "bank": 2.240162658749962E-09,
+          "broomVisible": true,
+          "broomOwned": true,
+          "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114B"
+        },
+        "after": {
+          "self": {
+            "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+            "name": "游园同学",
+            "position": {
+              "x": -0.04160194396972665,
+              "y": 9.013602542877198,
+              "z": -104.35839767456055
+            },
+            "yaw": -0.49349999999999994,
+            "pitch": -0.12,
+            "mode": "fly",
+            "action": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "giantUntil": 0,
+            "ride": null,
+            "quest": {
+              "completed": [],
+              "active": null,
+              "fish": 0
+            },
+            "cooldowns": {
+              "jump": 1794589237.559
+            },
+            "grounded": true,
+            "lastSeq": 924,
+            "updatedAt": 1794589262.5278,
+            "blocked": null,
+            "fishing": null,
+            "arena": null,
+            "travelEpoch": 1
+          },
+          "bodyYaw": -2.3932077667017235E-11,
+          "controls": {
+            "yaw": -0.49349999999999994,
+            "pitch": -0.12,
+            "firstPerson": false,
+            "pointerLocked": false,
+            "dragging": false,
+            "pointerLockFailed": false
+          },
+          "bank": 3.0407939975856176E-11,
+          "broomVisible": true,
+          "broomOwned": true,
+          "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114B"
+        }
+      }
+    },
+    {
+      "id": "broom-descent-contact-dismount-completes",
+      "passed": true,
+      "evidence": {
+        "self": {
+          "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+          "name": "游园同学",
+          "position": {
+            "x": -0.04160194396972665,
+            "y": 4.059999942779541,
+            "z": -104.35839767456055
+          },
+          "yaw": -0.49349999999999994,
+          "pitch": -0.12,
+          "mode": "walk",
+          "action": null,
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "giantUntil": 0,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794589237.559
+          },
+          "grounded": true,
+          "lastSeq": 1077,
+          "updatedAt": 1794589265.158,
+          "blocked": null,
+          "fishing": null,
+          "arena": null,
+          "travelEpoch": 1
+        },
+        "bodyYaw": -0.49349999999999883,
+        "controls": {
+          "yaw": -0.49349999999999994,
+          "pitch": -0.12,
+          "firstPerson": false,
+          "pointerLocked": false,
+          "dragging": false,
+          "pointerLockFailed": false
+        },
+        "bank": -4.9272960623683145E-17,
+        "broomVisible": false,
+        "broomOwned": true,
+        "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114B"
+      }
+    },
+    {
+      "id": "giant-Space-still-jumps-and-lands",
+      "passed": true,
+      "evidence": {
+        "height": 1.1248486236904682,
+        "distance": 0,
+        "frames": 75,
+        "after": {
+          "id": "508ed9fa-75ba-4110-af40-c09a5eeb4c8a",
+          "name": "游园同学",
+          "position": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": -80
+          },
+          "yaw": -0.4934999999999999,
+          "pitch": -0.12,
+          "mode": "walk",
+          "action": null,
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "giantUntil": 1794589287.269,
+          "ride": null,
+          "quest": {
+            "completed": [],
+            "active": null,
+            "fish": 0
+          },
+          "cooldowns": {
+            "jump": 1794589273.965,
+            "giant": 1794589316.319
+          },
+          "grounded": true,
+          "lastSeq": 1606,
+          "updatedAt": 1794589274.207,
+          "blocked": null,
+          "fishing": null,
+          "arena": null,
+          "travelEpoch": 2
+        }
+      }
+    },
+    {
+      "id": "giant-normal-still-uses-walk-speed",
+      "passed": true,
+      "evidence": {
+        "mean": 3.799999999999767,
+        "expected": 3.8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 1643,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": -0.49349999999999994,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "giant-held-Shift-runs",
+      "passed": true,
+      "evidence": {
+        "mean": 8.000000000000044,
+        "expected": 8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 1682,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": -0.49349999999999994,
+          "pitch": -0.12,
+          "sprint": true
+        }
+      }
+    },
+    {
+      "id": "giant-Shift-release-restores-normal",
+      "passed": true,
+      "evidence": {
+        "mean": 3.7999999999999026,
+        "expected": 3.8,
+        "lastPacket": {
+          "type": "input",
+          "seq": 1715,
+          "forward": 1,
+          "strafe": 0,
+          "lift": 0,
+          "yaw": -0.49349999999999994,
+          "pitch": -0.12,
+          "sprint": false
+        }
+      }
+    },
+    {
+      "id": "visible-build-identifies-this-input-update",
+      "passed": true,
+      "evidence": {
+        "build": "TWILIGHT PARK / 1.0制作试玩 · 20261114B"
+      }
+    },
+    {
+      "id": "no-uncaught-browser-errors",
+      "passed": true,
+      "evidence": []
+    }
+  ],
+  "errors": [],
+  "passed": false
+}
