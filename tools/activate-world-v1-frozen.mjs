@@ -1,0 +1,5 @@
+import fs from'node:fs/promises';import path from'node:path';import{createHash,randomUUID}from'node:crypto';
+const root=path.resolve(import.meta.dirname,'..'),build=process.argv[2];if(!/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(build||''))throw Error('Expected frozen build name');
+const relativeRoot='.runtime/world-v1-published/'+build,base=path.join(root,relativeRoot),file=path.join(base,'publication.json'),bytes=await fs.readFile(file),report=JSON.parse(bytes);
+if(!report.completed||report.build!==build||!report.allSourceAndTargetHashesMatch)throw Error('Frozen build was not verified');
+const pointer={schemaVersion:1,build,relativeRoot,entry:report.entry,reportSha256:createHash('sha256').update(bytes).digest('hex')},temporary=path.join(root,'.runtime/world-v1-current.'+randomUUID()+'.tmp');await fs.writeFile(temporary,JSON.stringify(pointer,null,2)+'\n',{flag:'wx'});await fs.rename(temporary,path.join(root,'.runtime/world-v1-current.json'));console.log(JSON.stringify({build,pointerSwitched:true,serverRestarted:false}));

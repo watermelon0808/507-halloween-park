@@ -14,6 +14,7 @@ import { createShadowGrid,updateFixedLightPool,calibratedEmission,calibrateOrdin
 import { createFrameReflectionUpdate,shouldSampleRidePose } from './render-work.js';
 import {rideDisplayPose} from './ride-display.js';
 import {visitorRegion} from './region-location.js';
+import {loadModelWithRetry} from './asset-retry.js';
 import { partitionStaticInstances } from './spatial-instances.js';
 import { mergeStaticFixtures } from './static-batches.js';
 import {PHOTO_PROP_IDS,validatePhotoProps,placePhotoProp,nearbyPhotoPropIds,syncPhotoPropVisibility} from './photo-props.js';
@@ -144,7 +145,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  async function load(id){
   if(pending.has(id))return pending.get(id);if(packs.has(id))return packs.get(id);
   const info=world.assets.find(a=>a.id===id);if(!info)throw new Error('未登记的场景：'+id);
-  const task=loader.loadAsync(info.url,e=>onProgress(id,e.loaded,info.bytes)).then(g=>prepare(g,id)).catch(e=>{onError(id,e);throw e;}).finally(()=>pending.delete(id));pending.set(id,task);return task;
+  const task=loadModelWithRetry(loader,info.url,e=>onProgress(id,e.loaded,info.bytes)).then(g=>prepare(g,id)).catch(e=>{onError(id,e);throw e;}).finally(()=>pending.delete(id));pending.set(id,task);return task;
  }
  function normalTexture(){
   // Water normals are engine waves, not a substitute for authored visible art.
