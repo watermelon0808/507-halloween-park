@@ -76,7 +76,10 @@ export function sampleParadeSpiritMotion(time,options={},out={}){return sample(t
 export function sampleAmbientSpiritMotion(time,options={},out={}){
  const t=options.reducedMotion?finite(options.freezeAt,0):finite(time,0),u=seedUnit(options.seed,options.index),v=seedUnit(options.seed,finite(options.index,0)+37);
  const p=out.parameters??={};p.period=clamp(finite(options.period,17+v*11),8,50);p.radius=clamp(finite(options.radius,12+u*8),0,28);p.height=clamp(finite(options.height,4+v*5),0,14);p.phase=u*TAU;
- const w=TAU/p.period,a=wrap((t%p.period)*w+p.phase),q=a+.42*Math.sin(a+v*TAU),dq=w*(1+.42*Math.cos(a+v*TAU)),ddq=-.42*w*w*Math.sin(a+v*TAU),r=p.radius,h=p.height*.5,c=u*3;
+ const w=TAU/p.period,a=wrap((t%p.period)*w+p.phase),phase=a/TAU,width=.045,centres=options.index%3===0?[.43]:[.30,.73],amplitude=7;
+ let integral=0,pulse=0,slope=0;
+ for(const centre of centres){const x=phase-centre;if(x>=width)integral+=width;else if(x>-width){integral+=(x+width)*.5+width/(2*Math.PI)*Math.sin(Math.PI*x/width);pulse+=(1+Math.cos(Math.PI*x/width))*.5;slope-=Math.PI/(2*width)*Math.sin(Math.PI*x/width);}}
+ const base=1-amplitude*width*centres.length,q=TAU*(base*phase+amplitude*integral),dq=w*(base+amplitude*pulse),ddq=w*w/TAU*amplitude*slope,r=p.radius,h=p.height*.5,c=u*3;
  const point=vector(out,'offset'),velocity=vector(out,'velocity'),acc=vector(out,'acceleration');
  point.x=r*Math.sin(q);point.z=r*.62*Math.sin(2*q+c);point.y=finite(options.baseHeight,0)+h*Math.sin(3*q+c);
  velocity.x=r*Math.cos(q)*dq;velocity.z=r*1.24*Math.cos(2*q+c)*dq;velocity.y=h*3*Math.cos(3*q+c)*dq;

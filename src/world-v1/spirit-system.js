@@ -16,7 +16,7 @@ export function createSpiritSystem(scene){
  const guidePosition=new THREE.Vector3(),guidePose={tailWind:{x:0,y:0,z:.3},tailPhase:0,tailStrength:.6,breath:.5,tailLeft:0,tailRight:0};
  function registerAmbient(root,layout){
   root.updateMatrixWorld(true);
-  for(const def of layout.animations||[]){if(def.type!=='ghost')continue;const node=root.getObjectByName(spriteName(def.node));if(!node)continue;node.getWorldPosition(origin);anchors.push({position:origin.clone(),seed:seedFor(def.node,anchors.length),index:anchors.length});}
+  for(const def of layout.animations||[]){if(def.type!=='ghost')continue;const node=root.getObjectByName(spriteName(def.node));if(!node)continue;node.getWorldPosition(origin);for(let copy=0;copy<2;copy++){const index=anchors.length,position=origin.clone();if(copy)position.add(new THREE.Vector3(6,1,-7));anchors.push({position,seed:seedFor(def.node,index),index});}}
  }
  function install(gltf,layout){
   if(ready)throw new Error('Ghost templates already installed');
@@ -94,9 +94,12 @@ export function createSpiritSystem(scene){
   for(const anchor of anchors){
    if(camera.distanceToSquared(anchor.position)>(FADE_DISTANCE+30)**2||ambientVisible>=(whiteTemplate?CAPACITY-2:CAPACITY))continue;
    Object.assign(motionOptions,{seed:anchor.seed,index:anchor.index,style:['drift','swoop','heavy','wisp'][anchor.index%4],baseHeight:0,reducedMotion:reduced,freezeAt:reducedAt});
-   if(whiteTemplate)motionOptions.baseHeight=2;
-   const pose=whiteTemplate?sampleAmbientSpiritMotion(time,motionOptions,ambientOut):sampleSpiritMotion(time,motionOptions,ambientOut),position={x:anchor.position.x+pose.offset.x,y:anchor.position.y+pose.offset.y,z:anchor.position.z+pose.offset.z},opacity=visible(position)*nightBlend;
-   if(opacity<=.001)continue;const template=whiteTemplate||templates[anchor.index%templates.length];if(!template)continue;put(template,position,{yaw:pose.yaw+pose.torsoYaw,pitch:pose.pitch,roll:pose.roll},pose,whiteTemplate ? .58+(anchor.index%4)*.07 : .82+(anchor.index%5)*.07,opacity);ambientVisible++;
+   motionOptions.baseHeight=3.8;
+   const pose=sampleAmbientSpiritMotion(time,motionOptions,ambientOut),position={x:anchor.position.x+pose.offset.x,y:anchor.position.y+pose.offset.y,z:anchor.position.z+pose.offset.z},opacity=visible(position)*nightBlend;
+   // Most passers-by use the eight authored volumetric apparition types.
+   // The small white guide is one accent, never the entire ghost population.
+   const useWhite=!!whiteTemplate&&anchor.index%4===0,template=useWhite?whiteTemplate:templates[anchor.index%templates.length]||whiteTemplate;
+   if(opacity<=.001||!template)continue;put(template,position,{yaw:pose.yaw+pose.torsoYaw,pitch:pose.pitch,roll:pose.roll},pose,useWhite?.72:.74+(anchor.index%5)*.055,opacity);ambientVisible++;
   }
   if(whiteTemplate&&guide){
    const target=guide.target;let yaw=0;

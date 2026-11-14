@@ -63,7 +63,7 @@ export function createSky(scene) {
         float wave=0.37+sin(d.x*5.0+sin(uTime*0.002))*0.055+sin(d.x*11.0+uTime*0.004)*0.025;
         float aurora=exp(-abs(h-wave)*38.0)*smoothstep(0.1,0.35,-d.z)*smoothstep(0.13,0.28,h);
         aurora*=0.55+0.45*sin(d.x*39.0+sin(uTime*0.006)*2.0);
-        color+=night*aurora*vec3(0.008,0.034,0.038);
+        color+=night*aurora*vec3(0.018,0.008,0.032);
         vec2 p=d.xz/(h+0.24)*2.0+vec2(sin(uTime*0.002),cos(uTime*0.002))*0.45;
         float mass=clouds(p);float detail=noise(p*5.8+mass*2.0);
         float coverage=smoothstep(0.45,0.73,mass+detail*0.075)*smoothstep(0.035,0.16,h)*(1.0-smoothstep(0.7,0.98,h));

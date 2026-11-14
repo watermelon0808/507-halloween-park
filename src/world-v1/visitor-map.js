@@ -39,13 +39,32 @@ export function createVisitorMap({svg,list,status,api,onTravel}){
  let lastRegion=null;
  return{update(p,region,{expand=false}={}){if(!p)return;player.setAttribute('transform',`translate(${p.position.x} ${p.position.z})`);player.querySelector('#map-heading').setAttribute('transform',`rotate(${-((p.yaw||0)*180/Math.PI)})`);for(const{p:q,node}of distanceNodes){const d=Math.hypot(q.x-p.position.x,q.y-p.position.y,q.z-p.position.z);node.textContent=`直线 ${Math.round(d)} 米${Math.abs(q.y-p.position.y)>30?' · 跨层':''} · 约 5 秒传送`;}if(expand||region!==lastRegion){for(const[id,details]of groups){details.open=id===region;details.dataset.current=String(id===region);}lastRegion=region;}status.textContent=`你在${REGION_GUIDE[region]?.name||'园区'} · ${Math.round(p.position.y)} 米高度。选择地点传送，抵达后按 E 参加项目。`;}};
 }
-export function renderVisitorPassport(root,player,onTravel,world={}){
- const doc=root.ownerDocument,p=getVisitorProgress(player);root.replaceChildren();
- const heading=doc.createElement('p');heading.className='passport-title';heading.textContent=`${p.title} · 七域印记 ${p.stampCount} / 7`;root.append(heading);
- const grid=doc.createElement('div');grid.className='passport-stamps';
- for(const[id,g]of Object.entries(REGION_GUIDE).filter(([id])=>id!=='common')){const b=doc.createElement('button'),done=p.stamps.includes(id);b.className=done?'stamped':'';b.textContent=(done?'✓ 已盖章 · ':'前往 · ')+g.name;b.onclick=()=>onTravel(id);grid.append(b);}root.append(grid);
- const unlocked=doc.createElement('p');unlocked.textContent=p.unlocks.includes('firefly-trail')?'已解锁萤火尾迹：移动时会在身后留下流光。':'集齐 3 区印记解锁萤火尾迹；集齐 7 区获得七域夜游大师称号。';root.append(unlocked);
- const names={'lake-duet':'湖畔合奏','parade-visit':'巡游同行','parade-photo':'巡游留影','parade-photo-group':'百鬼同框','noface-ticket':'无脸男的车票','nyanko-guide':'猫咪老师的引路铃','hagrid-care':'幼兽照料纪念','forest-mossling-friend':'苔角灵兽的信任','academy-apprentice':'黑月学徒徽章','academy-quidditch':'镜湖飞行赛记录','indoor-sky':'风向掌舵章','indoor-ocean':'贝壳回声章','indoor-underground':'阀门工匠章','indoor-forest':'草药照料章','indoor-academy':'冰晶折光章','indoor-ancient':'灯谜茶会章','indoor-anime':'结界反击章'};
- const souvenirs=doc.createElement('p');souvenirs.textContent='纪念物：'+((player?.souvenirs||[]).map(id=>names[id]).filter(Boolean).join('、')||'尚未收集。与嘉宾互动、完成双人钟或参与巡游即可获得。');root.append(souvenirs);
- const cast=world.paradeCast?.characters;if(cast?.length){const seen=new Set(player?.guestGreetings||[]);for(const[id,reward]of[['noface','noface-ticket'],['nyanko','nyanko-guide'],['hagrid','hagrid-care']])if(player?.souvenirs?.includes(reward))seen.add(id);const title=doc.createElement('p');title.className='passport-title';title.textContent=`嘉宾见闻 · ${cast.filter(c=>seen.has(c.id)).length} / ${cast.length}`;root.append(title);const found=doc.createElement('div');found.className='passport-stamps';for(const c of cast.filter(c=>seen.has(c.id))){const b=doc.createElement('button');b.className='stamped';b.textContent=c.name+' · '+(REGION_GUIDE[c.regionId||c.region]?.name||'游园嘉宾');b.onclick=()=>onTravel(c.regionId||c.region);found.append(b);}root.append(found);if(!seen.size){const hint=doc.createElement('p');hint.textContent='走近游园嘉宾按 E 打招呼，或完成三位常驻嘉宾的互动。见闻记录会保存在本次房间会话。';root.append(hint);}}
+const passportVersions=new WeakMap();
+export function passportEntries(player,world={}){
+ const p=getVisitorProgress(player),visited=new Set(player?.visitedRegions||[]),active=player?.quest?.active?.regionId;
+ const stamps=Object.entries(REGION_GUIDE).filter(([id])=>id!=='common').map(([id,g])=>({...g,id,state:p.stamps.includes(id)?'complete':active===id?'active':visited.has(id)?'visited':'unvisited'}));
+ const seen=new Set(player?.guestGreetings||[]);for(const[id,reward]of[['noface','noface-ticket'],['nyanko','nyanko-guide'],['hagrid','hagrid-care']])if(player?.souvenirs?.includes(reward))seen.add(id);
+ const guests=(world.paradeCast?.characters||[]).map(c=>({...c,seen:seen.has(c.id)}));
+ const rewards=[['lake-duet','湖畔合奏','和另一位同学完成双人共鸣钟'],['parade-visit','巡游同行','跟随巡游走过两段路线'],['parade-photo','巡游留影','参加巡游终点合照'],['parade-photo-group','百鬼同框','和同学一起完成终场合照'],['noface-ticket','无脸男的车票','结界之都 · 接过并使用无脸男的车票'],['nyanko-guide','引路铃','噬影密林 · 完成猫咪老师的引路'],['hagrid-care','幼兽照料纪念','黑月学院 · 给海格的幼兽喂食'],['forest-mossling-friend','灵兽的信任','森林 · 带苔角灵兽安全归巢'],['academy-apprentice','黑月学徒徽章','学院 · 完成元素连携课程'],['academy-quidditch','镜湖飞行赛记录','学院 · 完成一场三对三飞行赛'],...[3,8,15].map(n=>['guest-journal-'+n,n+'位嘉宾见闻章','和'+n+'位不同嘉宾打招呼'])];
+ for(const r of world.indoorGames?.rooms||[])rewards.push(['indoor-'+r.id,(r.name||REGION_GUIDE[r.id]?.name)+'纪念章','走进'+r.name+'，完成室内挑战']);
+ for(const r of world.indoorGamesG?.rooms||[])rewards.push(['indoor-g-'+r.id,r.name+'纪念章',r.roomFunction||'完成本室体验']);
+ return{...p,stamps,guests,rewards:rewards.map(([id,name,hint])=>({id,name,hint,collected:player?.souvenirs?.includes(id)||false}))};
+}
+export function renderVisitorPassport(root,player,_onTravel,world={}){
+ const signature=JSON.stringify([player?.visitedRegions,player?.quest?.completed,player?.quest?.active?.regionId,player?.souvenirs,player?.guestGreetings,world.build]);
+ if(passportVersions.get(root)===signature)return;passportVersions.set(root,signature);
+ const open=new Set([...root.querySelectorAll('details[open]')].map(n=>n.dataset.journal)),doc=root.ownerDocument,p=passportEntries(player,world),seen=p.guests.filter(c=>c.seen).length;
+ root.replaceChildren();
+ const element=(tag,text,cls,parent=root)=>{const e=doc.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;parent.append(e);return e;};
+ element('p',p.title+' · 七域印记 '+p.stampCount+' / 7','passport-title');
+ const grid=element('div',null,'passport-stamps');
+ const stateNames={complete:'已盖章',active:'任务进行中',visited:'已到访',unvisited:'尚未到访'},symbols={sky:'风',ocean:'潮',underground:'岩',forest:'森',academy:'咒',ancient:'灯',anime:'界'};
+ for(const r of p.stamps){const card=element('article',null,'passport-stamp '+r.state,grid);card.style.setProperty('--stamp-color',r.color);element('span',symbols[r.id],'stamp-symbol',card);const copy=element('div',null,null,card);element('strong',r.name,null,copy);element('small',stateNames[r.state],null,copy);element('p',r.state==='complete'?'区域代表挑战已完成':r.brief,null,card);}
+ element('p',p.unlocks.includes('firefly-trail')?'已解锁萤火尾迹。':'集齐3区印记解锁萤火尾迹；7区获得七域夜游大师称号。','hint');
+ element('h3','纪念物 · '+p.rewards.filter(r=>r.collected).length+' / '+p.rewards.length);
+ const rewards=element('div',null,'passport-rewards');for(const r of p.rewards){const row=element('div',null,'journal-row'+(r.collected?' collected':''),rewards);element('span',r.collected?'✓':'○','journal-check',row);const text=element('div',null,null,row);element('strong',r.name,null,text);element('small',r.collected?'已收入护照':r.hint,null,text);}
+ element('h3','嘉宾见闻 · '+seen+' / '+p.guests.length);
+ const next=[3,8,15].find(n=>n>seen);element('p',next?'课堂小目标：先认识'+next+'位嘉宾，还差'+(next-seen)+'位。':'已完成15位嘉宾见闻。其余见闻可以自由收集。','hint');
+ for(const[id,g]of Object.entries(REGION_GUIDE)){const guests=p.guests.filter(c=>(c.regionId||c.region)===id);if(!guests.length)continue;const details=element('details',null,'passport-guests');details.dataset.journal=id;details.open=open.has(id);element('summary',g.name+' · '+guests.filter(c=>c.seen).length+' / '+guests.length,null,details);for(const c of guests){const row=element('div',null,'journal-row'+(c.seen?' collected':''),details);element('span',c.seen?'✓':'○','journal-check',row);const text=element('div',null,null,row);element('strong',c.name,null,text);element('small',c.seen?'已打过招呼':(c.source?'《'+c.source+'》 · ':'')+'尚未遇见',null,text);}}
+ element('p','护照记录到访、挑战与收藏；需要找路线时，请打开上方地图。','hint');
 }

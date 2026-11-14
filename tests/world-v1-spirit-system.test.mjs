@@ -48,7 +48,7 @@ test('installation rejects missing roots, material arrays and incomplete type se
 });
 test('nighttime submits all ambient and procession instances, blend changes actual alpha, and daytime hides the complete group',t=>{
  const f=fixture(t,{ambient:true});f.system.update(epoch,1,camera,null);assert.equal(f.system.stats().ready,false);assert.equal(f.group.visible,false);f.install();const parade=createHostParade(epoch,42),time=parade.startAt+60;
- f.system.update(time,1,camera,parade);assert.equal(f.group.visible,true);assert.equal(f.system.stats().ambientAnchors,8);assert.equal(f.system.stats().ambientVisible,8);assert.equal(f.system.stats().paradeVisible,48);for(const mesh of f.meshes())assert.equal(mesh.count,7);
+ f.system.update(time,1,camera,parade);assert.equal(f.group.visible,true);assert.equal(f.system.stats().ambientAnchors,16);assert.equal(f.system.stats().ambientVisible,16);assert.equal(f.system.stats().paradeVisible,48);for(const mesh of f.meshes())assert.equal(mesh.count,8);
  const mesh=f.body(0),alpha=mesh.geometry.getAttribute('spiritAlpha').getX(0);assert.ok(alpha>0);f.system.update(time,.5,camera,parade);assert.ok(Math.abs(mesh.geometry.getAttribute('spiritAlpha').getX(0)-alpha*.5)<1e-6);
  f.system.update(time,0,camera,parade);assert.equal(f.group.visible,false);assert.equal(f.system.stats().ambientVisible,0);assert.equal(f.system.stats().paradeVisible,0);
  f.system.update(time,1,new THREE.Vector3(10000,12,10000),parade);assert.equal(f.system.stats().ambientVisible,0);assert.equal(f.system.stats().paradeVisible,0);for(const part of f.meshes())assert.equal(part.count,0);
@@ -60,8 +60,8 @@ test('instance matrices follow absolute procession time and remain independent o
  f.system.update(time,1,camera,parade);assert.deepEqual(matrixValues(f.body(0)),rotation,'Absolute seek returns the same matrix');
 });
 test('reduced motion freezes decorative drift and cloth phase while absolute parade movement continues',t=>{
- const f=fixture(t,{ambient:true});f.install();const parade=createHostParade(epoch,121),time=parade.startAt+55;f.system.update(time,1,camera,parade);const idle=matrixValues(f.body(0),0),wind=activeWind(f.body(0)),before=position(f.body(0),1),routeBefore=getParadePose(parade,0,time);f.system.setReducedMotion(true);
- f.system.update(time+3,1,camera,parade);assert.deepEqual(matrixValues(f.body(0),0),idle);assert.deepEqual(activeWind(f.body(0)),wind);const after=position(f.body(0),1),routeAfter=getParadePose(parade,0,time+3);assert.ok(after.distanceTo(before)>6);
+ const f=fixture(t,{ambient:true});f.install();const parade=createHostParade(epoch,121),time=parade.startAt+55;f.system.update(time,1,camera,parade);const idle=matrixValues(f.body(0),0),wind=activeWind(f.body(0)),before=position(f.body(0),2),routeBefore=getParadePose(parade,0,time);f.system.setReducedMotion(true);
+ f.system.update(time+3,1,camera,parade);assert.deepEqual(matrixValues(f.body(0),0),idle);assert.deepEqual(activeWind(f.body(0)),wind);const after=position(f.body(0),2),routeAfter=getParadePose(parade,0,time+3);assert.ok(after.distanceTo(before)>6);
  vecNear(after.clone().sub(before),new THREE.Vector3(routeAfter.position.x-routeBefore.position.x,routeAfter.position.y-routeBefore.position.y,routeAfter.position.z-routeBefore.position.z),.0001);assert.equal(f.system.stats().reducedMotion,true);
  f.system.setReducedMotion(false);f.system.update(time+3,1,camera,parade);assert.notDeepEqual(matrixValues(f.body(0),0),idle);
 });
@@ -93,7 +93,7 @@ test('actual Blender white ghost retains volume, native morphs, moving heading a
  const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');f.install();f.system.installAmbient(gltf,layout);
  const body=f.group.getObjectByName('WHITE_AMBIENT_WHITE_SPIRIT_F_BODY');assert.ok(body);assert.ok(body.geometry.morphAttributes.position.length===3);assert.equal(body.morphTexture.image.height,64);assert.equal(body.material.depthWrite,true);
  body.geometry.computeBoundingBox();const size=body.geometry.boundingBox.getSize(new THREE.Vector3());assert.ok(size.x>1.6&&size.y>2.2&&size.z>.9,'A true closed volume has depth as well as height');
- const parade=createHostParade(epoch,4);f.system.update(parade.startAt+30,1,camera,parade);assert.equal(f.system.stats().whiteAmbientReady,true);assert.equal(f.system.stats().ambientVisible,8);assert.equal(f.system.stats().paradeVisible,48);assert.equal(body.count,8);assert.equal(f.body(0).count,6,'Old parade shapes are not replaced by the ambient ghost');
+ const parade=createHostParade(epoch,4);f.system.update(parade.startAt+30,1,camera,parade);assert.equal(f.system.stats().whiteAmbientReady,true);assert.equal(f.system.stats().ambientVisible,16);assert.equal(f.system.stats().paradeVisible,48);assert.equal(body.count,4);assert.equal(f.body(0).count,6,'Old parade shapes are not replaced by the ambient ghost');
  const matrix=matrixValues(body),weights=Array.from(body.morphTexture.image.data.slice(0,4));f.system.update(parade.startAt+31,1,camera,parade);assert.notDeepEqual(matrixValues(body),matrix);assert.notDeepEqual(Array.from(body.morphTexture.image.data.slice(0,4)),weights);
  const saved=matrixValues(body);f.system.update(parade.startAt+31,1,new THREE.Vector3(50,20,-30),parade);assert.deepEqual(matrixValues(body),saved,'No camera-facing billboard rotation');
  f.system.update(parade.startAt+31,0,camera,parade);assert.equal(f.group.visible,false);assert.equal(f.system.stats().ambientRealtimeLights,0);assert.throws(()=>f.system.installAmbient(gltf,layout),/already installed/);
@@ -106,7 +106,7 @@ test('guide follows a supplied public corner and otherwise marks the target with
  f.system.setGuideTarget({x:10,y:4,z:-10},{waypoints:[{x:0,y:4,z:0},{x:10,y:4,z:0},{x:10,y:4,z:-10}]});f.system.update(21,1,p,null);let guide=position(body,body.count-1);nearScalar(guide.x,7);nearScalar(guide.z,0);assert.equal(f.system.stats().guideMode,'public-path');
  f.system.update(22,1,new THREE.Vector3(9,4,0),null);guide=position(body,body.count-1);nearScalar(guide.x,10);nearScalar(guide.z,-6);
  f.system.setGuideTarget({x:20,y:4,z:20});f.system.update(23,1,p,null);guide=position(body,body.count-1);nearScalar(guide.x,20);nearScalar(guide.z,20);assert.equal(f.system.stats().guideMode,'destination-beacon');
- f.system.setGuideTarget(null);f.system.update(24,1,p,null);assert.equal(f.system.stats().guideVisible,false);assert.equal(body.count,8);assert.throws(()=>f.system.setGuideTarget({x:NaN,y:0,z:0}),/finite/);
+ f.system.setGuideTarget(null);f.system.update(24,1,p,null);assert.equal(f.system.stats().guideVisible,false);assert.equal(body.count,4);assert.throws(()=>f.system.setGuideTarget({x:NaN,y:0,z:0}),/finite/);
  gltf.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
 });
 function nearScalar(a,b){assert.ok(Math.abs(a-b)<.0001,`${a} != ${b}`);}

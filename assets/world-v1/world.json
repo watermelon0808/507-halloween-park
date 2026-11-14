@@ -2967,6 +2967,13 @@
       "kind": "named-parade-library",
       "bytes": 14615008,
       "sha256": "114a76aaf878058d2f2eea5eeebf373172008c331c5c672c493feae15394990d"
+    },
+    {
+      "id": "sky-landmark-lod-g",
+      "url": "/assets/world-v1/sky-landmark-lod-g.glb",
+      "kind": "distant-landmark",
+      "bytes": 1367168,
+      "sha256": "6e4cfbe96cbda267d6d504eca8cca1b44c96a30680005125a8699277cdc3a407"
     }
   ],
   "practicals": {
@@ -532501,5 +532508,34 @@
       ],
       "qualityLimit": "Stylized fan draft. Regular hair locks, simplified facial surfaces and final likeness still require user art approval."
     }
-  }
+  },
+  "sky-landmark-lod-g": {
+    "id": "sky-landmark-lod-g",
+    "source": "assets/production/world-v1/sky-landmark-lod-g/editable.blend",
+    "sourceSha256": "8d2d7bf958d68b8331a1090c01d10e55d7a1565d3a7d23e9e3f4f95e8f42c579",
+    "runtime": "/assets/world-v1/sky-landmark-lod-g.glb",
+    "runtimeSha256": "6e4cfbe96cbda267d6d504eca8cca1b44c96a30680005125a8699277cdc3a407",
+    "derivedFrom": "assets/world-v1/landmark-sky.glb",
+    "derivedFromSha256": "25f05964d4b76deb7ae4a87b3ba514f27a505a5ab228474990c6d5008746831b",
+    "sourceFaces": 64054,
+    "distantFaces": 12439,
+    "fullDetailAssetId": "landmark-sky",
+    "switchDistance": 430,
+    "preloadDistance": 1100,
+    "userApproved": false,
+    "note": "Far-only skyline derivative; full original geometry and texture resolution are used nearby.",
+    "runtimeIntegrated": true
+  },
+  "distantLandmarks": [
+    {
+      "assetId": "sky-landmark-lod-g",
+      "nearAssetId": "landmark-sky",
+      "regionId": "sky",
+      "position": [
+        30,
+        100,
+        -790
+      ]
+    }
+  ]
 }

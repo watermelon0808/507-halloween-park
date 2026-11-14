@@ -69,7 +69,9 @@ let photographCamera=false,photoCameraUntil=0,lastPhotoCameraId=null;
 let noticeExpiresAt=0,visitorMap=null,cameraSide=0,passportAt=0;
 const rideCamera=createRideCamera();
 let lookDrag=null,suppressLookClick=false,pointerLockFailed=false,frameInput=null,rightAim=false,lookAim=false;
-let aimMode=localStorage.getItem('world-v1-aim-mode')||'avatar';$('#aim-mode').value=aimMode;
+// Migrate the old implicit avatar-facing default. Aim follows the visible
+// reticle even after every movement key is released; facing is presentation.
+let aimMode=localStorage.getItem('world-v1-aim-mode-v2')||'reticle';$('#aim-mode').value=aimMode;
 const room=(params.get('room')||'CLASS507').slice(0,32);
 const worldClock=createWorldClock(Date.now()/1000,performance.now()),prediction=createWorldPrediction();
 const now=()=>worldClock.now(performance.now());
@@ -116,7 +118,7 @@ $('#invite-copy').onclick=async()=>{
 };
 $('#interact').onclick=()=>{if(nearest)send({type:'interact',npcId:nearest.id});};
 $('#quality').onchange=e=>{stage.setQuality(e.target.value);localStorage.setItem('world-v1-quality',e.target.value);notify('画质已调整；特效密度在下次进入时应用。');};
-$('#aim-mode').onchange=e=>{aimMode=e.target.value;localStorage.setItem('world-v1-aim-mode',aimMode);};
+$('#aim-mode').onchange=e=>{aimMode=e.target.value;localStorage.setItem('world-v1-aim-mode-v2',aimMode);};
 $('#reduced-motion').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#reduced-motion').onchange=e=>stage.setReducedMotion(e.target.checked);
 $('#mute').checked=localStorage.getItem('world-v1-muted')==='true';audio.setMuted($('#mute').checked);fireworksAudio.setMuted($('#mute').checked);$('#mute').onchange=e=>{audio.setMuted(e.target.checked);fireworksAudio.setMuted(e.target.checked);indoorView?.setMuted(e.target.checked);localStorage.setItem('world-v1-muted',e.target.checked);};
@@ -276,6 +278,9 @@ function updateCamera(dt,time){
  if(seat?.eye){cameraTarget.copy(seat.eye);}const dir=seat?rideCamera.chaseDirection(direction):direction.set(0,0,-1).applyEuler(look.set(pitch,yaw,0,'YXZ')).normalize();
  if(firstPerson){for(const e of actors.get(p.id)?.cameraMaterials||[]){e.m.opacity=e.opacity;e.m.transparent=e.transparent;e.m.depthWrite=e.depthWrite;}stage.camera.position.copy(cameraTarget);if(seat)rideCamera.orientation(seat,$('#reduced-motion').checked,stage.camera.quaternion);else stage.camera.quaternion.setFromEuler(look.set(pitch,yaw,0,'YXZ'));}
  else{
+  // Look over the shoulder rather than through the back of the head. Keep
+  // the reticle's horizontal heading equal to the movement/aim heading.
+  if(!seat)cameraTarget.addScaledVector(tmp.set(Math.cos(yaw),0,-Math.sin(yaw)),.82*scale);
   const distance=seat&&p.ride.id==='coaster'?12:p.mode==='fly'?6.5:5.5*scale;follow.copy(cameraTarget).addScaledVector(dir,-distance);follow.y+=.55*scale;
   const layer=getGroundSurface(p.position)?.layer||'ground',floor=q=>getGroundSurface({...q,y:p.position.y+6*scale},{layer,maxStep:0})?.height;
   const base=follow.clone().sub(cameraTarget),angles=seat?[0]:cameraSideAngles(cameraSide);let best=null;
@@ -323,7 +328,7 @@ function frame(t){
   const region=stage.getRegion(predicted.position);writeText($('#region'),api.world.park&&region==='common'&&predicted.position.z>0?'入园广场':label(region));writeText($('#time-label'),dayMode==='night'?'万圣夜 · 奇幻夜游':'白昼 · 自由游园');
   if(time>=paradeStatusAt){paradeStatusAt=time+.25;const event=dayMode==='night'&&getParadeState(network?.parade,time),node=$('#parade-status');node.hidden=!event||event.phase==='finished';if(!node.hidden){const text=event.phase==='announcement'?`百鬼夜行 · ${Math.ceil(event.secondsUntilStart)} 秒后开场`:`百鬼夜行 · ${event.phase==='finale'?'谢幕':'主街巡游中'}`;writeText(node,text);}}
   const quest=predicted.quest,q=quest?.active,task=q&&WORLD_REGION_TASKS[q.regionId];writeText($('#objective-text'),task?`${task.name} ${q.stage}/${q.total} · ${q.stage===q.total?'返回向导交回记录':q.challenge?.notice||task.brief}`:api.world.park&&region==='common'&&predicted.position.z>0?'左侧换装室，前方双塔城门 · 走近迎宾员按 E 交谈':'靠近工作人员，按 E 交谈与参加项目');
-  const r=predicted.ride,remaining=r?Math.max(0,Math.ceil((r.startAt||time)+(api.rideDefs?.[r.id]?.duration||0)-time)):0;writeText($('#ride-state'),r?(r.phase==='boarding'?'正在沿入口登乘':r.phase==='exiting'?'起身与离场':r.phase==='seated'?`等待发车 · ${Math.max(0,Math.ceil(r.startAt-time))} 秒`:`运行中 · 剩余 ${remaining} 秒 · V 切换视角`):predicted.mode==='fly'?'扫帚飞行 · Shift 加速 · Space 上升 / Ctrl 下降':predicted.mode==='dive'?'水下探索 · Shift 加速 · Space 上游 / Ctrl 下潜':'');
+  const r=predicted.ride,remaining=r?Math.max(0,Math.ceil((r.startAt||time)+(api.rideDefs?.[r.id]?.duration||0)-time)):0;writeText($('#ride-state'),r?(r.phase==='boarding'?(time<r.boardAt?'候乘 · 空载设施回站 '+Math.max(0,Math.ceil(r.boardAt-time))+' 秒':'正在沿入口登乘'):r.phase==='exiting'?'起身与离场':r.phase==='seated'?`等待发车 · ${Math.max(0,Math.ceil(r.startAt-time))} 秒`:`运行中 · 剩余 ${remaining} 秒 · V 切换视角`):predicted.mode==='fly'?'扫帚飞行 · Shift 加速 · Space 上升 / Ctrl 下降':predicted.mode==='dive'?'水下探索 · Shift 加速 · Space 上游 / Ctrl 下潜':'');
   $('#ride-exit').hidden=!r;$('#ride-exit').disabled=predicted.action?.kind==='ride-recall';recallOpacityDrawn=recallCoverFrame?1:rideRecallOpacity(predicted.action,time);$('#ride-recall-screen').style.opacity=recallOpacityDrawn;
   const shown=prediction.presentation(),currentPosition=audioPosition.set(shown.x,shown.y,shown.z),speed=previousSelfPosition?currentPosition.distanceTo(previousSelfPosition)/Math.max(.001,dt):0,dy=previousSelfPosition?currentPosition.y-previousSelfPosition.y:0;if(!previousSelfPosition)previousSelfPosition=new THREE.Vector3();previousSelfPosition.copy(currentPosition);
   audio.update({rideId:r?.id||null,phase:r?.phase==='exiting'?'finished':r?.phase||'idle',speed:Math.min(1,speed/32),stage:dy>0&&speed<8?'lift':''});
