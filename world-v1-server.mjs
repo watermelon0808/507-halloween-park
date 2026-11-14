@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
-import {gzipSync} from 'node:zlib';
+import {gzipSync,brotliCompressSync,constants as zlibConstants} from 'node:zlib';
 import {WebSocketServer,WebSocket} from 'ws';
 import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,getWorldInputLease,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
 import {createDistinctRegionChallenge,advanceDistinctRegionChallenge} from './src/world-v1/distinct-region-challenges.js';
@@ -34,7 +34,26 @@ const movingInput=v=>v&&Math.abs(v.forward)+Math.abs(v.strafe)+Math.abs(v.lift)>
 const inputLease=s=>getWorldInputLease(s.transportRttMs,s.heldInputGapSeconds);
 const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
 const parkFiles=new Set(['skeleton-soldier.glb','broom-v1.glb','fishing-action-props.glb']);
-const acceptsGzip=req=>(req.headers['accept-encoding']??'').split(',').some(part=>{const[token,...params]=part.trim().split(';');return token==='gzip'&&!params.some(p=>/^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(p));});
+function encodingOrder(req){
+  const qualities=new Map();
+  for(const item of(req.headers['accept-encoding']??'').split(',')){
+    const[token,...params]=item.trim().toLowerCase().split(';');if(!token)continue;let q=1;
+    for(const param of params){const match=/^\s*q\s*=\s*(.*?)\s*$/.exec(param);if(match)q=/^(?:0(?:\.\d{0,3})?|1(?:\.0{0,3})?)$/.test(match[1])?Number(match[1]):0;}
+    qualities.set(token,Math.min(qualities.get(token)??1,q));
+  }
+  const entries=['br','gzip'].map((id,index)=>({id,q:qualities.get(id)??qualities.get('*')??0,index})).filter(e=>e.q>0),identity=qualities.get('identity')??(qualities.get('*')===0?0:1);
+  // Implicit identity is the fallback; an explicitly weighted identity can
+  // outrank a compressed representation. Explicit q=0 always stays excluded.
+  if(identity>0)entries.push({id:'identity',q:qualities.has('identity')?identity:-1,index:2});
+  return entries.sort((a,b)=>b.q-a.q||a.index-b.index).map(e=>e.id);
+}
+function byteRange(header,size){
+  const match=/^bytes=(\d*)-(\d*)$/.exec(header.trim());if(!match||(!match[1]&&!match[2]))return null;
+  const first=match[1]?Number(match[1]):null,last=match[2]?Number(match[2]):null;
+  if(!size||(first!==null&&!Number.isSafeInteger(first))||(last!==null&&!Number.isSafeInteger(last)))return{unsatisfiable:true};
+  const start=first===null?Math.max(0,size-last):first,end=first===null?size-1:Math.min(last??size-1,size-1);
+  return start>=size||start>end||last===0&&first===null?{unsatisfiable:true}:{start,end};
+}
 export function resolveWorldParadeLeader(world,npcs){const id=world?.spirits?.leaderNpcId;return typeof id==='string'&&npcs.some(n=>n.id===id&&n.visibleNPC!==false)?id:null;}
 export function projectWorldPhysicsForWire(environment){
   // Native authoring coordinates duplicate the exact exported game coordinates.
@@ -42,8 +61,9 @@ export function projectWorldPhysicsForWire(environment){
   const result={};for(const key of ['colliders','dayColliders','nightColliders'])result[key]=(environment[key]??[]).map(({nativeBounds,...collider})=>collider);
   for(const key of ['walkSurfaces','dayWalkSurfaces','nightWalkSurfaces'])result[key]=(environment[key]??[]).map(({nativeVertices,...surface})=>surface);return result;
 }
-function staticFile(raw){
+function staticFile(raw,{sidecar=false}={}){
   let p;try{p=decodeURIComponent(raw.split('?')[0]);}catch{return null;}if(p.includes('\0')||p.includes('\\')||p.split('/').some(s=>s==='..'||s==='.')||p.includes(':'))return null;
+  if(!sidecar&&/\.(?:gz|br)$/i.test(p))return null;
   if(p==='/')p='/public/world-v1.html';let relative,base;
   if(p.startsWith('/public/')){relative=p.slice(1);base='public';}
   else if(p.startsWith('/src/')){relative=p.slice(1);base='src';}
@@ -108,13 +128,30 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   // Authoritative physics and full production manifests remain unchanged.
   for(const p of data.world.indoorGamesG?.patches??[]){const d=data.world[p.newAssetId];if(d)catalogWorld[p.newAssetId]={id:p.newAssetId,runtime:d.runtime,source:d.source,sourceSha256:d.sourceSha256,runtimeSha256:d.runtimeSha256};}
   if(catalogWorld.indoorGamesG){const d=catalogWorld.indoorGamesG,{rooms:duplicateRooms,...art}=d.art;catalogWorld.indoorGamesG={...d,art,rooms:d.rooms.map(({verifiedRoute,routeNative,accessRouteNative,...r})=>r)};for(const id of Object.values(d.assetIds??{}))if(catalogWorld[id]){const{rooms,...appearance}=catalogWorld[id];catalogWorld[id]=appearance;}}
-  const wire=projectWorldPhysicsForWire(data.environment),apiPlain=Buffer.from(JSON.stringify({version:'1.0-dev',world:catalogWorld,assets:data.assets,npcs:data.npcs,worldColliders:wire.colliders,walkSurfaces:wire.walkSurfaces,dayColliders:wire.dayColliders,nightColliders:wire.nightColliders,dayWalkSurfaces:wire.dayWalkSurfaces,nightWalkSurfaces:wire.nightWalkSurfaces,rideDefs:data.rideDefs,limits:WORLD_LIMITS,serverTime:clock()})),apiGzip=gzipSync(apiPlain,{level:6});
+  const wire=projectWorldPhysicsForWire(data.environment),apiPlain=Buffer.from(JSON.stringify({version:'1.0-dev',world:catalogWorld,assets:data.assets,npcs:data.npcs,worldColliders:wire.colliders,walkSurfaces:wire.walkSurfaces,dayColliders:wire.dayColliders,nightColliders:wire.nightColliders,dayWalkSurfaces:wire.dayWalkSurfaces,nightWalkSurfaces:wire.nightWalkSurfaces,rideDefs:data.rideDefs,limits:WORLD_LIMITS,serverTime:clock()})),apiGzip=gzipSync(apiPlain,{level:6}),apiBrotli=brotliCompressSync(apiPlain,{params:{[zlibConstants.BROTLI_PARAM_QUALITY]:5}});
   const environmentFor=(room,time)=>getWorldEnvironment(data.environment,getBeijingDayMode(time,room.dayMode));
   const server=http.createServer((req,res)=>{
     const raw=req.url??'/';if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
-    if(raw.split('?')[0]==='/api/world'){const compressed=acceptsGzip(req),body=compressed?apiGzip:apiPlain;res.writeHead(200,{'Content-Type':mime['.json'],'Cache-Control':'no-cache','Date':new Date().toUTCString(),'Vary':'Accept-Encoding','Content-Length':body.length,...(compressed?{'Content-Encoding':'gzip'}:{}),'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:body);return;}
-    let file=staticFile(raw);if(!file){res.writeHead(404);res.end('Not found');return;}const contentType=mime[path.extname(file)]??'application/octet-stream',originalStat=fs.statSync(file);let compressed=false;if(path.extname(file)==='.glb'&&acceptsGzip(req)){const candidate=staticFile(raw.split('?')[0]+'.gz');if(candidate&&fs.statSync(candidate).mtimeMs>=originalStat.mtimeMs){file=candidate;compressed=true;}}const stat=fs.statSync(file),etag=`W/"${originalStat.size.toString(16)}-${Math.trunc(originalStat.mtimeMs).toString(16)}"`,headers={'Content-Type':contentType,'Content-Length':stat.size,'Vary':'Accept-Encoding',...(compressed?{'Content-Encoding':'gzip'}:{}),'Cache-Control':raw.startsWith('/vendor/')?'public, max-age=3600':'no-cache','ETag':etag,'Last-Modified':originalStat.mtime.toUTCString(),'X-Content-Type-Options':'nosniff'};
-    if((req.headers['if-none-match']??'').split(',').some(tag=>tag.trim()===etag||tag.trim()==='*')){const{'Content-Length':_length,'Content-Encoding':_encoding,...validationHeaders}=headers;res.writeHead(304,validationHeaders);res.end();return;}res.writeHead(200,headers);if(req.method==='HEAD')res.end();else fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
+    const encodings=encodingOrder(req);
+    if(raw.split('?')[0]==='/api/world'){
+      const encoding=encodings[0];if(!encoding){res.writeHead(406,{'Vary':'Accept-Encoding','Cache-Control':'no-cache','Content-Length':0});res.end();return;}
+      const body=encoding==='br'?apiBrotli:encoding==='gzip'?apiGzip:apiPlain;res.writeHead(200,{'Content-Type':mime['.json'],'Cache-Control':'no-cache','Date':new Date().toUTCString(),'Vary':'Accept-Encoding','Content-Length':body.length,...(encoding!=='identity'?{'Content-Encoding':encoding}:{}),'X-Content-Type-Options':'nosniff'});res.end(req.method==='HEAD'?undefined:body);return;
+    }
+    const source=staticFile(raw);if(!source){res.writeHead(404);res.end('Not found');return;}
+    let originalStat;try{originalStat=fs.statSync(source);}catch{res.writeHead(404);res.end('Not found');return;}
+    const pathname=raw.split('?')[0],extension=path.extname(source).toLowerCase(),available=new Map([['identity',{file:source,stat:originalStat}]]),formats=['.js','.mjs','.css'].includes(extension)?[['br','.br'],['gzip','.gz']]:extension==='.glb'?[['gzip','.gz']]:[];
+    for(const[encoding,suffix]of formats){const candidate=staticFile(pathname+suffix,{sidecar:true});if(!candidate)continue;try{const stat=fs.statSync(candidate);if(stat.mtimeMs>=originalStat.mtimeMs&&stat.size<originalStat.size)available.set(encoding,{file:candidate,stat});}catch{}}
+    // Never send a truncated gzip/br stream as a partial decoded file. Honor
+    // GET ranges on identity; if identity is forbidden, ignore Range and send
+    // a complete acceptable representation instead. HEAD ignores Range.
+    const requestedRange=req.method==='GET'&&typeof req.headers.range==='string',encoding=requestedRange&&encodings.includes('identity')?'identity':encodings.find(id=>available.has(id));
+    if(!encoding){res.writeHead(406,{'Vary':'Accept-Encoding','Cache-Control':'no-cache','Content-Length':0});res.end();return;}
+    const{file,stat}=available.get(encoding),etag=`W/"${originalStat.size.toString(16)}-${Math.trunc(originalStat.mtimeMs).toString(16)}-${encoding}-${stat.size.toString(16)}-${Math.trunc(stat.mtimeMs).toString(16)}"`,headers={'Content-Type':mime[extension]??'application/octet-stream','Content-Length':stat.size,'Vary':'Accept-Encoding',...(encoding!=='identity'?{'Content-Encoding':encoding}:{}),'Cache-Control':pathname.startsWith('/vendor/')?'public, max-age=3600':/^\/assets\/world-v1\/shared-h-01\/[a-f0-9]{64}\.(?:png|jpg)$/.test(pathname)?'public, max-age=31536000, immutable':'no-cache','ETag':etag,'Last-Modified':originalStat.mtime.toUTCString(),'Accept-Ranges':encoding==='identity'?'bytes':'none','X-Content-Type-Options':'nosniff'};
+    if((req.headers['if-none-match']??'').split(',').some(tag=>tag.trim()==='*'||tag.trim().replace(/^W\//,'')===etag.replace(/^W\//,''))){const{'Content-Length':_length,'Content-Encoding':_encoding,...validationHeaders}=headers;res.writeHead(304,validationHeaders);res.end();return;}
+    const ifRange=req.headers['if-range'],rangeCurrent=!ifRange||!ifRange.includes('"')&&Number.isFinite(Date.parse(ifRange))&&Math.trunc(originalStat.mtimeMs/1000)<=Math.trunc(Date.parse(ifRange)/1000),range=requestedRange&&encoding==='identity'&&rangeCurrent?byteRange(req.headers.range,originalStat.size):null;
+    if(range?.unsatisfiable){res.writeHead(416,{...headers,'Content-Length':0,'Content-Range':`bytes */${originalStat.size}`});res.end();return;}
+    if(range){res.writeHead(206,{...headers,'Content-Length':range.end-range.start+1,'Content-Range':`bytes ${range.start}-${range.end}/${originalStat.size}`});fs.createReadStream(file,{start:range.start,end:range.end}).on('error',()=>res.destroy()).pipe(res);return;}
+    res.writeHead(200,headers);if(req.method==='HEAD')res.end();else fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
   });
   function notice(session,message){send(session.ws,{type:'notice',message});}
   function emit(room,message){for(const s of sessions.values())if(s.room===room)send(s.ws,message.type==='state'?playerStateForViewer({...message,quidditch:publicQuidditchF(room.quidditch,s.id,message.time)},s.id):message);}

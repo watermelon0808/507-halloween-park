@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 import {isDeepStrictEqual} from 'node:util';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {WebSocket} from 'ws';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {createWorldV1Server} from '../world-v1-server.mjs';
 import {createWorldPlayer,advanceWorldPlayer,getWorldSurface,resolveWorldStep,worldDistance,WORLD_LIMITS,WORLD_SPAWN} from '../src/world-v1/game-rules.js';
 import {getWorldEnvironment} from '../src/world-v1/environment.js';
@@ -21,6 +22,65 @@ const near=(a,b,epsilon=.08)=>assert.ok(worldDistance(a,b)<=epsilon,JSON.stringi
 const REGIONS=['sky','ocean','underground','forest','academy','ancient','anime'];
 const COMPONENTS=['arrival-landmarks',...REGIONS.map(id=>'landmark-'+id)];
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+const hashBytes=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+const relative=file=>file.replace(/^\//,'');
+const glb=bytes=>{assert.equal(bytes.readUInt32LE(0),0x46546c67);assert.equal(bytes.readUInt32LE(4),2);assert.equal(bytes.readUInt32LE(8),bytes.length);const n=bytes.readUInt32LE(12);assert.equal(bytes.readUInt32LE(16),0x4e4f534a);assert.equal(bytes.readUInt32LE(24+n),0x004e4942);return{g:JSON.parse(bytes.subarray(20,20+n)),bin:bytes.subarray(28+n)};};
+
+// This verifies the actual encoded and decoded buffers, not a saved "passed"
+// flag. The exported boundary also allows corruption tests without touching
+// any original or current runtime files.
+export async function verifyArchitectureCompressedBytes(record,{sourceBytes,currentBytes,readImage=file=>fs.readFileSync(file)}={}){
+ assert.equal(hashBytes(sourceBytes),record.sourceSha256,'Original raw GLB SHA');
+ assert.equal(sourceBytes.length,record.sourceBytes,'Original raw GLB bytes');
+ assert.equal(hashBytes(currentBytes),record.sha256,'Compressed runtime SHA');
+ assert.equal(currentBytes.length,record.bytes,'Compressed runtime bytes');
+ assert.equal(record.quantization,false,'No geometry quantization is permitted');assert.equal(record.filters,'NONE');
+ const original=glb(sourceBytes),current=glb(currentBytes);await MeshoptDecoder.ready;
+ assert.equal(current.g.bufferViews.length,original.g.bufferViews.length);assert.equal(current.g.images?.length,original.g.images?.length);
+ const external=new Map((record.externalImages??[]).map(image=>[image.index,image]));
+ const externalViews=new Set([...external.keys()].map(i=>original.g.images[i].bufferView));
+ const checked=new Map(record.compressedViews.map(check=>[check.view,check]));let fullViews=0,decodedViews=0;
+ for(let i=0;i<original.g.bufferViews.length;i++){
+  const old=original.g.bufferViews[i],view=current.g.bufferViews[i],raw=original.bin.subarray(old.byteOffset??0,(old.byteOffset??0)+old.byteLength);
+  if(externalViews.has(i)){assert.equal(view.byteLength,4,'External image placeholder');continue;}
+  assert.equal(view.byteLength,old.byteLength,'Original decoded view length '+i);assert.equal(view.byteStride,old.byteStride);
+  const e=view.extensions?.EXT_meshopt_compression;
+  if(e){
+   const check=checked.get(i);assert.ok(check,'Every compressed view requires its exact source record');assert.equal(e.filter,'NONE');
+   const decoded=new Uint8Array(e.count*e.byteStride);
+   MeshoptDecoder.decodeGltfBuffer(decoded,e.count,e.byteStride,current.bin.subarray(e.byteOffset,e.byteOffset+e.byteLength),e.mode,e.filter);
+   assert.equal(decoded.length,check.bytes);assert.equal(hashBytes(decoded),check.sha256,'Decoded buffer SHA '+i);assert.equal(hashBytes(decoded),hashBytes(raw),'Decoded original source buffer SHA '+i);decodedViews++;
+  }else{
+   assert.equal(view.buffer??0,0,'Uncompressed buffer must be the actual GLB BIN');
+   const bytes=current.bin.subarray(view.byteOffset??0,(view.byteOffset??0)+view.byteLength);assert.deepEqual(bytes,raw,'Uncompressed original source buffer '+i);
+  }
+  fullViews++;
+ }
+ assert.equal(decodedViews,record.compressedViews.length,'All recorded compressed views verified');
+ for(const key of['nodes','meshes','accessors','materials','samplers','textures','scenes','scene','animations','skins','asset'])assert.deepEqual(current.g[key],original.g[key],'Compressed glTF semantic '+key);
+ for(const image of record.externalImages??[]){
+  const uri=current.g.images[image.index]?.uri;assert.equal(typeof uri,'string');
+  const file=path.resolve(ROOT,path.posix.dirname(relative(record.url)),uri);
+  assert.ok(file.startsWith(path.join(ROOT,'assets/world-v1/shared-h-01')+path.sep),'Image must resolve to shared image root');
+  const bytes=await readImage(file);assert.equal(bytes.length,image.bytes);assert.equal(hashBytes(bytes),image.sourceEncodedSha256,'Original encoded image bytes '+image.index);
+  const originalImage=original.g.images[image.index],v=original.g.bufferViews[originalImage.bufferView];assert.deepEqual(bytes,original.bin.subarray(v.byteOffset??0,(v.byteOffset??0)+v.byteLength),'Exact original encoded image '+image.index);
+  const{bufferView,...oldMetadata}=originalImage,{uri:ignored,...newMetadata}=current.g.images[image.index];assert.deepEqual(newMetadata,oldMetadata,'Image semantic metadata '+image.index);
+ }
+ for(let i=0;i<(original.g.images??[]).length;i++)if(!external.has(i))assert.deepEqual(current.g.images[i],original.g.images[i],'Embedded image semantic metadata '+i);
+ return{decodedViews,fullBufferViews:fullViews,encodedImages:(record.externalImages??[]).length,sourceSha256:record.sourceSha256,runtimeSha256:record.sha256,decodedAndSemanticBytesVerified:true};
+}
+
+export async function assertArchitectureRuntime(asset,active,expectedRawUrl){
+ const rawPath=relative(active.runtime);assert.equal(sha(active.source),active.sourceSha256,'Blender source SHA '+asset.id);assert.equal(sha(rawPath),active.runtimeSha256,'Original raw GLB SHA '+asset.id);
+ assert.equal(sha(relative(expectedRawUrl)),active.runtimeSha256,'Expected authoring runtime SHA '+asset.id);
+ assert.equal(sha(relative(asset.url)),asset.sha256,'Public runtime SHA '+asset.id);assert.equal(fs.statSync(path.join(ROOT,relative(asset.url))).size,asset.bytes);
+ if(asset.url===expectedRawUrl){assert.equal(asset.sha256,active.runtimeSha256);return{delivery:'original',sourceSha256:active.runtimeSha256};}
+ const revision=path.posix.basename(path.posix.dirname(asset.url));assert.match(revision,/^[a-z0-9-]+$/);
+ const report=read('output/world-v1-'+revision+'-compression.json');
+ const records=report.assets.filter(row=>row.id===asset.id&&row.url===asset.url);assert.equal(records.length,1,'Exactly one active compression record '+asset.id);const record=records[0];
+ assert.equal(record.source,relative(expectedRawUrl),'Compression must derive from exact selected raw GLB');assert.equal(record.sourceSha256,active.runtimeSha256);assert.equal(record.sha256,asset.sha256);assert.equal(record.bytes,asset.bytes);
+ return{delivery:'lossless-meshopt',report:'output/world-v1-'+revision+'-compression.json',...await verifyArchitectureCompressedBytes(record,{sourceBytes:fs.readFileSync(path.join(ROOT,record.source)),currentBytes:fs.readFileSync(path.join(ROOT,relative(asset.url)))})};
+}
 
 function request(port,url,{method='GET',headers={}}={}){
  return new Promise((resolve,reject)=>{const req=http.request({hostname:'127.0.0.1',port,path:url,method,headers},res=>{const chunks=[];res.on('data',chunk=>chunks.push(chunk));res.on('end',()=>resolve({status:res.statusCode,headers:res.headers,body:Buffer.concat(chunks)}));res.on('error',reject);});req.on('error',reject);req.end();});
@@ -60,9 +120,10 @@ function setFixturePosition(client,p,time){Object.assign(client.player,{position
 
 export async function checkArchitectureCatalog(f){
  const {world}=f.catalog,park=world.park,lake=world.lakeLife?world['lake-life-g']:null,lakeLayout=lake?read(path.posix.join(path.posix.dirname(lake.source),'layout.json')):null;
+ const sky=world.skyWorld,skyLayout=sky?read('assets/production/world-v1/sky-world-H-08/layout.json'):null,activeComponent=id=>id==='landmark-sky'&&sky?'sky-landmark-H-08':id;
  const lakeIds=['lake-dock','lake-theatre','lake-fishing','lake-fireworks','lake-waterstage','lake-cafe-room'];
  if(lakeLayout)assert.deepEqual(lakeLayout.destinations.map(d=>d.id),lakeIds);
- assert.deepEqual(park.components,[...COMPONENTS,...(lake?['lake-life-g']:[])]);
+ assert.deepEqual(park.components,[...COMPONENTS.map(activeComponent),...(lake?['lake-life-g']:[])]);
  const destinations=['arrival','wardrobe','landmark:lake',...REGIONS.map(r=>'landmark:'+r),...(world.namedNPCs?.characters??[]).map(d=>'npc:'+d.id),...(world.life?['activity:duet']:[]),...(lake?lakeIds.map(id=>'lake:'+id):[]),...(world.quidditch?['quidditch:mirror-lake']:[])];
  assert.deepEqual(park.destinations.map(d=>d.id).sort(),[...destinations].sort());assert.equal(new Set(park.destinations.map(d=>d.id)).size,destinations.length);
  assert.deepEqual(park.landmarks.map(d=>d.id).sort(),[...REGIONS.map(r=>'landmark:'+r),...(lake?['lake-life']:[])].sort());
@@ -80,21 +141,36 @@ export async function checkArchitectureCatalog(f){
    if(expected.length||removed.length)physicsProof.push({id:label,layer,current:expected.length,removedOld:removed.length});
   }
  }
- function assertAsset(id,active,expectedUrl){
-  const asset=world.assets.find(a=>a.id===id),appearance=world[id]??world.regions.find(r=>r.id===id);assert.ok(asset,id+' manifest asset');assert.ok(appearance,id+' catalog appearance');assert.equal(asset.url,expectedUrl);assert.equal(asset.sha256,active.runtimeSha256);assert.equal(sha(asset.url.slice(1)),active.runtimeSha256);assert.equal(sha(active.runtime.replace(/^\//,'')),active.runtimeSha256);assert.equal(fs.statSync(path.join(ROOT,asset.url)).size,asset.bytes);assert.equal(sha(active.source),active.sourceSha256);assert.equal(appearance.sourceSha256,active.sourceSha256);assert.equal(appearance.runtimeSha256,active.runtimeSha256);assert.equal(appearance.colliders,undefined,'Catalog must not duplicate per-component physics');return asset;
+ async function assertAsset(id,active,expectedUrl){
+  const asset=world.assets.find(a=>a.id===id),appearance=world[id]??world.regions.find(r=>r.id===id);assert.ok(asset,id+' manifest asset');assert.ok(appearance,id+' catalog appearance');
+  const delivery=await assertArchitectureRuntime(asset,active,expectedUrl);assert.equal(appearance.source,active.source);assert.equal(appearance.sourceSha256,active.sourceSha256);assert.ok([active.runtimeSha256,asset.sha256].includes(appearance.runtimeSha256),'Catalog runtime must match raw source or selected lossless derivative');assert.equal(sha(relative(appearance.runtime)),appearance.runtimeSha256,'Catalog runtime path and SHA must match');assert.equal(appearance.colliders,undefined,'Catalog must not duplicate per-component physics');return{...asset,delivery};
  }
  for(const id of COMPONENTS){
   const original=read(`assets/world-v1/${id}/layout.json`),replacement=patchById.get(id),active=replacement??original;assert.equal(original.id,id);assert.equal(sha(original.source),original.sourceSha256);assert.equal(sha(original.runtime.replace(/^\//,'')),original.runtimeSha256);assert.ok(original.sharedNodes.length);for(const root of [...original.sharedNodes,...original.nightNodes,...original.dayNodes])assert.equal(typeof root,'string');
-  const asset=assertAsset(id,active,`/assets/world-v1/${replacement?.newAssetId??id}.glb`);assertPhysics(active,replacement?original:null,id);
-  evidence.push({id,bytes:asset.bytes,runtimeSha256:asset.sha256,sourceSha256:active.sourceSha256,originalSource:original.source,originalSourceSha256:original.sourceSha256,replacement:replacement?.newAssetId??null,colliders:active.colliders.length});
+  // H08 replaces only the old sky visual. Its terminal rooms/stairs/railings
+  // still use every exact old authored collider and support, exactly once.
+  if(id==='landmark-sky'&&sky){assertPhysics(original,null,'landmark-sky-retained-H08');continue;}
+  const asset=await assertAsset(id,active,`/assets/world-v1/${replacement?.newAssetId??id}.glb`);assertPhysics(active,replacement?original:null,id);
+  evidence.push({id,bytes:asset.bytes,runtimeSha256:asset.sha256,sourceSha256:active.sourceSha256,originalSource:original.source,originalSourceSha256:original.sourceSha256,replacement:replacement?.newAssetId??null,colliders:active.colliders.length,delivery:asset.delivery});
+ }
+ if(sky){
+  assert.equal(sha(skyLayout.source),skyLayout.sourceSha256);assert.equal(sky.sourceSha256,skyLayout.sourceSha256);assert.equal(sky.replaceLegacySkyEllipse,true);
+  assert.deepEqual(sky.bootstrapAssets,['sky-district-lod-H-08']);assert.deepEqual(sky.nearAssets,['sky-island-H-08','sky-landmark-H-08']);
+  assert.ok((sky.disabledAssetIds??sky.disableOldAssetIds).includes('landmark-sky'));assert.ok(!world.distantLandmarks.some(x=>x.regionId==='sky'));
+  const hidden=sky.hiddenLegacyNodes??sky.hideOldVisualNodes;assert.ok(hidden.some(x=>x.assetId==='terrain-structures'&&x.nodes.includes('sky-walkable-floor')&&x.nodes.includes('sky-island-closed-cliff-rim')));
+  for(const runtime of skyLayout.assets){
+   const active={source:skyLayout.source,sourceSha256:skyLayout.sourceSha256,runtime:runtime.runtime,runtimeSha256:runtime.runtimeSha256},asset=await assertAsset(runtime.id,active,'/'+relative(runtime.runtime));
+   const originalGLB=glb(fs.readFileSync(path.join(ROOT,runtime.runtime))).g,phase=world[runtime.id].nightNodes??[];assert.deepEqual(phase,runtime.id==='sky-island-H-08'?[]:['WILD_SKY_NIGHT_ROOT']);for(const name of phase)assert.ok(originalGLB.nodes.some(n=>n.name===name),'Actual night root '+name);
+   evidence.push({id:runtime.id,sourceSha256:skyLayout.sourceSha256,runtimeSha256:asset.sha256,originalSource:skyLayout.source,replacesVisualOnly:runtime.id==='sky-landmark-H-08'?'landmark-sky':null,oldAuthoredSkyPhysicsRetained:true,delivery:asset.delivery});
+  }
  }
  for(const replacement of patches){
   assert.equal(replacement.replacePhysics,true);assert.equal(sha(replacement.oldSource),replacement.oldSourceSha256);assert.equal(sha(replacement.source),replacement.sourceSha256);assert.equal(sha(replacement.runtime),replacement.runtimeSha256);
   const derivative=read(`assets/production/world-v1/interiors-g/shell-derivatives/${replacement.oldAssetId}/layout.json`);assert.equal(derivative.sourceSha256,replacement.sourceSha256);assert.equal(derivative.runtimeSha256,replacement.runtimeSha256);assert.deepEqual(derivative.colliders,replacement.colliders);assert.deepEqual(derivative.walkSurfaces??[],replacement.walkSurfaces??[]);
-  if(!COMPONENTS.includes(replacement.oldAssetId)){const reference=sourcePlan.find(s=>s.assetId===replacement.oldAssetId);assert.ok(reference,'Original source audit reference '+replacement.oldAssetId);const original=read(reference.layout);assert.equal(original.id,replacement.oldAssetId);assert.equal(replacement.oldSource,reference.source);assertAsset(replacement.oldAssetId,replacement,`/assets/world-v1/${replacement.newAssetId}.glb`);assertPhysics(replacement,original,replacement.oldAssetId);}
+  if(!COMPONENTS.includes(replacement.oldAssetId)){const reference=sourcePlan.find(s=>s.assetId===replacement.oldAssetId);assert.ok(reference,'Original source audit reference '+replacement.oldAssetId);const original=read(reference.layout);assert.equal(original.id,replacement.oldAssetId);assert.equal(replacement.oldSource,reference.source);await assertAsset(replacement.oldAssetId,replacement,`/assets/world-v1/${replacement.newAssetId}.glb`);assertPhysics(replacement,original,replacement.oldAssetId);}
  }
- if(lake){assert.equal(lakeLayout.id,'lake-life-g');assert.equal(world.assets.find(a=>a.id==='lake-life-g').kind,'authored-lake-life');assertAsset('lake-life-g',lakeLayout,'/assets/world-v1/lake-life-g.glb');assertPhysics(lakeLayout,null,'lake-life-g');}
- for(const landmark of park.landmarks){if(landmark.id==='lake-life'){assert.equal(landmark.assetId,'lake-life-g');assert.equal(landmark.regionId,'common');assert.ok(landmark.position?.length===3&&landmark.position.every(Number.isFinite));continue;}assert.ok(REGIONS.includes(landmark.regionId));assert.equal(landmark.id,'landmark:'+landmark.regionId);assert.equal(landmark.assetId,'landmark-'+landmark.regionId);assert.ok(landmark.photo?.every(Number.isFinite));assert.ok(Number.isFinite(landmark.yaw));}
+ if(lake){assert.equal(lakeLayout.id,'lake-life-g');assert.equal(world.assets.find(a=>a.id==='lake-life-g').kind,'authored-lake-life');await assertAsset('lake-life-g',lakeLayout,'/assets/world-v1/lake-life-g.glb');assertPhysics(lakeLayout,null,'lake-life-g');}
+ for(const landmark of park.landmarks){if(landmark.id==='lake-life'){assert.equal(landmark.assetId,'lake-life-g');assert.equal(landmark.regionId,'common');assert.ok(landmark.position?.length===3&&landmark.position.every(Number.isFinite));continue;}assert.ok(REGIONS.includes(landmark.regionId));assert.equal(landmark.id,'landmark:'+landmark.regionId);assert.equal(landmark.assetId,activeComponent('landmark-'+landmark.regionId));assert.ok(landmark.photo?.every(Number.isFinite));assert.ok(Number.isFinite(landmark.yaw));}
  return {components:evidence,replacementShells:patches.map(p=>({oldAssetId:p.oldAssetId,newAssetId:p.newAssetId,sourceSha256:p.sourceSha256,oldSourceSha256:p.oldSourceSha256,runtimeSha256:p.runtimeSha256})),lake:lake?{sourceSha256:lakeLayout.sourceSha256,runtimeSha256:lakeLayout.runtimeSha256,colliders:lakeLayout.colliders.length,walkSurfaces:lakeLayout.walkSurfaces.length}:null,physicsProof,destinations:park.destinations.map(d=>d.id),newVisibleNPCs:9,customizationReady:false};
 }
 
@@ -188,15 +264,17 @@ export async function checkActualCoreAndLandmarkTurnIn(f){
 
 export async function checkConditionalArchitectureHTTP(f){
  const rows=[];
- for(const url of['/src/world-v1/client.js','/assets/world-v1/arrival-landmarks.glb']){
+ const arrival=f.catalog.world.assets.find(a=>a.id==='arrival-landmarks');assert.ok(arrival);
+ for(const url of['/src/world-v1/client.js',arrival.url]){
   for(const encoding of['identity','gzip']){
    const head=await request(f.app.port,url,{method:'HEAD',headers:{'Accept-Encoding':encoding}});assert.equal(head.status,200);assert.match(head.headers.etag,/^W\//);assert.equal(head.headers['cache-control'],'no-cache');assert.equal(head.headers.vary,'Accept-Encoding');assert.ok(Number(head.headers['content-length'])>0);
    const conditional=await request(f.app.port,url,{headers:{'Accept-Encoding':encoding,'If-None-Match':head.headers.etag}});assert.equal(conditional.status,304);assert.equal(conditional.body.length,0);assert.equal(conditional.headers['content-encoding'],undefined);assert.equal(conditional.headers['content-length'],undefined);assert.equal(conditional.headers.etag,head.headers.etag);assert.equal(conditional.headers.vary,'Accept-Encoding');
    rows.push({url,requestedEncoding:encoding,actualEncoding:head.headers['content-encoding']??'identity',etag:head.headers.etag,headLength:Number(head.headers['content-length']),conditionalStatus:304,downloadedModelBytes:0});
   }
  }
- for(const id of COMPONENTS){const source=f.catalog.world[id].source;assert.equal((await request(f.app.port,'/'+source,{method:'HEAD'})).status,404,'Production Blender source must remain private');}
- return {requests:rows,productionSources404:8};
+ const componentIds=COMPONENTS.map(id=>id==='landmark-sky'&&f.catalog.world.skyWorld?'sky-landmark-H-08':id),sources=[...new Set(componentIds.map(id=>f.catalog.world[id].source))];
+ for(const source of sources)assert.equal((await request(f.app.port,'/'+source,{method:'HEAD'})).status,404,'Production Blender source must remain private');
+ return {requests:rows,productionSources404:sources.length};
 }
 
 export const PARK_ARCHITECTURE_CHECKS=[

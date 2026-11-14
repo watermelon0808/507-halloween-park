@@ -1,4 +1,7 @@
 import { WORLD_V1_DATA as D } from './terrain-data.js';
+import {createSkyWorldCollisionH} from './sky-world-collision-h.js';
+import {SKY_SHAPE_H_DATA} from './sky-shape-h-data.js';
+const authoredSky=createSkyWorldCollisionH(SKY_SHAPE_H_DATA);
 export { WORLD_V1_DATA } from './terrain-data.js';
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
 const mix=(a,b,t)=>a+(b-a)*t;
@@ -87,7 +90,7 @@ function rawLayerHeight(x,z,layer){const floor=layer==='cave'?D.cave.floor:D.sky
 export function getLayerSurface(x,z,layer){const k=2,x0=Math.floor(x/k)*k,z0=Math.floor(z/k)*k,tx=(x-x0)/k,tz=(z-z0)/k,h=(x,z)=>rawLayerHeight(x,z,layer);const a=h(x0,z0),b=h(x0+k,z0),c=h(x0+k,z0+k),e=h(x0,z0+k);return {id:layer+'-floor',layer,height:tx+tz<=1?a+(b-a)*tx+(e-a)*tz:c+(e-c)*(1-tx)+(b-c)*(1-tz),normal:{x:0,y:1,z:0},walkable:true};}
 function caveFloor(x,z){return getLayerSurface(x,z,'cave').height;}
 function skyFloor(x,z){return getLayerSurface(x,z,'sky').height;}
-export function getSkyUnderside(x,z){const r=radial({x,z},D.sky),a=D.sky.undersideProfile;if(r>1)return null;for(let i=1;i<a.length;i++)if(r<=a[i][0])return D.sky.floor+mix(a[i-1][1],a[i][1],(r-a[i-1][0])/(a[i][0]-a[i-1][0]));return D.sky.floor-.5;}
+export function getSkyUnderside(x,z){if(authoredSky.replaceLegacyIsland)return authoredSky.getUndersideHeight(x,z);const r=radial({x,z},D.sky),a=D.sky.undersideProfile;if(r>1)return null;for(let i=1;i<a.length;i++)if(r<=a[i][0])return D.sky.floor+mix(a[i-1][1],a[i][1],(r-a[i-1][0])/(a[i][0]-a[i-1][0]));return D.sky.floor-.5;}
 export function getCaveCeiling(x,z){
  if(isLiftShaft(x,z))return null;
  const core=radial({x,z},D.cave)<1?D.cave.ceiling+1.2*Math.sin(x*.025)*Math.cos(z*.035):-Infinity;
@@ -99,13 +102,13 @@ export function getGroundSurface(p,{layer='auto',maxStep=.65}={}){
  add(sampleBaseSurface(p.x,p.z));
  for(const r of roadLines.values()){if(r.b==='lift-top'&&isLiftShaft(p.x,p.z))continue;const q=nearest(p,r);if(q.distance<=r.width/2)add({id:r.id,layer:roadLayer(r,q.s),height:getRoadHeightAt(r.id,p.x,p.z),normal:{x:0,y:1,z:0},walkable:true});}
  if(radial(p,D.cave)<1)add({id:'cave-floor',layer:'cave',height:caveFloor(p.x,p.z),normal:{x:0,y:1,z:0},walkable:true});
- if(radial(p,D.sky)<=1)add({id:'sky-floor',layer:'sky',height:skyFloor(p.x,p.z),normal:{x:0,y:1,z:0},walkable:true});
+ if(authoredSky.replaceLegacyIsland){const top=authoredSky.topSurface(p,{maxStep});if(top)add({...top,normal:{x:0,y:1,z:0}});}else if(radial(p,D.sky)<=1)add({id:'sky-floor',layer:'sky',height:skyFloor(p.x,p.z),normal:{x:0,y:1,z:0},walkable:true});
  if(isInDryCityAir({...p,y:D.dryCity.floor}))add({id:'dry-city-floor',layer:'city',height:D.dryCity.floor,normal:{x:0,y:1,z:0},walkable:true});
  return candidates.sort((a,b)=>b.height-a.height)[0]||null;
 }
 export function getWaterVolume(p){
  if(!finite(p)||isInDryCityAir(p))return null;
- for(const layer of ['sky','cave','ground']){const w=waterField(p.x,p.z,layer);if(!w?.inside)continue;let bottom=layer==='ground'?sampleBaseSurface(p.x,p.z)?.height:w.bottom;if(!Number.isFinite(bottom))bottom=w.bottom;if(p.y>=bottom-.001&&p.y<=w.surface+.02&&bottom<w.surface-.02)return {...w,bottom,depth:w.surface-bottom,layer};}
+ for(const layer of ['sky','cave','ground']){if(layer==='sky'&&authoredSky.replaceLegacyIsland&&!authoredSky.getRockHeights(p.x,p.z))continue;const w=waterField(p.x,p.z,layer);if(!w?.inside)continue;let bottom=layer==='ground'?sampleBaseSurface(p.x,p.z)?.height:w.bottom;if(!Number.isFinite(bottom))bottom=w.bottom;if(p.y>=bottom-.001&&p.y<=w.surface+.02&&bottom<w.surface-.02)return {...w,bottom,depth:w.surface-bottom,layer};}
  return null;
 }
 export function getFlightEnvelope(p){const ceiling=getCaveCeiling(p.x,p.z),inCave=ceiling!==null&&p.y<ceiling;return {min:(inCave?caveFloor(p.x,p.z):(getGroundSurface(p)?.height??0))+.8,max:inCave?ceiling-1.8:D.flight.max};}
@@ -119,7 +122,7 @@ function solidAt(p,bodyHeight,radius,mode){
   const rampAir=ramp.distance<=6&&p.y>=ramp.height&&((ceiling===null)||p.y+bodyHeight<=ceiling);
   if(base&&p.y<base.height+.1&&!caveAir&&!rampAir)return 'GROUND';
  }
- const bottom=getSkyUnderside(p.x,p.z);if(bottom!==null&&p.y<skyFloor(p.x,p.z)-.01&&p.y+bodyHeight>bottom)return 'sky-rock';
+ if(authoredSky.replaceLegacyIsland){const hit=authoredSky.solidOverlap(p,bodyHeight,radius);if(hit)return hit==='sky-H:rock'?'sky-rock':hit;}else{const bottom=getSkyUnderside(p.x,p.z);if(bottom!==null&&p.y<skyFloor(p.x,p.z)-.01&&p.y+bodyHeight>bottom)return 'sky-rock';}
  const caveCeiling=getCaveCeiling(p.x,p.z);if(p.y<0&&caveCeiling!==null&&p.y+bodyHeight>caveCeiling&&p.y<caveCeiling+2)return 'cave-roof';
  for(const b of bridgeLines){for(const box of getBridgeSupports(b.id)){const dx=p.x-box.x,dz=p.z-box.z;if(Math.abs(dx*box.dx+dz*box.dz)<box.halfAlong+radius&&Math.abs(-dx*box.dz+dz*box.dx)<box.halfAcross+radius&&p.y<box.maxY-.01&&p.y+bodyHeight>box.minY)return 'bridge-pier';}const q=nearest(p,b.road),s=q.s-b.s,t=q.distance;if(Math.abs(s)>b.span/2+radius||Math.abs(t)>b.width/2+.3+radius)continue;
   const arch=b.archMin+(b.archCrown-b.archMin)*Math.sqrt(Math.max(0,1-(s/(b.span/2))**2));

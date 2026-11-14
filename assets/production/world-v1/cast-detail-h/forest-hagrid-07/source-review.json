@@ -1,0 +1,92 @@
+{
+  "id": "hagrid",
+  "status": "source-viewed-rework-required-not-integration-selected",
+  "sourceSha256": "c2abc9229082fe361af00f9a66bffef0d5339cef425ff62466ae447e87d50635",
+  "runtimeSha256": "7b54a91b4e1b192d96616d0a69ce928c73217dca131359a2e55957de8d723102",
+  "actualViewsReviewed": [
+    {
+      "id": "hagrid",
+      "view": "side",
+      "path": "assets/production/world-v1/cast-detail-h/forest-hagrid-07/hagrid-side.png",
+      "sha256": "c381afbdc15ecf6a353c66c0f494edd632dbd0a72cdd8514b0dd642dd6f743d3",
+      "sourceSha256": "c2abc9229082fe361af00f9a66bffef0d5339cef425ff62466ae447e87d50635",
+      "actualBlenderRender": true,
+      "nativeClip": "idle",
+      "nativeTimeSeconds": 0,
+      "samples": 16,
+      "width": 768,
+      "height": 878,
+      "device": "GPU",
+      "reviewLevel": "Full source audit view"
+    },
+    {
+      "id": "hagrid",
+      "view": "interact",
+      "path": "assets/production/world-v1/cast-detail-h/forest-hagrid-07/hagrid-interact.png",
+      "sha256": "b13a0fb8cbe1074c147b7f20abd9ae07c9cddb7eb0e4a3dd978dad4988d1ce20",
+      "sourceSha256": "c2abc9229082fe361af00f9a66bffef0d5339cef425ff62466ae447e87d50635",
+      "actualBlenderRender": true,
+      "nativeClip": "interact",
+      "nativeTimeSeconds": 1.5,
+      "samples": 16,
+      "width": 768,
+      "height": 878,
+      "device": "GPU",
+      "reviewLevel": "Full source audit view"
+    },
+    {
+      "id": "hagrid",
+      "view": "interact-back",
+      "path": "assets/production/world-v1/cast-detail-h/forest-hagrid-07/hagrid-interact-back.png",
+      "sha256": "1cd9996ff8e644af56fbce73082b7baa45209b8577c0f1189d4f66cbd15ebb58",
+      "sourceSha256": "c2abc9229082fe361af00f9a66bffef0d5339cef425ff62466ae447e87d50635",
+      "actualBlenderRender": true,
+      "nativeClip": "interact",
+      "nativeTimeSeconds": 1.5,
+      "samples": 16,
+      "width": 768,
+      "height": 878,
+      "device": "GPU",
+      "reviewLevel": "Full source audit view"
+    },
+    {
+      "id": "hagrid",
+      "view": "face",
+      "path": "assets/production/world-v1/cast-detail-h/forest-hagrid-07/hagrid-face.png",
+      "sha256": "5ae1b9e4529fdde87adf272d3ca2f6181accece279ea8490cdd5a4249054869e",
+      "sourceSha256": "c2abc9229082fe361af00f9a66bffef0d5339cef425ff62466ae447e87d50635",
+      "actualBlenderRender": true,
+      "nativeClip": "idle",
+      "nativeTimeSeconds": 0,
+      "samples": 16,
+      "width": 768,
+      "height": 878,
+      "device": "GPU",
+      "reviewLevel": "Full source audit view"
+    }
+  ],
+  "actuallyObserved": [
+    "Exact side, native feeding front/back and face were opened. Rest boot/welt section is more coherent, back feeding cloth stays covered, and actual knee diameter preservation improves from 60.18% to 99.97% in CPU skin samples. Nevertheless feeding trouser silhouette still reads as bulging bent columns and the ankle/boot sits at an unnatural angle; the flat soft face and thick moustache remain unlike the mature film portrait. Technical joint regression passes do not make this art integration-ready. Keep WIP, not ready or public. Root requested no additional revision in this release."
+  ],
+  "reworkAfterActualSourceViews": [
+    "H06 actual image-driven half-angle weighted knee ring and fitted boot/welt cross-sections",
+    "H06 actual film comparison: nose bridge/alae and longer side/back hair contour"
+  ],
+  "remaining": [
+    "Feeding trouser shape remains bulky and ankle angle is unnatural despite local skin-chord test passing",
+    "Film-mature face, organic beard/moustache and full long hair still insufficiently faithful",
+    "Exact H07 static front/back views are missing; do not use H06 pictures as H07 static review"
+  ],
+  "technicalEvidence": [
+    "geometry-verification.json",
+    "wardrobe-motion-verification.json",
+    "contact-motion-verification.json",
+    "knee-motion-verification.json"
+  ],
+  "sourceReviewedByAgent": true,
+  "sourceVisualReviewPassed": false,
+  "integrationEligible": false,
+  "originalFidelityAccepted": false,
+  "userApproved": false,
+  "runtimeIntegrated": false
+}

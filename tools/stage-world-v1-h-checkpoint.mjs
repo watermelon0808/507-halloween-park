@@ -1,0 +1,26 @@
+// Explicit checkpoint selection: preserve chosen editable work, never stage the
+// many superseded local binary drafts or unrelated desktop files recursively.
+import fs from'node:fs';import path from'node:path';import crypto from'node:crypto';import{execFileSync}from'node:child_process';
+const root=path.resolve(import.meta.dirname,'..'),files=new Set(),sha=b=>crypto.createHash('sha256').update(b).digest('hex');
+function add(file){if(typeof file!=='string'||file.includes('..')||path.isAbsolute(file)||file.includes('\\'))throw Error('Invalid checkpoint path');if(!fs.statSync(path.join(root,file)).isFile())throw Error('Not a regular file '+file);files.add(file);}
+for(const index of['assets/production/world-v1/cast-detail-h/forest-h-wip-delivery.json','assets/production/world-v1/cast-detail-h/H-current-deliverables.json','output/sky-H-01/H08-selected-current-deliverables.json']){
+ const report=JSON.parse(fs.readFileSync(path.join(root,index)));for(const row of report.files){const file=row.path,b=fs.readFileSync(path.join(root,file));if(b.length!==row.bytes||sha(b)!==row.sha256)throw Error('Selected source changed '+file);add(file);}add(index);
+}
+for(const folder of['assets/world-v1/stream-h-02','assets/world-v1/sky-stream-h-01','assets/world-v1/shared-h-01','assets/world-v1/cast-h'])for(const entry of fs.readdirSync(path.join(root,folder),{withFileTypes:true})){if(!entry.isFile())throw Error('Unexpected nested asset');add(folder+'/'+entry.name);}
+const modified=execFileSync('git',['diff','--name-only'],{cwd:root,encoding:'utf8',windowsHide:true}).trim().split(/\r?\n/).filter(Boolean);
+for(const file of modified){if(file.startsWith('output/'))throw Error('Historical report changed; retain it and select H evidence explicitly: '+file);add(file);}
+for(const file of[
+ 'src/world-v1/load-plan.js','src/world-v1/npc-focus-h.js','src/world-v1/sky-shape-h-data.js','src/world-v1/sky-shape-h-data.js.gz','src/world-v1/sky-shape-h-data.js.br','src/world-v1/sky-world-collision-h.js','src/world-v1/sky-world-view-h.js',
+ 'tests/world-v1-h-external-textures.test.mjs','tests/world-v1-load-plan-h.test.mjs','tests/world-v1-npc-focus-h.test.mjs','tests/world-v1-sky-world-collision-h.test.mjs','tests/world-v1-sky-view-h.test.mjs','tests/world-v1-static-h-compression.test.mjs','tests/world-v1-visitor-map-clusters.test.mjs',
+ 'tools/compress-world-v1-h-glb.py','tools/verify-world-v1-h-lossless.mjs','tools/register-world-v1-h-runtime.mjs','tools/prepare-world-v1-static-h-compression.mjs','tools/freeze-world-v1-h.mjs','tools/verify-world-v1-H-backup.mjs','tools/audit-world-v1-h-evidence.mjs','tools/stage-world-v1-h-checkpoint.mjs',
+ 'dev/h-local-entry.cjs','dev/h-native-map-feed.cjs','dev/h-native-named.cjs','dev/h-native-sky.cjs','dev/h-public-entry.cjs','dev/h-public-resume.cjs','dev/h-tour-region.cjs','dev/h-tour-underground.cjs','dev/h-tour-ancient.cjs','dev/h-tour-anime.cjs','tools/record-world-v1-h-history.mjs','tools/verify-world-v1-H-public.mjs',
+ 'docs/H实际试玩与整改验收.md','docs/H真实试玩与改进.md',
+ 'output/H-lossless-runtime-verification.json','output/H-cast-technical-verification.json','output/H-map-clusters-verification.json','output/H-npc-focus-verification.json','output/H-native-map-feed-verification.json','output/H-static-cast-residents-verification.json','output/H-evidence-metadata-verification.json','output/H-runtime-static-compression.json','output/H-runtime-selected-assets.json','output/template-texture-sharing-verification.json','output/world-v1-stream-h-02-compression.json','output/world-v1-H-freeze.json',
+ 'output/H-full-tests-01.tap','output/H-full-tests-02.tap','output/H-full-tests-03.tap','output/H-full-tests-04.tap','output/H-frozen-entry-raw.txt','output/H-frozen-named-raw.txt','output/H08-native-sky-raw.txt',
+ 'output/playwright/H08-native-sky-day.png','output/playwright/H08-native-sky-night.png','output/playwright/H08-native-flight-cast.png','output/playwright/H-native-feed-result.png','output/playwright/H-tour-anime-night.png','output/playwright/H-local-entry.png','output/playwright/H-native-noface-ticket-final.png'
+])add(file);
+for(const file of['output/H-public-delivery-verification.json','output/H-public-entry-raw.txt','output/H-public-browser-verification.json','output/H-native-final-verification.json','output/playwright/H-public-entry.png','docs/project-history/H回归记录.md'])if(fs.existsSync(path.join(root,file)))add(file);
+const selected=[...files].sort(),records=selected.map(file=>({path:file,bytes:fs.statSync(path.join(root,file)).size,sha256:sha(fs.readFileSync(path.join(root,file)))}));
+fs.writeFileSync(path.join(root,'output/H-checkpoint-selected-files.json'),JSON.stringify({scope:'Explicit H source/runtime/evidence checkpoint, not final art approval. Superseded local binary versions are excluded.',files:records,fileCount:records.length,bytes:records.reduce((s,r)=>s+r.bytes,0)},null,2)+'\n');
+if(process.argv.includes('--stage')){for(let at=0;at<selected.length;at+=50)execFileSync('git',['add','-f','--',...selected.slice(at,at+50)],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});execFileSync('git',['add','-f','--','output/H-checkpoint-selected-files.json'],{cwd:root,windowsHide:true,stdio:['ignore','pipe','pipe']});}
+console.log(JSON.stringify({files:records.length,bytes:records.reduce((s,r)=>s+r.bytes,0),staged:process.argv.includes('--stage')}));

@@ -27,13 +27,15 @@ function interpretation(t){
 }
 const rgba8=t=>(t.image?.width??t.image?.naturalWidth??0)*(t.image?.height??t.image?.naturalHeight??0)*4;
 export function createTemplateTextureCache(){
+ const externalImages=new Map();
+ function registerExternal(rows=[]){for(const row of rows){const m=/^\/assets\/world-v1\/shared-h-01\/([a-f0-9]{64})\.(png|jpg)$/.exec(row.url||'');if(m&&m[1]===row.sha256&&Number.isSafeInteger(row.bytes)&&row.bytes>0)externalImages.set(m[1]+'.'+m[2],{sha256:row.sha256,encodedBytes:row.bytes,mimeType:m[2]==='png'?'image/png':'image/jpeg'});}}
  const canonical=new Map(),parserImages=new WeakMap(),prepared=new WeakMap(),payloads=new Set(),seenInputImages=new WeakSet();let inputTextures=0,inputImages=0,replacedTextures=0,skippedTextures=0,rgba8BytesBefore=0,rgba8ImageBytesBefore=0;
  async function payload(parser,t){
   const index=parser.associations?.get(t)?.textures,def=parser.json?.textures?.[index];
   // Extension-selected sources, external URLs, custom uploads and unresolved
   // clone associations are left untouched rather than guessed.
   if(!Number.isInteger(index)||!def||Object.keys(def.extensions??{}).length||t.onUpdate||t.mipmaps?.length)return null;
-  const image=parser.json.images?.[def.source];if(!Number.isInteger(image?.bufferView))return null;
+  const image=parser.json.images?.[def.source];if(typeof image?.uri==='string'){const match=/^(?:\.\.\/shared-h-01\/|\/assets\/world-v1\/shared-h-01\/)([a-f0-9]{64}\.(?:png|jpg))$/.exec(image.uri);return match?externalImages.get(match[1])??null:null;}if(!Number.isInteger(image?.bufferView))return null;
   let images=parserImages.get(parser);if(!images){images=new Map();parserImages.set(parser,images);}
   if(!images.has(image.bufferView))images.set(image.bufferView,(async()=>{const bytes=await parser.getDependency('bufferView',image.bufferView);return{sha256:await templatePayloadSha256(bytes),encodedBytes:bytes.byteLength,mimeType:image.mimeType??null};})());
   return images.get(image.bufferView);
@@ -59,5 +61,5 @@ export function createTemplateTextureCache(){
    return{inputTextures:textures.size,replacedTextures:replaced,skippedTextures:skipped};
   })();prepared.set(gltf,operation);return operation;
  }
- return{share,stats(){const images=new Set([...canonical.values()].map(e=>e.texture.image));return{inputTextures,inputImages,replacedTextures,skippedTextures,uniquePayloads:payloads.size,uniqueTextures:canonical.size,uniqueImages:images.size,rgba8BytesBefore,rgba8ImageBytesBefore,rgba8BytesAfter:[...canonical.values()].reduce((n,e)=>n+rgba8(e.texture),0),scope:'Theoretical base-level RGBA8 of referenced textures/images. Does not include mipmaps/driver overhead and is not a measured GPU/VRAM/FPS result.'};}};
+ return{share,registerExternal,stats(){const images=new Set([...canonical.values()].map(e=>e.texture.image));return{inputTextures,inputImages,replacedTextures,skippedTextures,uniquePayloads:payloads.size,uniqueTextures:canonical.size,uniqueImages:images.size,rgba8BytesBefore,rgba8ImageBytesBefore,rgba8BytesAfter:[...canonical.values()].reduce((n,e)=>n+rgba8(e.texture),0),scope:'Theoretical base-level RGBA8 of referenced textures/images. Does not include mipmaps/driver overhead and is not a measured GPU/VRAM/FPS result.'};}};
 }

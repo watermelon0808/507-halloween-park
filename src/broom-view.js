@@ -4,7 +4,7 @@ import { createBroomModel } from './broom-model.js';
 
 export function createBroomView(camera){
   const root=new THREE.Group();root.name='broom-first-person';root.visible=false;camera.add(root);
-  const model=createBroomModel();model.position.set(0,-.31,-.22);root.add(model);
+  const model=createBroomModel();model.position.set(.12,-.48,-.72);root.add(model);
   // Real arms are provided by createFirstPersonHands, using the avatar geometry.
   return{root,getHandTargets(){const result={};for(const side of ['left','right']){const marker=model.getObjectByName('broom-grip-'+side);if(marker)result[side]=camera.worldToLocal(marker.getWorldPosition(new THREE.Vector3()));}return result;},getGripAxis(){return model.getWorldDirection(new THREE.Vector3());},update(active,time,bank=0,moving=false,action=null){
     const state=getActionState(action,time),transition=isActionBusy(action,time)&&action.kind.startsWith('broom-');

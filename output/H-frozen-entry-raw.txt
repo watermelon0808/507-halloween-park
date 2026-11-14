@@ -1,0 +1,15 @@
+### Result
+{"ready":true,"readyMs":3582,"errors":[],"stats":{"loaded":["terrain-water","ambient-spirits-f","spirits","element-projectiles","parade-cast-first-06","practicals","terrain-base","ride-carousel","landscape","corrections","life-common","parade-cast-second-05","sky-district-lod-H-08","street-common","seasonal","arrival-landmarks","terrain-structures","parade-cast-ghibli-three-03","common","parade-cast-h-sally-04","interiors-g-common","parade-cast-academy-cast"],"calls":4567,"triangles":26350788,"textures":425,"fps":32,"self":{"x":0,"y":4.014999866485596,"z":68},"primary":{"uniqueReadyModels":37,"definedModels":100,"requestedTotal":100,"loadedLibraries":5,"visibleGuests":4,"posedGuests":0,"serviceInstances":16}}}
+### Ran Playwright code
+```js
+await (async page=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));const started=Date.now();await page.goto('http://127.0.0.1:8797/public/world-v1.html?room=H_FROZEN_REVIEW&review=1');
+ try{await page.waitForFunction(()=>window.worldV1Review?.stats().ready,null,{timeout:30000});}catch{return{ready:false,elapsedMs:Date.now()-started,loading:await page.locator('#load-text').textContent(),errors};}
+ const readyMs=Date.now()-started;await page.locator('#enter').click();await page.waitForFunction(()=>worldV1Review.stats().playing,null,{timeout:10000});await page.waitForTimeout(1000);await page.screenshot({path:'output/playwright/H-frozen-entry.png'});
+ return{ready:true,readyMs,errors,stats:await page.evaluate(()=>{const s=worldV1Review.stats();return{loaded:s.loaded,calls:s.calls,triangles:s.triangles,textures:s.textures,fps:s.fps,self:s.self.position,primary:s.parkCast}})};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:8797/public/world-v1.html?room=H_FROZEN_REVIEW&review=1
+- Page Title: 暮光乐园 · 连续世界

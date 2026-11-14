@@ -1,0 +1,17 @@
+// First entry keeps the actual entrance, operating scenery and skyline.
+// Remote activities are loaded when a visitor chooses or reaches that region.
+export function bootstrapAssetIds(world){
+ const ids=['terrain-base','terrain-structures','terrain-water','common','ride-carousel','landscape',...(world.seasonal?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons']),...(world.life?.components?.includes('life-common')?['life-common']:[]),...(world.streets?.components?.includes('street-common')?['street-common']:[]),...(world.spirits?['spirits']:[]),...(world.park?.components?.includes('arrival-landmarks')?['arrival-landmarks']:[]),...(world['ambient-spirits-f']?['ambient-spirits-f']:[]),...(world.distantLandmarks||[]).map(d=>d.assetId),...(world.skyWorld?.bootstrapAssets||[])];
+ const known=new Set(world.assets.map(a=>a.id));return[...new Set(ids)].filter(id=>known.has(id));
+}
+export function arrivalAssetIds(world,region,extra=[]){
+ const known=new Set(world.assets.map(a=>a.id));
+ return[...new Set([region,...extra,...(world.life?.components||[]).filter(id=>id==='life-'+region),...(world.streets?.components||[]).filter(id=>id==='street-'+region),...(world.park?.landmarks||[]).filter(l=>l.regionId===region).map(l=>l.assetId),...(region==='sky'?world.skyWorld?.nearAssets||[]:[])])].filter(id=>known.has(id));
+}
+export function shouldStreamRegion(region,distance,currentRegion,position){
+ if(region===currentRegion)return true;
+ // Surface visitors cannot see either enclosed subterranean district.
+ // Their complete near scene starts while descending, or during map arrival.
+ if((region==='ocean'||region==='underground')&&position.y> -3)return false;
+ return distance<420;
+}

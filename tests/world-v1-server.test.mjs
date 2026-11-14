@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {WebSocket} from 'ws';
 import http from 'node:http';
-import {gunzipSync} from 'node:zlib';
+import {gunzipSync,brotliDecompressSync} from 'node:zlib';
 import {createWorldV1Server} from '../world-v1-server.mjs';
 import {getWorldSurface,resolveWorldStep} from '../src/world-v1/game-rules.js';
 import {getRideSeatPose,worldPathLength,worldDistance} from '../src/world-v1/game-rules.js';
@@ -48,7 +48,7 @@ test('six real clients start 3v3, a travelling fireball scores only on arrival a
 });
 test('world API gzip is negotiated with exact transferred lengths and a working identity response',async t=>{
   const app=await createWorldV1Server({port:0,host:'127.0.0.1'});t.after(()=>app.close());const request=encoding=>new Promise((resolve,reject)=>{http.get({hostname:'127.0.0.1',port:app.port,path:'/api/world',headers:{'Accept-Encoding':encoding}},res=>{const chunks=[];res.on('data',b=>chunks.push(b));res.on('end',()=>resolve({headers:res.headers,body:Buffer.concat(chunks)}));res.on('error',reject);}).on('error',reject);});
-  const gz=await request('br, gzip;q=1'),plain=await request('gzip;q=0, identity');assert.equal(gz.headers['content-encoding'],'gzip');assert.equal(gz.headers.vary,'Accept-Encoding');assert.equal(Number(gz.headers['content-length']),gz.body.length);assert.equal(plain.headers['content-encoding'],undefined);assert.equal(Number(plain.headers['content-length']),plain.body.length);const decoded=JSON.parse(gunzipSync(gz.body)),original=JSON.parse(plain.body);assert.deepEqual(decoded.worldColliders,original.worldColliders);assert.ok(decoded.rideDefs.ferris?.seats?.length||Object.keys(decoded.rideDefs).length===0);assert.ok(gz.body.length<plain.body.length*.5);t.diagnostic(`API transfer: gzip ${gz.body.length} bytes, identity ${plain.body.length} bytes`);
+  const gz=await request('gzip'),br=await request('br, gzip;q=1'),plain=await request('gzip;q=0, identity');assert.equal(gz.headers['content-encoding'],'gzip');assert.equal(br.headers['content-encoding'],'br');assert.equal(gz.headers.vary,'Accept-Encoding');assert.equal(Number(gz.headers['content-length']),gz.body.length);assert.equal(Number(br.headers['content-length']),br.body.length);assert.equal(plain.headers['content-encoding'],undefined);assert.equal(Number(plain.headers['content-length']),plain.body.length);assert.ok(brotliDecompressSync(br.body).equals(plain.body));const decoded=JSON.parse(gunzipSync(gz.body)),original=JSON.parse(plain.body);assert.deepEqual(decoded.worldColliders,original.worldColliders);assert.ok(decoded.rideDefs.ferris?.seats?.length||Object.keys(decoded.rideDefs).length===0);assert.ok(gz.body.length<plain.body.length*.5);t.diagnostic(`API transfer: Brotli ${br.body.length} bytes, gzip ${gz.body.length} bytes, identity ${plain.body.length} bytes`);
 });
 test('four actual Blender ride tables drive full walk, sit, native cycle, stand and exit authority',async t=>{
   const frozen=JSON.parse(fs.readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url))).rides;let time=1.79e9;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});t.after(()=>app.close());const defs=(await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json())).rideDefs;assert.equal(Object.keys(defs).length,4);const c=await connect(app.port,'rides','Rider'),room=app.rooms.get('rides');

@@ -1,0 +1,137 @@
+{
+  "checkedAt": "2026-11-14T12:37:37.149Z",
+  "passed": true,
+  "scope": "Current working H CPU and isolated localhost HTTP only. No live service restarted, no GPU/browser measurement, no publication, and no full-suite pass claim.",
+  "tests": {
+    "combined": {
+      "tests": 10,
+      "pass": 10,
+      "fail": 0,
+      "concurrency": 2,
+      "raw": "output/H-static-cast-residents-targeted-03.log"
+    },
+    "legacyAPI": {
+      "tests": 1,
+      "pass": 1,
+      "fail": 0,
+      "raw": "output/H-server-api-encoding-targeted.log"
+    },
+    "totalTargeted": 11
+  },
+  "static": {
+    "compression": [
+      {
+        "source": "src/world-v1/sky-shape-h-data.js",
+        "sourceBytes": 3116911,
+        "sourceSha256": "258be2425f8621e13fbc1f23a240cadea85a3eea3efa1b595a2ab5b29c32dc31",
+        "sourceMtimeMs": 1794656948691.7134,
+        "originalUnchanged": true,
+        "encodings": [
+          {
+            "encoding": "gzip",
+            "path": "src/world-v1/sky-shape-h-data.js.gz",
+            "bytes": 751150,
+            "sha256": "11d196c34f616a03958c6d419382d6298b36095b3b827e4e9dc1a8b0ac8dd753",
+            "mtimeMs": 1794656948693,
+            "roundTripByteEquivalent": true,
+            "savingPercent": 75.9
+          },
+          {
+            "encoding": "br",
+            "path": "src/world-v1/sky-shape-h-data.js.br",
+            "bytes": 450274,
+            "sha256": "ed3a2819c09650cdbfff8808c542eb4d238c8ea3ec7565c52c61e1eacbbef9a1",
+            "mtimeMs": 1794656948693,
+            "roundTripByteEquivalent": true,
+            "savingPercent": 85.55
+          }
+        ]
+      }
+    ],
+    "coverage": [
+      "Real sky JS identity/gzip/Brotli byte-equivalent bodies and exact GET/HEAD lengths",
+      "Original JavaScript/CSS MIME, no-cache, Vary, nosniff and representation-specific ETag/304",
+      "Accept-Encoding weights, explicit q=0, wildcard/identity, stale or oversized sidecar fallback and 406",
+      "Identity ranges 206/416, suffix/open ends, If-Range, malformed ranges, HEAD and compressed-stream safety",
+      "Direct or encoded sidecar/traversal denial; legacy GLB gzip and content-hashed immutable texture cache",
+      "Existing API Brotli/gzip/identity full byte equivalence, HEAD and transfer lengths"
+    ],
+    "publicationRequirement": "Copy both sky-shape-h-data.js.gz and .br sidecars with source-mtime freshness; source files are never rewritten. Existing running services and frozen snapshots untouched."
+  },
+  "cast": {
+    "canonicalIdentities": 100,
+    "parkActors": 97,
+    "namedActors": 3,
+    "indoorResidents": 54,
+    "uniqueIndoorActors": 54,
+    "replacements": [],
+    "visualApprovalClaimed": false,
+    "findings": [
+      "Old park-cast test constructed an incomplete hand-picked physical environment; it now reads the actual isolated server API including all room and phase support layers.",
+      "Actual short-wide capsule rock-footprint defect was fixed by parent in sky-world-collision-h.js. All fifty-four original resident identities now fit again; no replacement was used to conceal it.",
+      "Resident planner now reserves all original residents and their valid checked routes before any fallback actor assignment. Explicit 500m-height invalid actor policy fixture verifies an early failed room cannot steal Boh from a later valid room."
+    ],
+    "limitations": [
+      "Authored fan character source review is distinct from user visual acceptance.",
+      "The HTTP synthetic GLB/PNG fixtures verify response handling only, not model or image rendering.",
+      "Before capsule correction report02 safely substituted one resident; final03 proves original identities all retained."
+    ]
+  },
+  "files": [
+    {
+      "path": "world-v1-server.mjs",
+      "bytes": 63542,
+      "sha256": "421efa4001d8806face05ff698c8a110a7a5e0a0520c1cc0705b4c0c04fa82c3"
+    },
+    {
+      "path": "src/world-v1/npc-residents-g.js",
+      "bytes": 8446,
+      "sha256": "2dbea8c845750677390ae932e6e6a54b468efa55e1307686f9ae3a1e8941ed60"
+    },
+    {
+      "path": "src/world-v1/sky-world-collision-h.js",
+      "bytes": 11047,
+      "sha256": "ecaa32f3c984b776b17e41722acef8c6569f92c5d0cc177969d26b3aae301417"
+    },
+    {
+      "path": "src/world-v1/sky-shape-h-data.js",
+      "bytes": 3116911,
+      "sha256": "258be2425f8621e13fbc1f23a240cadea85a3eea3efa1b595a2ab5b29c32dc31"
+    },
+    {
+      "path": "src/world-v1/sky-shape-h-data.js.gz",
+      "bytes": 751150,
+      "sha256": "11d196c34f616a03958c6d419382d6298b36095b3b827e4e9dc1a8b0ac8dd753"
+    },
+    {
+      "path": "src/world-v1/sky-shape-h-data.js.br",
+      "bytes": 450274,
+      "sha256": "ed3a2819c09650cdbfff8808c542eb4d238c8ea3ec7565c52c61e1eacbbef9a1"
+    },
+    {
+      "path": "tools/prepare-world-v1-static-h-compression.mjs",
+      "bytes": 2996,
+      "sha256": "62b21c6a3f372d26f936f9b52fa76e5bad8ce92f5e361e65103aa80cb383ce3a"
+    },
+    {
+      "path": "tests/world-v1-static-h-compression.test.mjs",
+      "bytes": 9610,
+      "sha256": "4aee123e1bdaf6e8cd46a89deb0f130328dbcdd553679c73f96a957637d1ae42"
+    },
+    {
+      "path": "tests/world-v1-park-cast.test.mjs",
+      "bytes": 4635,
+      "sha256": "3dd3656fd6b2146e6f382d9baa3741c382ac00a522e82e1af09303b1ef0a1ef9"
+    },
+    {
+      "path": "tests/world-v1-npc-residents-g.test.mjs",
+      "bytes": 4467,
+      "sha256": "b42617ebba0dc8add035735fb71ec6b5d162d9d7e529d913e4d269d67d6b76b3"
+    },
+    {
+      "path": "tests/world-v1-server.test.mjs",
+      "bytes": 22116,
+      "sha256": "bb4682cbc7a18e482f3c9cdf435c531ee46411aa3be5570b862527598cf28d63"
+    }
+  ]
+}

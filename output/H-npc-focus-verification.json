@@ -1,0 +1,32 @@
+{
+  "scope": "New pure H NPC focus/prompt helper against actual saved named-NPC placement and unchanged live rule functions. No client integration, WebSocket or browser execution is claimed.",
+  "tests": 27,
+  "pass": 27,
+  "fail": 0,
+  "newFocusTests": 6,
+  "existingNamedRuleTests": 21,
+  "contactRangeMetres": 1.55,
+  "feedGuidanceMetres": 6,
+  "guidanceDoesNotAuthorizeContact": true,
+  "priority": "Qualified hagrid feed targets nearby hagrid-creature before Hagrid; without feed the initial Hagrid step stays reachable.",
+  "noFace": "Idle/wander/turn greeting at3m remains ready within3.2m; offered ticket uses1.55m actual contact.",
+  "sourceEvidence": [
+    "output/playwright/H-19-hagrid-interaction.png",
+    "output/playwright/H-21-hagrid-feed.png"
+  ],
+  "clientIntegration": "Pending root. Apply dynamic/indoor overrides afterwards; use canInteract rather than contactReady for E readiness, because NoFace greeting does not require touch.",
+  "rawLog": "output/H-npc-focus-node-tests.log",
+  "files": [
+    {
+      "path": "src/world-v1/npc-focus-h.js",
+      "bytes": 6131,
+      "sha256": "1c1621e58eab451cc1c3d9701bc65915658cdbe34e37d1e358211aa229dd3eda"
+    },
+    {
+      "path": "tests/world-v1-npc-focus-h.test.mjs",
+      "bytes": 8165,
+      "sha256": "a5ced9f06ef87f3727255f94232016cc7e4058a5bffad4b0f40a9d8e3e73d946"
+    }
+  ],
+  "promptRegression": "E key instructions removed; Enter/Escape/EVA ordinary text retained."
+}

@@ -1,0 +1,7 @@
+async page=>{
+ await page.setViewportSize({width:1280,height:720});
+ if(await page.locator('#dialogue').evaluate(e=>e.open))await page.keyboard.press('Escape');
+ await page.locator('#settings-button').click();await page.locator('#settings [data-host="night"]').click();await page.locator('#settings .close').click();const epoch=await page.evaluate(()=>worldV1Review.stats().self.travelEpoch||0);
+ await page.locator('#map-button').click();const section=page.locator('#destinations details[data-region="anime"]');if(!await section.evaluate(e=>e.open))await section.locator('summary').click();await section.getByRole('button',{name:'结界之都',exact:true}).click();await page.waitForFunction(epoch=>{const p=worldV1Review.stats().self;return p.travelEpoch>epoch&&!p.action;},epoch,{timeout:25000});await page.keyboard.down('w');await page.waitForTimeout(450);await page.keyboard.up('w');await page.screenshot({path:'output/playwright/H-tour-anime-night.png'});await page.keyboard.press('e');await page.waitForTimeout(700);
+ return await page.evaluate(()=>{const s=worldV1Review.stats();return{region:document.querySelector('#hud strong').textContent,position:s.self.position,prompt:document.querySelector('#interact').textContent,dialog:document.querySelector('#dialogue').open?document.querySelector('#dialogue').innerText:null,fps:s.fps,calls:s.calls,triangles:s.triangles,textures:s.textures};});
+}

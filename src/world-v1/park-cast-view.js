@@ -29,5 +29,5 @@ export async function loadParkCastView({stage,world,npcs=[]}={}){
   }
  }
  const worldDistance2=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2;
- return{bindings,loadServices,createServiceActor,update,getInteractions:()=>interactions,getLabels:()=>labels,getGuest:id=>guests.get(id.replace('guest:',''))?.actor,stats:()=>({uniqueReadyModels:definitions.length,requestedTotal:world.paradeCast?.requestedTotal||100,loadedLibraries:factories.size,visibleGuests:visible,posedGuests:posed,serviceInstances:services.size}),dispose(){if(disposed)return;disposed=true;for(const f of factories.values())f.dispose();factories.clear();guests.clear();services.clear();}};
+ return{bindings,loadServices,createServiceActor,update,getInteractions:()=>interactions,getLabels:()=>labels,getGuest:id=>guests.get(id.replace('guest:',''))?.actor,stats:()=>({uniqueReadyModels:definitions.filter(d=>factories.has(d.assetId)).length,definedModels:definitions.length,requestedTotal:world.paradeCast?.requestedTotal||100,loadedLibraries:factories.size,visibleGuests:visible,posedGuests:posed,serviceInstances:services.size}),dispose(){if(disposed)return;disposed=true;for(const f of factories.values())f.dispose();factories.clear();guests.clear();services.clear();}};
 }

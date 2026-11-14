@@ -76,15 +76,25 @@ function routeFor(def,room,environment){
 
 export function planIndoorResidentRoutesG(world,environment={}){
  const reserved=new Set(['noface','nyanko','hagrid']),rooms=world.indoorGamesG?.rooms??[],actors=(world.paradeCast?.characters??[]).filter(d=>!reserved.has(d.id)&&d.assetId&&d.art?.characterRoot&&(d.locomotion??d.art?.locomotion??'land')==='land');
- const previous=new Map((world.indoorResidents??[]).map(r=>[r.roomId,r.castId])),byId=new Map(actors.map(d=>[d.id,d])),bindings=[],unassigned=[],used=new Set();
+ const previous=new Map((world.indoorResidents??[]).map(r=>[r.roomId,r])),byId=new Map(actors.map(d=>[d.id,d])),assigned=new Map(),diagnoses=new Map(),unassigned=[],used=new Set();
+ const accept=(room,actor,requestedCastId,result)=>{assigned.set(room.id,{roomId:room.id,castId:actor.id,requestedCastId,route:result.route,change:result.change,shape:{radius:result.shape.radius,height:result.shape.height,footOffset:result.shape.footOffset},originalEndpointChecks:result.endpointChecks,originalLineChecks:result.lineChecks});used.add(actor.id);};
+ // Reserve every still-valid original resident before choosing replacements.
+ // Otherwise the first changed room can steal an actor from a later valid
+ // room and cause an unnecessary chain of identity changes across the park.
  for(const room of rooms){
-  const requestedCastId=previous.get(room.id)??room.npcCastId,candidates=[byId.get(requestedCastId),...actors.filter(d=>(d.regionId??d.region)===room.regionId),...actors].filter(Boolean);
-  let chosen=null,diagnosis=null;
-  for(const actor of candidates){
-   if(used.has(actor.id))continue;const result=routeFor(actor,room,environment);if(actor.id===requestedCastId)diagnosis=result;
-   if(!result.route)continue;chosen={roomId:room.id,castId:actor.id,requestedCastId,route:result.route,change:result.change,shape:{radius:result.shape.radius,height:result.shape.height,footOffset:result.shape.footOffset},originalEndpointChecks:result.endpointChecks,originalLineChecks:result.lineChecks};used.add(actor.id);break;
-  }
-  if(chosen)bindings.push(chosen);else unassigned.push({roomId:room.id,requestedCastId,reason:diagnosis?.reason??'No unreserved land actor has a checked indoor route',originalEndpointChecks:diagnosis?.endpointChecks,originalLineChecks:diagnosis?.lineChecks});
+  const old=previous.get(room.id),requestedCastId=old?.castId??room.npcCastId,actor=byId.get(requestedCastId);if(!actor||used.has(actor.id))continue;
+  const retained=old?.route&&checkedIndoorCastRoute(actor,{...room,npcPatrolRoute:old.route},environment);
+  const result=retained?.route?{route:old.route.map(p=>({...p})),shape:retained.shape,change:'Retained original full-model day/night checked patrol'}:routeFor(actor,room,environment);
+  diagnoses.set(room.id,result);if(result.route)accept(room,actor,requestedCastId,result);
  }
- return{bindings,unassigned};
+ for(const room of rooms){
+  if(assigned.has(room.id))continue;
+  const requestedCastId=previous.get(room.id)?.castId??room.npcCastId,candidates=[...actors.filter(d=>(d.regionId??d.region)===room.regionId),...actors];
+  for(const actor of candidates){
+   if(used.has(actor.id))continue;const result=routeFor(actor,room,environment);
+   if(result.route){accept(room,actor,requestedCastId,result);break;}
+  }
+  if(!assigned.has(room.id)){const diagnosis=diagnoses.get(room.id);unassigned.push({roomId:room.id,requestedCastId,reason:diagnosis?.reason??'No unreserved land actor has a checked indoor route',originalEndpointChecks:diagnosis?.endpointChecks,originalLineChecks:diagnosis?.lineChecks});}
+ }
+ return{bindings:rooms.filter(r=>assigned.has(r.id)).map(r=>assigned.get(r.id)),unassigned};
 }

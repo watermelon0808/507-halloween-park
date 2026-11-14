@@ -1,0 +1,178 @@
+{
+  "id": "sky-world-H-08",
+  "status": "source-reviewed engineering candidate; final art not accepted",
+  "source": "assets/production/world-v1/sky-world-H-08/editable-ramp01.blend",
+  "sourceSha256": "45fd3e049a32ad2b703c5533f00f058e6889b0973e2aef30a222b41c90f15107",
+  "userApproved": false,
+  "runtimeIntegrated": false,
+  "nativeCoordinates": "X,N,H -> X,H,-N; export already applies conversion; keep identity transform.",
+  "assets": [
+    {
+      "id": "sky-island-H-08",
+      "rootNode": "H_ISLAND_SHARED",
+      "runtime": "assets/production/world-v1/sky-world-H-08/staging/sky-island-H-08-1k.glb",
+      "runtimeSha256": "fd665c650776696de6cefe01215bcfc0733e994e308e55e1daa7138eec626472",
+      "bytes": 15301836,
+      "triangles": 73646,
+      "drawCalls": 14,
+      "materials": 5,
+      "originalFullTextureRuntime": "assets/production/world-v1/sky-world-H-08/staging/sky-island-H-08-ramp01.glb",
+      "streamedRuntime": {
+        "url": "/assets/world-v1/sky-stream-h-01/sky-island-H-08.glb",
+        "sha256": "1361a55b255538cee1a8b8f9d03cdece51510125690c07f4b596fe7f11966b04",
+        "bytes": 1566644,
+        "gzipBytes": 1033805,
+        "sourceImageBytesPreserved": true
+      }
+    },
+    {
+      "id": "sky-landmark-H-08",
+      "rootNode": "H_AIRCASTLE_SHARED",
+      "runtime": "assets/production/world-v1/sky-world-H-08/staging/sky-landmark-H-08-1k.glb",
+      "runtimeSha256": "ab53a3871da0b37666b19ccb31404b7be4e791704fdfde45591e3f55f7ac0de2",
+      "bytes": 38910236,
+      "triangles": 80602,
+      "drawCalls": 46,
+      "materials": 19,
+      "originalFullTextureRuntime": "assets/production/world-v1/sky-world-H-08/staging/sky-landmark-H-08-ramp01.glb",
+      "streamedRuntime": {
+        "url": "/assets/world-v1/sky-stream-h-01/sky-landmark-H-08.glb",
+        "sha256": "8d4316e6da0aa88ae1288152cc45394ec40347d447230d72b2ba27bb79bc73b3",
+        "bytes": 2503636,
+        "gzipBytes": 1370973,
+        "sourceImageBytesPreserved": true
+      }
+    },
+    {
+      "id": "sky-district-lod-H-08",
+      "rootNode": "H_SKY_DISTRICT_DISTANT",
+      "runtime": "assets/production/world-v1/sky-world-H-08/staging/sky-district-lod-H-08-phase-safe.glb",
+      "runtimeSha256": "f32dba355f0d8b1100fc80ad4abc631da0026099c750fe1527b63d08fb7a530e",
+      "bytes": 8051788,
+      "triangles": 37371,
+      "drawCalls": 32,
+      "materials": 32,
+      "streamedRuntime": {
+        "url": "/assets/world-v1/sky-stream-h-01/sky-district-lod-H-08.glb",
+        "sha256": "6a631471baf91a642044ebaa2f39817dbc54c7c2befd0459274c4f677d660e8b",
+        "bytes": 1712860,
+        "gzipBytes": 1256980,
+        "sourceImageBytesPreserved": true
+      }
+    }
+  ],
+  "hideOldVisualNodes": [
+    {
+      "assetId": "terrain-structures",
+      "nodes": [
+        "sky-island-closed-cliff-rim",
+        "sky-island-sculpted-rock-underside_1",
+        "sky-island-sculpted-rock-underside_2",
+        "sky-walkable-floor",
+        "sky-v2-hanging-strata-01-21",
+        "sky-v2-hanging-strata-01-21_1",
+        "sky-v2-hanging-strata-00-03",
+        "sky-v2-hanging-strata-00-03_1",
+        "sky-v2-hanging-strata-02-11",
+        "sky-v2-hanging-strata-02-11_1",
+        "sky-v2-hanging-strata-02-32",
+        "sky-v2-hanging-strata-02-32_1",
+        "sky-v2-hanging-strata-00-00",
+        "sky-v2-hanging-strata-00-00_1",
+        "sky-v2-hanging-strata-03-08",
+        "sky-v2-hanging-strata-03-08_1",
+        "sky-v2-hanging-strata-03-29",
+        "sky-v2-hanging-strata-03-29_1",
+        "sky-v2-hanging-strata-02-17",
+        "sky-v2-hanging-strata-02-17_1"
+      ]
+    }
+  ],
+  "disableOldAssetIds": [
+    "landmark-sky",
+    "sky-landmark-lod-g",
+    "sky-landmark-lod-g-02"
+  ],
+  "retainNearAssetIds": [
+    "sky"
+  ],
+  "lod": {
+    "switchDistance": 430,
+    "preloadDistance": 1100,
+    "farAsset": "sky-district-lod-H-08",
+    "hideNearAssets": [
+      "sky-island-H-08",
+      "sky-landmark-H-08",
+      "sky"
+    ]
+  },
+  "sharedNodes": [
+    "H_ISLAND_SHARED",
+    "H_AIRCASTLE_SHARED"
+  ],
+  "nightNodes": [
+    "WILD_SKY_NIGHT_ROOT"
+  ],
+  "physics": {
+    "replaceImplicitSkyEllipseFloorAndSolid": true,
+    "helper": "src/world-v1/sky-world-collision-h.js",
+    "helperSha256": "ecaa32f3c984b776b17e41722acef8c6569f92c5d0cc177969d26b3aae301417",
+    "data": "src/world-v1/sky-shape-h-data.js",
+    "dataSha256": "258be2425f8621e13fbc1f23a240cadea85a3eea3efa1b595a2ab5b29c32dc31",
+    "bounds": {
+      "minX": -62,
+      "maxX": 210.00002,
+      "minY": 12,
+      "maxY": 164.0043,
+      "minZ": -895,
+      "maxZ": -735
+    },
+    "supportData": "assets/production/world-v1/sky-world-H-08/floor-support.json",
+    "supportSha256": "5e6e1b1846945f339c8854b0f9038d94d948733ca09760eb36d9c3ec0286c7d7",
+    "exactSolidData": "assets/production/world-v1/sky-world-H-08/exact-solid-meshes.json",
+    "exactSolidSha256": "3a9029bf41aff678434e3d970fc1948064f1abb4842d8df24f419f9f816963ed",
+    "ordinaryBaselineExcludeColliderIds": [],
+    "ordinaryBaselineExcludeSurfaceIds": [],
+    "keepBaselineRoomsStairsAndVisibleConnectorWalks": true,
+    "warning": "Use shared helper precise rock and triangle queries. Do not register whole-mesh AABBs as ordinary colliders; they would seal the open hall and tapered crags.",
+    "helperRevisionHistory": [
+      {
+        "sha256": "2bbc9611331a80539182830e9c6ee41fd11714f3a8c03b577be577272eaa9f7f",
+        "status": "prior H08 engineering-candidate helper; retained provenance"
+      }
+    ],
+    "helperRevisionNote": "Root corrected short-wide capsule footprint cap scaling after the H08 source export. Model/source/terrain triangle data are unchanged."
+  },
+  "preservedGameplay": [
+    "arrival/core/host and original harbor terminal ground100",
+    "original six wind rings and21 tested travel segments",
+    "old room/indoor doors and stairs; baseline authored surfaces retained",
+    "sky pond within core outline"
+  ],
+  "changedNonGameplay": [
+    "removed old unused ellipse exterior floor and bowl shell",
+    "three irregular clipped plateaus, inverted peaks bottoms27/12/44",
+    "new front hall terrace106 with8m-wide physical uphill deck",
+    "12m-wide west harbor deck"
+  ],
+  "verification": "assets/production/world-v1/sky-world-H-08/cpu-export-verification.json",
+  "remaining": [
+    "Rock bodies still look too regularly conical, with stretched directional mapping along tall facets; not accepted as final natural broken-rock art.",
+    "The far city silhouette is sparse and dominated by a gate structure and existing airport apparatus, rather than a developed fantasy district.",
+    "Night source renders retain the same H07 preview illumination and are still too dark; this is not evidence of approved runtime night lighting.",
+    "Street operation props, planting and skyline composition remain sparse.",
+    "Native runtime replacement, phase/LOD switching, flight collision and entry/indoor transitions still require root browser verification."
+  ],
+  "notes": [
+    "Old terrain-structures remains for other six regions; hide only the20 listed sky visual nodes.",
+    "New near landmark incorporates original landmark-sky room/drum geometry; do not display the old asset a second time.",
+    "Far root already includes original sky course/airship context; hide near sky when far LOD is visible.",
+    "Original F/G source packages are unchanged."
+  ],
+  "sourceVisualReviewed": true,
+  "sourceVisualAccepted": false,
+  "runtimeRegistryPrepared": true,
+  "visualReview": "assets/production/world-v1/sky-world-H-08/visual-review.json",
+  "runtimeRegistry": "assets/world-v1/world.json",
+  "compressionVerification": "output/sky-H-01/H08-lossless-runtime-verification.json"
+}

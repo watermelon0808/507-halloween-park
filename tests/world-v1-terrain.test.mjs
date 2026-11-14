@@ -47,7 +47,7 @@ test('continuous legal outside ascent reaches115 and sky landing support100; roc
  const cross=resolveTerrainStep(p,{x:-40,y:115,z:-800},{mode:'fly'});assert.equal(cross.blocked,false);
  assert.equal(getFlightEnvelope({x:100,y:115,z:-820}).max,140);
  assert.equal(resolveTerrainStep({x:100,y:55,z:-820},{x:100,y:70,z:-820},{mode:'fly'}).reason,'sky-rock');
- close(getSkyUnderside(100,-820),57);
+ close(getSkyUnderside(100,-820),42.87295530300152); // H08 source bottom triangle, replacing the legacy analytic bowl.
 });
 test('a walk off elevated support does not teleport straight to ground',()=>{
  const p={x:269.8,y:100,z:-820},r=resolveTerrainStep(p,{x:270.6,y:99.8,z:-820},{mode:'walk'});assert.equal(r.blocked,false);close(r.position.y,99.8);

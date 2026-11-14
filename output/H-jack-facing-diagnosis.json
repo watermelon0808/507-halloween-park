@@ -1,0 +1,166 @@
+{
+  "scope": "Actual F GLB and existing G1 service-actor update on CPU. No lighting/render or screenshot equivalence is claimed.",
+  "id": "jack-skellington",
+  "assetId": "parade-cast-second-05",
+  "runtimeSha256": "a7fc3d15006403b94047b3d01c617ec6bf00f910d2d3dda002d48eec16d34541",
+  "declaredForwardAxis": "-Z",
+  "nativeGeometry": "Blender +N is game -Z after glTF Y-up export; eye lenses lie on negative game Z.",
+  "defaultState": {
+    "yaw": 3.141592653589793,
+    "negativeZViewer": [
+      {
+        "x": -0.101,
+        "fromZ": -3,
+        "material": "PARADE_jack_ivory",
+        "position": [
+          -0.101,
+          2.0915,
+          -0.1687779430163623
+        ],
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "emissiveIntensity": 1,
+        "mapPresent": true
+      },
+      {
+        "x": 0.101,
+        "fromZ": -3,
+        "material": "PARADE_jack_ivory",
+        "position": [
+          0.101,
+          2.0915,
+          -0.16877794596332185
+        ],
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "emissiveIntensity": 1,
+        "mapPresent": true
+      }
+    ],
+    "positiveZViewer": [
+      {
+        "x": -0.101,
+        "fromZ": 3,
+        "material": "PARADE_deep_ink",
+        "position": [
+          -0.10100000000000002,
+          2.0915,
+          0.19759787701325493
+        ],
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "emissiveIntensity": 1,
+        "mapPresent": true
+      },
+      {
+        "x": 0.101,
+        "fromZ": 3,
+        "material": "PARADE_deep_ink",
+        "position": [
+          0.10099999999999999,
+          2.0915,
+          0.19759787701313858
+        ],
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "emissiveIntensity": 1,
+        "mapPresent": true
+      }
+    ]
+  },
+  "converseState": {
+    "yaw": 3.535396781684702e-7,
+    "negativeZViewer": [
+      {
+        "x": -0.101,
+        "fromZ": -3,
+        "material": "PARADE_deep_ink",
+        "position": [
+          -0.10099999999999999,
+          2.0915,
+          -0.19064969541559768
+        ],
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "emissiveIntensity": 1,
+        "mapPresent": true
+      },
+      {
+        "x": 0.101,
+        "fromZ": -3,
+        "material": "PARADE_deep_ink",
+        "position": [
+          0.10099999999999999,
+          2.0915,
+          -0.19059204874075045
+        ],
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "emissiveIntensity": 1,
+        "mapPresent": true
+      }
+    ],
+    "positiveZViewer": [
+      {
+        "x": -0.101,
+        "fromZ": 3,
+        "material": "PARADE_jack_ivory",
+        "position": [
+          -0.101,
+          2.0915,
+          0.17685646105201008
+        ],
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "emissiveIntensity": 1,
+        "mapPresent": true
+      },
+      {
+        "x": 0.101,
+        "fromZ": 3,
+        "material": "PARADE_jack_ivory",
+        "position": [
+          0.101,
+          2.0915,
+          0.1737087347852494
+        ],
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "emissiveIntensity": 1,
+        "mapPresent": true
+      }
+    ]
+  },
+  "sourceLocations": {
+    "defaultYaw": "src/world-v1/park-cast-view.js:11",
+    "targetYaw": "src/world-v1/park-cast-view.js:13",
+    "targetFormula": "atan2(actor.x-player.x,actor.z-player.z)",
+    "overwrite": "src/world-v1/named-npc-art.js:140 writes the supplied yaw once after mixer.update; native clips do not control group yaw.",
+    "caller": "src/world-v1/client.js:336 passes predicted.position with wave/conversing each posed tick."
+  },
+  "conclusion": "Default PI presents the rear of the skull to a negative-Z viewer; 120 actual conversational updates turn the same actor to zero yaw and reveal dark eye geometry. This does not rule out global lighting/bloom overexposure."
+}

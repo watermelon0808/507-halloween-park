@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {bootstrapAssetIds,arrivalAssetIds,shouldStreamRegion} from './load-plan.js';
 import { Water } from 'three/addons/objects/Water.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createSky } from '../sky.js';
@@ -21,6 +23,7 @@ import {PHOTO_PROP_IDS,validatePhotoProps,placePhotoProp,nearbyPhotoPropIds,sync
 import {createPhotoCameraProxy} from './photo-camera-proxy.js';
 import {createSpiritSystem} from './spirit-system.js';
 import {createTemplateTextureCache} from './template-textures-g1.js';
+import {removeLegacySkyVisualsH,updateSkyVisibilityH} from './sky-world-view-h.js';
 
 const lerp=THREE.MathUtils.lerp;
 const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
@@ -36,18 +39,18 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2('#a7adb3',.00068);scene.background=new THREE.Color('#a7adb3');
  const spirits=createSpiritSystem(scene);
  const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.06,2400);scene.add(camera);
- const post=createParkRendering({renderer,scene,camera,profile:{bloomThreshold:.88,bloomStrength:.55,bloomRadius:.35,antialiasSamples:quality==='high'?4:quality==='low'?0:2}});post.setQuality(quality==='low');
+ const post=createParkRendering({renderer,scene,camera,profile:{bloomThreshold:1.2,bloomStrength:.28,bloomRadius:.22,antialiasSamples:quality==='high'?4:quality==='low'?0:2}});post.setQuality(quality==='low');
  const sky=createSky(scene),ambient=new THREE.HemisphereLight('#d5e1ec','#4c4941',2.2);
  const sun=new THREE.DirectionalLight('#ffe0b6',3.4);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
  Object.assign(sun.shadow.camera,{left:-85,right:85,top:85,bottom:-85,near:1,far:640});sun.shadow.bias=-.00015;sun.shadow.normalBias=.04;
  scene.add(ambient,sun,sun.target);
  const sunOffset=new THREE.Vector3(-180,344,120),shadowInput=new THREE.Vector3(),shadowGrid=createShadowGrid(sunOffset,170,170,sun.shadow.mapSize.x,sun.shadow.mapSize.y);
- const loader=new GLTFLoader(),packs=new Map(),pending=new Map(),ridePacks=new Map(),emissives=new Map();
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder),packs=new Map(),pending=new Map(),ridePacks=new Map(),emissives=new Map();
  const occluders=[],lights=[],waterFallbacks=[],mapEvents=new EventTarget();let world=null,nightBlend=0,clock=0,water=null,disposed=false;
  const modeOccluders={day:[],night:[]};let cameraOccluderCache=[],cameraOccluderKey='';
  let initialized=false,streamClock=0,lastStreamPoint=new THREE.Vector3(Infinity,Infinity,Infinity),currentRegion='common';
  const lampPool=Array.from({length:12},()=>{const p=new THREE.PointLight('#e6ab65',0,20,2);scene.add(p);return p;});
- let lightPoolStats=updateFixedLightPool(lampPool,[],quality==='high'?12:quality==='low'?4:8,0,false);
+ let lightPoolStats=updateFixedLightPool(lampPool,[],quality==='high'?10:quality==='low'?2:6,0,false);
  const ordinaryLampMaterials=new Set();
  const refractions=createRefractionLOD({enabled:refractionLOD});
  const streetLight=createNightLighting(scene,{surfaceAt:p=>getWorldSurface(p,world?.runtimeEnvironment??{}),maxSpills:128});
@@ -58,7 +61,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  skyBounce.position.set(TERRAIN.sky.center.x,30,TERRAIN.sky.center.z+150);skyBounce.target.position.set(TERRAIN.sky.center.x,88,TERRAIN.sky.center.z);
  scene.add(skyBounce,skyBounce.target);
  const wetPaving=new Map();
- const cache=new Map(),textureCache=new Map(),boundFixtures=new Map(),atmospheres=new Map();let reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const cache=new Map(),boundFixtures=new Map(),atmospheres=new Map();let reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const warmedTextures=new WeakSet();
  const templateTextures=createTemplateTextureCache();
  const spatialInstances=new Map(),staticBatches=new Map(),photoCameraProxies=new Map(),photoVisibility={near:false,ready:false,visible:false};let photoPlayerPosition=null,reflectionUpdate=null,ridePoseSamples=0,ridePoseSkips=0;
@@ -86,17 +89,16 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
    const t=m[channel];if(!t?.image)continue;
    const im=t.image,w=im.width||im.naturalWidth,h=im.height||im.naturalHeight;
    if(!(w>0&&h>0))throw new Error('材质贴图未解码：'+m.name);
-   const k=[namespace,t.name,w,h,t.colorSpace,t.flipY,t.wrapS,t.wrapT,t.repeat.x,t.repeat.y,t.offset.x,t.offset.y].join('|');
-   // Unnamed embedded images cannot be assumed identical.
-   if(t.name){if(textureCache.has(k)){const old=t;m[channel]=textureCache.get(k);if(old!==m[channel])old.dispose();}else textureCache.set(k,t);}
    m[channel].anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);
   }
-  const key=[namespace,m.name,m.type,m.color?.getHex(),m.emissive?.getHex(),m.roughness,m.metalness,m.opacity,m.transmission,m.side,m.vertexColors,m.alphaTest,...['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].map(c=>m[c]?.uuid||'')].join('|');
+  const key=[namespace,m.name,m.type,m.color?.getHex(),m.emissive?.getHex(),m.roughness,m.metalness,m.opacity,m.transparent,m.depthWrite,m.transmission,m.thickness,m.ior,m.clearcoat,m.clearcoatRoughness,m.normalMapType,m.normalScale?.x,m.normalScale?.y,m.aoMapIntensity,m.emissiveIntensity,m.side,m.vertexColors,m.alphaTest,...['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].map(c=>m[c]?.uuid||'')].join('|');
   if(cache.has(key)){const shared=cache.get(key);if(m!==shared)m.dispose();return shared;}cache.set(key,m);return m;
  }
  async function prewarmTextures(root){let start=performance.now();const textures=new Set();root.traverse(n=>{if(!n.isMesh)return;for(const m of[n.material].flat())for(const value of Object.values(m))if(value?.isTexture)textures.add(value);});for(const t of textures){if(warmedTextures.has(t))continue;renderer.initTexture(t);warmedTextures.add(t);if(performance.now()-start>4){await new Promise(resolve=>setTimeout(resolve,0));start=performance.now();}}}
  async function prepare(gltf,id){
-  if(id.startsWith('npc-')||['forest-adventure','adventure-academy','element-projectiles','quidditch-f'].includes(id)||id.startsWith('parade-cast-')||world?.templateAssetIds?.includes(id)){gltf.scene.visible=false;if(world?.templateAssetIds?.includes(id))await templateTextures.share(gltf);await prewarmTextures(gltf.scene);await renderer.compileAsync(gltf.scene,camera,scene);packs.set(id,gltf);return gltf;}
+  removeLegacySkyVisualsH(gltf,id,world?.skyWorld,{sanitize:THREE.PropertyBinding.sanitizeNodeName});
+  gltf.scene.traverse(n=>{for(const m of[n.material].flat())if(m)for(const t of Object.values(m))if(t?.isTexture)t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);});await templateTextures.share(gltf);
+  if(id.startsWith('npc-')||['forest-adventure','adventure-academy','element-projectiles','quidditch-f'].includes(id)||id.startsWith('parade-cast-')||world?.templateAssetIds?.includes(id)){gltf.scene.visible=false;await prewarmTextures(gltf.scene);await renderer.compileAsync(gltf.scene,camera,scene);packs.set(id,gltf);return gltf;}
   if(id==='spirits'){
    gltf.scene.traverse(n=>{if(n.isMesh)n.material=shareMaterial(n.material,id);});
    spirits.install(gltf,world.spirits);packs.set(id,gltf);mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
@@ -142,7 +144,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   }
   const sourceVisibility=gltf.scene.visible;gltf.scene.visible=false;gltf.scene.userData.authoredSource=true;scene.add(gltf.scene);packs.set(id,gltf);
   if(PHOTO_PROP_IDS.has(id))syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);
-  if(world[id]&&(['festival','icons','seasonal'].includes(id)||world.park?.components?.includes(id)||world.life?.components?.includes(id)||world.streets?.components?.includes(id))){
+  if(world[id]&&(['festival','icons','seasonal'].includes(id)||world.park?.components?.includes(id)||world.life?.components?.includes(id)||world.streets?.components?.includes(id)||world.skyWorld?.bootstrapAssets?.includes(id)||world.skyWorld?.nearAssets?.includes(id))){
    if(world.spirits)spirits.registerAmbient(gltf.scene,world[id]);
    atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,world[id],{reducedMotion,hiddenAnimationTypes:world.spirits?['ghost']:[],nightEmissionMultiplier:world.park?.components?.includes(id)?1:2.1}));
   }
@@ -152,7 +154,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  async function load(id){
   if(pending.has(id))return pending.get(id);if(packs.has(id))return packs.get(id);
   const info=world.assets.find(a=>a.id===id);if(!info)throw new Error('未登记的场景：'+id);
-  const task=loadModelWithRetry(loader,info.url,e=>onProgress(id,e.loaded,info.bytes)).then(g=>prepare(g,id)).catch(e=>{onError(id,e);throw e;}).finally(()=>pending.delete(id));pending.set(id,task);return task;
+  onProgress(id,0,info.bytes,'fetch');const task=loadModelWithRetry(loader,info.url,e=>onProgress(id,e.loaded,info.bytes,'fetch')).then(g=>{onProgress(id,info.bytes,info.bytes,'prepare');return prepare(g,id);}).then(g=>{onProgress(id,info.bytes,info.bytes,'ready');return g;}).catch(e=>{onError(id,e);throw e;}).finally(()=>pending.delete(id));pending.set(id,task);return task;
  }
  function normalTexture(){
   // Water normals are engine waves, not a substitute for authored visible art.
@@ -175,7 +177,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
    reflectionUpdate=createFrameReflectionUpdate(water.onBeforeRender);water.onBeforeRender=reflectionUpdate.render;
   }
  }
- async function init(data){world=data;validatePhotoProps(world);await Promise.all([load('terrain-base'),load('terrain-structures')]);const w=await load('terrain-water');installWater(w);await load('common');
+ async function init(data){world=data;templateTextures.registerExternal(world.externalTextures);validatePhotoProps(world);const waterPromise=load('terrain-water');
   // Landmark preview lights were authored for Cycles. Their converted WebGL
   // fill must preserve the stone/metal below the emissive inlays, not clip it.
   const styleLights=world.seasonal?(world.seasonal.lightMarkers||[]):[...(world.festival?.lightMarkers||[]),...(world.icons?.lightMarkers||[])];
@@ -185,11 +187,12 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights,...sportsWashes];
   for(const candidate of candidates){const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
   const additions=world.seasonal?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons'];
-  await Promise.all([load('ride-carousel'),load('landscape'),...additions.filter(id=>world[id]).map(load),...(world.life?.components?.includes('life-common')?[load('life-common')]:[]),...(world.streets?.components?.includes('street-common')?[load('street-common')]:[]),...(world.spirits?[load('spirits')]:[]),...(world.park?.components?.includes('arrival-landmarks')?[load('arrival-landmarks')]:[])]);if(world['ambient-spirits-f'])await load('ambient-spirits-f');spirits.setReducedMotion(reducedMotion);initialized=true;
+  await Promise.all(bootstrapAssetIds(world).filter(id=>id!=='terrain-water').map(load));installWater(await waterPromise);spirits.setReducedMotion(reducedMotion);initialized=true;
   // A distant floating landmass needs its skyline as well as its underside.
   // These are Blender-derived LODs; nearby architecture keeps the full model.
   await Promise.all((world.distantLandmarks||[]).map(d=>load(d.assetId)));
  }
+ async function loadArrival(region,extra=[]){await Promise.all(arrivalAssetIds(world,region,extra).map(load));}
  function getRegion(position){
   return visitorRegion(position);
  }
@@ -197,7 +200,9 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   if(!world||!initialized)return;streamClock++;if(!force&&streamClock%50)return;
   await Promise.all(nearbyPhotoPropIds(world,position).filter(id=>!packs.has(id)&&!pending.has(id)).map(load));
   if(!force&&position.distanceToSquared(lastStreamPoint)<1600)return;lastStreamPoint.copy(position);currentRegion=getRegion(position);
-  const wanted=world.regions.map(r=>({id:r.id,d:position.distanceTo(new THREE.Vector3(r.nativeOrigin[0],r.nativeOrigin[2],-r.nativeOrigin[1]))})).filter(r=>force||r.d<420||r.id===currentRegion).sort((a,b)=>a.d-b.d);
+  const skyOrigin=world.skyWorld?.lod?.position;
+  if(world.skyWorld&&(force||skyOrigin&&position.distanceTo(new THREE.Vector3(...skyOrigin))<world.skyWorld.lod.switchDistance+70))await Promise.all(arrivalAssetIds(world,'sky').map(load));
+  const wanted=world.regions.map(r=>({id:r.id,d:position.distanceTo(new THREE.Vector3(r.nativeOrigin[0],r.nativeOrigin[2],-r.nativeOrigin[1]))})).filter(r=>force||shouldStreamRegion(r.id,r.d,currentRegion,position)).sort((a,b)=>a.d-b.d);
   for(const r of wanted)if(!packs.has(r.id)&&!pending.has(r.id)){await load(r.id);}
   for(const id of world.life?.components||[])if(force||id==='life-'+currentRegion)await load(id);
   for(const id of world.streets?.components||[])if(force||id==='street-'+currentRegion)await load(id);
@@ -220,6 +225,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  function update(dt,time,dayMode,player,rideStates={},parade=null){
   clock=time;const night=dayMode==='night'?1:0;nightBlend=lerp(nightBlend,night,1-Math.exp(-dt*1.6));
   for(const d of world?.distantLandmarks||[]){const far=packs.get(d.assetId);if(far){if(d.parts?.length){let any=false;for(const p of d.parts){const n=nodeNamed(far.scene,p.node);if(n){n.visible=!packs.has(p.nearAssetId);any||=n.visible;}}far.scene.visible=any;}else far.scene.visible=!packs.has(d.nearAssetId);}}
+  updateSkyVisibilityH(packs,world?.skyWorld,camera.position);
   photoPlayerPosition=player.position;if(world?.photoProps)syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);
   const city=isInDryCityAir(camera.position),wet=!!getWaterVolume(camera.position)&&!city,underground=camera.position.y< -15&&camera.position.x<50;
   shadowInput.copy(camera.position);shadowInput.y-=4;shadowGrid.snap(shadowInput,sun.target.position);sun.position.copy(sun.target.position).add(sunOffset);
@@ -260,5 +266,5 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  function stats(){return {postprocessing:post.stats(),refraction:refractions.stats(),streetLighting:streetLight.stats(),activeWashLights:washLights.filter(l=>l.visible&&l.intensity>0).length,spirits:spirits.stats(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],practicalsBound:boundFixtures.size,lightCandidates:lights.length,ordinaryLampLightCandidates:lights.filter(l=>l.ordinaryLamp).length,nightBlend,visibleLightSlots:lightPoolStats.slots,activePointLights:lightPoolStats.active,activeLandmarkLights:lightPoolStats.landmarks,ordinaryLampMaterials:ordinaryLampMaterials.size,shadowAnchorGame:sun.target.position.toArray(),shadowTexelMetres:[shadowGrid.texelX,shadowGrid.texelY],renderWork:{reflection:reflectionUpdate?.stats(),ridePoseSamples,ridePoseSkips,spatialInstances:Object.fromEntries(spatialInstances),staticBatches:Object.fromEntries([...staticBatches].map(([id,b])=>[id,b.stats]))},photoProps:{...photoVisibility,cameraProxies:Object.fromEntries([...photoCameraProxies].map(([id,p])=>[id,p.stats]))},atmosphere:Object.fromEntries([...atmospheres].map(([id,c])=>[id,c.stats()]))};}
  function lerpColor(a,b,t){return new THREE.Color(a).lerp(new THREE.Color(b),t);}
  function dispose(){if(disposed)return;disposed=true;spirits.dispose();streetLight.dispose();refractions.dispose();for(const c of atmospheres.values())c.dispose();for(const b of staticBatches.values())b.dispose();for(const p of photoCameraProxies.values())p.dispose();post.dispose();sky.dispose();renderer.dispose();}
- return{sharedLightPool:true,renderer,scene,camera,init,load,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks,registerParadeLeader:spirits.registerLeader,setGuideTarget:spirits.setGuideTarget};
+ return{sharedLightPool:true,renderer,scene,camera,init,load,loadArrival,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks,registerParadeLeader:spirits.registerLeader,setGuideTarget:spirits.setGuideTarget};
 }
