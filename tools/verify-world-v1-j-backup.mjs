@@ -7,11 +7,11 @@ import {createGBackupCurlFetch} from './g-backup-curl-http.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const OUTPUT=path.join(ROOT,'docs/project-history/J备份核验.json');
-const DEFAULT_BASE="72104cc9c37ae0c2593b4954ba9de282afd7ea8d";
+const DEFAULT_BASE="3e0ec8a87f9f6c9e7ededcc28b85815992943cf4";
 const DEFAULT_TAG="checkpoint-world-v1-local-20261115J";
 const SAMPLE_PATH="assets/world-v1/shops-j-01/shop-lanterns-h2.glb";
-const SAMPLE_OID="a2060404397afa7f35ec6ccc6ac4bff8133c5fde2402c4f05127e5b814a09db5";
-const SAMPLE_SIZE=6368848;
+const SAMPLE_OID="2c0379d983329020d01ee2f9ff2985365bf006532c94a880f81ba57ee73c8cff";
+const SAMPLE_SIZE=2713004;
 const GIT_ENV={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never',GCM_GUI_PROMPT:'0',GIT_TRACE:'0',GIT_TRACE_CURL:'0',GIT_CURL_VERBOSE:'0',GCM_TRACE:'0'};
 delete GIT_ENV.GIT_CURL_VERBOSE;
 let curlFetch;
