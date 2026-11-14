@@ -1,0 +1,32 @@
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+import * as THREE from 'three';
+import {freshMaterialPack,prepareMaterialContract} from '../tools/audit-world-v1-material-contracts-j.mjs';
+import {calibratedAuthoredMarker} from '../src/world-v1/authored-lighting.js';
+import {calibratedEmission,calibrateOrdinaryLampMarker} from '../src/world-v1/render-stability.js';
+
+const world=JSON.parse(fs.readFileSync('assets/world-v1/world.json'));
+const sha=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+const assets=['shop-lanterns-h2','shop-books-h2'];
+const nativeMaterials=JSON.parse(fs.readFileSync('output/K-lighting-current-J-materials-readonly.txt','utf8').split(/\r?\n/).find(s=>s.startsWith('{'))),candidate=JSON.parse(fs.readFileSync('output/K-lighting-profile-candidate.json'));
+const matrix=(rows,v)=>rows.map(row=>row.reduce((s,x,i)=>s+x*v[i],0));
+const aces=c=>{let v=matrix([[.59719,.35458,.04823],[.076,.90834,.01566],[.0284,.13383,.83777]],c.map(x=>x*1.05/.6));v=v.map(x=>(x*(x+.0245786)-.000090537)/(x*(.983729*x+.432951)+.238081));return matrix([[1.60475,-.53108,-.07367],[-.10208,1.10813,-.00605],[-.00327,-.07276,1.07602]],v).map(x=>THREE.MathUtils.clamp(x,0,1));};
+const srgb=c=>c.map(x=>THREE.ColorManagement.workingColorSpace===THREE.LinearSRGBColorSpace?(x<=.0031308?x*12.92:1.055*x**(1/2.4)-.055):x);
+const attenuation=(distance,range)=>1/Math.max(distance**2,.01)*(range>0?Math.max(0,1-(distance/range)**4)**2:1);
+const array=v=>v.toArray();
+const analytical=[];
+for(const id of assets){
+ const asset=world.assets.find(a=>a.id===id),pack=await freshMaterialPack(asset.url.slice(1)),emissives=new Map(),ordinary=new Set();prepareMaterialContract(pack,id,world,new Map(),emissives,ordinary);for(const[m,base]of emissives)m.emissiveIntensity=calibratedEmission(base,1,ordinary.has(m));pack.scene.updateMatrixWorld(true);
+ const room=world[id].room,camera=id==='shop-lanterns-h2'?new THREE.Vector3(...nativeMaterials.camera):new THREE.Vector3(room.room.x,room.room.y+1.62,room.room.z),profile=world[id].lightingCalibration;
+ const collected=[];
+ pack.scene.traverse(node=>{if(!node.isMesh)return;const mat=[node.material].flat();if(mat.length!==1)return;const m=mat[0];if(!Object.hasOwn(profile.diffusers,m.name))return;let control=node;while(control&&!/^G_ROOM_.*_(STATIC|EXTERIOR)$/.test(control.name))control=control.parent;if(!control)return;const g=node.geometry,pos=g.attributes.position,norm=g.attributes.normal,index=g.index,normalMatrix=new THREE.Matrix3().getNormalMatrix(node.matrixWorld),count=index?.count??pos.count;
+  for(let at=0;at<count;at+=3){const ii=[0,1,2].map(k=>index?index.getX(at+k):at+k),pp=ii.map(i=>new THREE.Vector3().fromBufferAttribute(pos,i).applyMatrix4(node.matrixWorld)),p=pp.reduce((s,v)=>s.add(v),new THREE.Vector3()).multiplyScalar(1/3),n=ii.reduce((s,i)=>s.add(new THREE.Vector3().fromBufferAttribute(norm,i)),new THREE.Vector3()).applyNormalMatrix(normalMatrix),face=pp[1].clone().sub(pp[0]).cross(pp[2].clone().sub(pp[0])),view=camera.clone().sub(p);if(face.lengthSq()<1e-12)continue;const front=face.dot(view)>=0;if(m.side===THREE.FrontSide&&!front||m.side===THREE.BackSide&&front)continue;if(m.side===THREE.DoubleSide&&!front)n.negate();if(m.side===THREE.BackSide)n.negate();collected.push({material:m.name,mesh:node.name,point:array(p),normal:array(n),color:array(m.color),emission:array(m.emissive).map(x=>x*m.emissiveIntensity),roughness:m.roughness,metalness:m.metalness,side:m.side,textureChannels:['map','normalMap','roughnessMap'].filter(k=>m[k])});}
+ });
+ for(const scale of[.4,.12])for(const selfLight of[false,true]){
+  const lights=world[id].lightMarkers.filter(m=>id!=='shop-lanterns-h2'||m.id.includes('public lantern')).map(marker=>calibrateOrdinaryLampMarker(calibratedAuthoredMarker(marker,{...profile,candelaScale:scale,dayCandelaScale:scale}))),rows=[];
+  for(const sample of collected){const p=new THREE.Vector3(...sample.point),n=new THREE.Vector3(...sample.normal),rgb=[0,0,0],contributions=[],response=selfLight?candidate.profileB.diffuserSelfLightRanges[sample.material]:null;for(const l of lights){const lp=new THREE.Vector3(...l.game),delta=lp.sub(p),distance=delta.length(),dot=Math.max(0,n.dot(delta.clone().normalize())),e=l.candela*attenuation(distance,l.range)*dot*(response?THREE.MathUtils.smoothstep(distance,response.inner,response.outer):1),color=new THREE.Color(l.color);for(let i=0;i<3;i++)rgb[i]+=e*[color.r,color.g,color.b][i]*sample.color[i]*(1-sample.metalness)/Math.PI;if(e>.01)contributions.push({id:l.id,distance,cosine:dot,incident:e});}const emissionOnly=srgb(aces(sample.emission)),directPlusEmission=srgb(aces(rgb.map((v,i)=>v+sample.emission[i])));rows.push({...sample,emissionOnly,directPlusEmission,maxDirectLinear:Math.max(...rgb),directSources:contributions.sort((a,b)=>b.incident-a.incident).slice(0,2)});}
+  analytical.push({assetId:id,candelaScale:scale,selfLightResponse:selfLight,exposure:1.05,camera:array(camera),scope:'Actual GLB triangle centroids/normals. Lantern room uses the four measured active H2 public points and actual measured camera; the other two measured remote lights are outside range. Diffuse-only direct term plus calibrated emission, installed Three attenuation and ACES/sRGB. No specular, normal-map lookup, ambient, shadow, bloom, visibility-occlusion or pixel-render claim.',materials:[...new Set(rows.map(r=>r.material))].map(name=>{const r=rows.filter(r=>r.material===name),sorted=[...r].sort((a,b)=>b.maxDirectLinear-a.maxDirectLinear),percentile=q=>sorted[Math.min(sorted.length-1,Math.floor((sorted.length-1)*q))];return{name,sampledVisibleTriangles:r.length,emissionOnlyMax:Math.max(...r.flatMap(s=>s.emissionOnly)),whiteTriangles:r.filter(s=>Math.min(...s.directPlusEmission)>.9).length,peak:percentile(0),median:percentile(.5)};})});
+ }
+}
+const result={schemaVersion:1,checkedAt:new Date().toISOString(),formalRelease:false,localOnly:true,worldSha256:sha(fs.readFileSync('assets/world-v1/world.json')),sourceUnmodified:true,gpuUsed:false,rendererCreated:false,analytical};fs.writeFileSync('output/K-lighting-candidate-audit.json',JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(analytical.map(a=>({asset:a.assetId,scale:a.candelaScale,selfLight:a.selfLightResponse,materials:a.materials.map(m=>({name:m.name,triangles:m.sampledVisibleTriangles,white:m.whiteTriangles,peakDirect:m.peak.maxDirectLinear,emissionOnly:m.emissionOnlyMax,peakSource:m.peak.directSources[0]}))})),null,2));

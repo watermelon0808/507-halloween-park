@@ -1,0 +1,3085 @@
+{
+  "schemaVersion": 1,
+  "id": "sky-wind-tea-access-k",
+  "baseWorldBuild": "20261115J",
+  "baseWorldShaForProvenanceOnly": "a6d5af68ac9b1056e9ac9b4cf2d60bcc407b15cf12be79a670d322ea61ad3594",
+  "exactRecordReplacements": [
+    {
+      "path": [
+        "sky-island-H-08"
+      ],
+      "before": {
+        "id": "sky-island-H-08",
+        "source": "assets/production/world-v1/sky-world-H-08/editable-ramp01.blend",
+        "sourceSha256": "45fd3e049a32ad2b703c5533f00f058e6889b0973e2aef30a222b41c90f15107",
+        "runtime": "/assets/world-v1/sky-stream-h-01/sky-island-H-08.glb",
+        "runtimeSha256": "1361a55b255538cee1a8b8f9d03cdece51510125690c07f4b596fe7f11966b04",
+        "bytes": 1566644,
+        "triangles": 73646,
+        "drawCalls": 14,
+        "sharedNodes": [
+          "H_ISLAND_SHARED"
+        ],
+        "nightNodes": [],
+        "userApproved": false,
+        "sourceVisualReviewed": true,
+        "sourceVisualAccepted": false
+      },
+      "after": {
+        "id": "sky-island-H-08",
+        "source": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/editable.blend",
+        "sourceSha256": "d810bf3b1a81f7534c7979d91aeeabcd67f3984d392ebf208332848c95763d3d",
+        "runtime": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-island-H-08-wind-tea-preserved.glb",
+        "runtimeSha256": "e1151ad89b3ab11ece114863c412c0bbd823951c3fbb9e5d882fbbaff9d844e1",
+        "bytes": 19186664,
+        "triangles": 75654,
+        "drawCalls": 15,
+        "sharedNodes": [
+          "H_ISLAND_SHARED"
+        ],
+        "nightNodes": [],
+        "userApproved": false,
+        "sourceVisualReviewed": true,
+        "sourceVisualAccepted": false
+      }
+    },
+    {
+      "path": [
+        "skyWorld"
+      ],
+      "before": {
+        "id": "sky-world-H-08",
+        "source": "assets/production/world-v1/sky-world-H-08/editable-ramp01.blend",
+        "sourceSha256": "45fd3e049a32ad2b703c5533f00f058e6889b0973e2aef30a222b41c90f15107",
+        "bootstrapAssets": [
+          "sky-district-lod-H-08"
+        ],
+        "nearAssets": [
+          "sky-island-H-08",
+          "sky-landmark-H-08"
+        ],
+        "disabledAssetIds": [
+          "landmark-sky",
+          "sky-landmark-lod-g",
+          "sky-landmark-lod-g-02"
+        ],
+        "hiddenLegacyNodes": [
+          {
+            "assetId": "terrain-structures",
+            "nodes": [
+              "sky-island-closed-cliff-rim",
+              "sky-island-sculpted-rock-underside_1",
+              "sky-island-sculpted-rock-underside_2",
+              "sky-walkable-floor",
+              "sky-v2-hanging-strata-01-21",
+              "sky-v2-hanging-strata-01-21_1",
+              "sky-v2-hanging-strata-00-03",
+              "sky-v2-hanging-strata-00-03_1",
+              "sky-v2-hanging-strata-02-11",
+              "sky-v2-hanging-strata-02-11_1",
+              "sky-v2-hanging-strata-02-32",
+              "sky-v2-hanging-strata-02-32_1",
+              "sky-v2-hanging-strata-00-00",
+              "sky-v2-hanging-strata-00-00_1",
+              "sky-v2-hanging-strata-03-08",
+              "sky-v2-hanging-strata-03-08_1",
+              "sky-v2-hanging-strata-03-29",
+              "sky-v2-hanging-strata-03-29_1",
+              "sky-v2-hanging-strata-02-17",
+              "sky-v2-hanging-strata-02-17_1"
+            ]
+          }
+        ],
+        "replaceLegacySkyEllipse": true,
+        "sharedNodes": [
+          "H_ISLAND_SHARED",
+          "H_AIRCASTLE_SHARED"
+        ],
+        "nightNodes": [
+          "WILD_SKY_NIGHT_ROOT"
+        ],
+        "lod": {
+          "switchDistance": 430,
+          "preloadDistance": 1100,
+          "farAsset": "sky-district-lod-H-08",
+          "hideNearAssets": [
+            "sky-island-H-08",
+            "sky-landmark-H-08",
+            "sky"
+          ],
+          "nearAssetIds": [
+            "sky-island-H-08",
+            "sky-landmark-H-08",
+            "sky"
+          ],
+          "position": [
+            100,
+            100,
+            -820
+          ]
+        },
+        "physicsHelper": "src/world-v1/sky-world-collision-h.js",
+        "physicsData": "src/world-v1/sky-shape-h-data.js",
+        "sourceVisualReviewed": true,
+        "sourceVisualAccepted": false,
+        "userApproved": false,
+        "notes": [
+          "Engineering candidate: three separated inverted peaks and actual support gaps.",
+          "Observed remaining art issues: cone-like regular crags, stretched vertical rock mapping, sparse skyline/operating street detail, and dark source preview night lighting.",
+          "Existing terminal rooms/stairs/visible decks and their baseline authored physics are retained. Do not register whole exact-solid bounds as ordinary AABBs."
+        ]
+      },
+      "after": {
+        "id": "sky-world-H-08",
+        "source": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/editable.blend",
+        "sourceSha256": "d810bf3b1a81f7534c7979d91aeeabcd67f3984d392ebf208332848c95763d3d",
+        "bootstrapAssets": [
+          "sky-district-lod-H-08"
+        ],
+        "nearAssets": [
+          "sky-island-H-08",
+          "sky-landmark-H-08"
+        ],
+        "disabledAssetIds": [
+          "landmark-sky",
+          "sky-landmark-lod-g",
+          "sky-landmark-lod-g-02"
+        ],
+        "hiddenLegacyNodes": [
+          {
+            "assetId": "terrain-structures",
+            "nodes": [
+              "sky-island-closed-cliff-rim",
+              "sky-island-sculpted-rock-underside_1",
+              "sky-island-sculpted-rock-underside_2",
+              "sky-walkable-floor",
+              "sky-v2-hanging-strata-01-21",
+              "sky-v2-hanging-strata-01-21_1",
+              "sky-v2-hanging-strata-00-03",
+              "sky-v2-hanging-strata-00-03_1",
+              "sky-v2-hanging-strata-02-11",
+              "sky-v2-hanging-strata-02-11_1",
+              "sky-v2-hanging-strata-02-32",
+              "sky-v2-hanging-strata-02-32_1",
+              "sky-v2-hanging-strata-00-00",
+              "sky-v2-hanging-strata-00-00_1",
+              "sky-v2-hanging-strata-03-08",
+              "sky-v2-hanging-strata-03-08_1",
+              "sky-v2-hanging-strata-03-29",
+              "sky-v2-hanging-strata-03-29_1",
+              "sky-v2-hanging-strata-02-17",
+              "sky-v2-hanging-strata-02-17_1"
+            ]
+          }
+        ],
+        "replaceLegacySkyEllipse": true,
+        "sharedNodes": [
+          "H_ISLAND_SHARED",
+          "H_AIRCASTLE_SHARED"
+        ],
+        "nightNodes": [
+          "WILD_SKY_NIGHT_ROOT"
+        ],
+        "lod": {
+          "switchDistance": 430,
+          "preloadDistance": 1100,
+          "farAsset": "sky-district-lod-H-08",
+          "hideNearAssets": [
+            "sky-island-H-08",
+            "sky-landmark-H-08",
+            "sky"
+          ],
+          "nearAssetIds": [
+            "sky-island-H-08",
+            "sky-landmark-H-08",
+            "sky"
+          ],
+          "position": [
+            100,
+            100,
+            -820
+          ]
+        },
+        "physicsHelper": "src/world-v1/sky-world-collision-h.js",
+        "physicsData": "src/world-v1/sky-shape-h-data.js",
+        "sourceVisualReviewed": true,
+        "sourceVisualAccepted": false,
+        "userApproved": false,
+        "notes": [
+          "Engineering candidate: three separated inverted peaks and actual support gaps.",
+          "Observed remaining art issues: cone-like regular crags, stretched vertical rock mapping, sparse skyline/operating street detail, and dark source preview night lighting.",
+          "Existing terminal rooms/stairs/visible decks and their baseline authored physics are retained. Do not register whole exact-solid bounds as ordinary AABBs."
+        ],
+        "physicsDataSource": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-shape-h-data.js",
+        "physicsDataSourceSha256": "9bce16ff907034266a1c8335178953d5045951b33f284977a87a15ad5da74519"
+      }
+    }
+  ],
+  "assetReplacement": {
+    "id": "sky-island-H-08",
+    "before": {
+      "id": "sky-island-H-08",
+      "url": "/assets/world-v1/sky-stream-h-01/sky-island-H-08.glb",
+      "bytes": 1566644,
+      "sha256": "1361a55b255538cee1a8b8f9d03cdece51510125690c07f4b596fe7f11966b04",
+      "kind": "authored-sky-environment",
+      "authoringSource": "assets/production/world-v1/sky-world-H-08/editable-ramp01.blend",
+      "authoringSourceSha256": "45fd3e049a32ad2b703c5533f00f058e6889b0973e2aef30a222b41c90f15107",
+      "uncompressedRuntime": "assets/production/world-v1/sky-world-H-08/staging/sky-island-H-08-1k.glb",
+      "uncompressedRuntimeSha256": "fd665c650776696de6cefe01215bcfc0733e994e308e55e1daa7138eec626472",
+      "compression": "EXT_meshopt_compression; NONE filters; no quantization",
+      "sourceImageBytesPreserved": true,
+      "visualApproval": false
+    },
+    "after": {
+      "id": "sky-island-H-08",
+      "url": "/assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-island-H-08-wind-tea-preserved.glb",
+      "bytes": 19186664,
+      "sha256": "e1151ad89b3ab11ece114863c412c0bbd823951c3fbb9e5d882fbbaff9d844e1",
+      "kind": "authored-sky-environment",
+      "authoringSource": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/editable.blend",
+      "authoringSourceSha256": "d810bf3b1a81f7534c7979d91aeeabcd67f3984d392ebf208332848c95763d3d",
+      "uncompressedRuntime": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-island-H-08-wind-tea-preserved.glb",
+      "uncompressedRuntimeSha256": "e1151ad89b3ab11ece114863c412c0bbd823951c3fbb9e5d882fbbaff9d844e1",
+      "compression": "none; original bytes retained and new Blender guards appended",
+      "sourceImageBytesPreserved": true,
+      "visualApproval": false
+    }
+  },
+  "appendActualSurfaces": {
+    "assetId": "life-sky",
+    "before": [
+      {
+        "id": "观风茶座 grounded stone forecourt",
+        "kind": "walkable-polygon",
+        "nativeVertices": [
+          [
+            67.8970718383789,
+            781.0275268554688,
+            100.04000091552734
+          ],
+          [
+            53.598628997802734,
+            770.0934448242188,
+            100.04000091552734
+          ],
+          [
+            62.10293197631836,
+            758.9724731445312,
+            100.04000091552734
+          ],
+          [
+            76.4013671875,
+            769.9065551757812,
+            100.04000091552734
+          ]
+        ],
+        "gameVertices": [
+          [
+            67.8970718383789,
+            100.04000091552734,
+            -781.0275268554688
+          ],
+          [
+            53.598628997802734,
+            100.04000091552734,
+            -770.0934448242188
+          ],
+          [
+            62.10293197631836,
+            100.04000091552734,
+            -758.9724731445312
+          ],
+          [
+            76.4013671875,
+            100.04000091552734,
+            -769.9065551757812
+          ]
+        ]
+      },
+      {
+        "id": "sky-wind-tea-connector-7",
+        "gameVertices": [
+          [
+            58.86943817138672,
+            100.03500366210938,
+            -775.3829345703125
+          ],
+          [
+            59.62874984741211,
+            100.04000091552734,
+            -774.3900146484375
+          ],
+          [
+            62.17067337036133,
+            100.04000091552734,
+            -776.3338623046875
+          ],
+          [
+            61.41136169433594,
+            100.03500366210938,
+            -777.3267822265625
+          ]
+        ]
+      },
+      {
+        "id": "空港货物与航图台 grounded stone forecourt",
+        "kind": "walkable-polygon",
+        "nativeVertices": [
+          [
+            114.19562530517578,
+            887.875,
+            100.04000091552734
+          ],
+          [
+            129.15731811523438,
+            879.8035888671875,
+            100.04000091552734
+          ],
+          [
+            135.8043670654297,
+            892.125,
+            100.04000091552734
+          ],
+          [
+            120.84268951416016,
+            900.1964111328125,
+            100.04000091552734
+          ]
+        ],
+        "gameVertices": [
+          [
+            114.19562530517578,
+            100.04000091552734,
+            -887.875
+          ],
+          [
+            129.15731811523438,
+            100.04000091552734,
+            -879.8035888671875
+          ],
+          [
+            135.8043670654297,
+            100.04000091552734,
+            -892.125
+          ],
+          [
+            120.84268951416016,
+            100.04000091552734,
+            -900.1964111328125
+          ]
+        ]
+      },
+      {
+        "id": "sky-air-cargo-connector-40",
+        "gameVertices": [
+          [
+            122.60982513427734,
+            100.03500366210938,
+            -882.1995239257812
+          ],
+          [
+            123.20331573486328,
+            100.04000091552734,
+            -883.2996215820312
+          ],
+          [
+            120.38701629638672,
+            100.04000091552734,
+            -884.8190307617188
+          ],
+          [
+            119.79352569580078,
+            100.03500366210938,
+            -883.7189331054688
+          ]
+        ]
+      }
+    ],
+    "after": [
+      {
+        "id": "观风茶座 grounded stone forecourt",
+        "kind": "walkable-polygon",
+        "nativeVertices": [
+          [
+            67.8970718383789,
+            781.0275268554688,
+            100.04000091552734
+          ],
+          [
+            53.598628997802734,
+            770.0934448242188,
+            100.04000091552734
+          ],
+          [
+            62.10293197631836,
+            758.9724731445312,
+            100.04000091552734
+          ],
+          [
+            76.4013671875,
+            769.9065551757812,
+            100.04000091552734
+          ]
+        ],
+        "gameVertices": [
+          [
+            67.8970718383789,
+            100.04000091552734,
+            -781.0275268554688
+          ],
+          [
+            53.598628997802734,
+            100.04000091552734,
+            -770.0934448242188
+          ],
+          [
+            62.10293197631836,
+            100.04000091552734,
+            -758.9724731445312
+          ],
+          [
+            76.4013671875,
+            100.04000091552734,
+            -769.9065551757812
+          ]
+        ]
+      },
+      {
+        "id": "sky-wind-tea-connector-7",
+        "gameVertices": [
+          [
+            58.86943817138672,
+            100.03500366210938,
+            -775.3829345703125
+          ],
+          [
+            59.62874984741211,
+            100.04000091552734,
+            -774.3900146484375
+          ],
+          [
+            62.17067337036133,
+            100.04000091552734,
+            -776.3338623046875
+          ],
+          [
+            61.41136169433594,
+            100.03500366210938,
+            -777.3267822265625
+          ]
+        ]
+      },
+      {
+        "id": "空港货物与航图台 grounded stone forecourt",
+        "kind": "walkable-polygon",
+        "nativeVertices": [
+          [
+            114.19562530517578,
+            887.875,
+            100.04000091552734
+          ],
+          [
+            129.15731811523438,
+            879.8035888671875,
+            100.04000091552734
+          ],
+          [
+            135.8043670654297,
+            892.125,
+            100.04000091552734
+          ],
+          [
+            120.84268951416016,
+            900.1964111328125,
+            100.04000091552734
+          ]
+        ],
+        "gameVertices": [
+          [
+            114.19562530517578,
+            100.04000091552734,
+            -887.875
+          ],
+          [
+            129.15731811523438,
+            100.04000091552734,
+            -879.8035888671875
+          ],
+          [
+            135.8043670654297,
+            100.04000091552734,
+            -892.125
+          ],
+          [
+            120.84268951416016,
+            100.04000091552734,
+            -900.1964111328125
+          ]
+        ]
+      },
+      {
+        "id": "sky-air-cargo-connector-40",
+        "gameVertices": [
+          [
+            122.60982513427734,
+            100.03500366210938,
+            -882.1995239257812
+          ],
+          [
+            123.20331573486328,
+            100.04000091552734,
+            -883.2996215820312
+          ],
+          [
+            120.38701629638672,
+            100.04000091552734,
+            -884.8190307617188
+          ],
+          [
+            119.79352569580078,
+            100.03500366210938,
+            -883.7189331054688
+          ]
+        ]
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-0-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            50.729026794433594,
+            100.06000518798828,
+            -786.028076171875
+          ],
+          [
+            51.89194107055664,
+            100.03500366210938,
+            -784.50732421875
+          ],
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            50.729026794433594,
+            786.028076171875,
+            100.06000518798828
+          ],
+          [
+            51.89194107055664,
+            784.50732421875,
+            100.03500366210938
+          ],
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 540,
+        "sourceSegment": 0,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-0-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            50.729026794433594,
+            100.06000518798828,
+            -786.028076171875
+          ],
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ],
+          [
+            52.0,
+            100.06000518798828,
+            -787.0
+          ]
+        ],
+        "nativeVertices": [
+          [
+            50.729026794433594,
+            786.028076171875,
+            100.06000518798828
+          ],
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ],
+          [
+            52.0,
+            787.0,
+            100.06000518798828
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 541,
+        "sourceSegment": 0,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-0-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            52.0,
+            100.06000518798828,
+            -787.0
+          ],
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ],
+          [
+            54.43388748168945,
+            100.03500366210938,
+            -786.451171875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            52.0,
+            787.0,
+            100.06000518798828
+          ],
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ],
+          [
+            54.43388748168945,
+            786.451171875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 542,
+        "sourceSegment": 0,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-0-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            52.0,
+            100.06000518798828,
+            -787.0
+          ],
+          [
+            54.43388748168945,
+            100.03500366210938,
+            -786.451171875
+          ],
+          [
+            53.270973205566406,
+            100.06000518798828,
+            -787.971923828125
+          ]
+        ],
+        "nativeVertices": [
+          [
+            52.0,
+            787.0,
+            100.06000518798828
+          ],
+          [
+            54.43388748168945,
+            786.451171875,
+            100.03500366210938
+          ],
+          [
+            53.270973205566406,
+            787.971923828125,
+            100.06000518798828
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 543,
+        "sourceSegment": 0,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-1-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            51.89194107055664,
+            100.03500366210938,
+            -784.50732421875
+          ],
+          [
+            53.05485534667969,
+            100.03500366210938,
+            -782.9866333007812
+          ],
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ]
+        ],
+        "nativeVertices": [
+          [
+            51.89194107055664,
+            784.50732421875,
+            100.03500366210938
+          ],
+          [
+            53.05485534667969,
+            782.9866333007812,
+            100.03500366210938
+          ],
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 560,
+        "sourceSegment": 1,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-1-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            51.89194107055664,
+            100.03500366210938,
+            -784.50732421875
+          ],
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ],
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            51.89194107055664,
+            784.50732421875,
+            100.03500366210938
+          ],
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ],
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 561,
+        "sourceSegment": 1,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-1-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ],
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ],
+          [
+            55.5968017578125,
+            100.03500366210938,
+            -784.9304809570312
+          ]
+        ],
+        "nativeVertices": [
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ],
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ],
+          [
+            55.5968017578125,
+            784.9304809570312,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 562,
+        "sourceSegment": 1,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-1-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ],
+          [
+            55.5968017578125,
+            100.03500366210938,
+            -784.9304809570312
+          ],
+          [
+            54.43388748168945,
+            100.03500366210938,
+            -786.451171875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ],
+          [
+            55.5968017578125,
+            784.9304809570312,
+            100.03500366210938
+          ],
+          [
+            54.43388748168945,
+            786.451171875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 563,
+        "sourceSegment": 1,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-2-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            53.05485534667969,
+            100.03500366210938,
+            -782.9866333007812
+          ],
+          [
+            54.217769622802734,
+            100.03500366210938,
+            -781.4658813476562
+          ],
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ]
+        ],
+        "nativeVertices": [
+          [
+            53.05485534667969,
+            782.9866333007812,
+            100.03500366210938
+          ],
+          [
+            54.217769622802734,
+            781.4658813476562,
+            100.03500366210938
+          ],
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 580,
+        "sourceSegment": 2,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-2-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            53.05485534667969,
+            100.03500366210938,
+            -782.9866333007812
+          ],
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ],
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ]
+        ],
+        "nativeVertices": [
+          [
+            53.05485534667969,
+            782.9866333007812,
+            100.03500366210938
+          ],
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ],
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 581,
+        "sourceSegment": 2,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-2-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ],
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ],
+          [
+            56.75971603393555,
+            100.03500366210938,
+            -783.4097290039062
+          ]
+        ],
+        "nativeVertices": [
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ],
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ],
+          [
+            56.75971603393555,
+            783.4097290039062,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 582,
+        "sourceSegment": 2,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-2-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ],
+          [
+            56.75971603393555,
+            100.03500366210938,
+            -783.4097290039062
+          ],
+          [
+            55.5968017578125,
+            100.03500366210938,
+            -784.9304809570312
+          ]
+        ],
+        "nativeVertices": [
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ],
+          [
+            56.75971603393555,
+            783.4097290039062,
+            100.03500366210938
+          ],
+          [
+            55.5968017578125,
+            784.9304809570312,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 583,
+        "sourceSegment": 2,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-3-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            54.217769622802734,
+            100.03500366210938,
+            -781.4658813476562
+          ],
+          [
+            55.38068389892578,
+            100.03500366210938,
+            -779.9451293945312
+          ],
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ]
+        ],
+        "nativeVertices": [
+          [
+            54.217769622802734,
+            781.4658813476562,
+            100.03500366210938
+          ],
+          [
+            55.38068389892578,
+            779.9451293945312,
+            100.03500366210938
+          ],
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 600,
+        "sourceSegment": 3,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-3-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            54.217769622802734,
+            100.03500366210938,
+            -781.4658813476562
+          ],
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ],
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ]
+        ],
+        "nativeVertices": [
+          [
+            54.217769622802734,
+            781.4658813476562,
+            100.03500366210938
+          ],
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ],
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 601,
+        "sourceSegment": 3,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-3-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ],
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ],
+          [
+            57.922630310058594,
+            100.03500366210938,
+            -781.8889770507812
+          ]
+        ],
+        "nativeVertices": [
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ],
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ],
+          [
+            57.922630310058594,
+            781.8889770507812,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 602,
+        "sourceSegment": 3,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-3-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ],
+          [
+            57.922630310058594,
+            100.03500366210938,
+            -781.8889770507812
+          ],
+          [
+            56.75971603393555,
+            100.03500366210938,
+            -783.4097290039062
+          ]
+        ],
+        "nativeVertices": [
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ],
+          [
+            57.922630310058594,
+            781.8889770507812,
+            100.03500366210938
+          ],
+          [
+            56.75971603393555,
+            783.4097290039062,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 603,
+        "sourceSegment": 3,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-4-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            55.38068389892578,
+            100.03500366210938,
+            -779.9451293945312
+          ],
+          [
+            56.54359817504883,
+            100.03500366210938,
+            -778.4244384765625
+          ],
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ]
+        ],
+        "nativeVertices": [
+          [
+            55.38068389892578,
+            779.9451293945312,
+            100.03500366210938
+          ],
+          [
+            56.54359817504883,
+            778.4244384765625,
+            100.03500366210938
+          ],
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 620,
+        "sourceSegment": 4,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-4-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            55.38068389892578,
+            100.03500366210938,
+            -779.9451293945312
+          ],
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ],
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ]
+        ],
+        "nativeVertices": [
+          [
+            55.38068389892578,
+            779.9451293945312,
+            100.03500366210938
+          ],
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ],
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 621,
+        "sourceSegment": 4,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-4-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ],
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ],
+          [
+            59.08554458618164,
+            100.03500366210938,
+            -780.3682250976562
+          ]
+        ],
+        "nativeVertices": [
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ],
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ],
+          [
+            59.08554458618164,
+            780.3682250976562,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 622,
+        "sourceSegment": 4,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-4-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ],
+          [
+            59.08554458618164,
+            100.03500366210938,
+            -780.3682250976562
+          ],
+          [
+            57.922630310058594,
+            100.03500366210938,
+            -781.8889770507812
+          ]
+        ],
+        "nativeVertices": [
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ],
+          [
+            59.08554458618164,
+            780.3682250976562,
+            100.03500366210938
+          ],
+          [
+            57.922630310058594,
+            781.8889770507812,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 623,
+        "sourceSegment": 4,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-5-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            56.54359817504883,
+            100.03500366210938,
+            -778.4244384765625
+          ],
+          [
+            57.706512451171875,
+            100.03500366210938,
+            -776.9036865234375
+          ],
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ]
+        ],
+        "nativeVertices": [
+          [
+            56.54359817504883,
+            778.4244384765625,
+            100.03500366210938
+          ],
+          [
+            57.706512451171875,
+            776.9036865234375,
+            100.03500366210938
+          ],
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 640,
+        "sourceSegment": 5,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-5-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            56.54359817504883,
+            100.03500366210938,
+            -778.4244384765625
+          ],
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ],
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ]
+        ],
+        "nativeVertices": [
+          [
+            56.54359817504883,
+            778.4244384765625,
+            100.03500366210938
+          ],
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ],
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 641,
+        "sourceSegment": 5,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-5-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ],
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ],
+          [
+            60.24845886230469,
+            100.03500366210938,
+            -778.8475341796875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ],
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ],
+          [
+            60.24845886230469,
+            778.8475341796875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 642,
+        "sourceSegment": 5,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-5-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ],
+          [
+            60.24845886230469,
+            100.03500366210938,
+            -778.8475341796875
+          ],
+          [
+            59.08554458618164,
+            100.03500366210938,
+            -780.3682250976562
+          ]
+        ],
+        "nativeVertices": [
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ],
+          [
+            60.24845886230469,
+            778.8475341796875,
+            100.03500366210938
+          ],
+          [
+            59.08554458618164,
+            780.3682250976562,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 643,
+        "sourceSegment": 5,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-6-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            57.706512451171875,
+            100.03500366210938,
+            -776.9036865234375
+          ],
+          [
+            58.86942672729492,
+            100.03500366210938,
+            -775.3829345703125
+          ],
+          [
+            60.14039993286133,
+            100.03500366210938,
+            -776.3548583984375
+          ]
+        ],
+        "nativeVertices": [
+          [
+            57.706512451171875,
+            776.9036865234375,
+            100.03500366210938
+          ],
+          [
+            58.86942672729492,
+            775.3829345703125,
+            100.03500366210938
+          ],
+          [
+            60.14039993286133,
+            776.3548583984375,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 660,
+        "sourceSegment": 6,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-6-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            57.706512451171875,
+            100.03500366210938,
+            -776.9036865234375
+          ],
+          [
+            60.14039993286133,
+            100.03500366210938,
+            -776.3548583984375
+          ],
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ]
+        ],
+        "nativeVertices": [
+          [
+            57.706512451171875,
+            776.9036865234375,
+            100.03500366210938
+          ],
+          [
+            60.14039993286133,
+            776.3548583984375,
+            100.03500366210938
+          ],
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 661,
+        "sourceSegment": 6,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-6-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ],
+          [
+            60.14039993286133,
+            100.03500366210938,
+            -776.3548583984375
+          ],
+          [
+            61.411373138427734,
+            100.03500366210938,
+            -777.3267822265625
+          ]
+        ],
+        "nativeVertices": [
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ],
+          [
+            60.14039993286133,
+            776.3548583984375,
+            100.03500366210938
+          ],
+          [
+            61.411373138427734,
+            777.3267822265625,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 662,
+        "sourceSegment": 6,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-6-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ],
+          [
+            61.411373138427734,
+            100.03500366210938,
+            -777.3267822265625
+          ],
+          [
+            60.24845886230469,
+            100.03500366210938,
+            -778.8475341796875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ],
+          [
+            61.411373138427734,
+            777.3267822265625,
+            100.03500366210938
+          ],
+          [
+            60.24845886230469,
+            778.8475341796875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 663,
+        "sourceSegment": 6,
+        "realExistingVisibleMesh": true
+      }
+    ],
+    "added": [
+      {
+        "id": "K-sky-wind-tea-existing-paving-0-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            50.729026794433594,
+            100.06000518798828,
+            -786.028076171875
+          ],
+          [
+            51.89194107055664,
+            100.03500366210938,
+            -784.50732421875
+          ],
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            50.729026794433594,
+            786.028076171875,
+            100.06000518798828
+          ],
+          [
+            51.89194107055664,
+            784.50732421875,
+            100.03500366210938
+          ],
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 540,
+        "sourceSegment": 0,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-0-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            50.729026794433594,
+            100.06000518798828,
+            -786.028076171875
+          ],
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ],
+          [
+            52.0,
+            100.06000518798828,
+            -787.0
+          ]
+        ],
+        "nativeVertices": [
+          [
+            50.729026794433594,
+            786.028076171875,
+            100.06000518798828
+          ],
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ],
+          [
+            52.0,
+            787.0,
+            100.06000518798828
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 541,
+        "sourceSegment": 0,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-0-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            52.0,
+            100.06000518798828,
+            -787.0
+          ],
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ],
+          [
+            54.43388748168945,
+            100.03500366210938,
+            -786.451171875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            52.0,
+            787.0,
+            100.06000518798828
+          ],
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ],
+          [
+            54.43388748168945,
+            786.451171875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 542,
+        "sourceSegment": 0,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-0-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            52.0,
+            100.06000518798828,
+            -787.0
+          ],
+          [
+            54.43388748168945,
+            100.03500366210938,
+            -786.451171875
+          ],
+          [
+            53.270973205566406,
+            100.06000518798828,
+            -787.971923828125
+          ]
+        ],
+        "nativeVertices": [
+          [
+            52.0,
+            787.0,
+            100.06000518798828
+          ],
+          [
+            54.43388748168945,
+            786.451171875,
+            100.03500366210938
+          ],
+          [
+            53.270973205566406,
+            787.971923828125,
+            100.06000518798828
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 543,
+        "sourceSegment": 0,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-1-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            51.89194107055664,
+            100.03500366210938,
+            -784.50732421875
+          ],
+          [
+            53.05485534667969,
+            100.03500366210938,
+            -782.9866333007812
+          ],
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ]
+        ],
+        "nativeVertices": [
+          [
+            51.89194107055664,
+            784.50732421875,
+            100.03500366210938
+          ],
+          [
+            53.05485534667969,
+            782.9866333007812,
+            100.03500366210938
+          ],
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 560,
+        "sourceSegment": 1,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-1-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            51.89194107055664,
+            100.03500366210938,
+            -784.50732421875
+          ],
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ],
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            51.89194107055664,
+            784.50732421875,
+            100.03500366210938
+          ],
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ],
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 561,
+        "sourceSegment": 1,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-1-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ],
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ],
+          [
+            55.5968017578125,
+            100.03500366210938,
+            -784.9304809570312
+          ]
+        ],
+        "nativeVertices": [
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ],
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ],
+          [
+            55.5968017578125,
+            784.9304809570312,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 562,
+        "sourceSegment": 1,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-1-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            53.16291427612305,
+            100.03500366210938,
+            -785.479248046875
+          ],
+          [
+            55.5968017578125,
+            100.03500366210938,
+            -784.9304809570312
+          ],
+          [
+            54.43388748168945,
+            100.03500366210938,
+            -786.451171875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            53.16291427612305,
+            785.479248046875,
+            100.03500366210938
+          ],
+          [
+            55.5968017578125,
+            784.9304809570312,
+            100.03500366210938
+          ],
+          [
+            54.43388748168945,
+            786.451171875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 563,
+        "sourceSegment": 1,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-2-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            53.05485534667969,
+            100.03500366210938,
+            -782.9866333007812
+          ],
+          [
+            54.217769622802734,
+            100.03500366210938,
+            -781.4658813476562
+          ],
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ]
+        ],
+        "nativeVertices": [
+          [
+            53.05485534667969,
+            782.9866333007812,
+            100.03500366210938
+          ],
+          [
+            54.217769622802734,
+            781.4658813476562,
+            100.03500366210938
+          ],
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 580,
+        "sourceSegment": 2,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-2-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            53.05485534667969,
+            100.03500366210938,
+            -782.9866333007812
+          ],
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ],
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ]
+        ],
+        "nativeVertices": [
+          [
+            53.05485534667969,
+            782.9866333007812,
+            100.03500366210938
+          ],
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ],
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 581,
+        "sourceSegment": 2,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-2-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ],
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ],
+          [
+            56.75971603393555,
+            100.03500366210938,
+            -783.4097290039062
+          ]
+        ],
+        "nativeVertices": [
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ],
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ],
+          [
+            56.75971603393555,
+            783.4097290039062,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 582,
+        "sourceSegment": 2,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-2-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            54.325828552246094,
+            100.03500366210938,
+            -783.9585571289062
+          ],
+          [
+            56.75971603393555,
+            100.03500366210938,
+            -783.4097290039062
+          ],
+          [
+            55.5968017578125,
+            100.03500366210938,
+            -784.9304809570312
+          ]
+        ],
+        "nativeVertices": [
+          [
+            54.325828552246094,
+            783.9585571289062,
+            100.03500366210938
+          ],
+          [
+            56.75971603393555,
+            783.4097290039062,
+            100.03500366210938
+          ],
+          [
+            55.5968017578125,
+            784.9304809570312,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 583,
+        "sourceSegment": 2,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-3-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            54.217769622802734,
+            100.03500366210938,
+            -781.4658813476562
+          ],
+          [
+            55.38068389892578,
+            100.03500366210938,
+            -779.9451293945312
+          ],
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ]
+        ],
+        "nativeVertices": [
+          [
+            54.217769622802734,
+            781.4658813476562,
+            100.03500366210938
+          ],
+          [
+            55.38068389892578,
+            779.9451293945312,
+            100.03500366210938
+          ],
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 600,
+        "sourceSegment": 3,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-3-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            54.217769622802734,
+            100.03500366210938,
+            -781.4658813476562
+          ],
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ],
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ]
+        ],
+        "nativeVertices": [
+          [
+            54.217769622802734,
+            781.4658813476562,
+            100.03500366210938
+          ],
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ],
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 601,
+        "sourceSegment": 3,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-3-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ],
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ],
+          [
+            57.922630310058594,
+            100.03500366210938,
+            -781.8889770507812
+          ]
+        ],
+        "nativeVertices": [
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ],
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ],
+          [
+            57.922630310058594,
+            781.8889770507812,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 602,
+        "sourceSegment": 3,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-3-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            55.48874282836914,
+            100.03500366210938,
+            -782.4378051757812
+          ],
+          [
+            57.922630310058594,
+            100.03500366210938,
+            -781.8889770507812
+          ],
+          [
+            56.75971603393555,
+            100.03500366210938,
+            -783.4097290039062
+          ]
+        ],
+        "nativeVertices": [
+          [
+            55.48874282836914,
+            782.4378051757812,
+            100.03500366210938
+          ],
+          [
+            57.922630310058594,
+            781.8889770507812,
+            100.03500366210938
+          ],
+          [
+            56.75971603393555,
+            783.4097290039062,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 603,
+        "sourceSegment": 3,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-4-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            55.38068389892578,
+            100.03500366210938,
+            -779.9451293945312
+          ],
+          [
+            56.54359817504883,
+            100.03500366210938,
+            -778.4244384765625
+          ],
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ]
+        ],
+        "nativeVertices": [
+          [
+            55.38068389892578,
+            779.9451293945312,
+            100.03500366210938
+          ],
+          [
+            56.54359817504883,
+            778.4244384765625,
+            100.03500366210938
+          ],
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 620,
+        "sourceSegment": 4,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-4-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            55.38068389892578,
+            100.03500366210938,
+            -779.9451293945312
+          ],
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ],
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ]
+        ],
+        "nativeVertices": [
+          [
+            55.38068389892578,
+            779.9451293945312,
+            100.03500366210938
+          ],
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ],
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 621,
+        "sourceSegment": 4,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-4-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ],
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ],
+          [
+            59.08554458618164,
+            100.03500366210938,
+            -780.3682250976562
+          ]
+        ],
+        "nativeVertices": [
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ],
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ],
+          [
+            59.08554458618164,
+            780.3682250976562,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 622,
+        "sourceSegment": 4,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-4-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            56.65165710449219,
+            100.03500366210938,
+            -780.9170532226562
+          ],
+          [
+            59.08554458618164,
+            100.03500366210938,
+            -780.3682250976562
+          ],
+          [
+            57.922630310058594,
+            100.03500366210938,
+            -781.8889770507812
+          ]
+        ],
+        "nativeVertices": [
+          [
+            56.65165710449219,
+            780.9170532226562,
+            100.03500366210938
+          ],
+          [
+            59.08554458618164,
+            780.3682250976562,
+            100.03500366210938
+          ],
+          [
+            57.922630310058594,
+            781.8889770507812,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 623,
+        "sourceSegment": 4,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-5-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            56.54359817504883,
+            100.03500366210938,
+            -778.4244384765625
+          ],
+          [
+            57.706512451171875,
+            100.03500366210938,
+            -776.9036865234375
+          ],
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ]
+        ],
+        "nativeVertices": [
+          [
+            56.54359817504883,
+            778.4244384765625,
+            100.03500366210938
+          ],
+          [
+            57.706512451171875,
+            776.9036865234375,
+            100.03500366210938
+          ],
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 640,
+        "sourceSegment": 5,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-5-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            56.54359817504883,
+            100.03500366210938,
+            -778.4244384765625
+          ],
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ],
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ]
+        ],
+        "nativeVertices": [
+          [
+            56.54359817504883,
+            778.4244384765625,
+            100.03500366210938
+          ],
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ],
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 641,
+        "sourceSegment": 5,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-5-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ],
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ],
+          [
+            60.24845886230469,
+            100.03500366210938,
+            -778.8475341796875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ],
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ],
+          [
+            60.24845886230469,
+            778.8475341796875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 642,
+        "sourceSegment": 5,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-5-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            57.814571380615234,
+            100.03500366210938,
+            -779.3963012695312
+          ],
+          [
+            60.24845886230469,
+            100.03500366210938,
+            -778.8475341796875
+          ],
+          [
+            59.08554458618164,
+            100.03500366210938,
+            -780.3682250976562
+          ]
+        ],
+        "nativeVertices": [
+          [
+            57.814571380615234,
+            779.3963012695312,
+            100.03500366210938
+          ],
+          [
+            60.24845886230469,
+            778.8475341796875,
+            100.03500366210938
+          ],
+          [
+            59.08554458618164,
+            780.3682250976562,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 643,
+        "sourceSegment": 5,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-6-triangle-0",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            57.706512451171875,
+            100.03500366210938,
+            -776.9036865234375
+          ],
+          [
+            58.86942672729492,
+            100.03500366210938,
+            -775.3829345703125
+          ],
+          [
+            60.14039993286133,
+            100.03500366210938,
+            -776.3548583984375
+          ]
+        ],
+        "nativeVertices": [
+          [
+            57.706512451171875,
+            776.9036865234375,
+            100.03500366210938
+          ],
+          [
+            58.86942672729492,
+            775.3829345703125,
+            100.03500366210938
+          ],
+          [
+            60.14039993286133,
+            776.3548583984375,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 660,
+        "sourceSegment": 6,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-6-triangle-1",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            57.706512451171875,
+            100.03500366210938,
+            -776.9036865234375
+          ],
+          [
+            60.14039993286133,
+            100.03500366210938,
+            -776.3548583984375
+          ],
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ]
+        ],
+        "nativeVertices": [
+          [
+            57.706512451171875,
+            776.9036865234375,
+            100.03500366210938
+          ],
+          [
+            60.14039993286133,
+            776.3548583984375,
+            100.03500366210938
+          ],
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 661,
+        "sourceSegment": 6,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-6-triangle-2",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ],
+          [
+            60.14039993286133,
+            100.03500366210938,
+            -776.3548583984375
+          ],
+          [
+            61.411373138427734,
+            100.03500366210938,
+            -777.3267822265625
+          ]
+        ],
+        "nativeVertices": [
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ],
+          [
+            60.14039993286133,
+            776.3548583984375,
+            100.03500366210938
+          ],
+          [
+            61.411373138427734,
+            777.3267822265625,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 662,
+        "sourceSegment": 6,
+        "realExistingVisibleMesh": true
+      },
+      {
+        "id": "K-sky-wind-tea-existing-paving-6-triangle-3",
+        "kind": "walkable-polygon",
+        "gameVertices": [
+          [
+            58.97748565673828,
+            100.03500366210938,
+            -777.8756103515625
+          ],
+          [
+            61.411373138427734,
+            100.03500366210938,
+            -777.3267822265625
+          ],
+          [
+            60.24845886230469,
+            100.03500366210938,
+            -778.8475341796875
+          ]
+        ],
+        "nativeVertices": [
+          [
+            58.97748565673828,
+            777.8756103515625,
+            100.03500366210938
+          ],
+          [
+            61.411373138427734,
+            777.3267822265625,
+            100.03500366210938
+          ],
+          [
+            60.24845886230469,
+            778.8475341796875,
+            100.03500366210938
+          ]
+        ],
+        "sourceRuntime": "assets/production/world-v1/lived-in-park/staging/life-sky.glb",
+        "sourceRuntimeSha256": "77b10efdf28baeb26d4b21d867de7593381c7cfee88a71157852345caadeb5e5",
+        "sourceNode": "LIFE_sky_shared_0",
+        "sourcePrimitive": 0,
+        "sourceTriangle": 663,
+        "sourceSegment": 6,
+        "realExistingVisibleMesh": true
+      }
+    ]
+  },
+  "terrainDataReplacement": {
+    "livePath": "src/world-v1/sky-shape-h-data.js",
+    "beforeSha256": "258be2425f8621e13fbc1f23a240cadea85a3eea3efa1b595a2ab5b29c32dc31",
+    "candidate": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-shape-h-data.js",
+    "candidateSha256": "9bce16ff907034266a1c8335178953d5045951b33f284977a87a15ad5da74519",
+    "applyByRootOnly": true
+  },
+  "source": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/editable.blend",
+  "sourceSha256": "d810bf3b1a81f7534c7979d91aeeabcd67f3984d392ebf208332848c95763d3d",
+  "runtimeConservation": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/runtime-conservation.json",
+  "markersAndRoomsAndNpcsAndGameplayUnchanged": true,
+  "farLodUnchanged": "Original distant simplified mesh retained; local approach uses exact near mesh. H lod switchDistance is 430m.",
+  "worldWritten": false,
+  "liveTerrainWritten": false,
+  "requiresNativeWalkingValidation": true
+}

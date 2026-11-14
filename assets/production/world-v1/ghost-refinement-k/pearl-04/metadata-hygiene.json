@@ -1,0 +1,890 @@
+{
+  "schemaVersion": 1,
+  "health": {
+    "ok": true,
+    "version": "5a62be6338d2812372b1da440e55c82922f97d53"
+  },
+  "capabilities": {
+    "ok": true,
+    "version": "5a62be6338d2812372b1da440e55c82922f97d53",
+    "tools": {
+      "c2patool": false,
+      "exiftool": true,
+      "qpdf": true,
+      "ghostscript": false,
+      "ffmpeg": true
+    },
+    "pixel_backends": {
+      "ctrlregen": false,
+      "diffusion": false
+    },
+    "scorers": {
+      "synthid": false,
+      "synthid_http": false,
+      "stylometry": true
+    },
+    "text_detectors": {
+      "markllm": false,
+      "gumbel": false,
+      "claude-text": false
+    },
+    "text_generators": {
+      "synthid_http": false,
+      "markllm": false
+    },
+    "harnesses": {
+      "markllm": false
+    }
+  },
+  "pngFiles": 5,
+  "records": [
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/family-day.png",
+      "sha256": "b38fbaaf1f88a019685d6eaef5804bb29ff23be041163440473f03fa1ed302df",
+      "service": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-fh9nxt0k\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "metadataChunks": [
+        {
+          "type": "sRGB",
+          "bytes": 1,
+          "text": null
+        },
+        {
+          "type": "gAMA",
+          "bytes": 4,
+          "text": null
+        },
+        {
+          "type": "cHRM",
+          "bytes": 32,
+          "text": null
+        },
+        {
+          "type": "eXIf",
+          "bytes": 54,
+          "text": null
+        },
+        {
+          "type": "oFFs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "pHYs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "tEXt",
+          "bytes": 114,
+          "text": "File\u0000C:\\Users\\ROG\\Desktop\\507\\halloween-park\\assets\\production\\world-v1\\ghost-refinement-k\\pearl-04\\editable.blend"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 24,
+          "text": "Date\u00002026/11/15 03:36:24"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 16,
+          "text": "Time\u000000:00:00:01"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 9,
+          "text": "Frame\u0000001"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 38,
+          "text": "Camera\u0000K body and trailing-tail review"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 11,
+          "text": "Scene\u0000Scene"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 19,
+          "text": "RenderTime\u000000:02.62"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 27,
+          "text": "cycles.ViewLayer.samples\u000016"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 36,
+          "text": "cycles.ViewLayer.total_time\u000000:02.61"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 37,
+          "text": "cycles.ViewLayer.render_time\u000000:02.53"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 46,
+          "text": "cycles.ViewLayer.synchronization_time\u000000:00.07"
+        }
+      ],
+      "confirmedAiFields": [],
+      "fileModified": false
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-idle-front.png",
+      "sha256": "01e81e2e6da06522fdeb9840795872ad010d29b8f070941f9ccbd56d076dce40",
+      "service": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-urj_9lip\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "metadataChunks": [
+        {
+          "type": "sRGB",
+          "bytes": 1,
+          "text": null
+        },
+        {
+          "type": "gAMA",
+          "bytes": 4,
+          "text": null
+        },
+        {
+          "type": "cHRM",
+          "bytes": 32,
+          "text": null
+        },
+        {
+          "type": "eXIf",
+          "bytes": 54,
+          "text": null
+        },
+        {
+          "type": "oFFs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "pHYs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "tEXt",
+          "bytes": 114,
+          "text": "File\u0000C:\\Users\\ROG\\Desktop\\507\\halloween-park\\assets\\production\\world-v1\\ghost-refinement-k\\pearl-04\\editable.blend"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 24,
+          "text": "Date\u00002026/11/15 03:36:16"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 16,
+          "text": "Time\u000000:00:00:01"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 9,
+          "text": "Frame\u0000001"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 38,
+          "text": "Camera\u0000K body and trailing-tail review"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 11,
+          "text": "Scene\u0000Scene"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 19,
+          "text": "RenderTime\u000000:03.00"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 27,
+          "text": "cycles.ViewLayer.samples\u000016"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 36,
+          "text": "cycles.ViewLayer.total_time\u000000:02.85"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 37,
+          "text": "cycles.ViewLayer.render_time\u000000:02.72"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 46,
+          "text": "cycles.ViewLayer.synchronization_time\u000000:00.13"
+        }
+      ],
+      "confirmedAiFields": [],
+      "fileModified": false
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-rush-side.png",
+      "sha256": "f098c502b6a01c0a3059a4eb586ab90677f5916d96790fc2daba7b78d2f941f0",
+      "service": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-xezk4vxv\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "metadataChunks": [
+        {
+          "type": "sRGB",
+          "bytes": 1,
+          "text": null
+        },
+        {
+          "type": "gAMA",
+          "bytes": 4,
+          "text": null
+        },
+        {
+          "type": "cHRM",
+          "bytes": 32,
+          "text": null
+        },
+        {
+          "type": "eXIf",
+          "bytes": 54,
+          "text": null
+        },
+        {
+          "type": "oFFs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "pHYs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "tEXt",
+          "bytes": 114,
+          "text": "File\u0000C:\\Users\\ROG\\Desktop\\507\\halloween-park\\assets\\production\\world-v1\\ghost-refinement-k\\pearl-04\\editable.blend"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 24,
+          "text": "Date\u00002026/11/15 03:36:19"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 16,
+          "text": "Time\u000000:00:00:01"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 9,
+          "text": "Frame\u0000001"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 38,
+          "text": "Camera\u0000K body and trailing-tail review"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 11,
+          "text": "Scene\u0000Scene"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 19,
+          "text": "RenderTime\u000000:02.54"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 27,
+          "text": "cycles.ViewLayer.samples\u000016"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 36,
+          "text": "cycles.ViewLayer.total_time\u000000:02.54"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 37,
+          "text": "cycles.ViewLayer.render_time\u000000:02.52"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 46,
+          "text": "cycles.ViewLayer.synchronization_time\u000000:00.01"
+        }
+      ],
+      "confirmedAiFields": [],
+      "fileModified": false
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-street-context.png",
+      "sha256": "99ca2f337823cff8ce91e053d6c0dd29ee0b63bdc17f988f5dc596e2e7f806d2",
+      "service": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-9ykx1xid\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "metadataChunks": [
+        {
+          "type": "sRGB",
+          "bytes": 1,
+          "text": null
+        },
+        {
+          "type": "gAMA",
+          "bytes": 4,
+          "text": null
+        },
+        {
+          "type": "cHRM",
+          "bytes": 32,
+          "text": null
+        },
+        {
+          "type": "eXIf",
+          "bytes": 54,
+          "text": null
+        },
+        {
+          "type": "oFFs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "pHYs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "tEXt",
+          "bytes": 114,
+          "text": "File\u0000C:\\Users\\ROG\\Desktop\\507\\halloween-park\\assets\\production\\world-v1\\ghost-refinement-k\\pearl-04\\editable.blend"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 24,
+          "text": "Date\u00002026/11/15 03:43:24"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 16,
+          "text": "Time\u000000:00:00:01"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 9,
+          "text": "Frame\u0000001"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 38,
+          "text": "Camera\u0000K body and trailing-tail review"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 11,
+          "text": "Scene\u0000Scene"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 19,
+          "text": "RenderTime\u000000:06.49"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 27,
+          "text": "cycles.ViewLayer.samples\u000016"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 36,
+          "text": "cycles.ViewLayer.total_time\u000000:06.00"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 37,
+          "text": "cycles.ViewLayer.render_time\u000000:04.38"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 46,
+          "text": "cycles.ViewLayer.synchronization_time\u000000:01.62"
+        }
+      ],
+      "confirmedAiFields": [],
+      "fileModified": false
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-turn-threequarter.png",
+      "sha256": "6bbe7ddd542fa879f6b398354e9b89546586f411dfd69eefadd582d3f3ca01bf",
+      "service": {
+        "ok": true,
+        "kind": "image",
+        "report": {
+          "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-c431_djm\\input.png",
+          "format": "png",
+          "has_c2pa": false,
+          "has_ai_metadata": false,
+          "findings": [],
+          "findings_confidence": [],
+          "tools": {
+            "c2patool": {
+              "available": false
+            },
+            "exiftool": {
+              "available": true,
+              "interesting_lines": [
+                "[ExifTool]      ExifToolVersion                 : 13.62",
+                "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+              ]
+            }
+          },
+          "synthid": null,
+          "notes": [
+            "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+          ]
+        },
+        "suspicious": {
+          "verdict": false,
+          "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+          "classes": {
+            "provenance": {
+              "present": false,
+              "strength": "definitive",
+              "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+              "signals": {
+                "has_c2pa": false,
+                "has_ai_metadata": false
+              }
+            },
+            "layer_a_unicode": {
+              "present": false,
+              "strength": "deterministic",
+              "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+              "signals": {
+                "suspicious_total": 0
+              }
+            },
+            "watermark_detector": {
+              "present": false,
+              "strength": "scheme_specific",
+              "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+              "signals": {
+                "detected_any": false,
+                "detectors": [],
+                "synthid": null
+              }
+            },
+            "stylometry": {
+              "present": false,
+              "strength": "heuristic",
+              "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+              "signals": {
+                "score": null,
+                "density_tier": null
+              }
+            }
+          }
+        }
+      },
+      "metadataChunks": [
+        {
+          "type": "sRGB",
+          "bytes": 1,
+          "text": null
+        },
+        {
+          "type": "gAMA",
+          "bytes": 4,
+          "text": null
+        },
+        {
+          "type": "cHRM",
+          "bytes": 32,
+          "text": null
+        },
+        {
+          "type": "eXIf",
+          "bytes": 54,
+          "text": null
+        },
+        {
+          "type": "oFFs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "pHYs",
+          "bytes": 9,
+          "text": null
+        },
+        {
+          "type": "tEXt",
+          "bytes": 114,
+          "text": "File\u0000C:\\Users\\ROG\\Desktop\\507\\halloween-park\\assets\\production\\world-v1\\ghost-refinement-k\\pearl-04\\editable.blend"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 24,
+          "text": "Date\u00002026/11/15 03:36:21"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 16,
+          "text": "Time\u000000:00:00:01"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 9,
+          "text": "Frame\u0000001"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 38,
+          "text": "Camera\u0000K body and trailing-tail review"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 11,
+          "text": "Scene\u0000Scene"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 19,
+          "text": "RenderTime\u000000:02.50"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 27,
+          "text": "cycles.ViewLayer.samples\u000016"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 36,
+          "text": "cycles.ViewLayer.total_time\u000000:02.50"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 37,
+          "text": "cycles.ViewLayer.render_time\u000000:02.48"
+        },
+        {
+          "type": "tEXt",
+          "bytes": 46,
+          "text": "cycles.ViewLayer.synchronization_time\u000000:00.02"
+        }
+      ],
+      "confirmedAiFields": [],
+      "fileModified": false
+    }
+  ],
+  "glbAssets": [
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/spirits-refined-k.glb",
+      "sha256": "5caa8049847a46c6580eeebb4fb906f86ecd9e50775fc1f951760c9c72f73417",
+      "assetMetadataPreserved": {
+        "generator": "Khronos glTF Blender I/O v5.2.40",
+        "version": "2.0"
+      },
+      "embeddedImages": 0,
+      "nativeUnlitMaterials": 2,
+      "fileModified": false
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/white-guide-refined-k.glb",
+      "sha256": "a7e0870b720276677be55333d8ca3c3d326d769dee7dd0dc522574e50d03fbf5",
+      "assetMetadataPreserved": {
+        "generator": "Khronos glTF Blender I/O v5.2.40",
+        "version": "2.0"
+      },
+      "embeddedImages": 0,
+      "nativeUnlitMaterials": 2,
+      "fileModified": false
+    }
+  ],
+  "confirmedAiMetadataFields": 0,
+  "filesModified": 0,
+  "pixelsModified": false,
+  "ordinaryBlenderMetadataPreserved": true,
+  "layerBRun": false,
+  "limits": [
+    "Only recorded metadata fields and service capabilities were inspected. No pixel or secret-key watermark claim.",
+    "Editable sources and failed prototype evidence remain unchanged."
+  ]
+}

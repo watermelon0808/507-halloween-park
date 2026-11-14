@@ -33,7 +33,9 @@ export async function materialContractOrder(ids,world=indoorAuditWorld()){
  return{ids,cache,emissives,ordinary,packs,source,contracts:contracts.map(({material,...row})=>({...row,actualNightIntensity:material.emissiveIntensity})),rows:ids.map(id=>{const m=source.get(id);return{id,declaredBase:world[id].lightingCalibration.diffusers[PAPER],actualNightIntensity:m.emissiveIntensity,textureChannels:channels.filter(c=>m[c]),sameAsBook:m===source.get('shop-books-h2')};})};
 }
 export async function dynamicSlotProbe(world=indoorAuditWorld()){
- const roomA=world.indoorGamesG.rooms.find(r=>r.id==='anime-street-house-3'),roomB=world.indoorGamesG.rooms.find(r=>r.id==='anime-street-house-6'),assetId=world.indoorGamesG.assetIds.anime,asset=world.assets.find(a=>a.id===assetId),pack=await freshMaterialPack(asset.url.slice(1)),scene=new THREE.Scene(),packs=new Map([[assetId,pack]]);let error;
+ // This retained paper room exercises the same real shared glow material
+ // after K moves house3 into its independently authored asset.
+ const roomA=world.indoorGamesG.rooms.find(r=>r.id==='service-anime-barrier-market'),roomB=world.indoorGamesG.rooms.find(r=>r.id==='anime-street-house-6'),assetId=world.indoorGamesG.assetIds.anime,asset=world.assets.find(a=>a.id===assetId),pack=await freshMaterialPack(asset.url.slice(1)),scene=new THREE.Scene(),packs=new Map([[assetId,pack]]);let error;
  const original=materialAt(pack,roomA.id,'CARRY_TEMPLATE','INTERIOR_TEA_GLOW'),source=original.material,sourceBefore=source.emissiveIntensity;let sourceDisposals=0;source.addEventListener('dispose',()=>sourceDisposals++);
  // Two CPU fixture uses of the same actual authored mesh exercise same-slot
  // sharing without changing an asset or fabricating another material.

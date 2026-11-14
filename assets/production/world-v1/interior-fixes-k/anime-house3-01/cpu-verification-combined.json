@@ -1,0 +1,1850 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "baseWorldBuild": "20261115J",
+  "baseWorldSha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5",
+  "environmentWorldFile": "output/K-interior-world-candidate.json",
+  "environmentWorldSha256": "64f0368cb93eb666736ade897af693a6ac6d831426517c008242925ffb289c06",
+  "environmentOverlayAppliedByThisTool": false,
+  "candidateSource": "assets/production/world-v1/interior-fixes-k/anime-house3-01/editable.blend",
+  "candidateSourceSha256": "22556155645983be0a58c3f78ce400ce73ead74a73a28e1c271bed64893a26ce",
+  "checks": [
+    {
+      "id": "compressed-editable-source:assets/production/world-v1/interior-fixes-k/anime-house3-01/editable.blend",
+      "ok": true
+    },
+    {
+      "id": "compressed-editable-source:assets/production/world-v1/interior-fixes-k/anime-house3-01/legacy-anime/editable.blend",
+      "ok": true
+    },
+    {
+      "id": "negative-control:changed-new-sourceSha256",
+      "ok": true
+    },
+    {
+      "id": "negative-control:changed-new-runtimeSha256",
+      "ok": true
+    },
+    {
+      "id": "negative-control:changed-room-before-record",
+      "ok": true
+    },
+    {
+      "id": "negative-control:changed-physical-before-record",
+      "ok": true
+    },
+    {
+      "id": "negative-control:changed-legacy-before-source-sha",
+      "ok": true
+    },
+    {
+      "id": "negative-control:changed-original-source-precondition-sha",
+      "ok": true
+    },
+    {
+      "id": "negative-control:missing-physical-hole-guards",
+      "ok": true
+    },
+    {
+      "id": "original-contract:fixtures",
+      "ok": true
+    },
+    {
+      "id": "original-contract:console",
+      "ok": true
+    },
+    {
+      "id": "original-contract:room",
+      "ok": true
+    },
+    {
+      "id": "original-contract:stairsRoutes",
+      "ok": true
+    },
+    {
+      "id": "original-contract:npcWorkSockets",
+      "ok": true
+    },
+    {
+      "id": "original-contract:npcSocket",
+      "ok": true
+    },
+    {
+      "id": "original-contract:width",
+      "ok": true
+    },
+    {
+      "id": "original-contract:depth",
+      "ok": true
+    },
+    {
+      "id": "original-contract:height",
+      "ok": true
+    },
+    {
+      "id": "original-contract:levels",
+      "ok": true
+    },
+    {
+      "id": "original-contract:yawNative",
+      "ok": true
+    },
+    {
+      "id": "original-contract:heldPropScale",
+      "ok": true
+    },
+    {
+      "id": "original-contract:furnitureScale",
+      "ok": true
+    },
+    {
+      "id": "original-contract:worktopWidthScale",
+      "ok": true
+    },
+    {
+      "id": "original-contract:artNodes",
+      "ok": true
+    },
+    {
+      "id": "day:original-door-to-work",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 4.079999923706055,
+        "z": -795.3499755859375
+      }
+    },
+    {
+      "id": "day:continuous-work-center-to-first-tread",
+      "ok": true,
+      "capsule": {
+        "radius": 0.35,
+        "bodyHeight": 1.8
+      },
+      "route": [
+        {
+          "x": 142,
+          "y": 4.08,
+          "z": -795.15
+        },
+        {
+          "x": 142,
+          "y": 4.08,
+          "z": -795
+        },
+        {
+          "x": 147.5,
+          "y": 4.08,
+          "z": -792.4
+        },
+        {
+          "x": 151.3,
+          "y": 4.08,
+          "z": -792.4
+        },
+        {
+          "x": 151.3000030517578,
+          "y": 4.079999923706055,
+          "z": -793.2000122070312
+        }
+      ],
+      "end": {
+        "x": 151.3000030517578,
+        "y": 4.24666690826416,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:continuous-work-stairs-upper-and-back-roundtrip",
+      "ok": true,
+      "capsule": {
+        "radius": 0.35,
+        "bodyHeight": 1.8
+      },
+      "end": {
+        "x": 142,
+        "y": 4.079999923706056,
+        "z": -795.15
+      }
+    },
+    {
+      "id": "day:storey-1-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 8.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-1-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 4.24666690826416,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-2-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 12.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-2-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 8.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-3-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 16.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-3-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 12.24666690826416,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-4-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 20.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-4-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 16.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-5-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 24.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-5-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 20.246665954589847,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-6-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 28.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-6-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 24.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-7-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 32.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-7-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 28.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-8-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 36.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-8-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 32.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-9-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 40.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-9-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 36.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-10-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 44.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-10-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 40.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-11-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 48.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-11-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 44.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:storey-12-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 52.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "day:storey-12-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 48.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "day:actual-upper-walk-surface-hole",
+      "ok": true,
+      "queriedY": 8.079999923706055,
+      "observedSurface": {
+        "id": "G actual public room floor",
+        "height": 4.079999923706055,
+        "layer": "authored",
+        "walkable": true
+      }
+    },
+    {
+      "id": "day:ground-launch-approach",
+      "ok": true,
+      "end": {
+        "x": 144.1,
+        "y": 4.079999923706055,
+        "z": -796.15
+      }
+    },
+    {
+      "id": "day:real-guard-collision:k:anime-house3:guard:X:0.6",
+      "ok": true,
+      "withGuard": {
+        "blocked": true,
+        "reason": "k:anime-house3:guard:X:0.6"
+      },
+      "withoutGuard": {
+        "blocked": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "day:real-guard-collision:k:anime-house3:guard:X:3.6",
+      "ok": true,
+      "withGuard": {
+        "blocked": true,
+        "reason": "k:anime-house3:guard:X:3.6"
+      },
+      "withoutGuard": {
+        "blocked": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "day:real-guard-collision:k:anime-house3:guard:N:-0.35",
+      "ok": true,
+      "withGuard": {
+        "blocked": true,
+        "reason": "k:anime-house3:guard:N:-0.35"
+      },
+      "withoutGuard": {
+        "blocked": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "day:real-guard-collision:k:anime-house3:guard:N:2.65",
+      "ok": true,
+      "withGuard": {
+        "blocked": true,
+        "reason": "k:anime-house3:guard:N:2.65"
+      },
+      "withoutGuard": {
+        "blocked": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "night:original-door-to-work",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 4.079999923706055,
+        "z": -795.3499755859375
+      }
+    },
+    {
+      "id": "night:continuous-work-center-to-first-tread",
+      "ok": true,
+      "capsule": {
+        "radius": 0.35,
+        "bodyHeight": 1.8
+      },
+      "route": [
+        {
+          "x": 142,
+          "y": 4.08,
+          "z": -795.15
+        },
+        {
+          "x": 142,
+          "y": 4.08,
+          "z": -795
+        },
+        {
+          "x": 147.5,
+          "y": 4.08,
+          "z": -792.4
+        },
+        {
+          "x": 151.3,
+          "y": 4.08,
+          "z": -792.4
+        },
+        {
+          "x": 151.3000030517578,
+          "y": 4.079999923706055,
+          "z": -793.2000122070312
+        }
+      ],
+      "end": {
+        "x": 151.3000030517578,
+        "y": 4.24666690826416,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:continuous-work-stairs-upper-and-back-roundtrip",
+      "ok": true,
+      "capsule": {
+        "radius": 0.35,
+        "bodyHeight": 1.8
+      },
+      "end": {
+        "x": 142,
+        "y": 4.079999923706056,
+        "z": -795.15
+      }
+    },
+    {
+      "id": "night:storey-1-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 8.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-1-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 4.24666690826416,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-2-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 12.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-2-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 8.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-3-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 16.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-3-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 12.24666690826416,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-4-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 20.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-4-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 16.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-5-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 24.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-5-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 20.246665954589847,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-6-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 28.079999923706055,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-6-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 24.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-7-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 32.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-7-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 28.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-8-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 36.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-8-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 32.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-9-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 40.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-9-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 36.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-10-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 44.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-10-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 40.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-11-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 48.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-11-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 44.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:storey-12-up-turn-public-floor",
+      "ok": true,
+      "end": {
+        "x": 142,
+        "y": 52.08000183105469,
+        "z": -795
+      }
+    },
+    {
+      "id": "night:storey-12-down",
+      "ok": true,
+      "end": {
+        "x": 151.3000030517578,
+        "y": 48.246665954589844,
+        "z": -793.2000122070312
+      }
+    },
+    {
+      "id": "night:actual-upper-walk-surface-hole",
+      "ok": true,
+      "queriedY": 8.079999923706055,
+      "observedSurface": {
+        "id": "G actual public room floor",
+        "height": 4.079999923706055,
+        "layer": "authored",
+        "walkable": true
+      }
+    },
+    {
+      "id": "night:ground-launch-approach",
+      "ok": true,
+      "end": {
+        "x": 144.1,
+        "y": 4.079999923706055,
+        "z": -796.15
+      }
+    },
+    {
+      "id": "night:real-guard-collision:k:anime-house3:guard:X:0.6",
+      "ok": true,
+      "withGuard": {
+        "blocked": true,
+        "reason": "k:anime-house3:guard:X:0.6"
+      },
+      "withoutGuard": {
+        "blocked": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "night:real-guard-collision:k:anime-house3:guard:X:3.6",
+      "ok": true,
+      "withGuard": {
+        "blocked": true,
+        "reason": "k:anime-house3:guard:X:3.6"
+      },
+      "withoutGuard": {
+        "blocked": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "night:real-guard-collision:k:anime-house3:guard:N:-0.35",
+      "ok": true,
+      "withGuard": {
+        "blocked": true,
+        "reason": "k:anime-house3:guard:N:-0.35"
+      },
+      "withoutGuard": {
+        "blocked": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "night:real-guard-collision:k:anime-house3:guard:N:2.65",
+      "ok": true,
+      "withGuard": {
+        "blocked": true,
+        "reason": "k:anime-house3:guard:N:2.65"
+      },
+      "withoutGuard": {
+        "blocked": false,
+        "reason": null
+      }
+    },
+    {
+      "id": "unchanged-full-NPC-route",
+      "ok": true,
+      "castId": "nobara",
+      "shape": {
+        "height": 1.6923000029474498,
+        "radius": 0.3763294606484051,
+        "footOffset": 0.012000000104308128,
+        "probes": [
+          {
+            "x": 0,
+            "z": 0
+          },
+          {
+            "x": 0.3763294606484051,
+            "z": 0
+          },
+          {
+            "x": 0.26610511358476324,
+            "z": 0.26610511358476324
+          },
+          {
+            "x": 2.3043533470395958e-17,
+            "z": 0.3763294606484051
+          },
+          {
+            "x": -0.26610511358476324,
+            "z": 0.26610511358476324
+          },
+          {
+            "x": -0.3763294606484051,
+            "z": 4.6087066940791916e-17
+          },
+          {
+            "x": -0.2661051135847633,
+            "z": -0.26610511358476324
+          },
+          {
+            "x": -6.913060041118787e-17,
+            "z": -0.3763294606484051
+          },
+          {
+            "x": 0.2661051135847632,
+            "z": -0.2661051135847633
+          }
+        ]
+      },
+      "at": [
+        true,
+        true
+      ],
+      "lines": [
+        true
+      ]
+    },
+    {
+      "id": "exact-original-material-image-sampler:E2_bronze",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:E2_ivory",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:E2_wood_dark",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:INTERIOR_TEA_GLOW",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:G_ROOM_g_ink",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:E2_cloth",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:E2_iron",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:E2_wood",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:G_EXACT_SOURCE_GLYPH_ATLAS_14",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:G_EXACT_SOURCE_GLYPH_ATLAS_15",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:G_EXACT_SOURCE_GLYPH_ATLAS_19",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:G_EXACT_SOURCE_GLYPH_ATLAS_20",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:E2_paving",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:G_EXACT_SOURCE_GLYPH_ATLAS_10",
+      "ok": true
+    },
+    {
+      "id": "exact-original-material-image-sampler:INTERIOR_SEAL_GLOW",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-binary-byte-identical",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:meshes",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:accessors",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:bufferViews",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:materials",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:images",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:textures",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:samplers",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:animations",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:skins",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:asset",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:extensionsUsed",
+      "ok": true
+    },
+    {
+      "id": "legacy-original-semantic-array:extensionsRequired",
+      "ok": true
+    },
+    {
+      "id": "negative-control:changed-sampler-rejected",
+      "ok": true
+    },
+    {
+      "id": "legacy-exact-47-room-nodes-removed",
+      "ok": true,
+      "removedNodes": 47
+    },
+    {
+      "id": "legacy-every-other-node-transform-extras-hierarchy-exact",
+      "ok": true
+    },
+    {
+      "id": "legacy-scene-roots-remapped-exact",
+      "ok": true
+    },
+    {
+      "id": "legacy-reachable-budget-counts-exact",
+      "ok": true,
+      "nodes": 349,
+      "meshNodes": 281,
+      "triangles": 634720
+    },
+    {
+      "id": "negative-control:deleted-room-restored-into-legacy-rejected",
+      "ok": true
+    },
+    {
+      "id": "negative-control:untargeted-node-transform-changed-rejected",
+      "ok": true
+    },
+    {
+      "id": "full-size-lantern-template-preserved",
+      "ok": true,
+      "before": {
+        "min": [
+          -0.3519134521484375,
+          -0.02165055274963379,
+          -0.351318359375
+        ],
+        "max": [
+          0.349639892578125,
+          0.9331226348876953,
+          0.351318359375
+        ]
+      },
+      "after": {
+        "min": [
+          -0.3519134521484375,
+          -0.02165055274963379,
+          -0.351318359375
+        ],
+        "max": [
+          0.349639892578125,
+          0.9331226348876953,
+          0.351318359375
+        ]
+      },
+      "verticesBefore": 1764,
+      "verticesAfter": 1764
+    },
+    {
+      "id": "negative-control:original-floor-reproduces-exactly-nine-penetrations",
+      "ok": true,
+      "penetratingTimeSamples": 9
+    },
+    {
+      "id": "new-full-vertex-rotating-lantern-flight-clear",
+      "ok": true,
+      "penetratingTimeSamples": 0
+    },
+    {
+      "id": "STATIC:explicit-no-batch",
+      "ok": true
+    },
+    {
+      "id": "STAIRS:explicit-no-batch",
+      "ok": true
+    },
+    {
+      "id": "original-region-shell-sha-unchanged",
+      "ok": true,
+      "shellFile": "assets/world-v1/anime-interiors-g.glb",
+      "shellSHA": "737db5b00844e2054e3c665f62bf3f198baa87bf2595fec3af2d9bb071d3594d"
+    }
+  ],
+  "negativeControls": [
+    {
+      "id": "changed-new-sourceSha256",
+      "rejected": true,
+      "message": "assets/production/world-v1/interior-fixes-k/anime-house3-01/editable.blend\n+ actual - expected\n\n+ '22556155645983be0a58c3f78ce400ce73ead74a73a28e1c271bed64893a26ce'\n- '0000000000000000000000000000000000000000000000000000000000000000'\n"
+    },
+    {
+      "id": "changed-new-runtimeSha256",
+      "rejected": true,
+      "message": "assets/production/world-v1/interior-fixes-k/anime-house3-01/interior-anime-house3-k-runtime.glb\n+ actual - expected\n\n+ '2fde7515387159260a55dbd548023927220f5451de267365b8d5e79dcbe81c7f'\n- '0000000000000000000000000000000000000000000000000000000000000000'\n"
+    },
+    {
+      "id": "changed-room-before-record",
+      "rejected": true,
+      "message": "Exact current room precondition\n+ actual - expected\n... Skipped lines\n\n  {\n    artNodes: {\n      '0': 'G_ROOM_anime-street-house-3_ITEM_0',\n      '1': 'G_ROOM_anime-street-house-3_ITEM_1',\n      '2': 'G_ROOM_anime-street-house-3_ITEM_2',\n...\n      output: {\n+       x: 144.10000610351562,\n-       x: 144.3000061035156,\n        y: 4.079999923706055,\n        z: -796.1499633789062\n      },\n      source: {\n        x: 139.89999389648438,\n"
+    },
+    {
+      "id": "changed-physical-before-record",
+      "rejected": true,
+      "message": "Exact collider before record"
+    },
+    {
+      "id": "changed-legacy-before-source-sha",
+      "rejected": true,
+      "message": "Exact legacy layout before record\n+ actual - expected\n... Skipped lines\n\n  {\n    animations: [\n      {\n        node: 'G_ROOM_academy-clock-reading_CARRY_TEMPLATE'\n      },\n...\n    sourceObjects: 11293,\n+   sourceSha256: '0000000000000000000000000000000000000000000000000000000000000000',\n-   sourceSha256: '8582536cb8c3fb4b70669a5e3cb6332f7f012a93374a7deb2563460645643219',\n    status: 'Functional authored G draft:54 day/night room entrance/interaction/return routes and166 new-stair ascent/descent checks pass. Eight regional packs and6 immutable-base shell derivatives. Visual refinement pending; not a completed art pass.',\n    templateOnly: false,\n    textures: [\n      {\n        image: 'wood-basecolor.png',\n"
+    },
+    {
+      "id": "changed-original-source-precondition-sha",
+      "rejected": true,
+      "message": "assets/production/world-v1/interiors-g/editable-interiors-g-reviewed.blend\n+ actual - expected\n\n+ '8582536cb8c3fb4b70669a5e3cb6332f7f012a93374a7deb2563460645643219'\n- '0000000000000000000000000000000000000000000000000000000000000000'\n"
+    },
+    {
+      "id": "missing-physical-hole-guards",
+      "rejected": true,
+      "message": "Expected values to be strictly equal:\n\n34 !== 38\n"
+    },
+    {
+      "id": "changed-sampler-rejected",
+      "rejected": true,
+      "message": "Sampler semantic mismatch\n+ actual - expected\n\n+ '{\"doubleSided\":true,\"extras\":{\"e2_baked_color\":false,\"e2_detail_maps\":\"original Blender CPU-baked tangent normal and roughness\",\"e2_key\":\"bronze\",\"texture_set\":\"\"},\"name\":\"E2_bronze\",\"normalTexture\":{\"resolvedTexture\":{\"extensions\":null,\"image\":{\"mimeType\":\"image/png\",\"sha256\":\"82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9\"},\"sampler\":{\"magFilter\":9729,\"minFilter\":9987,\"wrapS\":33071}}},\"pbrMetallicRoughness\":{\"baseColorFactor\":[0.2800000011920929,0.17000000178813934,0.06499999761581421,1],\"metallicFactor\":0.7300000190734863,\"metallicRoughnessTexture\":{\"resolvedTexture\":{\"extensions\":null,\"image\":{\"mimeType\":\"image/png\",\"sha256\":\"f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524\"},\"sampler\":{\"magFilter\":9729,\"minFilter\":9987,\"wrapS\":33071}}}}}'\n- '{\"doubleSided\":true,\"extras\":{\"e2_baked_color\":false,\"e2_detail_maps\":\"original Blender CPU-baked tangent normal and roughness\",\"e2_key\":\"bronze\",\"texture_set\":\"\"},\"name\":\"E2_bronze\",\"normalTexture\":{\"resolvedTexture\":{\"extensions\":null,\"image\":{\"mimeType\":\"image/png\",\"sha256\":\"82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9\"},\"sampler\":{\"magFilter\":9729,\"minFilter\":9987}}},\"pbrMetallicRoughness\":{\"baseColorFactor\":[0.2800000011920929,0.17000000178813934,0.06499999761581421,1],\"metallicFactor\":0.7300000190734863,\"metallicRoughnessTexture\":{\"resolvedTexture\":{\"extensions\":null,\"image\":{\"mimeType\":\"image/png\",\"sha256\":\"f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524\"},\"sampler\":{\"magFilter\":9729,\"minFilter\":9987}}}}}'\n"
+    },
+    {
+      "id": "deleted-room-restored-into-legacy-rejected",
+      "rejected": true,
+      "message": "Unexpected old room node restored\n+ actual - expected\n\n+ '[{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":0,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":1,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":2,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_G_ROOM_g_moss_0_0\"},{\"children\":[0,1,2],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"gTemplateOnly\":true,\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":3,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":4,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":5,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_ivory_0_-1\"},{\"children\":[4,5,6],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_0\",\"translation\":[396.25,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":6,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":7,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":8,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_ivory_0_-1\"},{\"children\":[8,9,10],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_1\",\"translation\":[397,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":9,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":10,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_ivory_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":11,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_wood_dark_0_-1\"},{\"children\":[12,13,14],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_2\",\"translation\":[397.75,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":12,\"name\":\"G_ROOM_anime-east-guild_RESULT_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":13,\"name\":\"G_ROOM_anime-east-guild_RESULT_G_ROOM_g_ink_0_-1\"},{\"children\":[16,17],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_RESULT\",\"translation\":[399.1000061035156,5.400000095367432,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":14,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":15,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":16,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_iron_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":17,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":18,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":19,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":20,\"name\":\"G_ROOM_anime-east-guild_STAIRS_G_EXACT_SOURCE_GLYPH_ATLAS_6_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":21,\"name\":\"G_ROOM_anime-east-guild_STAIRS_G_EXACT_SOURCE_GLYPH_ATLAS_22_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":22,\"name\":\"G_ROOM_anime-east-guild_STAIRS_INTERIOR_TEA_GLOW_0_0\"},{\"children\":[19,20,21,22,23,24,25,26,27],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-east-guild_STAIRS\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":23,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":24,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":25,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":26,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":27,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_EXACT_SOURCE_GLYPH_ATLAS_6_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":28,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_EXACT_SOURCE_GLYPH_ATLAS_16_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":29,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_ROOM_g_moss_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":30,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_ROOM_g_purple_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":31,\"name\":\"G_ROOM_anime-east-guild_STATIC_INTERIOR_SEAL_GLOW_0_0\"},{\"children\":[29,30,31,32,33,34,35,36,37],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-east-guild_STATIC\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":32,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":33,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":34,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_G_ROOM_g_moss_0_0\"},{\"children\":[39,40,41],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"gTemplateOnly\":true,\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":35,\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":36,\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS_E2_iron_0_0\"},{\"children\":[43,44],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":37,\"name\":\"G_ROOM_anime-hanging-guild_GUIDANCE_INTERIOR_ARCANE_GLOW_0_0\"},{\"children\":[46],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_GUIDANCE\",\"translation\":[380,31.649999618530273,-749.5]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":38,\"name\":\"G_ROOM_anime-hanging-guild_PRISM_INTERIOR_ARCANE_GLOW_0_0\"},{\"children\":[48],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_PRISM\",\"translation\":[380,31.920000076293945,-749.5999755859375]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":39,\"name\":\"G_ROOM_anime-hanging-guild_RESULT_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":40,\"name\":\"G_ROOM_anime-hanging-guild_RESULT_G_ROOM_g_ink_0_-1\"},{\"children\":[50,51],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_RESULT\",\"translation\":[382.1000061035156,31.399999618530273,-749.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":41,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":42,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":43,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_iron_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":44,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":45,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_ivory_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":46,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":47,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":48,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_INTERIOR_TEA_GLOW_0_0\"},{\"children\":[53,54,55,56,57,58,59,60],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-hanging-guild_STAIRS\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":49,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":50,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":51,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":52,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":53,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":54,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_G_EX'... 43966 more characters\n- '[{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":0,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":1,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":2,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_G_ROOM_g_moss_0_0\"},{\"children\":[0,1,2],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"gTemplateOnly\":true,\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":3,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":4,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":5,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_ivory_0_-1\"},{\"children\":[4,5,6],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_0\",\"translation\":[396.25,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":6,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":7,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":8,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_ivory_0_-1\"},{\"children\":[8,9,10],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_1\",\"translation\":[397,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":9,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":10,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_ivory_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":11,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_wood_dark_0_-1\"},{\"children\":[12,13,14],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_2\",\"translation\":[397.75,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":12,\"name\":\"G_ROOM_anime-east-guild_RESULT_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":13,\"name\":\"G_ROOM_anime-east-guild_RESULT_G_ROOM_g_ink_0_-1\"},{\"children\":[16,17],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_RESULT\",\"translation\":[399.1000061035156,5.400000095367432,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":14,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":15,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":16,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_iron_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":17,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":18,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":19,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":20,\"name\":\"G_ROOM_anime-east-guild_STAIRS_G_EXACT_SOURCE_GLYPH_ATLAS_6_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":21,\"name\":\"G_ROOM_anime-east-guild_STAIRS_G_EXACT_SOURCE_GLYPH_ATLAS_22_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":22,\"name\":\"G_ROOM_anime-east-guild_STAIRS_INTERIOR_TEA_GLOW_0_0\"},{\"children\":[19,20,21,22,23,24,25,26,27],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-east-guild_STAIRS\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":23,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":24,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":25,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":26,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":27,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_EXACT_SOURCE_GLYPH_ATLAS_6_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":28,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_EXACT_SOURCE_GLYPH_ATLAS_16_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":29,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_ROOM_g_moss_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":30,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_ROOM_g_purple_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":31,\"name\":\"G_ROOM_anime-east-guild_STATIC_INTERIOR_SEAL_GLOW_0_0\"},{\"children\":[29,30,31,32,33,34,35,36,37],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-east-guild_STATIC\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":32,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":33,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":34,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_G_ROOM_g_moss_0_0\"},{\"children\":[39,40,41],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"gTemplateOnly\":true,\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":35,\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":36,\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS_E2_iron_0_0\"},{\"children\":[43,44],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":37,\"name\":\"G_ROOM_anime-hanging-guild_GUIDANCE_INTERIOR_ARCANE_GLOW_0_0\"},{\"children\":[46],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_GUIDANCE\",\"translation\":[380,31.649999618530273,-749.5]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":38,\"name\":\"G_ROOM_anime-hanging-guild_PRISM_INTERIOR_ARCANE_GLOW_0_0\"},{\"children\":[48],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_PRISM\",\"translation\":[380,31.920000076293945,-749.5999755859375]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":39,\"name\":\"G_ROOM_anime-hanging-guild_RESULT_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":40,\"name\":\"G_ROOM_anime-hanging-guild_RESULT_G_ROOM_g_ink_0_-1\"},{\"children\":[50,51],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_RESULT\",\"translation\":[382.1000061035156,31.399999618530273,-749.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":41,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":42,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":43,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_iron_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":44,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":45,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_ivory_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":46,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":47,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":48,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_INTERIOR_TEA_GLOW_0_0\"},{\"children\":[53,54,55,56,57,58,59,60],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-hanging-guild_STAIRS\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":49,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":50,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":51,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":52,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":53,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":54,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_G_EX'... 43823 more characters\n"
+    },
+    {
+      "id": "untargeted-node-transform-changed-rejected",
+      "rejected": true,
+      "message": "Untargeted node transform changed\n+ actual - expected\n\n+ '[{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":0,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_E2_ivory_0_0\",\"translation\":[0.01,0,0]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":1,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":2,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_G_ROOM_g_moss_0_0\"},{\"children\":[0,1,2],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"gTemplateOnly\":true,\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":3,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":4,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":5,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_ivory_0_-1\"},{\"children\":[4,5,6],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_0\",\"translation\":[396.25,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":6,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":7,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":8,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_ivory_0_-1\"},{\"children\":[8,9,10],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_1\",\"translation\":[397,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":9,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":10,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_ivory_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":11,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_wood_dark_0_-1\"},{\"children\":[12,13,14],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_2\",\"translation\":[397.75,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":12,\"name\":\"G_ROOM_anime-east-guild_RESULT_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":13,\"name\":\"G_ROOM_anime-east-guild_RESULT_G_ROOM_g_ink_0_-1\"},{\"children\":[16,17],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_RESULT\",\"translation\":[399.1000061035156,5.400000095367432,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":14,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":15,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":16,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_iron_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":17,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":18,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":19,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":20,\"name\":\"G_ROOM_anime-east-guild_STAIRS_G_EXACT_SOURCE_GLYPH_ATLAS_6_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":21,\"name\":\"G_ROOM_anime-east-guild_STAIRS_G_EXACT_SOURCE_GLYPH_ATLAS_22_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":22,\"name\":\"G_ROOM_anime-east-guild_STAIRS_INTERIOR_TEA_GLOW_0_0\"},{\"children\":[19,20,21,22,23,24,25,26,27],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-east-guild_STAIRS\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":23,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":24,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":25,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":26,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":27,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_EXACT_SOURCE_GLYPH_ATLAS_6_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":28,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_EXACT_SOURCE_GLYPH_ATLAS_16_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":29,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_ROOM_g_moss_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":30,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_ROOM_g_purple_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":31,\"name\":\"G_ROOM_anime-east-guild_STATIC_INTERIOR_SEAL_GLOW_0_0\"},{\"children\":[29,30,31,32,33,34,35,36,37],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-east-guild_STATIC\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":32,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":33,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":34,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_G_ROOM_g_moss_0_0\"},{\"children\":[39,40,41],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"gTemplateOnly\":true,\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":35,\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":36,\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS_E2_iron_0_0\"},{\"children\":[43,44],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":37,\"name\":\"G_ROOM_anime-hanging-guild_GUIDANCE_INTERIOR_ARCANE_GLOW_0_0\"},{\"children\":[46],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_GUIDANCE\",\"translation\":[380,31.649999618530273,-749.5]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":38,\"name\":\"G_ROOM_anime-hanging-guild_PRISM_INTERIOR_ARCANE_GLOW_0_0\"},{\"children\":[48],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_PRISM\",\"translation\":[380,31.920000076293945,-749.5999755859375]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":39,\"name\":\"G_ROOM_anime-hanging-guild_RESULT_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":40,\"name\":\"G_ROOM_anime-hanging-guild_RESULT_G_ROOM_g_ink_0_-1\"},{\"children\":[50,51],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_RESULT\",\"translation\":[382.1000061035156,31.399999618530273,-749.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":41,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":42,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":43,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_iron_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":44,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":45,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_ivory_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":46,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":47,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":48,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_INTERIOR_TEA_GLOW_0_0\"},{\"children\":[53,54,55,56,57,58,59,60],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-hanging-guild_STAIRS\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":49,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":50,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":51,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":52,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":53,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":54,\"name\":\"G_ROOM_anime-'... 43848 more characters\n- '[{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":0,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":1,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":2,\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE_G_ROOM_g_moss_0_0\"},{\"children\":[0,1,2],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"gTemplateOnly\":true,\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_CARRY_TEMPLATE\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":3,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":4,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":5,\"name\":\"G_ROOM_anime-east-guild_ITEM_0_E2_ivory_0_-1\"},{\"children\":[4,5,6],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_0\",\"translation\":[396.25,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":6,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":7,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":8,\"name\":\"G_ROOM_anime-east-guild_ITEM_1_E2_ivory_0_-1\"},{\"children\":[8,9,10],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_1\",\"translation\":[397,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":9,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_iron_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":10,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_ivory_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":11,\"name\":\"G_ROOM_anime-east-guild_ITEM_2_E2_wood_dark_0_-1\"},{\"children\":[12,13,14],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_ITEM_2\",\"translation\":[397.75,5.170000076293945,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":12,\"name\":\"G_ROOM_anime-east-guild_RESULT_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":13,\"name\":\"G_ROOM_anime-east-guild_RESULT_G_ROOM_g_ink_0_-1\"},{\"children\":[16,17],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-east-guild_RESULT\",\"translation\":[399.1000061035156,5.400000095367432,-741.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":14,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":15,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":16,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_iron_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":17,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":18,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":19,\"name\":\"G_ROOM_anime-east-guild_STAIRS_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":20,\"name\":\"G_ROOM_anime-east-guild_STAIRS_G_EXACT_SOURCE_GLYPH_ATLAS_6_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":21,\"name\":\"G_ROOM_anime-east-guild_STAIRS_G_EXACT_SOURCE_GLYPH_ATLAS_22_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":22,\"name\":\"G_ROOM_anime-east-guild_STAIRS_INTERIOR_TEA_GLOW_0_0\"},{\"children\":[19,20,21,22,23,24,25,26,27],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-east-guild_STAIRS\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":23,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":24,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":25,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":26,\"name\":\"G_ROOM_anime-east-guild_STATIC_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":27,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_EXACT_SOURCE_GLYPH_ATLAS_6_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":28,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_EXACT_SOURCE_GLYPH_ATLAS_16_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":29,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_ROOM_g_moss_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":30,\"name\":\"G_ROOM_anime-east-guild_STATIC_G_ROOM_g_purple_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":31,\"name\":\"G_ROOM_anime-east-guild_STATIC_INTERIOR_SEAL_GLOW_0_0\"},{\"children\":[29,30,31,32,33,34,35,36,37],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-east-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-east-guild_STATIC\",\"translation\":[397,4,-740]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":32,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":33,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":34,\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE_G_ROOM_g_moss_0_0\"},{\"children\":[39,40,41],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"gTemplateOnly\":true,\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_CARRY_TEMPLATE\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":35,\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":36,\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS_E2_iron_0_0\"},{\"children\":[43,44],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_EXTERNAL_ACCESS\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":37,\"name\":\"G_ROOM_anime-hanging-guild_GUIDANCE_INTERIOR_ARCANE_GLOW_0_0\"},{\"children\":[46],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_GUIDANCE\",\"translation\":[380,31.649999618530273,-749.5]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":38,\"name\":\"G_ROOM_anime-hanging-guild_PRISM_INTERIOR_ARCANE_GLOW_0_0\"},{\"children\":[48],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_PRISM\",\"translation\":[380,31.920000076293945,-749.5999755859375]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":39,\"name\":\"G_ROOM_anime-hanging-guild_RESULT_E2_bronze_0_-1\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":40,\"name\":\"G_ROOM_anime-hanging-guild_RESULT_G_ROOM_g_ink_0_-1\"},{\"children\":[50,51],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":true},\"name\":\"G_ROOM_anime-hanging-guild_RESULT\",\"translation\":[382.1000061035156,31.399999618530273,-749.1499633789062]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":41,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":42,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":43,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_iron_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":44,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":45,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_ivory_6_11\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":46,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":47,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":48,\"name\":\"G_ROOM_anime-hanging-guild_STAIRS_INTERIOR_TEA_GLOW_0_0\"},{\"children\":[53,54,55,56,57,58,59,60],\"extras\":{\"gRegion\":\"anime\",\"gRoom\":\"anime-hanging-guild\",\"runtime_no_batch\":false},\"name\":\"G_ROOM_anime-hanging-guild_STAIRS\",\"translation\":[380,30,-748]},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":49,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_bronze_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":50,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_cloth_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":51,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_ivory_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":52,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_wood_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":53,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_E2_wood_dark_0_0\"},{\"extras\":{\"authoring\":\"Blender\",\"runtime_camera_occluder\":true},\"mesh\":54,\"name\":\"G_ROOM_anime-hanging-guild_STATIC_G_EX'... 43823 more characters\n"
+    }
+  ],
+  "beforeFlight": {
+    "samples": [
+      {
+        "ageSeconds": 0,
+        "minClearanceMetres": 1.8068775367736816,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.05,
+        "minClearanceMetres": 1.7718775367736814,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.1,
+        "minClearanceMetres": 1.7368775367736813,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.15000000000000002,
+        "minClearanceMetres": 1.7018775367736811,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.2,
+        "minClearanceMetres": 1.666877536773682,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.25,
+        "minClearanceMetres": 1.6318775367736817,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.3,
+        "minClearanceMetres": 1.5968775367736816,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.35,
+        "minClearanceMetres": 1.5618775367736815,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.39999999999999997,
+        "minClearanceMetres": 1.5268775367736813,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.44999999999999996,
+        "minClearanceMetres": 1.491877536773682,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.49999999999999994,
+        "minClearanceMetres": 1.456877536773682,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.5499999999999999,
+        "minClearanceMetres": 1.4218775367736818,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.6,
+        "minClearanceMetres": 1.3868775367736816,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.65,
+        "minClearanceMetres": 1.3518775367736815,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.7000000000000001,
+        "minClearanceMetres": 1.3168775367736814,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.7500000000000001,
+        "minClearanceMetres": 1.2818775367736812,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.8000000000000002,
+        "minClearanceMetres": 1.246877536773681,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.8500000000000002,
+        "minClearanceMetres": 1.2118775367736818,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.9000000000000002,
+        "minClearanceMetres": 1.1768775367736817,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.9500000000000003,
+        "minClearanceMetres": 1.1418775367736815,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.0000000000000002,
+        "minClearanceMetres": 1.1068775367736814,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.0500000000000003,
+        "minClearanceMetres": 1.0718775367736812,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.1000000000000003,
+        "minClearanceMetres": 1.036877536773681,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.1500000000000004,
+        "minClearanceMetres": 1.0018775367736819,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.2000000000000004,
+        "minClearanceMetres": 0.9668775367736817,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.2500000000000004,
+        "minClearanceMetres": 0.9318775367736816,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.3000000000000005,
+        "minClearanceMetres": 0.8968775367736814,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.3500000000000005,
+        "minClearanceMetres": 0.8618775367736813,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.4000000000000006,
+        "minClearanceMetres": 0.8268775367736811,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.4500000000000006,
+        "minClearanceMetres": 0.791877536773681,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.5000000000000007,
+        "minClearanceMetres": 0.7568775367736809,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.5500000000000007,
+        "minClearanceMetres": 0.7218775367736807,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.6000000000000008,
+        "minClearanceMetres": 0.6868775367736806,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.6500000000000008,
+        "minClearanceMetres": 0.6518775367736813,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.7000000000000008,
+        "minClearanceMetres": 0.6168775367736812,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.7500000000000009,
+        "minClearanceMetres": 0.581877536773681,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.800000000000001,
+        "minClearanceMetres": 0.5468775367736809,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.850000000000001,
+        "minClearanceMetres": 0.5118775367736808,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.900000000000001,
+        "minClearanceMetres": 0.4768775367736806,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.950000000000001,
+        "minClearanceMetres": 0.44187753677368136,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.000000000000001,
+        "minClearanceMetres": 0.4068775367736812,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.0500000000000007,
+        "minClearanceMetres": 0.37187753677368107,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.1000000000000005,
+        "minClearanceMetres": 0.33687753677368093,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.1500000000000004,
+        "minClearanceMetres": 0.3018775367736817,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.2,
+        "minClearanceMetres": 0.26687753677368153,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.25,
+        "minClearanceMetres": 0.2318775367736814,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.3,
+        "minClearanceMetres": 0.19687753677368214,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.3499999999999996,
+        "minClearanceMetres": 0.161877536773682,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.3999999999999995,
+        "minClearanceMetres": 0.12687753677368185,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.4499999999999993,
+        "minClearanceMetres": 0.09187753677368171,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.499999999999999,
+        "minClearanceMetres": 0.05687753677368246,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.549999999999999,
+        "minClearanceMetres": 0.021877536773682316,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.5999999999999988,
+        "minClearanceMetres": -0.013122463226316938,
+        "penetration": {
+          "point": [
+            143.96805283136516,
+            7.913122558593749,
+            -795.9863884421784
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.96805283136516,
+            7.900000095367432,
+            -795.9863884421784
+          ],
+          "clearance": -0.013122463226316938
+        }
+      },
+      {
+        "ageSeconds": 2.6499999999999986,
+        "minClearanceMetres": -0.04812246322631708,
+        "penetration": {
+          "point": [
+            143.97093545147936,
+            7.948122558593749,
+            -795.9841044245514
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.97093545147936,
+            7.900000095367432,
+            -795.9841044245514
+          ],
+          "clearance": -0.04812246322631708
+        }
+      },
+      {
+        "ageSeconds": 2.6999999999999984,
+        "minClearanceMetres": -0.08312246322631722,
+        "penetration": {
+          "point": [
+            143.973857598472,
+            7.983122558593749,
+            -795.9818711999329
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.973857598472,
+            7.900000095367432,
+            -795.9818711999329
+          ],
+          "clearance": -0.08312246322631722
+        }
+      },
+      {
+        "ageSeconds": 2.7499999999999982,
+        "minClearanceMetres": -0.11812246322631736,
+        "penetration": {
+          "point": [
+            143.97681837745836,
+            8.018122558593749,
+            -795.9796894522304
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.97681837745836,
+            7.900000095367432,
+            -795.9796894522304
+          ],
+          "clearance": -0.11812246322631736
+        }
+      },
+      {
+        "ageSeconds": 2.799999999999998,
+        "minClearanceMetres": -0.1531224632263175,
+        "penetration": {
+          "point": [
+            143.97981688172302,
+            8.05312255859375,
+            -795.9775598495874
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.97981688172302,
+            7.900000095367432,
+            -795.9775598495874
+          ],
+          "clearance": -0.1531224632263175
+        }
+      },
+      {
+        "ageSeconds": 2.849999999999998,
+        "minClearanceMetres": -0.18812246322631765,
+        "penetration": {
+          "point": [
+            143.9828521929975,
+            8.08812255859375,
+            -795.9754830441775
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.9828521929975,
+            7.900000095367432,
+            -795.9754830441775
+          ],
+          "clearance": -0.18812246322631765
+        }
+      },
+      {
+        "ageSeconds": 2.8999999999999977,
+        "minClearanceMetres": -0.2231224632263178,
+        "penetration": {
+          "point": [
+            143.98592338174146,
+            8.12312255859375,
+            -795.9734596720066
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.98592338174146,
+            7.900000095367432,
+            -795.9734596720066
+          ],
+          "clearance": -0.2231224632263178
+        }
+      },
+      {
+        "ageSeconds": 2.9499999999999975,
+        "minClearanceMetres": -0.25812246322631616,
+        "penetration": {
+          "point": [
+            143.98902950742732,
+            8.158122558593748,
+            -795.9714903527163
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.98902950742732,
+            7.900000095367432,
+            -795.9714903527163
+          ],
+          "clearance": -0.25812246322631616
+        }
+      },
+      {
+        "ageSeconds": 2.9999999999999973,
+        "minClearanceMetres": -0.2931224632263163,
+        "penetration": {
+          "point": [
+            143.99216961882837,
+            8.193122558593748,
+            -795.9695756893955
+          ],
+          "obstacle": "G_ROOM_anime-street-house-3_STAIRS_E2_wood_0_0",
+          "obstaclePoint": [
+            143.99216961882837,
+            7.900000095367432,
+            -795.9695756893955
+          ],
+          "clearance": -0.2931224632263163
+        }
+      }
+    ],
+    "penetratingTimeSamples": 9
+  },
+  "afterFlight": {
+    "samples": [
+      {
+        "ageSeconds": 0,
+        "minClearanceMetres": 5.806877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.05,
+        "minClearanceMetres": 5.771877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.1,
+        "minClearanceMetres": 5.736877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.15000000000000002,
+        "minClearanceMetres": 5.701877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.2,
+        "minClearanceMetres": 5.666877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.25,
+        "minClearanceMetres": 5.6318770599365235,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.3,
+        "minClearanceMetres": 5.596877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.35,
+        "minClearanceMetres": 5.561877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.39999999999999997,
+        "minClearanceMetres": 5.526877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.44999999999999996,
+        "minClearanceMetres": 5.491877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.49999999999999994,
+        "minClearanceMetres": 5.456877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.5499999999999999,
+        "minClearanceMetres": 5.421877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.6,
+        "minClearanceMetres": 5.386877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.65,
+        "minClearanceMetres": 5.351877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.7000000000000001,
+        "minClearanceMetres": 5.316877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.7500000000000001,
+        "minClearanceMetres": 5.281877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.8000000000000002,
+        "minClearanceMetres": 5.246877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.8500000000000002,
+        "minClearanceMetres": 5.211877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.9000000000000002,
+        "minClearanceMetres": 5.1768770599365235,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 0.9500000000000003,
+        "minClearanceMetres": 5.141877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.0000000000000002,
+        "minClearanceMetres": 5.106877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.0500000000000003,
+        "minClearanceMetres": 5.071877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.1000000000000003,
+        "minClearanceMetres": 5.036877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.1500000000000004,
+        "minClearanceMetres": 5.001877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.2000000000000004,
+        "minClearanceMetres": 4.9668770599365235,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.2500000000000004,
+        "minClearanceMetres": 4.931877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.3000000000000005,
+        "minClearanceMetres": 4.896877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.3500000000000005,
+        "minClearanceMetres": 4.861877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.4000000000000006,
+        "minClearanceMetres": 4.826877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.4500000000000006,
+        "minClearanceMetres": 4.791877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.5000000000000007,
+        "minClearanceMetres": 4.756877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.5500000000000007,
+        "minClearanceMetres": 4.7218770599365225,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.6000000000000008,
+        "minClearanceMetres": 4.686877059936522,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.6500000000000008,
+        "minClearanceMetres": 4.651877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.7000000000000008,
+        "minClearanceMetres": 4.616877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.7500000000000009,
+        "minClearanceMetres": 4.581877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.800000000000001,
+        "minClearanceMetres": 4.546877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.850000000000001,
+        "minClearanceMetres": 4.5118770599365225,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.900000000000001,
+        "minClearanceMetres": 4.476877059936522,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 1.950000000000001,
+        "minClearanceMetres": 4.441877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.000000000000001,
+        "minClearanceMetres": 4.406877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.0500000000000007,
+        "minClearanceMetres": 4.371877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.1000000000000005,
+        "minClearanceMetres": 4.336877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.1500000000000004,
+        "minClearanceMetres": 4.3018770599365235,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.2,
+        "minClearanceMetres": 4.266877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.25,
+        "minClearanceMetres": 4.231877059936523,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.3,
+        "minClearanceMetres": 4.196877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.3499999999999996,
+        "minClearanceMetres": 4.161877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.3999999999999995,
+        "minClearanceMetres": 4.126877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.4499999999999993,
+        "minClearanceMetres": 4.0918770599365235,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.499999999999999,
+        "minClearanceMetres": 4.056877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.549999999999999,
+        "minClearanceMetres": 4.021877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.5999999999999988,
+        "minClearanceMetres": 3.986877059936525,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.6499999999999986,
+        "minClearanceMetres": 3.9518770599365247,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.6999999999999984,
+        "minClearanceMetres": 3.9168770599365246,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.7499999999999982,
+        "minClearanceMetres": 3.8818770599365244,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.799999999999998,
+        "minClearanceMetres": 3.8468770599365243,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.849999999999998,
+        "minClearanceMetres": 3.811877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.8999999999999977,
+        "minClearanceMetres": 3.776877059936524,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.9499999999999975,
+        "minClearanceMetres": 3.7418770599365256,
+        "penetration": null
+      },
+      {
+        "ageSeconds": 2.9999999999999973,
+        "minClearanceMetres": 3.7068770599365255,
+        "penetration": null
+      }
+    ],
+    "penetratingTimeSamples": 0
+  },
+  "defaultCheckOnly": true,
+  "worldWritten": false,
+  "assetsWritten": false,
+  "blenderOpened": false,
+  "gpuUsed": false,
+  "sourceViewsPending": true,
+  "nativeGameplayPending": true
+}

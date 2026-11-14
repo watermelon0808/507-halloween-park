@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: explicit shop calibration preserves authored lamp geometry/powers and leaves other layouts unchanged
+ok 1 - explicit shop calibration preserves authored lamp geometry/powers and leaves other layouts unchanged
+  ---
+  duration_ms: 2.0293
+  type: 'test'
+  ...
+# Subtest: only named physical diffusers are calibrated; their colour ratio survives repeated shared-material references
+ok 2 - only named physical diffusers are calibrated; their colour ratio survives repeated shared-material references
+  ---
+  duration_ms: 0.5836
+  type: 'test'
+  ...
+# Subtest: J real lantern remains at its actual released-flight transform after the subsequent atmosphere update
+ok 3 - J real lantern remains at its actual released-flight transform after the subsequent atmosphere update
+  ---
+  duration_ms: 1175.6814
+  type: 'test'
+  ...
+# Subtest: actual book, seedling and mask hand poses survive scene atmosphere evaluation
+ok 4 - actual book, seedling and mask hand poses survive scene atmosphere evaluation
+  ---
+  duration_ms: 0.3427
+  type: 'test'
+  ...
+# Subtest: actual repair part and prism controller rotations survive scene atmosphere evaluation
+ok 5 - actual repair part and prism controller rotations survive scene atmosphere evaluation
+  ---
+  duration_ms: 0.0969
+  type: 'test'
+  ...
+# Subtest: actual alloy needle temperature and hammer contact poses survive atmosphere evaluation
+ok 6 - actual alloy needle temperature and hammer contact poses survive atmosphere evaluation
+  ---
+  duration_ms: 0.2017
+  type: 'test'
+  ...
+# Subtest: all authored layouts with explicit atmosphere types still run their actual ghost, bat, rotate and float nodes
+ok 7 - all authored layouts with explicit atmosphere types still run their actual ghost, bat, rotate and float nodes
+  ---
+  duration_ms: 0.1343
+  type: 'test'
+  ...
+# Subtest: K all six actual H2 GLBs retain emission bases and isolate near-field response to their two physical emitter materials
+ok 8 - K all six actual H2 GLBs retain emission bases and isolate near-field response to their two physical emitter materials
+  ---
+  duration_ms: 136.2742
+  type: 'test'
+  ...
+# Subtest: K real indoor controller carry clone retains calibrated point response and a separate pulse material
+ok 9 - K real indoor controller carry clone retains calibrated point response and a separate pulse material
+  ---
+  duration_ms: 0.1989
+  type: 'test'
+  ...
+# Subtest: K finite-emitter shader leaves normal, emissive and non-point lighting intact with a smooth distance transition
+ok 10 - K finite-emitter shader leaves normal, emissive and non-point lighting intact with a smooth distance transition
+  ---
+  duration_ms: 1.4639
+  type: 'test'
+  ...
+# Subtest: K shared material cache distinguishes finite-emitter contracts while retaining same-profile sharing and old keys
+ok 11 - K shared material cache distinguishes finite-emitter contracts while retaining same-profile sharing and old keys
+  ---
+  duration_ms: 2.917
+  type: 'test'
+  ...
+# Subtest: K durable lighting migration verifies the exact J baseline and exact six-profile/twelve-marker result
+ok 12 - K durable lighting migration verifies the exact J baseline and exact six-profile/twelve-marker result
+  ---
+  duration_ms: 1306.7315
+  type: 'test'
+  ...
+# Subtest: K rejects altered other lights, restored retired points and changed legacy book emission bases
+ok 13 - K rejects altered other lights, restored retired points and changed legacy book emission bases
+  ---
+  duration_ms: 846.0896
+  type: 'test'
+  ...
+# Subtest: K rejects a forged before/after baseline, broad fixture suppression and changed source assets
+ok 14 - K rejects a forged before/after baseline, broad fixture suppression and changed source assets
+  ---
+  duration_ms: 860.3449
+  type: 'test'
+  ...
+# Subtest: K after checker requires exact inherited J and actual durable patch/report fingerprints
+ok 15 - K after checker requires exact inherited J and actual durable patch/report fingerprints
+  ---
+  duration_ms: 873.4801
+  type: 'test'
+  ...
+# Subtest: actual J paper lamps retain their own explicit base after either load order with the I bookshop
+ok 16 - actual J paper lamps retain their own explicit base after either load order with the I bookshop
+  ---
+  duration_ms: 675.8291
+  type: 'test'
+  ...
+# Subtest: actual hidden guidance pulses cannot change another slot or another room while each slot retains internal sharing
+ok 17 - actual hidden guidance pulses cannot change another slot or another room while each slot retains internal sharing
+  ---
+  duration_ms: 0.2521
+  type: 'test'
+  ...
+# Subtest: actual memory shell lights only the selected ITEM slot instead of the last item winning
+ok 18 - actual memory shell lights only the selected ITEM slot instead of the last item winning
+  ---
+  duration_ms: 0.1547
+  type: 'test'
+  ...
+# Subtest: uncalibrated material sharing, sampler distinctions and existing photo/glass namespaces remain intact
+ok 19 - uncalibrated material sharing, sampler distinctions and existing photo/glass namespaces remain intact
+  ---
+  duration_ms: 0.6366
+  type: 'test'
+  ...
+# Subtest: window treatment reaches luminous values without turning glass or plants into lamps
+ok 20 - window treatment reaches luminous values without turning glass or plants into lamps
+  ---
+  duration_ms: 1.3876
+  type: 'test'
+  ...
+# Subtest: bounded spill batch deduplicates, respects floors and culls other height layers
+ok 21 - bounded spill batch deduplicates, respects floors and culls other height layers
+  ---
+  duration_ms: 2.3455
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4563.5507

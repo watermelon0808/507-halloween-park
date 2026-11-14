@@ -1,0 +1,276 @@
+{
+  "checkedAt": "2026-11-14T19:46:29.656Z",
+  "passed": true,
+  "applied": true,
+  "worldWritten": true,
+  "base": {
+    "build": "20261115J",
+    "worldSha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5",
+    "codeCommit": "05ff816a432fe50d3c09f1e5107f95fa773934eb"
+  },
+  "candidate": {
+    "path": "output/K-optics-and-interiors-world-candidate.json",
+    "build": "20261115K",
+    "sha256": "c6c52609e6847ea4db5850a80bf441ee1b6127f2a0e761c121743240e0137980"
+  },
+  "interiorJournal": [
+    {
+      "path": [
+        "sky-island-H-08"
+      ],
+      "beforeSha256": "8f6df17e798bb33e5e37157815f8be0ded78daeb89191076b948fca5d5ac67fd",
+      "afterSha256": "a889d7579af7ebc1172cd8b5c465f64889856ac780117304ff2d40a0a8873912",
+      "reason": "Exact sky source/runtime/data migration"
+    },
+    {
+      "path": [
+        "skyWorld"
+      ],
+      "beforeSha256": "84437e04762ce690b62cfa92746ed0469df72b340f2bfad77aff960eae6c2dc1",
+      "afterSha256": "08b4d1b7b046b28ce182476f8a4d65e23d467429b7086b293cfb70eb0ef096b0",
+      "reason": "Exact sky source/runtime/data migration"
+    },
+    {
+      "path": [
+        "life-sky",
+        "walkSurfaces"
+      ],
+      "beforeSha256": "c58c8fde6f36d1526e35756724e8abaa0c3dc3ad2cff5b6cdc7bcc943cf62fa5",
+      "afterSha256": "eda6baed3d4752c41f62e3a04adbf8e3fb3f33765347f0e173e531b0421f2cae",
+      "reason": "Register only visible raw GLB paving triangles"
+    },
+    {
+      "path": [
+        "interiors-g-common",
+        "colliders"
+      ],
+      "beforeSha256": "eda5187b1d567f8371a57d183d08729c8232dff4f13468169da944fd1823ef5c",
+      "afterSha256": "1bcf4eaf355cfb08261e6409ce831f6bb33e70499940f9fe69c961d0974973b1",
+      "reason": "Remove exact original house3 physics records; shared IDs preserved"
+    },
+    {
+      "path": [
+        "interiors-g-common",
+        "walkSurfaces"
+      ],
+      "beforeSha256": "9420a34873cbd9bad816e1d4e39c611f3988e849e1338e0e7aff4e01366c4a90",
+      "afterSha256": "8f248d7f76e55a481dde85e9a44b5418684a80fa8f365f8eb0c826f159203bd4",
+      "reason": "Remove exact original house3 physics records; shared IDs preserved"
+    },
+    {
+      "path": [
+        "interior-anime-house3-k"
+      ],
+      "beforeSha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c",
+      "afterSha256": "f4fc3d22e0ad7205203c4205675fe50f88384ec25048b596ff3b09970de58dcd",
+      "reason": "Register actual new house3 interior"
+    },
+    {
+      "path": [
+        "interiors-g-anime"
+      ],
+      "beforeSha256": "33b1ebd283ca179b03c35b7252c9261beb969d8a8370e74b5eefd8638d17d068",
+      "afterSha256": "1095219f4515763ef0603a353009d3acff77b7a853910f8f03701665e5cea9a3",
+      "reason": "Conserved old regional pack without exactly this room"
+    },
+    {
+      "path": [
+        "indoorGamesG",
+        "rooms"
+      ],
+      "beforeSha256": "c749a8b6bd6c7e5a811a5a1cd82641974866405ec8c1d617f57b6c93979fe9e4",
+      "afterSha256": "2d9fc224470e23b7b75f8d077afd803670052eff3839764a91a2cfcde63b8371",
+      "reason": "Replace only the prechecked house3 room"
+    },
+    {
+      "path": [
+        "indoorGamesG",
+        "art",
+        "rooms"
+      ],
+      "beforeSha256": "c749a8b6bd6c7e5a811a5a1cd82641974866405ec8c1d617f57b6c93979fe9e4",
+      "afterSha256": "2d9fc224470e23b7b75f8d077afd803670052eff3839764a91a2cfcde63b8371",
+      "reason": "Replace only the prechecked house3 room"
+    },
+    {
+      "path": [
+        "indoorGamesG",
+        "art",
+        "additionalRoomAssets"
+      ],
+      "beforeSha256": "c69fe19c5c06acec3c6c4fe4498818e239fb8ac6ef82f94636f386a19b600b60",
+      "afterSha256": "2b5ea678ac4d6d9dea7694c640a9ea897d119a5f453e92721262055a7dde4290",
+      "reason": "Use explicit room interior asset"
+    },
+    {
+      "path": [
+        "park",
+        "components"
+      ],
+      "beforeSha256": "9ac8d60a890e6dc4ba18af7dd7f39eddb835853afb0c6d91234ac9ad30a4c675",
+      "afterSha256": "66807e6885cdd5119969e8de07440c2e85e7392ed7f038cee0fca777cab48099",
+      "reason": "Register exactly one new interior physics/light component"
+    },
+    {
+      "path": [
+        "assets"
+      ],
+      "beforeSha256": "3920b13b648922fb44d5d95ba0be07e8bc5c422647c333640c81b8332a6a5ac4",
+      "afterSha256": "2aff99945b1e54006c89e7df3bf5b9b6eb2d7524b808328bf95b1009ab8540ad",
+      "reason": "Update only the two target runtimes and add one interior"
+    },
+    {
+      "path": [
+        "build"
+      ],
+      "beforeSha256": "584947320909a598c1f471c6bdd1dc7f63611689341297e96fb734c5a577923a",
+      "afterSha256": "ea09c0910b8b8cba11be261bde95b67f38eff9d6669b37a8b9480f2e3d1fb3d2",
+      "reason": "Independent next-build candidate"
+    },
+    {
+      "path": [
+        "localAcceptanceK"
+      ],
+      "beforeSha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c",
+      "afterSha256": "6e41feab097762295af3612044d469872ddd50612b7e0f243524627cb4586f39",
+      "reason": "Explicit pending review state"
+    }
+  ],
+  "opticsJournal": [
+    {
+      "path": [
+        "corrections",
+        "lightMarkers"
+      ],
+      "beforeSha256": "5cd9b60feee1abd86a61c35c2a9e881865b8ea9c7da9b3a7b305d422e5e638d2",
+      "afterSha256": "350f1b84b3494b8b0ea2eca0d28c2833ea123d35da6f67fab7f4896a2382904a",
+      "reason": "Remove exact retired lamp metadata only"
+    },
+    {
+      "path": [
+        "practicals",
+        "lightMarkers"
+      ],
+      "beforeSha256": "b6be4aca9f7d68cea6decc91c3924c2ad22b3e40127456e5e758dd69008c6e50",
+      "afterSha256": "409182d2af2b5f9082564cbc72e136a24548bb1f614f636c7c1338ca2d2e44f3",
+      "reason": "Remove exact retired lamp metadata only"
+    },
+    {
+      "path": [
+        "shop-books-h2",
+        "lightingCalibration"
+      ],
+      "beforeSha256": "bb5f145be963739d5832aa609091f662f0a41ffd0a9b9367045abefb67c31d66",
+      "afterSha256": "61f0647fbd4890c58015ed2dd3a3e9ca74c4c16ca8afe5b16c6f04e7294e320c",
+      "reason": "Calibrate the declared finite emitter and fixture power"
+    },
+    {
+      "path": [
+        "shop-apothecary-h2",
+        "lightingCalibration"
+      ],
+      "beforeSha256": "74b66e35807688a4f07853088ad122ce2e5c99c9c24cf1103b0543dc421bbf9d",
+      "afterSha256": "b21aefec4d69ffaab46640728f12fce1130bbc99dbeec8c7c795a3b9eb0027fb",
+      "reason": "Calibrate the declared finite emitter and fixture power"
+    },
+    {
+      "path": [
+        "shop-clockwork-h2",
+        "lightingCalibration"
+      ],
+      "beforeSha256": "74b66e35807688a4f07853088ad122ce2e5c99c9c24cf1103b0543dc421bbf9d",
+      "afterSha256": "b21aefec4d69ffaab46640728f12fce1130bbc99dbeec8c7c795a3b9eb0027fb",
+      "reason": "Calibrate the declared finite emitter and fixture power"
+    },
+    {
+      "path": [
+        "shop-lanterns-h2",
+        "lightingCalibration"
+      ],
+      "beforeSha256": "74b66e35807688a4f07853088ad122ce2e5c99c9c24cf1103b0543dc421bbf9d",
+      "afterSha256": "b21aefec4d69ffaab46640728f12fce1130bbc99dbeec8c7c795a3b9eb0027fb",
+      "reason": "Calibrate the declared finite emitter and fixture power"
+    },
+    {
+      "path": [
+        "shop-curios-h2",
+        "lightingCalibration"
+      ],
+      "beforeSha256": "74b66e35807688a4f07853088ad122ce2e5c99c9c24cf1103b0543dc421bbf9d",
+      "afterSha256": "b21aefec4d69ffaab46640728f12fce1130bbc99dbeec8c7c795a3b9eb0027fb",
+      "reason": "Calibrate the declared finite emitter and fixture power"
+    },
+    {
+      "path": [
+        "shop-tailor-h2",
+        "lightingCalibration"
+      ],
+      "beforeSha256": "74b66e35807688a4f07853088ad122ce2e5c99c9c24cf1103b0543dc421bbf9d",
+      "afterSha256": "b21aefec4d69ffaab46640728f12fce1130bbc99dbeec8c7c795a3b9eb0027fb",
+      "reason": "Calibrate the declared finite emitter and fixture power"
+    },
+    {
+      "path": [
+        "spirits"
+      ],
+      "beforeSha256": "acda820d7c113b1d0641e396e942a59568aa5043bb687ffac4a375871b840437",
+      "afterSha256": "c259e9f03a4ea8b32a295cdb2012732fb8465b0a988c53cc63d349b20f3a0eb6",
+      "reason": "Install the actual independent Blender ghost source"
+    },
+    {
+      "path": [
+        "spirits",
+        "runtimeIntegrated"
+      ],
+      "beforeSha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "afterSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "reason": "Runtime wiring selected; native/art acceptance remains pending"
+    },
+    {
+      "path": [
+        "ambient-spirits-f"
+      ],
+      "beforeSha256": "1153a68fe713ca82442aba64c680bc0c6c8993c87065d60bbc0b08fdcb9a1dba",
+      "afterSha256": "d372ffd35aa24fa1c5266b5e276bd65240fd31c30a1a73973eedf6e711a6f2a9",
+      "reason": "Install the actual independent Blender ghost source"
+    },
+    {
+      "path": [
+        "ambient-spirits-f",
+        "runtimeIntegrated"
+      ],
+      "beforeSha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "afterSha256": "b5bea41b6c623f7c09f1bf24dcae58ebab3c0cdd90ad966bc43a45b44867e12b",
+      "reason": "Runtime wiring selected; native/art acceptance remains pending"
+    },
+    {
+      "path": [
+        "assets"
+      ],
+      "beforeSha256": "2aff99945b1e54006c89e7df3bf5b9b6eb2d7524b808328bf95b1009ab8540ad",
+      "afterSha256": "64d0ccda1c4012f65b37911cab44d4762239294df6dc579adb03fa2a7d32ca7d",
+      "reason": "Replace exactly the two decorative ghost runtime mappings"
+    },
+    {
+      "path": [
+        "localAcceptanceK"
+      ],
+      "beforeSha256": "6e41feab097762295af3612044d469872ddd50612b7e0f243524627cb4586f39",
+      "afterSha256": "4ddafd10e72522f998ca7a579e50bac6b926fb7a4142b4b710e6c484e13e5292",
+      "reason": "Explicit K source chain and pending native review"
+    }
+  ],
+  "sourceFileMigration": {
+    "livePath": "src/world-v1/sky-shape-h-data.js",
+    "beforeSha256": "258be2425f8621e13fbc1f23a240cadea85a3eea3efa1b595a2ab5b29c32dc31",
+    "candidate": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-shape-h-data.js",
+    "candidateSha256": "9bce16ff907034266a1c8335178953d5045951b33f284977a87a15ad5da74519",
+    "applyByRootOnly": true
+  },
+  "protectedNamedNpcCount": 100,
+  "namedNpcsAndResidentRecordsUnchanged": true,
+  "externalTexturesUnchanged": true,
+  "nativeShaderAndVisualAcceptancePending": true,
+  "formalRelease": false,
+  "userApproved": false
+}

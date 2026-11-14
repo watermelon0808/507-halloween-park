@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-14T20:37:33.815Z",
+  "world": {
+    "path": "assets/world-v1/world.json",
+    "bytes": 40407584,
+    "sha256": "4f332ef1876695595d38a986ace37520aaf89a6d7092bf55937250656320f5a1"
+  },
+  "originalFullRegression": {
+    "path": "output/K-all-regression-01.tap",
+    "test": 321,
+    "reportedTests": 981,
+    "reportedPass": 979,
+    "reportedFail": 2,
+    "originalTimingNotInstrumented": true
+  },
+  "originalIsolated": {
+    "tap": {
+      "path": "output/K-adventure-lava-isolated-01.tap",
+      "bytes": 631,
+      "sha256": "93af1d6d42e3a9e939f28f417f88a6dcf30f2a60d884a3764c00abc1af0a2b85"
+    },
+    "pass": 1
+  },
+  "deterministicReproduction": {
+    "tap": {
+      "path": "output/K-adventure-lava-pretick-red-02.tap",
+      "bytes": 1215,
+      "sha256": "dfa49c73ae61ecc2d0dfaffe2b86c377b02bdcd7b9c24602eb981d6d2473a4d9"
+    },
+    "productionIntervalMs": 50,
+    "realDelayBeforeSendingTravelMs": 75,
+    "fakeClockAdvancedDuringDelay": false,
+    "evidence": {
+      "travelReceived": {
+        "regionId": "underground",
+        "failures": 1,
+        "travelEpoch": 1,
+        "action": null,
+        "time": 1790000001.3499987
+      },
+      "afterAcceptedTick": {
+        "failures": 1,
+        "travelEpoch": 1,
+        "quest": null,
+        "action": "zone-transit"
+      }
+    },
+    "oldAssertionFailed": true
+  },
+  "cause": "The fixture placed the player at the centre of already-erupting lava before its real WebSocket request was received. The production automatic timer legitimately recorded a hit before the server accepted zone-transit. An unchanged fake clock does not suppress the hazard check.",
+  "correction": {
+    "file": {
+      "path": "tests/world-v1-adventure-server.test.mjs",
+      "bytes": 17634,
+      "sha256": "68bfa4964c9973cef2ce703e4c55f5f2ba8ae3f7b610fcad27a399e47a7d13ea"
+    },
+    "zeroFailureCase": "Remain at the actual safe checkpoint until the real server confirms zone-transit, then place the authoritative fixture at the actual erupting centre and tick. Preserve all original zero-failure, cleanup, arrival, reward and replay assertions.",
+    "counterexample": "Without sending travel or advancing the fake clock, leave the player in real erupting lava for 75ms. Require the production automatic timer to produce exactly one hit and checkpoint return. Require accepted travel to add no hit, and require a fresh replay to reset failures to zero.",
+    "evidence": {
+      "regionId": "underground",
+      "automaticHitBeforeRequest": {
+        "failures": 1,
+        "checkpointEpoch": 1
+      },
+      "travelReceived": {
+        "failures": 1,
+        "travelEpoch": 1,
+        "action": null,
+        "time": 1790000001.3499987
+      },
+      "afterArrival": {
+        "failures": 1,
+        "travelEpoch": 2
+      },
+      "replay": {
+        "stage": 0,
+        "failures": 0
+      }
+    }
+  },
+  "targeted": {
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 50985.6281,
+    "command": "node --test --test-reporter=tap --test-timeout=60000 tests/world-v1-adventure-server.test.mjs",
+    "tap": {
+      "path": "output/K-adventure-server-boundary-03.tap",
+      "bytes": 3542,
+      "sha256": "25ea28f0cc64b3c2cd7263a40821bec1318994005340ea9a61b75fa2176074ca"
+    }
+  },
+  "productionSourceUnchanged": true,
+  "production": [
+    {
+      "path": "world-v1-server.mjs",
+      "bytes": 63542,
+      "sha256": "421efa4001d8806face05ff698c8a110a7a5e0a0520c1cc0705b4c0c04fa82c3",
+      "committedSha256": "421efa4001d8806face05ff698c8a110a7a5e0a0520c1cc0705b4c0c04fa82c3",
+      "byteEquivalentToCommittedSource": true
+    },
+    {
+      "path": "src/world-v1/game-rules.js",
+      "bytes": 25513,
+      "sha256": "0caf6ef2d38431aead9c57bdf1c841974185b2ed41f27409b05a31c5f2a4655b",
+      "committedSha256": "0caf6ef2d38431aead9c57bdf1c841974185b2ed41f27409b05a31c5f2a4655b",
+      "byteEquivalentToCommittedSource": true
+    },
+    {
+      "path": "src/world-v1/distinct-region-challenges.js",
+      "bytes": 13277,
+      "sha256": "112452d7087dbe59046a7b166dc951365e4a04087ceae22e25f784f9f9e48388",
+      "committedSha256": "112452d7087dbe59046a7b166dc951365e4a04087ceae22e25f784f9f9e48388",
+      "byteEquivalentToCommittedSource": true
+    }
+  ],
+  "otherPreviouslyFrozenLightingSourcesUnchanged": true,
+  "assertionsRelaxed": false,
+  "testsDeleted": false
+}

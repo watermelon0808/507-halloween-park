@@ -1,0 +1,164 @@
+TAP version 13
+# Subtest: explicit shop calibration preserves authored lamp geometry/powers and leaves other layouts unchanged
+ok 1 - explicit shop calibration preserves authored lamp geometry/powers and leaves other layouts unchanged
+  ---
+  duration_ms: 1.4918
+  type: 'test'
+  ...
+# Subtest: only named physical diffusers are calibrated; their colour ratio survives repeated shared-material references
+ok 2 - only named physical diffusers are calibrated; their colour ratio survives repeated shared-material references
+  ---
+  duration_ms: 0.8471
+  type: 'test'
+  ...
+# Subtest: K all six actual H2 GLBs retain emission bases and isolate near-field response to their two physical emitter materials
+ok 3 - K all six actual H2 GLBs retain emission bases and isolate near-field response to their two physical emitter materials
+  ---
+  duration_ms: 247.6274
+  type: 'test'
+  ...
+# Subtest: K real indoor controller carry clone retains calibrated point response and a separate pulse material
+ok 4 - K real indoor controller carry clone retains calibrated point response and a separate pulse material
+  ---
+  duration_ms: 0.3415
+  type: 'test'
+  ...
+# Subtest: K finite-emitter shader leaves normal, emissive and non-point lighting intact with a smooth distance transition
+ok 5 - K finite-emitter shader leaves normal, emissive and non-point lighting intact with a smooth distance transition
+  ---
+  duration_ms: 2.8266
+  type: 'test'
+  ...
+# Subtest: K shared material cache distinguishes finite-emitter contracts while retaining same-profile sharing and old keys
+ok 6 - K shared material cache distinguishes finite-emitter contracts while retaining same-profile sharing and old keys
+  ---
+  duration_ms: 2.7705
+  type: 'test'
+  ...
+# Subtest: K point-response composition retains different original shader program identities
+ok 7 - K point-response composition retains different original shader program identities
+  ---
+  duration_ms: 2.3803
+  type: 'test'
+  ...
+# Subtest: K durable lighting migration verifies the exact J baseline and exact six-profile/twelve-marker result
+ok 8 - K durable lighting migration verifies the exact J baseline and exact six-profile/twelve-marker result
+  ---
+  duration_ms: 1713.8664
+  type: 'test'
+  ...
+# Subtest: K rejects altered other lights, restored retired points and changed legacy book emission bases
+ok 9 - K rejects altered other lights, restored retired points and changed legacy book emission bases
+  ---
+  duration_ms: 1414.7248
+  type: 'test'
+  ...
+# Subtest: K rejects a forged before/after baseline, broad fixture suppression and changed source assets
+ok 10 - K rejects a forged before/after baseline, broad fixture suppression and changed source assets
+  ---
+  duration_ms: 1058.4398
+  type: 'test'
+  ...
+# Subtest: K after checker requires exact inherited J and actual durable patch/report fingerprints
+ok 11 - K after checker requires exact inherited J and actual durable patch/report fingerprints
+  ---
+  duration_ms: 996.008
+  type: 'test'
+  ...
+# Subtest: K02 all six real nonemissive bronze fixtures receive only the declared near-point response
+ok 12 - K02 all six real nonemissive bronze fixtures receive only the declared near-point response
+  ---
+  duration_ms: 265.8446
+  type: 'test'
+  ...
+# Subtest: K02 preserves every K01 emission and point-power baseline and changes only one declared material response
+ok 13 - K02 preserves every K01 emission and point-power baseline and changes only one declared material response
+  ---
+  duration_ms: 4.8697
+  type: 'test'
+  ...
+# Subtest: K02 reflected response works without emission and leaves maps, metalness, normal and distant lighting unchanged
+ok 14 - K02 reflected response works without emission and leaves maps, metalness, normal and distant lighting unchanged
+  ---
+  duration_ms: 0.8186
+  type: 'test'
+  ...
+# Subtest: K02 rejects altered before, emission changes, point-power changes and broad metal or FX suppression
+ok 15 - K02 rejects altered before, emission changes, point-power changes and broad metal or FX suppression
+  ---
+  duration_ms: 17.4147
+  type: 'test'
+  ...
+# Subtest: actual J paper lamps retain their own explicit base after either load order with the I bookshop
+not ok 16 - actual J paper lamps retain their own explicit base after either load order with the I bookshop
+  ---
+  duration_ms: 878.3198
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-material-contracts-j.test.mjs:9:1'
+  failureType: 'hookFailed'
+  error: "Cannot read properties of undefined (reading 'emissiveIntensity')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    dynamicSlotProbe (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:37:125)
+    async auditMaterialContracts (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:58:14)
+    async TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-material-contracts-j.test.mjs:8:27)
+    async TestHook.run (node:internal/test_runner/test:1409:7)
+  ...
+# Subtest: actual hidden guidance pulses cannot change another slot or another room while each slot retains internal sharing
+not ok 17 - actual hidden guidance pulses cannot change another slot or another room while each slot retains internal sharing
+  ---
+  duration_ms: 2.3255
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-material-contracts-j.test.mjs:13:1'
+  failureType: 'hookFailed'
+  error: "Cannot read properties of undefined (reading 'emissiveIntensity')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    dynamicSlotProbe (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:37:125)
+    async auditMaterialContracts (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:58:14)
+    async TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-material-contracts-j.test.mjs:8:27)
+    async TestHook.run (node:internal/test_runner/test:1409:7)
+  ...
+# Subtest: actual memory shell lights only the selected ITEM slot instead of the last item winning
+not ok 18 - actual memory shell lights only the selected ITEM slot instead of the last item winning
+  ---
+  duration_ms: 0.2132
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-material-contracts-j.test.mjs:17:1'
+  failureType: 'hookFailed'
+  error: "Cannot read properties of undefined (reading 'emissiveIntensity')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    dynamicSlotProbe (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:37:125)
+    async auditMaterialContracts (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:58:14)
+    async TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-material-contracts-j.test.mjs:8:27)
+    async TestHook.run (node:internal/test_runner/test:1409:7)
+  ...
+# Subtest: uncalibrated material sharing, sampler distinctions and existing photo/glass namespaces remain intact
+not ok 19 - uncalibrated material sharing, sampler distinctions and existing photo/glass namespaces remain intact
+  ---
+  duration_ms: 0.0355
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-material-contracts-j.test.mjs:18:1'
+  failureType: 'hookFailed'
+  error: "Cannot read properties of undefined (reading 'emissiveIntensity')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    dynamicSlotProbe (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:37:125)
+    async auditMaterialContracts (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:58:14)
+    async TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-material-contracts-j.test.mjs:8:27)
+    async TestHook.run (node:internal/test_runner/test:1409:7)
+  ...
+1..19
+# tests 19
+# suites 0
+# pass 15
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6436.5667

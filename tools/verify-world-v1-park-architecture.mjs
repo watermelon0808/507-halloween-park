@@ -13,6 +13,7 @@ import {createWorldPlayer,advanceWorldPlayer,getWorldSurface,resolveWorldStep,wo
 import {getWorldEnvironment} from '../src/world-v1/environment.js';
 import {getWaterVolume} from '../src/world-v1/terrain-rules.js';
 import {WORLD_REGION_TASKS} from '../src/world-v1/npcs.js';
+import {verifyArchitectureKChain} from './verify-world-v1-k-provenance.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const read=file=>JSON.parse(fs.readFileSync(path.join(ROOT,file),'utf8').replace(/^\uFEFF/,''));
@@ -361,18 +362,23 @@ function setFixturePosition(client,p,time){Object.assign(client.player,{position
 
 // J06 changes collision metadata only. Rebuild each thin solid from the
 // source vertices and parent chain, then verify those triangles in raw GLB.
+export function assertArchitectureJLineage(world){
+ if(world.build==='20261115J')return world.build;
+ assert.match(world.build,/^20261115K(?:[-_][a-zA-Z0-9]+)?$/,'Architecture J provenance requires its original build or an explicit K descendant');
+ assert.deepEqual(world.localAcceptanceK?.inheritedJ,{build:'20261115J',worldSha256:'823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5',codeCommit:'05ff816a432fe50d3c09f1e5107f95fa773934eb'},'Architecture exact inherited J checkpoint');return world.localAcceptanceK.inheritedJ.build;
+}
 export function verifyArchitectureCollisionCorrection(world,basePatch,{readFile=file=>fs.readFileSync(path.join(ROOT,file))}={}){
  const reference=world.localAcceptanceJ?.collisionCorrection,layouts=new Map(basePatch.newAssets.map(a=>[a.id,structuredClone(a)]));
  if(!reference)return{layouts,proof:null};
  const folder='assets/production/world-v1/shops-h2/collision-06/',load=file=>JSON.parse(readFile(file).toString('utf8').replace(/^\uFEFF/,''));
  const checkHash=(file,expected)=>{assert.match(expected,/^[a-f0-9]{64}$/);assert.equal(hashBytes(readFile(file)),expected,'J06 actual evidence/source SHA '+file);};
  assert.equal(reference.patch,folder+'migration-patch.json');checkHash(reference.patch,reference.patchSha256);
- const patch=load(reference.patch);assert.equal(patch.schemaVersion,1);assert.equal(patch.id,'J06-actual-custom-window-collision-correction');assert.equal(patch.baseBuild,world.build);
+ const inheritedBuild=assertArchitectureJLineage(world),patch=load(reference.patch);assert.equal(patch.schemaVersion,1);assert.equal(patch.id,'J06-actual-custom-window-collision-correction');assert.equal(patch.baseBuild,inheritedBuild);
  assert.equal(patch.sourceEvidence,folder+'blend-proxy-evidence.json');assert.equal(patch.glbEvidence,folder+'glb-window-evidence.json');assert.equal(patch.authoringExporterSnapshot,folder+'authoring-exporter-corrected.py');assert.equal(patch.authoringExporter,'tools/world-v1-build-five-spacious-shops-h2.py');
  for(const[file,hash]of[[patch.sourceEvidence,patch.sourceEvidenceSha256],[patch.glbEvidence,patch.glbEvidenceSha256],[patch.authoringExporterSnapshot,patch.authoringExporterSha256],[patch.authoringExporter,patch.authoringExporterSha256]])checkHash(file,hash);
  assert.equal(reference.verification,folder+'verification-report-walk-body-v2.json');checkHash(reference.verification,reference.verificationSha256);
  const source=load(patch.sourceEvidence),exported=load(patch.glbEvidence),raws=new Map(),ids=['shop-apothecary-h2','shop-lanterns-h2','shop-curios-h2','shop-tailor-h2'];
- assert.equal(source.schemaVersion,1);assert.equal(source.worldBuild,world.build);assert.equal(source.worldSha256,patch.baseWorldShaForProvenanceOnly);assert.equal(source.authoringExporter,patch.authoringExporter);assert.equal(source.authoringExporterSha256,patch.authoringExporterSha256);
+ assert.equal(source.schemaVersion,1);assert.equal(source.worldBuild,inheritedBuild);assert.equal(source.worldSha256,patch.baseWorldShaForProvenanceOnly);assert.equal(source.authoringExporter,patch.authoringExporter);assert.equal(source.authoringExporterSha256,patch.authoringExporterSha256);
  assert.deepEqual(Object.keys(source.sources).sort(),[...new Set([...basePatch.newAssets,world['shop-books-h2']].map(a=>a.source))].sort(),'J06 exactly the retained Blender sources');
  for(const[file,record]of Object.entries(source.sources))checkHash(file,record.sha256);
  for(const asset of [...basePatch.newAssets,world['shop-books-h2']])assert.equal(source.sources[asset.source]?.sha256,asset.sourceSha256,'J06 unchanged Blender source '+asset.id);
@@ -443,9 +449,9 @@ export function verifyArchitectureCollisionCorrection(world,basePatch,{readFile=
  return{layouts,proof:{patch:reference.patch,patchSha256:reference.patchSha256,operations:8,actualPanes:12,sourceMeshes:proof.reduce((n,r)=>n+r.sourceMeshes,0),sourceVertices,sourceTriangles,maxSourceGlbError,sourceAndRawGlbBytesVerified:true,sourceParentMatricesAndActualGlbTrianglesRecomputed:true,allNonTargetAuthoredRecordsExact:true,bodyReplay,panels:proof}};
 }
 
-function verifyArchitectureFiveShopChain(world,iLayouts){
- const acceptance=world.localAcceptanceJ,patch=read(acceptance.patch),folder=path.posix.dirname(acceptance.patch),full=read('assets/world-v1/world.json');
- assert.equal(acceptance.patch,'assets/production/world-v1/shops-h2/five-05/migration-patch.json');assert.equal(sha(acceptance.patch),'caddf4fed4ed9ef382a98a1c8296c2691679ae77380250538c9042823c700197','Audited final J migration patch');assert.equal(acceptance.patchSha256,sha(acceptance.patch));assert.equal(acceptance.sourceBuild,'20261114I');assert.equal(full.build,world.build);
+function verifyArchitectureFiveShopChain(world,iLayouts,sourceWorld){
+ const acceptance=world.localAcceptanceJ,patch=read(acceptance.patch),folder=path.posix.dirname(acceptance.patch),full=sourceWorld??read('assets/world-v1/world.json');
+ assert.equal(acceptance.patch,'assets/production/world-v1/shops-h2/five-05/migration-patch.json');assert.equal(sha(acceptance.patch),'caddf4fed4ed9ef382a98a1c8296c2691679ae77380250538c9042823c700197','Audited final J migration patch');assert.equal(acceptance.patchSha256,sha(acceptance.patch));assert.equal(acceptance.sourceBuild,'20261114I');assert.equal(full.build,sourceWorld?assertArchitectureJLineage(world):world.build);
  const roomIds=['main-street-apothecary','main-street-clockwork','main-street-lanterns','main-street-curios','main-street-tailor'],assetIds=roomIds.map(id=>'shop-'+id.slice('main-street-'.length)+'-h2');
  assert.deepEqual(acceptance.roomIds,roomIds);assert.deepEqual(patch.newAssets.map(a=>a.id),assetIds);assert.deepEqual(patch.roomReplacements.map(r=>r.id),roomIds);assert.deepEqual(patch.legacyAssetReplacements.map(r=>r.assetId),['common-interiors-g','interiors-g-common','seasonal']);
  assert.equal(sha(patch.selectorSource),patch.selectorSha256,'J source selector SHA');
@@ -482,6 +488,8 @@ function verifyArchitectureFiveShopChain(world,iLayouts){
 
 export async function checkArchitectureCatalog(f){
  const {world}=f.catalog,park=world.park,lake=world.lakeLife?world['lake-life-g']:null,lakeLayout=lake?read(path.posix.join(path.posix.dirname(lake.source),'layout.json')):null;
+ const k=world.localAcceptanceK?await verifyArchitectureKChain(read('assets/world-v1/world.json'),{verifyCompressed:verifyArchitectureCompressedBytes}):null;
+ if(k)for(const layer of PHYSICS_LAYERS)assert.ok(isDeepStrictEqual(f.environment[layer]??[],k.expectedEnvironment[layer]),'K exact actual API physics layer '+layer);
  const sky=world.skyWorld,skyLayout=sky?read('assets/production/world-v1/sky-world-H-08/layout.json'):null,activeComponent=id=>id==='landmark-sky'&&sky?'sky-landmark-H-08':id;
  const lakeIds=['lake-dock','lake-theatre','lake-fishing','lake-fireworks','lake-waterstage','lake-cafe-room'];
  if(lakeLayout)assert.deepEqual(lakeLayout.destinations.map(d=>d.id),lakeIds);
@@ -498,8 +506,8 @@ export async function checkArchitectureCatalog(f){
    iLegacyLayouts.set(replacement.assetId,active);legacyLayouts.set(replacement.assetId,active);legacyProof.push(verifyArchitectureLegacySubset(record,{sourceBytes:fs.readFileSync(path.join(ROOT,record.oldRuntime)),currentBytes:fs.readFileSync(path.join(ROOT,record.finalRuntime))}));
   }
  }
- const five=world.localAcceptanceJ?verifyArchitectureFiveShopChain(world,iLegacyLayouts):null;
- if(five){assert.deepEqual(extraComponents,['shop-books-h2',...five.patch.newAssets.map(a=>a.id)],'Exactly six integrated walk-in components');for(const[id,layout]of five.layouts)legacyLayouts.set(id,layout);}
+ const five=world.localAcceptanceJ?verifyArchitectureFiveShopChain(world,iLegacyLayouts,k?.baseWorld):null;
+ if(five){assert.deepEqual(extraComponents,['shop-books-h2',...five.patch.newAssets.map(a=>a.id),...(k?[...k.newLayouts.keys()]:[])],'Exactly the inherited six and declared K walk-in components');for(const[id,layout]of five.layouts)legacyLayouts.set(id,k&&id==='interiors-g-common'?{...layout,...Object.fromEntries(PHYSICS_LAYERS.filter(l=>k.full[id][l]!==undefined).map(l=>[l,k.full[id][l]]))}:layout);}
  const destinations=['arrival','wardrobe','landmark:lake',...REGIONS.map(r=>'landmark:'+r),...(world.namedNPCs?.characters??[]).map(d=>'npc:'+d.id),...(world.life?['activity:duet']:[]),...(lake?lakeIds.map(id=>'lake:'+id):[]),...(world.quidditch?['quidditch:mirror-lake']:[])];
  assert.deepEqual(park.destinations.map(d=>d.id).sort(),[...destinations].sort());assert.equal(new Set(park.destinations.map(d=>d.id)).size,destinations.length);
  assert.deepEqual(park.landmarks.map(d=>d.id).sort(),[...REGIONS.map(r=>'landmark:'+r),...(lake?['lake-life']:[])].sort());
@@ -519,7 +527,7 @@ export async function checkArchitectureCatalog(f){
  }
  async function assertAsset(id,active,expectedUrl){
   const asset=world.assets.find(a=>a.id===id),appearance=world[id]??world.regions.find(r=>r.id===id);assert.ok(asset,id+' manifest asset');assert.ok(appearance,id+' catalog appearance');
-  const delivery=await assertArchitectureRuntime(asset,active,expectedUrl);assert.equal(appearance.source,active.source);assert.equal(appearance.sourceSha256,active.sourceSha256);assert.ok([active.runtimeSha256,asset.sha256].includes(appearance.runtimeSha256),'Catalog runtime must match raw source or selected lossless derivative');assert.equal(sha(relative(appearance.runtime)),appearance.runtimeSha256,'Catalog runtime path and SHA must match');assert.equal(appearance.colliders,undefined,'Catalog must not duplicate per-component physics');return{...asset,delivery};
+  const special=k?.proof.delivery.find(a=>a.id===id),delivery=special?{delivery:special.compressed?'lossless-meshopt':'exact-raw-public-copy',...special}:await assertArchitectureRuntime(asset,active,expectedUrl);assert.equal(appearance.source,active.source);assert.equal(appearance.sourceSha256,active.sourceSha256);assert.ok([active.runtimeSha256,asset.sha256].includes(appearance.runtimeSha256),'Catalog runtime must match raw source or selected lossless derivative');assert.equal(sha(relative(appearance.runtime)),appearance.runtimeSha256,'Catalog runtime path and SHA must match');assert.equal(appearance.colliders,undefined,'Catalog must not duplicate per-component physics');return{...asset,delivery};
  }
  for(const id of COMPONENTS){
   const original=read(`assets/world-v1/${id}/layout.json`),replacement=patchById.get(id),active=replacement??original;assert.equal(original.id,id);assert.equal(sha(original.source),original.sourceSha256);assert.equal(sha(original.runtime.replace(/^\//,'')),original.runtimeSha256);assert.ok(original.sharedNodes.length);for(const root of [...original.sharedNodes,...original.nightNodes,...original.dayNodes])assert.equal(typeof root,'string');
@@ -530,14 +538,14 @@ export async function checkArchitectureCatalog(f){
   evidence.push({id,bytes:asset.bytes,runtimeSha256:asset.sha256,sourceSha256:active.sourceSha256,originalSource:original.source,originalSourceSha256:original.sourceSha256,replacement:replacement?.newAssetId??null,colliders:active.colliders.length,delivery:asset.delivery});
  }
  if(sky){
-  assert.equal(sha(skyLayout.source),skyLayout.sourceSha256);assert.equal(sky.sourceSha256,skyLayout.sourceSha256);assert.equal(sky.replaceLegacySkyEllipse,true);
+  assert.equal(sha(skyLayout.source),skyLayout.sourceSha256);assert.equal(sky.sourceSha256,k?k.full.skyWorld.sourceSha256:skyLayout.sourceSha256);assert.equal(sky.replaceLegacySkyEllipse,true);
   assert.deepEqual(sky.bootstrapAssets,['sky-district-lod-H-08']);assert.deepEqual(sky.nearAssets,['sky-island-H-08','sky-landmark-H-08']);
   assert.ok((sky.disabledAssetIds??sky.disableOldAssetIds).includes('landmark-sky'));assert.ok(!world.distantLandmarks.some(x=>x.regionId==='sky'));
   const hidden=sky.hiddenLegacyNodes??sky.hideOldVisualNodes;assert.ok(hidden.some(x=>x.assetId==='terrain-structures'&&x.nodes.includes('sky-walkable-floor')&&x.nodes.includes('sky-island-closed-cliff-rim')));
   for(const runtime of skyLayout.assets){
-   const active={source:skyLayout.source,sourceSha256:skyLayout.sourceSha256,runtime:runtime.runtime,runtimeSha256:runtime.runtimeSha256},asset=await assertAsset(runtime.id,active,'/'+relative(runtime.runtime));
-   const originalGLB=glb(fs.readFileSync(path.join(ROOT,runtime.runtime))).g,phase=world[runtime.id].nightNodes??[];assert.deepEqual(phase,runtime.id==='sky-island-H-08'?[]:['WILD_SKY_NIGHT_ROOT']);for(const name of phase)assert.ok(originalGLB.nodes.some(n=>n.name===name),'Actual night root '+name);
-   evidence.push({id:runtime.id,sourceSha256:skyLayout.sourceSha256,runtimeSha256:asset.sha256,originalSource:skyLayout.source,replacesVisualOnly:runtime.id==='sky-landmark-H-08'?'landmark-sky':null,oldAuthoredSkyPhysicsRetained:true,delivery:asset.delivery});
+   const active=k&&runtime.id==='sky-island-H-08'?k.skySelected:{source:skyLayout.source,sourceSha256:skyLayout.sourceSha256,runtime:runtime.runtime,runtimeSha256:runtime.runtimeSha256},asset=await assertAsset(runtime.id,active,'/'+relative(active.runtime));
+   const originalGLB=glb(fs.readFileSync(path.join(ROOT,relative(active.runtime)))).g,phase=world[runtime.id].nightNodes??[];assert.deepEqual(phase,runtime.id==='sky-island-H-08'?[]:['WILD_SKY_NIGHT_ROOT']);for(const name of phase)assert.ok(originalGLB.nodes.some(n=>n.name===name),'Actual night root '+name);
+   evidence.push({id:runtime.id,sourceSha256:active.sourceSha256,runtimeSha256:asset.sha256,originalSource:skyLayout.source,originalSourceSha256:skyLayout.sourceSha256,replacesVisualOnly:runtime.id==='sky-landmark-H-08'?'landmark-sky':null,retainedLegacyLandmarkPhysics:true,delivery:asset.delivery});
   }
  }
  for(const replacement of patches){
@@ -558,7 +566,7 @@ export async function checkArchitectureCatalog(f){
   physicsProof.push({id:'interiors-g-common-H1-exact-bookshop-subset',layers:assertArchitectureMigrationPhysics(iLegacyLayouts.get('interiors-g-common'),original,migration,'interiors-g-common')});const asset=await assertAsset('interiors-g-common',active,'/'+relative(active.runtime)),proof=five?.proof.find(p=>p.role==='furnishings')??legacyProof.find(p=>p.assetId==='interiors-g-common');proof.delivery=asset.delivery;
   const key=c=>JSON.stringify(c,(_k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v),unique={},obsolete={};proof.inheritedEnvironmentMultiplicity=[];
   for(const layer of physicsLayers){
-   const records=active[layer]??[],groups=new Map();for(const c of records){const k=key(c),group=groups.get(k)??[];group.push(c);groups.set(k,group);}unique[layer]=records.filter(c=>groups.get(key(c)).length===1);obsolete[layer]=(original[layer]??[]).filter(c=>!groups.has(key(c)));
+   const records=active[layer]??[],groups=new Map();for(const c of records){const k=key(c),group=groups.get(k)??[];group.push(c);groups.set(k,group);}unique[layer]=records.filter(c=>groups.get(key(c)).length===1);obsolete[layer]=(original[layer]??[]).filter(c=>!groups.has(key(c))&&!(k?.transferred.get(layer)??[]).some(r=>isDeepStrictEqual(r,c)));
    for(const group of groups.values())if(group.length>1){
     const c=group[0],{nativeBounds,nativeVertices,...wire}=c,oldCount=(original[layer]??[]).filter(o=>isDeepStrictEqual(o,c)).length;assert.equal(group.length,oldCount,'Inherited duplicate must retain exact H1 multiplicity');const phaseCounts={};
     for(const phase of['day','night']){const count=(getWorldEnvironment(f.environment,phase)[layer]??[]).filter(o=>isDeepStrictEqual(o,wire)).length;assert.equal(count,oldCount,'Inherited duplicate actual '+phase+' environment multiplicity');phaseCounts[phase]=count;}
@@ -574,22 +582,22 @@ export async function checkArchitectureCatalog(f){
   physicsProof.push(...five.recordProof);
  }
  for(const id of extraComponents){
-  const active=five?.newLayouts.get(id)??read(path.posix.join(path.posix.dirname(world[id].source),'layout.json'));assert.equal(active.id,id);
+  const active=k?.newLayouts.get(id)??five?.newLayouts.get(id)??read(path.posix.join(path.posix.dirname(world[id].source),'layout.json'));assert.equal(active.id,id);
   if(migration&&id===migration.newAsset.id)for(const layer of physicsLayers)assert.deepEqual(active[layer]??[],migration.newAsset[layer]??[],'Current bookshop revision must retain migrated physics '+layer);
   if(migration&&id===migration.newAsset.id)for(const version of['books-04','books-05','books-06']){const prior=read('assets/production/world-v1/shops-h2/'+version+'/layout.json');assert.equal(sha(prior.source),prior.sourceSha256,'Retained I bookshop Blender revision '+version);assert.equal(sha(prior.runtime),prior.runtimeSha256,'Retained I bookshop raw revision '+version);for(const layer of physicsLayers)assert.deepEqual(prior[layer]??[],migration.newAsset[layer]??[],'I bookshop revision exact migrated physics '+version+' '+layer);}
   assert.equal(world[id].runtimeIntegrated,true,'Walk-in source must actually be integrated '+id);
   const ownedRooms=world.indoorGamesG.rooms.filter(r=>r.available&&r.interiorAssetId===id);assert.equal(ownedRooms.length,1,'Exactly one available room owns '+id);assert.equal(ownedRooms[0].id,active.room.id);assert.equal(active.room.interiorAssetId,id);
   const asset=await assertAsset(id,active,'/'+relative(active.runtime));assertPhysics(active,null,id);
   for(const field of['lightMarkers','sharedNodes','dayNodes','nightNodes','animations'])assert.deepEqual(world[id][field],active[field],'Selected walk-in runtime semantics '+id+' '+field);
-  physicsProof.push(...assertArchitectureInteriorPhasePhysics(active,f.environment,id));
+  if(k?.newLayouts.has(id)){for(const layer of PHYSICS_LAYERS)for(const c of active[layer]??[]){const{nativeBounds,nativeVertices,...wire}=c;assert.equal((physicsIndices.get(layer).get(c.id)??[]).filter(r=>isDeepStrictEqual(r,wire)).length,1,'K transferred/new room record must occur exactly once: '+c.id);}}else physicsProof.push(...assertArchitectureInteriorPhasePhysics(active,f.environment,id));
   // One gallery label can describe several distinct polygons. Each full
   // geometry above must occur once, and no extra record may reuse its id.
-  for(const layer of physicsLayers){const counts=new Map();for(const c of active[layer]??[])counts.set(c.id,(counts.get(c.id)??0)+1);for(const[id,count]of counts)assert.equal(physicsIndices.get(layer).get(id)?.length,count,'Independent interior physics id has unexpected records: '+id);}
+  for(const layer of physicsLayers){const counts=new Map();for(const c of active[layer]??[])counts.set(c.id,(counts.get(c.id)??0)+1);for(const[recordId,count]of counts)assert.equal(physicsIndices.get(layer).get(recordId)?.length,k?.newLayouts.has(id)?k.expectedEnvironment[layer].filter(r=>r.id===recordId).length:count,'Interior physics id has unexpected records: '+recordId);}
   evidence.push({id,bytes:asset.bytes,sourceSha256:active.sourceSha256,runtimeSha256:asset.sha256,colliders:active.colliders.length,walkSurfaces:active.walkSurfaces.length,delivery:asset.delivery,rooms:world.indoorGamesG.rooms.filter(r=>r.available&&r.interiorAssetId===id).map(r=>r.id)});
  }
  if(lake){assert.equal(lakeLayout.id,'lake-life-g');assert.equal(world.assets.find(a=>a.id==='lake-life-g').kind,'authored-lake-life');await assertAsset('lake-life-g',lakeLayout,'/assets/world-v1/lake-life-g.glb');assertPhysics(lakeLayout,null,'lake-life-g');}
  for(const landmark of park.landmarks){if(landmark.id==='lake-life'){assert.equal(landmark.assetId,'lake-life-g');assert.equal(landmark.regionId,'common');assert.ok(landmark.position?.length===3&&landmark.position.every(Number.isFinite));continue;}assert.ok(REGIONS.includes(landmark.regionId));assert.equal(landmark.id,'landmark:'+landmark.regionId);assert.equal(landmark.assetId,activeComponent('landmark-'+landmark.regionId));assert.ok(landmark.photo?.every(Number.isFinite));assert.ok(Number.isFinite(landmark.yaw));}
- return {components:evidence,replacementShells:patches.map(p=>{const active=legacyLayouts.get(p.newAssetId)??p;return{oldAssetId:p.oldAssetId,newAssetId:p.newAssetId,sourceSha256:active.sourceSha256,oldSourceSha256:p.oldSourceSha256,runtimeSha256:active.runtimeSha256};}),legacySubsetConservation:legacyProof,fiveShopMigration:five?{legacyConservation:five.proof,recordProof:five.recordProof,oldLightsRemoved:five.oldLights,authoredBaselines:five.baselines,collisionCorrection:five.collisionCorrection}:null,lake:lake?{sourceSha256:lakeLayout.sourceSha256,runtimeSha256:lakeLayout.runtimeSha256,colliders:lakeLayout.colliders.length,walkSurfaces:lakeLayout.walkSurfaces.length}:null,physicsProof,destinations:park.destinations.map(d=>d.id),newVisibleNPCs:9,customizationReady:false};
+ return {components:evidence,replacementShells:patches.map(p=>{const active=legacyLayouts.get(p.newAssetId)??p;return{oldAssetId:p.oldAssetId,newAssetId:p.newAssetId,sourceSha256:active.sourceSha256,oldSourceSha256:p.oldSourceSha256,runtimeSha256:active.runtimeSha256};}),legacySubsetConservation:legacyProof,fiveShopMigration:five?{legacyConservation:five.proof,recordProof:five.recordProof,oldLightsRemoved:five.oldLights,authoredBaselines:five.baselines,collisionCorrection:five.collisionCorrection}:null,kMigration:k?.proof??null,lake:lake?{sourceSha256:lakeLayout.sourceSha256,runtimeSha256:lakeLayout.runtimeSha256,colliders:lakeLayout.colliders.length,walkSurfaces:lakeLayout.walkSurfaces.length}:null,physicsProof,destinations:park.destinations.map(d=>d.id),newVisibleNPCs:9,customizationReady:false};
 }
 
 export async function checkOutsideArrivalAndGateWalk(f){

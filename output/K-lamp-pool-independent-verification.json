@@ -1,0 +1,3796 @@
+{
+  "checkedAt": "2026-11-14T19:19:20.163Z",
+  "scope": "Independent read-only CPU audit of actual local lamp candidates, selection, inverse-square attenuation and raw GLB mesh envelopes. No world/source/asset edits, renderer, browser, GPU or service used.",
+  "world": {
+    "build": "20261115J",
+    "sha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5"
+  },
+  "unitContract": {
+    "pointLightIntensity": "Candela, directly assigned; source preview watts are not lumens or candela.",
+    "decay": 2,
+    "shader": "1/max(distance^2,0.01) * max(0,1-(distance/range)^4)^2",
+    "poolLength": 12,
+    "qualityBudgets": {
+      "low": 2,
+      "medium": 6,
+      "high": 10
+    },
+    "sorting": "1 or 2 closest landmark candidates within 260m first; then non-landmark candidates within 40m sorted only by camera distance. Range, intensity and occlusion are not ranking inputs.",
+    "shadows": "Point pool castShadow remains default false; opaque walls do not occlude these lights.",
+    "boundsMeaning": "Unprojected illuminance is an upper-bound proxy before RGB, surface normal, BRDF, exposure and tone mapping; it is not a rendered pixel measurement."
+  },
+  "candidateCounts": {
+    "baseOwner": "corrections",
+    "base": 142,
+    "total": 752,
+    "landmarks": 31,
+    "owners": {
+      "corrections": 142,
+      "seasonal": 347,
+      "arrival-landmarks": 12,
+      "sky-landmark-H-08": 6,
+      "landmark-ocean": 10,
+      "landmark-underground": 4,
+      "landmark-forest": 7,
+      "landmark-academy": 6,
+      "landmark-ancient": 6,
+      "landmark-anime": 5,
+      "lake-life-g": 19,
+      "shop-books-h2": 16,
+      "shop-apothecary-h2": 10,
+      "shop-clockwork-h2": 12,
+      "shop-lanterns-h2": 8,
+      "shop-curios-h2": 8,
+      "shop-tailor-h2": 8,
+      "life-common": 4,
+      "life-sky": 4,
+      "life-ocean": 4,
+      "life-underground": 8,
+      "life-forest": 4,
+      "life-academy": 4,
+      "life-ancient": 4,
+      "life-anime": 4,
+      "street-common": 14,
+      "street-sky": 14,
+      "street-ocean": 14,
+      "street-underground": 10,
+      "street-forest": 6,
+      "street-academy": 8,
+      "street-ancient": 6,
+      "street-anime": 14,
+      "quidditch": 4
+    }
+  },
+  "profiles": {
+    "shop-apothecary-h2": {
+      "candelaScale": 0.4,
+      "dayCandelaScale": 0.4,
+      "diffusers": {
+        "H2_BOOKS_parchment_lamp": 0.22,
+        "H2_BOOKS_real_glowing_diffuser": 0.35,
+        "H2_BOOKS_backlit_ivory_letters": 0.18,
+        "H2_BOOKS_low_luminance_step_nosing": 0.15
+      },
+      "reason": "Local close-up review: retain fixture powers and material colour ratios while reducing paper and sign clipping. Original Blender materials and all geometry remain unchanged."
+    },
+    "shop-clockwork-h2": {
+      "candelaScale": 0.4,
+      "dayCandelaScale": 0.4,
+      "diffusers": {
+        "H2_BOOKS_parchment_lamp": 0.22,
+        "H2_BOOKS_real_glowing_diffuser": 0.35,
+        "H2_BOOKS_backlit_ivory_letters": 0.18,
+        "H2_BOOKS_low_luminance_step_nosing": 0.15
+      },
+      "reason": "Local close-up review: retain fixture powers and material colour ratios while reducing paper and sign clipping. Original Blender materials and all geometry remain unchanged."
+    },
+    "shop-lanterns-h2": {
+      "candelaScale": 0.4,
+      "dayCandelaScale": 0.4,
+      "diffusers": {
+        "H2_BOOKS_parchment_lamp": 0.22,
+        "H2_BOOKS_real_glowing_diffuser": 0.35,
+        "H2_BOOKS_backlit_ivory_letters": 0.18,
+        "H2_BOOKS_low_luminance_step_nosing": 0.15
+      },
+      "reason": "Local close-up review: retain fixture powers and material colour ratios while reducing paper and sign clipping. Original Blender materials and all geometry remain unchanged."
+    },
+    "shop-curios-h2": {
+      "candelaScale": 0.4,
+      "dayCandelaScale": 0.4,
+      "diffusers": {
+        "H2_BOOKS_parchment_lamp": 0.22,
+        "H2_BOOKS_real_glowing_diffuser": 0.35,
+        "H2_BOOKS_backlit_ivory_letters": 0.18,
+        "H2_BOOKS_low_luminance_step_nosing": 0.15
+      },
+      "reason": "Local close-up review: retain fixture powers and material colour ratios while reducing paper and sign clipping. Original Blender materials and all geometry remain unchanged."
+    },
+    "shop-tailor-h2": {
+      "candelaScale": 0.4,
+      "dayCandelaScale": 0.4,
+      "diffusers": {
+        "H2_BOOKS_parchment_lamp": 0.22,
+        "H2_BOOKS_real_glowing_diffuser": 0.35,
+        "H2_BOOKS_backlit_ivory_letters": 0.18,
+        "H2_BOOKS_low_luminance_step_nosing": 0.15
+      },
+      "reason": "Local close-up review: retain fixture powers and material colour ratios while reducing paper and sign clipping. Original Blender materials and all geometry remain unchanged."
+    }
+  },
+  "probes": [
+    {
+      "id": "entry-eye",
+      "camera": [
+        -15.69999885559082,
+        5.849999771118164,
+        -133.1439971923828
+      ],
+      "first12": [
+        {
+          "rank": 1,
+          "id": "icon-common-Eclipse carnival great lantern front cavity",
+          "owner": "seasonal",
+          "position": [
+            50,
+            18.939998626708984,
+            -154.74400329589844
+          ],
+          "mode": "night",
+          "landmark": true,
+          "ordinaryLamp": false,
+          "rawCandela": 4200,
+          "rawDayCandela": 294,
+          "runtimeNightCandela": 210,
+          "runtimeDayCandela": 0,
+          "range": 28,
+          "distanceMetres": 70.38748598533631,
+          "inverseSquare": 0.00020184086199681993,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 2,
+          "id": "lake-float-12",
+          "owner": "lake-life-g",
+          "position": [
+            -31.234110650433387,
+            0.6,
+            -270.76630635677463
+          ],
+          "mode": "night",
+          "landmark": true,
+          "ordinaryLamp": false,
+          "rawCandela": 26,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 26,
+          "runtimeDayCandela": 0,
+          "range": 8,
+          "distanceMetres": 138.59571099637554,
+          "inverseSquare": 0.0000520595510483689,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 3,
+          "id": "socket-common-8",
+          "owner": "corrections",
+          "sourceObject": "E2 E2_shop_LANTERNS wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -132.44000244140625
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": true,
+          "rawCandela": 212.5,
+          "rawDayCandela": 30,
+          "runtimeNightCandela": 28,
+          "runtimeDayCandela": 4,
+          "range": 18,
+          "distanceMetres": 1.9613810020096354,
+          "inverseSquare": 0.259941769635369,
+          "shaderAttenuation": 0.2598684815645963,
+          "unprojectedIlluminanceUpperBound": 7.276317483808697
+        },
+        {
+          "rank": 4,
+          "id": "festival-hanging-pumpkin-106",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.812335968017578,
+            -133.3800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 3.615901136834815,
+          "inverseSquare": 0.07648335042363204,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 5,
+          "id": "festival-hanging-pumpkin-107",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.65000057220459,
+            -134.8800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 3.885528644248619,
+          "inverseSquare": 0.06623686516342978,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 6,
+          "id": "festival-hanging-pumpkin-105",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            9.237336158752441,
+            -131.8800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 4.161169309173204,
+          "inverseSquare": 0.057752292267474345,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 7,
+          "id": "h2-books-lanterns outside shop lantern 5.9",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -17.350000381469727,
+            7.925000190734863,
+            -129.10000610351562
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 64,
+          "rawDayCandela": 32,
+          "runtimeNightCandela": 25.6,
+          "runtimeDayCandela": 12.8,
+          "range": 11,
+          "distanceMetres": 4.835493325778603,
+          "inverseSquare": 0.04276794900975549,
+          "shaderAttenuation": 0.03963354075194242,
+          "unprojectedIlluminanceUpperBound": 1.014618643249726
+        },
+        {
+          "rank": 8,
+          "id": "festival-hanging-pumpkin-108",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.812335968017578,
+            -136.3800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 4.846729533813646,
+          "inverseSquare": 0.04256988037886231,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 9,
+          "id": "h2-books-lanterns public lantern 0 2.6",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -20.899999618530273,
+            7.114999771118164,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 5.664360454319072,
+          "inverseSquare": 0.031167232145931045,
+          "shaderAttenuation": 0.02814943272450868,
+          "unprojectedIlluminanceUpperBound": 0.9458209395434917
+        },
+        {
+          "rank": 10,
+          "id": "festival-hanging-pumpkin-109",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            9.237336158752441,
+            -137.8800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 6.176359955893216,
+          "inverseSquare": 0.026214091007538094,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 11,
+          "id": "h2-books-lanterns public lantern 1 2.6",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -20.899999618530273,
+            10.71500015258789,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 7.358871045762003,
+          "inverseSquare": 0.018466203399015856,
+          "shaderAttenuation": 0.013612446966269487,
+          "unprojectedIlluminanceUpperBound": 0.45737821806665474
+        },
+        {
+          "rank": 12,
+          "id": "h2-books-lanterns outside shop lantern -5.9",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -17.349998474121094,
+            7.925000190734863,
+            -140.89999389648438
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 64,
+          "rawDayCandela": 32,
+          "runtimeNightCandela": 25.6,
+          "runtimeDayCandela": 12.8,
+          "range": 11,
+          "distanceMetres": 8.19656088592001,
+          "inverseSquare": 0.014884582633952688,
+          "shaderAttenuation": 0.007121769133661344,
+          "unprojectedIlluminanceUpperBound": 0.18231728982173043
+        }
+      ],
+      "medium": {
+        "slots": 6,
+        "active": 6,
+        "landmarks": 2,
+        "ids": [
+          "icon-common-Eclipse carnival great lantern front cavity",
+          "lake-float-12",
+          "socket-common-8",
+          "festival-hanging-pumpkin-106",
+          "festival-hanging-pumpkin-107",
+          "festival-hanging-pumpkin-105"
+        ],
+        "unprojectedIlluminanceUpperBound": 7.276317483808697
+      },
+      "high": {
+        "ids": [
+          "icon-common-Eclipse carnival great lantern front cavity",
+          "lake-float-12",
+          "socket-common-8",
+          "festival-hanging-pumpkin-106",
+          "festival-hanging-pumpkin-107",
+          "festival-hanging-pumpkin-105",
+          "h2-books-lanterns outside shop lantern 5.9",
+          "festival-hanging-pumpkin-108",
+          "h2-books-lanterns public lantern 0 2.6",
+          "festival-hanging-pumpkin-109"
+        ],
+        "unprojectedIlluminanceUpperBound": 9.236757066601914
+      }
+    },
+    {
+      "id": "room-center-eye",
+      "camera": [
+        -24.299999237060547,
+        5.849999771118164,
+        -135
+      ],
+      "first12": [
+        {
+          "rank": 1,
+          "id": "icon-common-Eclipse carnival great lantern front cavity",
+          "owner": "seasonal",
+          "position": [
+            50,
+            18.939998626708984,
+            -154.74400329589844
+          ],
+          "mode": "night",
+          "landmark": true,
+          "ordinaryLamp": false,
+          "rawCandela": 4200,
+          "rawDayCandela": 294,
+          "runtimeNightCandela": 210,
+          "runtimeDayCandela": 0,
+          "range": 28,
+          "distanceMetres": 77.98502178505187,
+          "inverseSquare": 0.00016442869287419266,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 2,
+          "id": "lake-float-12",
+          "owner": "lake-life-g",
+          "position": [
+            -31.234110650433387,
+            0.6,
+            -270.76630635677463
+          ],
+          "mode": "night",
+          "landmark": true,
+          "ordinaryLamp": false,
+          "rawCandela": 26,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 26,
+          "runtimeDayCandela": 0,
+          "range": 8,
+          "distanceMetres": 136.04460423130126,
+          "inverseSquare": 0.00005403029725229513,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 3,
+          "id": "h2-books-lanterns public lantern 0 8.0",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -26.299999237060547,
+            7.114999771118164,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 2.3664794526891626,
+          "inverseSquare": 0.1785642541147901,
+          "shaderAttenuation": 0.1780245174325311,
+          "unprojectedIlluminanceUpperBound": 5.981623785733045
+        },
+        {
+          "rank": 4,
+          "id": "h2-books-lanterns public lantern 0 2.6",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -20.899999618530273,
+            7.114999771118164,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 3.627702083413962,
+          "inverseSquare": 0.07598655776087983,
+          "shaderAttenuation": 0.0747225469654729,
+          "unprojectedIlluminanceUpperBound": 2.5106775780398896
+        },
+        {
+          "rank": 5,
+          "id": "h2-books-lanterns public lantern 1 8.0",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -26.299999237060547,
+            10.71500015258789,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 5.260059763130128,
+          "inverseSquare": 0.0361425377251241,
+          "shaderAttenuation": 0.03352317995214404,
+          "unprojectedIlluminanceUpperBound": 1.1263788463920397
+        },
+        {
+          "rank": 6,
+          "id": "h2-books-lanterns public lantern 1 2.6",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -20.899999618530273,
+            10.71500015258789,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 5.935337068583939,
+          "inverseSquare": 0.028386328526981242,
+          "shaderAttenuation": 0.025090221286333904,
+          "unprojectedIlluminanceUpperBound": 0.8430314352208192
+        },
+        {
+          "rank": 7,
+          "id": "festival-hanging-pumpkin-107",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.65000057220459,
+            -134.8800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.11519432912496,
+          "inverseSquare": 0.019752700011597638,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 8,
+          "id": "festival-hanging-pumpkin-108",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.812335968017578,
+            -136.3800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.311048915649884,
+          "inverseSquare": 0.018708571185599366,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 9,
+          "id": "festival-hanging-pumpkin-106",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.812335968017578,
+            -133.3800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.360122753741975,
+          "inverseSquare": 0.018459922979667497,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 10,
+          "id": "socket-common-8",
+          "owner": "corrections",
+          "sourceObject": "E2 E2_shop_LANTERNS wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -132.44000244140625
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": true,
+          "rawCandela": 212.5,
+          "rawDayCandela": 30,
+          "runtimeNightCandela": 28,
+          "runtimeDayCandela": 4,
+          "range": 18,
+          "distanceMetres": 7.425696296924917,
+          "inverseSquare": 0.018135337149760827,
+          "shaderAttenuation": 0.017100006908302576,
+          "unprojectedIlluminanceUpperBound": 0.47880019343247215
+        },
+        {
+          "rank": 11,
+          "id": "h2-books-lanterns operating wall lamp 1.5",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -19.599998474121094,
+            7.045000076293945,
+            -140.8000030517578
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 32,
+          "rawDayCandela": 16,
+          "runtimeNightCandela": 12.8,
+          "runtimeDayCandela": 6.4,
+          "range": 11,
+          "distanceMetres": 7.560295516803664,
+          "inverseSquare": 0.017495342822414432,
+          "shaderAttenuation": 0.01055854327930188,
+          "unprojectedIlluminanceUpperBound": 0.13514935397506408
+        },
+        {
+          "rank": 12,
+          "id": "h2-books-lanterns operating wall lamp 11.2",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -29.299999237060547,
+            7.045000076293945,
+            -140.8000030517578
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 32,
+          "rawDayCandela": 16,
+          "runtimeNightCandela": 12.8,
+          "runtimeDayCandela": 6.4,
+          "range": 11,
+          "distanceMetres": 7.7503587742613655,
+          "inverseSquare": 0.01664778221890024,
+          "shaderAttenuation": 0.009453412363666666,
+          "unprojectedIlluminanceUpperBound": 0.12100367825493333
+        }
+      ],
+      "medium": {
+        "slots": 6,
+        "active": 6,
+        "landmarks": 2,
+        "ids": [
+          "icon-common-Eclipse carnival great lantern front cavity",
+          "lake-float-12",
+          "h2-books-lanterns public lantern 0 8.0",
+          "h2-books-lanterns public lantern 0 2.6",
+          "h2-books-lanterns public lantern 1 8.0",
+          "h2-books-lanterns public lantern 1 2.6"
+        ],
+        "unprojectedIlluminanceUpperBound": 10.461711645385794
+      },
+      "high": {
+        "ids": [
+          "icon-common-Eclipse carnival great lantern front cavity",
+          "lake-float-12",
+          "h2-books-lanterns public lantern 0 8.0",
+          "h2-books-lanterns public lantern 0 2.6",
+          "h2-books-lanterns public lantern 1 8.0",
+          "h2-books-lanterns public lantern 1 2.6",
+          "festival-hanging-pumpkin-107",
+          "festival-hanging-pumpkin-108",
+          "festival-hanging-pumpkin-106",
+          "socket-common-8"
+        ],
+        "unprojectedIlluminanceUpperBound": 10.940511838818265
+      }
+    },
+    {
+      "id": "console-eye",
+      "camera": [
+        -24.69999885559082,
+        5.849999771118164,
+        -135.89999389648438
+      ],
+      "first12": [
+        {
+          "rank": 1,
+          "id": "icon-common-Eclipse carnival great lantern front cavity",
+          "owner": "seasonal",
+          "position": [
+            50,
+            18.939998626708984,
+            -154.74400329589844
+          ],
+          "mode": "night",
+          "landmark": true,
+          "ordinaryLamp": false,
+          "rawCandela": 4200,
+          "rawDayCandela": 294,
+          "runtimeNightCandela": 210,
+          "runtimeDayCandela": 0,
+          "range": 28,
+          "distanceMetres": 78.14431898295516,
+          "inverseSquare": 0.00016375900035850267,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 2,
+          "id": "lake-float-12",
+          "owner": "lake-life-g",
+          "position": [
+            -31.234110650433387,
+            0.6,
+            -270.76630635677463
+          ],
+          "mode": "night",
+          "landmark": true,
+          "ordinaryLamp": false,
+          "rawCandela": 26,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 26,
+          "runtimeDayCandela": 0,
+          "range": 8,
+          "distanceMetres": 135.1265308930148,
+          "inverseSquare": 0.000054766973956873183,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 3,
+          "id": "h2-books-lanterns public lantern 0 8.0",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -26.299999237060547,
+            7.114999771118164,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 2.2293979533525183,
+          "inverseSquare": 0.20119853021178563,
+          "shaderAttenuation": 0.20071943543008958,
+          "unprojectedIlluminanceUpperBound": 6.74417303045101
+        },
+        {
+          "rank": 4,
+          "id": "h2-books-lanterns public lantern 0 2.6",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -20.899999618530273,
+            7.114999771118164,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 4.104900512237765,
+          "inverseSquare": 0.05934644766513052,
+          "shaderAttenuation": 0.057732361367769755,
+          "unprojectedIlluminanceUpperBound": 1.9398073419570638
+        },
+        {
+          "rank": 5,
+          "id": "h2-books-lanterns public lantern 1 8.0",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -26.299999237060547,
+            10.71500015258789,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 5.199828741998431,
+          "inverseSquare": 0.03698468460489185,
+          "shaderAttenuation": 0.034422802731374824,
+          "unprojectedIlluminanceUpperBound": 1.1566061717741942
+        },
+        {
+          "rank": 6,
+          "id": "h2-books-lanterns public lantern 1 2.6",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -20.899999618530273,
+            10.71500015258789,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 6.238446275080875,
+          "inverseSquare": 0.025694911212106004,
+          "shaderAttenuation": 0.02207831656079194,
+          "unprojectedIlluminanceUpperBound": 0.7418314364426093
+        },
+        {
+          "rank": 7,
+          "id": "h2-books-lanterns operating wall lamp 11.2",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -29.299999237060547,
+            7.045000076293945,
+            -140.8000030517578
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 32,
+          "rawDayCandela": 16,
+          "runtimeNightCandela": 12.8,
+          "runtimeDayCandela": 6.4,
+          "range": 11,
+          "distanceMetres": 6.826281488530586,
+          "inverseSquare": 0.021460093718468333,
+          "shaderAttenuation": 0.01556668882949311,
+          "unprojectedIlluminanceUpperBound": 0.19925361701751182
+        },
+        {
+          "rank": 8,
+          "id": "h2-books-lanterns operating wall lamp 1.5",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -19.599998474121094,
+            7.045000076293945,
+            -140.8000030517578
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 32,
+          "rawDayCandela": 16,
+          "runtimeNightCandela": 12.8,
+          "runtimeDayCandela": 6.4,
+          "range": 11,
+          "distanceMetres": 7.172734439676759,
+          "inverseSquare": 0.01943705645195883,
+          "shaderAttenuation": 0.013044387601967567,
+          "unprojectedIlluminanceUpperBound": 0.16696816130518488
+        },
+        {
+          "rank": 9,
+          "id": "festival-hanging-pumpkin-107",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.65000057220459,
+            -134.8800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.552745395736476,
+          "inverseSquare": 0.01753033883314325,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 10,
+          "id": "festival-hanging-pumpkin-108",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.812335968017578,
+            -136.3800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.561046701957261,
+          "inverseSquare": 0.01749186669286077,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 11,
+          "id": "festival-hanging-pumpkin-106",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.812335968017578,
+            -133.3800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.95546109984896,
+          "inverseSquare": 0.01580044385473798,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 12,
+          "id": "festival-hanging-pumpkin-109",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            9.237336158752441,
+            -137.8800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.97233166944865,
+          "inverseSquare": 0.01573364270871641,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        }
+      ],
+      "medium": {
+        "slots": 6,
+        "active": 6,
+        "landmarks": 2,
+        "ids": [
+          "icon-common-Eclipse carnival great lantern front cavity",
+          "lake-float-12",
+          "h2-books-lanterns public lantern 0 8.0",
+          "h2-books-lanterns public lantern 0 2.6",
+          "h2-books-lanterns public lantern 1 8.0",
+          "h2-books-lanterns public lantern 1 2.6"
+        ],
+        "unprojectedIlluminanceUpperBound": 10.582417980624879
+      },
+      "high": {
+        "ids": [
+          "icon-common-Eclipse carnival great lantern front cavity",
+          "lake-float-12",
+          "h2-books-lanterns public lantern 0 8.0",
+          "h2-books-lanterns public lantern 0 2.6",
+          "h2-books-lanterns public lantern 1 8.0",
+          "h2-books-lanterns public lantern 1 2.6",
+          "h2-books-lanterns operating wall lamp 11.2",
+          "h2-books-lanterns operating wall lamp 1.5",
+          "festival-hanging-pumpkin-107",
+          "festival-hanging-pumpkin-108"
+        ],
+        "unprojectedIlluminanceUpperBound": 10.948639758947575
+      }
+    },
+    {
+      "id": "upper-landing-eye",
+      "camera": [
+        -23.600000381469727,
+        9.45000015258789,
+        -129.5
+      ],
+      "first12": [
+        {
+          "rank": 1,
+          "id": "icon-common-Eclipse carnival great lantern front cavity",
+          "owner": "seasonal",
+          "position": [
+            50,
+            18.939998626708984,
+            -154.74400329589844
+          ],
+          "mode": "night",
+          "landmark": true,
+          "ordinaryLamp": false,
+          "rawCandela": 4200,
+          "rawDayCandela": 294,
+          "runtimeNightCandela": 210,
+          "runtimeDayCandela": 0,
+          "range": 28,
+          "distanceMetres": 78.38545674801223,
+          "inverseSquare": 0.00016275300405157442,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 2,
+          "id": "lake-float-12",
+          "owner": "lake-life-g",
+          "position": [
+            -31.234110650433387,
+            0.6,
+            -270.76630635677463
+          ],
+          "mode": "night",
+          "landmark": true,
+          "ordinaryLamp": false,
+          "rawCandela": 26,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 26,
+          "runtimeDayCandela": 0,
+          "range": 8,
+          "distanceMetres": 141.74897337894765,
+          "inverseSquare": 0.00004976914221565187,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 3,
+          "id": "h2-books-lanterns public lantern 1 8.0",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -26.299999237060547,
+            10.71500015258789,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 6.2562144160979445,
+          "inverseSquare": 0.025549167330769184,
+          "shaderAttenuation": 0.02191351946983461,
+          "unprojectedIlluminanceUpperBound": 0.736294254186443
+        },
+        {
+          "rank": 4,
+          "id": "h2-books-lanterns public lantern 1 2.6",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -20.899999618530273,
+            10.71500015258789,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 6.256215239253971,
+          "inverseSquare": 0.025549160607551108,
+          "shaderAttenuation": 0.021913511863294297,
+          "unprojectedIlluminanceUpperBound": 0.7362939986066884
+        },
+        {
+          "rank": 5,
+          "id": "festival-hanging-pumpkin-105",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            9.237336158752441,
+            -131.8800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 6.309932725371323,
+          "inverseSquare": 0.025116003915995663,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 6,
+          "id": "h2-books-lanterns outside shop lantern 5.9",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -17.350000381469727,
+            7.925000190734863,
+            -129.10000610351562
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 64,
+          "rawDayCandela": 32,
+          "runtimeNightCandela": 25.6,
+          "runtimeDayCandela": 12.8,
+          "range": 11,
+          "distanceMetres": 6.445783117734918,
+          "inverseSquare": 0.02406847770678684,
+          "shaderAttenuation": 0.018727482469665453,
+          "unprojectedIlluminanceUpperBound": 0.4794235512234356
+        },
+        {
+          "rank": 7,
+          "id": "h2-books-lanterns public lantern 0 8.0",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -26.299999237060547,
+            7.114999771118164,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 6.556845323908099,
+          "inverseSquare": 0.02326002206923671,
+          "shaderAttenuation": 0.01929820338449905,
+          "unprojectedIlluminanceUpperBound": 0.6484196337191681
+        },
+        {
+          "rank": 8,
+          "id": "h2-books-lanterns public lantern 0 2.6",
+          "owner": "shop-lanterns-h2",
+          "position": [
+            -20.899999618530273,
+            7.114999771118164,
+            -135
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 84,
+          "rawDayCandela": 60,
+          "runtimeNightCandela": 33.6,
+          "runtimeDayCandela": 24,
+          "range": 12,
+          "distanceMetres": 6.556846109322484,
+          "inverseSquare": 0.02326001649681529,
+          "shaderAttenuation": 0.019298196951490463,
+          "unprojectedIlluminanceUpperBound": 0.6484194175700796
+        },
+        {
+          "rank": 9,
+          "id": "festival-hanging-pumpkin-106",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.812335968017578,
+            -133.3800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.040359030984084,
+          "inverseSquare": 0.020174853321188527,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 10,
+          "id": "socket-common-8",
+          "owner": "corrections",
+          "sourceObject": "E2 E2_shop_LANTERNS wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -132.44000244140625
+          ],
+          "mode": "shared",
+          "landmark": false,
+          "ordinaryLamp": true,
+          "rawCandela": 212.5,
+          "rawDayCandela": 30,
+          "runtimeNightCandela": 28,
+          "runtimeDayCandela": 4,
+          "range": 18,
+          "distanceMetres": 7.455133135302479,
+          "inverseSquare": 0.01799240394582352,
+          "shaderAttenuation": 0.01694909356238343,
+          "unprojectedIlluminanceUpperBound": 0.47457461974673604
+        },
+        {
+          "rank": 11,
+          "id": "festival-hanging-pumpkin-107",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.65000057220459,
+            -134.8800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 7.980604842361661,
+          "inverseSquare": 0.015701038744550592,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        },
+        {
+          "rank": 12,
+          "id": "festival-hanging-pumpkin-108",
+          "owner": "seasonal",
+          "position": [
+            -17.760000228881836,
+            8.812335968017578,
+            -136.3800048828125
+          ],
+          "mode": "night",
+          "landmark": false,
+          "ordinaryLamp": false,
+          "rawCandela": 5,
+          "rawDayCandela": 0,
+          "runtimeNightCandela": 5,
+          "runtimeDayCandela": 0,
+          "range": 2,
+          "distanceMetres": 9.046915749692497,
+          "inverseSquare": 0.012217965884711059,
+          "shaderAttenuation": 0,
+          "unprojectedIlluminanceUpperBound": 0
+        }
+      ],
+      "medium": {
+        "slots": 6,
+        "active": 6,
+        "landmarks": 2,
+        "ids": [
+          "icon-common-Eclipse carnival great lantern front cavity",
+          "lake-float-12",
+          "h2-books-lanterns public lantern 1 8.0",
+          "h2-books-lanterns public lantern 1 2.6",
+          "festival-hanging-pumpkin-105",
+          "h2-books-lanterns outside shop lantern 5.9"
+        ],
+        "unprojectedIlluminanceUpperBound": 1.9520118040165668
+      },
+      "high": {
+        "ids": [
+          "icon-common-Eclipse carnival great lantern front cavity",
+          "lake-float-12",
+          "h2-books-lanterns public lantern 1 8.0",
+          "h2-books-lanterns public lantern 1 2.6",
+          "festival-hanging-pumpkin-105",
+          "h2-books-lanterns outside shop lantern 5.9",
+          "h2-books-lanterns public lantern 0 8.0",
+          "h2-books-lanterns public lantern 0 2.6",
+          "festival-hanging-pumpkin-106",
+          "socket-common-8"
+        ],
+        "unprojectedIlluminanceUpperBound": 3.723425475052551
+      }
+    }
+  ],
+  "staleLightEvidence": [
+    {
+      "rank": 0,
+      "id": "socket-common-6",
+      "owner": "corrections",
+      "sourceObject": "E2 E2_shop_APOTHECARY wall lantern light_socket",
+      "position": [
+        -17.3700008392334,
+        6.599999904632568,
+        -42.400001525878906
+      ],
+      "mode": "shared",
+      "landmark": false,
+      "ordinaryLamp": true,
+      "rawCandela": 212.5,
+      "rawDayCandela": 30,
+      "runtimeNightCandela": 28,
+      "runtimeDayCandela": 4,
+      "range": 18,
+      "distanceMetres": 0,
+      "inverseSquare": 100,
+      "shaderAttenuation": 100,
+      "unprojectedIlluminanceUpperBound": 2800,
+      "correctionsMarker": {
+        "id": "socket-common-6",
+        "region": "common",
+        "native": [
+          -17.3700008392334,
+          42.400001525878906,
+          6.599999904632568
+        ],
+        "game": [
+          -17.3700008392334,
+          6.599999904632568,
+          -42.400001525878906
+        ],
+        "position": {
+          "x": -17.3700008392334,
+          "y": 6.599999904632568,
+          "z": -42.400001525878906
+        },
+        "color": [
+          1,
+          0.65,
+          0.34
+        ],
+        "candela": 212.5,
+        "dayCandela": 30,
+        "previewWatts": {
+          "day": 12,
+          "night": 85
+        },
+        "sourceKind": "existing-authored-fixture",
+        "sourceObject": "E2 E2_shop_APOTHECARY wall lantern light_socket",
+        "range": 18
+      },
+      "practicalsSameCompleteRecord": true,
+      "jRemoval": {
+        "path": [
+          "regions",
+          0
+        ],
+        "field": "lightMarkers",
+        "record": {
+          "id": "E2 E2_shop_APOTHECARY wall lantern light_socket",
+          "position": {
+            "x": -17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -42.400001525878906
+          },
+          "native": [
+            -17.3700008392334,
+            42.400001525878906,
+            6.599999904632568
+          ],
+          "game": [
+            -17.3700008392334,
+            6.599999904632568,
+            -42.400001525878906
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        "sourceObjectName": "E2 E2_shop_APOTHECARY wall lantern light_socket",
+        "sourceRemovalProof": "assets/production/world-v1/shops-h2/five-03/legacy-common/source-conservation.json"
+      },
+      "removedFixtureObjects": [
+        "E2 E2_shop_APOTHECARY wall lantern",
+        "E2 E2_shop_APOTHECARY wall lantern cage band",
+        "E2 E2_shop_APOTHECARY wall lantern cage band.001",
+        "E2 E2_shop_APOTHECARY wall lantern cage rib.003",
+        "E2 E2_shop_APOTHECARY wall lantern copper rain cap",
+        "E2 E2_shop_APOTHECARY wall lantern lantern body",
+        "E2 E2_shop_APOTHECARY wall lantern light_socket"
+      ]
+    },
+    {
+      "rank": 0,
+      "id": "socket-common-7",
+      "owner": "corrections",
+      "sourceObject": "E2 E2_shop_CLOCKWORK wall lantern light_socket",
+      "position": [
+        -17.3700008392334,
+        6.599999904632568,
+        -87.12000274658203
+      ],
+      "mode": "shared",
+      "landmark": false,
+      "ordinaryLamp": true,
+      "rawCandela": 212.5,
+      "rawDayCandela": 30,
+      "runtimeNightCandela": 28,
+      "runtimeDayCandela": 4,
+      "range": 18,
+      "distanceMetres": 0,
+      "inverseSquare": 100,
+      "shaderAttenuation": 100,
+      "unprojectedIlluminanceUpperBound": 2800,
+      "correctionsMarker": {
+        "id": "socket-common-7",
+        "region": "common",
+        "native": [
+          -17.3700008392334,
+          87.12000274658203,
+          6.599999904632568
+        ],
+        "game": [
+          -17.3700008392334,
+          6.599999904632568,
+          -87.12000274658203
+        ],
+        "position": {
+          "x": -17.3700008392334,
+          "y": 6.599999904632568,
+          "z": -87.12000274658203
+        },
+        "color": [
+          1,
+          0.65,
+          0.34
+        ],
+        "candela": 212.5,
+        "dayCandela": 30,
+        "previewWatts": {
+          "day": 12,
+          "night": 85
+        },
+        "sourceKind": "existing-authored-fixture",
+        "sourceObject": "E2 E2_shop_CLOCKWORK wall lantern light_socket",
+        "range": 18
+      },
+      "practicalsSameCompleteRecord": true,
+      "jRemoval": {
+        "path": [
+          "regions",
+          0
+        ],
+        "field": "lightMarkers",
+        "record": {
+          "id": "E2 E2_shop_CLOCKWORK wall lantern light_socket",
+          "position": {
+            "x": -17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -87.12000274658203
+          },
+          "native": [
+            -17.3700008392334,
+            87.12000274658203,
+            6.599999904632568
+          ],
+          "game": [
+            -17.3700008392334,
+            6.599999904632568,
+            -87.12000274658203
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        "sourceObjectName": "E2 E2_shop_CLOCKWORK wall lantern light_socket",
+        "sourceRemovalProof": "assets/production/world-v1/shops-h2/five-03/legacy-common/source-conservation.json"
+      },
+      "removedFixtureObjects": [
+        "E2 E2_shop_CLOCKWORK wall lantern",
+        "E2 E2_shop_CLOCKWORK wall lantern amber glass",
+        "E2 E2_shop_CLOCKWORK wall lantern cage band",
+        "E2 E2_shop_CLOCKWORK wall lantern cage band.001",
+        "E2 E2_shop_CLOCKWORK wall lantern cage band.002",
+        "E2 E2_shop_CLOCKWORK wall lantern cage rib.002",
+        "E2 E2_shop_CLOCKWORK wall lantern cage rib.003",
+        "E2 E2_shop_CLOCKWORK wall lantern cage rib.004",
+        "E2 E2_shop_CLOCKWORK wall lantern copper rain cap",
+        "E2 E2_shop_CLOCKWORK wall lantern lantern body",
+        "E2 E2_shop_CLOCKWORK wall lantern light_socket",
+        "E2 E2_shop_CLOCKWORK wall lantern wall plate"
+      ]
+    },
+    {
+      "rank": 0,
+      "id": "socket-common-8",
+      "owner": "corrections",
+      "sourceObject": "E2 E2_shop_LANTERNS wall lantern light_socket",
+      "position": [
+        -17.3700008392334,
+        6.599999904632568,
+        -132.44000244140625
+      ],
+      "mode": "shared",
+      "landmark": false,
+      "ordinaryLamp": true,
+      "rawCandela": 212.5,
+      "rawDayCandela": 30,
+      "runtimeNightCandela": 28,
+      "runtimeDayCandela": 4,
+      "range": 18,
+      "distanceMetres": 0,
+      "inverseSquare": 100,
+      "shaderAttenuation": 100,
+      "unprojectedIlluminanceUpperBound": 2800,
+      "correctionsMarker": {
+        "id": "socket-common-8",
+        "region": "common",
+        "native": [
+          -17.3700008392334,
+          132.44000244140625,
+          6.599999904632568
+        ],
+        "game": [
+          -17.3700008392334,
+          6.599999904632568,
+          -132.44000244140625
+        ],
+        "position": {
+          "x": -17.3700008392334,
+          "y": 6.599999904632568,
+          "z": -132.44000244140625
+        },
+        "color": [
+          1,
+          0.65,
+          0.34
+        ],
+        "candela": 212.5,
+        "dayCandela": 30,
+        "previewWatts": {
+          "day": 12,
+          "night": 85
+        },
+        "sourceKind": "existing-authored-fixture",
+        "sourceObject": "E2 E2_shop_LANTERNS wall lantern light_socket",
+        "range": 18
+      },
+      "practicalsSameCompleteRecord": true,
+      "jRemoval": {
+        "path": [
+          "regions",
+          0
+        ],
+        "field": "lightMarkers",
+        "record": {
+          "id": "E2 E2_shop_LANTERNS wall lantern light_socket",
+          "position": {
+            "x": -17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -132.44000244140625
+          },
+          "native": [
+            -17.3700008392334,
+            132.44000244140625,
+            6.599999904632568
+          ],
+          "game": [
+            -17.3700008392334,
+            6.599999904632568,
+            -132.44000244140625
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        "sourceObjectName": "E2 E2_shop_LANTERNS wall lantern light_socket",
+        "sourceRemovalProof": "assets/production/world-v1/shops-h2/five-03/legacy-common/source-conservation.json"
+      },
+      "removedFixtureObjects": [
+        "E2 E2_shop_LANTERNS wall lantern",
+        "E2 E2_shop_LANTERNS wall lantern cage band.001",
+        "E2 E2_shop_LANTERNS wall lantern cage rib.003",
+        "E2 E2_shop_LANTERNS wall lantern copper rain cap",
+        "E2 E2_shop_LANTERNS wall lantern lantern body",
+        "E2 E2_shop_LANTERNS wall lantern light_socket"
+      ]
+    },
+    {
+      "rank": 0,
+      "id": "socket-common-9",
+      "owner": "corrections",
+      "sourceObject": "E2 E2_shop_CURIOS wall lantern light_socket",
+      "position": [
+        17.3700008392334,
+        6.599999904632568,
+        -57.91999816894531
+      ],
+      "mode": "shared",
+      "landmark": false,
+      "ordinaryLamp": true,
+      "rawCandela": 212.5,
+      "rawDayCandela": 30,
+      "runtimeNightCandela": 28,
+      "runtimeDayCandela": 4,
+      "range": 18,
+      "distanceMetres": 0,
+      "inverseSquare": 100,
+      "shaderAttenuation": 100,
+      "unprojectedIlluminanceUpperBound": 2800,
+      "correctionsMarker": {
+        "id": "socket-common-9",
+        "region": "common",
+        "native": [
+          17.3700008392334,
+          57.91999816894531,
+          6.599999904632568
+        ],
+        "game": [
+          17.3700008392334,
+          6.599999904632568,
+          -57.91999816894531
+        ],
+        "position": {
+          "x": 17.3700008392334,
+          "y": 6.599999904632568,
+          "z": -57.91999816894531
+        },
+        "color": [
+          1,
+          0.65,
+          0.34
+        ],
+        "candela": 212.5,
+        "dayCandela": 30,
+        "previewWatts": {
+          "day": 12,
+          "night": 85
+        },
+        "sourceKind": "existing-authored-fixture",
+        "sourceObject": "E2 E2_shop_CURIOS wall lantern light_socket",
+        "range": 18
+      },
+      "practicalsSameCompleteRecord": true,
+      "jRemoval": {
+        "path": [
+          "regions",
+          0
+        ],
+        "field": "lightMarkers",
+        "record": {
+          "id": "E2 E2_shop_CURIOS wall lantern light_socket",
+          "position": {
+            "x": 17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -57.91999816894531
+          },
+          "native": [
+            17.3700008392334,
+            57.91999816894531,
+            6.599999904632568
+          ],
+          "game": [
+            17.3700008392334,
+            6.599999904632568,
+            -57.91999816894531
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        "sourceObjectName": "E2 E2_shop_CURIOS wall lantern light_socket",
+        "sourceRemovalProof": "assets/production/world-v1/shops-h2/five-03/legacy-common/source-conservation.json"
+      },
+      "removedFixtureObjects": [
+        "E2 E2_shop_CURIOS wall lantern",
+        "E2 E2_shop_CURIOS wall lantern amber glass",
+        "E2 E2_shop_CURIOS wall lantern cage band",
+        "E2 E2_shop_CURIOS wall lantern cage band.001",
+        "E2 E2_shop_CURIOS wall lantern cage band.002",
+        "E2 E2_shop_CURIOS wall lantern cage rib.002",
+        "E2 E2_shop_CURIOS wall lantern cage rib.003",
+        "E2 E2_shop_CURIOS wall lantern cage rib.004",
+        "E2 E2_shop_CURIOS wall lantern copper rain cap",
+        "E2 E2_shop_CURIOS wall lantern lantern body",
+        "E2 E2_shop_CURIOS wall lantern light_socket",
+        "E2 E2_shop_CURIOS wall lantern wall plate"
+      ]
+    },
+    {
+      "rank": 0,
+      "id": "socket-common-10",
+      "owner": "corrections",
+      "sourceObject": "E2 E2_shop_BOOKS wall lantern light_socket",
+      "position": [
+        17.3700008392334,
+        6.599999904632568,
+        -112.80000305175781
+      ],
+      "mode": "shared",
+      "landmark": false,
+      "ordinaryLamp": true,
+      "rawCandela": 212.5,
+      "rawDayCandela": 30,
+      "runtimeNightCandela": 28,
+      "runtimeDayCandela": 4,
+      "range": 18,
+      "distanceMetres": 0,
+      "inverseSquare": 100,
+      "shaderAttenuation": 100,
+      "unprojectedIlluminanceUpperBound": 2800,
+      "correctionsMarker": {
+        "id": "socket-common-10",
+        "region": "common",
+        "native": [
+          17.3700008392334,
+          112.80000305175781,
+          6.599999904632568
+        ],
+        "game": [
+          17.3700008392334,
+          6.599999904632568,
+          -112.80000305175781
+        ],
+        "position": {
+          "x": 17.3700008392334,
+          "y": 6.599999904632568,
+          "z": -112.80000305175781
+        },
+        "color": [
+          1,
+          0.65,
+          0.34
+        ],
+        "candela": 212.5,
+        "dayCandela": 30,
+        "previewWatts": {
+          "day": 12,
+          "night": 85
+        },
+        "sourceKind": "existing-authored-fixture",
+        "sourceObject": "E2 E2_shop_BOOKS wall lantern light_socket",
+        "range": 18
+      },
+      "practicalsSameCompleteRecord": true,
+      "jRemoval": {
+        "path": [
+          "regions",
+          0
+        ],
+        "field": "lightMarkers",
+        "record": {
+          "id": "E2 E2_shop_BOOKS wall lantern light_socket",
+          "position": {
+            "x": 17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -112.80000305175781
+          },
+          "native": [
+            17.3700008392334,
+            112.80000305175781,
+            6.599999904632568
+          ],
+          "game": [
+            17.3700008392334,
+            6.599999904632568,
+            -112.80000305175781
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        "sourceObjectName": "E2 E2_shop_BOOKS wall lantern light_socket",
+        "sourceRemovalProof": "assets/production/world-v1/shops-h2/books-02/migration-patch.json"
+      },
+      "removedFixtureObjects": [
+        "E2 E2_shop_BOOKS wall lantern",
+        "E2 E2_shop_BOOKS wall lantern amber glass",
+        "E2 E2_shop_BOOKS wall lantern cage band",
+        "E2 E2_shop_BOOKS wall lantern cage band.001",
+        "E2 E2_shop_BOOKS wall lantern cage band.002",
+        "E2 E2_shop_BOOKS wall lantern cage rib.002",
+        "E2 E2_shop_BOOKS wall lantern cage rib.003",
+        "E2 E2_shop_BOOKS wall lantern cage rib.004",
+        "E2 E2_shop_BOOKS wall lantern copper rain cap",
+        "E2 E2_shop_BOOKS wall lantern lantern body",
+        "E2 E2_shop_BOOKS wall lantern light_socket"
+      ]
+    },
+    {
+      "rank": 0,
+      "id": "socket-common-11",
+      "owner": "corrections",
+      "sourceObject": "E2 E2_shop_TAILOR wall lantern light_socket",
+      "position": [
+        17.3700008392334,
+        6.599999904632568,
+        -152.32000732421875
+      ],
+      "mode": "shared",
+      "landmark": false,
+      "ordinaryLamp": true,
+      "rawCandela": 212.5,
+      "rawDayCandela": 30,
+      "runtimeNightCandela": 28,
+      "runtimeDayCandela": 4,
+      "range": 18,
+      "distanceMetres": 0,
+      "inverseSquare": 100,
+      "shaderAttenuation": 100,
+      "unprojectedIlluminanceUpperBound": 2800,
+      "correctionsMarker": {
+        "id": "socket-common-11",
+        "region": "common",
+        "native": [
+          17.3700008392334,
+          152.32000732421875,
+          6.599999904632568
+        ],
+        "game": [
+          17.3700008392334,
+          6.599999904632568,
+          -152.32000732421875
+        ],
+        "position": {
+          "x": 17.3700008392334,
+          "y": 6.599999904632568,
+          "z": -152.32000732421875
+        },
+        "color": [
+          1,
+          0.65,
+          0.34
+        ],
+        "candela": 212.5,
+        "dayCandela": 30,
+        "previewWatts": {
+          "day": 12,
+          "night": 85
+        },
+        "sourceKind": "existing-authored-fixture",
+        "sourceObject": "E2 E2_shop_TAILOR wall lantern light_socket",
+        "range": 18
+      },
+      "practicalsSameCompleteRecord": true,
+      "jRemoval": {
+        "path": [
+          "regions",
+          0
+        ],
+        "field": "lightMarkers",
+        "record": {
+          "id": "E2 E2_shop_TAILOR wall lantern light_socket",
+          "position": {
+            "x": 17.3700008392334,
+            "y": 6.599999904632568,
+            "z": -152.32000732421875
+          },
+          "native": [
+            17.3700008392334,
+            152.32000732421875,
+            6.599999904632568
+          ],
+          "game": [
+            17.3700008392334,
+            6.599999904632568,
+            -152.32000732421875
+          ],
+          "power": 140,
+          "candela": 140,
+          "matrixVerifiedAfterRestaging": true
+        },
+        "sourceObjectName": "E2 E2_shop_TAILOR wall lantern light_socket",
+        "sourceRemovalProof": "assets/production/world-v1/shops-h2/five-03/legacy-common/source-conservation.json"
+      },
+      "removedFixtureObjects": [
+        "E2 E2_shop_TAILOR wall lantern",
+        "E2 E2_shop_TAILOR wall lantern copper rain cap",
+        "E2 E2_shop_TAILOR wall lantern lantern body",
+        "E2 E2_shop_TAILOR wall lantern light_socket"
+      ]
+    }
+  ],
+  "rawGeometryOwnership": [
+    {
+      "id": "corrections",
+      "path": "assets/world-v1/corrections.glb",
+      "sha256": "34290f4fa9f04d3ebfd5df931447021198a9ee31866e13afb351186e803f47df",
+      "nodes": 131,
+      "meshNodes": 130,
+      "matchingSemanticNodes": [],
+      "closestMeshBoundsToStaleMarkers": [
+        {
+          "marker": "socket-common-6",
+          "sourceObject": "E2 E2_shop_APOTHECARY wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -42.400001525878906
+          ],
+          "closest": [
+            {
+              "name": "R4 carousel grounded queue finished paving",
+              "index": 2,
+              "distanceMetres": 106.7533735534628,
+              "boundsMin": [
+                -57,
+                3.9749999046325684,
+                -164
+              ],
+              "boundsMax": [
+                -43,
+                4.065000057220459,
+                -146
+              ]
+            },
+            {
+              "name": "R4 ferris grounded queue finished paving",
+              "index": 6,
+              "distanceMetres": 189.15845960656574,
+              "boundsMin": [
+                93,
+                3.9749999046325684,
+                -214
+              ],
+              "boundsMax": [
+                107,
+                4.065000057220459,
+                -196
+              ]
+            },
+            {
+              "name": "R4 coaster grounded queue finished paving",
+              "index": 3,
+              "distanceMetres": 254.0814205526037,
+              "boundsMin": [
+                -207,
+                4.924999713897705,
+                -244
+              ],
+              "boundsMax": [
+                -193,
+                5.014999866485596,
+                -226
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-7",
+          "sourceObject": "E2 E2_shop_CLOCKWORK wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -87.12000274658203
+          ],
+          "closest": [
+            {
+              "name": "R4 carousel grounded queue finished paving",
+              "index": 2,
+              "distanceMetres": 64.26645437372272,
+              "boundsMin": [
+                -57,
+                3.9749999046325684,
+                -164
+              ],
+              "boundsMax": [
+                -43,
+                4.065000057220459,
+                -146
+              ]
+            },
+            {
+              "name": "R4 ferris grounded queue finished paving",
+              "index": 6,
+              "distanceMetres": 155.0574639009134,
+              "boundsMin": [
+                93,
+                3.9749999046325684,
+                -214
+              ],
+              "boundsMax": [
+                107,
+                4.065000057220459,
+                -196
+              ]
+            },
+            {
+              "name": "R4 coaster grounded queue finished paving",
+              "index": 3,
+              "distanceMetres": 223.91083597593303,
+              "boundsMin": [
+                -207,
+                4.924999713897705,
+                -244
+              ],
+              "boundsMax": [
+                -193,
+                5.014999866485596,
+                -226
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-8",
+          "sourceObject": "E2 E2_shop_LANTERNS wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -132.44000244140625
+          ],
+          "closest": [
+            {
+              "name": "R4 carousel grounded queue finished paving",
+              "index": 2,
+              "distanceMetres": 29.1066421113179,
+              "boundsMin": [
+                -57,
+                3.9749999046325684,
+                -164
+              ],
+              "boundsMax": [
+                -43,
+                4.065000057220459,
+                -146
+              ]
+            },
+            {
+              "name": "R4 ferris grounded queue finished paving",
+              "index": 6,
+              "distanceMetres": 127.38852616749753,
+              "boundsMin": [
+                93,
+                3.9749999046325684,
+                -214
+              ],
+              "boundsMax": [
+                107,
+                4.065000057220459,
+                -196
+              ]
+            },
+            {
+              "name": "R4 coaster grounded queue finished paving",
+              "index": 3,
+              "distanceMetres": 199.00221600147037,
+              "boundsMin": [
+                -207,
+                4.924999713897705,
+                -244
+              ],
+              "boundsMax": [
+                -193,
+                5.014999866485596,
+                -226
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-9",
+          "sourceObject": "E2 E2_shop_CURIOS wall lantern light_socket",
+          "position": [
+            17.3700008392334,
+            6.599999904632568,
+            -57.91999816894531
+          ],
+          "closest": [
+            {
+              "name": "R4 carousel grounded queue finished paving",
+              "index": 2,
+              "distanceMetres": 106.81315437769834,
+              "boundsMin": [
+                -57,
+                3.9749999046325684,
+                -164
+              ],
+              "boundsMax": [
+                -43,
+                4.065000057220459,
+                -146
+              ]
+            },
+            {
+              "name": "R4 ferris grounded queue finished paving",
+              "index": 6,
+              "distanceMetres": 157.4560570538587,
+              "boundsMin": [
+                93,
+                3.9749999046325684,
+                -214
+              ],
+              "boundsMax": [
+                107,
+                4.065000057220459,
+                -196
+              ]
+            },
+            {
+              "name": "R4 coaster grounded queue finished paving",
+              "index": 3,
+              "distanceMetres": 269.27483449766953,
+              "boundsMin": [
+                -207,
+                4.924999713897705,
+                -244
+              ],
+              "boundsMax": [
+                -193,
+                5.014999866485596,
+                -226
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-10",
+          "sourceObject": "E2 E2_shop_BOOKS wall lantern light_socket",
+          "position": [
+            17.3700008392334,
+            6.599999904632568,
+            -112.80000305175781
+          ],
+          "closest": [
+            {
+              "name": "R4 carousel grounded queue finished paving",
+              "index": 2,
+              "distanceMetres": 68.94347701500637,
+              "boundsMin": [
+                -57,
+                3.9749999046325684,
+                -164
+              ],
+              "boundsMax": [
+                -43,
+                4.065000057220459,
+                -146
+              ]
+            },
+            {
+              "name": "R4 ferris grounded queue finished paving",
+              "index": 6,
+              "distanceMetres": 112.46582809667764,
+              "boundsMin": [
+                93,
+                3.9749999046325684,
+                -214
+              ],
+              "boundsMax": [
+                107,
+                4.065000057220459,
+                -196
+              ]
+            },
+            {
+              "name": "R4 coaster grounded queue finished paving",
+              "index": 3,
+              "distanceMetres": 238.8980719622953,
+              "boundsMin": [
+                -207,
+                4.924999713897705,
+                -244
+              ],
+              "boundsMax": [
+                -193,
+                5.014999866485596,
+                -226
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-11",
+          "sourceObject": "E2 E2_shop_TAILOR wall lantern light_socket",
+          "position": [
+            17.3700008392334,
+            6.599999904632568,
+            -152.32000732421875
+          ],
+          "closest": [
+            {
+              "name": "R4 carousel grounded queue finished paving",
+              "index": 2,
+              "distanceMetres": 60.423201053530924,
+              "boundsMin": [
+                -57,
+                3.9749999046325684,
+                -164
+              ],
+              "boundsMax": [
+                -43,
+                4.065000057220459,
+                -146
+              ]
+            },
+            {
+              "name": "R4 ferris grounded queue finished paving",
+              "index": 6,
+              "distanceMetres": 87.37427972487235,
+              "boundsMin": [
+                93,
+                3.9749999046325684,
+                -214
+              ],
+              "boundsMax": [
+                107,
+                4.065000057220459,
+                -196
+              ]
+            },
+            {
+              "name": "R4 coaster grounded queue finished paving",
+              "index": 3,
+              "distanceMetres": 222.90534044504892,
+              "boundsMin": [
+                -207,
+                4.924999713897705,
+                -244
+              ],
+              "boundsMax": [
+                -193,
+                5.014999866485596,
+                -226
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "practicals",
+      "path": "assets/world-v1/practicals.glb",
+      "sha256": "cacae497204e8b7bad2e0891ccc81500e2119374139f11e909e6e457544ed974",
+      "nodes": 372,
+      "meshNodes": 327,
+      "matchingSemanticNodes": [],
+      "closestMeshBoundsToStaleMarkers": [
+        {
+          "marker": "socket-common-6",
+          "sourceObject": "E2 E2_shop_APOTHECARY wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -42.400001525878906
+          ],
+          "closest": [
+            {
+              "name": "W1_FIXTURE_carousel-queue-left__Carnival promenade lantern plinth",
+              "index": 197,
+              "distanceMetres": 110.86819690607479,
+              "boundsMin": [
+                -58.31999969482422,
+                3.9992499351501465,
+                -146.31999969482422
+              ],
+              "boundsMax": [
+                -57.68000030517578,
+                6.279250144958496,
+                -145.68000030517578
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-left__Carnival promenade lantern cap",
+              "index": 194,
+              "distanceMetres": 110.88099019693529,
+              "boundsMin": [
+                -58.3100004196167,
+                6.219249725341797,
+                -146.3100004196167
+              ],
+              "boundsMax": [
+                -57.6899995803833,
+                6.339250087738037,
+                -145.6899995803833
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-left__Carnival promenade lantern cap.001",
+              "index": 195,
+              "distanceMetres": 110.88106088096725,
+              "boundsMin": [
+                -58.3100004196167,
+                6.889249801635742,
+                -146.3100004196167
+              ],
+              "boundsMax": [
+                -57.6899995803833,
+                7.009250164031982,
+                -145.6899995803833
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-7",
+          "sourceObject": "E2 E2_shop_CLOCKWORK wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -87.12000274658203
+          ],
+          "closest": [
+            {
+              "name": "W1_FIXTURE_carousel-queue-left__Carnival promenade lantern plinth",
+              "index": 197,
+              "distanceMetres": 71.09340511900602,
+              "boundsMin": [
+                -58.31999969482422,
+                3.9992499351501465,
+                -146.31999969482422
+              ],
+              "boundsMax": [
+                -57.68000030517578,
+                6.279250144958496,
+                -145.68000030517578
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-left__Carnival promenade lantern cap",
+              "index": 194,
+              "distanceMetres": 71.10706588001527,
+              "boundsMin": [
+                -58.3100004196167,
+                6.219249725341797,
+                -146.3100004196167
+              ],
+              "boundsMax": [
+                -57.6899995803833,
+                6.339250087738037,
+                -145.6899995803833
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-left__Carnival promenade lantern cap.001",
+              "index": 195,
+              "distanceMetres": 71.1071761012961,
+              "boundsMin": [
+                -58.3100004196167,
+                6.889249801635742,
+                -146.3100004196167
+              ],
+              "boundsMax": [
+                -57.6899995803833,
+                7.009250164031982,
+                -145.6899995803833
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-8",
+          "sourceObject": "E2 E2_shop_LANTERNS wall lantern light_socket",
+          "position": [
+            -17.3700008392334,
+            6.599999904632568,
+            -132.44000244140625
+          ],
+          "closest": [
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern plinth",
+              "index": 206,
+              "distanceMetres": 34.33155939182428,
+              "boundsMin": [
+                -42.31999969482422,
+                4,
+                -157.31999969482422
+              ],
+              "boundsMax": [
+                -41.68000030517578,
+                6.28000020980835,
+                -156.68000030517578
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern cap",
+              "index": 203,
+              "distanceMetres": 34.34519325729572,
+              "boundsMin": [
+                -42.3100004196167,
+                6.21999979019165,
+                -157.3100004196167
+              ],
+              "boundsMax": [
+                -41.6899995803833,
+                6.340000152587891,
+                -156.6899995803833
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern cap.001",
+              "index": 204,
+              "distanceMetres": 34.34543346629655,
+              "boundsMin": [
+                -42.3100004196167,
+                6.889999866485596,
+                -157.3100004196167
+              ],
+              "boundsMax": [
+                -41.6899995803833,
+                7.010000228881836,
+                -156.6899995803833
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-9",
+          "sourceObject": "E2 E2_shop_CURIOS wall lantern light_socket",
+          "position": [
+            17.3700008392334,
+            6.599999904632568,
+            -57.91999816894531
+          ],
+          "closest": [
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern plinth",
+              "index": 206,
+              "distanceMetres": 115.06755866406334,
+              "boundsMin": [
+                -42.31999969482422,
+                4,
+                -157.31999969482422
+              ],
+              "boundsMax": [
+                -41.68000030517578,
+                6.28000020980835,
+                -156.68000030517578
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern cap",
+              "index": 203,
+              "distanceMetres": 115.08112107661991,
+              "boundsMin": [
+                -42.3100004196167,
+                6.21999979019165,
+                -157.3100004196167
+              ],
+              "boundsMax": [
+                -41.6899995803833,
+                6.340000152587891,
+                -156.6899995803833
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern cap.001",
+              "index": 204,
+              "distanceMetres": 115.08119276562292,
+              "boundsMin": [
+                -42.3100004196167,
+                6.889999866485596,
+                -157.3100004196167
+              ],
+              "boundsMax": [
+                -41.6899995803833,
+                7.010000228881836,
+                -156.6899995803833
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-10",
+          "sourceObject": "E2 E2_shop_BOOKS wall lantern light_socket",
+          "position": [
+            17.3700008392334,
+            6.599999904632568,
+            -112.80000305175781
+          ],
+          "closest": [
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern plinth",
+              "index": 206,
+              "distanceMetres": 73.56941751787478,
+              "boundsMin": [
+                -42.31999969482422,
+                4,
+                -157.31999969482422
+              ],
+              "boundsMax": [
+                -41.68000030517578,
+                6.28000020980835,
+                -156.68000030517578
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern cap",
+              "index": 203,
+              "distanceMetres": 73.58317093411335,
+              "boundsMin": [
+                -42.3100004196167,
+                6.21999979019165,
+                -157.3100004196167
+              ],
+              "boundsMax": [
+                -41.6899995803833,
+                6.340000152587891,
+                -156.6899995803833
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern cap.001",
+              "index": 204,
+              "distanceMetres": 73.58328305278147,
+              "boundsMin": [
+                -42.3100004196167,
+                6.889999866485596,
+                -157.3100004196167
+              ],
+              "boundsMax": [
+                -41.6899995803833,
+                7.010000228881836,
+                -156.6899995803833
+              ]
+            }
+          ]
+        },
+        {
+          "marker": "socket-common-11",
+          "sourceObject": "E2 E2_shop_TAILOR wall lantern light_socket",
+          "position": [
+            17.3700008392334,
+            6.599999904632568,
+            -152.32000732421875
+          ],
+          "closest": [
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern plinth",
+              "index": 206,
+              "distanceMetres": 59.21160843747962,
+              "boundsMin": [
+                -42.31999969482422,
+                4,
+                -157.31999969482422
+              ],
+              "boundsMax": [
+                -41.68000030517578,
+                6.28000020980835,
+                -156.68000030517578
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern cap",
+              "index": 203,
+              "distanceMetres": 59.22202362090581,
+              "boundsMin": [
+                -42.3100004196167,
+                6.21999979019165,
+                -157.3100004196167
+              ],
+              "boundsMax": [
+                -41.6899995803833,
+                6.340000152587891,
+                -156.6899995803833
+              ]
+            },
+            {
+              "name": "W1_FIXTURE_carousel-queue-right__Carnival promenade lantern cap.001",
+              "index": 204,
+              "distanceMetres": 59.22216292792705,
+              "boundsMin": [
+                -42.3100004196167,
+                6.889999866485596,
+                -157.3100004196167
+              ],
+              "boundsMax": [
+                -41.6899995803833,
+                7.010000228881836,
+                -156.6899995803833
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "actualLanternFixtureSurfaceProximity": [
+    {
+      "id": "h2-books-lanterns outside shop lantern -5.9",
+      "position": [
+        -17.349998474121094,
+        7.925000190734863,
+        -140.89999389648438
+      ],
+      "runtimeNightCandela": 25.6,
+      "nearestMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_real_glowing_diffuser_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_real_glowing_diffuser",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.7578947764684624,
+            0.4210526431366349
+          ],
+          "nearestVertexDistance": 0.052189665027783674,
+          "nearestVertex": [
+            -17.349998474121094,
+            7.939999580383301,
+            -140.85000610351562
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 2559.999997405598
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_parchment_lamp_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_parchment_lamp",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.6399999856948853,
+            0.29333333174387616
+          ],
+          "nearestVertexDistance": 0.18901013971863434,
+          "nearestVertex": [
+            -17.19999885559082,
+            8.039999961853027,
+            -140.89999389648438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 716.588250999932
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21569608893155245,
+          "nearestVertex": [
+            -17.499998092651367,
+            8.079999923706055,
+            -140.89999389648438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 550.2439752691124
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_slate_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_slate",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.43459603148325265,
+          "nearestVertex": [
+            -17.69999885559082,
+            7.711668014526367,
+            -140.75555419921875
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 135.53964271109382
+        }
+      ],
+      "nearestNonEmissiveMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21569608893155245,
+          "nearestVertex": [
+            -17.499998092651367,
+            8.079999923706055,
+            -140.89999389648438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 550.2439752691124
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_slate_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_slate",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.43459603148325265,
+          "nearestVertex": [
+            -17.69999885559082,
+            7.711668014526367,
+            -140.75555419921875
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 135.53964271109382
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_wood_dark_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood_dark",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.5028404888062566,
+          "nearestVertex": [
+            -17.781002044677734,
+            8.15999984741211,
+            -141.00889587402344
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 101.24549142095297
+        }
+      ]
+    },
+    {
+      "id": "h2-books-lanterns outside shop lantern 5.9",
+      "position": [
+        -17.350000381469727,
+        7.925000190734863,
+        -129.10000610351562
+      ],
+      "runtimeNightCandela": 25.6,
+      "nearestMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_real_glowing_diffuser_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_real_glowing_diffuser",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.7578947764684624,
+            0.4210526431366349
+          ],
+          "nearestVertexDistance": 0.052189665027783674,
+          "nearestVertex": [
+            -17.350000381469727,
+            7.939999580383301,
+            -129.14999389648438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 2559.999997405598
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_parchment_lamp_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_parchment_lamp",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.6399999856948853,
+            0.29333333174387616
+          ],
+          "nearestVertexDistance": 0.18901165340589532,
+          "nearestVertex": [
+            -17.19999885559082,
+            8.039999961853027,
+            -129.10000610351562
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 716.5767735431483
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21569608893155245,
+          "nearestVertex": [
+            -17.5,
+            8.079999923706055,
+            -129.10000610351562
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 550.2439752691124
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_slate_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_slate",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.4345944954082278,
+          "nearestVertex": [
+            -17.69999885559082,
+            7.711668014526367,
+            -129.24444580078125
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 135.5406008523465
+        }
+      ],
+      "nearestNonEmissiveMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21569608893155245,
+          "nearestVertex": [
+            -17.5,
+            8.079999923706055,
+            -129.10000610351562
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 550.2439752691124
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_slate_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_slate",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.4345944954082278,
+          "nearestVertex": [
+            -17.69999885559082,
+            7.711668014526367,
+            -129.24444580078125
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 135.5406008523465
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_wood_dark_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood_dark",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.49928783907142343,
+          "nearestVertex": [
+            -17.781002044677734,
+            8.15999984741211,
+            -129.00889587402344
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 102.6914537497143
+        }
+      ]
+    },
+    {
+      "id": "h2-books-lanterns public lantern 0 2.6",
+      "position": [
+        -20.899999618530273,
+        7.114999771118164,
+        -135
+      ],
+      "runtimeNightCandela": 33.6,
+      "nearestMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_real_glowing_diffuser_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_real_glowing_diffuser",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.7578947764684624,
+            0.4210526431366349
+          ],
+          "nearestVertexDistance": 0.19104983081744908,
+          "nearestVertex": [
+            -21.083524703979492,
+            7.134999752044678,
+            -135.04917907714844
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 920.5468721881216
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21057964288134326,
+          "nearestVertex": [
+            -20.946386337280273,
+            7.1448140144348145,
+            -135.20323181152344
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 757.7159431200932
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_parchment_lamp_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_parchment_lamp",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.6399999856948853,
+            0.29333333174387616
+          ],
+          "nearestVertexDistance": 0.22455080607566758,
+          "nearestVertex": [
+            -21.009998321533203,
+            7.159999847412109,
+            -135.19052124023438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 666.3615567100743
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_wood_dark_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood_dark",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 1.7654958026333234,
+          "nearestVertex": [
+            -19.196273803710938,
+            7.244999885559082,
+            -134.5557098388672
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 10.769581797051767
+        }
+      ],
+      "nearestNonEmissiveMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21057964288134326,
+          "nearestVertex": [
+            -20.946386337280273,
+            7.1448140144348145,
+            -135.20323181152344
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 757.7159431200932
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_wood_dark_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood_dark",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 1.7654958026333234,
+          "nearestVertex": [
+            -19.196273803710938,
+            7.244999885559082,
+            -134.5557098388672
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 10.769581797051767
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_wood_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 1.787817977589913,
+          "nearestVertex": [
+            -21.774999618530273,
+            7.619999885559082,
+            -136.47500610351562
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 10.501821497283876
+        }
+      ]
+    },
+    {
+      "id": "h2-books-lanterns public lantern 0 8.0",
+      "position": [
+        -26.299999237060547,
+        7.114999771118164,
+        -135
+      ],
+      "runtimeNightCandela": 33.6,
+      "nearestMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_real_glowing_diffuser_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_real_glowing_diffuser",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.7578947764684624,
+            0.4210526431366349
+          ],
+          "nearestVertexDistance": 0.19104983081744908,
+          "nearestVertex": [
+            -26.483524322509766,
+            7.134999752044678,
+            -135.04917907714844
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 920.5468721881216
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.2105800630424476,
+          "nearestVertex": [
+            -26.34638786315918,
+            7.1448140144348145,
+            -134.79676818847656
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 757.7129194476146
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_parchment_lamp_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_parchment_lamp",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.6399999856948853,
+            0.29333333174387616
+          ],
+          "nearestVertexDistance": 0.22455174041770776,
+          "nearestVertex": [
+            -26.40999984741211,
+            7.159999847412109,
+            -135.19052124023438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 666.3560113633733
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_ivory_-1_2",
+          "primitive": 0,
+          "material": "H2_BOOKS_ivory",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.5656484630563314,
+          "nearestVertex": [
+            -25.736000061035156,
+            7.158046722412109,
+            -134.996826171875
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 105.01268584867812
+        }
+      ],
+      "nearestNonEmissiveMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.2105800630424476,
+          "nearestVertex": [
+            -26.34638786315918,
+            7.1448140144348145,
+            -134.79676818847656
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 757.7129194476146
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_ivory_-1_2",
+          "primitive": 0,
+          "material": "H2_BOOKS_ivory",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.5656484630563314,
+          "nearestVertex": [
+            -25.736000061035156,
+            7.158046722412109,
+            -134.996826171875
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 105.01268584867812
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_wood_dark_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood_dark",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 1.4925302634874282,
+          "nearestVertex": [
+            -25.939998626708984,
+            7.014999866485596,
+            -136.44500732421875
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 15.075964128163022
+        }
+      ]
+    },
+    {
+      "id": "h2-books-lanterns public lantern 1 2.6",
+      "position": [
+        -20.899999618530273,
+        10.71500015258789,
+        -135
+      ],
+      "runtimeNightCandela": 33.6,
+      "nearestMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_real_glowing_diffuser_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_real_glowing_diffuser",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.7578947764684624,
+            0.4210526431366349
+          ],
+          "nearestVertexDistance": 0.19104978090051597,
+          "nearestVertex": [
+            -21.083524703979492,
+            10.734999656677246,
+            -135.04917907714844
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 920.5473532239463
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.2105795753704127,
+          "nearestVertex": [
+            -20.946386337280273,
+            10.744813919067383,
+            -135.20323181152344
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 757.7164289614761
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_parchment_lamp_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_parchment_lamp",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.6399999856948853,
+            0.29333333174387616
+          ],
+          "nearestVertexDistance": 0.22455080607566758,
+          "nearestVertex": [
+            -21.009998321533203,
+            10.760000228881836,
+            -135.19052124023438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 666.3615567100743
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_wood_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 2.9615114298344833,
+          "nearestVertex": [
+            -21.024999618530273,
+            8.862678527832031,
+            -137.30734252929688
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 3.8026322797509367
+        }
+      ],
+      "nearestNonEmissiveMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.2105795753704127,
+          "nearestVertex": [
+            -20.946386337280273,
+            10.744813919067383,
+            -135.20323181152344
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 757.7164289614761
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_wood_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 2.9615114298344833,
+          "nearestVertex": [
+            -21.024999618530273,
+            8.862678527832031,
+            -137.30734252929688
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 3.8026322797509367
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_lanterns_mineral_plaster_0_0",
+          "primitive": 0,
+          "material": "H2_lanterns_mineral_plaster",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 3.028974433306033,
+          "nearestVertex": [
+            -18.284727096557617,
+            10.97800064086914,
+            -133.49472045898438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 3.632578197365305
+        }
+      ]
+    },
+    {
+      "id": "h2-books-lanterns public lantern 1 8.0",
+      "position": [
+        -26.299999237060547,
+        10.71500015258789,
+        -135
+      ],
+      "runtimeNightCandela": 33.6,
+      "nearestMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_real_glowing_diffuser_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_real_glowing_diffuser",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.7578947764684624,
+            0.4210526431366349
+          ],
+          "nearestVertexDistance": 0.19104978090051597,
+          "nearestVertex": [
+            -26.483524322509766,
+            10.734999656677246,
+            -135.04917907714844
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 920.5473532239463
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21057999553165174,
+          "nearestVertex": [
+            -26.34638786315918,
+            10.744813919067383,
+            -134.79676818847656
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 757.7134052851198
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_parchment_lamp_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_parchment_lamp",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.6399999856948853,
+            0.29333333174387616
+          ],
+          "nearestVertexDistance": 0.22455174041770776,
+          "nearestVertex": [
+            -26.40999984741211,
+            10.760000228881836,
+            -135.19052124023438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 666.3560113633733
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STAIRS_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 3.0668232597651026,
+          "nearestVertex": [
+            -24.799999237060547,
+            8.918283462524414,
+            -133.01828002929688
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 3.541998519917119
+        }
+      ],
+      "nearestNonEmissiveMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21057999553165174,
+          "nearestVertex": [
+            -26.34638786315918,
+            10.744813919067383,
+            -134.79676818847656
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 757.7134052851198
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STAIRS_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 3.0668232597651026,
+          "nearestVertex": [
+            -24.799999237060547,
+            8.918283462524414,
+            -133.01828002929688
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 3.541998519917119
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_ivory_-1_2",
+          "primitive": 0,
+          "material": "H2_BOOKS_ivory",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 3.079740112812564,
+          "nearestVertex": [
+            -25.736000061035156,
+            7.687485218048096,
+            -135.02928161621094
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 3.511839335850222
+        }
+      ]
+    },
+    {
+      "id": "h2-books-lanterns operating wall lamp 1.5",
+      "position": [
+        -19.599998474121094,
+        7.045000076293945,
+        -140.8000030517578
+      ],
+      "runtimeNightCandela": 12.8,
+      "nearestMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_real_glowing_diffuser_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_real_glowing_diffuser",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.7578947764684624,
+            0.4210526431366349
+          ],
+          "nearestVertexDistance": 0.052196647380053855,
+          "nearestVertex": [
+            -19.61913299560547,
+            7.059999942779541,
+            -140.84619140625
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 1279.9999987021047
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_parchment_lamp_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_parchment_lamp",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.6399999856948853,
+            0.29333333174387616
+          ],
+          "nearestVertexDistance": 0.18901013971863434,
+          "nearestVertex": [
+            -19.44999885559082,
+            7.159999847412109,
+            -140.8000030517578
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 358.294125499966
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21569608893155245,
+          "nearestVertex": [
+            -19.749998092651367,
+            7.199999809265137,
+            -140.8000030517578
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 275.1219876345562
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_wood_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.4419126841642825,
+          "nearestVertex": [
+            -19.424999237060547,
+            6.852677345275879,
+            -141.15731811523438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 65.54427630711439
+        }
+      ],
+      "nearestNonEmissiveMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21569608893155245,
+          "nearestVertex": [
+            -19.749998092651367,
+            7.199999809265137,
+            -140.8000030517578
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 275.1219876345562
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_wood_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.4419126841642825,
+          "nearestVertex": [
+            -19.424999237060547,
+            6.852677345275879,
+            -141.15731811523438
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 65.54427630711439
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_wood_dark_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood_dark",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.6282132606596795,
+          "nearestVertex": [
+            -19.44499969482422,
+            6.859999656677246,
+            -141.3800048828125
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 32.43295583255866
+        }
+      ]
+    },
+    {
+      "id": "h2-books-lanterns operating wall lamp 11.2",
+      "position": [
+        -29.299999237060547,
+        7.045000076293945,
+        -140.8000030517578
+      ],
+      "runtimeNightCandela": 12.8,
+      "nearestMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_real_glowing_diffuser_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_real_glowing_diffuser",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.7578947764684624,
+            0.4210526431366349
+          ],
+          "nearestVertexDistance": 0.052196647380053855,
+          "nearestVertex": [
+            -29.319133758544922,
+            7.059999942779541,
+            -140.84619140625
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 1279.9999987021047
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_parchment_lamp_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_parchment_lamp",
+          "isEmissive": true,
+          "emissive": [
+            1,
+            0.6399999856948853,
+            0.29333333174387616
+          ],
+          "nearestVertexDistance": 0.18901013971863434,
+          "nearestVertex": [
+            -29.149999618530273,
+            7.159999847412109,
+            -140.8000030517578
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 358.294125499966
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21569608893155245,
+          "nearestVertex": [
+            -29.44999885559082,
+            7.199999809265137,
+            -140.8000030517578
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 275.1219876345562
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_wood_dark_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood_dark",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 1.364677208167073,
+          "nearestVertex": [
+            -28.462677001953125,
+            7.069999694824219,
+            -141.8773193359375
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 6.869803382009412
+        }
+      ],
+      "nearestNonEmissiveMaterialVertices": [
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_bronze_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_bronze",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 0.21569608893155245,
+          "nearestVertex": [
+            -29.44999885559082,
+            7.199999809265137,
+            -140.8000030517578
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 275.1219876345562
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_EXTERIOR_H2_BOOKS_wood_dark_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood_dark",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 1.364677208167073,
+          "nearestVertex": [
+            -28.462677001953125,
+            7.069999694824219,
+            -141.8773193359375
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 6.869803382009412
+        },
+        {
+          "node": "G_ROOM_main-street-lanterns_STATIC_H2_BOOKS_wood_0_0",
+          "primitive": 0,
+          "material": "H2_BOOKS_wood",
+          "isEmissive": false,
+          "emissive": [
+            0,
+            0,
+            0
+          ],
+          "nearestVertexDistance": 1.3692029608132648,
+          "nearestVertex": [
+            -27.999998092651367,
+            6.8349995613098145,
+            -141.17498779296875
+          ],
+          "nightUnprojectedIlluminanceUpperBound": 6.8244205360310275
+        }
+      ]
+    }
+  ],
+  "distanceExamples": [
+    {
+      "distanceMetres": 0.1,
+      "sourceNightCandela": 84,
+      "runtimeNightCandela": 33.6,
+      "range": 12,
+      "nightUnprojectedIlluminanceUpperBound": 3359.999967592593
+    },
+    {
+      "distanceMetres": 0.25,
+      "sourceNightCandela": 84,
+      "runtimeNightCandela": 33.6,
+      "range": 12,
+      "nightUnprojectedIlluminanceUpperBound": 537.5997974537229
+    },
+    {
+      "distanceMetres": 0.5,
+      "sourceNightCandela": 84,
+      "runtimeNightCandela": 33.6,
+      "range": 12,
+      "nightUnprojectedIlluminanceUpperBound": 134.3991898160358
+    },
+    {
+      "distanceMetres": 1,
+      "sourceNightCandela": 84,
+      "runtimeNightCandela": 33.6,
+      "range": 12,
+      "nightUnprojectedIlluminanceUpperBound": 33.59675933740212
+    },
+    {
+      "distanceMetres": 2,
+      "sourceNightCandela": 84,
+      "runtimeNightCandela": 33.6,
+      "range": 12,
+      "nightUnprojectedIlluminanceUpperBound": 8.387042038180157
+    },
+    {
+      "distanceMetres": 3,
+      "sourceNightCandela": 84,
+      "runtimeNightCandela": 33.6,
+      "range": 12,
+      "nightUnprojectedIlluminanceUpperBound": 3.7042236328125
+    }
+  ],
+  "limits": [
+    "Candidate construction and static bindings are exact at initialization; distant ride-bound moving markers were not posed because they do not enter the lantern-room first twelve candidates.",
+    "The causes of any specific white pixel require the parent actual browser/material comparison. This report isolates actual PointLight energy sources and does not claim a visual pass."
+  ],
+  "markerAuthoringContract": {
+    "source": "tools/world-v1-build-spacious-bookshop-h2.py:161-178",
+    "fixtureLight": {
+      "nightCandela": "power / 5",
+      "dayCandela": "power / 10",
+      "range": 11
+    },
+    "hangingPublicLantern": {
+      "nightCandela": "power / 5",
+      "dayCandela": "power / 7",
+      "range": 12
+    },
+    "runtimeScale": "calibratedAuthoredMarker multiplies these marker candela once; updateFixedLightPool assigns the result directly to PointLight.intensity with no lumen or 4*pi conversion."
+  }
+}

@@ -1,0 +1,210 @@
+TAP version 13
+# Subtest: actual K export keeps each independent native target bounded and every head vertex fixed
+ok 1 - actual K export keeps each independent native target bounded and every head vertex fixed
+  ---
+  duration_ms: 41.2694
+  type: 'test'
+  ...
+# Subtest: speed tail response uses seconds and agrees at 30, 60 and 120 fps
+ok 2 - speed tail response uses seconds and agrees at 30, 60 and 120 fps
+  ---
+  duration_ms: 0.5534
+  type: 'test'
+  ...
+# Subtest: a reversing turn retains lag while left and right targets remain mutually exclusive
+not ok 3 - a reversing turn retains lag while left and right targets remain mutually exclusive
+  ---
+  duration_ms: 3.7898
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-refined-ghosts-k.test.mjs:28:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+    
+      assert.ok(state.weights.TurnLeft>0)
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-refined-ghosts-k.test.mjs:29:268)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: deceleration curls the authored tail and settles without changing the actor scale
+ok 4 - deceleration curls the authored tail and settles without changing the actor scale
+  ---
+  duration_ms: 0.5875
+  type: 'test'
+  ...
+# Subtest: guide finite differences use metres per second and reduced motion freezes decorative weights
+ok 5 - guide finite differences use metres per second and reduced motion freezes decorative weights
+  ---
+  duration_ms: 0.6489
+  type: 'test'
+  ...
+# Subtest: relative morph vectors inherit linear transforms exactly once, without translation
+ok 6 - relative morph vectors inherit linear transforms exactly once, without translation
+  ---
+  duration_ms: 0.4452
+  type: 'test'
+  ...
+# Subtest: native instanced morph allocation reserves all 64 rows before hiding unused instances
+ok 7 - native instanced morph allocation reserves all 64 rows before hiding unused instances
+  ---
+  duration_ms: 0.8514
+  type: 'test'
+  ...
+# Subtest: both actual install paths retain low-alpha unlit volumes and leave the 100 NPC parade separate
+ok 8 - both actual install paths retain low-alpha unlit volumes and leave the 100 NPC parade separate
+  ---
+  duration_ms: 49.0727
+  type: 'test'
+  ...
+# Subtest: point-lit PBR impostors are rejected and source dark features receive no emissive lamp
+ok 9 - point-lit PBR impostors are rejected and source dark features receive no emissive lamp
+  ---
+  duration_ms: 3.1179
+  type: 'test'
+  ...
+# Subtest: ambient spirits really roam in 3D with bounded full vertical sweeps and individual phases
+ok 10 - ambient spirits really roam in 3D with bounded full vertical sweeps and individual phases
+  ---
+  duration_ms: 5.5671
+  type: 'test'
+  ...
+# Subtest: analytic velocity and acceleration match position differences, not a camera billboard
+ok 11 - analytic velocity and acceleration match position differences, not a camera billboard
+  ---
+  duration_ms: 0.2521
+  type: 'test'
+  ...
+# Subtest: periodic position, derivatives and wrapped orientation stay continuous at loop seams and future epochs
+ok 12 - periodic position, derivatives and wrapped orientation stay continuous at loop seams and future epochs
+  ---
+  duration_ms: 0.7153
+  type: 'test'
+  ...
+# Subtest: pose is frame-rate independent, seekable and deterministic without per-frame randomness
+ok 13 - pose is frame-rate independent, seekable and deterministic without per-frame randomness
+  ---
+  duration_ms: 0.9486
+  type: 'test'
+  ...
+# Subtest: reduced motion freezes the exact current phase without resetting the pose
+ok 14 - reduced motion freezes the exact current phase without resetting the pose
+  ---
+  duration_ms: 0.2471
+  type: 'test'
+  ...
+# Subtest: trailing torso and cloth lag the body with useful bounded deform inputs
+ok 15 - trailing torso and cloth lag the body with useful bounded deform inputs
+  ---
+  duration_ms: 0.4642
+  type: 'test'
+  ...
+# Subtest: parade float remains below 0.6m and banks with the actual route turn, independently of facing the camera
+ok 16 - parade float remains below 0.6m and banks with the actual route turn, independently of facing the camera
+  ---
+  duration_ms: 1.9098
+  type: 'test'
+  ...
+# Subtest: reusing output preserves vector identities and malformed clocks/options cannot poison the scene
+ok 17 - reusing output preserves vector identities and malformed clocks/options cannot poison the scene
+  ---
+  duration_ms: 0.2557
+  type: 'test'
+  ...
+# Subtest: pure vertical hover retains a stable seed heading instead of signed-zero atan flips
+ok 18 - pure vertical hover retains a stable seed heading instead of signed-zero atan flips
+  ---
+  duration_ms: 0.2917
+  type: 'test'
+  ...
+# Subtest: normal styles turn and bank continuously through a whole loop
+ok 19 - normal styles turn and bank continuously through a whole loop
+  ---
+  duration_ms: 14.1371
+  type: 'test'
+  ...
+# Subtest: white ambient ghosts dart across a broad 3D route and turn with their actual velocity
+ok 20 - white ambient ghosts dart across a broad 3D route and turn with their actual velocity
+  ---
+  duration_ms: 2.5543
+  type: 'test'
+  ...
+# Subtest: installs all eight real 3D template trees as per-material instances while preserving source resources and transforms
+ok 21 - installs all eight real 3D template trees as per-material instances while preserving source resources and transforms
+  ---
+  duration_ms: 9.9074
+  type: 'test'
+  ...
+# Subtest: installation rejects missing roots, material arrays and incomplete type sets instead of accepting an invisible template
+ok 22 - installation rejects missing roots, material arrays and incomplete type sets instead of accepting an invisible template
+  ---
+  duration_ms: 3.6402
+  type: 'test'
+  ...
+# Subtest: nighttime submits all ambient and procession instances, blend changes actual alpha, and daytime hides the complete group
+ok 23 - nighttime submits all ambient and procession instances, blend changes actual alpha, and daytime hides the complete group
+  ---
+  duration_ms: 24.315
+  type: 'test'
+  ...
+# Subtest: instance matrices follow absolute procession time and remain independent of camera facing
+ok 24 - instance matrices follow absolute procession time and remain independent of camera facing
+  ---
+  duration_ms: 14.0548
+  type: 'test'
+  ...
+# Subtest: reduced motion freezes decorative drift and cloth phase while absolute parade movement continues
+ok 25 - reduced motion freezes decorative drift and cloth phase while absolute parade movement continues
+  ---
+  duration_ms: 10.6196
+  type: 'test'
+  ...
+# Subtest: shader deformation consumes instance wind/alpha and retains the authored face rather than replacing geometry
+ok 26 - shader deformation consumes instance wind/alpha and retains the authored face rather than replacing geometry
+  ---
+  duration_ms: 2.9216
+  type: 'test'
+  ...
+# Subtest: future real NPC leader receives route position and mixer time, then hides after end, removal, replacement and daytime
+ok 27 - future real NPC leader receives route position and mixer time, then hides after end, removal, replacement and daytime
+  ---
+  duration_ms: 13.1487
+  type: 'test'
+  ...
+# Subtest: dispose releases owned clones and detaches the system while preserving reusable loaded model resources
+ok 28 - dispose releases owned clones and detaches the system while preserving reusable loaded model resources
+  ---
+  duration_ms: 2.1063
+  type: 'test'
+  ...
+# Subtest: actual Blender white ghost retains volume, native morphs, moving heading and separate parade silhouettes
+ok 29 - actual Blender white ghost retains volume, native morphs, moving heading and separate parade silhouettes
+  ---
+  duration_ms: 23.8159
+  type: 'test'
+  ...
+# Subtest: guide follows a supplied public corner and otherwise marks the target without claiming a route
+ok 30 - guide follows a supplied public corner and otherwise marks the target without claiming a route
+  ---
+  duration_ms: 9.9524
+  type: 'test'
+  ...
+1..30
+# tests 30
+# suites 0
+# pass 29
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 376.9159

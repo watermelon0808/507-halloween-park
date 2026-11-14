@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "baseFile": "src/world-v1/spirit-system.js",
+  "baseReadFile": "assets/production/world-v1/ghost-refinement-k/pearl-04/controller-baseline-j.js",
+  "baseSha256": "5fcd517ab27324092d9cc04d627a18da62f9652475aa9c115fe592f22eba59f0",
+  "candidate": "output/ghost-refinement-k/spirit-system.js",
+  "candidateSha256": "c4291de2556aab025a305a35ad6279bc75033b3efa61a52c94668332bb65f5cf",
+  "newModule": {
+    "intendedFile": "src/world-v1/ghost-tail-morph-k.js",
+    "candidate": "output/ghost-refinement-k/ghost-tail-morph-k.js",
+    "sha256": "207a95bddf7cf629e5fa7be4cd24b29752bfe50dedbb8081347f86d166601595"
+  },
+  "operations": [
+    {
+      "before": "import * as THREE from 'three';",
+      "after": "import * as THREE from 'three';\nimport {GHOST_TAIL_MORPHS,updateGhostTailMorph,transformAuthoredMorphs,prepareInstancedGhostMorph,makeRefinedGhostMaterial} from './ghost-tail-morph-k.js';"
+    },
+    {
+      "before": "const templates=[],anchors=[]",
+      "after": "const refinedMorphStates=new Map();\n const templates=[],anchors=[]"
+    },
+    {
+      "before": "const center=root.getWorldPosition(new THREE.Vector3()),parts=[],height=def.height||3;",
+      "after": "const center=root.getWorldPosition(new THREE.Vector3()),parts=[],height=def.height||3,refined=def.morphMode==='authored-white-tail-v2';"
+    },
+    {
+      "before": "const geometry=node.geometry.clone();matrix.multiplyMatrices(translation,node.matrixWorld);geometry.applyMatrix4(matrix);\n    const wind=",
+      "after": "const geometry=node.geometry.clone();matrix.multiplyMatrices(translation,node.matrixWorld);geometry.applyMatrix4(matrix);if(refined)transformAuthoredMorphs(geometry,matrix);\n    const wind="
+    },
+    {
+      "before": "const material=node.material.clone();material.transparent=true;material.depthWrite=false;material.side=THREE.DoubleSide;material.opacity=Math.min(.84,material.opacity??.65);material.flatShading=false;\n    material.onBeforeCompile=shader=>{\n     shader.uniforms.spiritHeight={value:height};\n     shader.uniforms.spiritTailAnchor={value:node.name===spriteName(def.bodyNode)?def.tailAnchorY??height*.43:0};\n     shader.vertexShader='attribute vec4 spiritWind; attribute float spiritAlpha; varying float vSpiritAlpha; varying float vSpiritHeight; uniform float spiritHeight; uniform float spiritTailAnchor;\\n'+shader.vertexShader;\n     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\n      float weight=spiritTailAnchor>0.0?pow(clamp(1.0-position.y/spiritTailAnchor,0.0,1.0),1.35):0.0;\n      transformed.x+=weight*(spiritWind.x+sin(position.y*2.7+spiritWind.z)*0.12*spiritWind.w);\n      transformed.z+=weight*(spiritWind.y+cos(position.y*2.1+spiritWind.z*0.83)*0.09*spiritWind.w);\n      vSpiritAlpha=spiritAlpha; vSpiritHeight=position.y/spiritHeight;`);\n     shader.fragmentShader='varying float vSpiritAlpha; varying float vSpiritHeight;\\n'+shader.fragmentShader;\n     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\\ndiffuseColor.a*=vSpiritAlpha*(0.2+0.8*smoothstep(0.0,0.3,vSpiritHeight));');\n    };\n    material.customProgramCacheKey=()=> 'authored-spirit-cloth-v1';",
+      "after": "const material=refined?makeRefinedGhostMaterial(node.material,{face:node.name===spriteName(def.faceNode)}):node.material.clone();\n    if(!refined){material.transparent=true;material.depthWrite=false;material.side=THREE.DoubleSide;material.opacity=Math.min(.84,material.opacity??.65);material.flatShading=false;\n    material.onBeforeCompile=shader=>{\n     shader.uniforms.spiritHeight={value:height};\n     shader.uniforms.spiritTailAnchor={value:node.name===spriteName(def.bodyNode)?def.tailAnchorY??height*.43:0};\n     shader.vertexShader='attribute vec4 spiritWind; attribute float spiritAlpha; varying float vSpiritAlpha; varying float vSpiritHeight; uniform float spiritHeight; uniform float spiritTailAnchor;\\n'+shader.vertexShader;\n     shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>\n      float weight=spiritTailAnchor>0.0?pow(clamp(1.0-position.y/spiritTailAnchor,0.0,1.0),1.35):0.0;\n      transformed.x+=weight*(spiritWind.x+sin(position.y*2.7+spiritWind.z)*0.12*spiritWind.w);\n      transformed.z+=weight*(spiritWind.y+cos(position.y*2.1+spiritWind.z*0.83)*0.09*spiritWind.w);\n      vSpiritAlpha=spiritAlpha; vSpiritHeight=position.y/spiritHeight;`);\n     shader.fragmentShader='varying float vSpiritAlpha; varying float vSpiritHeight;\\n'+shader.fragmentShader;\n     shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\\ndiffuseColor.a*=vSpiritAlpha*(0.2+0.8*smoothstep(0.0,0.3,vSpiritHeight));');\n    };\n    material.customProgramCacheKey=()=> 'authored-spirit-cloth-v1';}"
+    },
+    {
+      "before": "mesh.name='SPIRITS_'+def.id+'_'+node.name;mesh.count=0;",
+      "after": "mesh.name='SPIRITS_'+def.id+'_'+node.name;const morph=refined?prepareInstancedGhostMorph(mesh,node):{};mesh.count=0;"
+    },
+    {
+      "before": "parts.push({mesh,wind,alpha,baseOpacity:material.opacity});",
+      "after": "parts.push({mesh,wind,alpha,baseOpacity:material.opacity,...morph});"
+    },
+    {
+      "before": "templates.push({def,parts,index,count:0,height,frontTurn:",
+      "after": "templates.push({def,parts,index,count:0,height,refined,frontTurn:"
+    },
+    {
+      "before": "const center=root.getWorldPosition(new THREE.Vector3()),parts=[];translation.makeTranslation",
+      "after": "const center=root.getWorldPosition(new THREE.Vector3()),parts=[],refined=def.morphMode==='authored-white-tail-v2';translation.makeTranslation"
+    },
+    {
+      "before": "const material=node.material.clone();material.transparent=false;material.alphaHash=true;material.depthWrite=true;material.side=THREE.FrontSide;material.opacity=1;material.flatShading=false;\n   material.onBeforeCompile=shader=>{shader.vertexShader='attribute float spiritAlpha; varying float vSpiritAlpha;\\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\\nvSpiritAlpha=spiritAlpha;');shader.fragmentShader='varying float vSpiritAlpha;\\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\\ndiffuseColor.a*=vSpiritAlpha;');};material.customProgramCacheKey=()=> 'white-volume-spirit-native-morph-v1';",
+      "after": "const material=refined?makeRefinedGhostMaterial(node.material,{face:node.name===spriteName(def.faceNode)}):node.material.clone();\n   if(!refined){material.transparent=false;material.alphaHash=true;material.depthWrite=true;material.side=THREE.FrontSide;material.opacity=1;material.flatShading=false;\n   material.onBeforeCompile=shader=>{shader.vertexShader='attribute float spiritAlpha; varying float vSpiritAlpha;\\n'+shader.vertexShader;shader.vertexShader=shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\\nvSpiritAlpha=spiritAlpha;');shader.fragmentShader='varying float vSpiritAlpha;\\n'+shader.fragmentShader;shader.fragmentShader=shader.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\\ndiffuseColor.a*=vSpiritAlpha;');};material.customProgramCacheKey=()=> 'white-volume-spirit-native-morph-v1';}"
+    },
+    {
+      "before": "whiteTemplate={def,parts,count:0,height:",
+      "after": "whiteTemplate={def,parts,count:0,refined,height:"
+    },
+    {
+      "before": "function put(template,position,rotation,pose,scale,opacity){",
+      "after": "function put(template,position,rotation,pose,scale,opacity,actorKey){"
+    },
+    {
+      "before": "for(const part of template.parts){part.mesh.setMatrixAt(index,object.matrix);",
+      "after": "let refinedWeights=null;if(template.refined){const key=actorKey??(template.def.id+':'+index);let state=refinedMorphStates.get(key);if(!state){state={};refinedMorphStates.set(key,state);}refinedWeights=updateGhostTailMorph(state,pose,position,lastTime,{reducedMotion:reduced,yaw:rotation.yaw});}\n  for(const part of template.parts){part.mesh.setMatrixAt(index,object.matrix);"
+    },
+    {
+      "before": "if(part.morphObject?.morphTargetInfluences.length){const weights=part.morphObject.morphTargetInfluences;weights.fill(0);for(const [name,value]of [['TailLeft',pose.tailLeft??0],['TailRight',pose.tailRight??0],['BreathAndHands',pose.breath??.5]]){const at=part.morphNames[name];if(at!==undefined)weights[at]=THREE.MathUtils.clamp(value,0,1);}part.mesh.setMorphAt(index,part.morphObject);}",
+      "after": "if(part.morphObject?.morphTargetInfluences.length){const weights=part.morphObject.morphTargetInfluences;weights.fill(0);if(refinedWeights){for(const name of GHOST_TAIL_MORPHS){const at=part.morphNames[name];if(at!==undefined)weights[at]=THREE.MathUtils.clamp(refinedWeights[name],0,1);}}else for(const [name,value]of [['TailLeft',pose.tailLeft??0],['TailRight',pose.tailRight??0],['BreathAndHands',pose.breath??.5]]){const at=part.morphNames[name];if(at!==undefined)weights[at]=THREE.MathUtils.clamp(value,0,1);}part.mesh.setMorphAt(index,part.morphObject);}"
+    },
+    {
+      "before": "pose,useWhite?.72:.74+(anchor.index%5)*.055,opacity);ambientVisible++;",
+      "after": "pose,useWhite?.72:.74+(anchor.index%5)*.055,opacity,'ambient:'+anchor.index);ambientVisible++;"
+    },
+    {
+      "before": "guidePose,.72,nightBlend);guideVisible=true;",
+      "after": "guidePose,.72,nightBlend,'guide');guideVisible=true;"
+    },
+    {
+      "before": "guidePosition.y+=Math.sin(time*2)*.2;",
+      "after": "const decorationTime=reduced?reducedAt:time;guidePosition.y+=Math.sin(decorationTime*2)*.2;"
+    },
+    {
+      "before": "guidePose.tailPhase=time*3;guidePose.breath=.5+.5*Math.sin(time*2);",
+      "after": "guidePose.tailPhase=decorationTime*3;guidePose.breath=.5+.5*Math.sin(decorationTime*2);"
+    },
+    {
+      "before": "roll:.05*Math.sin(time)",
+      "after": "roll:.05*Math.sin(decorationTime)"
+    },
+    {
+      "before": "lastParadeId=parade.id;",
+      "after": "if(lastParadeId!==parade.id)for(const key of refinedMorphStates.keys())if(key.startsWith('parade:'))refinedMorphStates.delete(key);lastParadeId=parade.id;"
+    },
+    {
+      "before": "pose,.88+(index%4)*.055,opacity);paradeVisible++;",
+      "after": "pose,.88+(index%4)*.055,opacity,'parade:'+parade.id+':'+index);paradeVisible++;"
+    },
+    {
+      "before": "if(opacity<=.001)continue;put(templates[route.typeIndex]",
+      "after": "if(opacity<=.001)continue;if(templates[route.typeIndex].refined){const v=pose.refinedVelocity??={},a=pose.refinedAcceleration??={};for(const axis of ['x','y','z']){v[axis]=(pose.velocity[axis]||0)+(motionOptions.pathVelocity[axis]||0);a[axis]=(pose.acceleration[axis]||0)+(motionOptions.pathAcceleration[axis]||0);}}put(templates[route.typeIndex]"
+    },
+    {
+      "before": "function dispose(){for(const template",
+      "after": "function dispose(){refinedMorphStates.clear();for(const template"
+    },
+    {
+      "before": "ambientRealtimeLights:0})",
+      "after": "ambientRealtimeLights:0,refinedWhiteTemplates:templates.filter(t=>t.refined).length+(whiteTemplate?.refined?1:0),nativeMorphParts:[...templates,...(whiteTemplate?[whiteTemplate]:[])].reduce((sum,t)=>sum+t.parts.filter(p=>!!p.mesh.morphTexture).length,0)})"
+    }
+  ],
+  "sourceAssets": "assets/production/world-v1/ghost-refinement-k/pearl-04/layout.json",
+  "productSourceWritten": false,
+  "worldWritten": false,
+  "requiresRootKIntegrationPermission": true
+}

@@ -1,0 +1,64 @@
+diff --git a/src/world-v1/authored-lighting.js b/src/world-v1/authored-lighting.js
+index 1e44ce3..1ec8cc9 100644
+--- a/src/world-v1/authored-lighting.js
++++ b/src/world-v1/authored-lighting.js
+@@ -1,3 +1,5 @@
++import * as THREE from 'three';
++
+ // The artist's Cycles powers remain in the source. This optional, explicit
+ // runtime contract calibrates only the named fixture materials and markers.
+ export function calibratedAuthoredMarker(marker,profile){
+@@ -12,5 +14,27 @@ export function calibrateAuthoredDiffuser(material,profile){
+  if(!Number.isFinite(base)||base<0||!material?.emissive||(!material.isMeshStandardMaterial&&!material.isMeshPhysicalMaterial))return null;
+  const peak=Math.max(material.emissive.r,material.emissive.g,material.emissive.b);if(!(peak>0))return null;
+  if(Math.abs(peak-1)>1e-12)material.emissive.multiplyScalar(1/peak);material.emissiveIntensity=base;
++ applyFixtureLightResponse(material,profile);
+  return{baseEmission:base,ordinaryLamp:true};
+ }
++
++// Unapplied CPU candidate. A finite glowing shade must not reflect the point
++// approximation immediately beneath its own surface as a 2 cm point hotspot.
++export function applyFixtureLightResponse(material,profile){
++ const range=profile?.diffuserSelfLightRanges?.[material.name];
++ if(!range||!Number.isFinite(range.inner)||!Number.isFinite(range.outer)||range.inner<0||range.outer<=range.inner||(!material.isMeshStandardMaterial&&!material.isMeshPhysicalMaterial))return false;
++ const contract=range.inner+':'+range.outer;if(material.userData.fixtureSelfLightContract===contract)return true;
++ if(material.userData.fixtureSelfLightContract)throw new Error('Different explicit fixture response must use a separate shared material');
++ const original=material.onBeforeCompile,cacheKey=material.customProgramCacheKey.bind(material);
++ material.onBeforeCompile=function(shader,...args){
++  original.call(this,shader,...args);shader.uniforms.fixtureSelfLightRange={value:new THREE.Vector2(range.inner,range.outer)};
++  shader.fragmentShader='uniform vec2 fixtureSelfLightRange;\n'+shader.fragmentShader;
++  const call='getPointLightInfo( pointLight, geometryPosition, directLight );';
++  if(!THREE.ShaderChunk.lights_fragment_begin.includes(call))throw new Error('Three point-light contract changed');
++  const points=THREE.ShaderChunk.lights_fragment_begin.replace(call,call+'\n directLight.color*=smoothstep(fixtureSelfLightRange.x,fixtureSelfLightRange.y,length(pointLight.position-geometryPosition));');
++  shader.fragmentShader=shader.fragmentShader.replace('#include <lights_fragment_begin>',points);
++ };
++ material.userData.fixtureSelfLightContract=contract;
++ material.customProgramCacheKey=()=>cacheKey()+'|fixture-self-light:'+contract;
++ material.needsUpdate=true;return true;
++}
+diff --git a/src/world-v1/material-cache.js b/src/world-v1/material-cache.js
+index 86bea7b..01baf5a 100644
+--- a/src/world-v1/material-cache.js
++++ b/src/world-v1/material-cache.js
+@@ -9,6 +9,7 @@ export function shareWorldMaterial(cache,m,assetId,{maxAnisotropy=8,lightingCali
+   if(!(w>0&&h>0))throw new Error('材质贴图未解码：'+m.name);t.anisotropy=Math.min(maxAnisotropy,8);
+  }
+  const base=lightingCalibration?.diffusers?.[m.name],contract=Number.isFinite(base)&&base>=0?'|authored-diffuser:'+base:'';
+- const key=[namespace,m.name,m.type,m.color?.getHex(),m.emissive?.getHex(),m.roughness,m.metalness,m.opacity,m.transparent,m.depthWrite,m.transmission,m.thickness,m.ior,m.clearcoat,m.clearcoatRoughness,m.normalMapType,m.normalScale?.x,m.normalScale?.y,m.aoMapIntensity,m.emissiveIntensity,m.side,m.vertexColors,m.alphaTest,...['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].map(c=>m[c]?.uuid||'')].join('|')+contract;
++ const self=lightingCalibration?.diffuserSelfLightRanges?.[m.name],response=self&&Number.isFinite(self.inner)&&Number.isFinite(self.outer)&&self.inner>=0&&self.outer>self.inner?'|fixture-self-light:'+self.inner+':'+self.outer:'';
++ const key=[namespace,m.name,m.type,m.color?.getHex(),m.emissive?.getHex(),m.roughness,m.metalness,m.opacity,m.transparent,m.depthWrite,m.transmission,m.thickness,m.ior,m.clearcoat,m.clearcoatRoughness,m.normalMapType,m.normalScale?.x,m.normalScale?.y,m.aoMapIntensity,m.emissiveIntensity,m.side,m.vertexColors,m.alphaTest,...['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].map(c=>m[c]?.uuid||'')].join('|')+contract+response;
+  if(cache.has(key)){const shared=cache.get(key);if(m!==shared)m.dispose();return shared;}cache.set(key,m);return m;
+ }
+diff --git a/src/world-v1/indoor-games-g-view.js b/src/world-v1/indoor-games-g-view.js
+index 4d2e331..d3aeaa4 100644
+--- a/src/world-v1/indoor-games-g-view.js
++++ b/src/world-v1/indoor-games-g-view.js
+@@ -26,7 +26,7 @@ export async function loadIndoorGamesGView({stage,world,onNote,onError,deferInit
+    if(key!=='STATIC'&&key!=='STAIRS'){
+     // Each slot owns its pulse; meshes within that subtree still share.
+     const materials=clonedMaterials.get(n)??new Map();clonedMaterials.set(n,materials);
+-    n.traverse(o=>{if(!o.isMesh)return;restore.push([o,o.material]);o.material=[o.material].flat().map(m=>{if(!materials.has(m))materials.set(m,m.clone());return materials.get(m);});if(o.material.length===1)o.material=o.material[0];});
++    n.traverse(o=>{if(!o.isMesh)return;restore.push([o,o.material]);o.material=[o.material].flat().map(m=>{if(!materials.has(m)){const clone=m.clone();if(m.userData.fixtureSelfLightContract){clone.onBeforeCompile=m.onBeforeCompile;clone.customProgramCacheKey=m.customProgramCacheKey;}materials.set(m,clone);}return materials.get(m);});if(o.material.length===1)o.material=o.material[0];});
+    }
+   }nodes.set(r.id,map);
+  }}

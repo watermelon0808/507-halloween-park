@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-14T19:27:23.522Z",
+  "status": "candidate-ready-unapplied-native-comparison-pending",
+  "formalRelease": false,
+  "localOnly": true,
+  "productSourceAndWorldUntouched": true,
+  "worldSha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5",
+  "readOnlyEvidence": [
+    "output/K-lighting-current-J-runtime-readonly.txt",
+    "output/K-lighting-current-J-materials-readonly.txt",
+    "output/K-lamp-pool-independent-verification.json",
+    "output/K-lighting-candidate-audit.json",
+    "output/K-emitter-actual-envelope.json"
+  ],
+  "unitContract": {
+    "renderer": "Three r186 ACES at exposure 1.05; inverse-square PointLight intensity is candela",
+    "authoredH2": "Blender preview power/5 night and power/7 or power/10 day, then explicit .4 runtime profile once; not a lumen-to-candela conversion",
+    "sourceDistanceMetres": {
+      "paperTriangleCentroid": 0.04500007629394531,
+      "bulbTriangleCentroid": 0.01999950408935547
+    },
+    "measuredNightPointCandela": 33.6,
+    "shaderNearDistanceSquaredFloor": 0.01,
+    "nearIncidentUpperBound": 3360
+  },
+  "findings": [
+    "The measured emitter material intensities .462/.735/.378 already match J profiles. The physical shades still receive very large direct reflection from point approximations 2–4.5 cm away. Emission-only adjustment cannot reduce this term.",
+    "Six retired E2 shop lamps remain as complete metadata records in corrections and practicals although J removed their actual fixture objects. The old lantern source can dominate the doorway at 28 cd.",
+    "Fixed-light slots rank distance and landmarks, not cutoff range or occlusion. The measured room uses four H2 points; the other two selected remote points contribute zero within their finite range.",
+    "A held/animated material clone must retain its explicit shader contract; plain Material.clone does not copy onBeforeCompile."
+  ],
+  "recommendedCandidate": "profileB",
+  "candidateProfile": "output/K-lighting-profile-candidate.json",
+  "worldMetadataPatch": "output/K-lighting-migration-candidate.json",
+  "sourcePatch": "output/K-lighting-source-candidate.patch",
+  "changes": {
+    "exactRetiredMarkerRecordsRemoved": 12,
+    "changedLocalProfiles": 5,
+    "nightPointCandela": 10.08,
+    "physicalEmitterMaterials": [
+      "H2_BOOKS_parchment_lamp",
+      "H2_BOOKS_real_glowing_diffuser"
+    ],
+    "smoothNearFieldMetres": [
+      0.65,
+      0.95
+    ],
+    "radiusEvidence": "Actual static paper shade positions form a near-source cluster through 0.636415m; all 480 near-source bulb vertices lie within 0.234366m. The .65m inner radius covers these finite emitter surfaces, with .30m smooth return to normal point response.",
+    "sunHemisphereAndIndirectUnchanged": true,
+    "globalExposureUnchanged": true,
+    "textureResolutionAndPBRMapsUnchanged": true,
+    "fireworksSpellsAndGhostMaterialsUnchanged": true
+  },
+  "analyticalComparison": [
+    {
+      "material": "H2_BOOKS_backlit_ivory_letters",
+      "sampledTriangles": 3516,
+      "whiteDiffuseOnlySamplesBefore": 0,
+      "whiteDiffuseOnlySamplesAfter": 0,
+      "peakDirectLinearBefore": 1.0684833963090117,
+      "peakDirectLinearAfter": 0.3205450188927036,
+      "emissionOnlySrgbMaximum": 0.7170057406267327
+    },
+    {
+      "material": "H2_BOOKS_parchment_lamp",
+      "sampledTriangles": 3976,
+      "whiteDiffuseOnlySamplesBefore": 402,
+      "whiteDiffuseOnlySamplesAfter": 0,
+      "peakDirectLinearBefore": 699.5550346776249,
+      "peakDirectLinearAfter": 0.2621228243492836,
+      "emissionOnlySrgbMaximum": 0.7673072723088427
+    },
+    {
+      "material": "H2_BOOKS_real_glowing_diffuser",
+      "sampledTriangles": 736,
+      "whiteDiffuseOnlySamplesBefore": 116,
+      "whiteDiffuseOnlySamplesAfter": 0,
+      "peakDirectLinearBefore": 886.1112447702396,
+      "peakDirectLinearAfter": 0.25667822892892467,
+      "emissionOnlySrgbMaximum": 0.8538314599679511
+    }
+  ],
+  "cpuCandidateCheck": {
+    "schemaVersion": 1,
+    "checkedAt": "2026-11-14T19:26:09.916Z",
+    "passed": true,
+    "status": "CPU-candidate-only",
+    "productModified": false,
+    "rendererCreated": false,
+    "gpuUsed": false,
+    "actualCompressedGLB": "/assets/world-v1/shops-j-01/shop-lanterns-h2.glb",
+    "checks": {
+      "actualEmittingMaterials": 2,
+      "nonEmitterFixtureMaterialsUnchanged": 2,
+      "unrelatedFXAndStoneMaterialsUnchanged": 4,
+      "oldUnconfiguredCacheKeyExact": true,
+      "sameProfileStillShared": true,
+      "differentResponseUsesSeparateMaterial": true,
+      "realIndoorControllerCarryClonePreservesShader": true,
+      "smoothFiniteEmitterTransitionMetres": [
+        0.65,
+        0.95
+      ],
+      "normalAndEmissiveShaderMapsPreserved": true
+    },
+    "nativeComparisonPending": true
+  },
+  "limits": [
+    "The analytical model uses actual positions, normals, active point sources, installed distance attenuation and ACES/sRGB, but excludes specular, ambient, normal-map sampling, occlusion, bloom and depth visibility. These are not rendered pixel counts.",
+    "The near-field response is a local finite-emitter approximation. Existing sun, hemisphere, indirect terms and point response beyond .95m stay unchanged on those named surfaces.",
+    "No browser, GPU, renderer, live process or service was used. Native close-up and day/night comparisons are pending."
+  ]
+}

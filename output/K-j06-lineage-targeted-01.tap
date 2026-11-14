@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: J06 independently replays actual source hierarchy, raw GLB triangles and all 72 walk-body pane hits
+ok 1 - J06 independently replays actual source hierarchy, raw GLB triangles and all 72 walk-body pane hits
+  ---
+  duration_ms: 421.8903
+  type: 'test'
+  ...
+# Subtest: J06 rejects missing operations, missing panes, changed full before records and forged after bounds
+ok 2 - J06 rejects missing operations, missing panes, changed full before records and forged after bounds
+  ---
+  duration_ms: 1012.238
+  type: 'test'
+  ...
+# Subtest: J06 rejects unrelated collider, support, light and authored geometry changes
+ok 3 - J06 rejects unrelated collider, support, light and authored geometry changes
+  ---
+  duration_ms: 1910.8689
+  type: 'test'
+  ...
+# Subtest: J06 rejects recomputed source-parent changes and incomplete or duplicate actual GLB vertex mappings
+ok 4 - J06 rejects recomputed source-parent changes and incomplete or duplicate actual GLB vertex mappings
+  ---
+  duration_ms: 836.3954
+  type: 'test'
+  ...
+# Subtest: J06 rejects omitted or degenerate source faces even with complete vertex matches and replaced evidence hashes
+ok 5 - J06 rejects omitted or degenerate source faces even with complete vertex matches and replaced evidence hashes
+  ---
+  duration_ms: 511.4559
+  type: 'test'
+  ...
+# Subtest: J06 rejects deleted actual GLB glass faces even if the outer raw and evidence hashes are replaced
+ok 6 - J06 rejects deleted actual GLB glass faces even if the outer raw and evidence hashes are replaced
+  ---
+  duration_ms: 202.4145
+  type: 'test'
+  ...
+# Subtest: J06 rejects repeated body probes and a saved fly-mode ground false positive
+ok 7 - J06 rejects repeated body probes and a saved fly-mode ground false positive
+  ---
+  duration_ms: 723.5421
+  type: 'test'
+  ...
+# Subtest: J06 accepts only explicit K inheritance while replaying unchanged historical J source evidence
+ok 8 - J06 accepts only explicit K inheritance while replaying unchanged historical J source evidence
+  ---
+  duration_ms: 788.0388
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 13419.3668

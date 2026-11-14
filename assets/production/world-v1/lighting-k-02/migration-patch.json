@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "id": "K02-local-bronze-fixture-point-response",
+  "formalRelease": false,
+  "localOnly": true,
+  "sourceBuild": "20261115K",
+  "sourceLightingPatch": "assets/production/world-v1/lighting-k-01/migration-patch.json",
+  "sourceLightingPatchSha256": "2ea158d559d1b716a1cdbeb532dc43da2d6eef931e2b495293d97e382587bf0a",
+  "sourceWorldSha256ForProvenanceOnly": "db25b2b8de0b61bb070508f64f77332f680ff5bdcf26220d772e12345e6ed403",
+  "profiles": [
+    {
+      "assetId": "shop-books-h2",
+      "before": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.65,
+          "H2_BOOKS_real_glowing_diffuser": 0.75,
+          "H2_BOOKS_backlit_ivory_letters": 0.5,
+          "H2_BOOKS_low_luminance_step_nosing": 0.35
+        },
+        "reason": "K bookshop finite-emitter response and local candela calibration; retain all I diffuser emission baselines and original assets.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      },
+      "after": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.65,
+          "H2_BOOKS_real_glowing_diffuser": 0.75,
+          "H2_BOOKS_backlit_ivory_letters": 0.5,
+          "H2_BOOKS_low_luminance_step_nosing": 0.35
+        },
+        "reason": "K02: suppress the finite lamp housing near-point self-reflection on the explicitly named H2 bronze; all emission, fixture candela, maps and global exposure remain unchanged.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_bronze": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      }
+    },
+    {
+      "assetId": "shop-apothecary-h2",
+      "before": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "Local finite-diffuser near-field point response; preserve normal, AO and emitter maps, global exposure and environment lighting.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      },
+      "after": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "K02: suppress the finite lamp housing near-point self-reflection on the explicitly named H2 bronze; all emission, fixture candela, maps and global exposure remain unchanged.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_bronze": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      }
+    },
+    {
+      "assetId": "shop-clockwork-h2",
+      "before": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "Local finite-diffuser near-field point response; preserve normal, AO and emitter maps, global exposure and environment lighting.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      },
+      "after": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "K02: suppress the finite lamp housing near-point self-reflection on the explicitly named H2 bronze; all emission, fixture candela, maps and global exposure remain unchanged.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_bronze": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      }
+    },
+    {
+      "assetId": "shop-lanterns-h2",
+      "before": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "Local finite-diffuser near-field point response; preserve normal, AO and emitter maps, global exposure and environment lighting.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      },
+      "after": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "K02: suppress the finite lamp housing near-point self-reflection on the explicitly named H2 bronze; all emission, fixture candela, maps and global exposure remain unchanged.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_bronze": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      }
+    },
+    {
+      "assetId": "shop-curios-h2",
+      "before": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "Local finite-diffuser near-field point response; preserve normal, AO and emitter maps, global exposure and environment lighting.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      },
+      "after": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "K02: suppress the finite lamp housing near-point self-reflection on the explicitly named H2 bronze; all emission, fixture candela, maps and global exposure remain unchanged.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_bronze": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      }
+    },
+    {
+      "assetId": "shop-tailor-h2",
+      "before": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "Local finite-diffuser near-field point response; preserve normal, AO and emitter maps, global exposure and environment lighting.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      },
+      "after": {
+        "candelaScale": 0.12,
+        "dayCandelaScale": 0.12,
+        "diffusers": {
+          "H2_BOOKS_parchment_lamp": 0.22,
+          "H2_BOOKS_real_glowing_diffuser": 0.35,
+          "H2_BOOKS_backlit_ivory_letters": 0.18,
+          "H2_BOOKS_low_luminance_step_nosing": 0.15
+        },
+        "reason": "K02: suppress the finite lamp housing near-point self-reflection on the explicitly named H2 bronze; all emission, fixture candela, maps and global exposure remain unchanged.",
+        "diffuserSelfLightRanges": {
+          "H2_BOOKS_parchment_lamp": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_real_glowing_diffuser": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "H2_BOOKS_bronze": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        }
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "file": "output/K-fixture-pixel-material-readonly.txt",
+      "sha256": "3d4e69dbcf8d54528fbaae4dd998d4c6d1b341c8e2eaab9c51a3ef6e3db52975"
+    },
+    {
+      "file": "output/playwright/K-main-street-lanterns-interior.png",
+      "sha256": "13eb27a8ee2b36700f4d76f70ca0b596989a16cab8f431d5ce343b63d188d1f6"
+    },
+    {
+      "file": "output/K-street-fixture-native-ray.txt",
+      "sha256": "629aebb0c9a0fcc94f4d9709ebf7c0424b17642eeec7ea597fb52cac5e7d52b3"
+    },
+    {
+      "file": "output/playwright/K-street-fixture-before-K02.png",
+      "sha256": "9d775826f5ae0c4ed02c42d3824d8698347cc50ecb5587daffcbdd589cec2f85"
+    }
+  ],
+  "scope": {
+    "material": "H2_BOOKS_bronze",
+    "innerMetres": 0.65,
+    "outerMetres": 0.95,
+    "farPointResponseUnchanged": true,
+    "otherMetalMaterialsUnchanged": true,
+    "emissionBaselinesUnchanged": true,
+    "pointPowersUnchanged": true,
+    "geometryAndSourceAssetsUnchanged": true,
+    "globalExposureUnchanged": true,
+    "streetAssets": [
+      "street-common",
+      "street-sky",
+      "street-ocean",
+      "street-underground",
+      "street-forest",
+      "street-academy",
+      "street-ancient",
+      "street-anime"
+    ],
+    "streetNightEmission": 0.63,
+    "streetPointPowersUnchanged": true
+  },
+  "nativeComparisonPending": true,
+  "streetProfiles": [
+    {
+      "assetId": "street-common",
+      "beforeExists": false,
+      "before": null,
+      "after": {
+        "candelaScale": 1,
+        "dayCandelaScale": 1,
+        "diffusers": {
+          "STREET_F_common_glass_diffusers": 0.3
+        },
+        "diffuserSelfLightRanges": {
+          "STREET_F_common_glass_diffusers": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "STREET_F_brushed_and_cast_metals": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        },
+        "reason": "K02: retain regional glass colour and road illumination; reduce the named finite lamp emission and remove housing near-point self-reflection without changing the global night exposure."
+      }
+    },
+    {
+      "assetId": "street-sky",
+      "beforeExists": false,
+      "before": null,
+      "after": {
+        "candelaScale": 1,
+        "dayCandelaScale": 1,
+        "diffusers": {
+          "STREET_F_sky_glass_diffusers": 0.3
+        },
+        "diffuserSelfLightRanges": {
+          "STREET_F_sky_glass_diffusers": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "STREET_F_brushed_and_cast_metals": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        },
+        "reason": "K02: retain regional glass colour and road illumination; reduce the named finite lamp emission and remove housing near-point self-reflection without changing the global night exposure."
+      }
+    },
+    {
+      "assetId": "street-ocean",
+      "beforeExists": false,
+      "before": null,
+      "after": {
+        "candelaScale": 1,
+        "dayCandelaScale": 1,
+        "diffusers": {
+          "STREET_F_ocean_glass_diffusers": 0.3
+        },
+        "diffuserSelfLightRanges": {
+          "STREET_F_ocean_glass_diffusers": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "STREET_F_brushed_and_cast_metals": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        },
+        "reason": "K02: retain regional glass colour and road illumination; reduce the named finite lamp emission and remove housing near-point self-reflection without changing the global night exposure."
+      }
+    },
+    {
+      "assetId": "street-underground",
+      "beforeExists": false,
+      "before": null,
+      "after": {
+        "candelaScale": 1,
+        "dayCandelaScale": 1,
+        "diffusers": {
+          "STREET_F_underground_glass_diffusers": 0.3
+        },
+        "diffuserSelfLightRanges": {
+          "STREET_F_underground_glass_diffusers": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "STREET_F_brushed_and_cast_metals": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        },
+        "reason": "K02: retain regional glass colour and road illumination; reduce the named finite lamp emission and remove housing near-point self-reflection without changing the global night exposure."
+      }
+    },
+    {
+      "assetId": "street-forest",
+      "beforeExists": false,
+      "before": null,
+      "after": {
+        "candelaScale": 1,
+        "dayCandelaScale": 1,
+        "diffusers": {
+          "STREET_F_forest_glass_diffusers": 0.3
+        },
+        "diffuserSelfLightRanges": {
+          "STREET_F_forest_glass_diffusers": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "STREET_F_brushed_and_cast_metals": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        },
+        "reason": "K02: retain regional glass colour and road illumination; reduce the named finite lamp emission and remove housing near-point self-reflection without changing the global night exposure."
+      }
+    },
+    {
+      "assetId": "street-academy",
+      "beforeExists": false,
+      "before": null,
+      "after": {
+        "candelaScale": 1,
+        "dayCandelaScale": 1,
+        "diffusers": {
+          "STREET_F_academy_glass_diffusers": 0.3
+        },
+        "diffuserSelfLightRanges": {
+          "STREET_F_academy_glass_diffusers": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "STREET_F_brushed_and_cast_metals": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        },
+        "reason": "K02: retain regional glass colour and road illumination; reduce the named finite lamp emission and remove housing near-point self-reflection without changing the global night exposure."
+      }
+    },
+    {
+      "assetId": "street-ancient",
+      "beforeExists": false,
+      "before": null,
+      "after": {
+        "candelaScale": 1,
+        "dayCandelaScale": 1,
+        "diffusers": {
+          "STREET_F_ancient_glass_diffusers": 0.3
+        },
+        "diffuserSelfLightRanges": {
+          "STREET_F_ancient_glass_diffusers": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "STREET_F_brushed_and_cast_metals": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        },
+        "reason": "K02: retain regional glass colour and road illumination; reduce the named finite lamp emission and remove housing near-point self-reflection without changing the global night exposure."
+      }
+    },
+    {
+      "assetId": "street-anime",
+      "beforeExists": false,
+      "before": null,
+      "after": {
+        "candelaScale": 1,
+        "dayCandelaScale": 1,
+        "diffusers": {
+          "STREET_F_anime_glass_diffusers": 0.3
+        },
+        "diffuserSelfLightRanges": {
+          "STREET_F_anime_glass_diffusers": {
+            "inner": 0.65,
+            "outer": 0.95
+          },
+          "STREET_F_brushed_and_cast_metals": {
+            "inner": 0.65,
+            "outer": 0.95
+          }
+        },
+        "reason": "K02: retain regional glass colour and road illumination; reduce the named finite lamp emission and remove housing near-point self-reflection without changing the global night exposure."
+      }
+    }
+  ],
+  "streetSourceAssets": [
+    {
+      "id": "street-common",
+      "source": "assets/production/world-v1/streetscape-f/editable.blend",
+      "sourceSha256": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+      "runtime": "/assets/world-v1/street-common.glb",
+      "runtimeSha256": "76e5fa35cb51ec3cff23ca3e303f6c8a3772f8f5d5b542ef4878d75420b8bd54",
+      "delivery": {
+        "url": "/assets/world-v1/stream-h-02/street-common.glb",
+        "bytes": 2862616,
+        "sha256": "216453fe25ae7075bba616bb184b7754eaa856d2a38182c3f0965a9c948e4468"
+      }
+    },
+    {
+      "id": "street-sky",
+      "source": "assets/production/world-v1/streetscape-f/editable.blend",
+      "sourceSha256": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+      "runtime": "/assets/world-v1/street-sky.glb",
+      "runtimeSha256": "feca53c1901578079ed12c9fc66a3a3f15fcfbe8c7f84be95d05b70d90602f5f",
+      "delivery": {
+        "url": "/assets/world-v1/street-sky.glb",
+        "bytes": 5976224,
+        "sha256": "feca53c1901578079ed12c9fc66a3a3f15fcfbe8c7f84be95d05b70d90602f5f"
+      }
+    },
+    {
+      "id": "street-ocean",
+      "source": "assets/production/world-v1/streetscape-f/editable.blend",
+      "sourceSha256": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+      "runtime": "/assets/world-v1/street-ocean.glb",
+      "runtimeSha256": "7b8273ba1ed957686720da3cf47ef5629d341ab6426acd1cffd66ae1850a82e8",
+      "delivery": {
+        "url": "/assets/world-v1/street-ocean.glb",
+        "bytes": 6118300,
+        "sha256": "7b8273ba1ed957686720da3cf47ef5629d341ab6426acd1cffd66ae1850a82e8"
+      }
+    },
+    {
+      "id": "street-underground",
+      "source": "assets/production/world-v1/streetscape-f/editable.blend",
+      "sourceSha256": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+      "runtime": "/assets/world-v1/street-underground.glb",
+      "runtimeSha256": "3c83a02b0ba81575e8bbacb50f132709294faed3eb0de951d07d033fbe1d26d3",
+      "delivery": {
+        "url": "/assets/world-v1/street-underground.glb",
+        "bytes": 4429024,
+        "sha256": "3c83a02b0ba81575e8bbacb50f132709294faed3eb0de951d07d033fbe1d26d3"
+      }
+    },
+    {
+      "id": "street-forest",
+      "source": "assets/production/world-v1/streetscape-f/editable.blend",
+      "sourceSha256": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+      "runtime": "/assets/world-v1/street-forest.glb",
+      "runtimeSha256": "d2e83904ee78047cd3281000fa1d6e90c499cb61db827688c6c72ebb31d777c8",
+      "delivery": {
+        "url": "/assets/world-v1/street-forest.glb",
+        "bytes": 2389544,
+        "sha256": "d2e83904ee78047cd3281000fa1d6e90c499cb61db827688c6c72ebb31d777c8"
+      }
+    },
+    {
+      "id": "street-academy",
+      "source": "assets/production/world-v1/streetscape-f/editable.blend",
+      "sourceSha256": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+      "runtime": "/assets/world-v1/street-academy.glb",
+      "runtimeSha256": "91db88ba80ff4a2f07458fd437b49360e1370c3c73712d9c8ab93503e2e3b3b0",
+      "delivery": {
+        "url": "/assets/world-v1/street-academy.glb",
+        "bytes": 3443196,
+        "sha256": "91db88ba80ff4a2f07458fd437b49360e1370c3c73712d9c8ab93503e2e3b3b0"
+      }
+    },
+    {
+      "id": "street-ancient",
+      "source": "assets/production/world-v1/streetscape-f/editable.blend",
+      "sourceSha256": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+      "runtime": "/assets/world-v1/street-ancient.glb",
+      "runtimeSha256": "2aa089191045642d3c2a5152d0485f377d7260c78672836f4750795fc06ad15d",
+      "delivery": {
+        "url": "/assets/world-v1/street-ancient.glb",
+        "bytes": 2520604,
+        "sha256": "2aa089191045642d3c2a5152d0485f377d7260c78672836f4750795fc06ad15d"
+      }
+    },
+    {
+      "id": "street-anime",
+      "source": "assets/production/world-v1/streetscape-f/editable.blend",
+      "sourceSha256": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+      "runtime": "/assets/world-v1/street-anime.glb",
+      "runtimeSha256": "e15f8f87e23b70603a622df8d658e998e241ef98877361317b4000af9a9cf276",
+      "delivery": {
+        "url": "/assets/world-v1/street-anime.glb",
+        "bytes": 5698968,
+        "sha256": "e15f8f87e23b70603a622df8d658e998e241ef98877361317b4000af9a9cf276"
+      }
+    }
+  ]
+}

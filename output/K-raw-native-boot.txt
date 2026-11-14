@@ -1,0 +1,13 @@
+### Result
+{"elapsedMs":11292,"header":"TWILIGHT PARK / 1.0本地测试 · 20261115K","stats":{"ready":true,"playing":true,"loaded":["terrain-water","ambient-spirits-f","spirits","element-projectiles","landscape","terrain-base","practicals","corrections","life-common","ride-carousel","street-common","sky-district-lod-H-08","seasonal","parade-cast-second-05","terrain-structures","arrival-landmarks","common","shop-apothecary-h2","shop-clockwork-h2","shop-curios-h2","shop-lanterns-h2","shop-books-h2","shop-tailor-h2","parade-cast-first-06","parade-cast-academy-cast","interiors-g-common","parade-cast-ghibli-three-03","parade-cast-h-sally-04","lake-life-g"],"spirits":{"ready":true,"templates":8,"whiteAmbientReady":true,"ambientAnchors":50,"ambientVisible":20,"paradeVisible":0,"lastParadeId":null,"reducedMotion":false,"registeredLeaders":0,"drawBatches":18,"maxParticipants":48,"guideVisible":false,"guideMode":null,"guideTarget":null,"ambientRealtimeLights":0,"refinedWhiteTemplates":9,"nativeMorphParts":9},"nightBlend":0.9999978852204868,"fps":37,"calls":3906},"errors":[],"logs":[],"bad":[]}
+### Ran Playwright code
+```js
+await (async page=>{
+ const errors=[],logs=[],bad=[]; page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error'||m.type()==='warning')logs.push({type:m.type(),text:m.text()});});page.on('response',r=>{if(r.status()>=400)bad.push({status:r.status(),url:r.url()});});
+ const started=Date.now();await page.goto('http://127.0.0.1:8798/public/world-v1.html?room=CLASS507_K_LIGHT&review=1&v=20261115K',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>window.worldV1Review?.stats().ready,{timeout:180000});await page.locator('#enter').click();await page.waitForFunction(()=>worldV1Review.stats().playing,{timeout:30000});await page.locator('#settings-button').click();await page.locator('#host-controls button[data-host="night"]').click();await page.locator('#settings .close').click();await page.waitForFunction(()=>worldV1Review.stats().nightBlend>.999,{timeout:15000});await page.waitForTimeout(3000);await page.screenshot({path:'output/playwright/K-raw-native-entrance-night.png'});
+ return{elapsedMs:Date.now()-started,header:await page.locator('#hud small').textContent(),stats:await page.evaluate(()=>{const s=worldV1Review.stats();return{ready:s.ready,playing:s.playing,loaded:s.loaded,failed:s.failed,spirits:s.spirits,nightBlend:s.nightBlend,fps:s.fps,calls:s.calls};}),errors,logs,bad};
+})(page);
+```
+### Page
+- Page URL: http://127.0.0.1:8798/public/world-v1.html?room=CLASS507_K_LIGHT&review=1&v=20261115K
+- Page Title: 暮光乐园 · 连续世界

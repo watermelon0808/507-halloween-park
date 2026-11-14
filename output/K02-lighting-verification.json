@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-14T20:08:26.292Z",
+  "status": "CPU-verified-native-comparison-pending",
+  "formalRelease": false,
+  "localOnly": true,
+  "patch": "assets/production/world-v1/lighting-k-02/migration-patch.json",
+  "patchSha256": "cea756279860907e635ad93db5f2c17acb61beb52a94c29c4fafe88951db932e",
+  "beforeWorldSha256": "24f28baddcbe85d39885e2147fe28b54c593e8bb96c7096dfd5cc794d86acf63",
+  "sourceLightingPatch": "assets/production/world-v1/lighting-k-01/migration-patch.json",
+  "sourceLightingPatchSha256": "2ea158d559d1b716a1cdbeb532dc43da2d6eef931e2b495293d97e382587bf0a",
+  "exactBeforeProfiles": 6,
+  "exactBeforeStreetProfileAbsences": 8,
+  "afterFixtureMigration": {
+    "phase": "after",
+    "sourceBuild": "20261115J",
+    "sourceWorldSha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5",
+    "sourceCodeCommit": "05ff816a432fe50d3c09f1e5107f95fa773934eb",
+    "profiles": [
+      "shop-books-h2",
+      "shop-apothecary-h2",
+      "shop-clockwork-h2",
+      "shop-lanterns-h2",
+      "shop-curios-h2",
+      "shop-tailor-h2"
+    ],
+    "markerCounts": [
+      {
+        "owner": "corrections",
+        "before": 142,
+        "after": 136
+      },
+      {
+        "owner": "practicals",
+        "before": 142,
+        "after": 136
+      }
+    ],
+    "streetProfiles": 8,
+    "sourceAssetsVerified": 16,
+    "emissionBaselinesPreserved": true,
+    "globalExposure": 1.05
+  },
+  "materials": {
+    "contracts": [
+      {
+        "id": "shop-books-h2",
+        "name": "H2_BOOKS_parchment_lamp",
+        "base": 0.65,
+        "actualNightIntensity": 1.3650000000000002,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-books-h2",
+        "name": "H2_BOOKS_real_glowing_diffuser",
+        "base": 0.75,
+        "actualNightIntensity": 1.5750000000000002,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-books-h2",
+        "name": "H2_BOOKS_backlit_ivory_letters",
+        "base": 0.5,
+        "actualNightIntensity": 1.05,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-books-h2",
+        "name": "H2_BOOKS_low_luminance_step_nosing",
+        "base": 0.35,
+        "actualNightIntensity": 0.735,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-apothecary-h2",
+        "name": "H2_BOOKS_parchment_lamp",
+        "base": 0.22,
+        "actualNightIntensity": 0.462,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-apothecary-h2",
+        "name": "H2_BOOKS_real_glowing_diffuser",
+        "base": 0.35,
+        "actualNightIntensity": 0.735,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-apothecary-h2",
+        "name": "H2_BOOKS_backlit_ivory_letters",
+        "base": 0.18,
+        "actualNightIntensity": 0.378,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-apothecary-h2",
+        "name": "H2_BOOKS_low_luminance_step_nosing",
+        "base": 0.15,
+        "actualNightIntensity": 0.315,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-clockwork-h2",
+        "name": "H2_BOOKS_parchment_lamp",
+        "base": 0.22,
+        "actualNightIntensity": 0.462,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-clockwork-h2",
+        "name": "H2_BOOKS_real_glowing_diffuser",
+        "base": 0.35,
+        "actualNightIntensity": 0.735,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-clockwork-h2",
+        "name": "H2_BOOKS_backlit_ivory_letters",
+        "base": 0.18,
+        "actualNightIntensity": 0.378,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-clockwork-h2",
+        "name": "H2_BOOKS_low_luminance_step_nosing",
+        "base": 0.15,
+        "actualNightIntensity": 0.315,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-lanterns-h2",
+        "name": "H2_BOOKS_parchment_lamp",
+        "base": 0.22,
+        "actualNightIntensity": 0.462,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-lanterns-h2",
+        "name": "H2_BOOKS_real_glowing_diffuser",
+        "base": 0.35,
+        "actualNightIntensity": 0.735,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-lanterns-h2",
+        "name": "H2_BOOKS_backlit_ivory_letters",
+        "base": 0.18,
+        "actualNightIntensity": 0.378,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-lanterns-h2",
+        "name": "H2_BOOKS_low_luminance_step_nosing",
+        "base": 0.15,
+        "actualNightIntensity": 0.315,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-curios-h2",
+        "name": "H2_BOOKS_parchment_lamp",
+        "base": 0.22,
+        "actualNightIntensity": 0.462,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-curios-h2",
+        "name": "H2_BOOKS_real_glowing_diffuser",
+        "base": 0.35,
+        "actualNightIntensity": 0.735,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-curios-h2",
+        "name": "H2_BOOKS_backlit_ivory_letters",
+        "base": 0.18,
+        "actualNightIntensity": 0.378,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-curios-h2",
+        "name": "H2_BOOKS_low_luminance_step_nosing",
+        "base": 0.15,
+        "actualNightIntensity": 0.315,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-tailor-h2",
+        "name": "H2_BOOKS_parchment_lamp",
+        "base": 0.22,
+        "actualNightIntensity": 0.462,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-tailor-h2",
+        "name": "H2_BOOKS_real_glowing_diffuser",
+        "base": 0.35,
+        "actualNightIntensity": 0.735,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-tailor-h2",
+        "name": "H2_BOOKS_backlit_ivory_letters",
+        "base": 0.18,
+        "actualNightIntensity": 0.378,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      },
+      {
+        "id": "shop-tailor-h2",
+        "name": "H2_BOOKS_low_luminance_step_nosing",
+        "base": 0.15,
+        "actualNightIntensity": 0.315,
+        "selfRange": null,
+        "pointOnlyResponse": false,
+        "normalMapChunk": true,
+        "emissiveMapChunk": true
+      }
+    ],
+    "bronze": [
+      {
+        "id": "shop-books-h2",
+        "name": "H2_BOOKS_bronze",
+        "emissive": 0,
+        "emissiveIntensity": 1,
+        "metalness": 0.7300000190734863,
+        "roughness": 0.47999998927116394,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true
+      },
+      {
+        "id": "shop-apothecary-h2",
+        "name": "H2_BOOKS_bronze",
+        "emissive": 0,
+        "emissiveIntensity": 1,
+        "metalness": 0.7300000190734863,
+        "roughness": 0.47999998927116394,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true
+      },
+      {
+        "id": "shop-clockwork-h2",
+        "name": "H2_BOOKS_bronze",
+        "emissive": 0,
+        "emissiveIntensity": 1,
+        "metalness": 0.7300000190734863,
+        "roughness": 0.47999998927116394,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true
+      },
+      {
+        "id": "shop-lanterns-h2",
+        "name": "H2_BOOKS_bronze",
+        "emissive": 0,
+        "emissiveIntensity": 1,
+        "metalness": 0.7300000190734863,
+        "roughness": 0.47999998927116394,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true
+      },
+      {
+        "id": "shop-curios-h2",
+        "name": "H2_BOOKS_bronze",
+        "emissive": 0,
+        "emissiveIntensity": 1,
+        "metalness": 0.7300000190734863,
+        "roughness": 0.47999998927116394,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true
+      },
+      {
+        "id": "shop-tailor-h2",
+        "name": "H2_BOOKS_bronze",
+        "emissive": 0,
+        "emissiveIntensity": 1,
+        "metalness": 0.7300000190734863,
+        "roughness": 0.47999998927116394,
+        "selfRange": [
+          0.65,
+          0.95
+        ],
+        "pointOnlyResponse": true
+      }
+    ],
+    "carryClone": {
+      "separateSourceMaterial": true,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true
+    },
+    "carryBronze": {
+      "emissive": 0,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true
+    },
+    "unaffected": [
+      {
+        "name": "spell-fire",
+        "notConfigured": true,
+        "callbackUnchanged": true,
+        "emissionUnchanged": true
+      },
+      {
+        "name": "FIREWORK_hot_gold",
+        "notConfigured": true,
+        "callbackUnchanged": true,
+        "emissionUnchanged": true
+      },
+      {
+        "name": "white_ghost",
+        "notConfigured": true,
+        "callbackUnchanged": true,
+        "emissionUnchanged": true
+      },
+      {
+        "name": "E2_stone",
+        "notConfigured": true,
+        "callbackUnchanged": true,
+        "emissionUnchanged": true
+      }
+    ],
+    "sameNewShopPaperMaterial": true,
+    "bookPaperSeparate": true
+  },
+  "streetMaterials": [
+    {
+      "assetId": "street-common",
+      "name": "STREET_F_common_glass_diffusers",
+      "before": {
+        "emissive": [
+          1,
+          0.7400000095367432,
+          0.3799999952316284
+        ],
+        "metalness": 0,
+        "roughness": 0.3199999928474426
+      },
+      "emissive": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "expectedEmissiveRatio": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "nightEmission": 0.63,
+      "dayEmission": 0.045,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "assetId": "street-common",
+      "name": "STREET_F_brushed_and_cast_metals",
+      "before": {
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "metalness": 0.6800000071525574,
+        "roughness": 1
+      },
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "expectedEmissiveRatio": [
+        0,
+        0,
+        0
+      ],
+      "nightEmission": null,
+      "dayEmission": null,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0.6800000071525574,
+      "roughness": 1
+    },
+    {
+      "assetId": "street-sky",
+      "name": "STREET_F_sky_glass_diffusers",
+      "before": {
+        "emissive": [
+          1,
+          0.7400000095367432,
+          0.3799999952316284
+        ],
+        "metalness": 0,
+        "roughness": 0.3199999928474426
+      },
+      "emissive": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "expectedEmissiveRatio": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "nightEmission": 0.63,
+      "dayEmission": 0.045,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "assetId": "street-sky",
+      "name": "STREET_F_brushed_and_cast_metals",
+      "before": {
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "metalness": 0.6800000071525574,
+        "roughness": 1
+      },
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "expectedEmissiveRatio": [
+        0,
+        0,
+        0
+      ],
+      "nightEmission": null,
+      "dayEmission": null,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0.6800000071525574,
+      "roughness": 1
+    },
+    {
+      "assetId": "street-ocean",
+      "name": "STREET_F_ocean_glass_diffusers",
+      "before": {
+        "emissive": [
+          1,
+          0.7400000095367432,
+          0.3799999952316284
+        ],
+        "metalness": 0,
+        "roughness": 0.3199999928474426
+      },
+      "emissive": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "expectedEmissiveRatio": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "nightEmission": 0.63,
+      "dayEmission": 0.045,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "assetId": "street-ocean",
+      "name": "STREET_F_brushed_and_cast_metals",
+      "before": {
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "metalness": 0.6800000071525574,
+        "roughness": 1
+      },
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "expectedEmissiveRatio": [
+        0,
+        0,
+        0
+      ],
+      "nightEmission": null,
+      "dayEmission": null,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0.6800000071525574,
+      "roughness": 1
+    },
+    {
+      "assetId": "street-underground",
+      "name": "STREET_F_underground_glass_diffusers",
+      "before": {
+        "emissive": [
+          1,
+          0.7400000095367432,
+          0.3799999952316284
+        ],
+        "metalness": 0,
+        "roughness": 0.3199999928474426
+      },
+      "emissive": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "expectedEmissiveRatio": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "nightEmission": 0.63,
+      "dayEmission": 0.045,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "assetId": "street-underground",
+      "name": "STREET_F_brushed_and_cast_metals",
+      "before": {
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "metalness": 0.6800000071525574,
+        "roughness": 1
+      },
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "expectedEmissiveRatio": [
+        0,
+        0,
+        0
+      ],
+      "nightEmission": null,
+      "dayEmission": null,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0.6800000071525574,
+      "roughness": 1
+    },
+    {
+      "assetId": "street-forest",
+      "name": "STREET_F_forest_glass_diffusers",
+      "before": {
+        "emissive": [
+          1,
+          0.7400000095367432,
+          0.3799999952316284
+        ],
+        "metalness": 0,
+        "roughness": 0.3199999928474426
+      },
+      "emissive": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "expectedEmissiveRatio": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "nightEmission": 0.63,
+      "dayEmission": 0.045,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "assetId": "street-forest",
+      "name": "STREET_F_brushed_and_cast_metals",
+      "before": {
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "metalness": 0.6800000071525574,
+        "roughness": 1
+      },
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "expectedEmissiveRatio": [
+        0,
+        0,
+        0
+      ],
+      "nightEmission": null,
+      "dayEmission": null,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0.6800000071525574,
+      "roughness": 1
+    },
+    {
+      "assetId": "street-academy",
+      "name": "STREET_F_academy_glass_diffusers",
+      "before": {
+        "emissive": [
+          1,
+          0.7400000095367432,
+          0.3799999952316284
+        ],
+        "metalness": 0,
+        "roughness": 0.3199999928474426
+      },
+      "emissive": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "expectedEmissiveRatio": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "nightEmission": 0.63,
+      "dayEmission": 0.045,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "assetId": "street-academy",
+      "name": "STREET_F_brushed_and_cast_metals",
+      "before": {
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "metalness": 0.6800000071525574,
+        "roughness": 1
+      },
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "expectedEmissiveRatio": [
+        0,
+        0,
+        0
+      ],
+      "nightEmission": null,
+      "dayEmission": null,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0.6800000071525574,
+      "roughness": 1
+    },
+    {
+      "assetId": "street-ancient",
+      "name": "STREET_F_ancient_glass_diffusers",
+      "before": {
+        "emissive": [
+          1,
+          0.7400000095367432,
+          0.3799999952316284
+        ],
+        "metalness": 0,
+        "roughness": 0.3199999928474426
+      },
+      "emissive": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "expectedEmissiveRatio": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "nightEmission": 0.63,
+      "dayEmission": 0.045,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "assetId": "street-ancient",
+      "name": "STREET_F_brushed_and_cast_metals",
+      "before": {
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "metalness": 0.6800000071525574,
+        "roughness": 1
+      },
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "expectedEmissiveRatio": [
+        0,
+        0,
+        0
+      ],
+      "nightEmission": null,
+      "dayEmission": null,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0.6800000071525574,
+      "roughness": 1
+    },
+    {
+      "assetId": "street-anime",
+      "name": "STREET_F_anime_glass_diffusers",
+      "before": {
+        "emissive": [
+          1,
+          0.7400000095367432,
+          0.3799999952316284
+        ],
+        "metalness": 0,
+        "roughness": 0.3199999928474426
+      },
+      "emissive": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "expectedEmissiveRatio": [
+        1,
+        0.7400000095367432,
+        0.3799999952316284
+      ],
+      "nightEmission": 0.63,
+      "dayEmission": 0.045,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0,
+      "roughness": 0.3199999928474426
+    },
+    {
+      "assetId": "street-anime",
+      "name": "STREET_F_brushed_and_cast_metals",
+      "before": {
+        "emissive": [
+          0,
+          0,
+          0
+        ],
+        "metalness": 0.6800000071525574,
+        "roughness": 1
+      },
+      "emissive": [
+        0,
+        0,
+        0
+      ],
+      "expectedEmissiveRatio": [
+        0,
+        0,
+        0
+      ],
+      "nightEmission": null,
+      "dayEmission": null,
+      "selfRange": [
+        0.65,
+        0.95
+      ],
+      "pointOnlyResponse": true,
+      "metalness": 0.6800000071525574,
+      "roughness": 1
+    }
+  ],
+  "sourceFiles": {
+    "src/world-v1/authored-lighting.js": {
+      "sha256": "1c393e0e8f730d0b5a47854009f68b6ad342ea52b3895924963570b1b48dc667"
+    },
+    "tools/verify-world-v1-lighting-k.mjs": {
+      "sha256": "ac83e91243f0446534a854bc129b1e16d7eaa0c7d0b0faa3d9d8a35309650c07"
+    },
+    "tools/audit-world-v1-material-contracts-j.mjs": {
+      "sha256": "b2f8684a2e74149f5e6e2841e3519ac4d53f966da51da231c36dafb95a7d7971"
+    },
+    "tests/world-v1-lighting-k02.test.mjs": {
+      "sha256": "1a7647df32818f622434b12b1649dfb8395618f8ff11b48338d0cb1b712df809"
+    },
+    "tests/world-v1-lighting-k.test.mjs": {
+      "sha256": "687def30b9e0348420941bf88d1a96b0631489c989c47fc3e11549704c0aa70d"
+    }
+  },
+  "tests": {
+    "file": "output/K02-lighting-targeted-02.tap",
+    "passed": 23,
+    "failed": 0,
+    "durationMs": 5515.9705
+  },
+  "productWorldWritten": false,
+  "htmlWritten": false,
+  "gpuUsed": false,
+  "rendererCreated": false,
+  "nativeComparisonPending": true,
+  "limits": [
+    "Actual GLBs and the live controller code were exercised with CPU shader construction; the GPU compiler and visible brightness remain native acceptance work.",
+    "Only the declared H2 bronze and eight regional street fixture contracts change. Point response beyond 0.95m, road illumination power, unrelated metal, FX and global exposure are unchanged."
+  ],
+  "verification": "assets/production/world-v1/lighting-k-02/verification-report.json",
+  "verificationSha256": "70851dbebd4420e10adcb65649237e883acf1270319549acc5f06fb51925ac24"
+}

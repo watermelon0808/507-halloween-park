@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "status": "candidate-awaiting-native-comparison",
+  "formalRelease": false,
+  "localOnly": true,
+  "productSourceModified": false,
+  "targetAssetIds": ["shop-apothecary-h2", "shop-clockwork-h2", "shop-lanterns-h2", "shop-curios-h2", "shop-tailor-h2"],
+  "preserve": ["global exposure 1.05", "ambient and sun", "geometry", "texture resolution", "PBR texture/normal/AO maps", "night atmosphere", "fireworks", "spells", "ghost materials"],
+  "profileA": {
+    "candelaScale": 0.4,
+    "dayCandelaScale": 0.4,
+    "diffusers": {"H2_BOOKS_parchment_lamp": 0.22, "H2_BOOKS_real_glowing_diffuser": 0.35, "H2_BOOKS_backlit_ivory_letters": 0.18, "H2_BOOKS_low_luminance_step_nosing": 0.15},
+    "diffuserSelfLightRanges": {"H2_BOOKS_parchment_lamp": {"inner": 0.65, "outer": 0.95}, "H2_BOOKS_real_glowing_diffuser": {"inner": 0.65, "outer": 0.95}}
+  },
+  "profileB": {
+    "candelaScale": 0.12,
+    "dayCandelaScale": 0.12,
+    "diffusers": {"H2_BOOKS_parchment_lamp": 0.22, "H2_BOOKS_real_glowing_diffuser": 0.35, "H2_BOOKS_backlit_ivory_letters": 0.18, "H2_BOOKS_low_luminance_step_nosing": 0.15},
+    "diffuserSelfLightRanges": {"H2_BOOKS_parchment_lamp": {"inner": 0.65, "outer": 0.95}, "H2_BOOKS_real_glowing_diffuser": {"inner": 0.65, "outer": 0.95}}
+  },
+  "retiredMarkers": "Only the six exact J-removed E2 shop sourceObject and socket-common-6..11 pairs, after actual correction-GLB ownership audit.",
+  "reason": "A marker placed 0.02–0.045 m from the actual physical diffuser generates about 3360 incident units at 33.6 cd under Three's 0.01 inverse-square floor. Reducing emission alone cannot control that reflected term.",
+  "limits": "CPU candidate only. The near-field point response is an explicit local engine approximation for finite diffusers, not a change to physical source units. Inner radius covers the authored shade/lens envelope (pendant maximum approximately 0.593 m; table/wall shade approximately 0.586 m), with 0.30 m smooth transition. Sun, hemisphere, indirect and point lighting beyond 0.95 m are unchanged for those surfaces. Native close-up/day-night comparisons are still required."
+}

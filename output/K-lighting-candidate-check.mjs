@@ -1,0 +1,31 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import * as THREE from 'three';
+import {freshMaterialPack} from '../tools/audit-world-v1-material-contracts-j.mjs';
+import {cpuModel} from '../tools/audit-world-v1-indoor-dynamic-ownership-j.mjs';
+import {tuneNightMaterial} from '../src/world-v1/night-lighting.js';
+import {shareWorldMaterial as oldShare} from '../src/world-v1/material-cache.js';
+import {calibratedEmission} from '../src/world-v1/render-stability.js';
+import {applyFixtureLightResponse,calibrateAuthoredDiffuser} from './K-lighting-source-candidate/authored-lighting.js';
+import {loadIndoorGamesGView} from './K-lighting-source-candidate/indoor-games-g-view.js';
+
+const world=JSON.parse(fs.readFileSync('assets/world-v1/world.json')),candidate=JSON.parse(fs.readFileSync('output/K-lighting-profile-candidate.json'));
+const moduleSource=fs.readFileSync('output/K-lighting-source-candidate/material-cache.js','utf8').replace("'./photo-props.js'",JSON.stringify(pathToFileURL(new URL('../src/world-v1/photo-props.js',import.meta.url).pathname.slice(1)).href));
+const {shareWorldMaterial}=await import('data:text/javascript,'+encodeURIComponent(moduleSource));
+for(const id of candidate.targetAssetIds)world[id].lightingCalibration={...world[id].lightingCalibration,...candidate.profileB};
+const id='shop-lanterns-h2',asset=world.assets.find(a=>a.id===id),pack=await freshMaterialPack(asset.url.slice(1)),cache=new Map(),emissives=new Map(),ordinary=new Set(),materials=new Set();
+pack.scene.traverse(n=>{if(!n.isMesh)return;n.material=[n.material].flat().map(m=>shareWorldMaterial(cache,m,id,{lightingCalibration:world[id].lightingCalibration}));for(const m of n.material){if(materials.has(m))continue;materials.add(m);const tuned=tuneNightMaterial(m);if(tuned){emissives.set(m,tuned.baseEmission);if(tuned.ordinaryLamp)ordinary.add(m);}const calibrated=calibrateAuthoredDiffuser(m,world[id].lightingCalibration);if(calibrated){emissives.set(m,calibrated.baseEmission);ordinary.add(m);}}if(n.material.length===1)n.material=n.material[0];});
+for(const[m,base]of emissives)m.emissiveIntensity=calibratedEmission(base,1,ordinary.has(m));
+const actual=Object.fromEntries([...materials].filter(m=>Object.hasOwn(world[id].lightingCalibration.diffusers,m.name)).map(m=>[m.name,m]));
+const compile=m=>{const shader={uniforms:{},vertexShader:THREE.ShaderLib.physical.vertexShader,fragmentShader:THREE.ShaderLib.physical.fragmentShader};m.onBeforeCompile(shader);return shader;};
+for(const name of ['H2_BOOKS_parchment_lamp','H2_BOOKS_real_glowing_diffuser']){const m=actual[name],shader=compile(m);assert.deepEqual(shader.uniforms.fixtureSelfLightRange.value.toArray(),[.65,.95]);assert.ok(shader.fragmentShader.includes('directLight.color*=smoothstep'));assert.ok(shader.fragmentShader.includes('#include <normal_fragment_maps>'));assert.ok(shader.fragmentShader.includes('#include <emissivemap_fragment>'));assert.equal(THREE.MathUtils.smoothstep(.65,.65,.95),0);assert.equal(THREE.MathUtils.smoothstep(.95,.65,.95),1);assert.ok(Math.abs(THREE.MathUtils.smoothstep(.8,.65,.95)-.5)<1e-12);}
+for(const name of ['H2_BOOKS_backlit_ivory_letters','H2_BOOKS_low_luminance_step_nosing'])assert.equal(actual[name].userData.fixtureSelfLightContract,undefined);
+for(const name of ['spell-fire','FIREWORK_hot_gold','white_ghost','E2_stone']){const m=new THREE.MeshStandardMaterial({emissive:0xff9900,emissiveIntensity:8});m.name=name;const callback=m.onBeforeCompile;assert.equal(applyFixtureLightResponse(m,world[id].lightingCalibration),false);assert.equal(m.onBeforeCompile,callback);assert.equal(m.emissiveIntensity,8);}
+const plain=new THREE.MeshStandardMaterial();plain.name='ordinary-stone';const oldCache=new Map(),newCache=new Map();oldShare(oldCache,plain.clone(),'common');shareWorldMaterial(newCache,plain.clone(),'common');assert.deepEqual([...oldCache.keys()],[...newCache.keys()]);
+const a=new THREE.MeshStandardMaterial({emissive:0xffaa55});a.name='H2_BOOKS_parchment_lamp';const shareCache=new Map(),first=shareWorldMaterial(shareCache,a.clone(),id,{lightingCalibration:world[id].lightingCalibration}),same=shareWorldMaterial(shareCache,a.clone(),id,{lightingCalibration:world[id].lightingCalibration}),different=shareWorldMaterial(shareCache,a.clone(),id,{lightingCalibration:{...world[id].lightingCalibration,diffuserSelfLightRanges:{[a.name]:{inner:.3,outer:.6}}}});assert.equal(first,same);assert.notEqual(first,different);
+const room=world[id].room,regionalId=world.indoorGamesG.assetIds.common,regional=world.assets.find(a=>a.id===regionalId),packs=new Map([[id,pack],[regionalId,await cpuModel(regional.url.slice(1))]]),scene=new THREE.Scene();let failure;
+const view=await loadIndoorGamesGView({stage:{scene,packs,load:async id=>packs.get(id)},world:{...world,indoorGamesG:{...world.indoorGamesG,rooms:[room]}},deferInitial:true,onError:e=>{failure=e;}});assert.equal(await view.ensureRegion('common'),true,String(failure));
+const carry=pack.scene.getObjectByName('G_ROOM_'+room.id+'_CARRY_TEMPLATE');let carryMaterial;carry.traverse(n=>{if(n.isMesh&&n.material.name==='H2_BOOKS_parchment_lamp')carryMaterial=n.material;});assert.ok(carryMaterial);assert.notEqual(carryMaterial,actual.H2_BOOKS_parchment_lamp);assert.ok(compile(carryMaterial).fragmentShader.includes('directLight.color*=smoothstep'));assert.deepEqual(compile(carryMaterial).uniforms.fixtureSelfLightRange.value.toArray(),[.65,.95]);view.dispose();
+const report={schemaVersion:1,checkedAt:new Date().toISOString(),passed:true,status:'CPU-candidate-only',productModified:false,rendererCreated:false,gpuUsed:false,actualCompressedGLB:asset.url,checks:{actualEmittingMaterials:2,nonEmitterFixtureMaterialsUnchanged:2,unrelatedFXAndStoneMaterialsUnchanged:4,oldUnconfiguredCacheKeyExact:true,sameProfileStillShared:true,differentResponseUsesSeparateMaterial:true,realIndoorControllerCarryClonePreservesShader:true,smoothFiniteEmitterTransitionMetres:[.65,.95],normalAndEmissiveShaderMapsPreserved:true},nativeComparisonPending:true};
+fs.writeFileSync('output/K-lighting-candidate-check.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));

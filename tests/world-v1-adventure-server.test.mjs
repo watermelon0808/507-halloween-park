@@ -15,6 +15,13 @@ async function fixture(t,name){
  return{app,api,client,tick,time:()=>time,room:()=>app.rooms.get(name),environment:{colliders:api.worldColliders,walkSurfaces:api.walkSurfaces}};
 }
 function aim(p,target){const x=target.x-p.position.x,y=target.y-(p.position.y+1.3),z=target.z-p.position.z;return{aimYaw:Math.atan2(-x,-z),aimPitch:Math.atan2(y,Math.hypot(x,z))};}
+async function entryTravel(f,c,state){
+ const sockets=[...f.app.wss.clients];assert.equal(sockets.length,1,'travel observation fixture owns one real socket');let received;
+ const socket=sockets[0],observe=b=>{const m=JSON.parse(b);if(m.type==='travel'&&m.destination==='entry')received={failures:state.failures,travelEpoch:c.read().travelEpoch??0,action:c.read().action?.kind??null,time:f.time()};};
+ socket.prependListener('message',observe);
+ try{c.send({type:'travel',destination:'entry'});await c.flush();}finally{socket.off('message',observe);}
+ assert.ok(received,'the real server received the map request');const transit={...c.read().action};assert.equal(transit.kind,'zone-transit');return{transit,received};
+}
 
 test('academy uses real travelling hits, latest moving aim, private per-student reactions and no daylight or six-player gate',async t=>{
  const f=await fixture(t,'academy-hits'),a=await f.client('A'),b=await f.client('B'),host=f.api.npcs.find(n=>n.id==='academy-host');
@@ -73,14 +80,34 @@ test('real map transit exits lava eruptions, deep water and a live anime warning
   c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);
   const state=f.room().regionChallenges.get(c.id);assert.equal(state.layout.available,true,state.layout.reason);assert.equal(state.stage,0);
   if(regionId==='ocean'){c.read().position={x:269,y:-38,z:-90};c.read().mode='dive';c.read().grounded=false;}
-  else{c.read().position={...state.checkpoint};for(let i=0;i<50;i++){if(regionId==='anime'?state.attack:c.read().quest.active.challenge.targets[0].hazard.phase==='erupting')break;f.tick(.05);}if(regionId==='anime')assert.ok(state.attack,'production timing starts the warning');else{assert.equal(c.read().quest.active.challenge.targets[0].hazard.phase,'erupting');c.read().position={...state.layout.targets[0].position};}}
-  const beforeEpoch=c.read().travelEpoch??0;c.send({type:'travel',destination:'entry'});await c.flush();const transit={...c.read().action};assert.equal(transit.kind,'zone-transit');f.tick(.05);
+  else{c.read().position={...state.checkpoint};for(let i=0;i<50;i++){if(regionId==='anime'?state.attack:c.read().quest.active.challenge.targets[0].hazard.phase==='erupting')break;f.tick(.05);}if(regionId==='anime')assert.ok(state.attack,'production timing starts the warning');else assert.equal(c.read().quest.active.challenge.targets[0].hazard.phase,'erupting');}
+  // Keep the player safe while the real request is queued. Hazard placement
+  // tests an accepted transit, not a legitimate hit before its WS arrival.
+  const{transit,received}=await entryTravel(f,c,state);assert.equal(received.failures,0,regionId+' has no damage before request acceptance');const beforeEpoch=received.travelEpoch;
+  if(regionId==='underground')c.read().position={...state.layout.targets[0].position};
+  f.tick(.05);
   assert.equal(c.read().quest.active,null);assert.equal(state.attack,null);assert.equal(state.previous,null);assert.deepEqual(state.consumedCasts,[]);assert.equal(state.failures,0);
   for(let i=0;i<120;i++)f.tick(.05);
   assert.ok(worldDistance(c.read().position,transit.target)<.1,regionId+' reaches entry');assert.equal(c.read().travelEpoch,beforeEpoch+1,'only the requested transit occurred');assert.equal(f.room().regionChallenges.has(c.id),false);assert.equal(c.read().quest.completed.length,0);assert.equal(c.read().souvenirs?.length??0,0);
   c.read().position={...host.position};c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);const replay=f.room().regionChallenges.get(c.id);assert.notEqual(replay,state);assert.equal(replay.stage,0);assert.equal(replay.failures,0);assert.equal(replay.attack,null);
  }
- t.diagnostic('Authority placement reaches actual hazard/water coordinates only. Stage, attacks and hazard clocks are not injected; real production warning timing and a loopback WebSocket travel request exercise exit and restart.');
+ t.diagnostic('Authority placement reaches actual hazard/water coordinates only; lava placement follows real WS transit acceptance. Stage, attacks and hazard clocks are not injected. Production warning timing, exit and restart retain zero-failure assertions.');
+});
+
+test('a real automatic lava hit before map request remains one failure after accepted transit and replay resets to zero',async t=>{
+ const f=await fixture(t,'lava-before-map-request'),c=await f.client('Late exit visitor'),host=f.api.npcs.find(n=>n.id==='underground-host');
+ c.read().position={...host.position};c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);
+ const state=f.room().regionChallenges.get(c.id);assert.equal(state.layout.available,true,state.layout.reason);assert.equal(state.failures,0);c.read().position={...state.checkpoint};
+ for(let i=0;i<50&&c.read().quest.active.challenge.targets[0].hazard.phase!=='erupting';i++)f.tick(.05);
+ assert.equal(c.read().quest.active.challenge.targets[0].hazard.phase,'erupting');const beforeHitEpoch=c.read().travelEpoch??0;c.read().position={...state.layout.targets[0].position};
+ // Do not advance the fake clock or call tick: the production 50ms interval
+ // must detect a real hit while no travel request or action exists.
+ await pause(75);assert.equal(state.failures,1,'unprotected real lava damage must still occur');assert.equal(c.read().travelEpoch,beforeHitEpoch+1,'the real hit returned the player to its checkpoint');assert.equal(c.read().action,null);assert.ok(worldDistance(c.read().position,state.checkpoint)<.1);
+ const{transit,received}=await entryTravel(f,c,state);assert.equal(received.failures,1,'damage already exists when the server receives travel');assert.equal(received.action,null);f.tick(.05);assert.equal(state.failures,1);assert.equal(c.read().quest.active,null);assert.equal(state.attack,null);assert.equal(state.previous,null);assert.deepEqual(state.consumedCasts,[]);
+ for(let i=0;i<120;i++)f.tick(.05);
+ assert.equal(state.failures,1,'accepted transit adds no stale lava hit');assert.equal(c.read().travelEpoch,received.travelEpoch+1,'only the requested transit follows the real checkpoint return');assert.ok(worldDistance(c.read().position,transit.target)<.1);assert.equal(f.room().regionChallenges.has(c.id),false);assert.equal(c.read().quest.completed.length,0);assert.equal(c.read().souvenirs?.length??0,0);
+ c.read().position={...host.position};c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);const replay=f.room().regionChallenges.get(c.id);assert.notEqual(replay,state);assert.equal(replay.stage,0);assert.equal(replay.failures,0);assert.equal(replay.attack,null);
+ t.diagnostic(JSON.stringify({regionId:'underground',automaticHitBeforeRequest:{failures:1,checkpointEpoch:received.travelEpoch},travelReceived:received,afterArrival:{failures:state.failures,travelEpoch:c.read().travelEpoch},replay:{stage:replay.stage,failures:replay.failures}}));
 });
 
 test('academy retry protocol rejects remote, busy and repeated requests without interrupting actions or changing course progress',async t=>{

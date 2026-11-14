@@ -1,0 +1,1087 @@
+{
+  "schemaVersion": 1,
+  "id": "ghost-refinement-k-pearl-04",
+  "baseWorldForProvenanceOnly": {
+    "file": "assets/world-v1/world.json",
+    "sha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5",
+    "checkpoint": "05ff816a432fe50d3c09f1e5107f95fa773934eb"
+  },
+  "basePolicy": "Compare each exact before record; unrelated K lighting and interior candidates may be composed independently.",
+  "assetReplacements": [
+    {
+      "id": "spirits",
+      "before": {
+        "id": "spirits",
+        "url": "/assets/world-v1/spirits.glb",
+        "kind": "ghost-templates",
+        "bytes": 945788,
+        "sha256": "ecac02fc28cce1f275b5450d7761bce4311659ce1de5e095bb77b2bd5442a8b0"
+      },
+      "after": {
+        "id": "spirits",
+        "url": "/assets/production/world-v1/ghost-refinement-k/pearl-04/spirits-refined-k.glb",
+        "kind": "ghost-templates",
+        "bytes": 5572540,
+        "sha256": "5caa8049847a46c6580eeebb4fb906f86ecd9e50775fc1f951760c9c72f73417"
+      }
+    },
+    {
+      "id": "ambient-spirits-f",
+      "before": {
+        "id": "ambient-spirits-f",
+        "url": "/assets/world-v1/ambient-spirits-f.glb",
+        "kind": "ambient-character-template",
+        "bytes": 843220,
+        "sha256": "544643706b7400695a669d4e2e4a5c7e360c2f909444070aba34ed13942db666"
+      },
+      "after": {
+        "id": "ambient-spirits-f",
+        "url": "/assets/production/world-v1/ghost-refinement-k/pearl-04/white-guide-refined-k.glb",
+        "kind": "ambient-character-template",
+        "bytes": 752180,
+        "sha256": "a7e0870b720276677be55333d8ca3c3d326d769dee7dd0dc522574e50d03fbf5"
+      }
+    }
+  ],
+  "replacements": [
+    {
+      "path": [
+        "spirits"
+      ],
+      "before": {
+        "schemaVersion": 1,
+        "id": "spirits-v1",
+        "status": "Original authored templates; gameplay flight/parade and user review remain separate",
+        "source": "assets/production/world-v1/spirits-v1/editable.blend",
+        "sourceSha256": "1399ef111f4b1a22a060f167e964fe97b6c73e071d8d935800f50ab60578dc0d",
+        "stagedRuntime": "assets/production/world-v1/spirits-v1/staging/spirits.glb",
+        "runtimeSha256": "ecac02fc28cce1f275b5450d7761bce4311659ce1de5e095bb77b2bd5442a8b0",
+        "coordinates": "glTF local X,Y-up,Z; each root translation0, forward -Z, tail/foot minimumY0; source editor row positions are not exported",
+        "templates": [
+          {
+            "id": "veil",
+            "name": "薄纱窥影",
+            "root": "SPIRIT_veil_ROOT",
+            "meshes": [
+              "SPIRIT_veil_BODY",
+              "SPIRIT_veil_DETAIL",
+              "SPIRIT_veil_EYES"
+            ],
+            "bodyNode": "SPIRIT_veil_BODY",
+            "height": 3.05,
+            "color": "#8b9da9",
+            "tailAnchorY": 1.3114999999999999,
+            "triangles": 1696,
+            "effectiveBodyAlpha": 0.65,
+            "materialAlphaUsesBakedGradient": true,
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "silhouette": "Tall swept veil, narrow body and five ragged translucent streamers",
+            "faceConstruction": "Actual open hood panels, physical open orbital rims and recessed three-dimensional eyes; no black face decals",
+            "tailAnchors": [
+              "SPIRIT_veil_TAIL_0",
+              "SPIRIT_veil_TAIL_1",
+              "SPIRIT_veil_TAIL_2"
+            ]
+          },
+          {
+            "id": "lantern-warden",
+            "name": "提灯守望者",
+            "root": "SPIRIT_lantern-warden_ROOT",
+            "meshes": [
+              "SPIRIT_lantern-warden_BODY",
+              "SPIRIT_lantern-warden_DETAIL",
+              "SPIRIT_lantern-warden_EYES"
+            ],
+            "bodyNode": "SPIRIT_lantern-warden_BODY",
+            "height": 2.65,
+            "color": "#3d3c55",
+            "tailAnchorY": 1.1395,
+            "triangles": 1448,
+            "effectiveBodyAlpha": 0.67,
+            "materialAlphaUsesBakedGradient": true,
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "silhouette": "Broad asymmetric travelling coat, pointed cowl and a truly hand-suspended cage lantern",
+            "faceConstruction": "Actual open hood panels, physical open orbital rims and recessed three-dimensional eyes; no black face decals",
+            "tailAnchors": [
+              "SPIRIT_lantern-warden_TAIL_0",
+              "SPIRIT_lantern-warden_TAIL_1",
+              "SPIRIT_lantern-warden_TAIL_2"
+            ]
+          },
+          {
+            "id": "paper-mask",
+            "name": "折纸面魂",
+            "root": "SPIRIT_paper-mask_ROOT",
+            "meshes": [
+              "SPIRIT_paper-mask_BODY",
+              "SPIRIT_paper-mask_DETAIL",
+              "SPIRIT_paper-mask_EYES"
+            ],
+            "bodyNode": "SPIRIT_paper-mask_BODY",
+            "height": 2.85,
+            "color": "#a49c88",
+            "tailAnchorY": 1.2255,
+            "triangles": 1348,
+            "effectiveBodyAlpha": 0.62,
+            "materialAlphaUsesBakedGradient": true,
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "silhouette": "Angular folded robe, elongated perforated paper mask and four tied streamers",
+            "faceConstruction": "Actual open hood panels, physical open orbital rims and recessed three-dimensional eyes; no black face decals",
+            "tailAnchors": [
+              "SPIRIT_paper-mask_TAIL_0",
+              "SPIRIT_paper-mask_TAIL_1",
+              "SPIRIT_paper-mask_TAIL_2"
+            ]
+          },
+          {
+            "id": "antler",
+            "name": "鹿冠幽魂",
+            "root": "SPIRIT_antler_ROOT",
+            "meshes": [
+              "SPIRIT_antler_BODY",
+              "SPIRIT_antler_DETAIL",
+              "SPIRIT_antler_EYES"
+            ],
+            "bodyNode": "SPIRIT_antler_BODY",
+            "height": 3.3,
+            "color": "#566a59",
+            "tailAnchorY": 1.4189999999999998,
+            "triangles": 1388,
+            "effectiveBodyAlpha": 0.65,
+            "materialAlphaUsesBakedGradient": true,
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "silhouette": "Lean forest spectre, branching antlers, long snout mask and split root-like tail",
+            "faceConstruction": "Actual open hood panels, physical open orbital rims and recessed three-dimensional eyes; no black face decals",
+            "tailAnchors": [
+              "SPIRIT_antler_TAIL_0",
+              "SPIRIT_antler_TAIL_1",
+              "SPIRIT_antler_TAIL_2"
+            ]
+          },
+          {
+            "id": "tide",
+            "name": "潮汐残影",
+            "root": "SPIRIT_tide_ROOT",
+            "meshes": [
+              "SPIRIT_tide_BODY",
+              "SPIRIT_tide_DETAIL",
+              "SPIRIT_tide_EYES"
+            ],
+            "bodyNode": "SPIRIT_tide_BODY",
+            "height": 2.6,
+            "color": "#407b7d",
+            "tailAnchorY": 1.118,
+            "triangles": 1520,
+            "effectiveBodyAlpha": 0.59,
+            "materialAlphaUsesBakedGradient": true,
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "silhouette": "Fan-shaped shoulder fins, coral crest and three long kelp ribbons",
+            "faceConstruction": "Actual open hood panels, physical open orbital rims and recessed three-dimensional eyes; no black face decals",
+            "tailAnchors": [
+              "SPIRIT_tide_TAIL_0",
+              "SPIRIT_tide_TAIL_1",
+              "SPIRIT_tide_TAIL_2"
+            ]
+          },
+          {
+            "id": "ash",
+            "name": "灰烬孤客",
+            "root": "SPIRIT_ash_ROOT",
+            "meshes": [
+              "SPIRIT_ash_BODY",
+              "SPIRIT_ash_DETAIL",
+              "SPIRIT_ash_EYES"
+            ],
+            "bodyNode": "SPIRIT_ash_BODY",
+            "height": 2.45,
+            "color": "#403c3b",
+            "tailAnchorY": 1.0535,
+            "triangles": 1452,
+            "effectiveBodyAlpha": 0.63,
+            "materialAlphaUsesBakedGradient": true,
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "silhouette": "Leaning burnt mantle, broken asymmetric mask, open chest and ember ribs",
+            "faceConstruction": "Actual open hood panels, physical open orbital rims and recessed three-dimensional eyes; no black face decals",
+            "tailAnchors": [
+              "SPIRIT_ash_TAIL_0",
+              "SPIRIT_ash_TAIL_1",
+              "SPIRIT_ash_TAIL_2"
+            ]
+          },
+          {
+            "id": "bell",
+            "name": "摇铃行者",
+            "root": "SPIRIT_bell_ROOT",
+            "meshes": [
+              "SPIRIT_bell_BODY",
+              "SPIRIT_bell_DETAIL",
+              "SPIRIT_bell_EYES"
+            ],
+            "bodyNode": "SPIRIT_bell_BODY",
+            "height": 2.9,
+            "color": "#555768",
+            "tailAnchorY": 1.2469999999999999,
+            "triangles": 1748,
+            "effectiveBodyAlpha": 0.66,
+            "materialAlphaUsesBakedGradient": true,
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "silhouette": "Flared lower mantle, hollow bell hood and a held handbell with a real handle",
+            "faceConstruction": "Actual open hood panels, physical open orbital rims and recessed three-dimensional eyes; no black face decals",
+            "tailAnchors": [
+              "SPIRIT_bell_TAIL_0",
+              "SPIRIT_bell_TAIL_1",
+              "SPIRIT_bell_TAIL_2"
+            ]
+          },
+          {
+            "id": "wisp",
+            "name": "旋雾游魂",
+            "root": "SPIRIT_wisp_ROOT",
+            "meshes": [
+              "SPIRIT_wisp_BODY",
+              "SPIRIT_wisp_DETAIL",
+              "SPIRIT_wisp_EYES"
+            ],
+            "bodyNode": "SPIRIT_wisp_BODY",
+            "height": 1.95,
+            "color": "#527594",
+            "tailAnchorY": 0.8385,
+            "triangles": 1358,
+            "effectiveBodyAlpha": 0.57,
+            "materialAlphaUsesBakedGradient": true,
+            "forward": [
+              0,
+              0,
+              -1
+            ],
+            "up": [
+              0,
+              1,
+              0
+            ],
+            "silhouette": "Small S-shaped smoke body, swept crest and spiral trailing fins rather than a sheet",
+            "faceConstruction": "Actual open hood panels, physical open orbital rims and recessed three-dimensional eyes; no black face decals",
+            "tailAnchors": [
+              "SPIRIT_wisp_TAIL_0",
+              "SPIRIT_wisp_TAIL_1",
+              "SPIRIT_wisp_TAIL_2"
+            ]
+          }
+        ],
+        "runtimeMaterialPolicy": {
+          "bodyTransparent": true,
+          "bodyDepthWrite": false,
+          "castShadow": false,
+          "noExtraPointLights": true,
+          "vertexCloth": "Only lower BODY positions below tailAnchorY bend; accessory/eyes remain attached to the rigid upper silhouette"
+        },
+        "reservedLeaderSlot": {
+          "status": "Future user-authored leader NPC; current park guide is not replaced by this asset pack"
+        },
+        "sourceCredits": [
+          "Original Blender-authored geometry and original local painted opacity/normal textures; no copied film or anime character models"
+        ],
+        "userApproved": false,
+        "runtimeIntegrated": true,
+        "runtime": "assets/world-v1/spirits.glb",
+        "leaderNpcId": null,
+        "integration": {
+          "rendering": "24 instanced authored material parts; original body opacity maps retained",
+          "animation": "absolute server time; local lower-cloth bend only; no camera billboards",
+          "futureLeader": "registerParadeLeader(npcId,{group,mixer?,update?}); server catalogue id required",
+          "userArtApproved": false
+        }
+      },
+      "after": {
+        "schemaVersion": 1,
+        "id": "ghost-refinement-k-pearl-04",
+        "status": "Independent K Blender-authored closed white volumes; native runtime and user art review pending",
+        "source": "assets/production/world-v1/ghost-refinement-k/pearl-04/editable.blend",
+        "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+        "runtime": "assets/production/world-v1/ghost-refinement-k/pearl-04/spirits-refined-k.glb",
+        "runtimeSha256": "5caa8049847a46c6580eeebb4fb906f86ecd9e50775fc1f951760c9c72f73417",
+        "layoutSource": "assets/production/world-v1/ghost-refinement-k/pearl-04/layout.json",
+        "coordinates": "glTF local X,Y-up,Z; each root translation0, forward -Z, tail/foot minimumY0; source editor row positions are not exported",
+        "forwardAxis": "-Z",
+        "templates": [
+          {
+            "id": "veil",
+            "root": "SPIRIT_veil_ROOT",
+            "bodyNode": "SPIRIT_veil_BODY",
+            "faceNode": "SPIRIT_veil_EYES",
+            "meshes": [
+              "SPIRIT_veil_BODY",
+              "SPIRIT_veil_EYES"
+            ],
+            "height": 2.65,
+            "tailAnchorY": 1.4133333333333336,
+            "fixedHeadStartY": 1.662745098039216,
+            "morphNames": [
+              "RushTail",
+              "TurnLeft",
+              "TurnRight",
+              "BrakeBounce",
+              "BreathAndHands"
+            ],
+            "forwardAxis": "-Z",
+            "morphMode": "authored-white-tail-v2",
+            "silhouette": {
+              "id": "veil",
+              "height": 2.65,
+              "width": 0.93,
+              "depth": 0.94,
+              "curl": 1,
+              "arms": 0.22,
+              "crown": 0,
+              "expression": "quiet small smile"
+            },
+            "materialPolicy": {
+              "bodyAlpha": 0.46,
+              "bodyEmission": 0,
+              "faceEmission": 0,
+              "nativeUnlit": true,
+              "noPointLights": true
+            },
+            "name": "薄纱窥影"
+          },
+          {
+            "id": "lantern-warden",
+            "root": "SPIRIT_lantern-warden_ROOT",
+            "bodyNode": "SPIRIT_lantern-warden_BODY",
+            "faceNode": "SPIRIT_lantern-warden_EYES",
+            "meshes": [
+              "SPIRIT_lantern-warden_BODY",
+              "SPIRIT_lantern-warden_EYES"
+            ],
+            "height": 2.44,
+            "tailAnchorY": 1.3013333333333335,
+            "fixedHeadStartY": 1.530980392156863,
+            "morphNames": [
+              "RushTail",
+              "TurnLeft",
+              "TurnRight",
+              "BrakeBounce",
+              "BreathAndHands"
+            ],
+            "forwardAxis": "-Z",
+            "morphMode": "authored-white-tail-v2",
+            "silhouette": {
+              "id": "lantern-warden",
+              "height": 2.44,
+              "width": 1.06,
+              "depth": 1.03,
+              "curl": -0.8,
+              "arms": 0.26,
+              "crown": 0,
+              "expression": "gentle round gaze"
+            },
+            "materialPolicy": {
+              "bodyAlpha": 0.46,
+              "bodyEmission": 0,
+              "faceEmission": 0,
+              "nativeUnlit": true,
+              "noPointLights": true
+            },
+            "name": "提灯守望者"
+          },
+          {
+            "id": "paper-mask",
+            "root": "SPIRIT_paper-mask_ROOT",
+            "bodyNode": "SPIRIT_paper-mask_BODY",
+            "faceNode": "SPIRIT_paper-mask_EYES",
+            "meshes": [
+              "SPIRIT_paper-mask_BODY",
+              "SPIRIT_paper-mask_EYES"
+            ],
+            "height": 2.5,
+            "tailAnchorY": 1.3333333333333335,
+            "fixedHeadStartY": 1.5686274509803924,
+            "morphNames": [
+              "RushTail",
+              "TurnLeft",
+              "TurnRight",
+              "BrakeBounce",
+              "BreathAndHands"
+            ],
+            "forwardAxis": "-Z",
+            "morphMode": "authored-white-tail-v2",
+            "silhouette": {
+              "id": "paper-mask",
+              "height": 2.5,
+              "width": 0.96,
+              "depth": 0.92,
+              "curl": -0.5,
+              "arms": 0.2,
+              "crown": 0,
+              "expression": "narrow soft eyes"
+            },
+            "materialPolicy": {
+              "bodyAlpha": 0.46,
+              "bodyEmission": 0,
+              "faceEmission": 0,
+              "nativeUnlit": true,
+              "noPointLights": true
+            },
+            "name": "折纸面魂"
+          },
+          {
+            "id": "antler",
+            "root": "SPIRIT_antler_ROOT",
+            "bodyNode": "SPIRIT_antler_BODY",
+            "faceNode": "SPIRIT_antler_EYES",
+            "meshes": [
+              "SPIRIT_antler_BODY",
+              "SPIRIT_antler_EYES"
+            ],
+            "height": 2.78,
+            "tailAnchorY": 1.4826666666666666,
+            "fixedHeadStartY": 1.744313725490196,
+            "morphNames": [
+              "RushTail",
+              "TurnLeft",
+              "TurnRight",
+              "BrakeBounce",
+              "BreathAndHands"
+            ],
+            "forwardAxis": "-Z",
+            "morphMode": "authored-white-tail-v2",
+            "silhouette": {
+              "id": "antler",
+              "height": 2.78,
+              "width": 0.91,
+              "depth": 0.95,
+              "curl": 0.8,
+              "arms": 0.21,
+              "crown": 0.06,
+              "expression": "tall shy gaze"
+            },
+            "materialPolicy": {
+              "bodyAlpha": 0.46,
+              "bodyEmission": 0,
+              "faceEmission": 0,
+              "nativeUnlit": true,
+              "noPointLights": true
+            },
+            "name": "鹿冠幽魂"
+          },
+          {
+            "id": "tide",
+            "root": "SPIRIT_tide_ROOT",
+            "bodyNode": "SPIRIT_tide_BODY",
+            "faceNode": "SPIRIT_tide_EYES",
+            "meshes": [
+              "SPIRIT_tide_BODY",
+              "SPIRIT_tide_EYES"
+            ],
+            "height": 2.42,
+            "tailAnchorY": 1.2906666666666669,
+            "fixedHeadStartY": 1.5184313725490197,
+            "morphNames": [
+              "RushTail",
+              "TurnLeft",
+              "TurnRight",
+              "BrakeBounce",
+              "BreathAndHands"
+            ],
+            "forwardAxis": "-Z",
+            "morphMode": "authored-white-tail-v2",
+            "silhouette": {
+              "id": "tide",
+              "height": 2.42,
+              "width": 1.07,
+              "depth": 1.01,
+              "curl": -1,
+              "arms": 0.29,
+              "crown": 0,
+              "expression": "wide calm smile"
+            },
+            "materialPolicy": {
+              "bodyAlpha": 0.46,
+              "bodyEmission": 0,
+              "faceEmission": 0,
+              "nativeUnlit": true,
+              "noPointLights": true
+            },
+            "name": "潮汐残影"
+          },
+          {
+            "id": "ash",
+            "root": "SPIRIT_ash_ROOT",
+            "bodyNode": "SPIRIT_ash_BODY",
+            "faceNode": "SPIRIT_ash_EYES",
+            "meshes": [
+              "SPIRIT_ash_BODY",
+              "SPIRIT_ash_EYES"
+            ],
+            "height": 2.34,
+            "tailAnchorY": 1.248,
+            "fixedHeadStartY": 1.468235294117647,
+            "morphNames": [
+              "RushTail",
+              "TurnLeft",
+              "TurnRight",
+              "BrakeBounce",
+              "BreathAndHands"
+            ],
+            "forwardAxis": "-Z",
+            "morphMode": "authored-white-tail-v2",
+            "silhouette": {
+              "id": "ash",
+              "height": 2.34,
+              "width": 0.96,
+              "depth": 0.96,
+              "curl": 0.65,
+              "arms": 0.19,
+              "crown": 0,
+              "expression": "small reserved smile"
+            },
+            "materialPolicy": {
+              "bodyAlpha": 0.46,
+              "bodyEmission": 0,
+              "faceEmission": 0,
+              "nativeUnlit": true,
+              "noPointLights": true
+            },
+            "name": "灰烬孤客"
+          },
+          {
+            "id": "bell",
+            "root": "SPIRIT_bell_ROOT",
+            "bodyNode": "SPIRIT_bell_BODY",
+            "faceNode": "SPIRIT_bell_EYES",
+            "meshes": [
+              "SPIRIT_bell_BODY",
+              "SPIRIT_bell_EYES"
+            ],
+            "height": 2.58,
+            "tailAnchorY": 1.3760000000000003,
+            "fixedHeadStartY": 1.618823529411765,
+            "morphNames": [
+              "RushTail",
+              "TurnLeft",
+              "TurnRight",
+              "BrakeBounce",
+              "BreathAndHands"
+            ],
+            "forwardAxis": "-Z",
+            "morphMode": "authored-white-tail-v2",
+            "silhouette": {
+              "id": "bell",
+              "height": 2.58,
+              "width": 1.02,
+              "depth": 1,
+              "curl": -0.85,
+              "arms": 0.24,
+              "crown": 0.025,
+              "expression": "rounded friendly gaze"
+            },
+            "materialPolicy": {
+              "bodyAlpha": 0.46,
+              "bodyEmission": 0,
+              "faceEmission": 0,
+              "nativeUnlit": true,
+              "noPointLights": true
+            },
+            "name": "摇铃行者"
+          },
+          {
+            "id": "wisp",
+            "root": "SPIRIT_wisp_ROOT",
+            "bodyNode": "SPIRIT_wisp_BODY",
+            "faceNode": "SPIRIT_wisp_EYES",
+            "meshes": [
+              "SPIRIT_wisp_BODY",
+              "SPIRIT_wisp_EYES"
+            ],
+            "height": 2.12,
+            "tailAnchorY": 1.130666666666667,
+            "fixedHeadStartY": 1.3301960784313729,
+            "morphNames": [
+              "RushTail",
+              "TurnLeft",
+              "TurnRight",
+              "BrakeBounce",
+              "BreathAndHands"
+            ],
+            "forwardAxis": "-Z",
+            "morphMode": "authored-white-tail-v2",
+            "silhouette": {
+              "id": "wisp",
+              "height": 2.12,
+              "width": 0.88,
+              "depth": 0.9,
+              "curl": 1,
+              "arms": 0.18,
+              "crown": 0,
+              "expression": "small lively smile"
+            },
+            "materialPolicy": {
+              "bodyAlpha": 0.46,
+              "bodyEmission": 0,
+              "faceEmission": 0,
+              "nativeUnlit": true,
+              "noPointLights": true
+            },
+            "name": "旋雾游魂"
+          }
+        ],
+        "runtimeMaterialPolicy": {
+          "nativeUnlit": true,
+          "bodyTransparent": true,
+          "bodyAlpha": 0.46,
+          "bodyDepthWrite": false,
+          "bodySide": "FrontSide",
+          "alphaHash": false,
+          "noExtraPointLights": true,
+          "vertexAlphaTailFade": true,
+          "softVolume": "View-normal alpha and subtle facing color in ghost-tail-morph-k.js",
+          "nativeTailMorphs": [
+            "RushTail",
+            "TurnLeft",
+            "TurnRight",
+            "BrakeBounce",
+            "BreathAndHands"
+          ],
+          "headRigid": true
+        },
+        "reservedLeaderSlot": {
+          "status": "Future user-authored leader NPC; current park guide is not replaced by this asset pack"
+        },
+        "leaderNpcId": null,
+        "sourceCredits": [
+          "Original Blender-authored closed 3D white ghost family and five native shape keys; no external model, image, font, or generated bitmap."
+        ],
+        "userApproved": false,
+        "runtimeIntegrated": false,
+        "rendered": [
+          {
+            "view": "hero-idle-front",
+            "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-idle-front.png",
+            "sha256": "01e81e2e6da06522fdeb9840795872ad010d29b8f070941f9ccbd56d076dce40",
+            "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+            "morphWeights": {},
+            "sourceReviewOnly": true,
+            "runtimeAccepted": false
+          },
+          {
+            "view": "hero-rush-side",
+            "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-rush-side.png",
+            "sha256": "f098c502b6a01c0a3059a4eb586ab90677f5916d96790fc2daba7b78d2f941f0",
+            "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+            "morphWeights": {
+              "RushTail": 1
+            },
+            "sourceReviewOnly": true,
+            "runtimeAccepted": false
+          },
+          {
+            "view": "hero-turn-threequarter",
+            "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-turn-threequarter.png",
+            "sha256": "6bbe7ddd542fa879f6b398354e9b89546586f411dfd69eefadd582d3f3ca01bf",
+            "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+            "morphWeights": {
+              "RushTail": 0.7,
+              "TurnLeft": 0.9
+            },
+            "sourceReviewOnly": true,
+            "runtimeAccepted": false
+          },
+          {
+            "view": "family-day",
+            "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/family-day.png",
+            "sha256": "b38fbaaf1f88a019685d6eaef5804bb29ff23be041163440473f03fa1ed302df",
+            "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+            "morphWeights": {},
+            "sourceReviewOnly": true,
+            "runtimeAccepted": false
+          }
+        ],
+        "integration": {
+          "controller": "src/world-v1/spirit-system.js",
+          "helper": "src/world-v1/ghost-tail-morph-k.js",
+          "rendering": "Eight environment template types, 16 instanced material parts; guide adds two parts.",
+          "animation": "Five GPU-native morph weights per actor; no per-frame vertex rewriting or nonuniform whole-body scaling.",
+          "actualNpcParadePreserved": true,
+          "userArtApproved": false
+        }
+      }
+    },
+    {
+      "path": [
+        "ambient-spirits-f"
+      ],
+      "before": {
+        "schemaVersion": 1,
+        "id": "ambient-spirits-f",
+        "source": "assets/production/world-v1/spirits-f/editable.blend",
+        "sourceSha256": "43224b7485e2b07c55cf710a9e822f846d1bc2d9799921a066428a2d253dea3a",
+        "runtime": "/assets/world-v1/ambient-spirits-f.glb",
+        "runtimeSha256": "544643706b7400695a669d4e2e4a5c7e360c2f909444070aba34ed13942db666",
+        "forwardAxis": "-Z",
+        "template": {
+          "id": "pearl-white",
+          "root": "WHITE_SPIRIT_F_ROOT",
+          "bodyNode": "WHITE_SPIRIT_F_BODY",
+          "height": 2.4,
+          "tailAnchorY": 1.05,
+          "morphNames": [
+            "TailLeft",
+            "TailRight",
+            "BreathAndHands"
+          ],
+          "forwardAxis": "-Z"
+        },
+        "triangles": 23004,
+        "morphPrimitives": 1,
+        "colliders": [],
+        "lightMarkers": [],
+        "navigationPolicy": "Guide follows caller-validated public waypoints; without a route it only marks the destination. Roaming ghosts can pass through buildings. No individual realtime lights.",
+        "runtimeIntegrated": true,
+        "userApproved": false,
+        "rendered": [
+          {
+            "path": "assets/production/world-v1/spirits-f/front.png",
+            "sha256": "925c4de6bf9fb863067cf768360021e889d738ff36e0af29301507556ecb6ed7",
+            "sourceSha256": "43224b7485e2b07c55cf710a9e822f846d1bc2d9799921a066428a2d253dea3a",
+            "scope": "Actual isolated Cycles volume review; runtime shader and night environment differ."
+          },
+          {
+            "path": "assets/production/world-v1/spirits-f/back.png",
+            "sha256": "f6ab84de402f5decf8806371a3d222c6f84650c463790fe227159919c882000b",
+            "sourceSha256": "43224b7485e2b07c55cf710a9e822f846d1bc2d9799921a066428a2d253dea3a",
+            "scope": "Actual isolated Cycles volume review; runtime shader and night environment differ."
+          },
+          {
+            "path": "assets/production/world-v1/spirits-f/side.png",
+            "sha256": "9e579c641f26263b13381f51528227c3ae1e19f8b3be55f3178ecbe70d5a8269",
+            "sourceSha256": "43224b7485e2b07c55cf710a9e822f846d1bc2d9799921a066428a2d253dea3a",
+            "scope": "Actual isolated Cycles volume review; runtime shader and night environment differ."
+          }
+        ],
+        "credits": [
+          "Original closed-volume Blender geometry, original expression and native morph targets. No external model, image or font used."
+        ]
+      },
+      "after": {
+        "schemaVersion": 1,
+        "id": "ambient-spirits-f",
+        "source": "assets/production/world-v1/ghost-refinement-k/pearl-04/editable.blend",
+        "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+        "runtime": "assets/production/world-v1/ghost-refinement-k/pearl-04/white-guide-refined-k.glb",
+        "runtimeSha256": "a7e0870b720276677be55333d8ca3c3d326d769dee7dd0dc522574e50d03fbf5",
+        "layoutSource": "assets/production/world-v1/ghost-refinement-k/pearl-04/layout.json",
+        "forwardAxis": "-Z",
+        "template": {
+          "id": "pearl-guide",
+          "root": "WHITE_SPIRIT_K_ROOT",
+          "bodyNode": "WHITE_SPIRIT_K_BODY",
+          "faceNode": "WHITE_SPIRIT_K_EYES",
+          "meshes": [
+            "WHITE_SPIRIT_K_BODY",
+            "WHITE_SPIRIT_K_EYES"
+          ],
+          "height": 2.44,
+          "tailAnchorY": 1.3013333333333335,
+          "fixedHeadStartY": 1.530980392156863,
+          "morphNames": [
+            "RushTail",
+            "TurnLeft",
+            "TurnRight",
+            "BrakeBounce",
+            "BreathAndHands"
+          ],
+          "forwardAxis": "-Z",
+          "morphMode": "authored-white-tail-v2",
+          "silhouette": {
+            "id": "pearl-guide",
+            "height": 2.44,
+            "width": 1,
+            "depth": 1,
+            "curl": 0.85,
+            "arms": 0.25,
+            "crown": 0,
+            "expression": "calm guide smile"
+          },
+          "materialPolicy": {
+            "bodyAlpha": 0.46,
+            "bodyEmission": 0,
+            "faceEmission": 0,
+            "nativeUnlit": true,
+            "noPointLights": true
+          }
+        },
+        "triangles": 11552,
+        "morphPrimitives": 1,
+        "colliders": [],
+        "lightMarkers": [],
+        "navigationPolicy": "Guide follows caller-validated public waypoints; without a route it only marks the destination. Roaming ghosts can pass through buildings. No individual realtime lights.",
+        "runtimeIntegrated": false,
+        "userApproved": false,
+        "rendered": [
+          {
+            "view": "hero-idle-front",
+            "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-idle-front.png",
+            "sha256": "01e81e2e6da06522fdeb9840795872ad010d29b8f070941f9ccbd56d076dce40",
+            "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+            "morphWeights": {},
+            "sourceReviewOnly": true,
+            "runtimeAccepted": false
+          },
+          {
+            "view": "hero-rush-side",
+            "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-rush-side.png",
+            "sha256": "f098c502b6a01c0a3059a4eb586ab90677f5916d96790fc2daba7b78d2f941f0",
+            "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+            "morphWeights": {
+              "RushTail": 1
+            },
+            "sourceReviewOnly": true,
+            "runtimeAccepted": false
+          },
+          {
+            "view": "hero-turn-threequarter",
+            "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/hero-turn-threequarter.png",
+            "sha256": "6bbe7ddd542fa879f6b398354e9b89546586f411dfd69eefadd582d3f3ca01bf",
+            "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+            "morphWeights": {
+              "RushTail": 0.7,
+              "TurnLeft": 0.9
+            },
+            "sourceReviewOnly": true,
+            "runtimeAccepted": false
+          },
+          {
+            "view": "family-day",
+            "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/family-day.png",
+            "sha256": "b38fbaaf1f88a019685d6eaef5804bb29ff23be041163440473f03fa1ed302df",
+            "sourceSha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+            "morphWeights": {},
+            "sourceReviewOnly": true,
+            "runtimeAccepted": false
+          }
+        ],
+        "credits": [
+          "Original Blender-authored closed 3D white ghost family and five native shape keys; no external model, image, font, or generated bitmap."
+        ]
+      }
+    }
+  ],
+  "completeChangedRecords": 4,
+  "controllerFiles": [
+    {
+      "file": "src/world-v1/spirit-system.js",
+      "sha256": "c4291de2556aab025a305a35ad6279bc75033b3efa61a52c94668332bb65f5cf"
+    },
+    {
+      "file": "src/world-v1/ghost-tail-morph-k.js",
+      "sha256": "207a95bddf7cf629e5fa7be4cd24b29752bfe50dedbb8081347f86d166601595"
+    }
+  ],
+  "proofs": [
+    {
+      "file": "output/ghost-refinement-k/cpu-verification-pearl-04.json",
+      "sha256": "1974e396cf347a5f1b32de20ca0bf85a452a2ef47813cf8854793d9c5c14fa5f"
+    },
+    {
+      "file": "output/K-ghost-controller-targeted-v2.tap",
+      "sha256": "df456a48970e044c768863b567f3a8fba35df09df5c3e4d7920794454a2da8d5"
+    }
+  ],
+  "source": {
+    "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/editable.blend",
+    "sha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db",
+    "compression": "Blender native compress=True"
+  },
+  "sourceLayout": {
+    "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/layout.json",
+    "sha256": "ff819f24c5f52d13f4f6755d36e600755d7a4732f0a6baf5406a0b6c242aa79a"
+  },
+  "protectedTopLevelSha256": {
+    "schemaVersion": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+    "version": "a89566f9932553c57c78a11a6ac6008d93a32b4d74207e53d058d89d96ed361c",
+    "status": "a2940e17c4eafa27b033518b84e204d6df1a8ec7ae664f7a53fa419198faee7a",
+    "coordinateContract": "56687944f559e79aff9e9b927bfbb406fa791c7046b8e9218a75f371fb168274",
+    "regions": "9067fe61eeabafb2a42c0befd66bdb1a040623c08d945873d870208049a0ebf7",
+    "practicals": "be6942724bc5ff9ea02a951d154a739071528971064b6e196559915acfac0568",
+    "corrections": "eeb6593da581e3852be0467dd09ff06e7921b3e622d986b57d8aafdcd757c557",
+    "seasonal": "a6d7f54604f9c36207dad8876b3b3d4da01214f6d1959d6444c0d5f8fa3a2e2c",
+    "photoProps": "9b3057403ec89420f54261dbfaaf5a5191b2dfdebdffac605accc363babaa42c",
+    "arrival-landmarks": "3faa84e94a68c3509b0c7979439370074b5b48640e196e145b7d2feef75f9dbd",
+    "landmark-sky": "0d16dc29a7f73ec385061e12ffab07a82eedaf3ea7b928bffeb333d602462177",
+    "landmark-ocean": "5209eb9455a3351bb6e9251735772cecdc0f40a395e1e724de27a60317538ace",
+    "landmark-underground": "3749908212c651c89f792a8ce4342e27f259738f053213962680d1677cd829ca",
+    "landmark-forest": "b7780a62979bc7d9540844a14027381e53e6a175ba3e34f6d63150533cbb0913",
+    "landmark-academy": "efb727a1b2b3e07f1257cf48f5a7a84e9f5cdb388eba6469497e23022f55a13a",
+    "landmark-ancient": "45342ed0c46b08d3db3efa5f9214ce180a60fa2b5b12068c6d76410043147dda",
+    "landmark-anime": "069cb3264cef88c0b3674b892cc9cc89a1024262a1e652d356a8a561f89ee616",
+    "park": "a8ceee5e1862c46263d965f3ac41987326a60415dbf03dd8eccc4cbf44a822be",
+    "namedNPCs": "a5b16d8df1d196855d6da6f1a584530e73b0bc65029d5b84646b6106d2ff1770",
+    "life": "c5dd7dce9d93996cbefcf34f16f7eb7e4fa628f4b00b60cd1d5f3ed26d14b1ff",
+    "life-common": "edb27a0b915849921a36b9fcdc8542eb883818fad52aadcd8e841c08678de658",
+    "life-sky": "802451398fe7ac649c7bb5afa1e9d8910e98bee41b45d942837c1e70ffc37855",
+    "life-ocean": "ae516bf3a340e4c2327f2f735a373766e25e6214748f015ab129e31bf4b2d246",
+    "life-underground": "77ff96c0d19adb8c65cc48848881a167c8f95c4338b2b05b87b17938755e9d05",
+    "life-forest": "fd224fd6afcf5610d1fda2a171161507a385324077c111b49b5827ed8b1ea17f",
+    "life-academy": "60f46a3610b083dcd3bd58acc12c98a21cb6c6b921810b4b697e0aa88fc3c7f5",
+    "life-ancient": "5c88a89018f6cf8b6071238885b21ad609e73b0f7a4f1c2d210c83658d9c946c",
+    "life-anime": "b72dfb950c5c594ab0c51d4305b0e69887c493290f9c6adab1a4a0670366c2f7",
+    "streets": "c1da45fbcee91f1bd4877a9112d78f32af0349c915f52af310e81003e298c883",
+    "street-common": "ffb96dc0c2fe9cbc2a898b5325b4b21fb340cd2431f73eefe50db264a15cb383",
+    "street-sky": "389b68c1bdaf0cc4ae54f721751b4f1d2c1980f2245e2e214825e15903c5150a",
+    "street-ocean": "80a60f2e4c2b4f29129f16b6858f758e7f75f2ec00cf1bce0453b255c9f0f0cd",
+    "street-underground": "4540dc3d9fef2452604687e7f5445d3d897d94aaac5d76d9417f850e909b1401",
+    "street-forest": "4ae95e4b0886a6eee1db919e300e4b836ca971af2c540c0e1505767ba74182f1",
+    "street-academy": "2656022fa774d9fc66d839eb9f0733a43dd83847fcd38c4429d496fa1a5f0a6e",
+    "street-ancient": "5c4eb23340dc942d83daf13d5e3ec1a5c3c311d101f560f5c38f661b4e1b701c",
+    "street-anime": "428fbfcf410f1be34b7f0da39750183f765e6aedbf865d815dc2bc3648210397",
+    "forest-adventure": "08015c0caa8170b4d17e7c657488bc1862d171f03e7b52ca80c1a7070cf706b4",
+    "forestAdventure": "fccf3e6f3b3f21e5c5e4f17751f27f7d7592675e352b7cd2cb41080f0451be43",
+    "adventure-academy": "4f3d844bae6c2fe6776b3d5d29ce69b56fc9636d01afce99bdd40f04d785ac47",
+    "academyAdventure": "824dc87ca08edefc579b889bd4f932550a4a3e7c7f4903b6afe21ca6f15372a7",
+    "element-projectiles": "5bba5df2c59107c1799cc32a22c98dd6c10596e73f1afb4753e61b038d416d35",
+    "elementProjectiles": "4b3e0851e0c5f89ec8fce00f5e3f93ed0e824cb824e2a7cb8d524090f1986efb",
+    "build": "584947320909a598c1f471c6bdd1dc7f63611689341297e96fb734c5a577923a",
+    "indoor-games-f": "16af4aea05c53e6cd2d535fbc4803939c9df271ceef7a241959987b945ae80b5",
+    "indoorGames": "75ec80f0721ab8aa447cab3a85ae5d163c74b0c0ab36de54338a3c8030c025dd",
+    "adventures": "cd12b051a1ff92b5276318e625ec1f2a9484033f10ef233e79b6585dd1173782",
+    "parade-cast-first-05": "0373a5815c746e3005fcc3d6bc998880c42c3a71647be76bb2cc2e42665f6706",
+    "paradeCast": "93b7ab8c1311089d3a91bedad6ed7f7fb00ae33fe4d047e4880d11cefc76f742",
+    "parade-cast-first-06": "c254cf9e3429e04330b718747c97c93281bad7af688e73643eeef2de64117980",
+    "parade-cast-second-05": "0787ae20d4ede6fb2684faca956f680894c25a3967b5cb4fb77be2d31ca6300d",
+    "indoorDestinations": "cb8665f5318e46f2ae2b3b737fea91260001903ad697143ff4e47c6bdd534487",
+    "parade-cast-third-a-02": "25e50c95aaea163908b318b7a46cc211baac83ff22b43337110a2cfb74991b2b",
+    "parade-cast-academy-cast": "8657d155d611a92a8358d53a1ebd71be13916e5f54eebd7e93b5a2266635a493",
+    "parade-cast-ghibli-two-03": "406ca3798bf8394b80dd7f0e0d4686daf886cafcd912a833b460a780e7bb60bf",
+    "parade-cast-ghibli-three-03": "dc335352deb0fa0720f10d8d0bdfb56e02a1d17f645cd30ac01a7a4b11cfe479",
+    "parade-cast-ghibli-two-fixes-04": "686f149bdae64b43f27163116e0183d43168aba8cefc0c5d9542214b0655cdca",
+    "parade-cast-ghibli-three-fixes-05": "5feb8b03cc59187dd5aa53b9f9b6399b43a759f720af9f2affa1f604799040d1",
+    "parade-cast-third-b-03": "954487773cf7c8b6df21a6d7a2106ccfba72d6896b327f5b6c01047866accd28",
+    "parade-cast-third-c-04": "ff7cb353fb90c5501a257e392ebaaed791b70c7e13239cec3f00d83c0d0bb8cd",
+    "parade-cast-fourth-02": "e5d8772a60f80f9c387f456c7c3634f502801d3a9331759274b08ff82dbf65ce",
+    "parade-cast-coco-coraline": "dab908341e978554c160aa41f67b03690a1d676a5aed6bce1091d120503977d4",
+    "parade-cast-kimetsu-one-02": "385eb5db01ab4d95b8a2c0ab5ebbeb2d9f3ca6abc72945a4d75727bdbddf82bf",
+    "parade-cast-kimetsu-two-02": "4a2f95d9348341143234f74cbf86e32e7bd196a7ed12c52d332d401fe8cc591a",
+    "parade-cast-jjk-human-01": "02d4ba4739b49ab22a991285aa497dc0031ed5f4036117516f2f9ed462871e22",
+    "parade-cast-kimetsu-fixes-03": "8d33b441f3b9b1c15bfba1c59c0c78cf2664bc7bc5b4f516afb4641f3fea18f9",
+    "parade-cast-jjk-fixes-02": "b957a71972227d6a1d95e6db28ebbad55b62222843d3817f98e025db83152cae",
+    "quidditch-f": "687c6d09b4bf8694b868788d03cc2dbe4624fa8186a406a4ace7ccc84b12e906",
+    "quidditch": "87bd82041e189c2cee3ea52f7bfeac48c5876f3d41d94d3cccf66357339be7a8",
+    "parade-cast-haku-longbody-02": "3f4f451789a119620639c30f0aee150783dcadfccf8cfdb0431b6b81d1be4ee5",
+    "sky-landmark-lod-g": "29581c43eeb83cd13d97dc03b87df67b8726618a2dcd9a0c5c7d21be3144fc01",
+    "distantLandmarks": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "sky-landmark-lod-g-02": "e05aa80542a808b5af8c67e7e19cf4e27241a77f98429a9d35f759a7eddd02b9",
+    "lake-life-g": "58242292feab4344f42daf13d89cc6228a3f0d30973e36cf99eda5dae023f6c9",
+    "lakeLife": "f2113d74dcd57e3bf2fc32366e75201540774be3b0bf7ae0e2071db1724e74c8",
+    "landmark-anime-interiors-g": "6540f8331d4f8a8cf0bbb57860b9fe57e1b2d4f538969bab15574fb91966759b",
+    "ancient-interiors-g": "cef5e39de37be8a3f47a8a947ec037a600bc25b83105fa2e3a1175ef9268f6bb",
+    "anime-interiors-g": "077ea84eea7e82147e1d16a04cb30371be24204f2993ad84c4ad1c30a4bc9806",
+    "common-interiors-g": "1de3ad3d337baf4334b8100353cdb0a5a3b5fdb646061badc0442fa9800d2a91",
+    "landmark-academy-interiors-g": "cf4b247c85435f9d475f779a4cb5db779b2c94b8ae1663d7ca1db4f2465ec1b4",
+    "landmark-ancient-interiors-g": "bf346416d57ec46dfd21ab8754cbeefbf1ab305f9a63653cf11da51521b2706e",
+    "interiors-g-common": "abc999bc4fb0fe5dcc3ff9dc363c1ae801ca637115306f34578f2b83a7c7810d",
+    "interiors-g-sky": "99ce38d7dac613b18810185fcc3311766ddd1d236d45609016ca8a6702cc0977",
+    "interiors-g-ocean": "ebf86d7d4b1792121bd0e2840d655fc8b635ca8a3722dcf1408e4906f8a1b0ee",
+    "interiors-g-underground": "82eca57f8d22558a07d2f679b0ab4bd09f3b66f434e64f0b7015d0e8e47906d4",
+    "interiors-g-forest": "667359cc8f56610e2a3e3b2fe478b0558cc71260f7d316fcbf6aaabe1ae2c15f",
+    "interiors-g-academy": "afb7951a263b0d6d90ab75e375cdd7f93982fde003e60d6aff9e6470c4001cb5",
+    "interiors-g-ancient": "678ab3aa83a3632e476033586fd5e4bf0183d8a7f325d3acf9a154b069c94b28",
+    "interiors-g-anime": "33b1ebd283ca179b03c35b7252c9261beb969d8a8370e74b5eefd8638d17d068",
+    "templateAssetIds": "74c2008aae633dbf16cc99f74bccdef0e79fed4e64dee68b830da1a1ed12fded",
+    "indoorGamesG": "f43e14953863647b197c6a3962a3c093eb5a7bd7a1c048d0e6e1dc4aa10cac47",
+    "indoorResidents": "3f825b3ff63007fe1ece6ef4558e5923aea4c11aec56a9485fabe9d5d5a7802f",
+    "indoorResidentEvidence": "c8ba827f9288f16a70920e204065779326d4126de5655ddba37aef0c0f2a778d",
+    "externalTextures": "a4fc6972d39a794baac3c1e54f10c5171c0125862644761b5b1f7257a2fc452f",
+    "npc-noface": "6091ff005ae4328db1b065ca0eaaf4e520ea9cfa80a5d4b903c546e133be9687",
+    "npc-nyanko": "55af59af1f7eec865757e9f1a7565438f4c8b6d964a673737188b405dba6a30d",
+    "parade-cast-h-sally-04": "58b322e712ee6e5c9f70932dfb06ee87cefa56992140ef365eaeca0a3302de5c",
+    "parade-cast-h-dagon-03": "d72c11ef907ea3f07347fc7c17f17cb4a15e7e9eb456551979583d88837b889f",
+    "deliveryH": "2808fef4d31eb5d4905b9728b08c7709f10f28f8aec86aee073c98ee912de6b1",
+    "skyWorld": "84437e04762ce690b62cfa92746ed0469df72b340f2bfad77aff960eae6c2dc1",
+    "sky-island-H-08": "8f6df17e798bb33e5e37157815f8be0ded78daeb89191076b948fca5d5ac67fd",
+    "sky-landmark-H-08": "5ba69c91c85bb429cbd5b10c887071da3ffaf7df7c9ce3a6eec0d0896182a199",
+    "sky-district-lod-H-08": "3b5c388cc8f97c8ae420ce4900087a9176676658216b5212207efb322a1bea4f",
+    "deliveryH1": "49696cca93eddcd4dfaaa4560120ac0a4a62286f00bfb9de828967815c200596",
+    "shop-books-h2": "833e513e78d69db838a03f7e8f14913fa217a523d89b53a1e67697c36c053006",
+    "localAcceptanceI": "5dcb1d12ee9869a3ed4c752ac98a9902089349079e2e87356d6aaacdf0f35f30",
+    "deliveryI": "1746e7bb6f0f4caa695ac73903f9d21931f14c1381090f30dc5dfbfcb6f3f8ec",
+    "shop-apothecary-h2": "ab64bd5d437efdcec1fbfcbda042280442371cb08d8bcb95a8003b164669b95d",
+    "shop-clockwork-h2": "e11993daa8832f8e12b5ee53fdd43bffc1c080c58a51c9446af90c621d3c137a",
+    "shop-lanterns-h2": "2becba4dcc778f65d4a6298d2466663ac6845b3a4a667ad2bc609c7c1c6350d6",
+    "shop-curios-h2": "34d7abe1a12a8902e9b320287cdc287f795fceaddc370cc293bf57f161c2b759",
+    "shop-tailor-h2": "835b0952f14b45e40d943864872a54ae15599a04f5c6a5b291f769f620ca9332",
+    "localAcceptanceJ": "04ff3fc7755c0c42c8bf00885759a57b62536271b895633bdad27d98b612a0b6",
+    "deliveryJ": "0e054d27f37419a8fb48f6d51012a00cc787b3d8e406a5644ac5bf758212f660"
+  },
+  "worldWritten": false,
+  "runtimeIntegrated": false,
+  "userApproved": false,
+  "requiredRuntimeChecks": [
+    "Actual WebGL shader compilation for both instanced paths",
+    "Native free-flight follow at idle/rush/turn/brake, dark face and background transparency",
+    "Validated-path guide and 100 real NPC parade unchanged",
+    "Complete-scene draw calls, frame time and transparency ordering"
+  ]
+}

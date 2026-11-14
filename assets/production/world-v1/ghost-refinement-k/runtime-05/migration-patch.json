@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "id": "ghost-runtime-transparency-05",
+  "sourcePatch": {
+    "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/asset-migration-patch.json",
+    "sha256": "afd573ec937c45c8468cc0fe1ca01970080f84c4ce1739f170d509cee51eeb37"
+  },
+  "controllerFiles": [
+    {
+      "file": "src/world-v1/ghost-tail-morph-k.js",
+      "beforeFile": "assets/production/world-v1/ghost-refinement-k/runtime-05/ghost-tail-morph-k.before.js",
+      "beforeSha256": "207a95bddf7cf629e5fa7be4cd24b29752bfe50dedbb8081347f86d166601595",
+      "afterFile": "assets/production/world-v1/ghost-refinement-k/runtime-05/ghost-tail-morph-k.after.js",
+      "afterSha256": "50429badf247cc81e2290e015e708b95d4dc1bed66b4f7ab703ad54ed148b058",
+      "replacements": [
+        {
+          "before": "Math.min(face?.84:.48,source.opacity)",
+          "after": "Math.min(face?.70:.30,source.opacity)"
+        },
+        {
+          "before": "pow(kFacing,0.38)",
+          "after": "pow(kFacing,0.60)"
+        },
+        {
+          "before": "ghost-k-native-unlit-soft-volume-v1",
+          "after": "ghost-k-native-unlit-soft-volume-v2"
+        }
+      ]
+    },
+    {
+      "file": "src/world-v1/spirit-system.js",
+      "beforeFile": "assets/production/world-v1/ghost-refinement-k/runtime-05/spirit-system.protected.js",
+      "beforeSha256": "c4291de2556aab025a305a35ad6279bc75033b3efa61a52c94668332bb65f5cf",
+      "afterFile": "assets/production/world-v1/ghost-refinement-k/runtime-05/spirit-system.protected.js",
+      "afterSha256": "c4291de2556aab025a305a35ad6279bc75033b3efa61a52c94668332bb65f5cf",
+      "replacements": []
+    }
+  ],
+  "protectedSourceFiles": [
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/editable.blend",
+      "sha256": "557309f1261e1788541816358b138fb2385e99b429a5f1ecb4890e4423b285db"
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/spirits-refined-k.glb",
+      "sha256": "5caa8049847a46c6580eeebb4fb906f86ecd9e50775fc1f951760c9c72f73417"
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/white-guide-refined-k.glb",
+      "sha256": "a7e0870b720276677be55333d8ca3c3d326d769dee7dd0dc522574e50d03fbf5"
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/layout.json",
+      "sha256": "ff819f24c5f52d13f4f6755d36e600755d7a4732f0a6baf5406a0b6c242aa79a"
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/asset-migration-patch.json",
+      "sha256": "afd573ec937c45c8468cc0fe1ca01970080f84c4ce1739f170d509cee51eeb37"
+    },
+    {
+      "file": "assets/production/world-v1/ghost-refinement-k/pearl-04/source-reopen-proof.json",
+      "sha256": "09cc71ac4976cf9d1e8a9ac569e88cdfad2833a300582f19408a9eb0cd5d555a"
+    },
+    {
+      "file": "output/ghost-refinement-k/cpu-verification-pearl-04.json",
+      "sha256": "1974e396cf347a5f1b32de20ca0bf85a452a2ef47813cf8854793d9c5c14fa5f"
+    },
+    {
+      "file": "output/K-ghost-controller-targeted-v2.tap",
+      "sha256": "df456a48970e044c768863b567f3a8fba35df09df5c3e4d7920794454a2da8d5"
+    }
+  ],
+  "runtimePolicy": {
+    "bodyOpacityCap": {
+      "before": 0.48,
+      "after": 0.3
+    },
+    "actualSourceBodyOpacity": 0.46,
+    "actualBodyOpacity": {
+      "before": 0.46,
+      "after": 0.3
+    },
+    "faceOpacityCap": {
+      "before": 0.84,
+      "after": 0.7
+    },
+    "actualSourceFaceOpacity": 0.82,
+    "actualFaceOpacity": {
+      "before": 0.82,
+      "after": 0.7
+    },
+    "normalFalloffExponent": {
+      "before": 0.38,
+      "after": 0.6
+    },
+    "nativeMorphTargets": 5,
+    "bodyPositionBuffersChanged": false,
+    "motionFunctionsByteIdentical": true,
+    "closedThreeDimensionalGeometryPreserved": true,
+    "noBillboard": true,
+    "noPointLights": true
+  },
+  "testReport": {
+    "file": "assets/production/world-v1/ghost-refinement-k/runtime-05/tests.tap",
+    "sha256": "97fcc25931e8e76a2b911bc15a261565ec103579ce2c302b5d3b13e68c503a2d",
+    "tests": 31,
+    "passed": 31,
+    "failed": 0
+  },
+  "testSource": {
+    "file": "tests/world-v1-refined-ghosts-k.test.mjs",
+    "sha256": "54e03903341f60a7c1f0a2881bea7c97a6c23557188ce0e3bd868128a45f84d5",
+    "beforeFile": "assets/production/world-v1/ghost-refinement-k/runtime-05/ghost-tests.before.mjs",
+    "beforeSha256": "d7dfbe4b5f9884da1402317ee501cce7d7d2bd0b6e4359879d28d5c3bd4b2efa",
+    "afterFile": "assets/production/world-v1/ghost-refinement-k/runtime-05/ghost-tests.after.mjs"
+  },
+  "verifier": {
+    "file": "assets/production/world-v1/ghost-refinement-k/runtime-05/verify-correction.mjs",
+    "sha256": "1e57755324ca59dfc49db8be153a716678e5d9c0b1ae3e6daf993e2bb15d4612"
+  },
+  "nativeRuntime05Accepted": false,
+  "userApproved": false,
+  "worldWritten": false,
+  "scope": "Only runtime opacity caps, view-normal edge falloff and shader cache version change; source04 Blend/GLBs/layout/migration and all five morph dynamics are preserved.",
+  "limits": [
+    "Native screenshots for runtime05 remain pending.",
+    "An earlier packed-instance-index speed estimate is invalid because instance order can change; it is excluded from this evidence."
+  ]
+}

@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: academy uses real travelling hits, latest moving aim, private per-student reactions and no daylight or six-player gate
+ok 1 - academy uses real travelling hits, latest moving aim, private per-student reactions and no daylight or six-player gate
+  ---
+  duration_ms: 7345.4921
+  type: 'test'
+  ...
+# Two real WebSockets and production server/projectile physics; authoritative placement only at actual court coordinates. The eight module tests cover physical flying/landing and guardian completion separately.
+# Subtest: academy rejects forged completion, grants the badge only at mentor turn-in, and replay resets private course state
+ok 2 - academy rejects forged completion, grants the badge only at mentor turn-in, and replay resets private course state
+  ---
+  duration_ms: 6912.3522
+  type: 'test'
+  ...
+# This completion-boundary case explicitly injects a finished private server fixture; it tests authorization and reward persistence, not an end-to-end playthrough.
+# Subtest: forest is an independent four-stage grounded adventure and arbitrary client feed requests cannot skip observation or award a stamp
+ok 3 - forest is an independent four-stage grounded adventure and arbitrary client feed requests cannot skip observation or award a stamp
+  ---
+  duration_ms: 6741.3898
+  type: 'test'
+  ...
+# Subtest: map exit cancels forest escort/feed and academy flight/guardian without checkpoint rebound, stale attacks or rewards; both can restart
+ok 4 - map exit cancels forest escort/feed and academy flight/guardian without checkpoint rebound, stale attacks or rewards; both can restart
+  ---
+  duration_ms: 7902.0441
+  type: 'test'
+  ...
+# Private stage/telegraph fixtures target exit boundaries only; actual production map travel, preparation, arrival, cleanup and restart run through a real loopback WebSocket. This is not a browser playthrough.
+# Subtest: real map transit exits lava eruptions, deep water and a live anime warning without damage, rebound or stale hits
+ok 5 - real map transit exits lava eruptions, deep water and a live anime warning without damage, rebound or stale hits
+  ---
+  duration_ms: 7605.3208
+  type: 'test'
+  ...
+# Authority placement reaches actual hazard/water coordinates only; lava placement follows real WS transit acceptance. Stage, attacks and hazard clocks are not injected. Production warning timing, exit and restart retain zero-failure assertions.
+# Subtest: a real automatic lava hit before map request remains one failure after accepted transit and replay resets to zero
+ok 6 - a real automatic lava hit before map request remains one failure after accepted transit and replay resets to zero
+  ---
+  duration_ms: 7180.3871
+  type: 'test'
+  ...
+# {"regionId":"underground","automaticHitBeforeRequest":{"failures":1,"checkpointEpoch":1},"travelReceived":{"failures":1,"travelEpoch":1,"action":null,"time":1790000001.3499987},"afterArrival":{"failures":1,"travelEpoch":2},"replay":{"stage":0,"failures":0}}
+# Subtest: academy retry protocol rejects remote, busy and repeated requests without interrupting actions or changing course progress
+ok 7 - academy retry protocol rejects remote, busy and repeated requests without interrupting actions or changing course progress
+  ---
+  duration_ms: 7016.7732
+  type: 'test'
+  ...
+# Private stage/charge and unfinished-action fixtures isolate recovery authorization; no browser UI entry for academy-retry currently exists.
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 50985.6281

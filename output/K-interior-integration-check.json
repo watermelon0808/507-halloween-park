@@ -1,0 +1,326 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "defaultCheckOnly": true,
+  "applied": false,
+  "worldWritten": false,
+  "liveTerrainWritten": false,
+  "baseWorld": {
+    "path": "assets/world-v1/world.json",
+    "build": "20261115J",
+    "sha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5"
+  },
+  "candidate": {
+    "path": "output/K-interior-world-candidate.json",
+    "build": "20261115K",
+    "sha256": "64f0368cb93eb666736ade897af693a6ac6d831426517c008242925ffb289c06"
+  },
+  "terrainDataMigration": {
+    "livePath": "src/world-v1/sky-shape-h-data.js",
+    "beforeSha256": "258be2425f8621e13fbc1f23a240cadea85a3eea3efa1b595a2ab5b29c32dc31",
+    "candidate": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-shape-h-data.js",
+    "candidateSha256": "9bce16ff907034266a1c8335178953d5045951b33f284977a87a15ad5da74519",
+    "applyByRootOnly": true
+  },
+  "removed": [
+    {
+      "assetId": "interiors-g-common",
+      "field": "colliders",
+      "count": 34,
+      "sharedIdRecordsPreserved": 0
+    },
+    {
+      "assetId": "interiors-g-common",
+      "field": "walkSurfaces",
+      "count": 385,
+      "sharedIdRecordsPreserved": 2022
+    }
+  ],
+  "paths": [
+    {
+      "path": [
+        "sky-island-H-08"
+      ],
+      "beforeSha256": "8f6df17e798bb33e5e37157815f8be0ded78daeb89191076b948fca5d5ac67fd",
+      "afterSha256": "a889d7579af7ebc1172cd8b5c465f64889856ac780117304ff2d40a0a8873912",
+      "reason": "Exact sky source/runtime/data migration"
+    },
+    {
+      "path": [
+        "skyWorld"
+      ],
+      "beforeSha256": "84437e04762ce690b62cfa92746ed0469df72b340f2bfad77aff960eae6c2dc1",
+      "afterSha256": "08b4d1b7b046b28ce182476f8a4d65e23d467429b7086b293cfb70eb0ef096b0",
+      "reason": "Exact sky source/runtime/data migration"
+    },
+    {
+      "path": [
+        "life-sky",
+        "walkSurfaces"
+      ],
+      "beforeSha256": "c58c8fde6f36d1526e35756724e8abaa0c3dc3ad2cff5b6cdc7bcc943cf62fa5",
+      "afterSha256": "eda6baed3d4752c41f62e3a04adbf8e3fb3f33765347f0e173e531b0421f2cae",
+      "reason": "Register only visible raw GLB paving triangles"
+    },
+    {
+      "path": [
+        "interiors-g-common",
+        "colliders"
+      ],
+      "beforeSha256": "eda5187b1d567f8371a57d183d08729c8232dff4f13468169da944fd1823ef5c",
+      "afterSha256": "1bcf4eaf355cfb08261e6409ce831f6bb33e70499940f9fe69c961d0974973b1",
+      "reason": "Remove exact original house3 physics records; shared IDs preserved"
+    },
+    {
+      "path": [
+        "interiors-g-common",
+        "walkSurfaces"
+      ],
+      "beforeSha256": "9420a34873cbd9bad816e1d4e39c611f3988e849e1338e0e7aff4e01366c4a90",
+      "afterSha256": "8f248d7f76e55a481dde85e9a44b5418684a80fa8f365f8eb0c826f159203bd4",
+      "reason": "Remove exact original house3 physics records; shared IDs preserved"
+    },
+    {
+      "path": [
+        "interior-anime-house3-k"
+      ],
+      "beforeSha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c",
+      "afterSha256": "f4fc3d22e0ad7205203c4205675fe50f88384ec25048b596ff3b09970de58dcd",
+      "reason": "Register actual new house3 interior"
+    },
+    {
+      "path": [
+        "interiors-g-anime"
+      ],
+      "beforeSha256": "33b1ebd283ca179b03c35b7252c9261beb969d8a8370e74b5eefd8638d17d068",
+      "afterSha256": "1095219f4515763ef0603a353009d3acff77b7a853910f8f03701665e5cea9a3",
+      "reason": "Conserved old regional pack without exactly this room"
+    },
+    {
+      "path": [
+        "indoorGamesG",
+        "rooms"
+      ],
+      "beforeSha256": "c749a8b6bd6c7e5a811a5a1cd82641974866405ec8c1d617f57b6c93979fe9e4",
+      "afterSha256": "2d9fc224470e23b7b75f8d077afd803670052eff3839764a91a2cfcde63b8371",
+      "reason": "Replace only the prechecked house3 room"
+    },
+    {
+      "path": [
+        "indoorGamesG",
+        "art",
+        "rooms"
+      ],
+      "beforeSha256": "c749a8b6bd6c7e5a811a5a1cd82641974866405ec8c1d617f57b6c93979fe9e4",
+      "afterSha256": "2d9fc224470e23b7b75f8d077afd803670052eff3839764a91a2cfcde63b8371",
+      "reason": "Replace only the prechecked house3 room"
+    },
+    {
+      "path": [
+        "indoorGamesG",
+        "art",
+        "additionalRoomAssets"
+      ],
+      "beforeSha256": "c69fe19c5c06acec3c6c4fe4498818e239fb8ac6ef82f94636f386a19b600b60",
+      "afterSha256": "2b5ea678ac4d6d9dea7694c640a9ea897d119a5f453e92721262055a7dde4290",
+      "reason": "Use explicit room interior asset"
+    },
+    {
+      "path": [
+        "park",
+        "components"
+      ],
+      "beforeSha256": "9ac8d60a890e6dc4ba18af7dd7f39eddb835853afb0c6d91234ac9ad30a4c675",
+      "afterSha256": "66807e6885cdd5119969e8de07440c2e85e7392ed7f038cee0fca777cab48099",
+      "reason": "Register exactly one new interior physics/light component"
+    },
+    {
+      "path": [
+        "assets"
+      ],
+      "beforeSha256": "3920b13b648922fb44d5d95ba0be07e8bc5c422647c333640c81b8332a6a5ac4",
+      "afterSha256": "2aff99945b1e54006c89e7df3bf5b9b6eb2d7524b808328bf95b1009ab8540ad",
+      "reason": "Update only the two target runtimes and add one interior"
+    },
+    {
+      "path": [
+        "build"
+      ],
+      "beforeSha256": "584947320909a598c1f471c6bdd1dc7f63611689341297e96fb734c5a577923a",
+      "afterSha256": "ea09c0910b8b8cba11be261bde95b67f38eff9d6669b37a8b9480f2e3d1fb3d2",
+      "reason": "Independent next-build candidate"
+    },
+    {
+      "path": [
+        "localAcceptanceK"
+      ],
+      "beforeSha256": "eb045d78d273107348b0300c01d29b7552d622abbc6faf81b3ec55359aa9950c",
+      "afterSha256": "6e41feab097762295af3612044d469872ddd50612b7e0f243524627cb4586f39",
+      "reason": "Explicit pending review state"
+    }
+  ],
+  "protectedRemainderSha256": "ab5a22145dcd7fb1a2f22fae988d2ed114ac4995c0af429c59e2ff148148b6ff",
+  "allOtherRoomsResidentsDestinationsAndExternalTexturesExact": true,
+  "sixJShopsAndLightingCalibrationExact": true,
+  "files": [
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/migration-patch.json",
+      "sha256": "5f3f4bf074620a6a4071a98c252eb67ea1ec03aefc4fd89e5312d9dbf0b30fe1"
+    },
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/anime-house3-01/migration-patch.json",
+      "sha256": "ce64ff948ae8543ac6400bdf2c66497b687dd508d40910b688a7e5a4938a5512"
+    },
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/editable.blend",
+      "sha256": "d810bf3b1a81f7534c7979d91aeeabcd67f3984d392ebf208332848c95763d3d"
+    },
+    {
+      "path": "src/world-v1/sky-shape-h-data.js",
+      "sha256": "258be2425f8621e13fbc1f23a240cadea85a3eea3efa1b595a2ab5b29c32dc31"
+    },
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-shape-h-data.js",
+      "sha256": "9bce16ff907034266a1c8335178953d5045951b33f284977a87a15ad5da74519"
+    },
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/sky-island-H-08-wind-tea-preserved.glb",
+      "sha256": "e1151ad89b3ab11ece114863c412c0bbd823951c3fbb9e5d882fbbaff9d844e1"
+    },
+    {
+      "path": "assets/production/world-v1/interiors-g/editable-interiors-g-reviewed.blend",
+      "sha256": "8582536cb8c3fb4b70669a5e3cb6332f7f012a93374a7deb2563460645643219"
+    },
+    {
+      "path": "assets/world-v1/interiors-g-anime.glb",
+      "sha256": "8c9e7dba42057d9fad984f2e5c23122fcd0500d258093f60bd89f3aaea0e19ab"
+    },
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/anime-house3-01/editable.blend",
+      "sha256": "22556155645983be0a58c3f78ce400ce73ead74a73a28e1c271bed64893a26ce"
+    },
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/anime-house3-01/interior-anime-house3-k-runtime.glb",
+      "sha256": "2fde7515387159260a55dbd548023927220f5451de267365b8d5e79dcbe81c7f"
+    },
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/anime-house3-01/legacy-anime/editable.blend",
+      "sha256": "55fef29fcfc15e962f21c98291c5ec4de84569e7de5cc79be87f9632275d744d"
+    },
+    {
+      "path": "assets/production/world-v1/interior-fixes-k/anime-house3-01/legacy-anime/interiors-g-anime-preserved-without-house3.glb",
+      "sha256": "827d6a1193f187ee628736630ab1d7dfad40c4b61839b07c690940e52806b530"
+    },
+    {
+      "path": "tools/verify-world-v1-sky-wind-tea-access-k.mjs",
+      "sha256": "ecce87d6be35d8a0c14eb542e0b9fcbceac47c443a7e3c5d80c55791d5ae3f1c"
+    },
+    {
+      "path": "tools/verify-world-v1-anime-house3-clearance-k.mjs",
+      "sha256": "c853bf690649b9374a96caf7d9a42222c5d67641d9adf3c41ba1478ba5dbb9a6"
+    },
+    {
+      "path": "tools/verify-world-v1-five-shop-routes-h2.mjs",
+      "sha256": "3b2a41c893cf9bf7f9bd4afd0ea73fb66e0b341d5e4892ae41c523fe028c2e00"
+    }
+  ],
+  "actualCombinedChecks": [
+    {
+      "tool": "tools/verify-world-v1-sky-wind-tea-access-k.mjs",
+      "toolSha256": "ecce87d6be35d8a0c14eb542e0b9fcbceac47c443a7e3c5d80c55791d5ae3f1c",
+      "args": [
+        "--check",
+        "--candidate-world=output/K-interior-world-candidate.json"
+      ],
+      "exit": 0,
+      "log": "output/K-sky-combined-check.log"
+    },
+    {
+      "tool": "tools/verify-world-v1-anime-house3-clearance-k.mjs",
+      "toolSha256": "c853bf690649b9374a96caf7d9a42222c5d67641d9adf3c41ba1478ba5dbb9a6",
+      "args": [
+        "--environment-world=output/K-interior-world-candidate.json"
+      ],
+      "exit": 0,
+      "log": "output/K-house3-combined-check.log"
+    },
+    {
+      "tool": "tools/verify-world-v1-five-shop-routes-h2.mjs",
+      "toolSha256": "3b2a41c893cf9bf7f9bd4afd0ea73fb66e0b341d5e4892ae41c523fe028c2e00",
+      "args": [
+        "--version=five-05",
+        "--world=output/K-interior-world-candidate.json",
+        "--output=output/K-preserved-J-five-shop-routes.json"
+      ],
+      "exit": 0,
+      "log": "output/K-preserved-J-five-shop-routes.log"
+    }
+  ],
+  "sourceViews": [
+    {
+      "view": "entry-day",
+      "file": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/entry-day.png",
+      "sha256": "f90f7d9d82d4c722197b4f08645deac98bcbab0d287626287321173744ec6f3f",
+      "sourceSha256": "d810bf3b1a81f7534c7979d91aeeabcd67f3984d392ebf208332848c95763d3d",
+      "actualBlenderRender": true
+    },
+    {
+      "view": "bridge-night",
+      "file": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/bridge-night.png",
+      "sha256": "001e579d94981685727afb2d8881d099a24806acab4a57836a2a3ef4cc59c4aa",
+      "sourceSha256": "d810bf3b1a81f7534c7979d91aeeabcd67f3984d392ebf208332848c95763d3d",
+      "actualBlenderRender": true
+    },
+    {
+      "view": "bridge-review-fill",
+      "file": "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/bridge-review-fill.png",
+      "sha256": "3101488462bf446d5fafeb51f3e90db36bca70873213fb44352a81f28a2e0957",
+      "sourceSha256": "d810bf3b1a81f7534c7979d91aeeabcd67f3984d392ebf208332848c95763d3d",
+      "actualBlenderRender": true,
+      "reviewFillOnly": true,
+      "runtimeLightingAccepted": false
+    },
+    {
+      "view": "opening-down-day",
+      "file": "assets/production/world-v1/interior-fixes-k/anime-house3-01/opening-down-day.png",
+      "sha256": "5f06feddf11b56b849d974744ac4daf5bcd694526bddcc32527c7c85ebbe9c1e",
+      "sourceSha256": "22556155645983be0a58c3f78ce400ce73ead74a73a28e1c271bed64893a26ce",
+      "actualBlenderRender": true,
+      "scope": "Actual room source and new atrium/guard geometry; in-memory review lights only, not runtime/native approval"
+    },
+    {
+      "view": "stairs-close-day",
+      "file": "assets/production/world-v1/interior-fixes-k/anime-house3-01/stairs-close-day.png",
+      "sha256": "1943b095b9b0090903b5c39da390aba93655f86ac8ed48e7bf07c650f35be727",
+      "sourceSha256": "22556155645983be0a58c3f78ce400ce73ead74a73a28e1c271bed64893a26ce",
+      "actualBlenderRender": true,
+      "scope": "Actual room source and new atrium/guard geometry; in-memory review lights only, not runtime/native approval"
+    },
+    {
+      "view": "stairs-close-review-fill",
+      "file": "assets/production/world-v1/interior-fixes-k/anime-house3-01/stairs-close-review-fill.png",
+      "sha256": "f8a5355ebf806cdf616c1f4f11a9febf5c8e54079f892728d63dfe8382df348b",
+      "sourceSha256": "22556155645983be0a58c3f78ce400ce73ead74a73a28e1c271bed64893a26ce",
+      "actualBlenderRender": true,
+      "reviewFillOnly": true,
+      "runtimeLightingAccepted": false,
+      "scope": "Actual room source and new atrium/guard geometry; in-memory review lights only, not runtime/native approval",
+      "reviewRejected": true,
+      "rejectionReason": "Camera position was accidentally overwritten by a local review-light variable; retained as failure evidence"
+    },
+    {
+      "view": "stairs-close-review-fill-v2",
+      "file": "assets/production/world-v1/interior-fixes-k/anime-house3-01/stairs-close-review-fill-v2.png",
+      "sha256": "5caff6730dc58703f6bdf3538888a01a3cb080b62077a2cf6ff0db66e2e5cdba",
+      "sourceSha256": "22556155645983be0a58c3f78ce400ce73ead74a73a28e1c271bed64893a26ce",
+      "actualBlenderRender": true,
+      "reviewFillOnly": true,
+      "runtimeLightingAccepted": false,
+      "scope": "Actual room source and new atrium/guard geometry; in-memory review lights only, not runtime/native approval"
+    }
+  ],
+  "sourceViewsPending": false,
+  "sourceVisualAccepted": false,
+  "nativeBrowserAcceptancePending": true,
+  "userApproved": false
+}

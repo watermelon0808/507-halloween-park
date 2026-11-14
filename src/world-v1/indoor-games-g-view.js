@@ -26,7 +26,7 @@ export async function loadIndoorGamesGView({stage,world,onNote,onError,deferInit
    if(key!=='STATIC'&&key!=='STAIRS'){
     // Each slot owns its pulse; meshes within that subtree still share.
     const materials=clonedMaterials.get(n)??new Map();clonedMaterials.set(n,materials);
-    n.traverse(o=>{if(!o.isMesh)return;restore.push([o,o.material]);o.material=[o.material].flat().map(m=>{if(!materials.has(m))materials.set(m,m.clone());return materials.get(m);});if(o.material.length===1)o.material=o.material[0];});
+    n.traverse(o=>{if(!o.isMesh)return;restore.push([o,o.material]);o.material=[o.material].flat().map(m=>{if(!materials.has(m)){const clone=m.clone();if(m.userData.fixtureSelfLightContract){clone.onBeforeCompile=m.onBeforeCompile;clone.customProgramCacheKey=m.customProgramCacheKey;}materials.set(m,clone);}return materials.get(m);});if(o.material.length===1)o.material=o.material[0];});
    }
   }nodes.set(r.id,map);
  }}

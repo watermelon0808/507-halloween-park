@@ -157,3 +157,9 @@ test('J06 rejects deleted actual GLB glass faces even if the outer raw and evide
 test('J06 rejects repeated body probes and a saved fly-mode ground false positive',()=>{
  for(const change of[v=>{v.windowBodyProbeMode='fly';},v=>{v.windowProbes[1]=structuredClone(v.windowProbes[0]);},v=>{v.windowProbes[0].from=structuredClone(v.windowProbes[0].to);}]){const f=j06Fixture(),ref=f.world.localAcceptanceJ.collisionCorrection,v=JSON.parse(f.readFile(ref.verification));change(v);const bytes=Buffer.from(JSON.stringify(v));f.bytes.set(ref.verification,bytes);ref.verificationSha256=hash(bytes);assert.throws(()=>f.run(),/J06|Assertion|walk/);}
 });
+
+test('J06 accepts only explicit K inheritance while replaying unchanged historical J source evidence',()=>{
+ const f=j06Fixture();f.world.build='20261115K';f.world.localAcceptanceK={inheritedJ:{build:'20261115J',worldSha256:'823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5',codeCommit:'05ff816a432fe50d3c09f1e5107f95fa773934eb'}};assert.equal(f.run().proof.actualPanes,12);
+ for(const key of['build','worldSha256','codeCommit']){const bad=j06Fixture();bad.world.build=f.world.build;bad.world.localAcceptanceK=structuredClone(f.world.localAcceptanceK);bad.world.localAcceptanceK.inheritedJ[key]='wrong';assert.throws(()=>bad.run(),/exact inherited J checkpoint/);}
+ const source=JSON.parse(f.readFile(f.patch.sourceEvidence));source.worldBuild='20261115K';f.saveEvidence('sourceEvidence',source);assert.throws(()=>f.run(),/20261115J/,'Historical J source evidence cannot be relabelled K');
+});
