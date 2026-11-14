@@ -1,0 +1,171 @@
+TAP version 13
+# Subtest: academy configuration validates actual paved routes, a detour around the old lesson pedestal, and all three-dimensional flight corridors
+ok 1 - academy configuration validates actual paved routes, a detour around the old lesson pedestal, and all three-dimensional flight corridors
+  ---
+  duration_ms: 17.1132
+  type: 'test'
+  ...
+# Subtest: fire then water creates a timed steam reaction; water alone, wrong identity and premature/future hits never complete the lesson
+ok 2 - fire then water creates a timed steam reaction; water alone, wrong identity and premature/future hits never complete the lesson
+  ---
+  duration_ms: 2.4606
+  type: 'test'
+  ...
+# Subtest: wet plus lightning is a genuine ordered reaction with six-second validity; fire dries the conductor
+ok 3 - wet plus lightning is a genuine ordered reaction with six-second validity; fire dries the conductor
+  ---
+  duration_ms: 1.14
+  type: 'test'
+  ...
+# Subtest: standing at a lesson or casting with no shared-authority projectile hit never gives progress, and hits are consumed once
+ok 4 - standing at a lesson or casting with no shared-authority projectile hit never gives progress, and hits are consumed once
+  ---
+  duration_ms: 2.7341
+  type: 'test'
+  ...
+# Subtest: actual shared broom physics can take off, pass three differently oriented rings, return, and finish a real landing before unlocking the guardian
+ok 5 - actual shared broom physics can take off, pass three differently oriented rings, return, and finish a real landing before unlocking the guardian
+  ---
+  duration_ms: 184.8943
+  type: 'test'
+  ...
+# Subtest: teleporting across rings, walking through them and teleporting straight to the landing cannot bypass the flight course
+ok 6 - teleporting across rings, walking through them and teleporting straight to the landing cannot bypass the flight course
+  ---
+  duration_ms: 0.9053
+  type: 'test'
+  ...
+# Subtest: guardian warning must be physically dodged before a wet-lightning counter can damage its shield; two valid counters complete the examination
+ok 7 - guardian warning must be physically dodged before a wet-lightning counter can damage its shield; two valid counters complete the examination
+  ---
+  duration_ms: 4.5486
+  type: 'test'
+  ...
+# Subtest: each student has independent checkpoints, retry retains course progress, and public state excludes private hit and motion history
+ok 8 - each student has independent checkpoints, retry retains course progress, and public state excludes private hit and motion history
+  ---
+  duration_ms: 1.2038
+  type: 'test'
+  ...
+# Subtest: remote, busy, airborne, stale and cooldown retries are rejected without changing the examination
+ok 9 - remote, busy, airborne, stale and cooldown retries are rejected without changing the examination
+  ---
+  duration_ms: 2.6248
+  type: 'test'
+  ...
+# Subtest: academy uses real travelling hits, latest moving aim, private per-student reactions and no daylight or six-player gate
+ok 10 - academy uses real travelling hits, latest moving aim, private per-student reactions and no daylight or six-player gate
+  ---
+  duration_ms: 9782.8122
+  type: 'test'
+  ...
+# Two real WebSockets and production server/projectile physics; authoritative placement only at actual court coordinates. The eight module tests cover physical flying/landing and guardian completion separately.
+# Subtest: academy rejects forged completion, grants the badge only at mentor turn-in, and replay resets private course state
+ok 11 - academy rejects forged completion, grants the badge only at mentor turn-in, and replay resets private course state
+  ---
+  duration_ms: 7784.3636
+  type: 'test'
+  ...
+# This completion-boundary case explicitly injects a finished private server fixture; it tests authorization and reward persistence, not an end-to-end playthrough.
+# Subtest: forest is an independent four-stage grounded adventure and arbitrary client feed requests cannot skip observation or award a stamp
+ok 12 - forest is an independent four-stage grounded adventure and arbitrary client feed requests cannot skip observation or award a stamp
+  ---
+  duration_ms: 7700.7671
+  type: 'test'
+  ...
+# Subtest: map exit cancels forest escort/feed and academy flight/guardian without checkpoint rebound, stale attacks or rewards; both can restart
+ok 13 - map exit cancels forest escort/feed and academy flight/guardian without checkpoint rebound, stale attacks or rewards; both can restart
+  ---
+  duration_ms: 9179.6191
+  type: 'test'
+  ...
+# Private stage/telegraph fixtures target exit boundaries only; actual production map travel, preparation, arrival, cleanup and restart run through a real loopback WebSocket. This is not a browser playthrough.
+# Subtest: real map transit exits lava eruptions, deep water and a live anime warning without damage, rebound or stale hits
+ok 14 - real map transit exits lava eruptions, deep water and a live anime warning without damage, rebound or stale hits
+  ---
+  duration_ms: 8577.0742
+  type: 'test'
+  ...
+# Authority placement reaches actual hazard/water coordinates only. Stage, attacks and hazard clocks are not injected; real production warning timing and a loopback WebSocket travel request exercise exit and restart.
+# Subtest: academy retry protocol rejects remote, busy and repeated requests without interrupting actions or changing course progress
+ok 15 - academy retry protocol rejects remote, busy and repeated requests without interrupting actions or changing course progress
+  ---
+  duration_ms: 8078.2816
+  type: 'test'
+  ...
+# Private stage/charge and unfinished-action fixtures isolate recovery authorization; no browser UI entry for academy-retry currently exists.
+# Subtest: all three default mechanisms have actual terrain/architecture and water validation, while unsupported or impossible layouts do not silently open
+ok 16 - all three default mechanisms have actual terrain/architecture and water validation, while unsupported or impossible layouts do not silently open
+  ---
+  duration_ms: 185.7912
+  type: 'test'
+  ...
+# Subtest: real shared walking physics can wait out three lava warnings and cross every gate without an E press
+ok 17 - real shared walking physics can wait out three lava warnings and cross every gate without an E press
+  ---
+  duration_ms: 137.9044
+  type: 'test'
+  ...
+# Subtest: lava is a real timed hazard and friendly failure retains cleared progress and a validated safe checkpoint
+ok 18 - lava is a real timed hazard and friendly failure retains cleared progress and a validated safe checkpoint
+  ---
+  duration_ms: 96.5094
+  type: 'test'
+  ...
+# Subtest: standing in a gate, teleporting across it, or flying does not count as physically walking through
+ok 19 - standing in a gate, teleporting across it, or flying does not count as physically walking through
+  ---
+  duration_ms: 156.0405
+  type: 'test'
+  ...
+# Subtest: real shared dive physics follows the wet-airlock route through three gates at three actual depths
+ok 20 - real shared dive physics follows the wet-airlock route through three gates at three actual depths
+  ---
+  duration_ms: 316.0608
+  type: 'test'
+  ...
+# Subtest: dry walking, surface-only swim mode, reverse crossing and a teleport cannot collect the deep gates
+ok 21 - dry walking, surface-only swim mode, reverse crossing and a teleport cannot collect the deep gates
+  ---
+  duration_ms: 159.3643
+  type: 'test'
+  ...
+# Subtest: actual cast windups, travel time, live aiming and correct elements are required for all three Blender-template spirits
+ok 22 - actual cast windups, travel time, live aiming and correct elements are required for all three Blender-template spirits
+  ---
+  duration_ms: 47.609
+  type: 'test'
+  ...
+# Subtest: wrong direction, wrong element and an actual occluding world collider do not award a spirit hit
+ok 23 - wrong direction, wrong element and an actual occluding world collider do not award a spirit hit
+  ---
+  duration_ms: 121.4038
+  type: 'test'
+  ...
+# Subtest: a visible 1.2-second enemy warning can be dodged; ignoring it causes a friendly checkpoint failure
+ok 24 - a visible 1.2-second enemy warning can be dodged; ignoring it causes a friendly checkpoint failure
+  ---
+  duration_ms: 47.0323
+  type: 'test'
+  ...
+# Subtest: voluntary transit cancels all three regional challenges before hazards or arriving hits can resolve
+ok 25 - voluntary transit cancels all three regional challenges before hazards or arriving hits can resolve
+  ---
+  duration_ms: 95.4096
+  type: 'test'
+  ...
+# Subtest: public challenge state is detached and contains only visible targets/progress, never private movement or cast history
+ok 26 - public challenge state is detached and contains only visible targets/progress, never private movement or cast history
+  ---
+  duration_ms: 61.5645
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 51464.7527

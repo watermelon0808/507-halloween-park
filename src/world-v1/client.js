@@ -25,7 +25,7 @@ import {terrainSafeCameraEnd,cameraBodyOpacity,cameraSideAngles} from './camera-
 import {getGroundSurface} from './terrain-rules.js';
 import {createFireworksAudio} from './fireworks-audio.js';
 import {getParadePose,getParadeState} from './parade-rules.js';
-import {castAim} from './aim-control.js';
+import {castAim,getCastAimMode} from './aim-control.js';
 import {loadElementCombatView} from './element-combat-view.js';
 import {loadForestAdventureView} from './forest-adventure-view.js';
 import {loadAcademyAdventureView} from './academy-adventure-view.js';
@@ -76,9 +76,9 @@ let photographCamera=false,photoCameraUntil=0,lastPhotoCameraId=null;
 let noticeExpiresAt=0,visitorMap=null,cameraSide=0,passportAt=0;
 const rideCamera=createRideCamera();
 let lookDrag=null,suppressLookClick=false,pointerLockFailed=false,frameInput=null,rightAim=false,lookAim=false;
-// Migrate the old implicit avatar-facing default. Aim follows the visible
-// reticle even after every movement key is released; facing is presentation.
-let aimMode=localStorage.getItem('world-v1-aim-mode-v2')||'reticle';$('#aim-mode').value=aimMode;
+// Free third-person casting keeps the visitor's facing. Deliberate look input,
+// right-button aiming and first person still follow the current camera aim.
+let aimMode=getCastAimMode(localStorage);$('#aim-mode').value=aimMode;
 const room=(params.get('room')||'CLASS507').slice(0,32);
 const worldClock=createWorldClock(Date.now()/1000,performance.now()),prediction=createWorldPrediction();
 const now=()=>worldClock.now(performance.now());
@@ -126,7 +126,7 @@ $('#invite-copy').onclick=async()=>{
 function requestInteraction(){if(!nearest)return;if(nearest.canInteract===false){notify(nearest.prompt,2500);return;}send({type:'interact',npcId:nearest.id});}
 $('#interact').onclick=requestInteraction;
 $('#quality').onchange=e=>{stage.setQuality(e.target.value);localStorage.setItem('world-v1-quality',e.target.value);notify('画质已调整；特效密度在下次进入时应用。');};
-$('#aim-mode').onchange=e=>{aimMode=e.target.value;localStorage.setItem('world-v1-aim-mode-v2',aimMode);};
+$('#aim-mode').onchange=e=>{aimMode=e.target.value;localStorage.setItem('world-v1-aim-mode-v3',aimMode);};
 $('#reduced-motion').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#reduced-motion').onchange=e=>stage.setReducedMotion(e.target.checked);
 $('#mute').checked=localStorage.getItem('world-v1-muted')==='true';audio.setMuted($('#mute').checked);fireworksAudio.setMuted($('#mute').checked);$('#mute').onchange=e=>{audio.setMuted(e.target.checked);fireworksAudio.setMuted(e.target.checked);indoorView?.setMuted(e.target.checked);indoorGView?.setMuted(e.target.checked);localStorage.setItem('world-v1-muted',e.target.checked);};

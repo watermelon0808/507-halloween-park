@@ -61,7 +61,7 @@ export function createWorldPrediction(){
   // the last rendered frame would manufacture a fresh one-frame lag at 20Hz.
   const aligned=old&&gap>0&&gap<=.25?integrate(copy(old),lastInput??zero(old),authority.updatedAt,environment):old;
   const shown=aligned?{x:aligned.position.x+offset.x,y:aligned.position.y+offset.y,z:aligned.position.z+offset.z}:null;
-  const hard=!old||gap>.5||old.id!==authority.id||old.travelEpoch!==authority.travelEpoch||!!relocated||!!old.ride||!!authority.ride;
+  const hard=!old||old.id!==authority.id||old.travelEpoch!==authority.travelEpoch||!!relocated||!!old.ride||!!authority.ride;
   // Receipt of an older stationary snapshot does not acknowledge a short tap.
   // Keep that speculative locomotion until the corresponding edge is actually
   // consumed, while still accepting inventory/quest/server action fields.
@@ -88,7 +88,24 @@ export function createWorldPrediction(){
   const amount=1-Math.exp(-Math.max(0,dt)*10),length=Math.hypot(offset.x,offset.y,offset.z),factor=length?Math.min(amount,Math.max(0,dt)*4/length):0;
   const correction={x:-offset.x*factor,y:-offset.y*factor,z:-offset.z*factor},move={x:state.position.x-before.x,y:state.position.y-before.y,z:state.position.z-before.z};let bounded=factor<amount&&length>.000001;
   const horizontal=Math.hypot(move.x,move.z);if(horizontal>.000001)lastMotion={x:move.x/horizontal,z:move.z/horizontal};
-  for(const axis of ['x','y','z'])if(Math.abs(move[axis])>.000001&&correction[axis]*move[axis]<0&&Math.abs(correction[axis])>Math.abs(move[axis])*.5){correction[axis]=-move[axis]*.5;bounded=true;}if(bounded)boundedCorrections++;
+  for(const axis of ['x','y','z'])if(Math.abs(move[axis])>.000001&&correction[axis]*move[axis]<0&&Math.abs(correction[axis])>Math.abs(move[axis])*.5){correction[axis]=-move[axis]*.5;bounded=true;}
+  // A packet may already have advanced simulation to this frame's time.
+  // Bound against the last drawn point as well, including a zero-step frame;
+  // lateral corrections and corrections after release still converge normally.
+  const inputLength=Math.hypot(input.forward,input.strafe);
+  if(lastPresented&&inputLength>.000001&&!state.blocked&&!state.ride){
+   const x=(-Math.sin(input.yaw)*input.forward+Math.cos(input.yaw)*input.strafe)/inputLength,z=(-Math.cos(input.yaw)*input.forward-Math.sin(input.yaw)*input.strafe)/inputLength;
+   const progress=(state.position.x+offset.x-lastPresented.x)*x+(state.position.z+offset.z-lastPresented.z)*z,along=correction.x*x+correction.z*z,limit=-Math.max(0,progress)*.5;
+   if(along<limit){correction.x+=(limit-along)*x;correction.z+=(limit-along)*z;bounded=true;}
+  }
+  // Flight/dive lift is an independent velocity axis, not a normalized 3D
+  // movement vector. Broom choreography and surface swimming own their height.
+  const motionAction=state.action,freeLift=(state.mode==='fly'||state.mode==='dive')&&!['broom-takeoff','broom-land'].includes(motionAction?.kind)&&(!motionAction||time>=motionAction.endAt||motionAction.element||motionAction.kind==='jump');
+  if(lastPresented&&freeLift&&Math.abs(input.lift)>.000001&&!state.blocked&&!state.ride){
+   const sign=Math.sign(input.lift),progress=(state.position.y+offset.y-lastPresented.y)*sign,along=correction.y*sign,limit=-Math.max(0,progress)*.5;
+   if(along<limit){correction.y=limit*sign;bounded=true;}
+  }
+  if(bounded)boundedCorrections++;
   offset.x+=correction.x;offset.y+=correction.y;offset.z+=correction.z;
   // After a negotiated tap, a tiny presentation-only stop offset may wait
   // for the next movement. Clamp against the last drawn frame, not an

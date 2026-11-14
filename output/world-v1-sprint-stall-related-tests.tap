@@ -1,0 +1,118 @@
+TAP version 13
+# Subtest: fresh server snapshot cannot hold a newly pressed movement behind an asymmetric clock
+ok 1 - fresh server snapshot cannot hold a newly pressed movement behind an asymmetric clock
+  ---
+  duration_ms: 47.2584
+  type: 'test'
+  ...
+# Subtest: view/movement yaw remains independent from validated casting yaw and body faces its spell
+ok 2 - view/movement yaw remains independent from validated casting yaw and body faces its spell
+  ---
+  duration_ms: 10.5842
+  type: 'test'
+  ...
+# Subtest: 3D body turns to actual movement while aim, fishing, flight and seats keep their own direction
+ok 3 - 3D body turns to actual movement while aim, fishing, flight and seats keep their own direction
+  ---
+  duration_ms: 0.9056
+  type: 'test'
+  ...
+# Subtest: network arrival jitter cannot move the action clock backwards or change its rate per state packet
+ok 4 - network arrival jitter cannot move the action clock backwards or change its rate per state packet
+  ---
+  duration_ms: 0.7576
+  type: 'test'
+  ...
+# Subtest: 20Hz delayed authoritative packets replay local inputs without backwards walking or frame-rate lost movement
+ok 5 - 20Hz delayed authoritative packets replay local inputs without backwards walking or frame-rate lost movement
+  ---
+  duration_ms: 222.7695
+  type: 'test'
+  ...
+# Subtest: small authority corrections stay continuous, real travel snaps, and camera arm expands without bouncing
+ok 6 - small authority corrections stay continuous, real travel snaps, and camera arm expands without bouncing
+  ---
+  duration_ms: 7.1795
+  type: 'test'
+  ...
+# Subtest: focus loss clears prediction input even while background rendering is suspended
+ok 7 - focus loss clears prediction input even while background rendering is suspended
+  ---
+  duration_ms: 50.0583
+  type: 'test'
+  ...
+# Subtest: 8 FPS prediction keeps real-time walking, simultaneous climbing and moving aimed casting aligned with 60 FPS
+ok 8 - 8 FPS prediction keeps real-time walking, simultaneous climbing and moving aimed casting aligned with 60 FPS
+  ---
+  duration_ms: 44.9034
+  type: 'test'
+  ...
+# Subtest: flight faces all horizontal travel directions independently of camera, while hover and vertical motion retain heading
+ok 9 - flight faces all horizontal travel directions independently of camera, while hover and vertical motion retain heading
+  ---
+  duration_ms: 0.4597
+  type: 'test'
+  ...
+# Subtest: a better early RTT settles an asymmetric welcome in seconds with monotonic bounded-rate time
+ok 10 - a better early RTT settles an asymmetric welcome in seconds with monotonic bounded-rate time
+  ---
+  duration_ms: 0.4091
+  type: 'test'
+  ...
+# Subtest: 800ms ordered packet bursts and server pauses cannot reverse clear-path walk, sprint, flight or diving
+ok 11 - 800ms ordered packet bursts and server pauses cannot reverse clear-path walk, sprint, flight or diving
+  ---
+  duration_ms: 9118.2498
+  type: 'test'
+  ...
+# Subtest: visual reconciliation obeys a newly authoritative wall and preserves real relocation and ride snaps
+ok 12 - visual reconciliation obeys a newly authoritative wall and preserves real relocation and ride snaps
+  ---
+  duration_ms: 8.661
+  type: 'test'
+  ...
+# Subtest: neutral input still stops promptly and stationary corrections converge instead of retaining a permanent offset
+ok 13 - neutral input still stops promptly and stationary corrections converge instead of retaining a permanent offset
+  ---
+  duration_ms: 33.7047
+  type: 'test'
+  ...
+# Subtest: a short tap is retained while old neutral snapshots have not consumed its release edge, then the actual ack reconciles without recoil
+ok 14 - a short tap is retained while old neutral snapshots have not consumed its release edge, then the actual ack reconciles without recoil
+  ---
+  duration_ms: 62.3631
+  type: 'test'
+  ...
+# Subtest: pending control edges cannot hide authoritative walls, travel, ride boarding or a mode change
+ok 15 - pending control edges cannot hide authoritative walls, travel, ride boarding or a mode change
+  ---
+  duration_ms: 3.4814
+  type: 'test'
+  ...
+# Subtest: same-epoch server then joint stalls cannot pull a continuously sprinting presentation backwards
+ok 16 - same-epoch server then joint stalls cannot pull a continuously sprinting presentation backwards
+  ---
+  duration_ms: 227.0013
+  type: 'test'
+  ...
+# Subtest: a snapshot already at this frame time permits lateral correction but cannot reverse held movement; the offset still converges
+ok 17 - a snapshot already at this frame time permits lateral correction but cannot reverse held movement; the offset still converges
+  ---
+  duration_ms: 47.8017
+  type: 'test'
+  ...
+# Subtest: a slightly shorter acknowledged tap does not visibly roll backwards while idle; next movement converges
+ok 18 - a slightly shorter acknowledged tap does not visibly roll backwards while idle; next movement converges
+  ---
+  duration_ms: 126.0181
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9768.676

@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: same-epoch server then joint stalls cannot pull a continuously sprinting presentation backwards
+ok 1 - same-epoch server then joint stalls cannot pull a continuously sprinting presentation backwards
+  ---
+  duration_ms: 180.6844
+  type: 'test'
+  ...
+# Subtest: a snapshot already at this frame time permits lateral correction but cannot reverse held movement; the offset still converges
+ok 2 - a snapshot already at this frame time permits lateral correction but cannot reverse held movement; the offset still converges
+  ---
+  duration_ms: 27.0226
+  type: 'test'
+  ...
+# Subtest: free flight and actual underwater lift cannot reverse after zero-step stall recovery
+ok 3 - free flight and actual underwater lift cannot reverse after zero-step stall recovery
+  ---
+  duration_ms: 946.8096
+  type: 'test'
+  ...
+# Vertical shared-clock regression: [{"mode":"fly","lift":1,"forward":0,"maxReverse":0,"worst":null,"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":2.98001623377786e-11,"remainingDisplayError":2.539402324632285e-11,"hardSnaps":0,"boundedCorrections":64,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}},{"mode":"fly","lift":-1,"forward":0,"maxReverse":0,"worst":null,"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":2.98001623377786e-11,"remainingDisplayError":2.539402324632285e-11,"hardSnaps":0,"boundedCorrections":64,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}},{"mode":"fly","lift":1,"forward":1,"maxReverse":0,"worst":null,"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":0.0000015664540574769791,"remainingDisplayError":0.0000013348440957799283,"hardSnaps":0,"boundedCorrections":129,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}},{"mode":"dive","lift":1,"forward":0,"maxReverse":0,"worst":null,"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":3.2152058793144533e-13,"remainingDisplayError":2.739817720305457e-13,"hardSnaps":0,"boundedCorrections":41,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}},{"mode":"dive","lift":-1,"forward":0,"maxReverse":0,"worst":null,"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":3.197442310920451e-13,"remainingDisplayError":2.7246806058286317e-13,"hardSnaps":0,"boundedCorrections":41,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}}]
+# Subtest: free lift correction preserves independent horizontal/vertical speeds and settles after lift is released
+ok 4 - free lift correction preserves independent horizontal/vertical speeds and settles after lift is released
+  ---
+  duration_ms: 29.6461
+  type: 'test'
+  ...
+# Subtest: real broom landing and takeoff reconcile their scripted vertical movement despite opposite held lift
+ok 5 - real broom landing and takeoff reconcile their scripted vertical movement despite opposite held lift
+  ---
+  duration_ms: 57.2133
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1471.5432

@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: academy uses real travelling hits, latest moving aim, private per-student reactions and no daylight or six-player gate
+ok 1 - academy uses real travelling hits, latest moving aim, private per-student reactions and no daylight or six-player gate
+  ---
+  duration_ms: 7866.3228
+  type: 'test'
+  ...
+# Two real WebSockets and production server/projectile physics; authoritative placement only at actual court coordinates. The eight module tests cover physical flying/landing and guardian completion separately.
+# Subtest: academy rejects forged completion, grants the badge only at mentor turn-in, and replay resets private course state
+ok 2 - academy rejects forged completion, grants the badge only at mentor turn-in, and replay resets private course state
+  ---
+  duration_ms: 6944.192
+  type: 'test'
+  ...
+# This completion-boundary case explicitly injects a finished private server fixture; it tests authorization and reward persistence, not an end-to-end playthrough.
+# Subtest: forest is an independent four-stage grounded adventure and arbitrary client feed requests cannot skip observation or award a stamp
+ok 3 - forest is an independent four-stage grounded adventure and arbitrary client feed requests cannot skip observation or award a stamp
+  ---
+  duration_ms: 6547.969
+  type: 'test'
+  ...
+# Subtest: map exit cancels forest escort/feed and academy flight/guardian without checkpoint rebound, stale attacks or rewards; both can restart
+ok 4 - map exit cancels forest escort/feed and academy flight/guardian without checkpoint rebound, stale attacks or rewards; both can restart
+  ---
+  duration_ms: 7965.0756
+  type: 'test'
+  ...
+# Private stage/telegraph fixtures target exit boundaries only; actual production map travel, preparation, arrival, cleanup and restart run through a real loopback WebSocket. This is not a browser playthrough.
+# Subtest: real map transit exits lava eruptions, deep water and a live anime warning without damage, rebound or stale hits
+ok 5 - real map transit exits lava eruptions, deep water and a live anime warning without damage, rebound or stale hits
+  ---
+  duration_ms: 7380.9884
+  type: 'test'
+  ...
+# Authority placement reaches actual hazard/water coordinates only. Stage, attacks and hazard clocks are not injected; real production warning timing and a loopback WebSocket travel request exercise exit and restart.
+# Subtest: academy retry protocol rejects remote, busy and repeated requests without interrupting actions or changing course progress
+ok 6 - academy retry protocol rejects remote, busy and repeated requests without interrupting actions or changing course progress
+  ---
+  duration_ms: 6856.4325
+  type: 'test'
+  ...
+# Private stage/charge and unfinished-action fixtures isolate recovery authorization; no browser UI entry for academy-retry currently exists.
+# Subtest: G real WS: two owners, authoritative E windup/contact, actual held-prop whitelist, placement and timed reward
+ok 7 - G real WS: two owners, authoritative E windup/contact, actual held-prop whitelist, placement and timed reward
+  ---
+  duration_ms: 7624.3005
+  type: 'test'
+  ...
+# Two real local WebSocket clients and an isolated actual G server. Explicit server-authority fixtures set safe player positions and clock; this is not a browser walk-through, public-network check, or user playtest.
+# Subtest: G real WS: daytime real projectile hits only the owner-private target; nonowner state cannot be forged or damaged
+ok 8 - G real WS: daytime real projectile hits only the owner-private target; nonowner state cannot be forged or damaged
+  ---
+  duration_ms: 6853.5919
+  type: 'test'
+  ...
+# Two real local WebSocket clients and an isolated actual G server. Explicit server-authority fixtures set safe player positions and clock; this is not a browser walk-through, public-network check, or user playtest.
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43846.9599

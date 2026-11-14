@@ -1,0 +1,112 @@
+{
+  "checkedAt": "2026-11-14T15:00:21.180Z",
+  "scope": "Local source CPU gameplay recovery verification; not a browser playthrough or a completed 1.0 release.",
+  "formalRelease": false,
+  "tests": {
+    "command": "node --test --test-reporter=tap tests/world-v1-academy-adventure.test.mjs tests/world-v1-distinct-region-challenges.test.mjs tests/world-v1-adventure-server.test.mjs",
+    "tests": 26,
+    "passed": 26,
+    "failed": 0,
+    "durationMs": 51464.7527,
+    "log": "output/local-adventure-exit-20261114.tap",
+    "logSha256": "3079db9b327dc1314f7e15de91a48f01350ca6f3d12a7596ef1f76e1eb5fef30"
+  },
+  "changes": [
+    {
+      "module": "src/world-v1/forest-adventure.js",
+      "behavior": "Voluntary zone transit clears the active forest quest and pending feeding/following state without checkpoint rebound."
+    },
+    {
+      "module": "src/world-v1/academy-adventure.js",
+      "behavior": "Voluntary transit clears the active academy quest and guardian warning. Retry requires an idle normal grounded walker within 3 metres of the current safe checkpoint, with no active retry cooldown."
+    },
+    {
+      "module": "src/world-v1/distinct-region-challenges.js",
+      "behavior": "Voluntary transit clears the active underground, ocean or anime quest, hazard attack timer, movement history and consumed-cast state before hazard or hit processing."
+    }
+  ],
+  "exitChecks": {
+    "forest": [
+      "escort fixture plus real WebSocket map transit",
+      "feeding fixture plus real WebSocket map transit"
+    ],
+    "academy": [
+      "flight fixture plus real WebSocket map transit",
+      "guardian warning fixture plus real WebSocket map transit"
+    ],
+    "underground": "Actual production eruption timing, authority placement at the real first gate, real WebSocket map transit.",
+    "ocean": "Authority placement in the actual wet airlock path in dive mode, real WebSocket map transit.",
+    "anime": "Actual production warning timing with no stage or attack injection, real WebSocket map transit.",
+    "assertions": [
+      "Requested entry destination reached after the five-second transit.",
+      "No checkpoint rebound, extra travel epoch, unintended failure, stamp or souvenir.",
+      "Private course map removed; existing host start creates a fresh stage-zero course."
+    ]
+  },
+  "retryChecks": {
+    "normalUiEntry": false,
+    "normalReplayEntry": "Existing academy mentor start choice.",
+    "ruleRejectedUnchanged": [
+      "remote",
+      "unfinished cast",
+      "transit",
+      "ride",
+      "fly",
+      "airborne",
+      "giant",
+      "cooldown",
+      "stale clock",
+      "completed course"
+    ],
+    "protocolRejectedUnchanged": [
+      "remote",
+      "unfinished cast",
+      "repeated retry during cooldown"
+    ],
+    "validNearRetry": "Retains completed courses and one existing guardian charge."
+  },
+  "preservedFailureChecks": [
+    "Existing lava eruption damage and checkpoint progress test passes.",
+    "Existing anime ignored-warning failure and dodged-warning tests pass.",
+    "Existing academy guardian ignored-warning failure and two real counter windows test passes."
+  ],
+  "uiTextHygiene": {
+    "skill": "clean-user-facing-text",
+    "report": "output/local-adventure-exit-20261114-text-hygiene.json",
+    "scope": "Only the seven new reader-facing status/error messages; code and raw test evidence were not cleaned.",
+    "layerAOnly": true,
+    "suspiciousTotal": 0
+  },
+  "files": [
+    {
+      "path": "src/world-v1/forest-adventure.js",
+      "sha256": "2525f2f72db1acae47b3801818341eaadee7882cf1feaeb2724b98bb4d1fd78f"
+    },
+    {
+      "path": "src/world-v1/academy-adventure.js",
+      "sha256": "7e2e0482b3911925d0639c6a91e8a6e19007557398346da5c5a19225dc0bc8f7"
+    },
+    {
+      "path": "src/world-v1/distinct-region-challenges.js",
+      "sha256": "112452d7087dbe59046a7b166dc951365e4a04087ceae22e25f784f9f9e48388"
+    },
+    {
+      "path": "tests/world-v1-adventure-server.test.mjs",
+      "sha256": "1c8bef4cc010fcfc5c0f6e5ace9cfd21eaa8c8896d08444750ae317dba1f0ccb"
+    },
+    {
+      "path": "tests/world-v1-academy-adventure.test.mjs",
+      "sha256": "b5e957c0ccffdc10709a6d226fe39955619ef523f8d6481fc67d810517b6cdec"
+    },
+    {
+      "path": "tests/world-v1-distinct-region-challenges.test.mjs",
+      "sha256": "5a419f9276b46c540dc19835090c85b6b76d557f9cfa51bf6c071060344f6f45"
+    }
+  ],
+  "limits": [
+    "No browser, GPU, network reachability, full test suite, or production/frozen-service changes.",
+    "No new academy retry UI was added; normal replay remains the mentor start choice.",
+    "All seven regional browser success/failure/replay/exit cycles still require native local acceptance.",
+    "Sky positional proximity acceptance remains an independently reported unresolved issue."
+  ]
+}

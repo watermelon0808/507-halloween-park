@@ -55,6 +55,9 @@ export function interactForestAdventure(state,id,player,{time,environment={},day
 }
 export function advanceForestAdventure(state,player,time,{environment={},dayMode='day',elementHits=[]}={}){
  if(!state)return{handled:false};if(!Number.isFinite(time)||time<state.updatedAt)return finish(state,state.updatedAt,dayMode);const raw=time-state.updatedAt,dt=raw>0&&raw<=.3?raw:0;state.updatedAt=time;
+ if(player?.action?.kind==='zone-transit'&&player.quest?.active?.regionId==='forest'&&player.quest.active.startedAt===state.startedAt&&(!state.ownerId||player.id===state.ownerId)){
+  state.pending=null;state._previous=null;state._trail=[];state.beast.moving=false;state.beast.waiting=false;clip(state,'idle',time);state.notice='已退出森林照料。返回守林人可重新领取，传送将继续。';player.quest.active=null;return finish(state,time,dayMode,{cancelled:true});
+ }
  if(!state.layout.available||state.stage>=TOTAL||!player||state.ownerId&&player.id!==state.ownerId)return finish(state,time,dayMode);
  const previous=state._previous,continuous=dt>0&&previous&&(previous.travelEpoch??0)===(player.travelEpoch??0)&&worldDistance(previous.position,player.position)<=(player.mode==='fly'?22:10)*dt+.4;
  state._previous={position:copy(player.position),travelEpoch:player.travelEpoch??0};

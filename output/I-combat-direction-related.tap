@@ -1,0 +1,262 @@
+TAP version 13
+# Subtest: third person casts follow eight intended travel headings with a stationary camera
+ok 1 - third person casts follow eight intended travel headings with a stationary camera
+  ---
+  duration_ms: 4.9208
+  type: 'test'
+  ...
+# Subtest: idle cast keeps actual body facing; first person and deliberate reticle override it
+ok 2 - idle cast keeps actual body facing; first person and deliberate reticle override it
+  ---
+  duration_ms: 0.1649
+  type: 'test'
+  ...
+# Subtest: vertical and diagonal casts remain normalized and do not mutate camera or movement input
+ok 3 - vertical and diagonal casts remain normalized and do not mutate camera or movement input
+  ---
+  duration_ms: 0.5716
+  type: 'test'
+  ...
+# Subtest: legacy forced-camera default does not override free third-person casting; a new deliberate choice is preserved
+ok 4 - legacy forced-camera default does not override free third-person casting; a new deliberate choice is preserved
+  ---
+  duration_ms: 0.1328
+  type: 'test'
+  ...
+# Subtest: a cast after turning round cannot use an older heartbeat to turn the actor180 degrees during preparation
+ok 5 - a cast after turning round cannot use an older heartbeat to turn the actor180 degrees during preparation
+  ---
+  duration_ms: 4.6766
+  type: 'test'
+  ...
+# Subtest: a vertical aimed cast preserves heading instead of inventing a180 degree turn
+ok 6 - a vertical aimed cast preserves heading instead of inventing a180 degree turn
+  ---
+  duration_ms: 0.268
+  type: 'test'
+  ...
+# Subtest: an omitted cast direction preserves current independent aim before saving the accepted preparation pose
+ok 7 - an omitted cast direction preserves current independent aim before saving the accepted preparation pose
+  ---
+  duration_ms: 3.6516
+  type: 'test'
+  ...
+# Subtest: a cast without prior aim fields retains the body yaw/pitch fallback
+ok 8 - a cast without prior aim fields retains the body yaw/pitch fallback
+  ---
+  duration_ms: 0.1379
+  type: 'test'
+  ...
+# Subtest: an explicit accepted direction still overrides stale aim immediately and live moving aim can replace it during windup
+ok 9 - an explicit accepted direction still overrides stale aim immediately and live moving aim can replace it during windup
+  ---
+  duration_ms: 5.1493
+  type: 'test'
+  ...
+# Subtest: fire has actual windup and travels 24m/s instead of hitting its distant aim immediately
+ok 10 - fire has actual windup and travels 24m/s instead of hitting its distant aim immediately
+  ---
+  duration_ms: 31.9551
+  type: 'test'
+  ...
+# Subtest: actual moving-player inputs rotate aim during windup; the released shot uses current hand position and yaw/pitch
+ok 11 - actual moving-player inputs rotate aim during windup; the released shot uses current hand position and yaw/pitch
+  ---
+  duration_ms: 11.4127
+  type: 'test'
+  ...
+# Subtest: a delayed authority tick catches up at most 120ms from the real release, never full windup distance
+ok 12 - a delayed authority tick catches up at most 120ms from the real release, never full windup distance
+  ---
+  duration_ms: 1.8414
+  type: 'test'
+  ...
+# Subtest: authored thin wall blocks a swept projectile even across a long server tick
+ok 13 - authored thin wall blocks a swept projectile even across a long server tick
+  ---
+  duration_ms: 3.1582
+  type: 'test'
+  ...
+# Subtest: projectile volume hits an edge wall even when its centre ray clears it
+ok 14 - projectile volume hits an edge wall even when its centre ray clears it
+  ---
+  duration_ms: 3.222
+  type: 'test'
+  ...
+# Subtest: nearest target consumes the projectile; subsequent frames cannot duplicate the hit or respawn one action
+ok 15 - nearest target consumes the projectile; subsequent frames cannot duplicate the hit or respawn one action
+  ---
+  duration_ms: 2.3967
+  type: 'test'
+  ...
+# Subtest: range expiration is harmless and an authored deck blocks a downward projectile
+ok 16 - range expiration is harmless and an authored deck blocks a downward projectile
+  ---
+  duration_ms: 38.2538
+  type: 'test'
+  ...
+# Subtest: water extinguishes a burning target into one steam reaction, preserving wet status
+ok 17 - water extinguishes a burning target into one steam reaction, preserving wet status
+  ---
+  duration_ms: 7.5374
+  type: 'test'
+  ...
+# Subtest: a wet target hit by fire produces steam and consumes wetness rather than igniting
+ok 18 - a wet target hit by fire produces steam and consumes wetness rather than igniting
+  ---
+  duration_ms: 8.8184
+  type: 'test'
+  ...
+# Subtest: opposing moving fire and water orbs collide into spatial steam before either reaches a player
+ok 19 - opposing moving fire and water orbs collide into spatial steam before either reaches a player
+  ---
+  duration_ms: 9.1226
+  type: 'test'
+  ...
+# Subtest: wet lightning chains only to two nearby visible wet foes, not a dry or wall-occluded target
+ok 20 - wet lightning chains only to two nearby visible wet foes, not a dry or wall-occluded target
+  ---
+  duration_ms: 5.15
+  type: 'test'
+  ...
+# Subtest: lightning chain traces a wall even when the target is within five metres and wet
+ok 21 - lightning chain traces a wall even when the target is within five metres and wet
+  ---
+  duration_ms: 12.761
+  type: 'test'
+  ...
+# Subtest: water followed by ice freezes a real target for six seconds, and fire later melts it
+ok 22 - water followed by ice freezes a real target for six seconds, and fire later melts it
+  ---
+  duration_ms: 7.6471
+  type: 'test'
+  ...
+# Subtest: team 0 and numeric/string team ids cannot friendly-fire or receive chain lightning
+ok 23 - team 0 and numeric/string team ids cannot friendly-fire or receive chain lightning
+  ---
+  duration_ms: 78.2693
+  type: 'test'
+  ...
+# Subtest: private challenge targets belong to their actor; harmless scenery and the caster are never damageable
+ok 24 - private challenge targets belong to their actor; harmless scenery and the caster are never damageable
+  ---
+  duration_ms: 3.2269
+  type: 'test'
+  ...
+# Subtest: teleport epoch changes cancel in-flight projectiles, including a caster whose initial epoch was absent
+ok 25 - teleport epoch changes cancel in-flight projectiles, including a caster whose initial epoch was absent
+  ---
+  duration_ms: 3.2378
+  type: 'test'
+  ...
+# Subtest: boarding a ride or leaving the room cancels existing projectiles before they can deal remote damage
+ok 26 - boarding a ride or leaving the room cancels existing projectiles before they can deal remote damage
+  ---
+  duration_ms: 0.2112
+  type: 'test'
+  ...
+# Subtest: invalid action ids, clocks, prototype elements and cancelled actions cannot create or poison a projectile
+ok 27 - invalid action ids, clocks, prototype elements and cancelled actions cannot create or poison a projectile
+  ---
+  duration_ms: 0.2886
+  type: 'test'
+  ...
+# Subtest: public combat snapshots clone coordinates and reactions without exposing internal maps or owner epochs
+ok 28 - public combat snapshots clone coordinates and reactions without exposing internal maps or owner epochs
+  ---
+  duration_ms: 1.5355
+  type: 'test'
+  ...
+# Subtest: input accepts only bounded finite controls and safe monotonic sequence values
+ok 29 - input accepts only bounded finite controls and safe monotonic sequence values
+  ---
+  duration_ms: 1.1826
+  type: 'test'
+  ...
+# Subtest: epoch clock preserves action phases, moving aim and horizontal movement during all five casts
+ok 30 - epoch clock preserves action phases, moving aim and horizontal movement during all five casts
+  ---
+  duration_ms: 15.458
+  type: 'test'
+  ...
+# Subtest: jump has anticipation, a sampled arc, landing and recovery without locking sideways control
+ok 31 - jump has anticipation, a sampled arc, landing and recovery without locking sideways control
+  ---
+  duration_ms: 13.0873
+  type: 'test'
+  ...
+# Subtest: region AABBs stop swept movement and a real authored deck supports feet
+ok 32 - region AABBs stop swept movement and a real authored deck supports feet
+  ---
+  duration_ms: 8.6433
+  type: 'test'
+  ...
+# Subtest: takeoff/landing use real phase contact, descent starts immediately and steering remains live
+ok 33 - takeoff/landing use real phase contact, descent starts immediately and steering remains live
+  ---
+  duration_ms: 25.8646
+  type: 'test'
+  ...
+# Subtest: giant checks actual 3x avatar height and flight is blocked inside dry ocean city
+ok 34 - giant checks actual 3x avatar height and flight is blocked inside dry ocean city
+  ---
+  duration_ms: 0.2352
+  type: 'test'
+  ...
+# Subtest: continuous flight uses lift and water supports actual diving
+ok 35 - continuous flight uses lift and water supports actual diving
+  ---
+  duration_ms: 7.3573
+  type: 'test'
+  ...
+# Subtest: ride samples interpolate the real foot/eye and shortest quaternion with native looping
+ok 36 - ride samples interpolate the real foot/eye and shortest quaternion with native looping
+  ---
+  duration_ms: 0.5406
+  type: 'test'
+  ...
+# Subtest: Beijing day/night and deterministic hourly nighttime fireworks use seconds
+ok 37 - Beijing day/night and deterministic hourly nighttime fireworks use seconds
+  ---
+  duration_ms: 0.1605
+  type: 'test'
+  ...
+# Subtest: NPCs derive authored markers and proximity; forest no longer accepts the old click sequence
+ok 38 - NPCs derive authored markers and proximity; forest no longer accepts the old click sequence
+  ---
+  duration_ms: 4.4727
+  type: 'test'
+  ...
+# Subtest: travel applies only after its visible preparation and transition, and clears flight/fishing
+ok 39 - travel applies only after its visible preparation and transition, and clears flight/fishing
+  ---
+  duration_ms: 0.1763
+  type: 'test'
+  ...
+# Subtest: retained ancient marker mission completes only in order; other regions use physical challenges
+ok 40 - retained ancient marker mission completes only in order; other regions use physical challenges
+  ---
+  duration_ms: 3.1516
+  type: 'test'
+  ...
+# Subtest: directed skills hit actual solid rays and downward ground before their full range
+ok 41 - directed skills hit actual solid rays and downward ground before their full range
+  ---
+  duration_ms: 0.8155
+  type: 'test'
+  ...
+# Subtest: immutable spatial index retains cross-cell vertical solids and ray hits while discarding distant boxes
+ok 42 - immutable spatial index retains cross-cell vertical solids and ray hits while discarding distant boxes
+  ---
+  duration_ms: 0.5146
+  type: 'test'
+  ...
+1..42
+# tests 42
+# suites 0
+# pass 42
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 452.9933

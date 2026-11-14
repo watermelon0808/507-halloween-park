@@ -5,7 +5,9 @@ import crypto from 'node:crypto';
 import {gzip,brotliCompress,gunzipSync,brotliDecompressSync,constants} from 'node:zlib';
 import {promisify} from 'node:util';
 const root=path.resolve(import.meta.dirname,'..'),sha=b=>crypto.createHash('sha256').update(b).digest('hex'),gz=promisify(gzip),br=promisify(brotliCompress),records=[];
-const inputs=process.argv.slice(2);if(!inputs.length)inputs.push('src/world-v1/sky-shape-h-data.js');
+const args=process.argv.slice(2),reportOption=args.find(a=>a.startsWith('--report=')),inputs=args.filter(a=>a!==reportOption),reportFile=reportOption?.slice('--report='.length)||'output/H-runtime-static-compression.json';
+if(!reportFile.startsWith('output/')||path.relative(root,path.resolve(root,reportFile)).startsWith('..'))throw Error('Report must stay inside project output');
+if(!inputs.length)inputs.push('src/world-v1/sky-shape-h-data.js');
 for(const input of inputs){
  const file=path.resolve(root,input),relative=path.relative(root,file);if(relative.startsWith('..')||path.isAbsolute(relative)||!/^src[\\/]|^public[\\/]/.test(relative)||!['.js','.mjs','.css'].includes(path.extname(file)))throw Error('Use an explicit runtime JS/CSS file inside src or public');
  const before=await fs.stat(file),bytes=await fs.readFile(file),sourceSha256=sha(bytes),[gzipBytes,brotliBytes]=await Promise.all([gz(bytes,{level:9}),br(bytes,{params:{[constants.BROTLI_PARAM_QUALITY]:9,[constants.BROTLI_PARAM_MODE]:constants.BROTLI_MODE_TEXT}})]),after=await fs.stat(file);
@@ -20,4 +22,4 @@ for(const input of inputs){
  const final=await fs.stat(file);if(final.mtimeMs!==before.mtimeMs||sha(await fs.readFile(file))!==sourceSha256)throw Error('Runtime source changed before completion; rerun compression for the current source');
  records.push({source:relative.replaceAll('\\','/'),sourceBytes:bytes.length,sourceSha256,sourceMtimeMs:before.mtimeMs,originalUnchanged:true,encodings});
 }
-const report={scope:'Explicit working runtime JS/CSS precompression. No running service restarted, no source rewritten, no publication.',files:records};await fs.writeFile(path.join(root,'output/H-runtime-static-compression.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+const report={scope:'Explicit working runtime JS/CSS precompression. No running service restarted, no source rewritten, no publication.',files:records};await fs.writeFile(path.join(root,reportFile),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({report:reportFile,files:records.length,roundTripByteEquivalent:records.every(r=>r.encodings.every(e=>e.roundTripByteEquivalent))}));

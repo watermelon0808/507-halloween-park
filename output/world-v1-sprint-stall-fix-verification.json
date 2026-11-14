@@ -1,0 +1,152 @@
+{
+  "checkedAt": "2026-11-14T15:14:58.511Z",
+  "scope": "Local pure-CPU motion regression repair. Simulation results are not native browser, GPU, park collision-route, or real-device performance acceptance.",
+  "formalRelease": false,
+  "files": [
+    {
+      "path": "src/world-v1/motion.js",
+      "sha256": "a2b64fe697fff202496c2eda4e11c33bf1769376b47e3a5444d1cb097b194837"
+    },
+    {
+      "path": "tests/world-v1-sprint-stall.test.mjs",
+      "sha256": "18cda4bd3dd3c8d9c3dabe5fc75ee280adb2baf546e9dd1d83c22cad91e9993a"
+    }
+  ],
+  "rootCauses": [
+    "A same-epoch scheduling gap over 500ms incorrectly cleared the display offset as a hard relocation.",
+    "An authoritative snapshot could already be at the frame time, leaving zero local integration movement and bypassing the existing opposite-correction bound."
+  ],
+  "fix": [
+    "Keep same-epoch scheduling gaps on the normal reconciliation path. Player id changes, travel epochs, rides and implausible relocations retain hard transitions.",
+    "Additionally bound opposite correction by progress since the last displayed frame along the current input direction. Wall constraints still run after correction. Perpendicular correction and corrections after release remain active."
+  ],
+  "redBeforeFix": {
+    "file": "output/world-v1-sprint-stall-before.tap",
+    "tests": 2,
+    "passed": 0,
+    "failed": 2,
+    "durationMs": 406.1835,
+    "sha256": "2ba17eb64646fbe231c7705666f9166b3c87d17197a6072008a6248bcd2f1564"
+  },
+  "greenAfterFix": {
+    "file": "output/world-v1-sprint-stall-after.tap",
+    "tests": 2,
+    "passed": 2,
+    "failed": 0,
+    "durationMs": 438.2964,
+    "sha256": "d0140daa06a975fbb1fcd2cf6ee8f27533fe0b510fc01caa4c45f284265449ae"
+  },
+  "relatedTests": {
+    "file": "output/world-v1-sprint-stall-related-tests.tap",
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "durationMs": 9768.676,
+    "sha256": "887be3fa9157806ab0e17afdb970d7414d5b3d779823a5cfab9fcf3de0ca15d9"
+  },
+  "matrix": {
+    "fixture": "dev/audit-world-v1-sprint-stall.mjs",
+    "beforeFile": "output/world-v1-sprint-stall-cpu-before.json",
+    "afterFile": "output/world-v1-sprint-stall-cpu-audit.json",
+    "before": {
+      "cases": 54,
+      "durationMsEach": 60000,
+      "reverseCases": 6,
+      "maxReverseMetres": 2.2719995574951213,
+      "hardSnaps": 12,
+      "presentationClamps": 0,
+      "blockedFrames": 0,
+      "maxFinalDisplayOffsetMetres": 0.005247457440124474
+    },
+    "after": {
+      "cases": 54,
+      "durationMsEach": 60000,
+      "reverseCases": 0,
+      "maxReverseMetres": 0,
+      "hardSnaps": 0,
+      "presentationClamps": 0,
+      "blockedFrames": 0,
+      "maxFinalDisplayOffsetMetres": 0.005247457440124474
+    },
+    "sourceBefore": {
+      "motionBefore": "1e245de5b270fc6267a4c9cc2a04c0b4c3fdb5f18997bdb2b9cdd1f639039786",
+      "motionAfter": "1e245de5b270fc6267a4c9cc2a04c0b4c3fdb5f18997bdb2b9cdd1f639039786",
+      "rules": "d7ed0275b5eb17de8b54eeababdea6e0ea0c0372e4e713d8ce125d513dfa6266",
+      "inputEdges": "e0c75bff4414a7f16ec05b363cbab4fa17d0e4b0bcda6e10e7f9bc6cd8622a30"
+    },
+    "sourceAfter": {
+      "motionBefore": "a2b64fe697fff202496c2eda4e11c33bf1769376b47e3a5444d1cb097b194837",
+      "motionAfter": "a2b64fe697fff202496c2eda4e11c33bf1769376b47e3a5444d1cb097b194837",
+      "rules": "d7ed0275b5eb17de8b54eeababdea6e0ea0c0372e4e713d8ce125d513dfa6266",
+      "inputEdges": "e0c75bff4414a7f16ec05b363cbab4fa17d0e4b0bcda6e10e7f9bc6cd8622a30"
+    },
+    "fixedFaultCases": [
+      {
+        "fps": 8,
+        "tickMs": 50,
+        "beforeReverseMetres": 1.5000026702881541,
+        "afterReverseMetres": 0,
+        "beforeHardSnaps": 2,
+        "afterHardSnaps": 0,
+        "afterFinalOffsetMetres": 0
+      },
+      {
+        "fps": 8,
+        "tickMs": 62,
+        "beforeReverseMetres": 1.1800033570009774,
+        "afterReverseMetres": 0,
+        "beforeHardSnaps": 2,
+        "afterHardSnaps": 0,
+        "afterFinalOffsetMetres": 4.156519005280883e-7
+      },
+      {
+        "fps": 20,
+        "tickMs": 50,
+        "beforeReverseMetres": 1.999997329506897,
+        "afterReverseMetres": 0,
+        "beforeHardSnaps": 2,
+        "afterHardSnaps": 0,
+        "afterFinalOffsetMetres": 3.709162614788145e-7
+      },
+      {
+        "fps": 20,
+        "tickMs": 62,
+        "beforeReverseMetres": 1.7759984969943687,
+        "afterReverseMetres": 0,
+        "beforeHardSnaps": 2,
+        "afterHardSnaps": 0,
+        "afterFinalOffsetMetres": 0
+      },
+      {
+        "fps": 60,
+        "tickMs": 50,
+        "beforeReverseMetres": 2.2719995574951213,
+        "afterReverseMetres": 0,
+        "beforeHardSnaps": 2,
+        "afterHardSnaps": 0,
+        "afterFinalOffsetMetres": 0
+      },
+      {
+        "fps": 60,
+        "tickMs": 62,
+        "beforeReverseMetres": 1.979999771118166,
+        "afterReverseMetres": 0,
+        "beforeHardSnaps": 2,
+        "afterHardSnaps": 0,
+        "afterFinalOffsetMetres": 0
+      }
+    ]
+  },
+  "preservation": [
+    "Existing authoritative wall constraint test passes.",
+    "Existing travel epoch, ride and implausible relocation hard-transition tests pass.",
+    "Existing neutral-stop convergence, acknowledged short-tap settling, mode-change and pending-edge tests pass.",
+    "New zero-integration-step test proves lateral correction continues and the remaining offset converges after sustained running."
+  ],
+  "limits": [
+    "The matrix uses a shared authored flat support to isolate prediction and scheduling from scenery.",
+    "Continuous turning retains ongoing input-sampling offsets up to 5.25mm, equal to the baseline maximum; this is not a stopped-state convergence failure.",
+    "Native long-Shift and wall/travel cycles still require browser acceptance by the root agent.",
+    "No client, game-rules, service, browser or GPU changes were made for this fix."
+  ]
+}

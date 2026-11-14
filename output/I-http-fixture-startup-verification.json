@@ -1,0 +1,92 @@
+{
+  "checkedAt": "2026-11-14T16:24:57.890Z",
+  "scope": "CPU-only loopback HTTP and WebSocket diagnostics. No persistent server, world asset, browser, GPU or gameplay code was changed.",
+  "runtime": "v24.22.1",
+  "originalFailure": {
+    "log": "output/I-all-regression-02.tap",
+    "tests": [
+      "academy uses real travelling hits, latest moving aim, private per-student reactions and no daylight or six-player gate",
+      "G real WS: two owners, authoritative E windup/contact, actual held-prop whitelist, placement and timed reward"
+    ],
+    "phase": "Initial /api/world response JSON decode before any gameplay assertions",
+    "error": "TypeError: terminated / UND_ERR_SOCKET",
+    "socketBytesRead": 2948296,
+    "durationsMs": [
+      36575.0782,
+      34872.2047
+    ]
+  },
+  "cause": [
+    "Node fetch asynchronous gzip decoding remains paused during same-process CPU pressure. The HTTP response has already been fully transmitted when the default idle keep-alive timeout closes the socket; Undici reports an aborted body despite receiving the entire compressed response.",
+    "Both fixtures registered cleanup only after catalog fetch completed. A startup decode failure left the already listening server without a cleanup hook, keeping the test child alive."
+  ],
+  "controlledEvidence": {
+    "before": {
+      "log": "output/I-http-world-stall-before.log",
+      "method": "Real production /api/world; block the main thread for eight seconds immediately after fetch response headers, then await JSON.",
+      "keepAliveTimeoutMs": 5000,
+      "keepAliveTimeoutBufferMs": 1000,
+      "contentLength": 2948022,
+      "socketBytesRead": 2948302,
+      "result": "Reproduced terminated / UND_ERR_SOCKET after idle socket timeout."
+    },
+    "rejectedAlternative": {
+      "log": "output/I-http-world-connection-close-stall.log",
+      "method": "Same fetch stall with Connection: close.",
+      "result": "Node internal Undici Parser.finish assert(!this.paused) abort; not adopted."
+    },
+    "identityComparison": {
+      "log": "output/I-http-world-identity-stall.log",
+      "transferredBodyBytes": 22445327,
+      "result": "Completed after the same eight-second stall, but increases transfer size; not adopted."
+    },
+    "after": {
+      "log": "output/I-http-world-native-stall-after.log",
+      "method": "Same actual catalog and eight-second same-process stall; collect raw gzip using node:http and decode only after complete body.",
+      "durationMs": 8147,
+      "regions": 8,
+      "result": "Complete gzip CRC/length validation, JSON decode and app.close succeeded."
+    }
+  },
+  "changes": [
+    {
+      "file": "tests/world-v1-api-fixture.mjs",
+      "reason": "Use existing native HTTP test approach with a one-shot connection; assert HTTP status, gzip encoding and exact transferred length, then decode complete gzip and JSON. No retries or swallowed failures."
+    },
+    {
+      "file": "tests/world-v1-adventure-server.test.mjs",
+      "reason": "Register cleanup immediately after server creation and before catalog I/O; use strict compressed catalog reader. All gameplay assertions unchanged."
+    },
+    {
+      "file": "tests/world-v1-indoor-games-g-server.test.mjs",
+      "reason": "Same early cleanup and strict catalog reader; all gameplay assertions unchanged."
+    },
+    {
+      "file": "tests/world-v1-api-fixture.test.mjs",
+      "reason": "Exercise a multi-megabyte compressed body with a stalled main thread and closed peer. Reject HTTP error, truncated HTTP body, truncated gzip and invalid JSON."
+    }
+  ],
+  "verification": {
+    "before": {
+      "log": "output/I-http-fixtures-target-before.tap",
+      "passed": 8,
+      "failed": 0,
+      "durationMs": 43846.9599
+    },
+    "after": {
+      "log": "output/I-http-fixtures-target-after.tap",
+      "passed": 14,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "durationMs": 44181.2482
+    },
+    "testConcurrency": 2,
+    "testTimeoutMs": 60000
+  },
+  "limits": [
+    "The large all-suite CPU load triggered a reproducible Node in-process HTTP client/decompressor race; native HTTP verified the server response is complete. This does not establish a browser networking defect or prove performance under external clients.",
+    "Other tests using Node fetch for a same-process compressed response can encounter the same runtime behavior under prolonged CPU pressure. This change is limited to the two failed fixtures.",
+    "The full project regression rerun remains owned by the root agent."
+  ]
+}

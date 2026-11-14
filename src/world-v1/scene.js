@@ -23,6 +23,7 @@ import {PHOTO_PROP_IDS,validatePhotoProps,placePhotoProp,nearbyPhotoPropIds,sync
 import {createPhotoCameraProxy} from './photo-camera-proxy.js';
 import {createSpiritSystem} from './spirit-system.js';
 import {createTemplateTextureCache} from './template-textures-g1.js';
+import {calibratedAuthoredMarker,calibrateAuthoredDiffuser} from './authored-lighting.js';
 import {removeLegacySkyVisualsH,updateSkyVisibilityH} from './sky-world-view-h.js';
 
 const lerp=THREE.MathUtils.lerp;
@@ -125,6 +126,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
    if(n.userData.runtime_photo_camera_proxy)n.receiveShadow=false;
    for(const m of mats){if(['map','normalMap','roughnessMap','metalnessMap','emissiveMap'].some(channel=>m[channel]))mapped++;if(m.emissive?.getHex()&&!emissives.has(m))emissives.set(m,m.emissiveIntensity||1);
     const tuned=tuneNightMaterial(m);if(tuned){emissives.set(m,tuned.baseEmission);if(tuned.ordinaryLamp)ordinaryLampMaterials.add(m);}
+    const diffuser=calibrateAuthoredDiffuser(m,world[id]?.lightingCalibration);if(diffuser){emissives.set(m,diffuser.baseEmission);ordinaryLampMaterials.add(m);}
     if(m.alphaTest>0)m.alphaToCoverage=true;
     if(m.name==='E2_paving'&&m.normalMap&&m.roughnessMap&&!wetPaving.has(m)){wetPaving.set(m,m.roughness);m.normalScale.set(1.1,1.1);}
     // Exact authored physical-diffuser contracts, plus the common street's
@@ -181,8 +183,9 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   // Landmark preview lights were authored for Cycles. Their converted WebGL
   // fill must preserve the stone/metal below the emissive inlays, not clip it.
   const styleLights=world.seasonal?(world.seasonal.lightMarkers||[]):[...(world.festival?.lightMarkers||[]),...(world.icons?.lightMarkers||[])];
-  const architectureLights=[...(world.park?.components||[]),...(world.life?.components||[]),...(world.streets?.components||[])].flatMap(id=>world[id]?.lightMarkers||[]);
-  for(const id of [...(world.park?.components||[]),...(world.life?.components||[]),...(world.streets?.components||[])])if(world[id])streetLight.registerLayout(world[id]);
+  const lightLayouts=[...new Set([...(world.park?.components||[]),...(world.life?.components||[]),...(world.streets?.components||[])])].map(id=>world[id]).filter(Boolean).map(layout=>({...layout,lightMarkers:(layout.lightMarkers||[]).map(marker=>calibratedAuthoredMarker(marker,layout.lightingCalibration))}));
+  const architectureLights=lightLayouts.flatMap(layout=>layout.lightMarkers);
+  for(const layout of lightLayouts)streetLight.registerLayout(layout);
   const sportsWashes=(world.quidditch?.art?.authoredWashes||[]).map(m=>({...m,position:m.game,mode:'night',candela:m.runtimeCandela,dayCandela:0,range:m.runtimeRange,landmark:true}));
   const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights,...sportsWashes];
   for(const candidate of candidates){const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
@@ -259,7 +262,15 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   lightPoolStats=updateFixedLightPool(lampPool,near,lightingBudget,nightBlend,nightBlend>.02||underground||wet||city);
   if(player.active!==false)stream(player.position).catch(e=>onError('stream',e));
  }
- function render(dt){reflectionUpdate?.beginFrame();post.render(dt,true);}
+ function render(dt){
+  reflectionUpdate?.beginFrame();
+  const autoUpdate=scene.matrixWorldAutoUpdate;
+  if(autoUpdate===true)scene.updateMatrixWorld();
+  // Main, transmission and water-mirror passes sample the same world pose.
+  // Camera-specific model-view matrices and skeleton uploads still run in Three.
+  scene.matrixWorldAutoUpdate=false;
+  try{post.render(dt,true);}finally{scene.matrixWorldAutoUpdate=autoUpdate;}
+ }
  function setQuality(value){quality=value;post.setQuality(value==='low');post.setAntialiasSamples(value==='high'?4:value==='low'?0:2);renderer.shadowMap.enabled=value!=='low';renderer.setPixelRatio(Math.min(devicePixelRatio,value==='high'?1.5:value==='low'?1:1.25));resize();}
  function setReducedMotion(value){reducedMotion=!!value;for(const c of atmospheres.values())c.setReducedMotion(reducedMotion);spirits.setReducedMotion(reducedMotion);}
  function resize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);post.resize(innerWidth,innerHeight);}

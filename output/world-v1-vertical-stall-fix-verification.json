@@ -1,0 +1,277 @@
+{
+  "checkedAt": "2026-11-14T15:38:53.955Z",
+  "scope": "Pure CPU repair of the independently reviewed free-lift reconciliation leak. No client, game rules, world assets, browser, GPU or service changes.",
+  "formalRelease": false,
+  "rootCause": "The frame-to-frame opposite-correction guard only considered forward/strafe and x/z; zero-integration-step lift could still visibly reverse after a scheduling stall.",
+  "fix": "Bound opposite y correction independently for actual free flight and underwater diving. Broom takeoff/landing choreography, surface-swim height and authoritative collision constraints retain control of y.",
+  "before": {
+    "file": "output/world-v1-vertical-stall-before.tap",
+    "tests": 5,
+    "passed": 4,
+    "failed": 1
+  },
+  "after": {
+    "file": "output/world-v1-vertical-stall-related.tap",
+    "tests": 28,
+    "passed": 28,
+    "failed": 0,
+    "durationMs": 7544.6162
+  },
+  "freeLiftComparisons": [
+    {
+      "mode": "fly",
+      "lift": 1,
+      "forward": 0,
+      "beforeReverseMetres": 3.263999999999996,
+      "afterReverseMetres": 0,
+      "beforeSample": {
+        "ms": 6800,
+        "previous": {
+          "x": 0,
+          "y": 86.00799961090087,
+          "z": -400
+        },
+        "shown": {
+          "x": 0,
+          "y": 82.74399961090087,
+          "z": -400
+        },
+        "state": {
+          "x": 0,
+          "y": 82.20000171661377,
+          "z": -400
+        },
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 3.807997894287098,
+          "remainingDisplayError": 0.5439978942870982,
+          "hardSnaps": 0,
+          "boundedCorrections": 13,
+          "presentationClamps": 0,
+          "integrationSteps": 359,
+          "lastReplaySteps": 0,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      },
+      "afterFinalDisplayOffsetMetres": 2.539402324632285e-11,
+      "afterHardSnaps": 0,
+      "afterPresentationClamps": 0
+    },
+    {
+      "mode": "fly",
+      "lift": -1,
+      "forward": 0,
+      "beforeReverseMetres": 3.263999999999996,
+      "afterReverseMetres": 0,
+      "beforeSample": {
+        "ms": 6800,
+        "previous": {
+          "x": 0,
+          "y": 63.99200038909913,
+          "z": -400
+        },
+        "shown": {
+          "x": 0,
+          "y": 67.25600038909913,
+          "z": -400
+        },
+        "state": {
+          "x": 0,
+          "y": 67.79999828338623,
+          "z": -400
+        },
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 3.807997894287098,
+          "remainingDisplayError": 0.5439978942870982,
+          "hardSnaps": 0,
+          "boundedCorrections": 13,
+          "presentationClamps": 0,
+          "integrationSteps": 359,
+          "lastReplaySteps": 0,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      },
+      "afterFinalDisplayOffsetMetres": 2.539402324632285e-11,
+      "afterHardSnaps": 0,
+      "afterPresentationClamps": 0
+    },
+    {
+      "mode": "fly",
+      "lift": 1,
+      "forward": 1,
+      "beforeReverseMetres": 1.6793141457154803,
+      "afterReverseMetres": 0,
+      "beforeSample": {
+        "ms": 6800,
+        "previous": {
+          "x": 0,
+          "y": 86.39640300655884,
+          "z": -518.9940050109312
+        },
+        "shown": {
+          "x": 0,
+          "y": 84.71708886084336,
+          "z": -518.9940050109312
+        },
+        "state": {
+          "x": 0,
+          "y": 82.20000171661377,
+          "z": -512.000002861023
+        },
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 8.156338017712015,
+          "remainingDisplayError": 7.433155034342254,
+          "hardSnaps": 0,
+          "boundedCorrections": 13,
+          "presentationClamps": 0,
+          "integrationSteps": 359,
+          "lastReplaySteps": 0,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      },
+      "afterFinalDisplayOffsetMetres": 0.0000013348440957799283,
+      "afterHardSnaps": 0,
+      "afterPresentationClamps": 0
+    },
+    {
+      "mode": "dive",
+      "lift": 1,
+      "forward": 0,
+      "beforeReverseMetres": 1.0077108362866376,
+      "afterReverseMetres": 0,
+      "beforeSample": {
+        "ms": 6800,
+        "previous": {
+          "x": 260,
+          "y": -21.592000442504883,
+          "z": -90
+        },
+        "shown": {
+          "x": 260,
+          "y": -22.59971127879152,
+          "z": -90
+        },
+        "state": {
+          "x": 260,
+          "y": -22.59999942779541,
+          "z": -90
+        },
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 1.0079989852905271,
+          "remainingDisplayError": 0.00028814900388862696,
+          "hardSnaps": 0,
+          "boundedCorrections": 12,
+          "presentationClamps": 0,
+          "integrationSteps": 359,
+          "lastReplaySteps": 0,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      },
+      "afterFinalDisplayOffsetMetres": 2.739817720305457e-13,
+      "afterHardSnaps": 0,
+      "afterPresentationClamps": 0
+    },
+    {
+      "mode": "dive",
+      "lift": -1,
+      "forward": 0,
+      "beforeReverseMetres": 1.0077108362866376,
+      "afterReverseMetres": 0,
+      "beforeSample": {
+        "ms": 6800,
+        "previous": {
+          "x": 260,
+          "y": -28.407999557495117,
+          "z": -90
+        },
+        "shown": {
+          "x": 260,
+          "y": -27.40028872120848,
+          "z": -90
+        },
+        "state": {
+          "x": 260,
+          "y": -27.40000057220459,
+          "z": -90
+        },
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 1.0079989852905271,
+          "remainingDisplayError": 0.00028814900388862696,
+          "hardSnaps": 0,
+          "boundedCorrections": 12,
+          "presentationClamps": 0,
+          "integrationSteps": 359,
+          "lastReplaySteps": 0,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      },
+      "afterFinalDisplayOffsetMetres": 2.7246806058286317e-13,
+      "afterHardSnaps": 0,
+      "afterPresentationClamps": 0
+    }
+  ],
+  "preserved": [
+    "Independent flight speeds are verified at 20m/s horizontally and 12m/s vertically under simultaneous sprint plus forward plus lift; the solver input is not normalized into a 3D unit vector.",
+    "Lift release permits normal offset convergence. Surface-swim lift does not invent vertical movement.",
+    "Actual shared-solver broom takeoff and landing still reconcile their scripted y movement with opposite lift held.",
+    "A real authoritative ceiling still pushes the displayed flyer down while upward lift remains held.",
+    "Existing wall, travel, ride, pending-edge, stop and camera-clock tests pass.",
+    "The six precise aim tests pass, including eight directions, idle body facing, deliberate reticle override and the stale-heartbeat cast preparation case. No additional fixed-vector or cast-facing defect was reproduced in this review."
+  ],
+  "horizontalRerun": {
+    "file": "output/world-v1-sprint-stall-3d-cpu-audit.json",
+    "configurationSource": "output/world-v1-sprint-stall-cpu-audit.json",
+    "cases": 54,
+    "durationMsEach": 60000,
+    "reverseCases": 0,
+    "maxReverseMetres": 0,
+    "hardSnaps": 0,
+    "presentationClamps": 0,
+    "maxFinalDisplayOffsetMetres": 0.005247457440124474,
+    "sourceHashes": {
+      "motionBefore": "200c57032ca065316cbb2e452512600f964e1f7038d3c15a49e446376fa96781",
+      "motionAfter": "200c57032ca065316cbb2e452512600f964e1f7038d3c15a49e446376fa96781",
+      "rules": "d7ed0275b5eb17de8b54eeababdea6e0ea0c0372e4e713d8ce125d513dfa6266",
+      "inputEdges": "e0c75bff4414a7f16ec05b363cbab4fa17d0e4b0bcda6e10e7f9bc6cd8622a30"
+    }
+  },
+  "files": [
+    {
+      "path": "src/world-v1/motion.js",
+      "sha256": "200c57032ca065316cbb2e452512600f964e1f7038d3c15a49e446376fa96781"
+    },
+    {
+      "path": "tests/world-v1-sprint-stall.test.mjs",
+      "sha256": "2eb28e12494f0ba6e7e60cff3be8c12afbcece112aa53a9e6ffcf3521d59ba7d"
+    }
+  ],
+  "limits": [
+    "The five 10-second lift cases use the real shared time, production edge scheduling and authority integrator, with an initial flying/diving fixture; they do not claim native takeoff or underwater UI acceptance.",
+    "Free vertical control is fly/dive in the existing solver. Surface swim follows the water surface and does not respond to lift.",
+    "Native browser acceptance remains with the root agent. The original horizontal matrix evidence was retained in its existing files."
+  ]
+}

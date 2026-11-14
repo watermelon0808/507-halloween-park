@@ -7,6 +7,7 @@ import {isDeepStrictEqual} from 'node:util';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {WebSocket} from 'ws';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
+import {Matrix4,Quaternion,Vector3} from 'three';
 import {createWorldV1Server} from '../world-v1-server.mjs';
 import {createWorldPlayer,advanceWorldPlayer,getWorldSurface,resolveWorldStep,worldDistance,WORLD_LIMITS,WORLD_SPAWN} from '../src/world-v1/game-rules.js';
 import {getWorldEnvironment} from '../src/world-v1/environment.js';
@@ -25,6 +26,81 @@ const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 const hashBytes=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 const relative=file=>file.replace(/^\//,'');
 const glb=bytes=>{assert.equal(bytes.readUInt32LE(0),0x46546c67);assert.equal(bytes.readUInt32LE(4),2);assert.equal(bytes.readUInt32LE(8),bytes.length);const n=bytes.readUInt32LE(12);assert.equal(bytes.readUInt32LE(16),0x4e4f534a);assert.equal(bytes.readUInt32LE(24+n),0x004e4942);return{g:JSON.parse(bytes.subarray(20,20+n)),bin:bytes.subarray(28+n)};};
+const PHYSICS_LAYERS=['colliders','walkSurfaces','dayColliders','nightColliders','dayWalkSurfaces','nightWalkSurfaces'];
+
+export function assertArchitectureRoomComponents(world,expected){
+ const ids=world.park.components;assert.equal(new Set(ids).size,ids.length,'Architecture components must be unique');
+ const extras=ids.filter(id=>!expected.includes(id));assert.deepEqual(ids,[...expected,...extras],'Original architecture order and membership must remain exact');
+ for(const id of extras){
+  const rooms=(world.indoorGamesG?.rooms??[]).filter(r=>r.available&&r.interiorAssetId===id);assert.ok(rooms.length,'Extra component must belong to an available interior room: '+id);
+  assert.equal(world.assets.filter(a=>a.id===id).length,1,'Exactly one manifest asset '+id);assert.ok(world[id],'Extra component source layout '+id);
+  for(const room of rooms)assert.ok((world[id].rooms??[]).some(r=>r.id===room.id),'Extra component must actually author its referencing room: '+id);
+ }
+ return extras;
+}
+
+export function assertArchitectureMigrationPhysics(active,original,patch,sourceAsset){
+ const removedIds=new Set(patch.removeColliderIds),removedSurfaces=patch.removeWalkSurfaceRecords.filter(r=>r.sourceAsset===sourceAsset).map(r=>r.surface),proof=[];
+ for(const layer of PHYSICS_LAYERS){
+  const before=original[layer]??[],expected=before.filter(c=>layer.endsWith('Colliders')||layer==='colliders'?!removedIds.has(c.id):!removedSurfaces.some(s=>isDeepStrictEqual(s,c)));
+  assert.deepEqual(active[layer]??[],expected,'Exact migrated physics subset '+sourceAsset+' '+layer);
+  if(before.length)proof.push({layer,before:before.length,after:expected.length,removed:before.length-expected.length});
+ }
+ return proof;
+}
+
+// Recompute the conservation from actual raw GLBs. Saved passed/unchanged
+// flags do not establish that surrounding books, walls or stairs survived.
+export function verifyArchitectureLegacySubset(record,{sourceBytes,currentBytes}={}){
+ assert.equal(hashBytes(sourceBytes),record.oldRuntimeSha256,'Legacy original raw GLB SHA');assert.equal(hashBytes(currentBytes),record.finalRuntimeSha256,'Legacy subset raw GLB SHA');
+ const old=glb(sourceBytes),current=glb(currentBytes);assert.equal(Buffer.compare(current.bin.subarray(0,old.bin.length),old.bin),0,'Legacy original buffer prefix bytes');
+ for(const key of['materials','images','textures','samplers','animations','skins','asset'])assert.deepEqual(current.g[key],old.g[key],'Legacy semantic '+key);
+ for(const key of['accessors','bufferViews'])assert.deepEqual(current.g[key].slice(0,old.g[key].length),old.g[key],'Legacy original '+key);
+ const without=(v,keys)=>Object.fromEntries(Object.entries(v).filter(([k])=>!keys.includes(k)));
+ const removed=new Set();
+ if(record.assetId==='interiors-g-common'){
+  for(const[i,n]of old.g.nodes.entries())if(n.name?.startsWith('G_ROOM_main-street-books_'))removed.add(i);
+  const queue=[...removed];while(queue.length)for(const child of old.g.nodes[queue.pop()].children??[])if(!removed.has(child)){removed.add(child);queue.push(child);}
+  assert.equal(removed.size,record.removedSourceSubtreeNodes,'Actual removed BOOKS subtree count');assert.ok(removed.size>0);
+  for(const key of['meshes','accessors','bufferViews'])assert.deepEqual(current.g[key],old.g[key],'Legacy furnishings exact '+key);
+  assert.equal(current.bin.length,old.bin.length,'Legacy furnishings original BIN length');
+ }
+ const remaining=old.g.nodes.map((node,index)=>({node,index})).filter(({index})=>!removed.has(index));assert.equal(current.g.nodes.length,remaining.length,'Legacy surviving node count');
+ const remap=new Map(remaining.map(({index},i)=>[index,i]));
+ for(let i=0;i<remaining.length;i++){
+  const {node,index}=remaining[i],next=current.g.nodes[i];assert.deepEqual(without(next,['children','mesh']),without(node,['children','mesh']),'Legacy node transform/extras '+index);
+  if(node.children)assert.deepEqual(next.children,node.children.filter(c=>remap.has(c)).map(c=>remap.get(c)),'Legacy child hierarchy '+index);else assert.equal(next.children,undefined);
+  if(record.assetId==='interiors-g-common')assert.equal(next.mesh,node.mesh,'Legacy furnishings mesh reference '+index);
+ }
+ assert.equal(current.g.scene,old.g.scene);assert.equal(current.g.scenes.length,old.g.scenes.length);
+ for(let i=0;i<old.g.scenes.length;i++){assert.deepEqual(without(current.g.scenes[i],['nodes']),without(old.g.scenes[i],['nodes']));assert.deepEqual(current.g.scenes[i].nodes,old.g.scenes[i].nodes.filter(n=>remap.has(n)).map(n=>remap.get(n)),'Legacy scene/phase roots');}
+ if(record.assetId==='interiors-g-common')return{assetId:record.assetId,removedNodes:removed.size,originalBufferBytes:old.bin.length,actualBytesAndSemanticsVerified:true};
+ assert.equal(record.assetId,'common-interiors-g','Only the audited common shell may prune primitive indices');
+ const inventory=read('assets/production/world-v1/interiors-g/source-inventory.json'),books=inventory.records.filter(r=>r.source.includes('regions/common/')).flatMap(r=>r.semanticMeshes.filter(m=>m.name.includes('E2_shop_BOOKS')));assert.ok(books.length);
+ const minimum=['X','H','N'].map(axis=>Math.min(...books.map(b=>b.nativeBounds['min'+axis]))),maximum=['X','H','N'].map(axis=>Math.max(...books.map(b=>b.nativeBounds['max'+axis]))),bounds=[[minimum[0],minimum[1],-maximum[2]],[maximum[0],maximum[1],-minimum[2]]];assert.deepEqual(record.sourceBOOKSBounds,bounds,'Actual inventoried BOOKS envelope');
+ const parents=new Map(old.g.nodes.flatMap((n,i)=>(n.children??[]).map(c=>[c,i]))),matrices=new Map();
+ const matrix=i=>{if(matrices.has(i))return matrices.get(i);const n=old.g.nodes[i],local=n.matrix?new Matrix4().fromArray(n.matrix):new Matrix4().compose(new Vector3(...(n.translation??[0,0,0])),new Quaternion(...(n.rotation??[0,0,0,1])),new Vector3(...(n.scale??[1,1,1]))),value=parents.has(i)?matrix(parents.get(i)).clone().multiply(local):local;matrices.set(i,value);return value;};
+ const indexValue=(doc,id,i)=>{const a=doc.g.accessors[id],v=doc.g.bufferViews[a.bufferView],size={5121:1,5123:2,5125:4}[a.componentType];assert.ok(size&&a.type==='SCALAR'&&!a.sparse);assert.ok(i<a.count);const at=(v.byteOffset??0)+(a.byteOffset??0)+i*(v.byteStride??size);return size===1?doc.bin.readUInt8(at):size===2?doc.bin.readUInt16LE(at):doc.bin.readUInt32LE(at);};
+ const positionValue=(id,i,m)=>{const a=old.g.accessors[id],v=old.g.bufferViews[a.bufferView];assert.equal(a.componentType,5126);assert.equal(a.type,'VEC3');assert.ok(i<a.count);const at=(v.byteOffset??0)+(a.byteOffset??0)+i*(v.byteStride??12);return new Vector3(old.bin.readFloatLE(at),old.bin.readFloatLE(at+4),old.bin.readFloatLE(at+8)).applyMatrix4(m);};
+ let removedTriangles=0,changedIndexPrimitives=0;const removedMin=[Infinity,Infinity,Infinity],removedMax=[-Infinity,-Infinity,-Infinity],seen=new Set(),usedMeshes=new Set();
+ for(const {node,index}of remaining){
+  if(node.mesh===undefined)continue;const next=current.g.nodes[remap.get(index)],oldMesh=old.g.meshes[node.mesh],newMesh=next.mesh===undefined?null:current.g.meshes[next.mesh];if(newMesh){usedMeshes.add(next.mesh);assert.deepEqual(without(newMesh,['primitives']),without(oldMesh,['primitives']),'Legacy mesh metadata');}
+  const unmatched=new Set((newMesh?.primitives??[]).map((_,i)=>i));
+  for(const[pi,p]of oldMesh.primitives.entries()){
+   const ni=[...unmatched].find(i=>isDeepStrictEqual(without(newMesh.primitives[i],['indices']),without(p,['indices']))),n=ni===undefined?null:newMesh.primitives[ni];if(ni!==undefined)unmatched.delete(ni);if(n?.indices===p.indices)continue;
+   const key=node.mesh+':'+pi;assert.ok(!seen.has(key),'Changed shared primitive requires explicit instance accounting');seen.add(key);assert.equal(p.mode??4,4);if(n)changedIndexPrimitives++;
+   const total=old.g.accessors[p.indices].count,currentTotal=n?current.g.accessors[n.indices].count:0;assert.equal(total%3,0);assert.equal(currentTotal%3,0);let cursor=0;
+   for(let j=0;j<total;j+=3){const triangle=[0,1,2].map(k=>indexValue(old,p.indices,j+k));if(cursor<currentTotal&&triangle.every((v,k)=>v===indexValue(current,n.indices,cursor+k))){cursor+=3;continue;}removedTriangles++;
+    for(const vi of triangle){const v=positionValue(p.attributes.POSITION,vi,matrix(index)).toArray();for(let axis=0;axis<3;axis++){assert.ok(v[axis]>=bounds[0][axis]-.03&&v[axis]<=bounds[1][axis]+.03,'Removed triangle lies outside original BOOKS geometry');removedMin[axis]=Math.min(removedMin[axis],v[axis]);removedMax[axis]=Math.max(removedMax[axis],v[axis]);}}
+   }
+   assert.equal(cursor,currentTotal,'Legacy subset may only delete original triangles in order');
+  }
+  assert.equal(unmatched.size,0,'Legacy subset cannot add or replace primitive attributes/materials');
+ }
+ assert.equal(usedMeshes.size,current.g.meshes.length,'No unaccounted subset meshes');assert.equal(removedTriangles,record.removedTriangles);assert.equal(changedIndexPrimitives,record.changedIndexPrimitives);
+ for(const[b,actual]of [[0,removedMin],[1,removedMax]])for(let axis=0;axis<3;axis++)assert.ok(Math.abs(actual[axis]-record.removedGameBounds[b][axis])<.00001,'Actual removed triangle bounds');
+ return{assetId:record.assetId,removedTriangles,changedIndexPrimitives,originalBufferBytes:old.bin.length,actualBytesAndSemanticsVerified:true};
+}
 
 // This verifies the actual encoded and decoded buffers, not a saved "passed"
 // flag. The exported boundary also allows corruption tests without touching
@@ -123,7 +199,19 @@ export async function checkArchitectureCatalog(f){
  const sky=world.skyWorld,skyLayout=sky?read('assets/production/world-v1/sky-world-H-08/layout.json'):null,activeComponent=id=>id==='landmark-sky'&&sky?'sky-landmark-H-08':id;
  const lakeIds=['lake-dock','lake-theatre','lake-fishing','lake-fireworks','lake-waterstage','lake-cafe-room'];
  if(lakeLayout)assert.deepEqual(lakeLayout.destinations.map(d=>d.id),lakeIds);
- assert.deepEqual(park.components,[...COMPONENTS.map(activeComponent),...(lake?['lake-life-g']:[])]);
+ const extraComponents=assertArchitectureRoomComponents(world,[...COMPONENTS.map(activeComponent),...(lake?['lake-life-g']:[])]);
+ const migration=world.localAcceptanceI?read(world.localAcceptanceI.patch):null,legacyLayouts=new Map(),legacyProof=[];
+ if(migration){
+  assert.ok(extraComponents.includes(migration.newAsset.id),'Integrated migration asset must be an owned architecture component');assert.equal(migration.roomReplacement.id,world.localAcceptanceI.roomId);
+  assert.deepEqual(migration.legacyAssetReplacements.map(r=>r.assetId).sort(),['common-interiors-g','interiors-g-common']);
+  const conservation=read(world.localAcceptanceI.legacyConservation);assert.deepEqual(conservation.records.map(r=>r.assetId).sort(),['common-interiors-g','interiors-g-common']);
+  for(const old of migration.originalSources)assert.equal(sha(old.source),old.sha256,'Original H1 editable source '+old.role);
+  for(const replacement of migration.legacyAssetReplacements){
+   const appearance=world[replacement.assetId];assert.ok(appearance,'Integrated legacy subset '+replacement.assetId);const active=read(path.posix.join(path.posix.dirname(appearance.source),'layout.json')),record=conservation.records.find(r=>r.assetId===replacement.assetId);
+   assert.equal(active.runtime,replacement.runtime);assert.equal(active.runtimeSha256,replacement.runtimeSha256);assert.equal(active.source,replacement.layout.source);assert.equal(active.sourceSha256,replacement.layout.sourceSha256);assert.equal(record.finalRuntime,active.runtime);assert.equal(record.finalRuntimeSha256,active.runtimeSha256);
+   legacyLayouts.set(replacement.assetId,active);legacyProof.push(verifyArchitectureLegacySubset(record,{sourceBytes:fs.readFileSync(path.join(ROOT,record.oldRuntime)),currentBytes:fs.readFileSync(path.join(ROOT,record.finalRuntime))}));
+  }
+ }
  const destinations=['arrival','wardrobe','landmark:lake',...REGIONS.map(r=>'landmark:'+r),...(world.namedNPCs?.characters??[]).map(d=>'npc:'+d.id),...(world.life?['activity:duet']:[]),...(lake?lakeIds.map(id=>'lake:'+id):[]),...(world.quidditch?['quidditch:mirror-lake']:[])];
  assert.deepEqual(park.destinations.map(d=>d.id).sort(),[...destinations].sort());assert.equal(new Set(park.destinations.map(d=>d.id)).size,destinations.length);
  assert.deepEqual(park.landmarks.map(d=>d.id).sort(),[...REGIONS.map(r=>'landmark:'+r),...(lake?['lake-life']:[])].sort());
@@ -131,7 +219,7 @@ export async function checkArchitectureCatalog(f){
  const patches=world.indoorGamesG?read('assets/production/world-v1/interiors-g/patches.json'):[],patchIds=['common','ancient','anime','landmark-academy','landmark-ancient','landmark-anime'],sourcePlan=world.indoorGamesG?read('assets/production/world-v1/interiors-g/plan.json').sources:[];
  if(world.indoorGamesG){assert.equal(sha('assets/production/world-v1/interiors-g/patches.json'),read('assets/production/world-v1/interiors-g/frozen.json').patchesSha256);assert.deepEqual(patches.map(p=>p.oldAssetId).sort(),[...patchIds].sort());assert.deepEqual(world.indoorGamesG.patches.map(p=>p.oldAssetId).sort(),[...patchIds].sort());}
  const patchById=new Map(patches.map(p=>[p.oldAssetId,p])),architectureAssets=world.assets.filter(a=>a.kind==='park-architecture');assert.deepEqual(architectureAssets.map(a=>a.id).sort(),[...COMPONENTS].sort());const evidence=[];
- const physicsLayers=['colliders','walkSurfaces','dayColliders','nightColliders','dayWalkSurfaces','nightWalkSurfaces'],physicsProof=[],physicsIndices=new Map(physicsLayers.map(layer=>{const index=new Map();for(const c of f.environment[layer]??[]){const entries=index.get(c.id)??[];entries.push(c);index.set(c.id,entries);}return[layer,index];}));
+ const physicsLayers=PHYSICS_LAYERS,physicsProof=[],physicsIndices=new Map(physicsLayers.map(layer=>{const index=new Map();for(const c of f.environment[layer]??[]){const entries=index.get(c.id)??[];entries.push(c);index.set(c.id,entries);}return[layer,index];}));
  function assertPhysics(active,original,label){
   for(const layer of physicsLayers){
    const current=physicsIndices.get(layer),expected=active[layer]??[],expectedById=new Map(),wire=c=>{const {nativeBounds,nativeVertices,...projected}=c;return projected;};
@@ -167,11 +255,44 @@ export async function checkArchitectureCatalog(f){
  for(const replacement of patches){
   assert.equal(replacement.replacePhysics,true);assert.equal(sha(replacement.oldSource),replacement.oldSourceSha256);assert.equal(sha(replacement.source),replacement.sourceSha256);assert.equal(sha(replacement.runtime),replacement.runtimeSha256);
   const derivative=read(`assets/production/world-v1/interiors-g/shell-derivatives/${replacement.oldAssetId}/layout.json`);assert.equal(derivative.sourceSha256,replacement.sourceSha256);assert.equal(derivative.runtimeSha256,replacement.runtimeSha256);assert.deepEqual(derivative.colliders,replacement.colliders);assert.deepEqual(derivative.walkSurfaces??[],replacement.walkSurfaces??[]);
-  if(!COMPONENTS.includes(replacement.oldAssetId)){const reference=sourcePlan.find(s=>s.assetId===replacement.oldAssetId);assert.ok(reference,'Original source audit reference '+replacement.oldAssetId);const original=read(reference.layout);assert.equal(original.id,replacement.oldAssetId);assert.equal(replacement.oldSource,reference.source);await assertAsset(replacement.oldAssetId,replacement,`/assets/world-v1/${replacement.newAssetId}.glb`);assertPhysics(replacement,original,replacement.oldAssetId);}
+  if(!COMPONENTS.includes(replacement.oldAssetId)){
+   const reference=sourcePlan.find(s=>s.assetId===replacement.oldAssetId);assert.ok(reference,'Original source audit reference '+replacement.oldAssetId);const original=read(reference.layout);assert.equal(original.id,replacement.oldAssetId);assert.equal(replacement.oldSource,reference.source);
+   const active=replacement.oldAssetId==='common'&&migration?legacyLayouts.get('common-interiors-g'):replacement;
+   if(active!==replacement){
+    assert.equal(active.oldSource,replacement.oldSource);assert.equal(active.oldSourceSha256,replacement.oldSourceSha256);physicsProof.push({id:'common-H1-exact-bookshop-subset',layers:assertArchitectureMigrationPhysics(active,replacement,migration,'common-interiors-g')});
+   }
+   const asset=await assertAsset(replacement.oldAssetId,active,active===replacement?`/assets/world-v1/${replacement.newAssetId}.glb`:'/'+relative(active.runtime));assertPhysics(active,original,replacement.oldAssetId);
+   if(active!==replacement){const alias=world.assets.filter(a=>a.id===active.id);assert.equal(alias.length,1);for(const key of['url','sha256','bytes'])assert.equal(alias[0][key],asset[key],'Common asset alias must share exact verified bytes');legacyProof.find(p=>p.assetId===active.id).delivery=asset.delivery;}
+  }
+ }
+ if(migration){
+  const frozen=read('assets/production/world-v1/interiors-g/frozen.json');assert.equal(sha(frozen.layout),frozen.layoutSha256,'Original H1 interior physics layout SHA');const original=read(frozen.layout),active=legacyLayouts.get('interiors-g-common');
+  physicsProof.push({id:'interiors-g-common-H1-exact-bookshop-subset',layers:assertArchitectureMigrationPhysics(active,original,migration,'interiors-g-common')});const asset=await assertAsset('interiors-g-common',active,'/'+relative(active.runtime)),proof=legacyProof.find(p=>p.assetId==='interiors-g-common');proof.delivery=asset.delivery;
+  const key=c=>JSON.stringify(c,(_k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.entries(v).sort(([a],[b])=>a.localeCompare(b))):v),unique={},obsolete={};proof.inheritedEnvironmentMultiplicity=[];
+  for(const layer of physicsLayers){
+   const records=active[layer]??[],groups=new Map();for(const c of records){const k=key(c),group=groups.get(k)??[];group.push(c);groups.set(k,group);}unique[layer]=records.filter(c=>groups.get(key(c)).length===1);obsolete[layer]=(original[layer]??[]).filter(c=>!groups.has(key(c)));
+   for(const group of groups.values())if(group.length>1){
+    const c=group[0],{nativeBounds,nativeVertices,...wire}=c,oldCount=(original[layer]??[]).filter(o=>isDeepStrictEqual(o,c)).length;assert.equal(group.length,oldCount,'Inherited duplicate must retain exact H1 multiplicity');const phaseCounts={};
+    for(const phase of['day','night']){const count=(getWorldEnvironment(f.environment,phase)[layer]??[]).filter(o=>isDeepStrictEqual(o,wire)).length;assert.equal(count,oldCount,'Inherited duplicate actual '+phase+' environment multiplicity');phaseCounts[phase]=count;}
+    proof.inheritedEnvironmentMultiplicity.push({id:c.id,layer,baselineSource:frozen.source,baselineLayout:frozen.layout,subsetSource:active.source,fullRecord:c,identicalSourceRecords:oldCount,actualPhaseOccurrences:phaseCounts,scope:'Pre-existing exact H1 record duplication retained; not introduced or repaired by the bookshop migration.'});
+   }
+  }
+  assertPhysics(unique,null,'interiors-g-common-retained-unique');assertPhysics({},obsolete,'obsolete-books-furnishings-physics');
+  assert.equal(migration.removeColliderIds.length,6882,'Exact obsolete BOOKS collider count');assert.equal(new Set(migration.removeColliderIds).size,6882,'Exact obsolete BOOKS collider set');assert.equal(migration.removeWalkSurfaceRecords.length,54,'Exact obsolete BOOKS full surface records');const oldColliders=[...patchById.get('common').colliders,...original.colliders],removed=new Set(migration.removeColliderIds);assert.equal(oldColliders.filter(c=>removed.has(c.id)).length,removed.size,'Every obsolete BOOKS collider is accounted for in H1 physics');
+  const surfaces=migration.removeWalkSurfaceRecords.map(r=>r.surface);assertPhysics({},Object.fromEntries(['walkSurfaces','dayWalkSurfaces','nightWalkSurfaces'].map(layer=>[layer,surfaces])),'obsolete-books-full-surface-records');
+ }
+ for(const id of extraComponents){
+  const active=read(path.posix.join(path.posix.dirname(world[id].source),'layout.json'));assert.equal(active.id,id);
+  if(migration&&id===migration.newAsset.id)for(const layer of physicsLayers)assert.deepEqual(active[layer]??[],migration.newAsset[layer]??[],'Current bookshop revision must retain migrated physics '+layer);
+  const asset=await assertAsset(id,active,'/'+relative(active.runtime));assertPhysics(active,null,id);
+  // One gallery label can describe several distinct polygons. Each full
+  // geometry above must occur once, and no extra record may reuse its id.
+  for(const layer of physicsLayers){const counts=new Map();for(const c of active[layer]??[])counts.set(c.id,(counts.get(c.id)??0)+1);for(const[id,count]of counts)assert.equal(physicsIndices.get(layer).get(id)?.length,count,'Independent interior physics id has unexpected records: '+id);}
+  evidence.push({id,bytes:asset.bytes,sourceSha256:active.sourceSha256,runtimeSha256:asset.sha256,colliders:active.colliders.length,walkSurfaces:active.walkSurfaces.length,delivery:asset.delivery,rooms:world.indoorGamesG.rooms.filter(r=>r.available&&r.interiorAssetId===id).map(r=>r.id)});
  }
  if(lake){assert.equal(lakeLayout.id,'lake-life-g');assert.equal(world.assets.find(a=>a.id==='lake-life-g').kind,'authored-lake-life');await assertAsset('lake-life-g',lakeLayout,'/assets/world-v1/lake-life-g.glb');assertPhysics(lakeLayout,null,'lake-life-g');}
  for(const landmark of park.landmarks){if(landmark.id==='lake-life'){assert.equal(landmark.assetId,'lake-life-g');assert.equal(landmark.regionId,'common');assert.ok(landmark.position?.length===3&&landmark.position.every(Number.isFinite));continue;}assert.ok(REGIONS.includes(landmark.regionId));assert.equal(landmark.id,'landmark:'+landmark.regionId);assert.equal(landmark.assetId,activeComponent('landmark-'+landmark.regionId));assert.ok(landmark.photo?.every(Number.isFinite));assert.ok(Number.isFinite(landmark.yaw));}
- return {components:evidence,replacementShells:patches.map(p=>({oldAssetId:p.oldAssetId,newAssetId:p.newAssetId,sourceSha256:p.sourceSha256,oldSourceSha256:p.oldSourceSha256,runtimeSha256:p.runtimeSha256})),lake:lake?{sourceSha256:lakeLayout.sourceSha256,runtimeSha256:lakeLayout.runtimeSha256,colliders:lakeLayout.colliders.length,walkSurfaces:lakeLayout.walkSurfaces.length}:null,physicsProof,destinations:park.destinations.map(d=>d.id),newVisibleNPCs:9,customizationReady:false};
+ return {components:evidence,replacementShells:patches.map(p=>{const active=legacyLayouts.get(p.newAssetId)??p;return{oldAssetId:p.oldAssetId,newAssetId:p.newAssetId,sourceSha256:active.sourceSha256,oldSourceSha256:p.oldSourceSha256,runtimeSha256:active.runtimeSha256};}),legacySubsetConservation:legacyProof,lake:lake?{sourceSha256:lakeLayout.sourceSha256,runtimeSha256:lakeLayout.runtimeSha256,colliders:lakeLayout.colliders.length,walkSurfaces:lakeLayout.walkSurfaces.length}:null,physicsProof,destinations:park.destinations.map(d=>d.id),newVisibleNPCs:9,customizationReady:false};
 }
 
 export async function checkOutsideArrivalAndGateWalk(f){
@@ -272,13 +393,13 @@ export async function checkConditionalArchitectureHTTP(f){
    rows.push({url,requestedEncoding:encoding,actualEncoding:head.headers['content-encoding']??'identity',etag:head.headers.etag,headLength:Number(head.headers['content-length']),conditionalStatus:304,downloadedModelBytes:0});
   }
  }
- const componentIds=COMPONENTS.map(id=>id==='landmark-sky'&&f.catalog.world.skyWorld?'sky-landmark-H-08':id),sources=[...new Set(componentIds.map(id=>f.catalog.world[id].source))];
+ const componentIds=f.catalog.world.park.components,sources=[...new Set(componentIds.map(id=>f.catalog.world[id].source))];
  for(const source of sources)assert.equal((await request(f.app.port,'/'+source,{method:'HEAD'})).status,404,'Production Blender source must remain private');
  return {requests:rows,productionSources404:sources.length};
 }
 
 export const PARK_ARCHITECTURE_CHECKS=[
- ['Eight exact authored components and public metadata',checkArchitectureCatalog],
+ ['Exact authored components, owned interiors and public metadata',checkArchitectureCatalog],
  ['New real join outside gate and actual WSS inward walks',checkOutsideArrivalAndGateWalk],
  ['Authored gate and wardrobe real doorway paths',checkAuthoredDoorPaths],
  ['Ten destinations, both phases and normal/giant landing bodies',checkTenDestinations],

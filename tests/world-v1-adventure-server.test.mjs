@@ -3,10 +3,12 @@ import assert from 'node:assert/strict';
 import {WebSocket} from 'ws';
 import {createWorldV1Server} from '../world-v1-server.mjs';
 import {getWorldSurface,worldDistance} from '../src/world-v1/game-rules.js';
+import {readWorldCatalog} from './world-v1-api-fixture.mjs';
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 async function fixture(t,name){
- let time=1790000000,echo=0;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time}),api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json());
+ let time=1790000000,echo=0;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});
  const clients=[];t.after(async()=>{for(const c of clients)c.ws.close();await app.close();});
+ const api=await readWorldCatalog(app.port);
  const until=async fn=>{for(let i=0;i<800;i++){const v=fn();if(v)return v;await pause(5);}throw Error('Adventure socket fixture timeout');};
  async function client(label){const ws=new WebSocket(`ws://127.0.0.1:${app.port}/ws`),messages=[];ws.on('message',b=>messages.push(JSON.parse(b)));await new Promise((r,j)=>{ws.once('open',r);ws.once('error',j);});const send=m=>ws.send(JSON.stringify(m));send({type:'join',room:name,name:label});const welcome=await until(()=>messages.find(m=>m.type==='welcome')),read=()=>app.rooms.get(name).players.get(welcome.id),flush=async()=>{const e=++echo;send({type:'ping',echo:e});await until(()=>messages.find(m=>m.type==='pong'&&m.echo===e));};const c={ws,messages,send,read,flush,id:welcome.id};clients.push(c);return c;}
  function tick(dt){time+=dt;app.tick();return time;}
@@ -46,4 +48,49 @@ test('forest is an independent four-stage grounded adventure and arbitrary clien
  const f=await fixture(t,'forest-server'),c=await f.client('Keeper'),host=f.api.npcs.find(n=>n.id==='forest-host');c.read().position={...host.position,z:host.position.z+2.5};c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);assert.equal(c.read().quest.active.total,4);assert.equal(c.read().quest.active.challenge.available,true,c.read().quest.active.challenge.reason);
  c.send({type:'interact',npcId:'forest-feed',completed:true});await c.flush();assert.equal(c.read().quest.active.stage,0);assert.equal(c.read().quest.completed.includes('forest'),false);assert.equal(f.room().regionChallenges.has(c.id),false);assert.ok(f.room().adventures.has(c.id));
  c.send({type:'host',action:'day'});await c.flush();const target=c.read().quest.active.challenge.targets.find(t=>t.active);c.read().position={...target.position,z:target.position.z+3};c.read().position.y=getWorldSurface(c.read().position,f.environment).height;c.send({type:'input',seq:1,forward:0,strafe:0,lift:0,yaw:0,pitch:0,sprint:false,...aim(c.read(),target.position)});await c.flush();f.tick(.05);c.send({type:'action',kind:'cast',element:'shadow',direction:{x:0,y:0,z:-1}});await c.flush();assert.equal(c.read().action.element,'shadow');for(let i=0;i<25;i++)f.tick(.05);assert.equal(c.read().quest.active.challenge.shadowRevealed,true);
+});
+
+test('map exit cancels forest escort/feed and academy flight/guardian without checkpoint rebound, stale attacks or rewards; both can restart',async t=>{
+ const f=await fixture(t,'adventure-map-exit'),c=await f.client('Exit visitor');
+ for(const[regionId,stage]of[['forest',2],['forest',3],['academy',2],['academy',3]]){
+  const host=f.api.npcs.find(n=>n.id===regionId+'-host');c.read().position={...host.position};c.read().action=null;
+  c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);
+  const state=f.room().adventures.get(c.id);assert.equal(state.stage,0,'mentor start creates a fresh private course');state.stage=stage;
+  if(regionId==='forest'){state.phase=stage===2?'escort':'feed';c.read().position={...state.layout.home};state.beast.position={...state.layout.home};state.checkpoint={...state.layout.home};state.pending={actionId:'interrupted-feed',playerId:c.id,kind:'forest-feed',effectAt:f.time()+.5,endAt:f.time()+2,travelEpoch:c.read().travelEpoch??0,applied:false};}
+  else if(stage===3)state.guardian.attack={id:'exit-warning',position:{...c.read().position},radius:1.75,warningAt:f.time(),impactAt:f.time()+1.4,endAt:f.time()+1.7};
+  c.send({type:'travel',destination:'entry'});await c.flush();const transit={...c.read().action};assert.equal(transit.kind,'zone-transit');f.tick(.05);
+  assert.equal(c.read().quest.active,null,regionId+' exits to a neutral quest state during preparation');assert.equal(state.failures,0);assert.equal(regionId==='forest'?state.pending:state.guardian.attack,null);
+  for(let i=0;i<120;i++)f.tick(.05);
+  assert.ok(worldDistance(c.read().position,transit.target)<.1,regionId+' stays at the requested exit');assert.equal(c.read().quest.active,null);assert.equal(f.room().adventures.has(c.id),false);assert.equal(c.read().quest.completed.includes(regionId),false);assert.equal(c.read().souvenirs?.length??0,0);
+ }
+ t.diagnostic('Private stage/telegraph fixtures target exit boundaries only; actual production map travel, preparation, arrival, cleanup and restart run through a real loopback WebSocket. This is not a browser playthrough.');
+});
+
+test('real map transit exits lava eruptions, deep water and a live anime warning without damage, rebound or stale hits',async t=>{
+ const f=await fixture(t,'region-map-exit'),c=await f.client('Regional exit visitor');
+ for(const regionId of['underground','ocean','anime']){
+  const host=f.api.npcs.find(n=>n.id===regionId+'-host');c.read().position={...host.position};c.read().action=null;
+  c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);
+  const state=f.room().regionChallenges.get(c.id);assert.equal(state.layout.available,true,state.layout.reason);assert.equal(state.stage,0);
+  if(regionId==='ocean'){c.read().position={x:269,y:-38,z:-90};c.read().mode='dive';c.read().grounded=false;}
+  else{c.read().position={...state.checkpoint};for(let i=0;i<50;i++){if(regionId==='anime'?state.attack:c.read().quest.active.challenge.targets[0].hazard.phase==='erupting')break;f.tick(.05);}if(regionId==='anime')assert.ok(state.attack,'production timing starts the warning');else{assert.equal(c.read().quest.active.challenge.targets[0].hazard.phase,'erupting');c.read().position={...state.layout.targets[0].position};}}
+  const beforeEpoch=c.read().travelEpoch??0;c.send({type:'travel',destination:'entry'});await c.flush();const transit={...c.read().action};assert.equal(transit.kind,'zone-transit');f.tick(.05);
+  assert.equal(c.read().quest.active,null);assert.equal(state.attack,null);assert.equal(state.previous,null);assert.deepEqual(state.consumedCasts,[]);assert.equal(state.failures,0);
+  for(let i=0;i<120;i++)f.tick(.05);
+  assert.ok(worldDistance(c.read().position,transit.target)<.1,regionId+' reaches entry');assert.equal(c.read().travelEpoch,beforeEpoch+1,'only the requested transit occurred');assert.equal(f.room().regionChallenges.has(c.id),false);assert.equal(c.read().quest.completed.length,0);assert.equal(c.read().souvenirs?.length??0,0);
+  c.read().position={...host.position};c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);const replay=f.room().regionChallenges.get(c.id);assert.notEqual(replay,state);assert.equal(replay.stage,0);assert.equal(replay.failures,0);assert.equal(replay.attack,null);
+ }
+ t.diagnostic('Authority placement reaches actual hazard/water coordinates only. Stage, attacks and hazard clocks are not injected; real production warning timing and a loopback WebSocket travel request exercise exit and restart.');
+});
+
+test('academy retry protocol rejects remote, busy and repeated requests without interrupting actions or changing course progress',async t=>{
+ const f=await fixture(t,'academy-retry-gates'),c=await f.client('Retry visitor'),host=f.api.npcs.find(n=>n.id==='academy-host');c.read().position={...host.position};c.send({type:'interact',npcId:host.id,choice:'start'});await c.flush();f.tick(.05);
+ const state=f.room().adventures.get(c.id);state.stage=3;state.guardian.charges=1;state.checkpoint={...state.layout.positions.landing};
+ for(const condition of['remote','busy']){
+  c.read().position=condition==='remote'?{x:0,y:4.06,z:-80}:{...state.checkpoint};c.read().action=condition==='busy'?{id:'unfinished-cast',kind:'cast',endAt:f.time()+2}:null;
+  const before=structuredClone(state),action=structuredClone(c.read().action);c.send({type:'interact',npcId:'academy-retry'});await c.flush();assert.deepEqual(state,before);assert.deepEqual(c.read().action,action);
+ }
+ c.read().position={...state.checkpoint};c.read().action=null;c.send({type:'interact',npcId:'academy-retry'});await c.flush();assert.equal(state.failures,1);assert.equal(state.stage,3);assert.equal(state.guardian.charges,1);
+ const before=structuredClone(state),epoch=c.read().travelEpoch;c.send({type:'interact',npcId:'academy-retry'});await c.flush();assert.deepEqual(state,before);assert.equal(c.read().travelEpoch,epoch);
+ t.diagnostic('Private stage/charge and unfinished-action fixtures isolate recovery authorization; no browser UI entry for academy-retry currently exists.');
 });

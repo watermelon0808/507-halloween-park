@@ -85,7 +85,10 @@ export function startWorldAction(state,message,time,environment={}){
   if((p.cooldowns[kind]??0)>time)return fail('技能仍在恢复。');
   let phases,actualKind=kind,details={id:`${p.id}:${kind}:${time}`,actorId:p.id,origin:{...p.position},position:{...p.position}};
   if(kind==='cast'){
-    if(!Object.hasOwn(WORLD_ELEMENTS,message.element))return fail('未知元素。');const direction=normalizeWorldDirection(message.direction??worldLookDirection(p.yaw,p.pitch));if(!direction)return fail('无效施法方向。');
+    if(!Object.hasOwn(WORLD_ELEMENTS,message.element))return fail('未知元素。');const direction=normalizeWorldDirection(message.direction??worldLookDirection(Number.isFinite(p.aimYaw)?p.aimYaw:p.yaw,Number.isFinite(p.aimPitch)?p.aimPitch:p.pitch));if(!direction)return fail('无效施法方向。');
+    // The accepted cast is already aimed. Do not render its preparation with
+    // an older idle heartbeat's yaw before the next simulation tick arrives.
+    p.aimYaw=Math.hypot(direction.x,direction.z)>1e-6?Math.atan2(-direction.x,-direction.z):(p.aimYaw??p.yaw);p.aimPitch=Math.asin(clamp(direction.y,-1,1));
     phases=WORLD_ELEMENTS[message.element];actualKind='element-'+message.element;details={...details,element:message.element,direction,range:22};p.cooldowns.cast=time+phases.windup+phases.active+phases.recovery+.1;
   }else if(kind==='jump'){
     if(p.mode!=='walk'||!p.grounded)return fail('需要在地面起跳。');phases={windup:.12,active:.75,recovery:.14};p.cooldowns.jump=time+1.05;

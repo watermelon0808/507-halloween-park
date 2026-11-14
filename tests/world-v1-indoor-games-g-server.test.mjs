@@ -6,15 +6,17 @@ import {createWorldV1Server} from '../world-v1-server.mjs';
 import {getWorldSurface,resolveWorldStep,worldDistance} from '../src/world-v1/game-rules.js';
 import {isInsideIndoorG} from '../src/world-v1/indoor-games-g.js';
 import {getWorldEnvironment} from '../src/world-v1/environment.js';
+import {readWorldCatalog} from './world-v1-api-fixture.mjs';
 
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 const evidence={scope:'Two real local WebSocket clients and an isolated actual G server. Explicit server-authority fixtures set safe player positions and clock; this is not a browser walk-through, public-network check, or user playtest.',cases:[]};
 async function fixture(t){
  let time=1790000000,echo=0;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});
- const api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json()),clients=[];
+ const clients=[];
+ t.after(async()=>{for(const c of clients)c.ws.close();await app.close();await mkdir('output',{recursive:true});await writeFile('output/indoor-games-g-server-verification.json',JSON.stringify({...evidence,checkedAt:new Date().toISOString()},null,2));});
+ const api=await readWorldCatalog(app.port);
  evidence.world={version:api.version,roomCount:api.world.indoorGamesG.rooms.length,sourceSha:api.world.indoorGamesG.art?.sourceSha256??null};
  const environment={colliders:api.worldColliders,walkSurfaces:api.walkSurfaces,rides:api.rideDefs,dayColliders:api.dayColliders,nightColliders:api.nightColliders,dayWalkSurfaces:api.dayWalkSurfaces,nightWalkSurfaces:api.nightWalkSurfaces};
- t.after(async()=>{for(const c of clients)c.ws.close();await app.close();await mkdir('output',{recursive:true});await writeFile('output/indoor-games-g-server-verification.json',JSON.stringify({...evidence,checkedAt:new Date().toISOString()},null,2));});
  const until=async(fn,label='WS')=>{for(let i=0;i<800;i++){const v=fn();if(v)return v;await pause(5);}throw Error(label+' timeout');};
  async function client(name){
   const ws=new WebSocket(`ws://127.0.0.1:${app.port}/ws`),messages=[];ws.on('message',b=>messages.push(JSON.parse(b)));

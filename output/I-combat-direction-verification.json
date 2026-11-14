@@ -1,0 +1,137 @@
+{
+  "checkedAt": "2026-11-14T15:52:27.039Z",
+  "scope": "CPU repair of the two element-combat regressions found by the parent full-world run; no assertion relaxation, origin/physics, client, lighting, world or service changes.",
+  "formalRelease": false,
+  "rootCause": "startWorldAction built an omitted cast direction from body yaw/pitch, then the new accepted-aim initialization overwrote the already independent aim fields with that stale body direction.",
+  "fix": "An omitted direction now uses finite current aimYaw/aimPitch, falling back to body yaw/pitch only when the corresponding aim field is absent. Explicit direction still wins, and accepted aim is saved immediately for the preparation pose.",
+  "originalFullRun": {
+    "file": "output/I-world-full-regression-01.tap",
+    "sha256": "9f98ddd3b5a8f5609ee2d5f19421c1b72a218e9e8a833a759ebf2ffb000eecee",
+    "preserved": true
+  },
+  "redBefore": {
+    "file": "output/I-combat-direction-before.tap",
+    "tests": 2,
+    "passed": 0,
+    "failed": 2,
+    "durationMs": 216.5827,
+    "sha256": "5e74cb782d4686c126170145436975231189cc930f9561c4d7ed8b33c221bb6e"
+  },
+  "greenAfter": {
+    "file": "output/I-combat-direction-related.tap",
+    "tests": 42,
+    "passed": 42,
+    "failed": 0,
+    "durationMs": 452.9933,
+    "sha256": "d03aad4dd0002ff20924135b4baf98209384140f709a4058be9fb2eb84293fdb"
+  },
+  "groups": {
+    "elementCombat": 19,
+    "aimControl": 6,
+    "castDirection": 3,
+    "gameRules": 14
+  },
+  "evidence": {
+    "downward": {
+      "bodyYaw": 0,
+      "bodyPitch": 0,
+      "requestedAimYaw": 0,
+      "requestedAimPitch": -1.5707963267948966,
+      "acceptedAimYaw": 0,
+      "acceptedAimPitch": -1.5707963267948966,
+      "actionDirection": {
+        "x": 0,
+        "y": -1,
+        "z": -6.123233995736766e-17
+      },
+      "deckImpacts": [
+        {
+          "type": "impact",
+          "id": "deck:cast:0:orb:world",
+          "actionId": "deck:cast:0",
+          "actorId": "deck",
+          "element": "fire",
+          "position": {
+            "x": 0,
+            "y": 9.899999999999999,
+            "z": -2.0818995585505018e-16
+          },
+          "startAt": 0.6916666666666668,
+          "normal": {
+            "x": 0,
+            "y": 1,
+            "z": 6.123233995736766e-17
+          }
+        }
+      ]
+    },
+    "opposingOrbs": {
+      "projectilesAtRelease": [
+        {
+          "actorId": "fire",
+          "origin": {
+            "x": 0,
+            "y": 101.3,
+            "z": 0
+          },
+          "direction": {
+            "x": 0,
+            "y": 0,
+            "z": -1
+          }
+        },
+        {
+          "actorId": "water",
+          "origin": {
+            "x": 0,
+            "y": 101.3,
+            "z": -12
+          },
+          "direction": {
+            "x": -1.2246467991473532e-16,
+            "y": 0,
+            "z": 1
+          }
+        }
+      ],
+      "remainingProjectiles": 0,
+      "steam": [
+        {
+          "id": "reaction-1",
+          "type": "steam",
+          "position": {
+            "x": 0,
+            "y": 101.3,
+            "z": -6.545454545454547
+          },
+          "startAt": 1.0227272727272727,
+          "endAt": 3.422727272727273,
+          "actorIds": [
+            "fire",
+            "water"
+          ]
+        }
+      ]
+    }
+  },
+  "preserved": [
+    "The two original failing element-combat tests were not modified.",
+    "All five elements retain independent default aim, including straight downward and straight upward directions.",
+    "Explicit accepted direction remains stored immediately, preserving the idle-after-S cast preparation contract.",
+    "New moving input still changes cast direction during windup, and the combat shot uses the latest moving release pose."
+  ],
+  "files": [
+    {
+      "path": "src/world-v1/game-rules.js",
+      "sha256": "0caf6ef2d38431aead9c57bdf1c841974185b2ed41f27409b05a31c5f2a4655b"
+    },
+    {
+      "path": "tests/world-v1-cast-direction.test.mjs",
+      "sha256": "f6bd01a3ed158f19e415a2296d278ddb3d9ba3abec3d767c3852879bf4119e00"
+    }
+  ],
+  "limits": [
+    "This is targeted CPU verification, not a new native-browser cast acceptance or another full-world test run.",
+    "The third failure from the parent full run remains outside this element-direction subtask."
+  ]
+}

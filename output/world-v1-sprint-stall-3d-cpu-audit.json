@@ -1,0 +1,4801 @@
+{
+  "checkedAt": "2026-11-14T15:37:51.468Z",
+  "scope": "One authorized rerun of the unchanged 54 horizontal shared-clock configurations after the free-lift repair. Pure CPU only; not a native browser acceptance.",
+  "configurationSource": "output/world-v1-sprint-stall-cpu-audit.json",
+  "sourceHashes": {
+    "motionBefore": "200c57032ca065316cbb2e452512600f964e1f7038d3c15a49e446376fa96781",
+    "motionAfter": "200c57032ca065316cbb2e452512600f964e1f7038d3c15a49e446376fa96781",
+    "rules": "d7ed0275b5eb17de8b54eeababdea6e0ea0c0372e4e713d8ce125d513dfa6266",
+    "inputEdges": "e0c75bff4414a7f16ec05b363cbab4fa17d0e4b0bcda6e10e7f9bc6cd8622a30"
+  },
+  "cases": [
+    {
+      "name": "steady",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 480,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0,
+      "maxCorrection": 0,
+      "maxFrameGapMs": 125,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 1440,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "yaw": 0,
+        "forwardDisplacement": 1,
+        "oldForwardDisplacement": 1,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1440,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 456,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.0000013115148977483106,
+      "maxCorrection": 0.000004577636786962103,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 1757,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "yaw": 0,
+        "forwardDisplacement": 1,
+        "oldForwardDisplacement": 1,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1757,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 480,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.0014694376253890928,
+      "maxCorrection": 0.00512884126720627,
+      "maxFrameGapMs": 125,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.003628833025731548,
+        "remainingDisplayError": 0.0010396780688767663,
+        "hardSnaps": 0,
+        "boundedCorrections": 1,
+        "presentationClamps": 0,
+        "integrationSteps": 1440,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -36.89428265044459,
+          "y": 200,
+          "z": -421.16768556941537
+        },
+        "authorityPosition": {
+          "x": -36.89520373788591,
+          "y": 200,
+          "z": -421.167203357416
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.9997955070567068,
+        "oldForwardDisplacement": 0.9999723094197375,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.003628833025731548,
+          "remainingDisplayError": 0.0010396780688767663,
+          "hardSnaps": 0,
+          "boundedCorrections": 1,
+          "presentationClamps": 0,
+          "integrationSteps": 1440,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 456,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.1160281463170064,
+      "maxCorrection": 0.304645175886813,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.003628833025731548,
+        "remainingDisplayError": 0.0010396780688767663,
+        "hardSnaps": 0,
+        "boundedCorrections": 3,
+        "presentationClamps": 0,
+        "integrationSteps": 1757,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -37.90272535744599,
+          "y": 200,
+          "z": -420.9150618100606
+        },
+        "authorityPosition": {
+          "x": -37.90364644488731,
+          "y": 200,
+          "z": -420.9145795980612
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.9997955070567068,
+        "oldForwardDisplacement": 0.9999723094197375,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.003628833025731548,
+          "remainingDisplayError": 0.0010396780688767663,
+          "hardSnaps": 0,
+          "boundedCorrections": 3,
+          "presentationClamps": 0,
+          "integrationSteps": 1757,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 480,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.0014475159597810991,
+      "maxCorrection": 0.005052327136035576,
+      "maxFrameGapMs": 125,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.004295213360887267,
+        "remainingDisplayError": 0.0012305992314321813,
+        "hardSnaps": 0,
+        "boundedCorrections": 1,
+        "presentationClamps": 0,
+        "integrationSteps": 1440,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.71336450957726,
+          "y": 199.99999999999997,
+          "z": -22.949256166395017
+        },
+        "authorityPosition": {
+          "x": -101.71446911829877,
+          "y": 199.99999999999997,
+          "z": -22.949798581402888
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.9997271477037959,
+        "oldForwardDisplacement": 0.9999603701818164,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.004295213360887267,
+          "remainingDisplayError": 0.0012305992314321813,
+          "hardSnaps": 0,
+          "boundedCorrections": 1,
+          "presentationClamps": 0,
+          "integrationSteps": 1440,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 456,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.4919039655532387,
+      "maxCorrection": 0.5659292153118948,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.004295213360887267,
+        "remainingDisplayError": 0.0012305992314321813,
+        "hardSnaps": 0,
+        "boundedCorrections": 4,
+        "presentationClamps": 0,
+        "integrationSteps": 1757,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.00438836427482,
+          "y": 200,
+          "z": -23.68368264910263
+        },
+        "authorityPosition": {
+          "x": -101.00549297299632,
+          "y": 200,
+          "z": -23.6842250641105
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.9997271477037959,
+        "oldForwardDisplacement": 0.9999603701818164,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.004295213360887267,
+          "remainingDisplayError": 0.0012305992314321813,
+          "hardSnaps": 0,
+          "boundedCorrections": 4,
+          "presentationClamps": 0,
+          "integrationSteps": 1757,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 480,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.1565194124286885e-7,
+      "maxCorrection": 0.00000145076782587239,
+      "maxFrameGapMs": 125,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 5.346493026081589e-7,
+        "remainingDisplayError": 1.531795898351929e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 2100,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -480.0000001531796
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -479.6319999694824
+        },
+        "yaw": 0,
+        "forwardDisplacement": 1,
+        "oldForwardDisplacement": 1,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 5.346493026081589e-7,
+          "remainingDisplayError": 1.531795898351929e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 2100,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 456,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.0000015301506832897222,
+      "maxCorrection": 0.00000587522558248566,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 5.346493026081589e-7,
+        "remainingDisplayError": 1.531795898351929e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 2327,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -480.0000001531796
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -479.6319999694824
+        },
+        "yaw": 0,
+        "forwardDisplacement": 1,
+        "oldForwardDisplacement": 1,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 5.346493026081589e-7,
+          "remainingDisplayError": 1.531795898351929e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 2327,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 480,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.014051581428774107,
+      "maxCorrection": 0.02384557545943619,
+      "maxFrameGapMs": 125,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 0.00804944203691627,
+        "remainingDisplayError": 0.0023062037556245718,
+        "hardSnaps": 0,
+        "boundedCorrections": 13,
+        "presentationClamps": 0,
+        "integrationSteps": 2100,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -36.88776750474545,
+          "y": 200,
+          "z": -421.17097588711334
+        },
+        "authorityPosition": {
+          "x": -36.728018563928956,
+          "y": 200,
+          "z": -420.83937239477007
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.999742020711628,
+        "oldForwardDisplacement": 0.9998716196497421,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 0.00804944203691627,
+          "remainingDisplayError": 0.0023062037556245718,
+          "hardSnaps": 0,
+          "boundedCorrections": 13,
+          "presentationClamps": 0,
+          "integrationSteps": 2100,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 456,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.16020861994533078,
+      "maxCorrection": 0.3012701995937985,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 0.00804944203691627,
+        "remainingDisplayError": 0.0023062037556245718,
+        "hardSnaps": 0,
+        "boundedCorrections": 20,
+        "presentationClamps": 0,
+        "integrationSteps": 2327,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -37.89621021174685,
+          "y": 200,
+          "z": -420.9183521277583
+        },
+        "authorityPosition": {
+          "x": -37.736461270930356,
+          "y": 200,
+          "z": -420.586748635415
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.999742020711628,
+        "oldForwardDisplacement": 0.9998716196497421,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 0.00804944203691627,
+          "remainingDisplayError": 0.0023062037556245718,
+          "hardSnaps": 0,
+          "boundedCorrections": 20,
+          "presentationClamps": 0,
+          "integrationSteps": 2327,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 480,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.01252810363877723,
+      "maxCorrection": 0.019877488970159004,
+      "maxFrameGapMs": 125,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 0.00958522982441409,
+        "remainingDisplayError": 0.002746214323701995,
+        "hardSnaps": 0,
+        "boundedCorrections": 17,
+        "presentationClamps": 0,
+        "integrationSteps": 2100,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.70574890463118,
+          "y": 199.99999999999997,
+          "z": -22.945676388312293
+        },
+        "authorityPosition": {
+          "x": -101.55654973032095,
+          "y": 200.00000000000003,
+          "z": -23.282192157396302
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.99964671155527,
+        "oldForwardDisplacement": 0.999821302483207,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 0.00958522982441409,
+          "remainingDisplayError": 0.002746214323701995,
+          "hardSnaps": 0,
+          "boundedCorrections": 17,
+          "presentationClamps": 0,
+          "integrationSteps": 2100,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 456,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.44945465729868295,
+      "maxCorrection": 0.5647309433717005,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 0.009585229824412513,
+        "remainingDisplayError": 0.0027462143237015433,
+        "hardSnaps": 0,
+        "boundedCorrections": 24,
+        "presentationClamps": 0,
+        "integrationSteps": 2327,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -100.99677275932864,
+          "y": 200.00000000000003,
+          "z": -23.680102871019947
+        },
+        "authorityPosition": {
+          "x": -100.84757358501841,
+          "y": 200,
+          "z": -24.016618640103953
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.99964671155527,
+        "oldForwardDisplacement": 0.999821302483207,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 0.009585229824412513,
+          "remainingDisplayError": 0.0027462143237015433,
+          "hardSnaps": 0,
+          "boundedCorrections": 24,
+          "presentationClamps": 0,
+          "integrationSteps": 2327,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 1200,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.0000010082549518673796,
+      "maxCorrection": 0.0000016623313854324827,
+      "maxFrameGapMs": 50,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 6.11537529948692e-7,
+        "remainingDisplayError": 3.709162614788145e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 1200,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 199.99999999999997,
+          "z": -479.99999962908373
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.399999859151535,
+        "oldForwardDisplacement": 0.399999859151535,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 6.11537529948692e-7,
+          "remainingDisplayError": 3.709162614788145e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1200,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 1146,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 0.0000010957730010202898,
+      "maxCorrection": 0.000005189174316910794,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 6.115375299486914e-7,
+        "remainingDisplayError": 3.709162614788141e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 1485,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -479.99999962908373
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.399999859151535,
+        "oldForwardDisplacement": 0.399999859151535,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 6.115375299486914e-7,
+          "remainingDisplayError": 3.709162614788141e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1485,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 1200,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.0034382635945825286,
+      "maxCorrection": 0.005668738322662096,
+      "maxFrameGapMs": 50,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.00417998062154873,
+        "remainingDisplayError": 0.0025352864039739752,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 1200,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -36.93803718478165,
+          "y": 200.00000000000003,
+          "z": -421.1579431455784
+        },
+        "authorityPosition": {
+          "x": -36.9402949081054,
+          "y": 200,
+          "z": -421.15678973214705
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.39996274023230527,
+        "oldForwardDisplacement": 0.3999823555646183,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.00417998062154873,
+          "remainingDisplayError": 0.0025352864039739752,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1200,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 1146,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 0.16567729666306208,
+      "maxCorrection": 0.2731556830804858,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.00417998062154873,
+        "remainingDisplayError": 0.0025352864039739752,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 1485,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -37.78513098813934,
+          "y": 200,
+          "z": -420.92847301965895
+        },
+        "authorityPosition": {
+          "x": -37.787388711463095,
+          "y": 200,
+          "z": -420.9273196062276
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.39996274023230527,
+        "oldForwardDisplacement": 0.3999823555646183,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.00417998062154873,
+          "remainingDisplayError": 0.0025352864039739752,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1485,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 1200,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.002948075950145722,
+      "maxCorrection": 0.0048605555266447425,
+      "maxFrameGapMs": 50,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.004860552680213974,
+        "remainingDisplayError": 0.0029480742236981904,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 1200,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.75412168824619,
+          "y": 200.00000000000003,
+          "z": -22.757662903831864
+        },
+        "authorityPosition": {
+          "x": -101.75678278195943,
+          "y": 200,
+          "z": -22.758931651985655
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.3999498936309669,
+        "oldForwardDisplacement": 0.39997548520066734,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.004860552680213974,
+          "remainingDisplayError": 0.0029480742236981904,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1200,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 1146,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 0.30735363686980166,
+      "maxCorrection": 0.5067404787342852,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.004860552680213974,
+        "remainingDisplayError": 0.0029480742236981904,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 1485,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.15417220112559,
+          "y": 200,
+          "z": -23.39166464652996
+        },
+        "authorityPosition": {
+          "x": -101.15683329483883,
+          "y": 200,
+          "z": -23.39293339468375
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.3999498936309669,
+        "oldForwardDisplacement": 0.39997548520066734,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.004860552680213974,
+          "remainingDisplayError": 0.0029480742236981904,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1485,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 1200,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0002384185791015625,
+      "maxDisplayError": 8.913792347103901e-7,
+      "maxCorrection": 0.000001469635904527422,
+      "maxFrameGapMs": 50,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 2.4556356947869062e-11,
+        "remainingDisplayError": 1.489418337972993e-11,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 2129,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -479.9999999999851
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -479.6319999694824
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.3999996185399368,
+        "oldForwardDisplacement": 0.3999996185399368,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 2.4556356947869062e-11,
+          "remainingDisplayError": 1.489418337972993e-11,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 2129,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 1146,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 0.000003007850148681022,
+      "maxCorrection": 0.0000052111693236156565,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 2.4556356947869062e-11,
+        "remainingDisplayError": 1.489418337972993e-11,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 2318,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -479.9999999999851
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -479.6319999694824
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.3999996185399368,
+        "oldForwardDisplacement": 0.3999996185399368,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 2.4556356947869062e-11,
+          "remainingDisplayError": 1.489418337972993e-11,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 2318,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 1200,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0002384185791015625,
+      "maxDisplayError": 0.019596846549953712,
+      "maxCorrection": 0.02006496771052466,
+      "maxFrameGapMs": 50,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.006699981546917977,
+        "remainingDisplayError": 0.004063744227714631,
+        "hardSnaps": 0,
+        "boundedCorrections": 41,
+        "presentationClamps": 0,
+        "integrationSteps": 2129,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -36.93235137595139,
+          "y": 200,
+          "z": -421.1608101493272
+        },
+        "authorityPosition": {
+          "x": -36.77417354052498,
+          "y": 200,
+          "z": -420.82841842753265
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.39994255456039696,
+        "oldForwardDisplacement": 0.3999526375906653,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.006699981546917977,
+          "remainingDisplayError": 0.004063744227714631,
+          "hardSnaps": 0,
+          "boundedCorrections": 41,
+          "presentationClamps": 0,
+          "integrationSteps": 2129,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 1146,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 0.14362010303594058,
+      "maxCorrection": 0.23678951877549928,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.006699981546917977,
+        "remainingDisplayError": 0.004063744227714631,
+        "hardSnaps": 0,
+        "boundedCorrections": 54,
+        "presentationClamps": 0,
+        "integrationSteps": 2318,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -37.77944517930916,
+          "y": 200,
+          "z": -420.93134002340776
+        },
+        "authorityPosition": {
+          "x": -37.62126734388274,
+          "y": 200,
+          "z": -420.59894830161323
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.39994255456039696,
+        "oldForwardDisplacement": 0.3999526375906653,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.006699981546917977,
+          "remainingDisplayError": 0.004063744227714631,
+          "hardSnaps": 0,
+          "boundedCorrections": 54,
+          "presentationClamps": 0,
+          "integrationSteps": 2318,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 1200,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0002384185791015625,
+      "maxDisplayError": 0.016279850951127703,
+      "maxCorrection": 0.016534409022160777,
+      "maxFrameGapMs": 50,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.007851007182375223,
+        "remainingDisplayError": 0.004761876565734667,
+        "hardSnaps": 0,
+        "boundedCorrections": 52,
+        "presentationClamps": 0,
+        "integrationSteps": 2129,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.74748272024168,
+          "y": 199.99999999999997,
+          "z": -22.75454798318261
+        },
+        "authorityPosition": {
+          "x": -101.60011097733957,
+          "y": 200,
+          "z": -23.09191508715628
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.39992089357689137,
+        "oldForwardDisplacement": 0.39993460670641856,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.007851007182375223,
+          "remainingDisplayError": 0.004761876565734667,
+          "hardSnaps": 0,
+          "boundedCorrections": 52,
+          "presentationClamps": 0,
+          "integrationSteps": 2129,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 1146,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 0.3923792079656965,
+      "maxCorrection": 0.46909461151338244,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.007851007182375223,
+        "remainingDisplayError": 0.004761876565734667,
+        "hardSnaps": 0,
+        "boundedCorrections": 57,
+        "presentationClamps": 0,
+        "integrationSteps": 2318,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.1475332331211,
+          "y": 200.00000000000003,
+          "z": -23.388549725880715
+        },
+        "authorityPosition": {
+          "x": -101.00016149021899,
+          "y": 200,
+          "z": -23.725916829854384
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.39992089357689137,
+        "oldForwardDisplacement": 0.39993460670641856,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.007851007182375223,
+          "remainingDisplayError": 0.004761876565734667,
+          "hardSnaps": 0,
+          "boundedCorrections": 57,
+          "presentationClamps": 0,
+          "integrationSteps": 2318,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 3600,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0,
+      "maxCorrection": 0,
+      "maxFrameGapMs": 17,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 3600,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": 0.12800025939941406,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 3600,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 3438,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 6.473654436142599e-8,
+      "maxCorrection": 0.000004577636786962103,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 5.684341886080802e-14,
+        "remainingDisplayError": 4.843876632584234e-14,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 4431,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -479.99999999999994
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": 0.12800025939941406,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 5.684341886080802e-14,
+          "remainingDisplayError": 4.843876632584234e-14,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 4431,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 3600,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.007342553274677024,
+      "maxCorrection": 0.008616566088670003,
+      "maxFrameGapMs": 17,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.005316110059320506,
+        "remainingDisplayError": 0.004530090168510767,
+        "hardSnaps": 0,
+        "boundedCorrections": 15,
+        "presentationClamps": 0,
+        "integrationSteps": 3600,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -36.99596588218659,
+          "y": 199.99999999999997,
+          "z": -421.14503943194995
+        },
+        "authorityPosition": {
+          "x": -37.00000424356888,
+          "y": 200,
+          "z": -421.1429867862716
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.12798813887617438,
+        "oldForwardDisplacement": 0.12799009639599718,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.005316110059320506,
+          "remainingDisplayError": 0.004530090168510767,
+          "hardSnaps": 0,
+          "boundedCorrections": 15,
+          "presentationClamps": 0,
+          "integrationSteps": 3600,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 3438,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.1992097658237387,
+      "maxCorrection": 0.23377482580189016,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.004703005102240774,
+        "remainingDisplayError": 0.004007636587350877,
+        "hardSnaps": 0,
+        "boundedCorrections": 8,
+        "presentationClamps": 0,
+        "integrationSteps": 4431,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -37.75094389419896,
+          "y": 200,
+          "z": -420.93502764744136
+        },
+        "authorityPosition": {
+          "x": -37.75451415486597,
+          "y": 200,
+          "z": -420.933207100879
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.12798860175014123,
+        "oldForwardDisplacement": 0.12799036676452585,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.004703005102240774,
+          "remainingDisplayError": 0.004007636587350877,
+          "hardSnaps": 0,
+          "boundedCorrections": 8,
+          "presentationClamps": 0,
+          "integrationSteps": 4431,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 3600,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.006185090695114299,
+      "maxCorrection": 0.007258271168786923,
+      "maxFrameGapMs": 17,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.006157948351052926,
+        "remainingDisplayError": 0.005247457440124474,
+        "hardSnaps": 0,
+        "boundedCorrections": 17,
+        "presentationClamps": 0,
+        "integrationSteps": 3600,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.80805766459179,
+          "y": 199.99999999999994,
+          "z": -22.502133188543233
+        },
+        "authorityPosition": {
+          "x": -101.81279973613985,
+          "y": 200,
+          "z": -22.50438009019193
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.12798376730552427,
+        "oldForwardDisplacement": 0.1279863208259647,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.006157948351052926,
+          "remainingDisplayError": 0.005247457440124474,
+          "hardSnaps": 0,
+          "boundedCorrections": 17,
+          "presentationClamps": 0,
+          "integrationSteps": 3600,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 3438,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.3938030858451017,
+      "maxCorrection": 0.4578030858451016,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.005460409676517601,
+        "remainingDisplayError": 0.004653054191055473,
+        "hardSnaps": 0,
+        "boundedCorrections": 21,
+        "presentationClamps": 0,
+        "integrationSteps": 4431,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.25169161780323,
+          "y": 199.99999999999994,
+          "z": -23.090687202104455
+        },
+        "authorityPosition": {
+          "x": -101.25589349527158,
+          "y": 200,
+          "z": -23.092685986496512
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.12798436473384214,
+        "oldForwardDisplacement": 0.12798667071210745,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.005460409676517601,
+          "remainingDisplayError": 0.004653054191055473,
+          "hardSnaps": 0,
+          "boundedCorrections": 21,
+          "presentationClamps": 0,
+          "integrationSteps": 4431,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 3600,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0,
+      "maxCorrection": 0,
+      "maxFrameGapMs": 17,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 6,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 4490,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -480
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -479.6319999694824
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": 0.12800025939941406,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 6,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 4490,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 3438,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 8.092067442272214e-8,
+      "maxCorrection": 0.000004577636786962111,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 6,
+        "correctionDistance": 5.684341886080802e-14,
+        "remainingDisplayError": 3.4477276341967435e-14,
+        "hardSnaps": 0,
+        "boundedCorrections": 0,
+        "presentationClamps": 0,
+        "integrationSteps": 5055,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -480.00000000000006
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -479.6319999694824
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": 0.12800025939941406,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 6,
+          "correctionDistance": 5.684341886080802e-14,
+          "remainingDisplayError": 3.4477276341967435e-14,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 5055,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 3600,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.01027796437113093,
+      "maxCorrection": 0.010632930239624213,
+      "maxFrameGapMs": 17,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 6,
+        "correctionDistance": 0.00558554908576133,
+        "remainingDisplayError": 0.0033878067718441165,
+        "hardSnaps": 0,
+        "boundedCorrections": 47,
+        "presentationClamps": 0,
+        "integrationSteps": 4490,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -36.99478804353052,
+          "y": 200,
+          "z": -421.14563555897945
+        },
+        "authorityPosition": {
+          "x": -36.83534210738074,
+          "y": 200,
+          "z": -420.8138813269313
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.12798757188058982,
+        "oldForwardDisplacement": 0.12798853125671172,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 6,
+          "correctionDistance": 0.00558554908576133,
+          "remainingDisplayError": 0.0033878067718441165,
+          "hardSnaps": 0,
+          "boundedCorrections": 47,
+          "presentationClamps": 0,
+          "integrationSteps": 4490,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "gentle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 3438,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.1716059727494255,
+      "maxCorrection": 0.20340539201544447,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 6,
+        "correctionDistance": 0.00533571569717204,
+        "remainingDisplayError": 0.003236275161844811,
+        "hardSnaps": 0,
+        "boundedCorrections": 62,
+        "presentationClamps": 0,
+        "integrationSteps": 5055,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -37.74998234293781,
+          "y": 200,
+          "z": -420.9355129865738
+        },
+        "authorityPosition": {
+          "x": -37.59040268325107,
+          "y": 200,
+          "z": -420.60383005635197
+        },
+        "yaw": 0.45520148810998173,
+        "forwardDisplacement": 0.1279884829307534,
+        "oldForwardDisplacement": 0.1279893865020793,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 6,
+          "correctionDistance": 0.00533571569717204,
+          "remainingDisplayError": 0.003236275161844811,
+          "hardSnaps": 0,
+          "boundedCorrections": 62,
+          "presentationClamps": 0,
+          "integrationSteps": 5055,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "steady",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [],
+      "packetBatches": [],
+      "frames": 3600,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.008132650013358686,
+      "maxCorrection": 0.008468760516394632,
+      "maxFrameGapMs": 17,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 6,
+        "correctionDistance": 0.006546040051288395,
+        "remainingDisplayError": 0.003970373990813271,
+        "hardSnaps": 0,
+        "boundedCorrections": 52,
+        "presentationClamps": 0,
+        "integrationSteps": 4490,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.80667861034279,
+          "y": 200.00000000000003,
+          "z": -22.50148310408228
+        },
+        "authorityPosition": {
+          "x": -101.65782817718996,
+          "y": 200.00000000000003,
+          "z": -22.838158217662055
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.1279828155300882,
+        "oldForwardDisplacement": 0.12798409977536285,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 6,
+          "correctionDistance": 0.006546040051288395,
+          "remainingDisplayError": 0.003970373990813271,
+          "hardSnaps": 0,
+          "boundedCorrections": 52,
+          "presentationClamps": 0,
+          "integrationSteps": 4490,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "client-stalls-and-batches",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "circle",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          5000,
+          5300
+        ],
+        [
+          12000,
+          12800
+        ],
+        [
+          21000,
+          21500
+        ],
+        [
+          37000,
+          37800
+        ],
+        [
+          48000,
+          48300
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28500
+        ],
+        [
+          44000,
+          44800
+        ]
+      ],
+      "frames": 3438,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.3882925633291517,
+      "maxCorrection": 0.4208607491119469,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 6,
+        "correctionDistance": 0.006246677701102085,
+        "remainingDisplayError": 0.0037888015470616447,
+        "hardSnaps": 0,
+        "boundedCorrections": 61,
+        "presentationClamps": 0,
+        "integrationSteps": 5055,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -101.25056793814534,
+          "y": 199.99999999999997,
+          "z": -23.090159273082662
+        },
+        "authorityPosition": {
+          "x": -101.10155514857489,
+          "y": 200,
+          "z": -23.426753047559608
+        },
+        "yaw": 9,
+        "forwardDisplacement": 0.1279840648842153,
+        "oldForwardDisplacement": 0.12798527356578623,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 6,
+          "correctionDistance": 0.006246677701102085,
+          "remainingDisplayError": 0.0037888015470616447,
+          "hardSnaps": 0,
+          "boundedCorrections": 61,
+          "presentationClamps": 0,
+          "integrationSteps": 5055,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "server-stalls",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          21000,
+          21300
+        ],
+        [
+          37000,
+          37800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 480,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.700003433227522,
+      "maxCorrection": 4.800003814697249,
+      "maxFrameGapMs": 125,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 34,
+        "presentationClamps": 0,
+        "integrationSteps": 1440,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -469.60000228881836
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -469.60000228881836
+        },
+        "yaw": 0,
+        "forwardDisplacement": 1,
+        "oldForwardDisplacement": 1,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 34,
+          "presentationClamps": 0,
+          "integrationSteps": 1440,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "consecutive-server-and-joint-stalls",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          6000,
+          6800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          6000,
+          6800
+        ],
+        [
+          21000,
+          21800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 466,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.700003433227607,
+      "maxCorrection": 4.800003814697334,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 20,
+        "presentationClamps": 0,
+        "integrationSteps": 1400,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -460.8000030517578
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -460.8000030517578
+        },
+        "yaw": 0,
+        "forwardDisplacement": 1,
+        "oldForwardDisplacement": 1,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 20,
+          "presentationClamps": 0,
+          "integrationSteps": 1400,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "right-angle-turns-and-batches",
+      "fps": 8,
+      "tickMs": 50,
+      "turn": "right-angle",
+      "durationMs": 60000,
+      "oneWayMs": 35,
+      "clientStalls": [
+        [
+          12000,
+          12800
+        ],
+        [
+          37000,
+          37500
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28800
+        ]
+      ],
+      "frames": 469,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 7.728607860411165e-46,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.5009665383320879,
+      "maxCorrection": 0.9616655698047235,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 4.155828434715403e-7,
+        "remainingDisplayError": 1.1906647814739385e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 22,
+        "presentationClamps": 0,
+        "integrationSteps": 1952,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -0.6800001861092673,
+          "y": 200,
+          "z": -0.39999961853012844
+        },
+        "authorityPosition": {
+          "x": -0.2800006866454723,
+          "y": 199.99999999999997,
+          "z": 1.460357543064202e-13
+        },
+        "yaw": 18.84955592153876,
+        "forwardDisplacement": 0.3999996185302723,
+        "oldForwardDisplacement": 0.6000000849533605,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 4.155828434715403e-7,
+          "remainingDisplayError": 1.1906647814739385e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 22,
+          "presentationClamps": 0,
+          "integrationSteps": 1952,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "server-stalls",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          21000,
+          21300
+        ],
+        [
+          37000,
+          37800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 480,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.66800422676927,
+      "maxCorrection": 4.720004272545637,
+      "maxFrameGapMs": 125,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 0.000001071868894086947,
+        "remainingDisplayError": 3.070955797611374e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 80,
+        "presentationClamps": 0,
+        "integrationSteps": 2076,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -470.28800232125576
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -470.25600242614746
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.9999999981661176,
+        "oldForwardDisplacement": 0.9999999981661176,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 0.000001071868894086947,
+          "remainingDisplayError": 3.070955797611374e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 80,
+          "presentationClamps": 0,
+          "integrationSteps": 2076,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "consecutive-server-and-joint-stalls",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          6000,
+          6800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          6000,
+          6800
+        ],
+        [
+          21000,
+          21800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 466,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.66800422676927,
+      "maxCorrection": 4.720004272545637,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0.0000014507676837638428,
+        "remainingDisplayError": 4.156519005280883e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 50,
+        "presentationClamps": 0,
+        "integrationSteps": 2014,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -461.84000247558845
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -461.8400020599365
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.9999997278236492,
+        "oldForwardDisplacement": 0.9999997278236492,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0.0000014507676837638428,
+          "remainingDisplayError": 4.156519005280883e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 50,
+          "presentationClamps": 0,
+          "integrationSteps": 2014,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "right-angle-turns-and-batches",
+      "fps": 8,
+      "tickMs": 62,
+      "turn": "right-angle",
+      "durationMs": 60000,
+      "oneWayMs": 35,
+      "clientStalls": [
+        [
+          12000,
+          12800
+        ],
+        [
+          37000,
+          37500
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28800
+        ]
+      ],
+      "frames": 469,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.9029008353087445,
+      "maxCorrection": 1.4029008353087447,
+      "maxFrameGapMs": 1000,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 1,
+        "correctionDistance": 5.346497292668673e-7,
+        "remainingDisplayError": 1.5317971207495946e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 25,
+        "presentationClamps": 0,
+        "integrationSteps": 2321,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -0.6480005639833382,
+          "y": 200,
+          "z": -0.3680000305174331
+        },
+        "authorityPosition": {
+          "x": -0.6480007171630504,
+          "y": 200,
+          "z": 1.4507773875272917e-13
+        },
+        "yaw": 18.84955592153876,
+        "forwardDisplacement": 0.36800003051757696,
+        "oldForwardDisplacement": 0.6319999694821306,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 1,
+          "correctionDistance": 5.346497292668673e-7,
+          "remainingDisplayError": 1.5317971207495946e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 25,
+          "presentationClamps": 0,
+          "integrationSteps": 2321,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "server-stalls",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          21000,
+          21300
+        ],
+        [
+          37000,
+          37800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 1200,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 4.599998855385653,
+      "maxCorrection": 4.7999988553856525,
+      "maxFrameGapMs": 50,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 6.115375299486914e-7,
+        "remainingDisplayError": 3.709162614788141e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 46,
+        "presentationClamps": 0,
+        "integrationSteps": 1200,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -469.6000019179021
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -469.60000228881836
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.399999859151535,
+        "oldForwardDisplacement": 0.399999859151535,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 6.115375299486914e-7,
+          "remainingDisplayError": 3.709162614788141e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 46,
+          "presentationClamps": 0,
+          "integrationSteps": 1200,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "consecutive-server-and-joint-stalls",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          6000,
+          6800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          6000,
+          6800
+        ],
+        [
+          21000,
+          21800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 1168,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 4.599998855385752,
+      "maxCorrection": 4.799998855385752,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 6.11537529948692e-7,
+        "remainingDisplayError": 3.709162614788145e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 26,
+        "presentationClamps": 0,
+        "integrationSteps": 1166,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200.00000000000003,
+          "z": -460.80000268084154
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -460.8000030517578
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.399999859151535,
+        "oldForwardDisplacement": 0.399999859151535,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 6.11537529948692e-7,
+          "remainingDisplayError": 3.709162614788145e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 26,
+          "presentationClamps": 0,
+          "integrationSteps": 1166,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "right-angle-turns-and-batches",
+      "fps": 20,
+      "tickMs": 50,
+      "turn": "right-angle",
+      "durationMs": 60000,
+      "oneWayMs": 35,
+      "clientStalls": [
+        [
+          12000,
+          12800
+        ],
+        [
+          37000,
+          37500
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28800
+        ]
+      ],
+      "frames": 1174,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 1.2368897630259741e-43,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 0.5616660864202817,
+      "maxCorrection": 0.7616660864202817,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0.0000010082549455336935,
+        "remainingDisplayError": 6.115375372730764e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 33,
+        "presentationClamps": 0,
+        "integrationSteps": 1440,
+        "lastReplaySteps": 0,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -0.6800009167132827,
+          "y": 200.00000000000003,
+          "z": -0.39999961853012844
+        },
+        "authorityPosition": {
+          "x": -0.2800006866454723,
+          "y": 199.99999999999997,
+          "z": 1.4603575430642018e-13
+        },
+        "yaw": 18.84955592153876,
+        "forwardDisplacement": 0.39999961853027344,
+        "oldForwardDisplacement": 3.967174076106326e-7,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0.0000010082549455336935,
+          "remainingDisplayError": 6.115375372730764e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 33,
+          "presentationClamps": 0,
+          "integrationSteps": 1440,
+          "lastReplaySteps": 0,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "server-stalls",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          21000,
+          21300
+        ],
+        [
+          37000,
+          37800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 1200,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 4.519998931869861,
+      "maxCorrection": 4.71999893186986,
+      "maxFrameGapMs": 50,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 72,
+        "presentationClamps": 0,
+        "integrationSteps": 2100,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -470.28800201416016
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -470.25600242614746
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.39999961853027344,
+        "oldForwardDisplacement": 0.39999961853027344,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 72,
+          "presentationClamps": 0,
+          "integrationSteps": 2100,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "consecutive-server-and-joint-stalls",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          6000,
+          6800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          6000,
+          6800
+        ],
+        [
+          21000,
+          21800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 1168,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0.0007152557373046875,
+      "maxDisplayError": 4.519998931869861,
+      "maxCorrection": 4.71999893186986,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 0,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 37,
+        "presentationClamps": 0,
+        "integrationSteps": 2045,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -461.8400020599365
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -461.8400020599365
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.39999961853027344,
+        "oldForwardDisplacement": 0.39999961853027344,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 0,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 37,
+          "presentationClamps": 0,
+          "integrationSteps": 2045,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "right-angle-turns-and-batches",
+      "fps": 20,
+      "tickMs": 62,
+      "turn": "right-angle",
+      "durationMs": 60000,
+      "oneWayMs": 35,
+      "clientStalls": [
+        [
+          12000,
+          12800
+        ],
+        [
+          37000,
+          37500
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28800
+        ]
+      ],
+      "frames": 1174,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 1.0820051004575631e-44,
+      "maxLagMs": 0.00095367431640625,
+      "maxDisplayError": 0.6524155899614512,
+      "maxCorrection": 0.8524155899614512,
+      "maxFrameGapMs": 850,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 6.675751909046574e-7,
+        "remainingDisplayError": 4.0490482094718903e-7,
+        "hardSnaps": 0,
+        "boundedCorrections": 22,
+        "presentationClamps": 0,
+        "integrationSteps": 2307,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -0.6480003122582293,
+          "y": 200.00000000000003,
+          "z": -0.3680000305174331
+        },
+        "authorityPosition": {
+          "x": -0.6480007171630504,
+          "y": 200,
+          "z": 1.4507773875272907e-13
+        },
+        "yaw": 18.84955592153876,
+        "forwardDisplacement": 0.36800003051757807,
+        "oldForwardDisplacement": 0.032001232690957435,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 6.675751909046574e-7,
+          "remainingDisplayError": 4.0490482094718903e-7,
+          "hardSnaps": 0,
+          "boundedCorrections": 22,
+          "presentationClamps": 0,
+          "integrationSteps": 2307,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "server-stalls",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          21000,
+          21300
+        ],
+        [
+          37000,
+          37800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 3600,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.735999237060547,
+      "maxCorrection": 4.799999237060547,
+      "maxFrameGapMs": 17,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 5.684341886080802e-14,
+        "remainingDisplayError": 4.843876632584234e-14,
+        "hardSnaps": 0,
+        "boundedCorrections": 138,
+        "presentationClamps": 0,
+        "integrationSteps": 3600,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -469.6000022888184
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -469.60000228881836
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": 0.12800025939941406,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 5.684341886080802e-14,
+          "remainingDisplayError": 4.843876632584234e-14,
+          "hardSnaps": 0,
+          "boundedCorrections": 138,
+          "presentationClamps": 0,
+          "integrationSteps": 3600,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "consecutive-server-and-joint-stalls",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          6000,
+          6800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          6000,
+          6800
+        ],
+        [
+          21000,
+          21800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 3504,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.735999237060547,
+      "maxCorrection": 4.799999237060547,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 82,
+        "presentationClamps": 0,
+        "integrationSteps": 3502,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -460.8000030517578
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -460.8000030517578
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": 0.12800025939941406,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 82,
+          "presentationClamps": 0,
+          "integrationSteps": 3502,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "right-angle-turns-and-batches",
+      "fps": 60,
+      "tickMs": 50,
+      "turn": "right-angle",
+      "durationMs": 60000,
+      "oneWayMs": 35,
+      "clientStalls": [
+        [
+          12000,
+          12800
+        ],
+        [
+          37000,
+          37500
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28800
+        ]
+      ],
+      "frames": 3522,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 2.719262146893782e-32,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.6264399509459294,
+      "maxCorrection": 0.6904399509459295,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 6,
+        "correctionDistance": 5.551115123354858e-17,
+        "remainingDisplayError": 4.730348274203246e-17,
+        "hardSnaps": 0,
+        "boundedCorrections": 42,
+        "presentationClamps": 0,
+        "integrationSteps": 6614,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -0.4080009460448933,
+          "y": 200,
+          "z": -0.12800025939926907
+        },
+        "authorityPosition": {
+          "x": -0.2800006866454794,
+          "y": 199.99999999999997,
+          "z": 1.4532765758078967e-13
+        },
+        "yaw": 18.84955592153876,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": -2.0256714314657754e-16,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 6,
+          "correctionDistance": 5.551115123354858e-17,
+          "remainingDisplayError": 4.730348274203246e-17,
+          "hardSnaps": 0,
+          "boundedCorrections": 42,
+          "presentationClamps": 0,
+          "integrationSteps": 6614,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "server-stalls",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          21000,
+          21300
+        ],
+        [
+          37000,
+          37800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 3600,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.655999313354492,
+      "maxCorrection": 4.719999313354492,
+      "maxFrameGapMs": 17,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 4,
+        "correctionDistance": 5.684341886080802e-14,
+        "remainingDisplayError": 4.843876632584234e-14,
+        "hardSnaps": 0,
+        "boundedCorrections": 149,
+        "presentationClamps": 0,
+        "integrationSteps": 4462,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -470.2880020141602
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -470.25600242614746
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": 0.12800025939941406,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 4,
+          "correctionDistance": 5.684341886080802e-14,
+          "remainingDisplayError": 4.843876632584234e-14,
+          "hardSnaps": 0,
+          "boundedCorrections": 149,
+          "presentationClamps": 0,
+          "integrationSteps": 4462,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "consecutive-server-and-joint-stalls",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "straight",
+      "durationMs": 60000,
+      "oneWayMs": 0,
+      "clientStalls": [
+        [
+          6000,
+          6800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "serverStalls": [
+        [
+          5000,
+          5800
+        ],
+        [
+          6000,
+          6800
+        ],
+        [
+          21000,
+          21800
+        ],
+        [
+          22000,
+          22800
+        ]
+      ],
+      "packetBatches": [],
+      "frames": 3504,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 0,
+      "maxLagMs": 0,
+      "maxDisplayError": 4.655999313354492,
+      "maxCorrection": 4.719999313354492,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 2,
+        "correctionDistance": 0,
+        "remainingDisplayError": 0,
+        "hardSnaps": 0,
+        "boundedCorrections": 78,
+        "presentationClamps": 0,
+        "integrationSteps": 4345,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 0,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": 0,
+          "y": 200,
+          "z": -461.8400020599365
+        },
+        "authorityPosition": {
+          "x": 0,
+          "y": 200,
+          "z": -461.8400020599365
+        },
+        "yaw": 0,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": 0.12800025939941406,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 2,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 78,
+          "presentationClamps": 0,
+          "integrationSteps": 4345,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    },
+    {
+      "name": "right-angle-turns-and-batches",
+      "fps": 60,
+      "tickMs": 62,
+      "turn": "right-angle",
+      "durationMs": 60000,
+      "oneWayMs": 35,
+      "clientStalls": [
+        [
+          12000,
+          12800
+        ],
+        [
+          37000,
+          37500
+        ]
+      ],
+      "serverStalls": [],
+      "packetBatches": [
+        [
+          8000,
+          8800
+        ],
+        [
+          28000,
+          28800
+        ]
+      ],
+      "frames": 3522,
+      "reverseFrames": 0,
+      "maxReverse": 0,
+      "cumulativeReverse": 0,
+      "trueReverseFrames": 0,
+      "trueReverse": 0,
+      "maxReceiveBackwards": 2.719262146893782e-32,
+      "maxLagMs": 0,
+      "maxDisplayError": 0.7406113294436049,
+      "maxCorrection": 0.8086113294436049,
+      "maxFrameGapMs": 816,
+      "blockedFrames": 0,
+      "stats": {
+        "pendingEdgeSeq": 1,
+        "deferredSnapshots": 0,
+        "idleStopHolds": 0,
+        "historyFrames": 6,
+        "correctionDistance": 2.842176364046094e-14,
+        "remainingDisplayError": 2.4219429357684487e-14,
+        "hardSnaps": 0,
+        "boundedCorrections": 40,
+        "presentationClamps": 0,
+        "integrationSteps": 6078,
+        "lastReplaySteps": 2,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "reverseSamples": [],
+      "receiveChanges": [],
+      "last": {
+        "ms": 60000,
+        "position": {
+          "x": -0.4080009460448862,
+          "y": 199.99999999999997,
+          "z": -0.12800025939926907
+        },
+        "authorityPosition": {
+          "x": -0.6480007171630504,
+          "y": 200,
+          "z": 1.443696420270986e-13
+        },
+        "yaw": 18.84955592153876,
+        "forwardDisplacement": 0.12800025939941406,
+        "oldForwardDisplacement": -2.0256714314657754e-16,
+        "stats": {
+          "pendingEdgeSeq": 1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "historyFrames": 6,
+          "correctionDistance": 2.842176364046094e-14,
+          "remainingDisplayError": 2.4219429357684487e-14,
+          "hardSnaps": 0,
+          "boundedCorrections": 40,
+          "presentationClamps": 0,
+          "integrationSteps": 6078,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        }
+      }
+    }
+  ]
+}

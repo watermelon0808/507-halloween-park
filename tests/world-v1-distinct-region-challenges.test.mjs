@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';
 import {createWorldNPCs} from '../src/world-v1/npcs.js';
-import {createWorldPlayer,advanceWorldPlayerToTime,startWorldAction,worldDistance,normalizeWorldDirection} from '../src/world-v1/game-rules.js';
+import {createWorldPlayer,createWorldAction,advanceWorldPlayerToTime,startWorldAction,worldDistance,normalizeWorldDirection} from '../src/world-v1/game-rules.js';
 import {getWaterVolume} from '../src/world-v1/terrain-rules.js';
 import {buildDistinctRegionChallengeConfig,createDistinctRegionChallenge,advanceDistinctRegionChallenge,publicDistinctRegionChallenge} from '../src/world-v1/distinct-region-challenges.js';
 
@@ -57,6 +57,17 @@ test('wrong direction, wrong element and an actual occluding world collider do n
 
 test('a visible 1.2-second enemy warning can be dodged; ignoring it causes a friendly checkpoint failure',()=>{
  for(const dodge of[false,true]){const s=make('anime'),p=createWorldPlayer('warning','Warning',0,s.checkpoint);let r=advanceDistinctRegionChallenge(s,p,2,environment);assert.equal(r.snapshot.telegraph.impactAt,3.2);if(dodge)p.position.x+=2;r=advanceDistinctRegionChallenge(s,p,3.21,environment);assert.equal(!!r.failure,!dodge);assert.equal(s.stage,0);}
+});
+
+test('voluntary transit cancels all three regional challenges before hazards or arriving hits can resolve',()=>{
+ for(const regionId of['underground','ocean','anime']){
+  const s=make(regionId),p=createWorldPlayer('leaving','Leaving',0,s.checkpoint);p.quest.active={regionId,stage:0,total:3,startedAt:0};
+  if(regionId==='anime'){advanceDistinctRegionChallenge(s,p,2,environment);assert(s.attack);}
+  else if(regionId==='underground')p.position={...s.layout.targets[0].position};
+  p.action=createWorldAction('zone-transit',2,{windup:3,active:2,recovery:.7});
+  const r=advanceDistinctRegionChallenge(s,p,3.21,environment,{elementHits:[{actorId:p.id,targetId:s.layout.targets[0].id,projectileId:'arriving-at-exit',element:'fire'}]});
+  assert.equal(r.cancelled,true);assert.equal(r.failure,null);assert.equal(p.quest.active,null);assert.equal(s.stage,0);assert.equal(s.failures,0);assert.equal(s.attack,null);assert.equal(s.previous,null);assert.equal(s.nextAttackAt,Infinity);assert.deepEqual(s.consumedCasts,[]);assert.deepEqual(p.quest.completed,[]);
+ }
 });
 
 test('public challenge state is detached and contains only visible targets/progress, never private movement or cast history',()=>{

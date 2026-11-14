@@ -41,7 +41,10 @@ export function partitionStaticInstances(root,{cellSize=64,minCount=12,minSpan=9
   sourceMeshes++;chunkMeshes+=cells.size;instances+=source.count;
  }
  root.updateMatrixWorld(true);
- const merged=mergeAcrossSources?mergeEquivalentInstanceCells(root,{cellSize,excludedNodes,visibilityRoots}):{};
+ // The seasonal runtime supplies both independently toggled mode roots and
+ // its animated/bound exclusions. Keep this policy local to that known pack.
+ const seasonal=root.name==='authored:seasonal'&&['SEASONAL_DAY_ROOT','SEASONAL_NIGHT_ROOT'].every(name=>visibilityRoots.has(name));
+ const merged=mergeAcrossSources||seasonal?mergeEquivalentInstanceCells(root,{cellSize,excludedNodes,visibilityRoots}):{};
  return {sourceMeshes,chunkMeshes,instances,cellSize,...merged};
 }
 
@@ -63,7 +66,8 @@ function geometryBytes(geometry){
 const equalParts=(a,b)=>a.length===b.length&&a.every((part,i)=>part.length===b[i].length&&part.every((v,k)=>v===b[i][k]));
 function orthogonal(matrix){const e=matrix.elements,columns=[[e[0],e[1],e[2]],[e[4],e[5],e[6]],[e[8],e[9],e[10]]];return matrix.determinant()>0&&columns.every((a,i)=>columns.slice(i+1).every(b=>Math.abs(a.reduce((s,v,k)=>s+v*b[k],0))<1e-6*Math.max(1,Math.hypot(...a)*Math.hypot(...b))));}
 
-/** Cross-source merging is opt-in for static authored trees. The caller must
+/** Cross-source merging is opt-in, including the named seasonal policy above.
+ * For these static authored trees, the caller must
  * list every independently toggled day/night root and every animated/bound
  * node. Per-source visibility changes outside that contract are excluded. */
 export function mergeEquivalentInstanceCells(root,{cellSize=64,excludedNodes=new Set(),visibilityRoots=new Set()}={}){
@@ -80,7 +84,7 @@ export function mergeEquivalentInstanceCells(root,{cellSize=64,excludedNodes=new
   // approximation. Keep those source trees verbatim instead of losing light.
   for(let i=0;i<n.count;i++){n.getMatrixAt(i,matrix);world.multiplyMatrices(n.matrixWorld,matrix);local.multiplyMatrices(scopes.get(scope),world);if(!orthogonal(local))return;}
   const g=canonicalOf(n.geometry),color=n.instanceColor,attrs=color?[color.itemSize,color.array.constructor.name,color.normalized,color.usage].join(':'):'none';
-  const key=[scope.uuid,g.id,...[n.material].flat().map(m=>m.uuid),n.layers.mask,n.castShadow,n.receiveShadow,n.frustumCulled,n.renderOrder,n.customDepthMaterial?.uuid,n.customDistanceMaterial?.uuid,n.userData.runtime_camera_occluder,n.userData.runtime_photo_camera_proxy,attrs,n.instanceMatrix.usage].join(';');
+  const key=[scope.uuid,g.id,...[n.material].flat().map(m=>m.uuid),n.layers.mask,n.castShadow,n.receiveShadow,n.frustumCulled,n.renderOrder,n.customDepthMaterial?.uuid,n.customDistanceMaterial?.uuid,n.userData.runtime_cast_shadow,n.userData.runtime_camera_occluder,n.userData.w1_occluder,n.userData.runtime_photo_camera_proxy,attrs,n.instanceMatrix.usage].join(';');
   if(!buckets.has(key))buckets.set(key,{scope,geometry:g.geometry,sources:[]});buckets.get(key).sources.push(n);
  });
  let sourceMeshes=0,batchMeshes=0,instances=0,savedDraws=0,overlapCells=0,candidateMeshes=0,candidateCells=0;

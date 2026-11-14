@@ -1,0 +1,170 @@
+{
+  "checkedAt": "2026-11-14T15:28:44.206Z",
+  "scope": "Pure CPU sky-course rules, actual exported GLB aperture verification and complete shared-solver flying/landing/turn-in. No browser, GPU, service or visual acceptance.",
+  "formalRelease": false,
+  "userArtApproval": false,
+  "tests": {
+    "command": "node --test --test-reporter=tap tests/world-v1-sky-flight.test.mjs tests/world-v1-game-rules.test.mjs",
+    "log": "output/world-v1-sky-flight-related.tap",
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "durationMs": 950.6659,
+    "sha256": "ad90a789265dc42f9e843be1b5a3d053cf3807164fe778af999ea12335b4a18b"
+  },
+  "authoredRingEvidence": {
+    "builder": "tools/world_v1_region_wild.py",
+    "builderLines": [
+      180,
+      181,
+      182,
+      183
+    ],
+    "torusHelper": "tools/world_v1_region_kit.py",
+    "majorRadius": 3.2,
+    "tubeRadius": 0.14,
+    "innerRadius": 3.06,
+    "nativeToGame": "(X,N,H) -> (X,H,-N)",
+    "layout": "assets/production/world-v1/regions/sky/layout.json",
+    "layoutSha256": "d126c402ecf001ddaf7742d0da3f2845f3e3552264f85cf28eeb8b55bfd4a9e0",
+    "runtime": "assets/world-v1/regions/sky.glb",
+    "runtimeSha256": "a6dbc62487bc34cecc6320a539c09758edb93bde15dcc06555ac94f3fceded7a",
+    "actualFloatVertices": [
+      {
+        "id": "sky:wind-ring-0",
+        "normal": {
+          "x": 0.9731846108356204,
+          "y": 0,
+          "z": 0.23002546214000374
+        },
+        "inner": 3.0599812365017582,
+        "outer": 3.340017271866529,
+        "vertices": 936
+      },
+      {
+        "id": "sky:wind-ring-1",
+        "normal": {
+          "x": 0.9578262802996672,
+          "y": 0,
+          "z": -0.2873479019712929
+        },
+        "inner": 3.0599761960644107,
+        "outer": 3.34002453390422,
+        "vertices": 936
+      },
+      {
+        "id": "sky:wind-ring-2",
+        "normal": {
+          "x": 0.18884739586085314,
+          "y": 0,
+          "z": -0.9820064465555072
+        },
+        "inner": 3.0599941718316046,
+        "outer": 3.3400133620592403,
+        "vertices": 936
+      },
+      {
+        "id": "sky:wind-ring-3",
+        "normal": {
+          "x": -0.9657547922325487,
+          "y": 0,
+          "z": -0.25945651134605785
+        },
+        "inner": 3.059985083892265,
+        "outer": 3.3400231056389944,
+        "vertices": 936
+      },
+      {
+        "id": "sky:wind-ring-4",
+        "normal": {
+          "x": -0.9005516436068011,
+          "y": 0,
+          "z": 0.43474905082942866
+        },
+        "inner": 3.0599788635853225,
+        "outer": 3.3400242657684442,
+        "vertices": 968
+      },
+      {
+        "id": "sky:wind-ring-5",
+        "normal": {
+          "x": 0,
+          "y": 0,
+          "z": 1
+        },
+        "inner": 3.05999755859375,
+        "outer": 3.340002263250937,
+        "vertices": 920
+      }
+    ]
+  },
+  "behavior": [
+    "Only continuous flight across the active ring plane in its authored forward direction advances the ordered six-ring course.",
+    "The crossing body footprint must fit within the authored 3.06m clear inner aperture; stationary proximity no longer counts.",
+    "Normal-size, unseated flight samples need a common travel epoch, no more than 300ms between samples, and plausible shared-physics flight displacement.",
+    "Reverse, edge and discontinuity misses retain previously cleared rings and identify the current ring plus entry/exit directions and height.",
+    "After the sixth ring, a real broom-land action must finish, followed by grounded walking at the NPC on an actual supporting surface before the stamp can be claimed.",
+    "Voluntary map transit cancels the active sky course. Forced travel epoch changes reset the course to ring one.",
+    "Replaying starts a clean flight record and retains the existing unique sky stamp."
+  ],
+  "successfulCourse": {
+    "physics": "Production advanceWorldPlayerToTime and startWorldAction with the complete current authored collision environment.",
+    "elapsedSimulationSeconds": 66.74999999993929,
+    "takeoff": true,
+    "orderedRings": 6,
+    "airborneTurnInRejected": true,
+    "actualLanding": true,
+    "mentorTurnIn": true,
+    "uniqueSkyStamp": true,
+    "replayStage": 0,
+    "positionOrStageInjection": false
+  },
+  "negativeFixtures": {
+    "declaredAuthorityFixturesOnly": true,
+    "cases": [
+      "stationary ring-centre hover",
+      "reverse crossing",
+      "body clips the ring aperture",
+      "out-of-order ring",
+      "giant form",
+      "one-second sample gap",
+      "epoch teleport",
+      "same-epoch implausibly long displacement",
+      "walking through a ring",
+      "grounded mode without a completed landing action"
+    ],
+    "missedRingRetry": "Reverse then genuine forward continuous crossing advances the same pending ring.",
+    "exitBoundary": "A declared stage fixture plus production transit action/application verifies cancellation and a clean NPC restart; it is not a socket or browser playthrough."
+  },
+  "compatibility": {
+    "otherRegionalTaskDefinitionsChanged": false,
+    "transportDestinationRulesChanged": false,
+    "stampUniquenessRulesChanged": false,
+    "legacyMarkerTest": "Ancient deliveries retain their original ordered contact test. The old sky test that injected ring-centre positions was replaced by the shared-solver sky course."
+  },
+  "uiTextHygiene": {
+    "report": "output/world-v1-sky-flight-text-hygiene.json",
+    "scope": "Only generated sky reader-facing brief, target hints, failure and landing messages; code, paths and raw evidence were not cleaned.",
+    "suspiciousTotal": 0,
+    "layerAOnly": true
+  },
+  "files": [
+    {
+      "path": "src/world-v1/npcs.js",
+      "sha256": "b4f3b0e4fd0e8d61000277d281cbb1948b6c96a96d782353aff6e3c1ae8b2a28"
+    },
+    {
+      "path": "tests/world-v1-game-rules.test.mjs",
+      "sha256": "e4d6340361f2cee0e1d38e63a00d1c86183dba54d59b3f3df0929b23954f26ff"
+    },
+    {
+      "path": "tests/world-v1-sky-flight.test.mjs",
+      "sha256": "410e7ed8be860527990a388e9bb5601f6c68493515d87071360cd0aa2a81b2a7"
+    }
+  ],
+  "limits": [
+    "Native local browser success/failure/replay/exit acceptance remains pending.",
+    "The server must restart on the separate source-development port to reload npcs.js and regenerate the ring metadata. Frozen services were not touched.",
+    "The successful route uses legal high approaches at 139m within the actual 140m flight ceiling; no authored art, markers or collision coordinates were changed."
+  ]
+}

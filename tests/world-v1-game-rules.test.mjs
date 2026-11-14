@@ -55,14 +55,12 @@ test('travel applies only after its visible preparation and transition, and clea
   let p=createWorldPlayer('t','T',epoch,{x:100,y:110,z:-820});p.mode='fly';p.fishing={phase:'waiting'};p.action={kind:'zone-transit',startAt:epoch,effectAt:epoch+3,recoverAt:epoch+5,endAt:epoch+5.7,target:{...WORLD_SPAWN}};
   assert.equal(applyWorldTransit(p,epoch+4.9).position.y,110);p=applyWorldTransit(p,epoch+5);assert.deepEqual(p.position,WORLD_SPAWN);assert.equal(p.mode,'walk');assert.equal(p.ride,null);assert.equal(p.fishing,null);assert.equal(p.action.applied,true);
 });
-test('retained marker missions complete only in order; distinct ocean, underground and anime challenges use their dedicated rules',()=>{
+test('retained ancient marker mission completes only in order; other regions use physical challenges',()=>{
   const layouts={};for(const id of Object.keys(WORLD_REGION_TASKS))layouts[id]=JSON.parse(fs.readFileSync(new URL(`../assets/production/world-v1/regions/${id}/layout.json`,import.meta.url)));const npcs=createWorldNPCs({layouts});
-  for(const[regionId,task]of Object.entries(WORLD_REGION_TASKS).filter(([id])=>['sky','ancient'].includes(id))){
+  for(const[regionId,task]of Object.entries(WORLD_REGION_TASKS).filter(([id])=>id==='ancient')){
     const host=npcs.find(n=>n.id===regionId+'-host');let time=epoch,p=createWorldPlayer(regionId,regionId,time,host.position);p=interactWorldNPC(p,host,'start',time).player;
     while(p.quest.active.stage<p.quest.active.total){const stage=p.quest.active.stage;time+=5;p.action=null;
-      if(task.type==='rings'){const n=npcs.find(n=>n.role==='wind-ring'&&n.sequence===stage);p.position={...n.position};p.mode='fly';p=advanceWorldQuest(p,time,npcs);}
-      else if(task.type==='elements'){const element=task.sequence[stage],n=regionId==='academy'?npcs.find(n=>n.role==='lesson'&&n.element===element):npcs.find(n=>n.id==='anime-core');p.position={...n.position};p=startWorldAction(p,{kind:'cast',element},time).player;p=advanceWorldQuest(p,p.action.effectAt+.01,npcs);}
-      else{const n=task.type==='sequence'?npcs.find(n=>n.id===regionId+'-core'):npcs.find(n=>n.markerId===task.sequence[stage]);p.position={...n.position};const choice=task.type==='sequence'?'step:'+task.sequence[stage]:'deliver';p=interactWorldNPC(p,n,choice,time).player;assert.ok(p.action);p=advanceWorldQuest(p,p.action.effectAt+.01,npcs);}
+      const n=npcs.find(n=>n.markerId===task.sequence[stage]);p.position={...n.position};p=interactWorldNPC(p,n,'deliver',time).player;assert.ok(p.action);p=advanceWorldQuest(p,p.action.effectAt+.01,npcs);
       assert.equal(p.quest.active.stage,stage+1,regionId);
     }
     p.action=null;p.position={...host.position};p=interactWorldNPC(p,host,'finish',time+5).player;assert.ok(p.quest.completed.includes(regionId));assert.equal(p.quest.active,null);

@@ -63,6 +63,9 @@ export function advanceDistinctRegionChallenge(state,player,time,environment={},
  const result={handled:true,stage:state.stage,total:3,completed:state.stage>=3,failure:null};
  const finish=()=>({...result,stage:state.stage,completed:state.stage>=3,notice:state.notice,snapshot:publicDistinctRegionChallenge(state,Number.isFinite(time)?time:state.updatedAt)});
  if(!Number.isFinite(time)||time<state.updatedAt)return finish();state.updatedAt=time;
+ if(player?.action?.kind==='zone-transit'&&player.quest?.active?.regionId===state.regionId&&player.quest.active.startedAt===state.startedAt){
+  state.attack=null;state.nextAttackAt=Infinity;state.previous=null;state.consumedCasts=[];state.lastRejectedCast=null;state.notice='已退出本区挑战。返回向导可重新领取，传送将继续。';player.quest.active=null;result.cancelled=true;return finish();
+ }
  if(!state.layout.available||state.stage>=3||!isWorldPoint(player?.position)||time<state.cooldownUntil)return finish();
  const previous=state.previous,position=player.position,dt=previous?time-previous.time:0,travel=previous?worldDistance(previous.position,position):0,continuous=previous&&dt>0&&dt<=.30&&travel>0&&travel<=(player.mode==='fly'?22:10)*dt+.35&&(previous.travelEpoch??0)===(player.travelEpoch??0);
  state.previous={position:clone(position),mode:player.mode,time,travelEpoch:player.travelEpoch??0};

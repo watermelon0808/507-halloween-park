@@ -44,3 +44,13 @@ test('guardian warning must be physically dodged before a wet-lightning counter 
 test('each student has independent checkpoints, retry retains course progress, and public state excludes private hit and motion history',()=>{
  const s=make(),other=make(),p=player(s);courses(s,p);assert.equal(other.stage,0);const result=interactAcademyAdventure(s,p,'academy-retry',7,environment);assert(result.failure?.checkpoint);assert.equal(s.stage,2);assert.equal(s.ringIndex,0);const snap=publicAcademyAdventure(s,7),text=JSON.stringify(snap);assert(!text.includes('seenHits'));assert(!text.includes('previous'));snap.targets[0].position.x=999;assert.notEqual(s.layout.targets[0].position.x,999);assert.deepEqual(interactAcademyAdventure(s,p,'not-an-academy-action',8,environment),{handled:false});
 });
+
+test('remote, busy, airborne, stale and cooldown retries are rejected without changing the examination',()=>{
+ for(const condition of['remote','cast','transit','ride','fly','airborne','giant','cooldown','stale','complete']){
+  const s=make(),p=player(s);s.stage=3;s.updatedAt=10;s.checkpoint={...s.layout.positions.landing};s.guardian.charges=1;s.guardian.attack={id:'retained-warning',position:{...s.checkpoint},impactAt:12};p.position={...s.checkpoint};let time=10;
+  if(condition==='remote')p.position={x:0,y:4.06,z:-80};
+  if(condition==='cast'||condition==='transit')p.action={id:'current-action',kind:condition==='cast'?'cast':'zone-transit',endAt:11};
+  if(condition==='ride')p.ride={id:'coaster'};if(condition==='fly')p.mode='fly';if(condition==='airborne')p.grounded=false;if(condition==='giant')p.giantUntil=11;if(condition==='cooldown')s.retryAt=11;if(condition==='stale')time=9;if(condition==='complete')s.stage=4;
+  const before=structuredClone(s),beforePlayer=structuredClone(p),r=interactAcademyAdventure(s,p,'academy-retry',time,environment);assert.ok(r.error,condition);assert.equal(r.failure,undefined,condition);assert.deepEqual(s,before,condition+' leaves private course unchanged');assert.deepEqual(p,beforePlayer,condition+' leaves the player action unchanged');
+ }
+});

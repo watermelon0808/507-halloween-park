@@ -1,0 +1,120 @@
+TAP version 13
+# Subtest: input accepts only bounded finite controls and safe monotonic sequence values
+ok 1 - input accepts only bounded finite controls and safe monotonic sequence values
+  ---
+  duration_ms: 0.7299
+  type: 'test'
+  ...
+# Subtest: epoch clock preserves action phases, moving aim and horizontal movement during all five casts
+ok 2 - epoch clock preserves action phases, moving aim and horizontal movement during all five casts
+  ---
+  duration_ms: 26.2342
+  type: 'test'
+  ...
+# Subtest: jump has anticipation, a sampled arc, landing and recovery without locking sideways control
+ok 3 - jump has anticipation, a sampled arc, landing and recovery without locking sideways control
+  ---
+  duration_ms: 13.1791
+  type: 'test'
+  ...
+# Subtest: region AABBs stop swept movement and a real authored deck supports feet
+ok 4 - region AABBs stop swept movement and a real authored deck supports feet
+  ---
+  duration_ms: 9.8179
+  type: 'test'
+  ...
+# Subtest: takeoff/landing use real phase contact, descent starts immediately and steering remains live
+ok 5 - takeoff/landing use real phase contact, descent starts immediately and steering remains live
+  ---
+  duration_ms: 30.918
+  type: 'test'
+  ...
+# Subtest: giant checks actual 3x avatar height and flight is blocked inside dry ocean city
+ok 6 - giant checks actual 3x avatar height and flight is blocked inside dry ocean city
+  ---
+  duration_ms: 0.2041
+  type: 'test'
+  ...
+# Subtest: continuous flight uses lift and water supports actual diving
+ok 7 - continuous flight uses lift and water supports actual diving
+  ---
+  duration_ms: 5.6396
+  type: 'test'
+  ...
+# Subtest: ride samples interpolate the real foot/eye and shortest quaternion with native looping
+ok 8 - ride samples interpolate the real foot/eye and shortest quaternion with native looping
+  ---
+  duration_ms: 0.4573
+  type: 'test'
+  ...
+# Subtest: Beijing day/night and deterministic hourly nighttime fireworks use seconds
+ok 9 - Beijing day/night and deterministic hourly nighttime fireworks use seconds
+  ---
+  duration_ms: 0.1722
+  type: 'test'
+  ...
+# Subtest: NPCs derive authored markers and proximity; forest no longer accepts the old click sequence
+ok 10 - NPCs derive authored markers and proximity; forest no longer accepts the old click sequence
+  ---
+  duration_ms: 4.4746
+  type: 'test'
+  ...
+# Subtest: travel applies only after its visible preparation and transition, and clears flight/fishing
+ok 11 - travel applies only after its visible preparation and transition, and clears flight/fishing
+  ---
+  duration_ms: 0.1721
+  type: 'test'
+  ...
+# Subtest: retained ancient marker mission completes only in order; other regions use physical challenges
+ok 12 - retained ancient marker mission completes only in order; other regions use physical challenges
+  ---
+  duration_ms: 3.2245
+  type: 'test'
+  ...
+# Subtest: directed skills hit actual solid rays and downward ground before their full range
+ok 13 - directed skills hit actual solid rays and downward ground before their full range
+  ---
+  duration_ms: 0.8038
+  type: 'test'
+  ...
+# Subtest: immutable spatial index retains cross-cell vertical solids and ray hits while discarding distant boxes
+ok 14 - immutable spatial index retains cross-cell vertical solids and ray hits while discarding distant boxes
+  ---
+  duration_ms: 0.5227
+  type: 'test'
+  ...
+# Subtest: ring planes and clear aperture match the actual exported Blender torus vertices
+ok 15 - ring planes and clear aperture match the actual exported Blender torus vertices
+  ---
+  duration_ms: 10.8564
+  type: 'test'
+  ...
+# Actual GLB float vertices, no renderer: [{"id":"sky:wind-ring-0","normal":{"x":0.9731846108356204,"y":0,"z":0.23002546214000374},"inner":3.0599812365017582,"outer":3.340017271866529,"vertices":936},{"id":"sky:wind-ring-1","normal":{"x":0.9578262802996672,"y":0,"z":-0.2873479019712929},"inner":3.0599761960644107,"outer":3.34002453390422,"vertices":936},{"id":"sky:wind-ring-2","normal":{"x":0.18884739586085314,"y":0,"z":-0.9820064465555072},"inner":3.0599941718316046,"outer":3.3400133620592403,"vertices":936},{"id":"sky:wind-ring-3","normal":{"x":-0.9657547922325487,"y":0,"z":-0.25945651134605785},"inner":3.059985083892265,"outer":3.3400231056389944,"vertices":936},{"id":"sky:wind-ring-4","normal":{"x":-0.9005516436068011,"y":0,"z":0.43474905082942866},"inner":3.0599788635853225,"outer":3.3400242657684442,"vertices":968},{"id":"sky:wind-ring-5","normal":{"x":0,"y":0,"z":1},"inner":3.05999755859375,"outer":3.340002263250937,"vertices":920}]
+# Subtest: actual shared broom physics flies all six authored planes in order, lands, turns in once and can replay
+ok 16 - actual shared broom physics flies all six authored planes in order, lands, turns in once and can replay
+  ---
+  duration_ms: 478.3696
+  type: 'test'
+  ...
+# Shared solver flight, actual authored complete collision environment, real broom takeoff/landing phases. No position or stage injection during the successful course. Flight elapsed seconds: 66.74999999993929
+# Subtest: hovering, reverse flight, clipped aperture, wrong order, giant form, clock gaps and teleports cannot collect rings; a missed ring can be retried
+ok 17 - hovering, reverse flight, clipped aperture, wrong order, giant form, clock gaps and teleports cannot collect rings; a missed ring can be retried
+  ---
+  duration_ms: 1.3478
+  type: 'test'
+  ...
+# Subtest: voluntary transit cancels the course, forced epoch travel resets it, and grounded mode alone cannot fake a landing
+ok 18 - voluntary transit cancels the course, forced epoch travel resets it, and grounded mode alone cannot fake a landing
+  ---
+  duration_ms: 0.3568
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 950.6659

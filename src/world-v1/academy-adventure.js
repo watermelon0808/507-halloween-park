@@ -55,7 +55,11 @@ function elementHits(state,player,time,hits){
 function crossed(previous,current,ring){const a=dot(subtract(previous,ring.position),ring.normal),b=dot(subtract(current,ring.position),ring.normal);if(a>=0||b<0)return false;const t=-a/(b-a),hit={x:previous.x+(current.x-previous.x)*t,y:previous.y+(current.y-previous.y)*t,z:previous.z+(current.z-previous.z)*t};return worldDistance(hit,ring.position)<=ring.radius;}
 export function advanceAcademyAdventure(state,player,time,environment={},context={}){
  if(!state)return{handled:false};let failure=null;const finish=()=>({handled:true,stage:state.stage,total:4,completed:state.stage>=4,notice:state.notice,failure,snapshot:publicAcademyAdventure(state,Number.isFinite(time)?time:state.updatedAt)});
- if(!Number.isFinite(time)||time<state.updatedAt)return finish();const oldAt=state.updatedAt;state.updatedAt=time;if(!state.layout.available||state.stage>=4||!isWorldPoint(player?.position)||time<state.retryAt)return finish();
+ if(!Number.isFinite(time)||time<state.updatedAt)return finish();const oldAt=state.updatedAt;state.updatedAt=time;
+ if(player?.action?.kind==='zone-transit'&&player.quest?.active?.regionId==='academy'&&player.quest.active.startedAt===state.startedAt){
+  state.animation=null;state.previous=null;state.guardian.attack=null;state.guardian.counterUntil=0;state.landingAction=null;state.notice='已退出学院考核。返回导师可重新领取，传送将继续。';player.quest.active=null;return{...finish(),cancelled:true};
+ }
+ if(!state.layout.available||state.stage>=4||!isWorldPoint(player?.position)||time<state.retryAt)return finish();
  const epoch=player.travelEpoch??0;if(state.lastEpoch!==null&&state.lastEpoch!==epoch){state.previous=null;if(state.stage===2){state.ringIndex=0;state.landingAction=null;state.landingArmedAt=null;state.notice='传送会中止本轮飞行；已完成的元素课程保留，请重新从第一环起飞。';}}state.lastEpoch=epoch;
  const normalBody=!player.ride&&!(player.giantUntil>time);if(!normalBody)return finish();
  elementHits(state,player,time,context.elementHits);
@@ -74,7 +78,12 @@ export function advanceAcademyAdventure(state,player,time,environment={},context
 }
 export function interactAcademyAdventure(state,player,id,time,environment={}){
  if(!state||!['academy-retry','academy-hint'].includes(id))return{handled:false};if(!Number.isFinite(time)||!isWorldPoint(player?.position))return{handled:true,error:'请先平稳进入学院。'};
- if(id==='academy-hint')return{handled:true,notice:state.notice};const failure=fail(state,time,environment,'重新整理装备');if(state.stage===2){state.ringIndex=0;state.landingAction=null;state.landingArmedAt=null;}return{handled:true,notice:state.notice,failure};
+ if(id==='academy-hint')return{handled:true,notice:state.notice};const error=message=>({handled:true,error:message});
+ if(!state.layout.available||state.stage>=4)return error('请向导师领取新的学院考核。');
+ if(time<state.updatedAt||time<state.retryAt)return error('请等装备整理结束，再重新准备。');
+ if(player.ride||player.mode!=='walk'||player.grounded!==true||player.giantUntil>time||player.action&&time<player.action.endAt)return error('请正常落地并完成手上的动作，再整理装备。');
+ if(!state.checkpoint||worldDistance(player.position,state.checkpoint)>3||!ground(state.checkpoint,environment))return error('请走到当前检查点附近，再整理装备。');
+ const failure=fail(state,time,environment,'重新整理装备');if(state.stage===2){state.ringIndex=0;state.landingAction=null;state.landingArmedAt=null;}return{handled:true,notice:state.notice,failure};
 }
 export function publicAcademyAdventure(state,time=state.updatedAt){
  const g=state.guardian,positions=state.layout.positions,targets=(state.layout.targets??[]).map((t,i)=>({...copy(t),combattable:true,active:i===2?state.stage===3:state.stage===i,completed:i===0?state.stage>0:i===1?state.stage>1:state.stage>3,element:i===0?(time<state.heatUntil?'water':'fire'):i===1?(time<state.wetUntil?'lightning':'water'):time<g.wetUntil?'lightning':'water',status:i===0?{heatedUntil:state.heatUntil}:i===1?{wetUntil:state.wetUntil}:{wetUntil:g.wetUntil,shieldOpenUntil:g.counterUntil,charges:g.charges},modelPosition:positions?{...positions[['furnace','conductor','guardian'][i]]}:null}));

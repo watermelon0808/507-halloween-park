@@ -1,0 +1,57 @@
+TAP version 13
+# Subtest: same-epoch server then joint stalls cannot pull a continuously sprinting presentation backwards
+ok 1 - same-epoch server then joint stalls cannot pull a continuously sprinting presentation backwards
+  ---
+  duration_ms: 209.9642
+  type: 'test'
+  ...
+# Subtest: a snapshot already at this frame time permits lateral correction but cannot reverse held movement; the offset still converges
+ok 2 - a snapshot already at this frame time permits lateral correction but cannot reverse held movement; the offset still converges
+  ---
+  duration_ms: 29.4659
+  type: 'test'
+  ...
+# Subtest: free flight and actual underwater lift cannot reverse after zero-step stall recovery
+not ok 3 - free flight and actual underwater lift cannot reverse after zero-step stall recovery
+  ---
+  duration_ms: 844.7836
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-sprint-stall.test.mjs:46:1'
+  failureType: 'testCodeFailure'
+  error: '[{"mode":"fly","lift":1,"forward":0,"maxReverse":3.263999999999996},{"mode":"fly","lift":-1,"forward":0,"maxReverse":3.263999999999996},{"mode":"fly","lift":1,"forward":1,"maxReverse":1.6793141457154803},{"mode":"dive","lift":1,"forward":0,"maxReverse":1.0077108362866376},{"mode":"dive","lift":-1,"forward":0,"maxReverse":1.0077108362866376}]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-sprint-stall.test.mjs:49:9)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+    Test.postRun (node:internal/test_runner/test:1542:19)
+    Test.run (node:internal/test_runner/test:1467:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Vertical shared-clock regression: [{"mode":"fly","lift":1,"forward":0,"maxReverse":3.263999999999996,"worst":{"ms":6800,"previous":{"x":0,"y":86.00799961090087,"z":-400},"shown":{"x":0,"y":82.74399961090087,"z":-400},"state":{"x":0,"y":82.20000171661377,"z":-400},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":0,"correctionDistance":3.807997894287098,"remainingDisplayError":0.5439978942870982,"hardSnaps":0,"boundedCorrections":13,"presentationClamps":0,"integrationSteps":359,"lastReplaySteps":0,"lastAdvanceSteps":0,"simulationLagMs":0}},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":1.4210854715202004e-14,"remainingDisplayError":1.2109691581460586e-14,"hardSnaps":0,"boundedCorrections":15,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}},{"mode":"fly","lift":-1,"forward":0,"maxReverse":3.263999999999996,"worst":{"ms":6800,"previous":{"x":0,"y":63.99200038909913,"z":-400},"shown":{"x":0,"y":67.25600038909913,"z":-400},"state":{"x":0,"y":67.79999828338623,"z":-400},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":0,"correctionDistance":3.807997894287098,"remainingDisplayError":0.5439978942870982,"hardSnaps":0,"boundedCorrections":13,"presentationClamps":0,"integrationSteps":359,"lastReplaySteps":0,"lastAdvanceSteps":0,"simulationLagMs":0}},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":7.105427357601002e-15,"remainingDisplayError":6.054845790730293e-15,"hardSnaps":0,"boundedCorrections":15,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}},{"mode":"fly","lift":1,"forward":1,"maxReverse":1.6793141457154803,"worst":{"ms":6800,"previous":{"x":0,"y":86.39640300655884,"z":-518.9940050109312},"shown":{"x":0,"y":84.71708886084336,"z":-518.9940050109312},"state":{"x":0,"y":82.20000171661377,"z":-512.000002861023},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":0,"correctionDistance":8.156338017712015,"remainingDisplayError":7.433155034342254,"hardSnaps":0,"boundedCorrections":13,"presentationClamps":0,"integrationSteps":359,"lastReplaySteps":0,"lastAdvanceSteps":0,"simulationLagMs":0}},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":2.563660030814635e-7,"remainingDisplayError":2.1846069722796174e-7,"hardSnaps":0,"boundedCorrections":118,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}},{"mode":"dive","lift":1,"forward":0,"maxReverse":1.0077108362866376,"worst":{"ms":6800,"previous":{"x":260,"y":-21.592000442504883,"z":-90},"shown":{"x":260,"y":-22.59971127879152,"z":-90},"state":{"x":260,"y":-22.59999942779541,"z":-90},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":0,"correctionDistance":1.0079989852905271,"remainingDisplayError":0.00028814900388862696,"hardSnaps":0,"boundedCorrections":12,"presentationClamps":0,"integrationSteps":359,"lastReplaySteps":0,"lastAdvanceSteps":0,"simulationLagMs":0}},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":1.7763568394002505e-15,"remainingDisplayError":1.5137114476825732e-15,"hardSnaps":0,"boundedCorrections":12,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}},{"mode":"dive","lift":-1,"forward":0,"maxReverse":1.0077108362866376,"worst":{"ms":6800,"previous":{"x":260,"y":-28.407999557495117,"z":-90},"shown":{"x":260,"y":-27.40028872120848,"z":-90},"state":{"x":260,"y":-27.40000057220459,"z":-90},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":0,"correctionDistance":1.0079989852905271,"remainingDisplayError":0.00028814900388862696,"hardSnaps":0,"boundedCorrections":12,"presentationClamps":0,"integrationSteps":359,"lastReplaySteps":0,"lastAdvanceSteps":0,"simulationLagMs":0}},"stats":{"pendingEdgeSeq":1,"deferredSnapshots":0,"idleStopHolds":0,"historyFrames":2,"correctionDistance":7.105427357601002e-15,"remainingDisplayError":6.054845790730293e-15,"hardSnaps":0,"boundedCorrections":12,"presentationClamps":0,"integrationSteps":551,"lastReplaySteps":1,"lastAdvanceSteps":0,"simulationLagMs":0}}]
+# Subtest: free lift correction preserves independent horizontal/vertical speeds and settles after lift is released
+ok 4 - free lift correction preserves independent horizontal/vertical speeds and settles after lift is released
+  ---
+  duration_ms: 31.7415
+  type: 'test'
+  ...
+# Subtest: real broom landing and takeoff reconcile their scripted vertical movement despite opposite held lift
+ok 5 - real broom landing and takeoff reconcile their scripted vertical movement despite opposite held lift
+  ---
+  duration_ms: 62.2648
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1405.1112

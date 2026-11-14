@@ -30,8 +30,9 @@ export async function loadIndoorGamesGView({stage,world,onNote,onError,deferInit
  async function ensureRegion(region){
   if(loadedRegions.has(region))return true;if(pendingLoads.has(region))return pendingLoads.get(region);
   const id=regional?.[region]??definition.assetId??'interiors-g';
+  const assetIds=[...new Set([id,...rooms.filter(r=>!regional||r.regionId===region).map(r=>r.interiorAssetId).filter(Boolean)])];
   const failure=loadErrors.get(region);if(failure&&Date.now()<failure.retryAt)return false;
-  const promise=(async()=>{const pack=stage.packs?.get(id)??await stage.load(id);root.add(pack.scene);pack.scene.visible=true;register(regional?region:null);loadedRegions.add(region);loadErrors.delete(region);return true;})().catch(error=>{loadErrors.set(region,{error:String(error),retryAt:Date.now()+10000});onError?.(error,region);return false;}).finally(()=>pendingLoads.delete(region));pendingLoads.set(region,promise);return promise;
+  const promise=(async()=>{const packs=await Promise.all(assetIds.map(id=>stage.packs?.get(id)??stage.load(id)));for(const pack of packs){root.add(pack.scene);pack.scene.visible=true;}register(regional?region:null);loadedRegions.add(region);loadErrors.delete(region);return true;})().catch(error=>{loadErrors.set(region,{error:String(error),retryAt:Date.now()+10000});onError?.(error,region);return false;}).finally(()=>pendingLoads.delete(region));pendingLoads.set(region,promise);return promise;
  }
  const ready=deferInitial?Promise.resolve(true):ensureRegion(regional?'common':'all');if(!deferInitial&&!await ready)throw Error('室内模型加载失败，请重试。');
  let disposed=false,lastTime=-Infinity,snapshot=null,localPlayer=null,heldNode=null,heldData=null,audio=null,gain=null,muted=false;const remoteHeld=new Map(),remoteActors=new Map(),releaseContacts=new Map();

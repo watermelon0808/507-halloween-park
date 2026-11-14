@@ -1,0 +1,27 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash,randomUUID} from 'node:crypto';
+
+const root=path.resolve(import.meta.dirname,'..'),worldPath=path.join(root,'assets/world-v1/world.json'),compressionPath='output/world-v1-interior-space-i-01-compression.json',verificationPath='output/I-interior-space-lossless-strict-verification.json';
+const read=p=>fs.readFileSync(path.resolve(root,p)),hash=b=>createHash('sha256').update(b).digest('hex'),compressionBytes=read(compressionPath),verificationBytes=read(verificationPath),compression=JSON.parse(compressionBytes),verification=JSON.parse(verificationBytes),beforeBytes=fs.readFileSync(worldPath),before=JSON.parse(beforeBytes),world=structuredClone(before);
+assert.equal(verification.passed,true);assert.equal(verification.compressionReport,compressionPath);assert.equal(verification.compressionReportSha256,hash(compressionBytes));
+const ids=['common','interiors-g-common','shop-books-h2'];assert.deepEqual(compression.assets.map(a=>a.id).sort(),[...ids].sort());
+for(const a of compression.assets){const check=verification.assets.find(v=>v.id===a.id);assert.ok(check?.wholeRemainingJSONUnchanged&&check.gzipBodyUnchanged&&check.originalSourceUnchanged);assert.equal(check.sourceSha256,a.sourceSha256);assert.equal(check.sha256,a.sha256);assert.equal(hash(read(a.source)),a.sourceSha256);assert.equal(hash(read(a.url.replace(/^\//,''))),a.sha256);}
+const selected=new Map(compression.assets.map(a=>[a.id,a]));selected.set('common-interiors-g',selected.get('common'));
+const changed=[];
+world.assets=world.assets.map(asset=>{const a=selected.get(asset.id);if(!a)return asset;assert.ok(asset.url===('/'+a.source)||asset.url===a.url,asset.id+' changed source mapping before apply');changed.push({id:asset.id,before:{url:asset.url,bytes:asset.bytes,sha256:asset.sha256},after:{url:a.url,bytes:a.bytes,sha256:a.sha256},source:a.source,sourceSha256:a.sourceSha256});return {...asset,url:a.url,bytes:a.bytes,sha256:a.sha256,deliverySource:a.source,deliverySourceSha256:a.sourceSha256,deliveryTransform:'byte-verified-lossless-meshopt-and-shared-original-image-files',deliveryVerification:verificationPath};});
+assert.equal(changed.length,4);
+const known=new Map((world.externalTextures||[]).map(t=>[t.url,t])),added=[];
+for(const texture of compression.externalTextures){assert.equal(hash(read(texture.url.replace(/^\//,''))),texture.sha256);const old=known.get(texture.url);if(old){assert.equal(old.sha256,texture.sha256);assert.equal(old.bytes,texture.bytes);}else{const copy=structuredClone(texture);known.set(copy.url,copy);added.push(copy);}}
+world.externalTextures=[...(world.externalTextures||[]),...added];
+world.deliveryI={status:'local-byte-verified-lossless-delivery-pending-browser-check',build:world.build,compressionReport:compressionPath,compressionReportSha256:hash(compressionBytes),verificationReport:verificationPath,verificationReportSha256:hash(verificationBytes),compressedAssetIds:ids,aliases:{'common-interiors-g':'common'},externalTexturesBefore:before.externalTextures?.length||0,externalTexturesAdded:added.length,externalTexturesAfter:world.externalTextures.length,quantization:false,imageResampling:false,layoutAndAuthorSourceFieldsPreserved:true,browserVerified:false};
+function protectedState(value){const copy=structuredClone(value);delete copy.assets;delete copy.externalTextures;delete copy.deliveryI;return copy;}
+assert.deepEqual(protectedState(world),protectedState(before));assert.deepEqual(world.externalTextures.slice(0,before.externalTextures.length),before.externalTextures);
+for(let i=0;i<before.assets.length;i++)if(!selected.has(before.assets[i].id))assert.deepEqual(world.assets[i],before.assets[i]);
+const common=world.assets.find(a=>a.id==='common'),alias=world.assets.find(a=>a.id==='common-interiors-g');assert.equal(alias.url,common.url);assert.equal(alias.sha256,common.sha256);assert.equal(alias.bytes,common.bytes);
+assert.equal(hash(fs.readFileSync(worldPath)),hash(beforeBytes),'World changed during preparation');const bytes=Buffer.from(JSON.stringify(world,null,2)+'\n'),temporary=worldPath+'.'+randomUUID()+'.tmp';
+try{fs.writeFileSync(temporary,bytes,{flag:'wx'});fs.renameSync(temporary,worldPath);}finally{if(fs.existsSync(temporary))fs.unlinkSync(temporary);}
+const reopened=JSON.parse(fs.readFileSync(worldPath));assert.deepEqual(reopened,world);assert.deepEqual(protectedState(reopened),protectedState(before));
+const result={createdAt:new Date().toISOString(),passed:true,worldPath:'assets/world-v1/world.json',worldBeforeSha256:hash(beforeBytes),worldAfterSha256:hash(bytes),protectedWorldFieldsSha256:hash(JSON.stringify(protectedState(before))),scope:'Only four asset delivery mappings, additive externalTextures and deliveryI metadata changed; author layouts, original exports, rooms, physics and all other world data preserved. No service restart or browser verification.',changedAssets:changed,externalTextures:{before:before.externalTextures.length,added:added.length,after:world.externalTextures.length,addedEntries:added,allExistingEntriesPreserved:true},verificationReport:verificationPath};
+fs.writeFileSync(path.join(root,'output/I-interior-space-delivery-application.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({passed:true,changedAssets:changed.map(a=>({id:a.id,bytesBefore:a.before.bytes,bytesAfter:a.after.bytes,url:a.after.url})),externalTextures:result.externalTextures,protectedWorldFieldsUnchanged:true}));

@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: ring planes and clear aperture match the actual exported Blender torus vertices
+ok 1 - ring planes and clear aperture match the actual exported Blender torus vertices
+  ---
+  duration_ms: 12.265
+  type: 'test'
+  ...
+# Actual GLB float vertices, no renderer: [{"id":"sky:wind-ring-0","normal":{"x":0.9731846108356204,"y":0,"z":0.23002546214000374},"inner":3.0599812365017582,"outer":3.340017271866529,"vertices":936},{"id":"sky:wind-ring-1","normal":{"x":0.9578262802996672,"y":0,"z":-0.2873479019712929},"inner":3.0599761960644107,"outer":3.34002453390422,"vertices":936},{"id":"sky:wind-ring-2","normal":{"x":0.18884739586085314,"y":0,"z":-0.9820064465555072},"inner":3.0599941718316046,"outer":3.3400133620592403,"vertices":936},{"id":"sky:wind-ring-3","normal":{"x":-0.9657547922325487,"y":0,"z":-0.25945651134605785},"inner":3.059985083892265,"outer":3.3400231056389944,"vertices":936},{"id":"sky:wind-ring-4","normal":{"x":-0.9005516436068011,"y":0,"z":0.43474905082942866},"inner":3.0599788635853225,"outer":3.3400242657684442,"vertices":968},{"id":"sky:wind-ring-5","normal":{"x":0,"y":0,"z":1},"inner":3.05999755859375,"outer":3.340002263250937,"vertices":920}]
+# Subtest: actual shared broom physics flies all six authored planes in order, lands, turns in once and can replay
+ok 2 - actual shared broom physics flies all six authored planes in order, lands, turns in once and can replay
+  ---
+  duration_ms: 519.5962
+  type: 'test'
+  ...
+# Shared solver flight, actual authored complete collision environment, real broom takeoff/landing phases. No position or stage injection during the successful course. Flight elapsed seconds: 66.74999999993929
+# Subtest: hovering, reverse flight, clipped aperture, wrong order, giant form, clock gaps and teleports cannot collect rings; a missed ring can be retried
+ok 3 - hovering, reverse flight, clipped aperture, wrong order, giant form, clock gaps and teleports cannot collect rings; a missed ring can be retried
+  ---
+  duration_ms: 1.2972
+  type: 'test'
+  ...
+# Subtest: voluntary transit cancels the course, forced epoch travel resets it, and grounded mode alone cannot fake a landing
+ok 4 - voluntary transit cancels the course, forced epoch travel resets it, and grounded mode alone cannot fake a landing
+  ---
+  duration_ms: 0.4511
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 926.763
