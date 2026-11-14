@@ -1,0 +1,10 @@
+file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:38
+ for(const time of[1,2,3]){view.update(1/60,time,{player,indoorGamesG:{games:[g]}});samples.push({time,carryIntensity:carry.material.emissiveIntensity,guidanceIntensity:guidance.material.emissiveIntensity,guidanceVisible:guidance.node.visible,otherRoomIntensity:other.material.emissiveIntensity,staticIntensity:staticSource.material?.emissiveIntensity});}
+                                                                                                                                                                                                                                                                                     ^
+
+TypeError: Cannot read properties of undefined (reading 'emissiveIntensity')
+    at dynamicSlotProbe (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:38:278)
+    at async auditMaterialContracts (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:44:14)
+    at async file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-material-contracts-j.mjs:47:205
+
+Node.js v24.22.1

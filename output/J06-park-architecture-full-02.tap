@@ -1,0 +1,272 @@
+TAP version 13
+# Subtest: D park architecture: Exact authored components, owned interiors and public metadata
+not ok 1 - D park architecture: Exact authored components, owned interiors and public metadata
+  ---
+  duration_ms: 8101.5854
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-park-architecture.test.mjs:11:50'
+  failureType: 'testCodeFailure'
+  error: 'J06 actual raw GLB must contain every source glass triangle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    verifyArchitectureCollisionCorrection (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-park-architecture.mjs:423:294)
+    verifyArchitectureFiveShopChain (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-park-architecture.mjs:472:52)
+    checkArchitectureCatalog (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-park-architecture.mjs:499:36)
+    TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-park-architecture.test.mjs:12:23)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+  ...
+# Subtest: D park architecture: New real join outside gate and actual WSS inward walks
+ok 2 - D park architecture: New real join outside gate and actual WSS inward walks
+  ---
+  duration_ms: 4988.3314
+  type: 'test'
+  ...
+# {"newJoin":{"x":0,"y":4.014999866485596,"z":68},"forgedJoinCoordinatesIgnored":true,"walks":[{"phase":"day","authorityTicks":156,"secondsPerTick":0.25,"position":{"x":0,"y":4.059999942779541,"z":-80},"minY":4.014999866485596,"maxY":4.059999942779542},{"phase":"night","authorityTicks":156,"secondsPerTick":0.25,"position":{"x":0,"y":4.059999942779541,"z":-80},"minY":4.014999866485596,"maxY":4.059999942779542}],"clock":"Injected monotonic epoch clock; actual WebSocket inputs, <=50ms authority substeps. Not a real-time browser/FPS measurement."}
+# Subtest: D park architecture: Authored gate and wardrobe real doorway paths
+ok 3 - D park architecture: Authored gate and wardrobe real doorway paths
+  ---
+  duration_ms: 139.001
+  type: 'test'
+  ...
+# [{"id":"grand-gate-main-passage","phase":"day","steps":358,"end":{"x":0,"y":4.059999942779541,"z":0}},{"id":"wardrobe-public-door","phase":"day","steps":58,"end":{"x":-39,"y":4.025000095367432,"z":31}},{"id":"grand-gate-main-passage","phase":"night","steps":358,"end":{"x":0,"y":4.059999942779541,"z":0}},{"id":"wardrobe-public-door","phase":"night","steps":58,"end":{"x":-39,"y":4.025000095367432,"z":31}}]
+# Subtest: D park architecture: Ten destinations, both phases and normal/giant landing bodies
+ok 4 - D park architecture: Ten destinations, both phases and normal/giant landing bodies
+  ---
+  duration_ms: 4352.6737
+  type: 'test'
+  ...
+# {"cases":[{"destination":"arrival","phase":"day","giant":false,"position":{"x":0,"y":4.014999866485596,"z":68},"yaw":0},{"destination":"wardrobe","phase":"day","giant":false,"position":{"x":-36,"y":4.014999866485596,"z":41.8},"yaw":1.03},{"destination":"landmark:lake","phase":"day","giant":false,"position":{"x":-48,"y":4,"z":-215},"yaw":-0.72},{"destination":"landmark:sky","phase":"day","giant":false,"position":{"x":30,"y":100,"z":-790},"yaw":1.3909428270024184},{"destination":"landmark:ocean","phase":"day","giant":false,"position":{"x":350,"y":-38,"z":-90},"yaw":-2.896613990462929},{"destination":"landmark:underground","phase":"day","giant":false,"position":{"x":-370,"y":-49.96500015258789,"z":-543},"yaw":0},{"destination":"landmark:forest","phase":"day","giant":false,"position":{"x":-455,"y":4.034999847412109,"z":-337},"yaw":0},{"destination":"landmark:academy","phase":"day","giant":false,"position":{"x":-232,"y":6.259999752044678,"z":-739},"yaw":0},{"destination":"landmark:ancient","phase":"day","giant":false,"position":{"x":397,"y":6.059999942779541,"z":-392},"yaw":-1.5707963267948966},{"destination":"landmark:anime","phase":"day","giant":false,"position":{"x":380,"y":4.034999847412109,"z":-712},"yaw":0},{"destination":"npc:noface","phase":"day","giant":false,"position":{"x":400.941192693779,"y":4.0349998474121085,"z":-711.0957814376843},"yaw":1.5707963267948966},{"destination":"npc:nyanko","phase":"day","giant":false,"position":{"x":-446.68,"y":4.034999847412109,"z":-336},"yaw":1.5707963267948966},{"destination":"npc:hagrid","phase":"day","giant":false,"position":{"x":-249.27996164505512,"y":6.259999752044678,"z":-735.0606670556886},"yaw":-1.5707976457278354},{"destination":"activity:duet","phase":"day","giant":false,"position":{"x":-55,"y":4,"z":-188.5},"yaw":0},{"destination":"lake:lake-dock","phase":"day","giant":false,"position":{"x":62,"y":4.025000095367432,"z":-235},"yaw":0.5782229642385369},{"destination":"lake:lake-theatre","phase":"day","giant":false,"position":{"x":0,"y":8.024999618530273,"z":-330},"yaw":0},{"destination":"lake:lake-fishing","phase":"day","giant":false,"position":{"x":-128,"y":8.050000190734863,"z":-353.2},"yaw":-1.7636806390528714},{"destination":"lake:lake-fireworks","phase":"day","giant":false,"position":{"x":0,"y":8.024999618530273,"z":-455},"yaw":3.141592653589793},{"destination":"lake:lake-waterstage","phase":"day","giant":false,"position":{"x":150,"y":8.024999618530273,"z":-330},"yaw":1.5707963267948966},{"destination":"lake:lake-cafe-room","phase":"day","giant":false,"position":{"x":-172,"y":8.079999923706055,"z":-293},"yaw":0},{"destination":"quidditch:mirror-lake","phase":"day","giant":false,"position":{"x":-140,"y":10.125,"z":-654},"yaw":0.7853981633974483},{"destination":"arrival","phase":"day","giant":true,"position":{"x":0,"y":4.014999866485596,"z":68},"yaw":0},{"destination":"wardrobe","phase":"day","giant":true,"position":{"x":-36,"y":4.014999866485596,"z":41.8},"yaw":1.03},{"destination":"landmark:lake","phase":"day","giant":true,"position":{"x":-48,"y":4,"z":-215},"yaw":-0.72},{"destination":"landmark:sky","phase":"day","giant":true,"position":{"x":30,"y":100,"z":-790},"yaw":1.3909428270024184},{"destination":"landmark:ocean","phase":"day","giant":true,"position":{"x":350,"y":-38,"z":-90},"yaw":-2.896613990462929},{"destination":"landmark:underground","phase":"day","giant":true,"position":{"x":-370,"y":-49.96500015258789,"z":-543},"yaw":0},{"destination":"landmark:forest","phase":"day","giant":true,"position":{"x":-455,"y":4.034999847412109,"z":-337},"yaw":0},{"destination":"landmark:academy","phase":"day","giant":true,"position":{"x":-232,"y":6.259999752044678,"z":-739},"yaw":0},{"destination":"landmark:ancient","phase":"day","giant":true,"position":{"x":397,"y":6.059999942779541,"z":-392},"yaw":-1.5707963267948966},{"destination":"landmark:anime","phase":"day","giant":true,"position":{"x":380,"y":4.034999847412109,"z":-712},"yaw":0},{"destination":"npc:noface","phase":"day","giant":true,"position":{"x":399.97087242656266,"y":4,"z":-709.6377731684336},"yaw":1.5707963267948966},{"destination":"npc:nyanko","phase":"day","giant":true,"position":{"x":-443.7657628665526,"y":4,"z":-333.1116846828021},"yaw":1.5707963267948966},{"destination":"npc:hagrid","phase":"day","giant":true,"position":{"x":-247.8055347493334,"y":6.259999752044678,"z":-735.3342990734758},"yaw":-1.6437369394828816},{"destination":"activity:duet","phase":"day","giant":true,"position":{"x":-55,"y":4,"z":-188.5},"yaw":0},{"destination":"lake:lake-dock","phase":"day","giant":true,"position":{"x":62,"y":4.025000095367432,"z":-235},"yaw":0.5782229642385369},{"destination":"lake:lake-theatre","phase":"day","giant":true,"position":{"x":0,"y":8.024999618530273,"z":-330},"yaw":0},{"destination":"lake:lake-fishing","phase":"day","giant":true,"position":{"x":-128,"y":8.050000190734863,"z":-353.2},"yaw":-1.7636806390528714},{"destination":"lake:lake-fireworks","phase":"day","giant":true,"position":{"x":0,"y":8.024999618530273,"z":-455},"yaw":3.141592653589793},{"destination":"lake:lake-waterstage","phase":"day","giant":true,"position":{"x":150,"y":8.024999618530273,"z":-330},"yaw":1.5707963267948966},{"destination":"lake:lake-cafe-room","phase":"day","giant":true,"position":{"x":-172,"y":8.079999923706055,"z":-293},"yaw":0},{"destination":"quidditch:mirror-lake","phase":"day","giant":true,"position":{"x":-140,"y":10.125,"z":-654},"yaw":0.7853981633974483},{"destination":"arrival","phase":"night","giant":false,"position":{"x":0,"y":4.014999866485596,"z":68},"yaw":0},{"destination":"wardrobe","phase":"night","giant":false,"position":{"x":-36,"y":4.014999866485596,"z":41.8},"yaw":1.03},{"destination":"landmark:lake","phase":"night","giant":false,"position":{"x":-48,"y":4,"z":-215},"yaw":-0.72},{"destination":"landmark:sky","phase":"night","giant":false,"position":{"x":30,"y":100,"z":-790},"yaw":1.3909428270024184},{"destination":"landmark:ocean","phase":"night","giant":false,"position":{"x":350,"y":-38,"z":-90},"yaw":-2.896613990462929},{"destination":"landmark:underground","phase":"night","giant":false,"position":{"x":-370,"y":-49.96500015258789,"z":-543},"yaw":0},{"destination":"landmark:forest","phase":"night","giant":false,"position":{"x":-455,"y":4.034999847412109,"z":-337},"yaw":0},{"destination":"landmark:academy","phase":"night","giant":false,"position":{"x":-232,"y":6.259999752044678,"z":-739},"yaw":0},{"destination":"landmark:ancient","phase":"night","giant":false,"position":{"x":397,"y":6.059999942779541,"z":-392},"yaw":-1.5707963267948966},{"destination":"landmark:anime","phase":"night","giant":false,"position":{"x":380,"y":4.034999847412109,"z":-712},"yaw":0},{"destination":"npc:noface","phase":"night","giant":false,"position":{"x":397.5018455414295,"y":4.034999847412109,"z":-711.8269309885183},"yaw":1.5707963267948966},{"destination":"npc:nyanko","phase":"night","giant":false,"position":{"x":-443.14446609406724,"y":4,"z":-332.4644660940673},"yaw":1.5707963267948966},{"destination":"npc:hagrid","phase":"night","giant":false,"position":{"x":-251.61266021755438,"y":6.259999752044677,"z":-735.0606601717798},"yaw":-1.5707963267948966},{"destination":"activity:duet","phase":"night","giant":false,"position":{"x":-55,"y":4,"z":-188.5},"yaw":0},{"destination":"lake:lake-dock","phase":"night","giant":false,"position":{"x":62,"y":4.025000095367432,"z":-235},"yaw":0.5782229642385369},{"destination":"lake:lake-theatre","phase":"night","giant":false,"position":{"x":0,"y":8.024999618530273,"z":-330},"yaw":0},{"destination":"lake:lake-fishing","phase":"night","giant":false,"position":{"x":-128,"y":8.050000190734863,"z":-353.2},"yaw":-1.7636806390528714},{"destination":"lake:lake-fireworks","phase":"night","giant":false,"position":{"x":0,"y":8.024999618530273,"z":-455},"yaw":3.141592653589793},{"destination":"lake:lake-waterstage","phase":"night","giant":false,"position":{"x":150,"y":8.024999618530273,"z":-330},"yaw":1.5707963267948966},{"destination":"lake:lake-cafe-room","phase":"night","giant":false,"position":{"x":-172,"y":8.079999923706055,"z":-293},"yaw":0},{"destination":"quidditch:mirror-lake","phase":"night","giant":false,"position":{"x":-140,"y":10.125,"z":-654},"yaw":0.7853981633974483},{"destination":"arrival","phase":"night","giant":true,"position":{"x":0,"y":4.014999866485596,"z":68},"yaw":0},{"destination":"wardrobe","phase":"night","giant":true,"position":{"x":-36,"y":4.014999866485596,"z":41.8},"yaw":1.03},{"destination":"landmark:lake","phase":"night","giant":true,"position":{"x":-48,"y":4,"z":-215},"yaw":-0.72},{"destination":"landmark:sky","phase":"night","giant":true,"position":{"x":30,"y":100,"z":-790},"yaw":1.3909428270024184},{"destination":"landmark:ocean","phase":"night","giant":true,"position":{"x":350,"y":-38,"z":-90},"yaw":-2.896613990462929},{"destination":"landmark:underground","phase":"night","giant":true,"position":{"x":-370,"y":-49.96500015258789,"z":-543},"yaw":0},{"destination":"landmark:forest","phase":"night","giant":true,"position":{"x":-455,"y":4.034999847412109,"z":-337},"yaw":0},{"destination":"landmark:academy","phase":"night","giant":true,"position":{"x":-232,"y":6.259999752044678,"z":-739},"yaw":0},{"destination":"landmark:ancient","phase":"night","giant":true,"position":{"x":397,"y":6.059999942779541,"z":-392},"yaw":-1.5707963267948966},{"destination":"landmark:anime","phase":"night","giant":true,"position":{"x":380,"y":4.034999847412109,"z":-712},"yaw":0},{"destination":"npc:noface","phase":"night","giant":true,"position":{"x":396.3284149125478,"y":4.034999847412109,"z":-712.9916514457095},"yaw":1.5707963267948966},{"destination":"npc:nyanko","phase":"night","giant":true,"position":{"x":-442.05593124980356,"y":4,"z":-334.11006598153824},"yaw":1.5707963267948966},{"destination":"npc:hagrid","phase":"night","giant":true,"position":{"x":-247.38066017177982,"y":6.259999752044678,"z":-735.0606601717798},"yaw":-1.5707963267948966},{"destination":"activity:duet","phase":"night","giant":true,"position":{"x":-55,"y":4,"z":-188.5},"yaw":0},{"destination":"lake:lake-dock","phase":"night","giant":true,"position":{"x":62,"y":4.025000095367432,"z":-235},"yaw":0.5782229642385369},{"destination":"lake:lake-theatre","phase":"night","giant":true,"position":{"x":0,"y":8.024999618530273,"z":-330},"yaw":0},{"destination":"lake:lake-fishing","phase":"night","giant":true,"position":{"x":-128,"y":8.050000190734863,"z":-353.2},"yaw":-1.7636806390528714},{"destination":"lake:lake-fireworks","phase":"night","giant":true,"position":{"x":0,"y":8.024999618530273,"z":-455},"yaw":3.141592653589793},{"destination":"lake:lake-waterstage","phase":"night","giant":true,"position":{"x":150,"y":8.024999618530273,"z":-330},"yaw":1.5707963267948966},{"destination":"lake:lake-cafe-room","phase":"night","giant":true,"position":{"x":-172,"y":8.079999923706055,"z":-293},"yaw":0},{"destination":"quidditch:mirror-lake","phase":"night","giant":true,"position":{"x":-140,"y":10.125,"z":-654},"yaw":0.7853981633974483}],"fixtures":"The private authority fixture selects normal or active giant state to test both landing dimensions, including a giant carried into daytime. Client messages never grant giant state or coordinates."}
+# Subtest: D park architecture: Invalid destinations and forged coordinates/yaw rejected
+ok 5 - D park architecture: Invalid destinations and forged coordinates/yaw rejected
+  ---
+  duration_ms: 110.8958
+  type: 'test'
+  ...
+# {"rejected":["__proto__","landmark:__proto__","arrival:arbitrary","ride:__proto__",{"id":"arrival","position":[999,999,999]}],"positionUnchanged":true}
+# Subtest: D park architecture: Nine new NPCs, real distance gates and original task targets
+ok 6 - D park architecture: Nine new NPCs, real distance gates and original task targets
+  ---
+  duration_ms: 669.9603
+  type: 'test'
+  ...
+# {"visibleNewNPCs":9,"landmarkGuides":[{"region":"sky","newGuide":"landmark-host:sky","originalHost":"sky-host","originalCore":"sky-core","originalCorePosition":{"x":100,"y":100,"z":-832},"stage":0,"forgedCompletionRejected":true},{"region":"ocean","newGuide":"landmark-host:ocean","originalHost":"ocean-host","originalCore":"ocean-core","originalCorePosition":{"x":350,"y":-38,"z":-101},"stage":0,"forgedCompletionRejected":true},{"region":"underground","newGuide":"landmark-host:underground","originalHost":"underground-host","originalCore":"underground-core","originalCorePosition":{"x":-235,"y":-50.03142480754482,"z":-600},"stage":0,"forgedCompletionRejected":true},{"region":"forest","newGuide":"landmark-host:forest","originalHost":"forest-host","originalCore":"forest-core","originalCorePosition":{"x":-304,"y":7.75325870513916,"z":-358},"stage":0,"forgedCompletionRejected":true},{"region":"academy","newGuide":"landmark-host:academy","originalHost":"academy-host","originalCore":"academy-core","originalCorePosition":{"x":-130,"y":10.045000076293945,"z":-689},"stage":0,"forgedCompletionRejected":true},{"region":"ancient","newGuide":"landmark-host:ancient","originalHost":"ancient-host","originalCore":"ancient-core","originalCorePosition":{"x":316,"y":4,"z":-358},"stage":0,"forgedCompletionRejected":true},{"region":"anime","newGuide":"landmark-host:anime","originalHost":"anime-host","originalCore":"anime-core","originalCorePosition":{"x":206,"y":4,"z":-652},"stage":0,"forgedCompletionRejected":true}],"wardrobeCustomButtonsInvented":false,"originalInteriorRecallPreserved":true}
+# Subtest: D park architecture: Actual original mechanism completion returned to new landmark guide
+ok 7 - D park architecture: Actual original mechanism completion returned to new landmark guide
+  ---
+  duration_ms: 106.7913
+  type: 'test'
+  ...
+# {"region":"ancient","contacts":[{"symbol":"PAPER WORKS-door","stage":1,"effectAt":1790000565.1800025},{"symbol":"HERBAL HOUSE-door","stage":2,"effectAt":1790000566.8300025},{"symbol":"MOON TEA-door","stage":3,"effectAt":1790000568.4800026}],"returnedAtNewLandmarkGuide":true,"method":"Retained delivery contact actions and effect phases. Forest now has a separate real creature escort adventure and dedicated WSS coverage. No direct stage/total/completed mutation; authority positions and monotonic time are explicit test fixtures, not browser play."}
+# Subtest: D park architecture: Conditional ETag 304 avoids architecture downloads and keeps sources private
+ok 8 - D park architecture: Conditional ETag 304 avoids architecture downloads and keeps sources private
+  ---
+  duration_ms: 21.3292
+  type: 'test'
+  ...
+# {"requests":[{"url":"/src/world-v1/client.js","requestedEncoding":"identity","actualEncoding":"identity","etag":"W/\\"1082d-1a1da97154c-identity-1082d-1a1da97154c\\"","headLength":67629,"conditionalStatus":304,"downloadedModelBytes":0},{"url":"/src/world-v1/client.js","requestedEncoding":"gzip","actualEncoding":"gzip","etag":"W/\\"1082d-1a1da97154c-gzip-57c2-1a1da97154e\\"","headLength":22466,"conditionalStatus":304,"downloadedModelBytes":0},{"url":"/assets/world-v1/stream-h-02/arrival-landmarks.glb","requestedEncoding":"identity","actualEncoding":"identity","etag":"W/\\"15ab030-1a1d9bd90df-identity-15ab030-1a1d9bd90df\\"","headLength":22720560,"conditionalStatus":304,"downloadedModelBytes":0},{"url":"/assets/world-v1/stream-h-02/arrival-landmarks.glb","requestedEncoding":"gzip","actualEncoding":"gzip","etag":"W/\\"15ab030-1a1d9bd90df-gzip-d495fb-1a1d9bd93db\\"","headLength":13932027,"conditionalStatus":304,"downloadedModelBytes":0}],"productionSources404":11}
+# Subtest: H architecture lossless proof verifies every decoded/raw buffer and original encoded images
+ok 9 - H architecture lossless proof verifies every decoded/raw buffer and original encoded images
+  ---
+  duration_ms: 31.8109
+  type: 'test'
+  ...
+# Subtest: H architecture rejects compressed payload corruption even if the outer runtime hash is replaced
+ok 10 - H architecture rejects compressed payload corruption even if the outer runtime hash is replaced
+  ---
+  duration_ms: 14.7261
+  type: 'test'
+  ...
+# Subtest: H architecture rejects changed node semantics with intact geometry and a matching outer hash
+ok 11 - H architecture rejects changed node semantics with intact geometry and a matching outer hash
+  ---
+  duration_ms: 32.4006
+  type: 'test'
+  ...
+# Subtest: H architecture rejects shared image changes without modifying any actual file
+ok 12 - H architecture rejects shared image changes without modifying any actual file
+  ---
+  duration_ms: 16.4524
+  type: 'test'
+  ...
+# Subtest: I architecture accepts only unique extra components owned by an actually available authored room
+ok 13 - I architecture accepts only unique extra components owned by an actually available authored room
+  ---
+  duration_ms: 1.0639
+  type: 'test'
+  ...
+# Subtest: I exact physical migration keeps other stairs sharing the same id and rejects geometry changes
+ok 14 - I exact physical migration keeps other stairs sharing the same id and rejects geometry changes
+  ---
+  duration_ms: 0.494
+  type: 'test'
+  ...
+# Subtest: I conservation recomputes actual original buffer, surviving semantics and BOOKS-only removals
+ok 15 - I conservation recomputes actual original buffer, surviving semantics and BOOKS-only removals
+  ---
+  duration_ms: 298.1749
+  type: 'test'
+  ...
+# Subtest: I conservation rejects altered surviving geometry despite replaced outer hash and true saved flags
+ok 16 - I conservation rejects altered surviving geometry despite replaced outer hash and true saved flags
+  ---
+  duration_ms: 188.1673
+  type: 'test'
+  ...
+# Subtest: I conservation rejects changed surviving source transforms in both legacy subsets even with matching outer hashes
+ok 17 - I conservation rejects changed surviving source transforms in both legacy subsets even with matching outer hashes
+  ---
+  duration_ms: 251.1718
+  type: 'test'
+  ...
+# Subtest: J exact record migration preserves other geometry and inherited multiplicity sharing deleted surface and light IDs
+ok 18 - J exact record migration preserves other geometry and inherited multiplicity sharing deleted surface and light IDs
+  ---
+  duration_ms: 3.659
+  type: 'test'
+  ...
+# Subtest: J whole-object relocation checks native bounds, game bounds and marker coordinates without losing unchanged fields
+ok 19 - J whole-object relocation checks native bounds, game bounds and marker coordinates without losing unchanged fields
+  ---
+  duration_ms: 8.4984
+  type: 'test'
+  ...
+# Subtest: J interior physics must occur once in each actual phase, including same-id distinct support polygons
+ok 20 - J interior physics must occur once in each actual phase, including same-id distinct support polygons
+  ---
+  duration_ms: 1.1096
+  type: 'test'
+  ...
+# Subtest: J conservation rejects original byte corruption despite matching outer hashes and saved passed flags
+ok 21 - J conservation rejects original byte corruption despite matching outer hashes and saved passed flags
+  ---
+  duration_ms: 426.7009
+  type: 'test'
+  ...
+# Subtest: J conservation rejects a moved wrapper with the wrong world-space translation even when its outer hash matches
+ok 22 - J conservation rejects a moved wrapper with the wrong world-space translation even when its outer hash matches
+  ---
+  duration_ms: 2562.806
+  type: 'test'
+  ...
+# Subtest: J conservation rejects a planned botanical instance left at its original position despite otherwise valid translated geometry
+ok 23 - J conservation rejects a planned botanical instance left at its original position despite otherwise valid translated geometry
+  ---
+  duration_ms: 4639.1332
+  type: 'test'
+  ...
+# Subtest: J conservation rejects changed surviving triangle selection even when triangle counts and outer hashes match
+ok 24 - J conservation rejects changed surviving triangle selection even when triangle counts and outer hashes match
+  ---
+  duration_ms: 2669.5444
+  type: 'test'
+  ...
+# Subtest: J conservation rejects a changed seasonal procedural-animation pivot with intact original geometry
+ok 25 - J conservation rejects a changed seasonal procedural-animation pivot with intact original geometry
+  ---
+  duration_ms: 315.8077
+  type: 'test'
+  ...
+# Subtest: J06 independently replays actual source hierarchy, raw GLB triangles and all 72 walk-body pane hits
+not ok 26 - J06 independently replays actual source hierarchy, raw GLB triangles and all 72 walk-body pane hits
+  ---
+  duration_ms: 168.5967
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-park-architecture.test.mjs:128:1'
+  failureType: 'testCodeFailure'
+  error: 'J06 actual raw GLB must contain every source glass triangle'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    verifyArchitectureCollisionCorrection (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-park-architecture.mjs:423:294)
+    Object.run (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-park-architecture.test.mjs:125:77)
+    TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-park-architecture.test.mjs:129:41)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: J06 rejects missing operations, missing panes, changed full before records and forged after bounds
+ok 27 - J06 rejects missing operations, missing panes, changed full before records and forged after bounds
+  ---
+  duration_ms: 1264.6182
+  type: 'test'
+  ...
+# Subtest: J06 rejects unrelated collider, support, light and authored geometry changes
+not ok 28 - J06 rejects unrelated collider, support, light and authored geometry changes
+  ---
+  duration_ms: 241.2342
+  type: 'test'
+  location: 'C:\\Users\\ROG\\Desktop\\507\\halloween-park\\tests\\world-v1-park-architecture.test.mjs:138:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The input did not match the regular expression /J06 exact corrected layout and all non-target records/. Input:
+    
+    'AssertionError [ERR_ASSERTION]: J06 actual raw GLB must contain every source glass triangle'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+  error: 'J06 actual raw GLB must contain every source glass triangle'
+  stack: |-
+    verifyArchitectureCollisionCorrection (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-park-architecture.mjs:423:294)
+    Object.run (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-park-architecture.test.mjs:125:77)
+    file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-park-architecture.test.mjs:139:367
+    getActual (node:assert:611:5)
+    strict.throws (node:assert:759:24)
+    TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-park-architecture.test.mjs:139:354)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  operator: 'throws'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-park-architecture.test.mjs:139:354)
+    Test.runInAsyncScope (node:async_hooks:227:14)
+    Test.run (node:internal/test_runner/test:1402:25)
+    process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+# Subtest: J06 rejects recomputed source-parent changes and incomplete or duplicate actual GLB vertex mappings
+ok 29 - J06 rejects recomputed source-parent changes and incomplete or duplicate actual GLB vertex mappings
+  ---
+  duration_ms: 982.9658
+  type: 'test'
+  ...
+# Subtest: J06 rejects omitted or degenerate source faces even with complete vertex matches and replaced evidence hashes
+ok 30 - J06 rejects omitted or degenerate source faces even with complete vertex matches and replaced evidence hashes
+  ---
+  duration_ms: 813.5191
+  type: 'test'
+  ...
+# Subtest: J06 rejects deleted actual GLB glass faces even if the outer raw and evidence hashes are replaced
+ok 31 - J06 rejects deleted actual GLB glass faces even if the outer raw and evidence hashes are replaced
+  ---
+  duration_ms: 257.702
+  type: 'test'
+  ...
+# Subtest: J06 rejects repeated body probes and a saved fly-mode ground false positive
+ok 32 - J06 rejects repeated body probes and a saved fly-mode ground false positive
+  ---
+  duration_ms: 715.4743
+  type: 'test'
+  ...
+1..32
+# tests 32
+# suites 0
+# pass 29
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 42552.5783

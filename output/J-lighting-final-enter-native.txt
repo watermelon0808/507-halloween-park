@@ -1,0 +1,6 @@
+### Result
+"Entered J with calibrated shop profiles"
+### Ran Playwright code
+```js
+await (async page=>{await page.waitForFunction(()=>!document.querySelector("#enter").disabled,null,{timeout:120000});await page.locator("#enter").click();await page.locator("#settings-button").click();await page.locator("#host-controls button[data-host=night]").click();await page.locator("#settings .close").click();return "Entered J with calibrated shop profiles";})(page);
+```

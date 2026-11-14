@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: real G GLB prop templates produce finite world hands and local/remote held meshes
+ok 1 - real G GLB prop templates produce finite world hands and local/remote held meshes
+  ---
+  duration_ms: 132.7528
+  type: 'test'
+  ...
+# Subtest: fixture batches preserve world triangles, inverse-transpose normals, exact UVs and original material identity
+ok 2 - fixture batches preserve world triangles, inverse-transpose normals, exact UVs and original material identity
+  ---
+  duration_ms: 7.6156
+  type: 'test'
+  ...
+# Subtest: camera rays still hit the exact original mesh at the same distance after rendering is merged
+ok 3 - camera rays still hit the exact original mesh at the same distance after rendering is merged
+  ---
+  duration_ms: 2.0841
+  type: 'test'
+  ...
+# Subtest: bindings, animation roots, glass, transparent parts and differing render flags are never merged together
+ok 4 - bindings, animation roots, glass, transparent parts and differing render flags are never merged together
+  ---
+  duration_ms: 1.1974
+  type: 'test'
+  ...
+# Subtest: different cells and different material objects retain independent submissions
+ok 5 - different cells and different material objects retain independent submissions
+  ---
+  duration_ms: 0.6674
+  type: 'test'
+  ...
+# Subtest: merged geometry disposal restores source layers and never disposes authored geometry or shared materials
+ok 6 - merged geometry disposal restores source layers and never disposes authored geometry or shared materials
+  ---
+  duration_ms: 1.6895
+  type: 'test'
+  ...
+# Subtest: separate day/night roots keep their batches and camera proxies under the original visibility controller
+ok 7 - separate day/night roots keep their batches and camera proxies under the original visibility controller
+  ---
+  duration_ms: 0.5955
+  type: 'test'
+  ...
+# Subtest: interleaved source geometry deinterleaves only its owned copy and preserves full UV and normal data
+ok 8 - interleaved source geometry deinterleaves only its owned copy and preserves full UV and normal data
+  ---
+  duration_ms: 1.3575
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 269.4891

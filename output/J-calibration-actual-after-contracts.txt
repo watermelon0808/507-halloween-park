@@ -1,0 +1,6 @@
+### Result
+{"STATIC":[{"name":"H2_BOOKS_parchment_lamp","rgb":[1,0.6399999856948853,0.29333333174387616],"intensity":0.4619999999999999},{"name":"H2_BOOKS_real_glowing_diffuser","rgb":[1,0.7578947764684624,0.4210526431366349],"intensity":0.7349999999999999}],"CARRY_TEMPLATE":[{"name":"H2_BOOKS_parchment_lamp","rgb":[1,0.6399999856948853,0.29333333174387616],"intensity":0.4598156967064196}]}
+### Ran Playwright code
+```js
+await (async page=>{return page.evaluate(()=>{const p=worldV1Review.stage.packs.get("shop-lanterns-h2"),r={};for(const k of["STATIC","CARRY_TEMPLATE"]){const m=new Map();p.scene.getObjectByName("G_ROOM_main-street-lanterns_"+k)?.traverse(o=>{if(o.isMesh)for(const x of[o.material].flat())if(x.emissive?.getHex())m.set(x.uuid,{name:x.name,rgb:x.emissive.toArray(),intensity:x.emissiveIntensity});});r[k]=[...m.values()];}return r;});})(page);
+```

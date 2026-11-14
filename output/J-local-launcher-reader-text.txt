@@ -1,0 +1,23 @@
+[LOCAL_FREEZE_REQUIRED] 请先完成本地冻结并配置本地稳定版指针；不会启动工作区或其他版本。
+[INVALID_LOCAL_POINTER] 本地稳定版指针格式或范围不正确。
+[PUBLICATION_HASH] 冻结报告指纹不符。
+[INCOMPLETE_LOCAL_PUBLICATION] 本地冻结尚未完成或构建不匹配。
+[DEPENDENCY_HASH] 项目依赖锁文件已变化，请重新核验并冻结。
+[MISSING_FINGERPRINT] 缺少唯一的冻结指纹：
+[DUPLICATE_FINGERPRINT] 冻结模块指纹重复。
+[INVALID_FROZEN_PATH] 冻结模块路径越界。
+[FROZEN_FILE_HASH] 冻结文件缺失或指纹变化：
+[MISSING_DEPENDENCY] 缺少现有项目依赖：
+本地稳定版不可用，未启动其他版本。
+[PORT_IN_USE] 端口 
+ 已被占用，无法确认是本指针的完整冻结版本；未停止任何进程。
+复用已核验的本地稳定版 
+，端口 
+[MISSING_NODE] 未找到现有 Node 运行环境；本入口不会安装依赖或修改 PATH。
+[LOCAL_SERVER_EXITED] 本地进程已退出，请查看日志：
+[LOCAL_START_TIMEOUT] 30秒内未核验就绪；未自动停止进程 
+，请查看日志：
+已启动本地稳定版 
+。日志：
+本地稳定版未启动，请查看上方原因。不会回退到其他版本。
+验证覆盖冻结指针、关键文件指纹与拒绝占用端口。所有启动分支测试使用模拟函数，没有启动真实服务或浏览器；实际启动及 HTTP 成功复用留待冻结后检查。

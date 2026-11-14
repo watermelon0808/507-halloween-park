@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-14T18:26:05.437Z",
+  "formalRelease": false,
+  "localOnly": true,
+  "files": {
+    "Start-World-Local.ps1": {
+      "bytes": 10074,
+      "sha256": "c349df59a14d6f2d9c4c668c671e4d37a2b8e1a23b56d856fd7a2314bd55b3cf"
+    },
+    "启动本地1.0测试.cmd": {
+      "bytes": 275,
+      "sha256": "9f8160d4aa50c7155c5d2186e359f5ecf5fcdaed0909843b685c1e29a472d150"
+    },
+    "tests/world-v1-local-launcher.test.mjs": {
+      "bytes": 10587,
+      "sha256": "6cb011348e5d73f0db42f7c87aba0264fe72c32c37da64954f4ea73f6396037d"
+    }
+  },
+  "powerShellVersion": "5.1.26100.9711",
+  "powershellAstParseErrors": 0,
+  "tests": {
+    "command": "node --test --test-timeout=60000 tests/world-v1-local-launcher.test.mjs",
+    "passed": 7,
+    "failed": 0,
+    "evidence": "output/J-local-launcher-targeted-02.tap"
+  },
+  "verification": {
+    "isolatedTempFixtures": true,
+    "checkReturnsFrozenRoot": true,
+    "checkHasNoNetworkProcessOrBrowserOperations": true,
+    "missingPointerRefusesWorkingTreeFallback": true,
+    "publicationAndPackageLockAndCriticalByteHashes": true,
+    "rejectsWrongEntryAndWildcardListeners": true,
+    "childStartupHiddenAndEnvironmentRestoredOnFailure": true
+  },
+  "limits": [
+    "所有启动分支测试使用模拟函数，没有启动真实服务或浏览器；实际启动及 HTTP 成功复用留待冻结后检查。",
+    "每次核验 world.json 及全部 JS/MJS 模块；大型 GLB 和贴图依赖已经完整核验的 publication，不逐次扫描。"
+  ],
+  "realPointerCreatedByThisWork": false,
+  "realPointerCurrentlyExists": false,
+  "textHygiene": {
+    "length": 713,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  }
+}

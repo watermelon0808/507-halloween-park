@@ -1,0 +1,140 @@
+{
+  "checkedAt": "2026-11-14T17:53:22.611Z",
+  "scope": "Actual raw/runtime GLBs and actual controller-to-atmosphere frame ordering on CPU. No browser, camera, GPU, persistent service, world or asset edits.",
+  "changedProductFile": "src/world-v1/atmosphere.js",
+  "rootCause": "Untyped node registrations in layout.animations were incorrectly interpreted as default ambient floating motion. The stage evaluates atmosphere after the indoor controller, resetting that same model to its authoring pose every frame.",
+  "ruledOut": "RESULT is a single non-emissive bronze workshop souvenir ring. Actual current GLB roots already have runtime_no_batch=true, and the current prepare pass produced zero static batches. No duplicate lantern or static-batch leave-behind was found.",
+  "beforeEvidence": "output/J-indoor-dynamic-ownership-before-02.json",
+  "beforeTests": "output/J-indoor-dynamic-ownership-before-02.tap",
+  "needleBeforeTests": "output/J-indoor-dynamic-needle-before.tap",
+  "afterEvidence": "output/J-indoor-dynamic-ownership-after.json",
+  "afterTests": {
+    "log": "output/J-indoor-dynamic-final-related.tap",
+    "passed": 19,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 1791.926
+  },
+  "lanternAtAge2point47Seconds": {
+    "controllerYBefore": 7.048999791145325,
+    "sceneYBefore": 4.182618933328212,
+    "controllerYAfter": 7.048999791145325,
+    "sceneYAfter": 7.048999791145325
+  },
+  "typedCompatibility": {
+    "layoutsScanned": 430,
+    "typedLayouts": 7,
+    "typedRecordOccurrences": 280,
+    "allTypedFingerprintsUnchanged": true,
+    "rows": [
+      {
+        "file": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/layout.json",
+        "records": 56,
+        "types": [
+          "ghost",
+          "bat",
+          "rotate",
+          "float"
+        ],
+        "motionFingerprint": "4f329740a6a9a0b52a8d355b8a207cfdf51dd4d8ebbcae3fd4485d24b684b825",
+        "byteExactMotionFingerprintUnchanged": true
+      },
+      {
+        "file": "assets/production/world-v1/seasonal/layout.json",
+        "records": 56,
+        "types": [
+          "ghost",
+          "bat",
+          "rotate",
+          "float"
+        ],
+        "motionFingerprint": "4f329740a6a9a0b52a8d355b8a207cfdf51dd4d8ebbcae3fd4485d24b684b825",
+        "byteExactMotionFingerprintUnchanged": true
+      },
+      {
+        "file": "assets/production/world-v1/icons/layout.json",
+        "records": 3,
+        "types": [
+          "rotate",
+          "float"
+        ],
+        "motionFingerprint": "7071292cae4097fdf1c3daa328d7ad131ac12a45b50887bbed278facab229fd8",
+        "byteExactMotionFingerprintUnchanged": true
+      },
+      {
+        "file": "assets/production/world-v1/festival/layout.json",
+        "records": 53,
+        "types": [
+          "ghost",
+          "bat"
+        ],
+        "motionFingerprint": "34187ad99e3bff3815b337c32e595947597bccbf05ce78ce99dc25f5db3817cd",
+        "byteExactMotionFingerprintUnchanged": true
+      },
+      {
+        "file": "assets/world-v1/seasonal/layout.json",
+        "records": 56,
+        "types": [
+          "ghost",
+          "bat",
+          "rotate",
+          "float"
+        ],
+        "motionFingerprint": "4f329740a6a9a0b52a8d355b8a207cfdf51dd4d8ebbcae3fd4485d24b684b825",
+        "byteExactMotionFingerprintUnchanged": true
+      },
+      {
+        "file": "assets/world-v1/icons/layout.json",
+        "records": 3,
+        "types": [
+          "rotate",
+          "float"
+        ],
+        "motionFingerprint": "7071292cae4097fdf1c3daa328d7ad131ac12a45b50887bbed278facab229fd8",
+        "byteExactMotionFingerprintUnchanged": true
+      },
+      {
+        "file": "assets/world-v1/festival/layout.json",
+        "records": 53,
+        "types": [
+          "ghost",
+          "bat"
+        ],
+        "motionFingerprint": "34187ad99e3bff3815b337c32e595947597bccbf05ce78ce99dc25f5db3817cd",
+        "byteExactMotionFingerprintUnchanged": true
+      }
+    ]
+  },
+  "nativeEvidence": {
+    "file": "output/J-lanterns-native-game-01.txt",
+    "launchAt": 1794677898.964,
+    "completedAt": 1794677900.069,
+    "screenshot": "output/playwright/J-main-street-lanterns-game.png",
+    "screenshotWriteAfterLaunchSeconds": 2.8665413856506348,
+    "finishedPitch": -0.8367194213867186,
+    "finishedPosition": {
+      "x": -24.399477766207138,
+      "y": 4.239999771118164,
+      "z": -133.8270277525808
+    },
+    "scope": "Native launch/completion timestamps are recorded. PNG modification time is a write-time upper bound, not a precise displayed-frame timestamp."
+  },
+  "recommendations": [
+    "Keep the authored bronze result ring and the existing static-batch protection. Give interactive pivots a single pose owner; node-only registration must not create ambient motion.",
+    "The original screenshot looks down approximately 48 degrees. After the transform fix, the flying lantern rises above that view, so the main agent should follow it using normal native look input and record the actual bounds through release and disappearance.",
+    "Do not treat a complete server phase or a three-second CPU trajectory as final visible-effect acceptance; the separate native replay remains required."
+  ],
+  "changedFiles": [
+    "src/world-v1/atmosphere.js",
+    "tools/audit-world-v1-indoor-dynamic-ownership-j.mjs",
+    "tests/world-v1-indoor-dynamic-ownership-j.test.mjs"
+  ],
+  "sourceSha256": {
+    "src/world-v1/atmosphere.js": "c887260042af417d78a67bcb47d97481ea3ed5278b176f22bcbfd66e32398456",
+    "tools/audit-world-v1-indoor-dynamic-ownership-j.mjs": "a1dac91b61ed297214c0185ba34c3e08c9365e2c487794cfb359984e26edcde3",
+    "tests/world-v1-indoor-dynamic-ownership-j.test.mjs": "0da7b5e2d239fbc78f8c66c6208c2c0a8f55e3c2d1aed9bd71ce34387eaf2fb3"
+  },
+  "regressionPortability": "The regression supplies fixed captured public snapshot fields and reads actual GLBs. Temporary native logs and screenshots are required only by the standalone audit CLI, not by tests.",
+  "alloyNeedleAndHammer": "Actual alloy GLB with the real temperature/hammer controller was reproduced failing before the fix, then preserved after atmosphere evaluation."
+}

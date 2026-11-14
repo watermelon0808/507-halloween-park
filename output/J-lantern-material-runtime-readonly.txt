@@ -1,0 +1,6 @@
+### Result
+[{"name":"H2_BOOKS_parchment_lamp","e":[1,0.6399999856948853,0.29333333174387616],"intensity":1.3649999999999995},{"name":"H2_BOOKS_backlit_ivory_letters","e":[0.9999999999999999,0.837500008381903,0.5375000009313226],"intensity":1.0499999999999996},{"name":"H2_BOOKS_real_glowing_diffuser","e":[1,0.7578947764684624,0.4210526431366349],"intensity":1.5749999999999993},{"name":"H2_BOOKS_low_luminance_step_nosing","e":[1,0.6041666627861558,0.18750001164153246],"intensity":0.7349999999999997}]
+### Ran Playwright code
+```js
+await (async page=>{return page.evaluate(()=>{const p=worldV1Review.stage.packs.get("shop-lanterns-h2"),ms=new Map();p.scene.traverse(n=>{if(!n.isMesh)return;for(const m of[n.material].flat())if(m.emissive?.getHex())ms.set(m.name,{name:m.name,e:m.emissive.toArray(),intensity:m.emissiveIntensity});});return [...ms.values()];});})(page);
+```

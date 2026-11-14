@@ -1,0 +1,11 @@
+file:///C:/Users/ROG/Desktop/507/halloween-park/src/world-v1/indoor-games-g-view.js:37
+ const ready=deferInitial?Promise.resolve(true):ensureRegion(regional?'common':'all');if(!deferInitial&&!await ready)throw Error('室内模型加载失败，请重试。');
+                                                                                                                           ^
+
+Error: 室内模型加载失败，请重试。
+    at loadIndoorGamesGView (file:///C:/Users/ROG/Desktop/507/halloween-park/src/world-v1/indoor-games-g-view.js:37:124)
+    at async indoorDynamicFixture (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-indoor-dynamic-ownership-j.mjs:40:185)
+    at async auditIndoorDynamicOwnership (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-indoor-dynamic-ownership-j.mjs:68:75)
+    at async file:///C:/Users/ROG/Desktop/507/halloween-park/tools/audit-world-v1-indoor-dynamic-ownership-j.mjs:72:211
+
+Node.js v24.22.1

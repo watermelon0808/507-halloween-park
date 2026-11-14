@@ -1,0 +1,2167 @@
+{
+  "createdAt": "2026-11-14T16:22:32.615Z",
+  "revision": "04",
+  "status": "Read-only CPU geometry checks; no GPU, browser, Blender, service or world changes.",
+  "inputs": [
+    {
+      "path": "assets/production/world-v1/terrain/shared-terrain.json",
+      "sha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe"
+    },
+    {
+      "path": "output/world-v1-main-street-five-shop-footprints.json",
+      "sha256": "906aabeb1840b808e9b72eb2fd7874f98ef51c9bafc711abd765087abea1dbc0"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/apothecary/layout.json",
+      "sha256": "9ab8a44644dc4d4b7fec1c80af443fc433774b0fc2cab86fcf97607fc92ef715"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/apothecary/shop-apothecary-h2.glb",
+      "sha256": "2c29107d4e3e69ee4448c7bfac0d0a72cb22d5793d6b94be310f8613bda76873"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/clockwork/layout.json",
+      "sha256": "854e37b0ecc30732024682814f05ee0d743afbd1e3039ccff77d91f6dee4cb36"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/clockwork/shop-clockwork-h2.glb",
+      "sha256": "7a72c85ed393f8d0139ec4ce7a1fe62994a33be238fe1462d1d5a7403bd7077b"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/lanterns/layout.json",
+      "sha256": "a050a50dccb8464aec9aad3d7a5869f13d6143b11de950a62ef3ff78e0d8867a"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/lanterns/shop-lanterns-h2.glb",
+      "sha256": "497c86551360cb7c0662904b1cb01a0d42c031f638ce320e2e03d1760ebd7bc0"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/curios/layout.json",
+      "sha256": "685243eb4e0f4306e35a1c9999556d880484b910fb45319e5e1ef1617318078d"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/curios/shop-curios-h2.glb",
+      "sha256": "b904355b84b11749efddc0f40109aad4aecc81d48b874ccc1feff98a0cfb3443"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/tailor/layout.json",
+      "sha256": "03409eba4d28d5ee619a6ca84491e04065e8e81c2c5afbd856698952bef6a024"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/tailor/shop-tailor-h2.glb",
+      "sha256": "af651a732726e9ac3720cdd7721b4563b37178933fba633b7e38176cf18a294b"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/books-06/layout.json",
+      "sha256": "c5791e0955be3d61ca46584740814469717696b3414aeb4f95fe0bd01780f84f"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/books-06/bookshop-h2.glb",
+      "sha256": "aedc74e8e4933d62f18e18e506f957d6f39033c8beb3843067a9cc46554d4518"
+    },
+    {
+      "path": "assets/world-v1/world.json",
+      "sha256": "42524cc7aaf201547bd92b9412a386fe9fd65a6e4c82d2106f048c7790e9ae49"
+    }
+  ],
+  "method": {
+    "geometry": "Decode every actual raw-GLB POSITION/index accessor, apply its complete node world matrix, and project the resulting triangles onto X/Z. CARRY_TEMPLATE is reported separately and excluded from placed-geometry checks.",
+    "road": "Exact segment-to-projected-triangle minimum distance minus half the road width, including round endcaps. Test roads in conservative AABB-distance order until every remaining lower bound exceeds the third closest exact result. Thus the reported nearest three are the actual nearest three.",
+    "water": "Normalize each projected triangle by each water ellipse radii, then compute the exact distance from the ellipse origin to the filled triangle. rho >= 1 proves no projected intersection; (rho-1)*minRadius is a conservative world-distance lower bound.",
+    "neighbor": "Actual placed-geometry AABBs give conservative X/Z overlap lengths, area and distance. Door pads are included, making a zero overlap stronger than a roof-only test.",
+    "limits": "These checks do not approve visuals or gameplay. They do not remove old shells or relocate existing props; the current-source migration selectors remain prerequisites."
+  },
+  "rooms": [
+    {
+      "id": "main-street-apothecary",
+      "sourceRuntime": "assets/production/world-v1/shops-h2/five-04/apothecary/shop-apothecary-h2.glb",
+      "layoutBoundsMatchExportedVertices": true,
+      "sourceTriangles": 87656,
+      "placedTriangles": 87102,
+      "actualSourceGameBounds": {
+        "minX": -31.459999,
+        "maxX": -15.699999,
+        "minY": 3.71,
+        "maxY": 14.115,
+        "minZ": -57.100002,
+        "maxZ": -40.899998
+      },
+      "placedBounds": {
+        "minX": -31.459999,
+        "maxX": -15.699999,
+        "minY": 3.71,
+        "maxY": 14.115,
+        "minZ": -57.100002,
+        "maxZ": -40.899998
+      },
+      "roots": [
+        {
+          "name": "G_ROOM_main-street-apothecary_CARRY_TEMPLATE",
+          "template": true,
+          "triangles": 554,
+          "bounds": {
+            "minX": -24.529999,
+            "maxX": -24.07,
+            "minY": 4.16,
+            "maxY": 5.0128,
+            "minZ": -49.27,
+            "maxZ": -48.767921
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-apothecary_EXTERIOR",
+          "template": false,
+          "triangles": 37484,
+          "bounds": {
+            "minX": -31.459999,
+            "maxX": -15.699999,
+            "minY": 3.71,
+            "maxY": 14.115,
+            "minZ": -57.100002,
+            "maxZ": -40.899998
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-apothecary_ITEM_0",
+          "template": false,
+          "triangles": 554,
+          "bounds": {
+            "minX": -23.629999,
+            "maxX": -23.169998,
+            "minY": 5.24,
+            "maxY": 6.0928,
+            "minZ": -51.470001,
+            "maxZ": -50.967922
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-apothecary_ITEM_1",
+          "template": false,
+          "triangles": 554,
+          "bounds": {
+            "minX": -24.929998,
+            "maxX": -24.469999,
+            "minY": 5.24,
+            "maxY": 6.0928,
+            "minZ": -51.470001,
+            "maxZ": -50.967922
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-apothecary_ITEM_2",
+          "template": false,
+          "triangles": 554,
+          "bounds": {
+            "minX": -26.23,
+            "maxX": -25.769999,
+            "minY": 5.24,
+            "maxY": 6.0928,
+            "minZ": -51.470001,
+            "maxZ": -50.967922
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-apothecary_RESULT",
+          "template": false,
+          "triangles": 392,
+          "bounds": {
+            "minX": -26.534122,
+            "maxX": -26.465878,
+            "minY": 5.175,
+            "maxY": 5.745,
+            "minZ": -51.485001,
+            "maxZ": -50.915001
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-apothecary_STAIRS",
+          "template": false,
+          "triangles": 8400,
+          "bounds": {
+            "minX": -29.98,
+            "maxX": -22.299999,
+            "minY": 4.139198,
+            "maxY": 8.93,
+            "minZ": -47.060001,
+            "maxZ": -42.27
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-apothecary_STATIC",
+          "template": false,
+          "triangles": 39164,
+          "bounds": {
+            "minX": -30.23,
+            "maxX": -19.329998,
+            "minY": 4.235,
+            "maxY": 11.7,
+            "minZ": -56.599998,
+            "maxZ": -47.400002
+          }
+        }
+      ],
+      "exteriorDeviationBeyondApprovedRoofRectangle": {
+        "minX": 0.059999,
+        "maxX": 1.500001,
+        "minZ": 0.000002,
+        "maxZ": 0.000002,
+        "note": "The near-street X extent includes the actual ground-level door pad, and is not an opaque wall or roof claim."
+      },
+      "promenade": {
+        "width": 18,
+        "conservativeMinimumProjectionClearance": 6.699999
+      },
+      "roads": [
+        {
+          "id": "road:entry:west-gate",
+          "width": 8,
+          "projectionClearance": 24.640008,
+          "conservativeAabbClearance": 23.765083,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-apothecary_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                -17.19999885559082,
+                13.039999961853027,
+                -51.5
+              ],
+              [
+                -17.19999885559082,
+                11.639999389648438,
+                -57.099998474121094
+              ],
+              [
+                -31.39999771118164,
+                11.639999389648438,
+                -57.10000228881836
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:east-gate:entry",
+          "width": 8,
+          "projectionClearance": 24.640008,
+          "conservativeAabbClearance": 23.765083,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-apothecary_EXTERIOR",
+            "segment": 2,
+            "triangle": [
+              [
+                -17.19999885559082,
+                13.039999961853027,
+                -51.5
+              ],
+              [
+                -17.19999885559082,
+                11.639999389648438,
+                -57.099998474121094
+              ],
+              [
+                -31.39999771118164,
+                11.639999389648438,
+                -57.10000228881836
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:west-gate:forest",
+          "width": 8,
+          "projectionClearance": 186.446163,
+          "conservativeAabbClearance": 186.446163,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-apothecary_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                -31.459999084472656,
+                11.639999389648438,
+                -51.5
+              ],
+              [
+                -31.459999084472656,
+                13.039999961853027,
+                -51.5
+              ],
+              [
+                -31.459999084472656,
+                11.639999389648438,
+                -57.10000228881836
+              ]
+            ]
+          }
+        }
+      ],
+      "waters": [
+        {
+          "id": "entry-court",
+          "minimumNormalizedEllipseRadius": 1.031349,
+          "conservativeWorldClearanceLowerBound": 0.376185,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 0.98894,
+          "closest": {
+            "root": "G_ROOM_main-street-apothecary_EXTERIOR",
+            "triangle": [
+              [
+                -17.19999885559082,
+                13.039999961853027,
+                -46.5
+              ],
+              [
+                -31.399999618530273,
+                11.639999389648438,
+                -40.900001525878906
+              ],
+              [
+                -17.200000762939453,
+                11.639999389648438,
+                -40.89999771118164
+              ]
+            ]
+          }
+        },
+        {
+          "id": "bay",
+          "minimumNormalizedEllipseRadius": 1.695177,
+          "conservativeWorldClearanceLowerBound": 90.373052,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 1.687718,
+          "closest": {
+            "root": "G_ROOM_main-street-apothecary_EXTERIOR",
+            "triangle": [
+              [
+                -17.19999885559082,
+                13.039999961853027,
+                -51.5
+              ],
+              [
+                -17.19999885559082,
+                11.639999389648438,
+                -57.099998474121094
+              ],
+              [
+                -31.39999771118164,
+                11.639999389648438,
+                -57.10000228881836
+              ]
+            ]
+          }
+        },
+        {
+          "id": "moon",
+          "minimumNormalizedEllipseRadius": 2.875677,
+          "conservativeWorldClearanceLowerBound": 178.189305,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 2.875169,
+          "closest": {
+            "root": "G_ROOM_main-street-apothecary_EXTERIOR",
+            "triangle": [
+              [
+                -17.19999885559082,
+                13.039999961853027,
+                -51.5
+              ],
+              [
+                -17.19999885559082,
+                11.639999389648438,
+                -57.099998474121094
+              ],
+              [
+                -31.39999771118164,
+                11.639999389648438,
+                -57.10000228881836
+              ]
+            ]
+          }
+        }
+      ],
+      "exteriorAboveGroundPadBounds": {
+        "minX": -31.459999,
+        "maxX": -17.144999,
+        "minY": 4.5,
+        "maxY": 14.115,
+        "minZ": -57.100002,
+        "maxZ": -40.899998
+      },
+      "exteriorAboveGroundPadBoundsNote": "Clip actual EXTERIOR triangles against Y>=4.5m; excludes low approach paving and preserves every canopy, roof, wall and decoration above it.",
+      "neighbors": [
+        {
+          "id": "main-street-clockwork",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.76,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 12.768543
+        },
+        {
+          "id": "main-street-curios",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 9.858635,
+          "overlapArea": 0,
+          "minimumDistance": 31.399998
+        },
+        {
+          "id": "service-common-festival-bakery",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 31.723129
+        },
+        {
+          "id": "entrance-ticket-west",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 35.401021
+        },
+        {
+          "id": "entrance-ticket-east",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 41.584039
+        },
+        {
+          "id": "main-street-books",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 55.394076
+        },
+        {
+          "id": "entrance-costume-atelier",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 63.159459
+        },
+        {
+          "id": "main-street-lanterns",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.76,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 69.773968
+        },
+        {
+          "id": "main-street-tailor",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 90.538737
+        },
+        {
+          "id": "service-common-lakeside-terrace",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 119.971117
+        },
+        {
+          "id": "lake-cafe-room",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 272.601379
+        }
+      ]
+    },
+    {
+      "id": "main-street-clockwork",
+      "sourceRuntime": "assets/production/world-v1/shops-h2/five-04/clockwork/shop-clockwork-h2.glb",
+      "layoutBoundsMatchExportedVertices": true,
+      "sourceTriangles": 111194,
+      "placedTriangles": 110686,
+      "actualSourceGameBounds": {
+        "minX": -31.52,
+        "maxX": -15.699999,
+        "minY": 3.71,
+        "maxY": 20.640001,
+        "minZ": -86.131454,
+        "maxZ": -69.868546
+      },
+      "placedBounds": {
+        "minX": -31.52,
+        "maxX": -15.699999,
+        "minY": 3.71,
+        "maxY": 20.640001,
+        "minZ": -86.131454,
+        "maxZ": -69.868546
+      },
+      "roots": [
+        {
+          "name": "G_ROOM_main-street-clockwork_CARRY_TEMPLATE",
+          "template": true,
+          "triangles": 508,
+          "bounds": {
+            "minX": -24.594999,
+            "maxX": -24.004999,
+            "minY": 4.16,
+            "maxY": 4.443621,
+            "minZ": -78.294998,
+            "maxZ": -77.705002
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-clockwork_EXTERIOR",
+          "template": false,
+          "triangles": 50536,
+          "bounds": {
+            "minX": -31.52,
+            "maxX": -15.699999,
+            "minY": 3.71,
+            "maxY": 20.640001,
+            "minZ": -86.131454,
+            "maxZ": -69.868546
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-clockwork_ITEM_0",
+          "template": false,
+          "triangles": 508,
+          "bounds": {
+            "minX": -23.695,
+            "maxX": -23.105,
+            "minY": 5.34,
+            "maxY": 5.623621,
+            "minZ": -80.495003,
+            "maxZ": -79.904999
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-clockwork_ITEM_1",
+          "template": false,
+          "triangles": 1232,
+          "bounds": {
+            "minX": -24.997763,
+            "maxX": -24.402235,
+            "minY": 5.34,
+            "maxY": 5.62,
+            "minZ": -80.510002,
+            "maxZ": -79.889999
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-clockwork_ITEM_2",
+          "template": false,
+          "triangles": 124,
+          "bounds": {
+            "minX": -26.279999,
+            "maxX": -25.719999,
+            "minY": 5.34,
+            "maxY": 5.65,
+            "minZ": -80.480003,
+            "maxZ": -79.919998
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-clockwork_PRISM",
+          "template": false,
+          "triangles": 44,
+          "bounds": {
+            "minX": -26.801146,
+            "maxX": -26.298851,
+            "minY": 5.36,
+            "maxY": 6.16,
+            "minZ": -80.489998,
+            "maxZ": -79.910004
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-clockwork_RESULT",
+          "template": false,
+          "triangles": 392,
+          "bounds": {
+            "minX": -26.534122,
+            "maxX": -26.465878,
+            "minY": 5.275,
+            "maxY": 5.845,
+            "minZ": -80.485001,
+            "maxZ": -79.915001
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-clockwork_STAIRS",
+          "template": false,
+          "triangles": 16788,
+          "bounds": {
+            "minX": -29.98,
+            "maxX": -22.299999,
+            "minY": 4.139198,
+            "maxY": 12.53,
+            "minZ": -76.059998,
+            "maxZ": -71.269997
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-clockwork_STATIC",
+          "template": false,
+          "triangles": 41062,
+          "bounds": {
+            "minX": -30.23,
+            "maxX": -19.329998,
+            "minY": 4.235,
+            "maxY": 15.3,
+            "minZ": -84.769997,
+            "maxZ": -75.800003
+          }
+        }
+      ],
+      "exteriorDeviationBeyondApprovedRoofRectangle": {
+        "minX": 0.12,
+        "maxX": 1.500001,
+        "minZ": 0.031454,
+        "maxZ": 0.031454,
+        "note": "The near-street X extent includes the actual ground-level door pad, and is not an opaque wall or roof claim."
+      },
+      "promenade": {
+        "width": 18,
+        "conservativeMinimumProjectionClearance": 6.699999
+      },
+      "roads": [
+        {
+          "id": "road:entry:west-gate",
+          "width": 8,
+          "projectionClearance": 2.2482,
+          "conservativeAabbClearance": 1.340581,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-clockwork_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                -17.079999923706055,
+                17.439998626708984,
+                -78
+              ],
+              [
+                -17.11514663696289,
+                15.158113479614258,
+                -86.0777587890625
+              ],
+              [
+                -17.079998016357422,
+                15.239999771118164,
+                -86.0999984741211
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:east-gate:entry",
+          "width": 8,
+          "projectionClearance": 11.720368,
+          "conservativeAabbClearance": 11.699999,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-clockwork_EXTERIOR",
+            "segment": 2,
+            "triangle": [
+              [
+                -15.69999885559082,
+                4.059999942779541,
+                -79.19999694824219
+              ],
+              [
+                -15.69999885559082,
+                4.059999942779541,
+                -76.80000305175781
+              ],
+              [
+                -17.899999618530273,
+                4.239999771118164,
+                -76.80000305175781
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:west-gate:forest",
+          "width": 8,
+          "projectionClearance": 164.014646,
+          "conservativeAabbClearance": 163.991449,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-clockwork_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                -31.484851837158203,
+                17.355146408081055,
+                -78
+              ],
+              [
+                -31.51999855041504,
+                17.439998626708984,
+                -78
+              ],
+              [
+                -31.51999855041504,
+                15.239999771118164,
+                -86.0999984741211
+              ]
+            ]
+          }
+        }
+      ],
+      "waters": [
+        {
+          "id": "entry-court",
+          "minimumNormalizedEllipseRadius": 3.236035,
+          "conservativeWorldClearanceLowerBound": 26.832421,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 3.222802,
+          "closest": {
+            "root": "G_ROOM_main-street-clockwork_EXTERIOR",
+            "triangle": [
+              [
+                -17.200000762939453,
+                15.355804443359375,
+                -69.86854553222656
+              ],
+              [
+                -17.11514663696289,
+                15.32188606262207,
+                -69.87776184082031
+              ],
+              [
+                -17.11514663696289,
+                17.524852752685547,
+                -78
+              ]
+            ]
+          }
+        },
+        {
+          "id": "bay",
+          "minimumNormalizedEllipseRadius": 1.678511,
+          "conservativeWorldClearanceLowerBound": 88.206466,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 1.6785,
+          "closest": {
+            "root": "G_ROOM_main-street-clockwork_EXTERIOR",
+            "triangle": [
+              [
+                -15.69999885559082,
+                4.059999942779541,
+                -79.19999694824219
+              ],
+              [
+                -15.69999885559082,
+                4.059999942779541,
+                -76.80000305175781
+              ],
+              [
+                -17.899999618530273,
+                4.239999771118164,
+                -76.80000305175781
+              ]
+            ]
+          }
+        },
+        {
+          "id": "moon",
+          "minimumNormalizedEllipseRadius": 2.570445,
+          "conservativeWorldClearanceLowerBound": 149.192246,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 2.569877,
+          "closest": {
+            "root": "G_ROOM_main-street-clockwork_EXTERIOR",
+            "triangle": [
+              [
+                -17.28485107421875,
+                17.524852752685547,
+                -78
+              ],
+              [
+                -17.19999885559082,
+                17.559999465942383,
+                -78
+              ],
+              [
+                -17.19999885559082,
+                15.355804443359375,
+                -86.13145446777344
+              ]
+            ]
+          }
+        }
+      ],
+      "exteriorAboveGroundPadBounds": {
+        "minX": -31.52,
+        "maxX": -17.079998,
+        "minY": 4.5,
+        "maxY": 20.640001,
+        "minZ": -86.131454,
+        "maxZ": -69.868546
+      },
+      "exteriorAboveGroundPadBoundsNote": "Clip actual EXTERIOR triangles against Y>=4.5m; excludes low approach paving and preserves every canopy, roof, wall and decoration above it.",
+      "neighbors": [
+        {
+          "id": "main-street-apothecary",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.76,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 12.768543
+        },
+        {
+          "id": "service-common-festival-bakery",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 12.267725,
+          "overlapArea": 0,
+          "minimumDistance": 26.872031
+        },
+        {
+          "id": "main-street-curios",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 32.113782
+        },
+        {
+          "id": "main-street-books",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 35.917467
+        },
+        {
+          "id": "main-street-lanterns",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.820002,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 40.742516
+        },
+        {
+          "id": "main-street-tailor",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 64.104771
+        },
+        {
+          "id": "entrance-ticket-west",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 64.346603
+        },
+        {
+          "id": "entrance-ticket-east",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 67.944722
+        },
+        {
+          "id": "entrance-costume-atelier",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 92.107542
+        },
+        {
+          "id": "service-common-lakeside-terrace",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 99.79858
+        },
+        {
+          "id": "lake-cafe-room",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 247.615902
+        }
+      ]
+    },
+    {
+      "id": "main-street-lanterns",
+      "sourceRuntime": "assets/production/world-v1/shops-h2/five-04/lanterns/shop-lanterns-h2.glb",
+      "layoutBoundsMatchExportedVertices": true,
+      "sourceTriangles": 79942,
+      "placedTriangles": 79062,
+      "actualSourceGameBounds": {
+        "minX": -31.52,
+        "maxX": -15.699999,
+        "minY": 3.71,
+        "maxY": 13.682658,
+        "minZ": -143.126038,
+        "maxZ": -126.87397
+      },
+      "placedBounds": {
+        "minX": -31.52,
+        "maxX": -15.699999,
+        "minY": 3.71,
+        "maxY": 13.682658,
+        "minZ": -143.126038,
+        "maxZ": -126.87397
+      },
+      "roots": [
+        {
+          "name": "G_ROOM_main-street-lanterns_CARRY_TEMPLATE",
+          "template": true,
+          "triangles": 880,
+          "bounds": {
+            "minX": -24.639999,
+            "maxX": -23.959999,
+            "minY": 4.151543,
+            "maxY": 5.091807,
+            "minZ": -135.35199,
+            "maxZ": -134.64801
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-lanterns_EXTERIOR",
+          "template": false,
+          "triangles": 36122,
+          "bounds": {
+            "minX": -31.52,
+            "maxX": -15.699999,
+            "minY": 3.71,
+            "maxY": 13.682658,
+            "minZ": -143.126038,
+            "maxZ": -126.87397
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-lanterns_ITEM_0",
+          "template": false,
+          "triangles": 880,
+          "bounds": {
+            "minX": -23.74,
+            "maxX": -23.059999,
+            "minY": 5.431543,
+            "maxY": 6.371807,
+            "minZ": -137.552002,
+            "maxZ": -136.848007
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-lanterns_ITEM_1",
+          "template": false,
+          "triangles": 880,
+          "bounds": {
+            "minX": -25.039999,
+            "maxX": -24.359999,
+            "minY": 5.431543,
+            "maxY": 6.371807,
+            "minZ": -137.552002,
+            "maxZ": -136.848007
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-lanterns_ITEM_2",
+          "template": false,
+          "triangles": 880,
+          "bounds": {
+            "minX": -26.339998,
+            "maxX": -25.66,
+            "minY": 5.431543,
+            "maxY": 6.371807,
+            "minZ": -137.552002,
+            "maxZ": -136.848007
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-lanterns_RESULT",
+          "template": false,
+          "triangles": 392,
+          "bounds": {
+            "minX": -26.534122,
+            "maxX": -26.465878,
+            "minY": 5.375,
+            "maxY": 5.945,
+            "minZ": -137.485001,
+            "maxZ": -136.914993
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-lanterns_STAIRS",
+          "template": false,
+          "triangles": 8400,
+          "bounds": {
+            "minX": -29.98,
+            "maxX": -22.299999,
+            "minY": 4.139198,
+            "maxY": 8.93,
+            "minZ": -133.059998,
+            "maxZ": -128.270004
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-lanterns_STATIC",
+          "template": false,
+          "triangles": 31508,
+          "bounds": {
+            "minX": -30.23,
+            "maxX": -19.329998,
+            "minY": 4.235,
+            "maxY": 11.7,
+            "minZ": -141.75,
+            "maxZ": -133.399994
+          }
+        }
+      ],
+      "exteriorDeviationBeyondApprovedRoofRectangle": {
+        "minX": 0.12,
+        "maxX": 1.500001,
+        "minZ": 0.026038,
+        "maxZ": 0.02603,
+        "note": "The near-street X extent includes the actual ground-level door pad, and is not an opaque wall or roof claim."
+      },
+      "promenade": {
+        "width": 18,
+        "conservativeMinimumProjectionClearance": 6.699999
+      },
+      "roads": [
+        {
+          "id": "road:entry:west-gate",
+          "width": 8,
+          "projectionClearance": 11.850967,
+          "conservativeAabbClearance": 11.830969,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-lanterns_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                -31.484851837158203,
+                11.557167053222656,
+                -126.91840362548828
+              ],
+              [
+                -31.520000457763672,
+                11.639999389648438,
+                -126.9000015258789
+              ],
+              [
+                -31.51999855041504,
+                13.4399995803833,
+                -135
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:east-gate:entry",
+          "width": 8,
+          "projectionClearance": 43.768001,
+          "conservativeAabbClearance": 42.919175,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-lanterns_EXTERIOR",
+            "segment": 2,
+            "triangle": [
+              [
+                -17.079999923706055,
+                11.639999389648438,
+                -126.9000015258789
+              ],
+              [
+                -17.11514663696289,
+                11.557167053222656,
+                -126.91840362548828
+              ],
+              [
+                -17.11514663696289,
+                13.355146408081055,
+                -135
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:west-gate:forest",
+          "width": 8,
+          "projectionClearance": 127.732,
+          "conservativeAabbClearance": 127.718781,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-lanterns_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                -31.484851837158203,
+                13.355146408081055,
+                -135
+              ],
+              [
+                -31.51999855041504,
+                13.4399995803833,
+                -135
+              ],
+              [
+                -31.51999855041504,
+                11.639999389648438,
+                -143.10000610351562
+              ]
+            ]
+          }
+        }
+      ],
+      "waters": [
+        {
+          "id": "entry-court",
+          "minimumNormalizedEllipseRadius": 7.938579,
+          "conservativeWorldClearanceLowerBound": 83.262953,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 7.933181,
+          "closest": {
+            "root": "G_ROOM_main-street-lanterns_EXTERIOR",
+            "triangle": [
+              [
+                -17.284852981567383,
+                11.722831726074219,
+                -126.881591796875
+              ],
+              [
+                -17.200000762939453,
+                11.757143020629883,
+                -126.87397003173828
+              ],
+              [
+                -17.19999885559082,
+                13.559999465942383,
+                -135
+              ]
+            ]
+          }
+        },
+        {
+          "id": "moon",
+          "minimumNormalizedEllipseRadius": 1.971539,
+          "conservativeWorldClearanceLowerBound": 92.296192,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 1.970798,
+          "closest": {
+            "root": "G_ROOM_main-street-lanterns_EXTERIOR",
+            "triangle": [
+              [
+                -17.28485107421875,
+                13.524852752685547,
+                -135
+              ],
+              [
+                -17.19999885559082,
+                13.559999465942383,
+                -135
+              ],
+              [
+                -17.19999885559082,
+                11.757143020629883,
+                -143.12603759765625
+              ]
+            ]
+          }
+        },
+        {
+          "id": "bay",
+          "minimumNormalizedEllipseRadius": 1.72358,
+          "conservativeWorldClearanceLowerBound": 94.065384,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 1.716791,
+          "closest": {
+            "root": "G_ROOM_main-street-lanterns_EXTERIOR",
+            "triangle": [
+              [
+                -17.079999923706055,
+                11.639999389648438,
+                -126.9000015258789
+              ],
+              [
+                -17.11514663696289,
+                11.557167053222656,
+                -126.91840362548828
+              ],
+              [
+                -17.11514663696289,
+                13.355146408081055,
+                -135
+              ]
+            ]
+          }
+        }
+      ],
+      "exteriorAboveGroundPadBounds": {
+        "minX": -31.52,
+        "maxX": -17.079998,
+        "minY": 4.5,
+        "maxY": 13.682658,
+        "minZ": -143.126038,
+        "maxZ": -126.87397
+      },
+      "exteriorAboveGroundPadBoundsNote": "Clip actual EXTERIOR triangles against Y>=4.5m; excludes low approach paving and preserves every canopy, roof, wall and decoration above it.",
+      "neighbors": [
+        {
+          "id": "main-street-tailor",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 1.106644,
+          "overlapArea": 0,
+          "minimumDistance": 31.399998
+        },
+        {
+          "id": "main-street-books",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 33.370199
+        },
+        {
+          "id": "main-street-clockwork",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.820002,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 40.742516
+        },
+        {
+          "id": "service-common-festival-bakery",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 40.827836
+        },
+        {
+          "id": "main-street-apothecary",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.76,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 69.773968
+        },
+        {
+          "id": "main-street-curios",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 71.053247
+        },
+        {
+          "id": "service-common-lakeside-terrace",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 78.481148
+        },
+        {
+          "id": "entrance-ticket-west",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 121.338846
+        },
+        {
+          "id": "entrance-ticket-east",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 123.284694
+        },
+        {
+          "id": "entrance-costume-atelier",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 149.098057
+        },
+        {
+          "id": "lake-cafe-room",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 201.817912
+        }
+      ]
+    },
+    {
+      "id": "main-street-curios",
+      "sourceRuntime": "assets/production/world-v1/shops-h2/five-04/curios/shop-curios-h2.glb",
+      "layoutBoundsMatchExportedVertices": true,
+      "sourceTriangles": 74044,
+      "placedTriangles": 73556,
+      "actualSourceGameBounds": {
+        "minX": 15.699999,
+        "maxX": 31.519999,
+        "minY": 3.71,
+        "maxY": 13.92,
+        "minZ": -63.13541,
+        "maxZ": -47.241367
+      },
+      "placedBounds": {
+        "minX": 15.699999,
+        "maxX": 31.519999,
+        "minY": 3.71,
+        "maxY": 13.92,
+        "minZ": -63.13541,
+        "maxZ": -47.241367
+      },
+      "roots": [
+        {
+          "name": "G_ROOM_main-street-curios_CARRY_TEMPLATE",
+          "template": true,
+          "triangles": 488,
+          "bounds": {
+            "minX": 24.042431,
+            "maxX": 24.58,
+            "minY": 4.22,
+            "maxY": 4.717544,
+            "minZ": -55.439999,
+            "maxZ": -54.560001
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-curios_EXTERIOR",
+          "template": false,
+          "triangles": 33848,
+          "bounds": {
+            "minX": 15.699999,
+            "maxX": 31.519999,
+            "minY": 3.71,
+            "maxY": 13.92,
+            "minZ": -63.13541,
+            "maxZ": -47.241367
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-curios_ITEM_0",
+          "template": false,
+          "triangles": 488,
+          "bounds": {
+            "minX": 23.142429,
+            "maxX": 23.679998,
+            "minY": 5.35,
+            "maxY": 5.847544,
+            "minZ": -57.639999,
+            "maxZ": -56.759998
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-curios_ITEM_1",
+          "template": false,
+          "triangles": 488,
+          "bounds": {
+            "minX": 24.44243,
+            "maxX": 24.98,
+            "minY": 5.35,
+            "maxY": 5.847544,
+            "minZ": -57.639999,
+            "maxZ": -56.759998
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-curios_ITEM_2",
+          "template": false,
+          "triangles": 488,
+          "bounds": {
+            "minX": 25.74243,
+            "maxX": 26.279999,
+            "minY": 5.35,
+            "maxY": 5.847544,
+            "minZ": -57.639999,
+            "maxZ": -56.759998
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-curios_RESULT",
+          "template": false,
+          "triangles": 392,
+          "bounds": {
+            "minX": 26.465878,
+            "maxX": 26.534122,
+            "minY": 5.225,
+            "maxY": 5.795,
+            "minZ": -57.485001,
+            "maxZ": -56.915001
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-curios_STAIRS",
+          "template": false,
+          "triangles": 8400,
+          "bounds": {
+            "minX": 22.299999,
+            "maxX": 29.98,
+            "minY": 4.139198,
+            "maxY": 8.93,
+            "minZ": -53.060001,
+            "maxZ": -48.27
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-curios_STATIC",
+          "template": false,
+          "triangles": 29452,
+          "bounds": {
+            "minX": 18.41,
+            "maxX": 30.23,
+            "minY": 4.235,
+            "maxY": 11.7,
+            "minZ": -61.75,
+            "maxZ": -48.25613
+          }
+        }
+      ],
+      "exteriorDeviationBeyondApprovedRoofRectangle": {
+        "minX": 1.500001,
+        "maxX": 0.119999,
+        "minZ": 0.03541,
+        "maxZ": 0,
+        "note": "The near-street X extent includes the actual ground-level door pad, and is not an opaque wall or roof claim."
+      },
+      "promenade": {
+        "width": 18,
+        "conservativeMinimumProjectionClearance": 6.699999
+      },
+      "roads": [
+        {
+          "id": "road:east-gate:entry",
+          "width": 8,
+          "projectionClearance": 19.767998,
+          "conservativeAabbClearance": 18.911671,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-curios_EXTERIOR",
+            "segment": 2,
+            "triangle": [
+              [
+                17.079999923706055,
+                11.639999389648438,
+                -63.10000228881836
+              ],
+              [
+                17.11514663696289,
+                11.55892562866211,
+                -63.0749626159668
+              ],
+              [
+                17.11514663696289,
+                13.655146598815918,
+                -56.29999923706055
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:entry:west-gate",
+          "width": 8,
+          "projectionClearance": 20.027824,
+          "conservativeAabbClearance": 19.041362,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-curios_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                17.079999923706055,
+                11.639999389648438,
+                -63.10000228881836
+              ],
+              [
+                17.11514663696289,
+                11.55892562866211,
+                -63.0749626159668
+              ],
+              [
+                17.11514663696289,
+                13.655146598815918,
+                -56.29999923706055
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:port:east-gate",
+          "width": 8,
+          "projectionClearance": 158.903262,
+          "conservativeAabbClearance": 158.878222,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-curios_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                31.484851837158203,
+                11.55892562866211,
+                -63.0749626159668
+              ],
+              [
+                31.51999855041504,
+                11.639999389648438,
+                -63.099998474121094
+              ],
+              [
+                31.51999855041504,
+                13.739999771118164,
+                -56.29999923706055
+              ]
+            ]
+          }
+        }
+      ],
+      "waters": [
+        {
+          "id": "entry-court",
+          "minimumNormalizedEllipseRadius": 1.457869,
+          "conservativeWorldClearanceLowerBound": 5.494432,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 1.428679,
+          "closest": {
+            "root": "G_ROOM_main-street-curios_EXTERIOR",
+            "triangle": [
+              [
+                17.19999885559082,
+                13.50999927520752,
+                -49.79999923706055
+              ],
+              [
+                17.11514663696289,
+                13.474852561950684,
+                -49.79999923706055
+              ],
+              [
+                17.11514663696289,
+                12.064034461975098,
+                -47.258541107177734
+              ]
+            ]
+          }
+        },
+        {
+          "id": "bay",
+          "minimumNormalizedEllipseRadius": 1.448246,
+          "conservativeWorldClearanceLowerBound": 58.272039,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 1.448222,
+          "closest": {
+            "root": "G_ROOM_main-street-curios_EXTERIOR",
+            "triangle": [
+              [
+                31.484851837158203,
+                11.55892562866211,
+                -63.0749626159668
+              ],
+              [
+                31.51999855041504,
+                11.639999389648438,
+                -63.099998474121094
+              ],
+              [
+                31.51999855041504,
+                13.739999771118164,
+                -56.29999923706055
+              ]
+            ]
+          }
+        },
+        {
+          "id": "moon",
+          "minimumNormalizedEllipseRadius": 2.812215,
+          "conservativeWorldClearanceLowerBound": 172.160429,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 2.811696,
+          "closest": {
+            "root": "G_ROOM_main-street-curios_EXTERIOR",
+            "triangle": [
+              [
+                17.284852981567383,
+                11.721075057983398,
+                -63.125038146972656
+              ],
+              [
+                17.19999885559082,
+                11.754656791687012,
+                -63.13541030883789
+              ],
+              [
+                17.19999885559082,
+                13.859999656677246,
+                -56.29999923706055
+              ]
+            ]
+          }
+        }
+      ],
+      "exteriorAboveGroundPadBounds": {
+        "minX": 17.08,
+        "maxX": 31.519999,
+        "minY": 4.5,
+        "maxY": 13.92,
+        "minZ": -63.13541,
+        "maxZ": -47.241367
+      },
+      "exteriorAboveGroundPadBoundsNote": "Clip actual EXTERIOR triangles against Y>=4.5m; excludes low approach paving and preserves every canopy, roof, wall and decoration above it.",
+      "neighbors": [
+        {
+          "id": "main-street-apothecary",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 9.858635,
+          "overlapArea": 0,
+          "minimumDistance": 31.399998
+        },
+        {
+          "id": "main-street-clockwork",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 32.113782
+        },
+        {
+          "id": "main-street-books",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.119999,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 39.109844
+        },
+        {
+          "id": "entrance-ticket-east",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 41.734639
+        },
+        {
+          "id": "entrance-ticket-west",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 47.093312
+        },
+        {
+          "id": "main-street-lanterns",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 71.053247
+        },
+        {
+          "id": "service-common-festival-bakery",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 74.864716
+        },
+        {
+          "id": "main-street-tailor",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.810001,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 78.883984
+        },
+        {
+          "id": "entrance-costume-atelier",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 85.510895
+        },
+        {
+          "id": "service-common-lakeside-terrace",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 90.358863
+        },
+        {
+          "id": "lake-cafe-room",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 293.628982
+        }
+      ]
+    },
+    {
+      "id": "main-street-tailor",
+      "sourceRuntime": "assets/production/world-v1/shops-h2/five-04/tailor/shop-tailor-h2.glb",
+      "layoutBoundsMatchExportedVertices": true,
+      "sourceTriangles": 74696,
+      "placedTriangles": 73670,
+      "actualSourceGameBounds": {
+        "minX": 15.699999,
+        "maxX": 31.51,
+        "minY": 3.71,
+        "maxY": 13.786722,
+        "minZ": -157.980606,
+        "maxZ": -142.019394
+      },
+      "placedBounds": {
+        "minX": 15.699999,
+        "maxX": 31.51,
+        "minY": 3.71,
+        "maxY": 13.786722,
+        "minZ": -157.980606,
+        "maxZ": -142.019394
+      },
+      "roots": [
+        {
+          "name": "G_ROOM_main-street-tailor_CARRY_TEMPLATE",
+          "template": true,
+          "triangles": 1026,
+          "bounds": {
+            "minX": 24.066601,
+            "maxX": 24.317659,
+            "minY": 4.26,
+            "maxY": 5.021608,
+            "minZ": -150.394913,
+            "maxZ": -149.606415
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-tailor_EXTERIOR",
+          "template": false,
+          "triangles": 30970,
+          "bounds": {
+            "minX": 15.699999,
+            "maxX": 31.51,
+            "minY": 3.71,
+            "maxY": 13.786722,
+            "minZ": -157.980606,
+            "maxZ": -142.019394
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-tailor_ITEM_0",
+          "template": false,
+          "triangles": 1026,
+          "bounds": {
+            "minX": 23.166601,
+            "maxX": 23.417665,
+            "minY": 5.49,
+            "maxY": 6.251608,
+            "minZ": -152.59491,
+            "maxZ": -151.806412
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-tailor_ITEM_1",
+          "template": false,
+          "triangles": 1386,
+          "bounds": {
+            "minX": 24.4666,
+            "maxX": 24.74,
+            "minY": 5.49,
+            "maxY": 6.51,
+            "minZ": -152.59491,
+            "maxZ": -151.806412
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-tailor_ITEM_2",
+          "template": false,
+          "triangles": 1586,
+          "bounds": {
+            "minX": 25.766602,
+            "maxX": 26.017666,
+            "minY": 5.49,
+            "maxY": 6.251608,
+            "minZ": -152.59491,
+            "maxZ": -151.806412
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-tailor_RESULT",
+          "template": false,
+          "triangles": 392,
+          "bounds": {
+            "minX": 26.465878,
+            "maxX": 26.534122,
+            "minY": 5.325,
+            "maxY": 5.895,
+            "minZ": -152.485001,
+            "maxZ": -151.914993
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-tailor_STAIRS",
+          "template": false,
+          "triangles": 8400,
+          "bounds": {
+            "minX": 22.299999,
+            "maxX": 29.98,
+            "minY": 4.139198,
+            "maxY": 8.93,
+            "minZ": -148.059998,
+            "maxZ": -143.270004
+          }
+        },
+        {
+          "name": "G_ROOM_main-street-tailor_STATIC",
+          "template": false,
+          "triangles": 29910,
+          "bounds": {
+            "minX": 19.33,
+            "maxX": 30.23,
+            "minY": 4.235,
+            "maxY": 11.7,
+            "minZ": -156.75,
+            "maxZ": -143.550003
+          }
+        }
+      ],
+      "exteriorDeviationBeyondApprovedRoofRectangle": {
+        "minX": 1.500001,
+        "maxX": 0.11,
+        "minZ": 0,
+        "maxZ": 0,
+        "note": "The near-street X extent includes the actual ground-level door pad, and is not an opaque wall or roof claim."
+      },
+      "promenade": {
+        "width": 18,
+        "conservativeMinimumProjectionClearance": 6.699999
+      },
+      "roads": [
+        {
+          "id": "road:east-gate:entry",
+          "width": 8,
+          "projectionClearance": 27.388663,
+          "conservativeAabbClearance": 27.351151,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-tailor_EXTERIOR",
+            "segment": 1,
+            "triangle": [
+              [
+                31.399999618530273,
+                11.714849472045898,
+                -142.01939392089844
+              ],
+              [
+                31.477781295776367,
+                11.692926406860352,
+                -142.04299926757812
+              ],
+              [
+                31.477781295776367,
+                13.100146293640137,
+                -143.35067749023438
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:entry:west-gate",
+          "width": 8,
+          "projectionClearance": 54.624129,
+          "conservativeAabbClearance": 53.695512,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-tailor_EXTERIOR",
+            "segment": 0,
+            "triangle": [
+              [
+                17.089998245239258,
+                11.639999389648438,
+                -142.10000610351562
+              ],
+              [
+                17.122217178344727,
+                11.692926406860352,
+                -142.04299926757812
+              ],
+              [
+                17.122217178344727,
+                13.100146293640137,
+                -143.35067749023438
+              ]
+            ]
+          }
+        },
+        {
+          "id": "road:port:east-gate",
+          "width": 8,
+          "projectionClearance": 103.027056,
+          "conservativeAabbClearance": 102.987838,
+          "intersects": false,
+          "overlapStripArea": 0,
+          "closest": {
+            "root": "G_ROOM_main-street-tailor_EXTERIOR",
+            "segment": 1,
+            "triangle": [
+              [
+                31.477781295776367,
+                11.58707332611084,
+                -157.84300231933594
+              ],
+              [
+                31.510000228881836,
+                11.639999389648438,
+                -157.89999389648438
+              ],
+              [
+                31.510000228881836,
+                13.039999961853027,
+                -156.60000610351562
+              ]
+            ]
+          }
+        }
+      ],
+      "waters": [
+        {
+          "id": "bay",
+          "minimumNormalizedEllipseRadius": 1.519491,
+          "conservativeWorldClearanceLowerBound": 67.533792,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 1.519296,
+          "closest": {
+            "root": "G_ROOM_main-street-tailor_EXTERIOR",
+            "triangle": [
+              [
+                31.509998321533203,
+                11.639999389648438,
+                -142.10000610351562
+              ],
+              [
+                31.477781295776367,
+                11.58707332611084,
+                -142.15699768066406
+              ],
+              [
+                31.477781295776367,
+                12.979853630065918,
+                -143.44932556152344
+              ]
+            ]
+          }
+        },
+        {
+          "id": "moon",
+          "minimumNormalizedEllipseRadius": 1.815558,
+          "conservativeWorldClearanceLowerBound": 77.477991,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 1.814753,
+          "closest": {
+            "root": "G_ROOM_main-street-tailor_EXTERIOR",
+            "triangle": [
+              [
+                17.277780532836914,
+                11.692926406860352,
+                -157.95700073242188
+              ],
+              [
+                17.19999885559082,
+                11.714849472045898,
+                -157.98060607910156
+              ],
+              [
+                17.19999885559082,
+                13.125059127807617,
+                -156.6697540283203
+              ]
+            ]
+          }
+        },
+        {
+          "id": "entry-court",
+          "minimumNormalizedEllipseRadius": 9.19625,
+          "conservativeWorldClearanceLowerBound": 98.355005,
+          "intersects": false,
+          "overlapArea": 0,
+          "wholeAabbRho": 9.191591,
+          "closest": {
+            "root": "G_ROOM_main-street-tailor_EXTERIOR",
+            "triangle": [
+              [
+                17.122217178344727,
+                11.692926406860352,
+                -142.04299926757812
+              ],
+              [
+                17.19999885559082,
+                11.714849472045898,
+                -142.01939392089844
+              ],
+              [
+                17.19999885559082,
+                13.125059127807617,
+                -143.3302459716797
+              ]
+            ]
+          }
+        }
+      ],
+      "exteriorAboveGroundPadBounds": {
+        "minX": 17.089998,
+        "maxX": 31.51,
+        "minY": 4.5,
+        "maxY": 13.786722,
+        "minZ": -157.980606,
+        "maxZ": -142.019394
+      },
+      "exteriorAboveGroundPadBoundsNote": "Clip actual EXTERIOR triangles against Y>=4.5m; excludes low approach paving and preserves every canopy, roof, wall and decoration above it.",
+      "neighbors": [
+        {
+          "id": "main-street-books",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.110001,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 24.264648
+        },
+        {
+          "id": "service-common-lakeside-terrace",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 10.01127,
+          "overlapArea": 0,
+          "minimumDistance": 31.12156
+        },
+        {
+          "id": "main-street-lanterns",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 1.106644,
+          "overlapArea": 0,
+          "minimumDistance": 31.399998
+        },
+        {
+          "id": "main-street-clockwork",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 64.104771
+        },
+        {
+          "id": "main-street-curios",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 15.810001,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 78.883984
+        },
+        {
+          "id": "service-common-festival-bakery",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 87.148666
+        },
+        {
+          "id": "main-street-apothecary",
+          "boundsBasis": "Actual placed raw-GLB vertices, including its ground-level door pad.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 90.538737
+        },
+        {
+          "id": "entrance-ticket-east",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 136.48262
+        },
+        {
+          "id": "entrance-ticket-west",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 138.215431
+        },
+        {
+          "id": "entrance-costume-atelier",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 171.633385
+        },
+        {
+          "id": "lake-cafe-room",
+          "boundsBasis": "Existing interiorBounds plus a conservative 1.1m shell/roof allowance; not a fresh source-GLB measurement.",
+          "overlapX": 0,
+          "overlapZ": 0,
+          "overlapArea": 0,
+          "minimumDistance": 226.259076
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "allSourceBoundsMatchActualGlbVertices": true,
+    "allPlacedGeometryOutsideCheckedRoads": true,
+    "allPlacedGeometryOutsideWater": true,
+    "noNeighborPlacedBoundsOverlap": true,
+    "promenadeClear": true,
+    "worldWritten": false
+  }
+}

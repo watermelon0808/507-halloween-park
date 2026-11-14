@@ -1,0 +1,8 @@
+import fs from 'node:fs';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
+const file='assets/world-v1/world.json',before=fs.readFileSync(file),world=JSON.parse(before),protectedWorld=structuredClone(world),ids=['shop-apothecary-h2','shop-clockwork-h2','shop-lanterns-h2','shop-curios-h2','shop-tailor-h2'];
+assert.equal(world.build,'20261115J');
+const changes=[];
+for(const id of ids){const old=world[id].lightingCalibration;assert.equal(old.candelaScale,.4);assert.equal(old.dayCandelaScale,.4);world[id].lightingCalibration={...old,diffusers:{...old.diffusers,H2_BOOKS_parchment_lamp:.22,H2_BOOKS_real_glowing_diffuser:.35,H2_BOOKS_backlit_ivory_letters:.18,H2_BOOKS_low_luminance_step_nosing:.15},reason:'Local close-up review: retain fixture powers and material colour ratios while reducing paper and sign clipping. Original Blender materials and all geometry remain unchanged.'};changes.push({id,before:old,after:world[id].lightingCalibration});protectedWorld[id].lightingCalibration=world[id].lightingCalibration;}
+assert.deepEqual(world,protectedWorld,'Only five explicit runtime exposure profiles may change');
+const after=Buffer.from(JSON.stringify(world,null,2)+'\n'),sha=b=>createHash('sha256').update(b).digest('hex');fs.writeFileSync(file,after);
+fs.writeFileSync('output/J-five-shop-lighting-calibration.json',JSON.stringify({checkedAt:new Date().toISOString(),sourceBeforeSha256:sha(before),sourceAfterSha256:sha(after),changes,allOtherWorldFieldsUnchanged:true,sourceAndGeometryModified:false,nativeCloseupRetestPending:true},null,2)+'\n');console.log(JSON.stringify({assets:ids.length,geometryChanged:false,nativeCloseupRetestPending:true}));

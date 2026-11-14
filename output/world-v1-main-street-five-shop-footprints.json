@@ -1,0 +1,4653 @@
+{
+  "createdAt": "2026-11-14T15:32:52.455Z",
+  "status": "CPU空间审计与扩建建议，未建模、未集成、未作视觉或游戏验收",
+  "coordinateSystem": "game X,Y,Z；native X,N,H=(X,-Z,Y)。14×12指沿街Z方向14m、向街外X方向12m的净室内面积。",
+  "sourceFiles": [
+    {
+      "path": "assets/world-v1/world.json",
+      "sha256": "f6aba3acaffcdc56ab50a740f7eddf168952d5d8cabd2544ecea0b0832122f45"
+    },
+    {
+      "path": "assets/production/world-v1/terrain/shared-terrain.json",
+      "sha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe"
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/books-03/layout.json",
+      "sha256": "1b38f69969676d7d5401e32813577d66054f34198e6397806b40670797199f2e"
+    },
+    {
+      "path": "tools/world-v1-build-interiors-g.py",
+      "sha256": "1de973cf30dd5cb922e926343855c13e5c311c4d0b3a0f293e07dcff4706133a"
+    }
+  ],
+  "methods": {
+    "road": "分段道路中心线与矩形的精确二维最短距离减道路半宽，严格匹配terrain-rules折线宽度。另用道路条带四边形裁切矩形给出交叉面积；端点圆帽只参与距离判定。",
+    "neighbor": "墙与屋顶矩形分别判定X/Z交叠长度、交叠面积和最短距离。books采用asset agent冻结的真实books-03外包络。",
+    "water": "矩形内最接近椭圆中心的位置计算归一化半径，rho<1为水域交叠；距离为保守下界。",
+    "physics": "当前world各相关layout的gameBounds精确AABB交叉检查，排除要被替换的本栋旧壳与室内件。未以碰撞体审计代替植物/招牌等无碰撞美术的检查。 同时检查shared/day/night三套colliders，报告保留阶段。",
+    "npc": "使用当前paradeCast完整boundsNative计算现有castShape圆包络：hypot(最大绝对X,最大绝对N)+.06m；高为真实模型高+.08m。",
+    "legal": "净空为本游戏角色、动作与镜头的设计目标，不是建筑法规合规声明。"
+  },
+  "unchangedBooks": {
+    "source": "assets/production/world-v1/shops-h2/books-03/layout.json",
+    "room": {
+      "id": "main-street-books",
+      "regionId": "common",
+      "assetId": "common",
+      "name": "主街故事书馆",
+      "kind": "book",
+      "centerNative": [
+        24.5,
+        110,
+        4.16
+      ],
+      "width": 14,
+      "depth": 13,
+      "height": 9,
+      "yawNative": -1.5707963267948966,
+      "npcCastId": "luna",
+      "available": false,
+      "userApproved": false,
+      "existingStructure": true,
+      "sourcePrefix": "H2 BOOKS",
+      "doorOffset": -2.03,
+      "levels": 2,
+      "requiresDoorCut": true,
+      "room": {
+        "x": 24.5,
+        "y": 4.239999771118164,
+        "z": -110
+      },
+      "console": {
+        "x": 28.200000762939453,
+        "y": 4.239999771118164,
+        "z": -113.80000305175781
+      },
+      "npcSocket": {
+        "position": {
+          "x": 29.600000381469727,
+          "y": 4.239999771118164,
+          "z": -114.30000305175781
+        },
+        "yaw": 1.5707963267948966,
+        "work": "greet"
+      },
+      "npcWorkSockets": [
+        {
+          "position": {
+            "x": 29.600000381469727,
+            "y": 4.239999771118164,
+            "z": -114.30000305175781
+          },
+          "yaw": 1.5707963267948966,
+          "work": "greet"
+        },
+        {
+          "position": {
+            "x": 29.600000381469727,
+            "y": 4.239999771118164,
+            "z": -112.69999694824219
+          },
+          "yaw": 1.5707963267948966,
+          "work": "prepare"
+        }
+      ],
+      "routeNative": [
+        [
+          15.5,
+          112.02999877929688,
+          4.239999771118164
+        ],
+        [
+          18,
+          112.02999877929688,
+          4.239999771118164
+        ],
+        [
+          20.299999237060547,
+          112.02999877929688,
+          4.239999771118164
+        ],
+        [
+          21.700000762939453,
+          111.5,
+          4.239999771118164
+        ],
+        [
+          26.399999618530273,
+          111.5,
+          4.239999771118164
+        ],
+        [
+          26.899999618530273,
+          114.30000305175781,
+          4.239999771118164
+        ]
+      ],
+      "roomFunction": "主街故事书馆：领取书卷、步行归档与阁楼阅读",
+      "furnitureScale": 1,
+      "fixtures": {
+        "console": {
+          "x": 28.200000762939453,
+          "y": 4.239999771118164,
+          "z": -113.80000305175781
+        },
+        "source": {
+          "x": 23,
+          "y": 4.239999771118164,
+          "z": -114.30000305175781
+        },
+        "output": {
+          "x": 28.200000762939453,
+          "y": 4.239999771118164,
+          "z": -114.30000305175781
+        },
+        "target": {
+          "x": 28.200000762939453,
+          "y": 5.589999675750732,
+          "z": -113.80000305175781
+        },
+        "item-0": {
+          "x": 23,
+          "y": 4.239999771118164,
+          "z": -115.05000305175781
+        },
+        "item-1": {
+          "x": 23,
+          "y": 4.239999771118164,
+          "z": -114.30000305175781
+        },
+        "item-2": {
+          "x": 23,
+          "y": 4.239999771118164,
+          "z": -113.55000305175781
+        }
+      },
+      "interiorBounds": {
+        "minX": 18.299999237060547,
+        "maxX": 30.700000762939453,
+        "minY": 4.239999771118164,
+        "maxY": 8.520000457763672,
+        "minZ": -116.69999694824219,
+        "maxZ": -103.30000305175781
+      },
+      "artNodes": {
+        "0": "G_ROOM_main-street-books_ITEM_0",
+        "1": "G_ROOM_main-street-books_ITEM_1",
+        "2": "G_ROOM_main-street-books_ITEM_2",
+        "STATIC": "G_ROOM_main-street-books_STATIC",
+        "RESULT": "G_ROOM_main-street-books_RESULT",
+        "CARRY_TEMPLATE": "G_ROOM_main-street-books_CARRY_TEMPLATE",
+        "TEMPLATE": "G_ROOM_main-street-books_CARRY_TEMPLATE"
+      },
+      "stairwellLocal": {
+        "minX": 2.5,
+        "maxX": 6.4,
+        "minN": -4.1,
+        "maxN": 3.4,
+        "levels": 2,
+        "storeyHeight": 4.5
+      },
+      "stairsRoutes": [
+        [
+          [
+            21.5,
+            106.5,
+            4.239999771118164
+          ],
+          [
+            21.821428298950195,
+            106.5,
+            4.400713920593262
+          ],
+          [
+            22.14285659790039,
+            106.5,
+            4.561428546905518
+          ],
+          [
+            22.464284896850586,
+            106.5,
+            4.722142696380615
+          ],
+          [
+            22.78571319580078,
+            106.5,
+            4.882856845855713
+          ],
+          [
+            23.10714340209961,
+            106.5,
+            5.043571472167969
+          ],
+          [
+            23.428571701049805,
+            106.5,
+            5.204285621643066
+          ],
+          [
+            23.75,
+            106.5,
+            5.364999771118164
+          ],
+          [
+            24.071428298950195,
+            106.5,
+            5.525713920593262
+          ],
+          [
+            24.39285659790039,
+            106.5,
+            5.686428546905518
+          ],
+          [
+            24.714284896850586,
+            106.5,
+            5.847142696380615
+          ],
+          [
+            25.03571319580078,
+            106.5,
+            6.007856845855713
+          ],
+          [
+            25.35714340209961,
+            106.5,
+            6.168571472167969
+          ],
+          [
+            25.678571701049805,
+            106.5,
+            6.329285621643066
+          ],
+          [
+            26,
+            106.5,
+            6.489999771118164
+          ],
+          [
+            26.899999618530273,
+            106.5,
+            6.489999771118164
+          ],
+          [
+            26.899999618530273,
+            105.5999984741211,
+            6.489999771118164
+          ],
+          [
+            26.899999618530273,
+            104.69999694824219,
+            6.489999771118164
+          ],
+          [
+            26,
+            104.69999694824219,
+            6.489999771118164
+          ],
+          [
+            25.678571701049805,
+            104.69999694824219,
+            6.650713920593262
+          ],
+          [
+            25.35714340209961,
+            104.69999694824219,
+            6.811428070068359
+          ],
+          [
+            25.03571319580078,
+            104.69999694824219,
+            6.972142696380615
+          ],
+          [
+            24.714284896850586,
+            104.69999694824219,
+            7.132857322692871
+          ],
+          [
+            24.39285659790039,
+            104.69999694824219,
+            7.293571472167969
+          ],
+          [
+            24.071428298950195,
+            104.69999694824219,
+            7.454285621643066
+          ],
+          [
+            23.75,
+            104.69999694824219,
+            7.614999771118164
+          ],
+          [
+            23.428571701049805,
+            104.69999694824219,
+            7.775713920593262
+          ],
+          [
+            23.10714340209961,
+            104.69999694824219,
+            7.936428070068359
+          ],
+          [
+            22.78571319580078,
+            104.69999694824219,
+            8.097143173217773
+          ],
+          [
+            22.464284896850586,
+            104.69999694824219,
+            8.257856369018555
+          ],
+          [
+            22.14285659790039,
+            104.69999694824219,
+            8.418571472167969
+          ],
+          [
+            21.821428298950195,
+            104.69999694824219,
+            8.579285621643066
+          ],
+          [
+            21.5,
+            104.69999694824219,
+            8.739999771118164
+          ],
+          [
+            20.600000381469727,
+            104.69999694824219,
+            8.739999771118164
+          ]
+        ]
+      ],
+      "interactionReach": "Worktable items are on its front edge, .8m from the clear central standing point; physical approach radius remains enforced.",
+      "heldPropScale": 1,
+      "smallShopFloorplan": false,
+      "worktopWidthScale": 1,
+      "worktopCenterLocalX": -3.8,
+      "loftCabinetAligned": true,
+      "verifiedRoute": [],
+      "entry": {
+        "x": 16.5,
+        "y": 4.239999771118164,
+        "z": -112.02999877929688
+      },
+      "buildingId": "main-street-books",
+      "samples": [],
+      "stairApproachNative": [
+        [
+          21.700000762939453,
+          111.5,
+          4.239999771118164
+        ],
+        [
+          20.100000381469727,
+          111.5,
+          4.239999771118164
+        ],
+        [
+          20.100000381469727,
+          106.5,
+          4.239999771118164
+        ],
+        [
+          21.5,
+          106.5,
+          4.239999771118164
+        ]
+      ],
+      "bookCarryRouteNative": [
+        [
+          21.700000762939453,
+          114.30000305175781,
+          4.239999771118164
+        ],
+        [
+          21.700000762939453,
+          111.5,
+          4.239999771118164
+        ],
+        [
+          26.399999618530273,
+          111.5,
+          4.239999771118164
+        ],
+        [
+          26.899999618530273,
+          114.30000305175781,
+          4.239999771118164
+        ]
+      ],
+      "interiorAssetId": "shop-books-h2"
+    },
+    "wallFootprint": {
+      "minX": 18,
+      "maxX": 31,
+      "minZ": -117,
+      "maxZ": -103
+    },
+    "roofFootprint": {
+      "minX": 17.55,
+      "maxX": 31.45,
+      "minZ": -117.4,
+      "maxZ": -102.6
+    },
+    "doorGame": {
+      "x": 18,
+      "y": 4.24,
+      "z": -112.03
+    },
+    "doorClearWidth": 2.8,
+    "rootAndThresholdAreFrozen": true
+  },
+  "commonTargets": {
+    "groundFloorY": 4.24,
+    "interiorAreaPerFloor": 168,
+    "wallThickness": 0.4,
+    "roofOverhang": 0.7,
+    "promenadeBounds": {
+      "minX": -9,
+      "maxX": 9,
+      "minZ": -202,
+      "maxZ": 38
+    },
+    "doorClearWidth": 2.4,
+    "doorClearHeight": 3.2,
+    "mainAisleClearWidth": 3,
+    "stair": {
+      "clearWidth": 2.2,
+      "centerRailThickness": 0.2,
+      "overallFrontageWidth": 4.6,
+      "overallDepth": 5.2,
+      "clearHeadroom": 2.8,
+      "floorToFloor": 3.6,
+      "slabThickness": 0.22,
+      "risers": 22,
+      "riser": 0.16363636363636364,
+      "treadsPerFlight": 10,
+      "tread": 0.3,
+      "flightRun": 3,
+      "turnLandingDepth": 2.2,
+      "localBlock": {
+        "minU": 2,
+        "maxU": 6.6,
+        "minV": 6.4,
+        "maxV": 11.6
+      },
+      "requireFullSlabOpening": true
+    },
+    "clearCeilingEachStorey": 3.38,
+    "groundToUpperFloor": 3.6,
+    "notes": [
+      "上层楼板厚.22m，3.6m层高产生3.38m净高；楼梯全过程至少2.8m净空，楼板和梁真实避让。",
+      "下方低净空楼梯/平台区域不纳入NPC与玩家路线；不得用隐藏碰撞层掩盖穿模。",
+      "所有新壳应替换原店的墙、屋顶、楼板和物理边界，不能叠加在旧壳外或只铺一张变大的室内地板。"
+    ]
+  },
+  "rooms": [
+    {
+      "id": "main-street-apothecary",
+      "name": "主街魔药铺",
+      "current": {
+        "center": {
+          "x": -20.899999618530273,
+          "y": 4.239999771118164,
+          "z": -45
+        },
+        "interiorBounds": {
+          "minX": -23.5,
+          "maxX": -18.299999237060547,
+          "minY": 4.239999771118164,
+          "maxY": 8.15999984741211,
+          "minZ": -47.95000076293945,
+          "maxZ": -42.04999923706055
+        },
+        "clearFloorArea": 30.680012,
+        "stairsStoreyHeight": 3.3,
+        "npcOriginalEndpointChecks": [
+          true,
+          true
+        ],
+        "npcOriginalLineChecks": [
+          true
+        ],
+        "nominalStairFlightWidthFromSource": 1.12,
+        "stairWidthMinusFullNpcDiameter": 0.286378,
+        "stairBodyOnlyMarginEach": 0.143189
+      },
+      "proposal": {
+        "interiorBounds": {
+          "minX": -30.3,
+          "maxX": -18.3,
+          "minZ": -56,
+          "maxZ": -42
+        },
+        "wallFootprint": {
+          "minX": -30.7,
+          "maxX": -17.900000000000002,
+          "minZ": -56.4,
+          "maxZ": -41.6
+        },
+        "roofFootprint": {
+          "minX": -31.400000000000002,
+          "maxX": -17.2,
+          "minZ": -57.1,
+          "maxZ": -40.9
+        },
+        "interiorCenter": {
+          "x": -24.3,
+          "y": 4.24,
+          "z": -49
+        },
+        "interiorDimensions": {
+          "frontageZ": 14,
+          "outwardDepthX": 12,
+          "area": 168,
+          "areaMultiplier": 5.475878
+        },
+        "levels": 2,
+        "floorHeights": [
+          4.24,
+          7.84
+        ],
+        "door": {
+          "oldEntry": {
+            "x": -14.999999999999998,
+            "y": 4.059999942779541,
+            "z": -43.115
+          },
+          "streetEntry": {
+            "x": -15,
+            "y": 4.24,
+            "z": -45.5
+          },
+          "threshold": {
+            "x": -17.9,
+            "y": 4.24,
+            "z": -45.5
+          },
+          "frontInnerWall": {
+            "x": -18.3,
+            "y": 4.24,
+            "z": -45.5
+          },
+          "doorAxisShiftZ": -2.385,
+          "clearWidth": 2.4,
+          "clearHeight": 3.2
+        },
+        "approach": {
+          "bounds": {
+            "minX": -17.9,
+            "maxX": -9,
+            "minZ": -46.7,
+            "maxZ": -44.3
+          },
+          "clearWidth": 2.4,
+          "length": 8.9,
+          "fromPromenadeHeight": 4.06,
+          "toThresholdHeight": 4.24,
+          "slopeRiseOverRun": 0.020225,
+          "stepsOrLedgesAllowed": false
+        },
+        "foundation": {
+          "terrainSamples": 780,
+          "minTerrainY": 4,
+          "maxTerrainY": 4,
+          "floorAboveTerrainRange": [
+            0.24,
+            0.24
+          ]
+        },
+        "minimumRoofEaveY": 11.44,
+        "exampleRoofRidgeY": 13.84,
+        "buildingAnchorNative": [
+          -24.3,
+          49,
+          4.16
+        ]
+      },
+      "checks": {
+        "nearestRoadsRoof": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 24.640007,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 24.640007,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          },
+          {
+            "roadId": "road:west-gate:forest",
+            "width": 8,
+            "edgeClearance": 186.481941,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": -145,
+                "y": 4,
+                "z": -210
+              },
+              "b": {
+                "x": -210,
+                "y": 5,
+                "z": -250
+              }
+            }
+          }
+        ],
+        "nearestRoadsWalls": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 25.620432,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 25.620432,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          }
+        ],
+        "nearestRoadsApproach": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 30.494782,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 30.494782,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          }
+        ],
+        "promenadeToWallClearance": 8.9,
+        "promenadeToRoofClearance": 8.2,
+        "nearestWaterRoof": [
+          {
+            "waterId": "entry-court",
+            "minimumNormalizedEllipseRadius": 1.031349,
+            "intersects": false,
+            "clearanceLowerBound": 0.376187
+          },
+          {
+            "waterId": "bay",
+            "minimumNormalizedEllipseRadius": 1.695177,
+            "intersects": false,
+            "clearanceLowerBound": 90.373053
+          }
+        ],
+        "nearestWaterApproach": [
+          {
+            "waterId": "entry-court",
+            "minimumNormalizedEllipseRadius": 1.091444,
+            "intersects": false,
+            "clearanceLowerBound": 1.097328
+          }
+        ],
+        "neighbors": [
+          {
+            "id": "main-street-clockwork",
+            "walls": {
+              "overlapX": 12.8,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 14.2,
+              "minimumDistance": 14.2
+            },
+            "roof": {
+              "overlapX": 14.2,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 12.8,
+              "minimumDistance": 12.8
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 23.9,
+              "minimumDistance": 23.9
+            }
+          },
+          {
+            "id": "service-common-festival-bakery",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 28.392031,
+              "clearanceZ": 18.16373,
+              "minimumDistance": 33.705022
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.992031,
+              "clearanceZ": 16.76373,
+              "minimumDistance": 31.774083
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 41.192031,
+              "clearanceZ": 27.86373,
+              "minimumDistance": 49.730985
+            }
+          },
+          {
+            "id": "main-street-curios",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 8.8,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 0,
+              "minimumDistance": 35.8
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 10.2,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 0,
+              "minimumDistance": 34.4
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 0.9,
+              "minimumDistance": 26.915052
+            }
+          },
+          {
+            "id": "entrance-ticket-west",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 4.799999,
+              "clearanceZ": 36.75,
+              "minimumDistance": 37.062143
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 3.399999,
+              "clearanceZ": 35.35,
+              "minimumDistance": 35.513131
+            },
+            "entryVsWalls": {
+              "overlapX": 4.100001,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 39.45,
+              "minimumDistance": 39.45
+            }
+          },
+          {
+            "id": "entrance-ticket-east",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 24.8,
+              "clearanceZ": 36.75,
+              "minimumDistance": 44.335116
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 23.4,
+              "clearanceZ": 35.35,
+              "minimumDistance": 42.39319
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 15.9,
+              "clearanceZ": 39.45,
+              "minimumDistance": 42.533663
+            }
+          },
+          {
+            "id": "main-street-books",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.9,
+              "clearanceZ": 46.6,
+              "minimumDistance": 58.82491
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 34.75,
+              "clearanceZ": 45.5,
+              "minimumDistance": 57.252183
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 27,
+              "clearanceZ": 56.3,
+              "minimumDistance": 62.439491
+            }
+          }
+        ],
+        "foreignColliderOverlap": {
+          "count": 4,
+          "examples": [
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:3",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -22.727502822875977,
+                "maxX": -22.597501754760742,
+                "minY": 4.239999771118164,
+                "maxY": 6.840000152587891,
+                "minZ": -42.36000061035156,
+                "maxZ": -41.94000244140625
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:4",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -19.80250358581543,
+                "maxX": -19.672502517700195,
+                "minY": 4.239999771118164,
+                "maxY": 6.840000152587891,
+                "minZ": -42.36000061035156,
+                "maxZ": -41.939998626708984
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:6",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -22.565004348754883,
+                "maxX": -22.43500328063965,
+                "minY": 7.539999961853027,
+                "maxY": 10.139999389648438,
+                "minZ": -42.36000061035156,
+                "maxZ": -41.94000244140625
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:7",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -19.965002059936523,
+                "maxX": -19.83500099182129,
+                "minY": 7.539999961853027,
+                "maxY": 10.139999389648438,
+                "minZ": -42.36000061035156,
+                "maxZ": -41.939998626708984
+              }
+            }
+          ]
+        },
+        "foreignApproachColliderOverlap": {
+          "count": 1,
+          "examples": [
+            {
+              "id": "w1:common:Carved limestone planter:32388",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -13.319999694824219,
+                "maxX": -11.880000114440918,
+                "minY": 4,
+                "maxY": 5.159999847412109,
+                "minZ": -46.619998931884766,
+                "maxZ": -45.18000030517578
+              }
+            }
+          ]
+        },
+        "oldGenericFurnitureToReplace": [
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:3",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": -22.727502822875977,
+              "maxX": -22.597501754760742,
+              "minY": 4.239999771118164,
+              "maxY": 6.840000152587891,
+              "minZ": -42.36000061035156,
+              "maxZ": -41.94000244140625
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:4",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": -19.80250358581543,
+              "maxX": -19.672502517700195,
+              "minY": 4.239999771118164,
+              "maxY": 6.840000152587891,
+              "minZ": -42.36000061035156,
+              "maxZ": -41.939998626708984
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:6",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": -22.565004348754883,
+              "maxX": -22.43500328063965,
+              "minY": 7.539999961853027,
+              "maxY": 10.139999389648438,
+              "minZ": -42.36000061035156,
+              "maxZ": -41.94000244140625
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:7",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": -19.965002059936523,
+              "maxX": -19.83500099182129,
+              "minY": 7.539999961853027,
+              "maxY": 10.139999389648438,
+              "minZ": -42.36000061035156,
+              "maxZ": -41.939998626708984
+            }
+          }
+        ],
+        "requiredRelocationGroups": [
+          "apothecary-planter"
+        ],
+        "unresolvedAfterExplicitPlan": []
+      },
+      "npc": {
+        "castId": "sophie",
+        "name": "苏菲",
+        "assetId": "parade-cast-ghibli-three-03",
+        "characterRoot": "PARADE_SOPHIE_ROOT",
+        "actualModelHeight": 1.66,
+        "rawBoundsNative": {
+          "min": [
+            -0.2847616672515869,
+            -0.2150000035762787,
+            2.749999949980264e-10
+          ],
+          "max": [
+            0.2847616374492645,
+            0.1850000023841858,
+            1.659999966621399
+          ]
+        },
+        "solverEnvelope": {
+          "radius": 0.416811,
+          "diameter": 0.833622,
+          "height": 1.74
+        },
+        "requiredClearances": {
+          "minimumWalkLaneWith25cmBothSides": 1.333622,
+          "proposedStairWidth": 2.2,
+          "stairSideMarginEach": 0.683189,
+          "proposedDoorWidth": 2.4,
+          "doorSideMarginEach": 0.783189,
+          "headroom2_8mMargin": 1.06,
+          "storeyCeilingMargin": 1.64
+        },
+        "suggestedWorkRoute": [
+          {
+            "x": -20.7,
+            "y": 4.24,
+            "z": -52.7
+          },
+          {
+            "x": -23.3,
+            "y": 4.24,
+            "z": -52.7
+          },
+          {
+            "x": -27.8,
+            "y": 4.24,
+            "z": -52.7
+          }
+        ],
+        "routeLength": 7.1,
+        "workerCounter": {
+          "minU": -2.7,
+          "maxU": -1.7,
+          "minV": 4.2,
+          "maxV": 8.6
+        },
+        "routeToCounterBodyGap": 0.583189,
+        "availableClips": [
+          "idle",
+          "walk",
+          "greet",
+          "parade"
+        ],
+        "animationCaveat": "当前可用clip未证明具体种植/装配/裁剪表演已完成，制作时应保留手部工作socket并为具体动作另行验证。",
+        "proposedSweptRouteVsFurniture": [
+          {
+            "id": "work-counter",
+            "minimumSweptBodyClearance": 0.583189
+          },
+          {
+            "id": "rear-supply-shelf",
+            "minimumSweptBodyClearance": 1.383189
+          },
+          {
+            "id": "stairs-block",
+            "minimumSweptBodyClearance": 5.283189
+          }
+        ],
+        "proposedRouteInsideRoomWallMargin": 1.983189,
+        "stairsWidthFinding": "原1.12m楼梯的左右余量不足25cm设计目标，不能只放大屋壳保留原梯。"
+      },
+      "workflow": {
+        "stages": [
+          "以水洗叶",
+          "观察叶脉并修剪",
+          "托根取苗",
+          "步行到另一侧花盆移栽"
+        ],
+        "requirements": [
+          "湿作业盆与干燥取苗架分开，水流不得落在通行路和楼梯。",
+          "取苗与输出花盆在工作台两端，保留至少3m的可见携物步行，不用缩小家具或NPC凑进房间。"
+        ],
+        "worktopHeight": 0.9
+      },
+      "assetAgentActions": [
+        "按新壳边界重新建造真实房间、楼板洞口和楼梯；不按家具缩放系数继续挤塞。",
+        "更新入口路径、NPC工作socket、小游戏console/source/output/target和全部物理边界，使它们与新壳共用同一版本。",
+        "对白/NPC区、玩家工作区、等候区、楼梯入口分开；NPC走动不横切操作台或唯一出口。",
+        "本栋中心从z=-45移到z=-49，门轴到z=-45.5，避免扩宽后的屋顶与入口坡道碰迎宾水池。"
+      ]
+    },
+    {
+      "id": "main-street-clockwork",
+      "name": "主街发条工坊",
+      "current": {
+        "center": {
+          "x": -21.200000762939453,
+          "y": 4.239999771118164,
+          "z": -90
+        },
+        "interiorBounds": {
+          "minX": -24.100000381469727,
+          "maxX": -18.30000114440918,
+          "minY": 4.239999771118164,
+          "maxY": 8.15999984741211,
+          "minZ": -93.30000305175781,
+          "maxZ": -86.69999694824219
+        },
+        "clearFloorArea": 38.28003,
+        "stairsStoreyHeight": 2.8666666666666667,
+        "npcOriginalEndpointChecks": [
+          true,
+          true
+        ],
+        "npcOriginalLineChecks": [
+          true
+        ],
+        "nominalStairFlightWidthFromSource": 1.12,
+        "stairWidthMinusFullNpcDiameter": 0.225388,
+        "stairBodyOnlyMarginEach": 0.112694
+      },
+      "proposal": {
+        "interiorBounds": {
+          "minX": -30.3,
+          "maxX": -18.3,
+          "minZ": -85,
+          "maxZ": -71
+        },
+        "wallFootprint": {
+          "minX": -30.7,
+          "maxX": -17.900000000000002,
+          "minZ": -85.4,
+          "maxZ": -70.6
+        },
+        "roofFootprint": {
+          "minX": -31.400000000000002,
+          "maxX": -17.2,
+          "minZ": -86.1,
+          "maxZ": -69.9
+        },
+        "interiorCenter": {
+          "x": -24.3,
+          "y": 4.24,
+          "z": -78
+        },
+        "interiorDimensions": {
+          "frontageZ": 14,
+          "outwardDepthX": 12,
+          "area": 168,
+          "areaMultiplier": 4.388711
+        },
+        "levels": 3,
+        "floorHeights": [
+          4.24,
+          7.84,
+          11.44
+        ],
+        "door": {
+          "oldEntry": {
+            "x": -15,
+            "y": 4.059999942779541,
+            "z": -87.912
+          },
+          "streetEntry": {
+            "x": -15,
+            "y": 4.24,
+            "z": -78
+          },
+          "threshold": {
+            "x": -17.9,
+            "y": 4.24,
+            "z": -78
+          },
+          "frontInnerWall": {
+            "x": -18.3,
+            "y": 4.24,
+            "z": -78
+          },
+          "doorAxisShiftZ": 9.912,
+          "clearWidth": 2.4,
+          "clearHeight": 3.2
+        },
+        "approach": {
+          "bounds": {
+            "minX": -17.9,
+            "maxX": -9,
+            "minZ": -79.2,
+            "maxZ": -76.8
+          },
+          "clearWidth": 2.4,
+          "length": 8.9,
+          "fromPromenadeHeight": 4.06,
+          "toThresholdHeight": 4.24,
+          "slopeRiseOverRun": 0.020225,
+          "stepsOrLedgesAllowed": false
+        },
+        "foundation": {
+          "terrainSamples": 780,
+          "minTerrainY": 3.924002,
+          "maxTerrainY": 4,
+          "floorAboveTerrainRange": [
+            0.24,
+            0.315998
+          ]
+        },
+        "minimumRoofEaveY": 15.04,
+        "exampleRoofRidgeY": 17.44,
+        "buildingAnchorNative": [
+          -24.3,
+          78,
+          4.16
+        ]
+      },
+      "checks": {
+        "nearestRoadsRoof": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 2.325022,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 13.2,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          },
+          {
+            "roadId": "road:west-gate:forest",
+            "width": 8,
+            "edgeClearance": 164.095717,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": -145,
+                "y": 4,
+                "z": -210
+              },
+              "b": {
+                "x": -210,
+                "y": 5,
+                "z": -250
+              }
+            }
+          }
+        ],
+        "nearestRoadsWalls": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 3.310906,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 13.9,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          }
+        ],
+        "nearestRoadsApproach": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 2.376237,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 5.035486,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          }
+        ],
+        "promenadeToWallClearance": 8.9,
+        "promenadeToRoofClearance": 8.2,
+        "nearestWaterRoof": [
+          {
+            "waterId": "entry-court",
+            "minimumNormalizedEllipseRadius": 3.238623,
+            "intersects": false,
+            "clearanceLowerBound": 26.863479
+          },
+          {
+            "waterId": "bay",
+            "minimumNormalizedEllipseRadius": 1.686,
+            "intersects": false,
+            "clearanceLowerBound": 89.18
+          }
+        ],
+        "nearestWaterApproach": [
+          {
+            "waterId": "entry-court",
+            "minimumNormalizedEllipseRadius": 3.75212,
+            "intersects": false,
+            "clearanceLowerBound": 33.025437
+          }
+        ],
+        "neighbors": [
+          {
+            "id": "main-street-apothecary",
+            "walls": {
+              "overlapX": 12.8,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 14.2,
+              "minimumDistance": 14.2
+            },
+            "roof": {
+              "overlapX": 14.2,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 12.8,
+              "minimumDistance": 12.8
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 20.4,
+              "minimumDistance": 20.4
+            }
+          },
+          {
+            "id": "service-common-festival-bakery",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 10.83627,
+              "overlapArea": 0,
+              "clearanceX": 28.392031,
+              "clearanceZ": 0,
+              "minimumDistance": 28.392031
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 12.23627,
+              "overlapArea": 0,
+              "clearanceX": 26.992031,
+              "clearanceZ": 0,
+              "minimumDistance": 26.992031
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 2.4,
+              "overlapArea": 0,
+              "clearanceX": 41.192031,
+              "clearanceZ": 0,
+              "minimumDistance": 41.192031
+            }
+          },
+          {
+            "id": "main-street-curios",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 8.2,
+              "minimumDistance": 36.727102
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 6.8,
+              "minimumDistance": 35.065653
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 14.4,
+              "minimumDistance": 30.511801
+            }
+          },
+          {
+            "id": "main-street-books",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.9,
+              "clearanceZ": 17.6,
+              "minimumDistance": 39.982121
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 34.75,
+              "clearanceZ": 16.5,
+              "minimumDistance": 38.468331
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 27,
+              "clearanceZ": 23.8,
+              "minimumDistance": 35.992221
+            }
+          },
+          {
+            "id": "main-street-lanterns",
+            "walls": {
+              "overlapX": 12.8,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 42.2,
+              "minimumDistance": 42.2
+            },
+            "roof": {
+              "overlapX": 14.2,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 40.8,
+              "minimumDistance": 40.8
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 48.4,
+              "minimumDistance": 48.4
+            }
+          },
+          {
+            "id": "entrance-ticket-west",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 4.799999,
+              "clearanceZ": 65.75,
+              "minimumDistance": 65.924976
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 3.399999,
+              "clearanceZ": 64.35,
+              "minimumDistance": 64.439758
+            },
+            "entryVsWalls": {
+              "overlapX": 4.100001,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 71.95,
+              "minimumDistance": 71.95
+            }
+          }
+        ],
+        "foreignColliderOverlap": {
+          "count": 1,
+          "examples": [
+            {
+              "id": "w1:common:Market carved upright-0:32509",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -30.38654136657715,
+                "maxX": -30.209732055664062,
+                "minY": 3.924999952316284,
+                "maxY": 7.375,
+                "minZ": -71.75982666015625,
+                "maxZ": -71.58302307128906
+              }
+            }
+          ]
+        },
+        "foreignApproachColliderOverlap": {
+          "count": 2,
+          "examples": [
+            {
+              "id": "festival:harvest-display:4",
+              "layout": "seasonal",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -11.271,
+                "maxX": -9.029,
+                "minY": 4.06,
+                "maxY": 5.9479999999999995,
+                "minZ": -80.121,
+                "maxZ": -77.879
+              }
+            },
+            {
+              "id": "festival:festival-vendor-cart:20",
+              "layout": "seasonal",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -15.95,
+                "maxX": -13.25,
+                "minY": 4.06,
+                "maxY": 7.31,
+                "minZ": -77.35,
+                "maxZ": -74.65
+              }
+            }
+          ]
+        },
+        "oldGenericFurnitureToReplace": [],
+        "requiredRelocationGroups": [
+          "clockwork-market-stall",
+          "clockwork-harvest-display",
+          "clockwork-vendor-cart"
+        ],
+        "unresolvedAfterExplicitPlan": []
+      },
+      "npc": {
+        "castId": "howl",
+        "name": "哈尔",
+        "assetId": "parade-cast-ghibli-three-03",
+        "characterRoot": "PARADE_HOWL_ROOT",
+        "actualModelHeight": 1.90526,
+        "rawBoundsNative": {
+          "min": [
+            -0.34166109561920166,
+            -0.18241068720817566,
+            2.749999949980264e-10
+          ],
+          "max": [
+            0.34166109561920166,
+            0.17659999430179596,
+            1.9052599668502808
+          ]
+        },
+        "solverEnvelope": {
+          "radius": 0.447306,
+          "diameter": 0.894612,
+          "height": 1.98526
+        },
+        "requiredClearances": {
+          "minimumWalkLaneWith25cmBothSides": 1.394612,
+          "proposedStairWidth": 2.2,
+          "stairSideMarginEach": 0.652694,
+          "proposedDoorWidth": 2.4,
+          "doorSideMarginEach": 0.752694,
+          "headroom2_8mMargin": 0.81474,
+          "storeyCeilingMargin": 1.39474
+        },
+        "suggestedWorkRoute": [
+          {
+            "x": -20.7,
+            "y": 4.24,
+            "z": -81.7
+          },
+          {
+            "x": -23.3,
+            "y": 4.24,
+            "z": -81.7
+          },
+          {
+            "x": -27.8,
+            "y": 4.24,
+            "z": -81.7
+          }
+        ],
+        "routeLength": 7.1,
+        "workerCounter": {
+          "minU": -2.7,
+          "maxU": -1.7,
+          "minV": 4.2,
+          "maxV": 8.6
+        },
+        "routeToCounterBodyGap": 0.552694,
+        "availableClips": [
+          "idle",
+          "walk",
+          "greet",
+          "parade"
+        ],
+        "animationCaveat": "当前可用clip未证明具体种植/装配/裁剪表演已完成，制作时应保留手部工作socket并为具体动作另行验证。",
+        "proposedSweptRouteVsFurniture": [
+          {
+            "id": "work-counter",
+            "minimumSweptBodyClearance": 0.552694
+          },
+          {
+            "id": "rear-supply-shelf",
+            "minimumSweptBodyClearance": 1.352694
+          },
+          {
+            "id": "stairs-block",
+            "minimumSweptBodyClearance": 5.252694
+          }
+        ],
+        "proposedRouteInsideRoomWallMargin": 1.952694,
+        "stairsWidthFinding": "原1.12m楼梯的左右余量不足25cm设计目标，不能只放大屋壳保留原梯。"
+      },
+      "workflow": {
+        "stages": [
+          "观察三个榫口刻线",
+          "分别转动零件",
+          "双手装配",
+          "以雷电命中晶核接通"
+        ],
+        "requirements": [
+          "后部晶核保留1.8m直线瞄准带，NPC巡视路线不穿过射线。",
+          "零件架、装配台与完成陈列分开；三层竖向交通每层均需完整楼梯洞口。"
+        ],
+        "worktopHeight": 1
+      },
+      "assetAgentActions": [
+        "按新壳边界重新建造真实房间、楼板洞口和楼梯；不按家具缩放系数继续挤塞。",
+        "更新入口路径、NPC工作socket、小游戏console/source/output/target和全部物理边界，使它们与新壳共用同一版本。",
+        "对白/NPC区、玩家工作区、等候区、楼梯入口分开；NPC走动不横切操作台或唯一出口。",
+        "本栋中心必须从z=-90退到z=-78或采用重新通过同等道路净距验算的方案，旧入口轴须同步移动。"
+      ]
+    },
+    {
+      "id": "main-street-lanterns",
+      "name": "主街灯彩屋",
+      "current": {
+        "center": {
+          "x": -20.75,
+          "y": 4.239999771118164,
+          "z": -135
+        },
+        "interiorBounds": {
+          "minX": -23.200000762939453,
+          "maxX": -18.299999237060547,
+          "minY": 4.239999771118164,
+          "maxY": 8.15999984741211,
+          "minZ": -137.89999389648438,
+          "maxZ": -132.10000610351562
+        },
+        "clearFloorArea": 28.419949,
+        "stairsStoreyHeight": 3.25,
+        "npcOriginalEndpointChecks": [
+          false,
+          false
+        ],
+        "npcOriginalLineChecks": [
+          false
+        ],
+        "nominalStairFlightWidthFromSource": 1.12,
+        "stairWidthMinusFullNpcDiameter": 0.085834,
+        "stairBodyOnlyMarginEach": 0.042917
+      },
+      "proposal": {
+        "interiorBounds": {
+          "minX": -30.3,
+          "maxX": -18.3,
+          "minZ": -142,
+          "maxZ": -128
+        },
+        "wallFootprint": {
+          "minX": -30.7,
+          "maxX": -17.900000000000002,
+          "minZ": -142.4,
+          "maxZ": -127.6
+        },
+        "roofFootprint": {
+          "minX": -31.400000000000002,
+          "maxX": -17.2,
+          "minZ": -143.1,
+          "maxZ": -126.9
+        },
+        "interiorCenter": {
+          "x": -24.3,
+          "y": 4.24,
+          "z": -135
+        },
+        "interiorDimensions": {
+          "frontageZ": 14,
+          "outwardDepthX": 12,
+          "area": 168,
+          "areaMultiplier": 5.911341
+        },
+        "levels": 2,
+        "floorHeights": [
+          4.24,
+          7.84
+        ],
+        "door": {
+          "oldEntry": {
+            "x": -15,
+            "y": 4.059999942779541,
+            "z": -133.144
+          },
+          "streetEntry": {
+            "x": -15,
+            "y": 4.24,
+            "z": -133.144
+          },
+          "threshold": {
+            "x": -17.9,
+            "y": 4.24,
+            "z": -133.144
+          },
+          "frontInnerWall": {
+            "x": -18.3,
+            "y": 4.24,
+            "z": -133.144
+          },
+          "doorAxisShiftZ": 0,
+          "clearWidth": 2.4,
+          "clearHeight": 3.2
+        },
+        "approach": {
+          "bounds": {
+            "minX": -17.9,
+            "maxX": -9,
+            "minZ": -134.344,
+            "maxZ": -131.94400000000002
+          },
+          "clearWidth": 2.4,
+          "length": 8.9,
+          "fromPromenadeHeight": 4.06,
+          "toThresholdHeight": 4.24,
+          "slopeRiseOverRun": 0.020225,
+          "stepsOrLedgesAllowed": false
+        },
+        "foundation": {
+          "terrainSamples": 780,
+          "minTerrainY": 4,
+          "maxTerrainY": 4,
+          "floorAboveTerrainRange": [
+            0.24,
+            0.24
+          ]
+        },
+        "minimumRoofEaveY": 11.44,
+        "exampleRoofRidgeY": 13.84,
+        "buildingAnchorNative": [
+          -24.3,
+          135,
+          4.16
+        ]
+      },
+      "checks": {
+        "nearestRoadsRoof": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 11.927788,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 43.84,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          },
+          {
+            "roadId": "road:west-gate:forest",
+            "width": 8,
+            "edgeClearance": 127.83539,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": -145,
+                "y": 4,
+                "z": -210
+              },
+              "b": {
+                "x": -210,
+                "y": 5,
+                "z": -250
+              }
+            }
+          }
+        ],
+        "nearestRoadsWalls": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 12.913672,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 44.82,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          }
+        ],
+        "nearestRoadsApproach": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 24.445185,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 42.9552,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          }
+        ],
+        "promenadeToWallClearance": 8.9,
+        "promenadeToRoofClearance": 8.2,
+        "nearestWaterRoof": [
+          {
+            "waterId": "entry-court",
+            "minimumNormalizedEllipseRadius": 7.94074,
+            "intersects": false,
+            "clearanceLowerBound": 83.288877
+          },
+          {
+            "waterId": "moon",
+            "minimumNormalizedEllipseRadius": 1.971812,
+            "intersects": false,
+            "clearanceLowerBound": 92.322171
+          }
+        ],
+        "nearestWaterApproach": [
+          {
+            "waterId": "entry-court",
+            "minimumNormalizedEllipseRadius": 8.337105,
+            "intersects": false,
+            "clearanceLowerBound": 88.045255
+          }
+        ],
+        "neighbors": [
+          {
+            "id": "main-street-tailor",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 0.2,
+              "minimumDistance": 35.800559
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 1.2,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 0,
+              "minimumDistance": 34.4
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 8.256,
+              "minimumDistance": 28.138435
+            }
+          },
+          {
+            "id": "main-street-books",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.9,
+              "clearanceZ": 10.6,
+              "minimumDistance": 37.432205
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 34.75,
+              "clearanceZ": 9.5,
+              "minimumDistance": 36.025165
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 27,
+              "clearanceZ": 14.944,
+              "minimumDistance": 30.859733
+            }
+          },
+          {
+            "id": "main-street-clockwork",
+            "walls": {
+              "overlapX": 12.8,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 42.2,
+              "minimumDistance": 42.2
+            },
+            "roof": {
+              "overlapX": 14.2,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 40.8,
+              "minimumDistance": 40.8
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 46.544,
+              "minimumDistance": 46.544
+            }
+          },
+          {
+            "id": "service-common-festival-bakery",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 28.392031,
+              "clearanceZ": 32.16373,
+              "minimumDistance": 42.902365
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.992031,
+              "clearanceZ": 30.76373,
+              "minimumDistance": 40.926481
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 41.192031,
+              "clearanceZ": 36.50773,
+              "minimumDistance": 55.041782
+            }
+          },
+          {
+            "id": "main-street-apothecary",
+            "walls": {
+              "overlapX": 12.8,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 71.2,
+              "minimumDistance": 71.2
+            },
+            "roof": {
+              "overlapX": 14.2,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 69.8,
+              "minimumDistance": 69.8
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 75.544,
+              "minimumDistance": 75.544
+            }
+          },
+          {
+            "id": "main-street-curios",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 65.2,
+              "minimumDistance": 74.381987
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 63.8,
+              "minimumDistance": 72.483101
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 69.544,
+              "minimumDistance": 74.56526
+            }
+          }
+        ],
+        "foreignColliderOverlap": {
+          "count": 4,
+          "examples": [
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:15",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -22.554990768432617,
+                "maxX": -22.42500114440918,
+                "minY": 4.239999771118164,
+                "maxY": 6.840000152587891,
+                "minZ": -132.41000366210938,
+                "maxZ": -131.99000549316406
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:16",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -19.67500114440918,
+                "maxX": -19.54499626159668,
+                "minY": 4.239999771118164,
+                "maxY": 6.840000152587891,
+                "minZ": -132.41000366210938,
+                "maxZ": -131.989990234375
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:18",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -22.395002365112305,
+                "maxX": -22.264997482299805,
+                "minY": 7.489999771118164,
+                "maxY": 10.09000015258789,
+                "minZ": -132.41000366210938,
+                "maxZ": -131.99000549316406
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:19",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": -19.835004806518555,
+                "maxX": -19.704999923706055,
+                "minY": 7.489999771118164,
+                "maxY": 10.09000015258789,
+                "minZ": -132.41000366210938,
+                "maxZ": -131.989990234375
+              }
+            }
+          ]
+        },
+        "foreignApproachColliderOverlap": {
+          "count": 0,
+          "examples": []
+        },
+        "oldGenericFurnitureToReplace": [
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:15",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": -22.554990768432617,
+              "maxX": -22.42500114440918,
+              "minY": 4.239999771118164,
+              "maxY": 6.840000152587891,
+              "minZ": -132.41000366210938,
+              "maxZ": -131.99000549316406
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:16",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": -19.67500114440918,
+              "maxX": -19.54499626159668,
+              "minY": 4.239999771118164,
+              "maxY": 6.840000152587891,
+              "minZ": -132.41000366210938,
+              "maxZ": -131.989990234375
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:18",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": -22.395002365112305,
+              "maxX": -22.264997482299805,
+              "minY": 7.489999771118164,
+              "maxY": 10.09000015258789,
+              "minZ": -132.41000366210938,
+              "maxZ": -131.99000549316406
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:19",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": -19.835004806518555,
+              "maxX": -19.704999923706055,
+              "minY": 7.489999771118164,
+              "maxY": 10.09000015258789,
+              "minZ": -132.41000366210938,
+              "maxZ": -131.989990234375
+            }
+          }
+        ],
+        "requiredRelocationGroups": [],
+        "unresolvedAfterExplicitPlan": []
+      },
+      "npc": {
+        "castId": "jack-skellington",
+        "name": "杰克·史凯灵顿",
+        "assetId": "parade-cast-second-05",
+        "characterRoot": "PARADE_JACK_SKELLINGTON_ROOT",
+        "actualModelHeight": 2.28,
+        "rawBoundsNative": {
+          "min": [
+            -0.39500001072883606,
+            -0.1899999976158142,
+            0.005000000353902578
+          ],
+          "max": [
+            0.39500001072883606,
+            0.23000000417232513,
+            2.2850000858306885
+          ]
+        },
+        "solverEnvelope": {
+          "radius": 0.517083,
+          "diameter": 1.034166,
+          "height": 2.36
+        },
+        "requiredClearances": {
+          "minimumWalkLaneWith25cmBothSides": 1.534166,
+          "proposedStairWidth": 2.2,
+          "stairSideMarginEach": 0.582917,
+          "proposedDoorWidth": 2.4,
+          "doorSideMarginEach": 0.682917,
+          "headroom2_8mMargin": 0.44,
+          "storeyCeilingMargin": 1.02
+        },
+        "suggestedWorkRoute": [
+          {
+            "x": -20.7,
+            "y": 4.24,
+            "z": -138.7
+          },
+          {
+            "x": -23.3,
+            "y": 4.24,
+            "z": -138.7
+          },
+          {
+            "x": -27.8,
+            "y": 4.24,
+            "z": -138.7
+          }
+        ],
+        "routeLength": 7.1,
+        "workerCounter": {
+          "minU": -2.7,
+          "maxU": -1.7,
+          "minV": 4.2,
+          "maxV": 8.6
+        },
+        "routeToCounterBodyGap": 0.482917,
+        "availableClips": [
+          "idle",
+          "walk",
+          "greet",
+          "parade"
+        ],
+        "animationCaveat": "当前可用clip未证明具体种植/装配/裁剪表演已完成，制作时应保留手部工作socket并为具体动作另行验证。",
+        "proposedSweptRouteVsFurniture": [
+          {
+            "id": "work-counter",
+            "minimumSweptBodyClearance": 0.482917
+          },
+          {
+            "id": "rear-supply-shelf",
+            "minimumSweptBodyClearance": 1.282917
+          },
+          {
+            "id": "stairs-block",
+            "minimumSweptBodyClearance": 5.182917
+          }
+        ],
+        "proposedRouteInsideRoomWallMargin": 1.882917,
+        "stairsWidthFinding": "原1.12m楼梯的左右余量不足25cm设计目标，不能只放大屋壳保留原梯。"
+      },
+      "workflow": {
+        "stages": [
+          "按委托挑选纸样",
+          "跟随三道亮线折叠",
+          "走到展示口",
+          "托起灯笼并放飞"
+        ],
+        "requirements": [
+          "中部设置3×4m贯通两层的挑空，净高至少7m；在二层楼板真实开洞。",
+          "Jack正常站立及举手不低头穿梁，NPC与玩家都不应穿过放飞中的灯笼。"
+        ],
+        "worktopHeight": 1.1,
+        "atriumLocal": {
+          "minU": -1.5,
+          "maxU": 1.5,
+          "minV": 3.5,
+          "maxV": 7.5,
+          "clearHeight": 7
+        }
+      },
+      "assetAgentActions": [
+        "按新壳边界重新建造真实房间、楼板洞口和楼梯；不按家具缩放系数继续挤塞。",
+        "更新入口路径、NPC工作socket、小游戏console/source/output/target和全部物理边界，使它们与新壳共用同一版本。",
+        "对白/NPC区、玩家工作区、等候区、楼梯入口分开；NPC走动不横切操作台或唯一出口。"
+      ]
+    },
+    {
+      "id": "main-street-curios",
+      "name": "主街奇物屋",
+      "current": {
+        "center": {
+          "x": 21,
+          "y": 4.239999771118164,
+          "z": -55
+        },
+        "interiorBounds": {
+          "minX": 18.299999237060547,
+          "maxX": 23.700000762939453,
+          "minY": 4.239999771118164,
+          "maxY": 8.15999984741211,
+          "minZ": -58.349998474121094,
+          "maxZ": -51.650001525878906
+        },
+        "clearFloorArea": 36.179994,
+        "stairsStoreyHeight": 3.5,
+        "npcOriginalEndpointChecks": [
+          true,
+          true
+        ],
+        "npcOriginalLineChecks": [
+          true
+        ],
+        "nominalStairFlightWidthFromSource": 1.12,
+        "stairWidthMinusFullNpcDiameter": 0.180108,
+        "stairBodyOnlyMarginEach": 0.090054
+      },
+      "proposal": {
+        "interiorBounds": {
+          "minX": 18.3,
+          "maxX": 30.3,
+          "minZ": -62,
+          "maxZ": -48
+        },
+        "wallFootprint": {
+          "minX": 17.900000000000002,
+          "maxX": 30.7,
+          "minZ": -62.4,
+          "maxZ": -47.6
+        },
+        "roofFootprint": {
+          "minX": 17.2,
+          "maxX": 31.400000000000002,
+          "minZ": -63.1,
+          "maxZ": -46.9
+        },
+        "interiorCenter": {
+          "x": 24.3,
+          "y": 4.24,
+          "z": -55
+        },
+        "interiorDimensions": {
+          "frontageZ": 14,
+          "outwardDepthX": 12,
+          "area": 168,
+          "areaMultiplier": 4.64345
+        },
+        "levels": 2,
+        "floorHeights": [
+          4.24,
+          7.84
+        ],
+        "door": {
+          "oldEntry": {
+            "x": 15,
+            "y": 4,
+            "z": -57.117
+          },
+          "streetEntry": {
+            "x": 15,
+            "y": 4.24,
+            "z": -57.117
+          },
+          "threshold": {
+            "x": 17.9,
+            "y": 4.24,
+            "z": -57.117
+          },
+          "frontInnerWall": {
+            "x": 18.3,
+            "y": 4.24,
+            "z": -57.117
+          },
+          "doorAxisShiftZ": 0,
+          "clearWidth": 2.4,
+          "clearHeight": 3.2
+        },
+        "approach": {
+          "bounds": {
+            "minX": 9,
+            "maxX": 17.9,
+            "minZ": -58.317,
+            "maxZ": -55.916999999999994
+          },
+          "clearWidth": 2.4,
+          "length": 8.9,
+          "fromPromenadeHeight": 4.06,
+          "toThresholdHeight": 4.24,
+          "slopeRiseOverRun": 0.020225,
+          "stepsOrLedgesAllowed": false
+        },
+        "foundation": {
+          "terrainSamples": 780,
+          "minTerrainY": 4,
+          "maxTerrainY": 4,
+          "floorAboveTerrainRange": [
+            0.24,
+            0.24
+          ]
+        },
+        "minimumRoofEaveY": 11.44,
+        "exampleRoofRidgeY": 13.84,
+        "buildingAnchorNative": [
+          24.3,
+          55,
+          4.16
+        ]
+      },
+      "checks": {
+        "nearestRoadsRoof": [
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 19.84,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          },
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 20.113274,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:port:east-gate",
+            "width": 8,
+            "edgeClearance": 158.988113,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 165,
+                "y": 3,
+                "z": -160
+              },
+              "b": {
+                "x": 145,
+                "y": 4,
+                "z": -180
+              }
+            }
+          }
+        ],
+        "nearestRoadsWalls": [
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 20.82,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          },
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 21.103187,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          }
+        ],
+        "nearestRoadsApproach": [
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 19.476637,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 19.476637,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 2,
+              "a": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              },
+              "b": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              }
+            }
+          }
+        ],
+        "promenadeToWallClearance": 8.9,
+        "promenadeToRoofClearance": 8.2,
+        "nearestWaterRoof": [
+          {
+            "waterId": "entry-court",
+            "minimumNormalizedEllipseRadius": 1.433648,
+            "intersects": false,
+            "clearanceLowerBound": 5.203779
+          },
+          {
+            "waterId": "bay",
+            "minimumNormalizedEllipseRadius": 1.448844,
+            "intersects": false,
+            "clearanceLowerBound": 58.349723
+          }
+        ],
+        "nearestWaterApproach": [
+          {
+            "waterId": "entry-court",
+            "minimumNormalizedEllipseRadius": 2.028055,
+            "intersects": false,
+            "clearanceLowerBound": 12.336657
+          }
+        ],
+        "neighbors": [
+          {
+            "id": "main-street-apothecary",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 8.8,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 0,
+              "minimumDistance": 35.8
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 10.2,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 0,
+              "minimumDistance": 34.4
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0.483,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 0,
+              "minimumDistance": 26.9
+            }
+          },
+          {
+            "id": "main-street-clockwork",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 8.2,
+              "minimumDistance": 36.727102
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 6.8,
+              "minimumDistance": 35.065653
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 12.283,
+              "minimumDistance": 29.571643
+            }
+          },
+          {
+            "id": "main-street-books",
+            "walls": {
+              "overlapX": 12.7,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 40.6,
+              "minimumDistance": 40.6
+            },
+            "roof": {
+              "overlapX": 13.85,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 39.5,
+              "minimumDistance": 39.5
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0.1,
+              "clearanceZ": 44.683,
+              "minimumDistance": 44.683112
+            }
+          },
+          {
+            "id": "entrance-ticket-east",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 4.8,
+              "clearanceZ": 42.75,
+              "minimumDistance": 43.01863
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 3.4,
+              "clearanceZ": 41.35,
+              "minimumDistance": 41.489547
+            },
+            "entryVsWalls": {
+              "overlapX": 4.1,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 51.067,
+              "minimumDistance": 51.067
+            }
+          },
+          {
+            "id": "entrance-ticket-west",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 24.8,
+              "clearanceZ": 42.75,
+              "minimumDistance": 49.422692
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 23.4,
+              "clearanceZ": 41.35,
+              "minimumDistance": 47.511919
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 15.9,
+              "clearanceZ": 51.067,
+              "minimumDistance": 53.48503
+            }
+          },
+          {
+            "id": "main-street-lanterns",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 65.2,
+              "minimumDistance": 74.381987
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 63.8,
+              "minimumDistance": 72.483101
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 69.283,
+              "minimumDistance": 74.321895
+            }
+          }
+        ],
+        "foreignColliderOverlap": {
+          "count": 4,
+          "examples": [
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:20",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 22.834997177124023,
+                "maxX": 22.964998245239258,
+                "minY": 4.239999771118164,
+                "maxY": 6.840000152587891,
+                "minZ": -58.45999526977539,
+                "maxZ": -58.03999710083008
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:21",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 19.63499641418457,
+                "maxX": 19.764997482299805,
+                "minY": 4.239999771118164,
+                "maxY": 6.840000152587891,
+                "minZ": -58.459999084472656,
+                "maxZ": -58.03999710083008
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:23",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 22.635000228881836,
+                "maxX": 22.76500129699707,
+                "minY": 7.739999771118164,
+                "maxY": 10.34000015258789,
+                "minZ": -58.45999526977539,
+                "maxZ": -58.03999710083008
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:24",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 19.83500099182129,
+                "maxX": 19.964998245239258,
+                "minY": 7.739999771118164,
+                "maxY": 10.34000015258789,
+                "minZ": -58.45999526977539,
+                "maxZ": -58.03999710083008
+              }
+            }
+          ]
+        },
+        "foreignApproachColliderOverlap": {
+          "count": 10,
+          "examples": [
+            {
+              "id": "w1:common:Promenade bench iron leg:32464",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.389999389648438,
+                "maxX": 11.510000228881836,
+                "minY": 4.059999942779541,
+                "maxY": 4.559999942779541,
+                "minZ": -55.970001220703125,
+                "maxZ": -55.869998931884766
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench iron leg:32465",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.889999389648438,
+                "maxX": 12.010000228881836,
+                "minY": 4.059999942779541,
+                "maxY": 4.559999942779541,
+                "minZ": -55.970001220703125,
+                "maxZ": -55.869998931884766
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench real walnut seat slat:32468",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.364999771118164,
+                "maxX": 11.47499942779541,
+                "minY": 4.505000114440918,
+                "maxY": 4.59499979019165,
+                "minZ": -56.099998474121094,
+                "maxZ": -53.900001525878906
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench real walnut seat slat:32469",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.505000114440918,
+                "maxX": 11.614999771118164,
+                "minY": 4.505000114440918,
+                "maxY": 4.59499979019165,
+                "minZ": -56.099998474121094,
+                "maxZ": -53.900001525878906
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench real walnut seat slat:32470",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.644999504089355,
+                "maxX": 11.755000114440918,
+                "minY": 4.505000114440918,
+                "maxY": 4.59499979019165,
+                "minZ": -56.099998474121094,
+                "maxZ": -53.900001525878906
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench real walnut seat slat:32471",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.78499984741211,
+                "maxX": 11.894999504089355,
+                "minY": 4.505000114440918,
+                "maxY": 4.59499979019165,
+                "minZ": -56.099998474121094,
+                "maxZ": -53.900001525878906
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench real walnut seat slat:32472",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.925000190734863,
+                "maxX": 12.03499984741211,
+                "minY": 4.505000114440918,
+                "maxY": 4.59499979019165,
+                "minZ": -56.099998474121094,
+                "maxZ": -53.900001525878906
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench returned back slat:32473",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.994999885559082,
+                "maxX": 12.085000038146973,
+                "minY": 4.724999904632568,
+                "maxY": 4.855000019073486,
+                "minZ": -56.099998474121094,
+                "maxZ": -53.900001525878906
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench returned back slat:32474",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.994999885559082,
+                "maxX": 12.085000038146973,
+                "minY": 4.904999732971191,
+                "maxY": 5.034999847412109,
+                "minZ": -56.099998474121094,
+                "maxZ": -53.900001525878906
+              }
+            },
+            {
+              "id": "w1:common:Promenade bench returned back slat:32475",
+              "layout": "common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 11.994999885559082,
+                "maxX": 12.085000038146973,
+                "minY": 5.085000038146973,
+                "maxY": 5.215000152587891,
+                "minZ": -56.099998474121094,
+                "maxZ": -53.900001525878906
+              }
+            }
+          ]
+        },
+        "oldGenericFurnitureToReplace": [
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:20",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": 22.834997177124023,
+              "maxX": 22.964998245239258,
+              "minY": 4.239999771118164,
+              "maxY": 6.840000152587891,
+              "minZ": -58.45999526977539,
+              "maxZ": -58.03999710083008
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:21",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": 19.63499641418457,
+              "maxX": 19.764997482299805,
+              "minY": 4.239999771118164,
+              "maxY": 6.840000152587891,
+              "minZ": -58.459999084472656,
+              "maxZ": -58.03999710083008
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:23",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": 22.635000228881836,
+              "maxX": 22.76500129699707,
+              "minY": 7.739999771118164,
+              "maxY": 10.34000015258789,
+              "minZ": -58.45999526977539,
+              "maxZ": -58.03999710083008
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:24",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": 19.83500099182129,
+              "maxX": 19.964998245239258,
+              "minY": 7.739999771118164,
+              "maxY": 10.34000015258789,
+              "minZ": -58.45999526977539,
+              "maxZ": -58.03999710083008
+            }
+          }
+        ],
+        "requiredRelocationGroups": [
+          "curios-bench"
+        ],
+        "unresolvedAfterExplicitPlan": []
+      },
+      "npc": {
+        "castId": "coraline",
+        "name": "卡洛琳",
+        "assetId": "parade-cast-coco-coraline",
+        "characterRoot": "PARADE_CORALINE_ROOT",
+        "actualModelHeight": 1.29195,
+        "rawBoundsNative": {
+          "min": [
+            -0.36936795711517334,
+            -0.12040503323078156,
+            0.005400000140070915
+          ],
+          "max": [
+            0.36936700344085693,
+            0.17782899737358093,
+            1.2973499298095703
+          ]
+        },
+        "solverEnvelope": {
+          "radius": 0.469946,
+          "diameter": 0.939892,
+          "height": 1.37195
+        },
+        "requiredClearances": {
+          "minimumWalkLaneWith25cmBothSides": 1.439892,
+          "proposedStairWidth": 2.2,
+          "stairSideMarginEach": 0.630054,
+          "proposedDoorWidth": 2.4,
+          "doorSideMarginEach": 0.730054,
+          "headroom2_8mMargin": 1.42805,
+          "storeyCeilingMargin": 2.00805
+        },
+        "suggestedWorkRoute": [
+          {
+            "x": 20.7,
+            "y": 4.24,
+            "z": -58.7
+          },
+          {
+            "x": 23.3,
+            "y": 4.24,
+            "z": -58.7
+          },
+          {
+            "x": 27.8,
+            "y": 4.24,
+            "z": -58.7
+          }
+        ],
+        "routeLength": 7.1,
+        "workerCounter": {
+          "minU": -2.7,
+          "maxU": -1.7,
+          "minV": 4.2,
+          "maxV": 8.6
+        },
+        "routeToCounterBodyGap": 0.530054,
+        "availableClips": [
+          "idle",
+          "walk",
+          "greet",
+          "parade"
+        ],
+        "animationCaveat": "当前可用clip未证明具体种植/装配/裁剪表演已完成，制作时应保留手部工作socket并为具体动作另行验证。",
+        "proposedSweptRouteVsFurniture": [
+          {
+            "id": "work-counter",
+            "minimumSweptBodyClearance": 0.530054
+          },
+          {
+            "id": "rear-supply-shelf",
+            "minimumSweptBodyClearance": 1.330054
+          },
+          {
+            "id": "stairs-block",
+            "minimumSweptBodyClearance": 5.230054
+          }
+        ],
+        "proposedRouteInsideRoomWallMargin": 1.930054,
+        "stairsWidthFinding": "原1.12m楼梯的左右余量不足25cm设计目标，不能只放大屋壳保留原梯。"
+      },
+      "workflow": {
+        "stages": [
+          "听四音示范",
+          "依次触碰三个贝壳",
+          "完成回奏",
+          "观察可见反馈并恢复陈列"
+        ],
+        "requirements": [
+          "设置独立听音凹室与等候位，避免所有玩家围在单点。",
+          "保留约0.75m低台给Coraline，另设0.95m玩家操作面；不要整体缩小房间和家具。"
+        ],
+        "worktopHeight": 0.95,
+        "npcSideWorktopHeight": 0.75
+      },
+      "assetAgentActions": [
+        "按新壳边界重新建造真实房间、楼板洞口和楼梯；不按家具缩放系数继续挤塞。",
+        "更新入口路径、NPC工作socket、小游戏console/source/output/target和全部物理边界，使它们与新壳共用同一版本。",
+        "对白/NPC区、玩家工作区、等候区、楼梯入口分开；NPC走动不横切操作台或唯一出口。"
+      ]
+    },
+    {
+      "id": "main-street-tailor",
+      "name": "主街裁缝铺",
+      "current": {
+        "center": {
+          "x": 20.700000762939453,
+          "y": 4.239999771118164,
+          "z": -150
+        },
+        "interiorBounds": {
+          "minX": 18.30000114440918,
+          "maxX": 23.100000381469727,
+          "minY": 4.239999771118164,
+          "maxY": 8.15999984741211,
+          "minZ": -152.60000610351562,
+          "maxZ": -147.39999389648438
+        },
+        "clearFloorArea": 24.960055,
+        "stairsStoreyHeight": 3.2,
+        "npcOriginalEndpointChecks": [
+          false,
+          true
+        ],
+        "npcOriginalLineChecks": [
+          false
+        ],
+        "nominalStairFlightWidthFromSource": 1.12,
+        "stairWidthMinusFullNpcDiameter": -0.366487,
+        "stairBodyOnlyMarginEach": -0.183243
+      },
+      "proposal": {
+        "interiorBounds": {
+          "minX": 18.3,
+          "maxX": 30.3,
+          "minZ": -157,
+          "maxZ": -143
+        },
+        "wallFootprint": {
+          "minX": 17.900000000000002,
+          "maxX": 30.7,
+          "minZ": -157.4,
+          "maxZ": -142.6
+        },
+        "roofFootprint": {
+          "minX": 17.2,
+          "maxX": 31.400000000000002,
+          "minZ": -158.1,
+          "maxZ": -141.9
+        },
+        "interiorCenter": {
+          "x": 24.3,
+          "y": 4.24,
+          "z": -150
+        },
+        "interiorDimensions": {
+          "frontageZ": 14,
+          "outwardDepthX": 12,
+          "area": 168,
+          "areaMultiplier": 6.730755
+        },
+        "levels": 2,
+        "floorHeights": [
+          4.24,
+          7.84
+        ],
+        "door": {
+          "oldEntry": {
+            "x": 15,
+            "y": 4,
+            "z": -151.682
+          },
+          "streetEntry": {
+            "x": 15,
+            "y": 4.24,
+            "z": -151.682
+          },
+          "threshold": {
+            "x": 17.9,
+            "y": 4.24,
+            "z": -151.682
+          },
+          "frontInnerWall": {
+            "x": 18.3,
+            "y": 4.24,
+            "z": -151.682
+          },
+          "doorAxisShiftZ": 0,
+          "clearWidth": 2.4,
+          "clearHeight": 3.2
+        },
+        "approach": {
+          "bounds": {
+            "minX": 9,
+            "maxX": 17.9,
+            "minZ": -152.88199999999998,
+            "maxZ": -150.482
+          },
+          "clearWidth": 2.4,
+          "length": 8.9,
+          "fromPromenadeHeight": 4.06,
+          "toThresholdHeight": 4.24,
+          "slopeRiseOverRun": 0.020225,
+          "stepsOrLedgesAllowed": false
+        },
+        "foundation": {
+          "terrainSamples": 780,
+          "minTerrainY": 4,
+          "maxTerrainY": 4,
+          "floorAboveTerrainRange": [
+            0.24,
+            0.24
+          ]
+        },
+        "minimumRoofEaveY": 11.44,
+        "exampleRoofRidgeY": 13.84,
+        "buildingAnchorNative": [
+          24.3,
+          150,
+          4.16
+        ]
+      },
+      "checks": {
+        "nearestRoadsRoof": [
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 27.312826,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 1,
+              "a": {
+                "x": 100,
+                "y": 4,
+                "z": -150
+              },
+              "b": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              }
+            }
+          },
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 54.564069,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          },
+          {
+            "roadId": "road:port:east-gate",
+            "width": 8,
+            "edgeClearance": 103.026025,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 1,
+              "a": {
+                "x": 145,
+                "y": 4,
+                "z": -180
+              },
+              "b": {
+                "x": 125,
+                "y": 4,
+                "z": -210
+              }
+            }
+          }
+        ],
+        "nearestRoadsWalls": [
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 28.283551,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 1,
+              "a": {
+                "x": 100,
+                "y": 4,
+                "z": -150
+              },
+              "b": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              }
+            }
+          },
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 55.549953,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          }
+        ],
+        "nearestRoadsApproach": [
+          {
+            "roadId": "road:east-gate:entry",
+            "width": 8,
+            "edgeClearance": 41.941934,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 1,
+              "a": {
+                "x": 100,
+                "y": 4,
+                "z": -150
+              },
+              "b": {
+                "x": 40,
+                "y": 4,
+                "z": -110
+              }
+            }
+          },
+          {
+            "roadId": "road:entry:west-gate",
+            "width": 8,
+            "edgeClearance": 55.907432,
+            "overlapStripArea": 0,
+            "capsuleIntersects": false,
+            "nearestSegment": {
+              "index": 0,
+              "a": {
+                "x": 0,
+                "y": 4,
+                "z": -80
+              },
+              "b": {
+                "x": -60,
+                "y": 4,
+                "z": -130
+              }
+            }
+          }
+        ],
+        "promenadeToWallClearance": 8.9,
+        "promenadeToRoofClearance": 8.2,
+        "nearestWaterRoof": [
+          {
+            "waterId": "bay",
+            "minimumNormalizedEllipseRadius": 1.51953,
+            "intersects": false,
+            "clearanceLowerBound": 67.538903
+          },
+          {
+            "waterId": "moon",
+            "minimumNormalizedEllipseRadius": 1.814304,
+            "intersects": false,
+            "clearanceLowerBound": 77.358915
+          }
+        ],
+        "nearestWaterApproach": [
+          {
+            "waterId": "bay",
+            "minimumNormalizedEllipseRadius": 1.604854,
+            "intersects": false,
+            "clearanceLowerBound": 78.631075
+          }
+        ],
+        "neighbors": [
+          {
+            "id": "main-street-books",
+            "walls": {
+              "overlapX": 12.7,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 25.6,
+              "minimumDistance": 25.6
+            },
+            "roof": {
+              "overlapX": 13.85,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 24.5,
+              "minimumDistance": 24.5
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0.1,
+              "clearanceZ": 33.482,
+              "minimumDistance": 33.482149
+            }
+          },
+          {
+            "id": "service-common-lakeside-terrace",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 8.730664,
+              "overlapArea": 0,
+              "clearanceX": 32.63156,
+              "clearanceZ": 0,
+              "minimumDistance": 32.63156
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 10.130664,
+              "overlapArea": 0,
+              "clearanceX": 31.23156,
+              "clearanceZ": 0,
+              "minimumDistance": 31.23156
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 2.4,
+              "overlapArea": 0,
+              "clearanceX": 45.43156,
+              "clearanceZ": 0,
+              "minimumDistance": 45.43156
+            }
+          },
+          {
+            "id": "main-street-lanterns",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 0.2,
+              "minimumDistance": 35.800559
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 1.2,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 0,
+              "minimumDistance": 34.4
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 8.082,
+              "minimumDistance": 28.087875
+            }
+          },
+          {
+            "id": "main-street-clockwork",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 35.8,
+              "clearanceZ": 57.2,
+              "minimumDistance": 67.479478
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 34.4,
+              "clearanceZ": 55.8,
+              "minimumDistance": 65.551506
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 26.9,
+              "clearanceZ": 65.082,
+              "minimumDistance": 70.422132
+            }
+          },
+          {
+            "id": "main-street-curios",
+            "walls": {
+              "overlapX": 12.8,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 80.2,
+              "minimumDistance": 80.2
+            },
+            "roof": {
+              "overlapX": 14.2,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 78.8,
+              "minimumDistance": 78.8
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 0,
+              "clearanceZ": 88.082,
+              "minimumDistance": 88.082
+            }
+          },
+          {
+            "id": "service-common-festival-bakery",
+            "walls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 76.992031,
+              "clearanceZ": 47.16373,
+              "minimumDistance": 90.28948
+            },
+            "roof": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 75.592031,
+              "clearanceZ": 45.76373,
+              "minimumDistance": 88.365571
+            },
+            "entryVsWalls": {
+              "overlapX": 0,
+              "overlapZ": 0,
+              "overlapArea": 0,
+              "clearanceX": 68.092031,
+              "clearanceZ": 55.04573,
+              "minimumDistance": 87.558878
+            }
+          }
+        ],
+        "foreignColliderOverlap": {
+          "count": 4,
+          "examples": [
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:32",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 22.24000358581543,
+                "maxX": 22.37000846862793,
+                "minY": 4.239999771118164,
+                "maxY": 6.840000152587891,
+                "minZ": -152.7100067138672,
+                "maxZ": -152.29000854492188
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:33",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 19.630002975463867,
+                "maxX": 19.760007858276367,
+                "minY": 4.239999771118164,
+                "maxY": 6.840000152587891,
+                "minZ": -152.7100067138672,
+                "maxZ": -152.29000854492188
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:35",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 22.094999313354492,
+                "maxX": 22.225004196166992,
+                "minY": 7.439999580383301,
+                "maxY": 10.039999961853027,
+                "minZ": -152.7100067138672,
+                "maxZ": -152.29000854492188
+              }
+            },
+            {
+              "id": "w1:interiors-g:Rounded carved cabinet upright:36",
+              "layout": "interiors-g-common",
+              "phase": "colliders",
+              "bounds": {
+                "minX": 19.775007247924805,
+                "maxX": 19.904996871948242,
+                "minY": 7.439999580383301,
+                "maxY": 10.039999961853027,
+                "minZ": -152.7100067138672,
+                "maxZ": -152.29000854492188
+              }
+            }
+          ]
+        },
+        "foreignApproachColliderOverlap": {
+          "count": 0,
+          "examples": []
+        },
+        "oldGenericFurnitureToReplace": [
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:32",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": 22.24000358581543,
+              "maxX": 22.37000846862793,
+              "minY": 4.239999771118164,
+              "maxY": 6.840000152587891,
+              "minZ": -152.7100067138672,
+              "maxZ": -152.29000854492188
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:33",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": 19.630002975463867,
+              "maxX": 19.760007858276367,
+              "minY": 4.239999771118164,
+              "maxY": 6.840000152587891,
+              "minZ": -152.7100067138672,
+              "maxZ": -152.29000854492188
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:35",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": 22.094999313354492,
+              "maxX": 22.225004196166992,
+              "minY": 7.439999580383301,
+              "maxY": 10.039999961853027,
+              "minZ": -152.7100067138672,
+              "maxZ": -152.29000854492188
+            }
+          },
+          {
+            "id": "w1:interiors-g:Rounded carved cabinet upright:36",
+            "layout": "interiors-g-common",
+            "phase": "colliders",
+            "bounds": {
+              "minX": 19.775007247924805,
+              "maxX": 19.904996871948242,
+              "minY": 7.439999580383301,
+              "maxY": 10.039999961853027,
+              "minZ": -152.7100067138672,
+              "maxZ": -152.29000854492188
+            }
+          }
+        ],
+        "requiredRelocationGroups": [],
+        "unresolvedAfterExplicitPlan": []
+      },
+      "npc": {
+        "castId": "other-mother",
+        "name": "另一位妈妈",
+        "assetId": "parade-cast-coco-coraline",
+        "characterRoot": "PARADE_OTHER_MOTHER_ROOT",
+        "actualModelHeight": 2.2095,
+        "rawBoundsNative": {
+          "min": [
+            -0.6156131029129028,
+            -0.2018854171037674,
+            0.009000000543892384
+          ],
+          "max": [
+            0.6156116724014282,
+            0.2963816523551941,
+            2.2184998989105225
+          ]
+        },
+        "solverEnvelope": {
+          "radius": 0.743243,
+          "diameter": 1.486487,
+          "height": 2.2895
+        },
+        "requiredClearances": {
+          "minimumWalkLaneWith25cmBothSides": 1.986487,
+          "proposedStairWidth": 2.2,
+          "stairSideMarginEach": 0.356757,
+          "proposedDoorWidth": 2.4,
+          "doorSideMarginEach": 0.456757,
+          "headroom2_8mMargin": 0.5105,
+          "storeyCeilingMargin": 1.0905
+        },
+        "suggestedWorkRoute": [
+          {
+            "x": 20.7,
+            "y": 4.24,
+            "z": -153.7
+          },
+          {
+            "x": 23.3,
+            "y": 4.24,
+            "z": -153.7
+          },
+          {
+            "x": 27.8,
+            "y": 4.24,
+            "z": -153.7
+          }
+        ],
+        "routeLength": 7.1,
+        "workerCounter": {
+          "minU": -2.7,
+          "maxU": -1.7,
+          "minV": 4.2,
+          "maxV": 8.6
+        },
+        "routeToCounterBodyGap": 0.256757,
+        "availableClips": [
+          "idle",
+          "walk",
+          "greet",
+          "parade"
+        ],
+        "animationCaveat": "当前可用clip未证明具体种植/装配/裁剪表演已完成，制作时应保留手部工作socket并为具体动作另行验证。",
+        "proposedSweptRouteVsFurniture": [
+          {
+            "id": "work-counter",
+            "minimumSweptBodyClearance": 0.256757
+          },
+          {
+            "id": "rear-supply-shelf",
+            "minimumSweptBodyClearance": 1.056757
+          },
+          {
+            "id": "stairs-block",
+            "minimumSweptBodyClearance": 4.956757
+          }
+        ],
+        "proposedRouteInsideRoomWallMargin": 1.656757,
+        "stairsWidthFinding": "原1.12m踏步比NPC完整包络还窄；必须重建楼梯，不能保留旧宽。"
+      },
+      "workflow": {
+        "stages": [
+          "选面具样式",
+          "跟随三道制作亮线",
+          "携物走到镜前",
+          "举手展示并恢复"
+        ],
+        "requirements": [
+          "镜前设置至少4×3m完整展示区，退出路线不绕过NPC身体。",
+          "以当前other-mother宽包络布置，不能继续沿用旧Sally的宽度或删掉裙摆。"
+        ],
+        "worktopHeight": 1.05,
+        "displayLocal": {
+          "minU": 2,
+          "maxU": 6.4,
+          "minV": 1.2,
+          "maxV": 4.6
+        }
+      },
+      "assetAgentActions": [
+        "按新壳边界重新建造真实房间、楼板洞口和楼梯；不按家具缩放系数继续挤塞。",
+        "更新入口路径、NPC工作socket、小游戏console/source/output/target和全部物理边界，使它们与新壳共用同一版本。",
+        "对白/NPC区、玩家工作区、等候区、楼梯入口分开；NPC走动不横切操作台或唯一出口。"
+      ]
+    }
+  ],
+  "rejectedNaiveOriginalCenterExpansion": {
+    "main-street-clockwork": {
+      "roofFootprint": {
+        "minX": -31.400000000000002,
+        "maxX": -17.2,
+        "minZ": -98.1,
+        "maxZ": -81.9
+      },
+      "wallFootprint": {
+        "minX": -30.7,
+        "maxX": -17.900000000000002,
+        "minZ": -97.4,
+        "maxZ": -82.6
+      },
+      "roads": [
+        {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": -4,
+          "overlapStripArea": 48.314219,
+          "capsuleIntersects": true,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        }
+      ],
+      "waters": [
+        {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 4.219638,
+          "intersects": false,
+          "clearanceLowerBound": 38.635659
+        }
+      ],
+      "wallRoads": [
+        {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": -4,
+          "overlapStripArea": 35.483196,
+          "capsuleIntersects": true,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        }
+      ],
+      "wallWaters": [
+        {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 4.282119,
+          "intersects": false,
+          "clearanceLowerBound": 39.385431
+        }
+      ]
+    },
+    "main-street-apothecary": {
+      "roofFootprint": {
+        "minX": -31.400000000000002,
+        "maxX": -17.2,
+        "minZ": -53.1,
+        "maxZ": -36.9
+      },
+      "wallFootprint": {
+        "minX": -30.7,
+        "maxX": -17.900000000000002,
+        "minZ": -52.4,
+        "maxZ": -37.6
+      },
+      "roads": [
+        {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": 27.928827,
+          "overlapStripArea": 0,
+          "capsuleIntersects": false,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        }
+      ],
+      "waters": [
+        {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 0.824832,
+          "intersects": true,
+          "clearanceLowerBound": -2.10202
+        }
+      ],
+      "wallRoads": [
+        {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": 28.896352,
+          "overlapStripArea": 0,
+          "capsuleIntersects": false,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        }
+      ],
+      "wallWaters": [
+        {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 0.879798,
+          "intersects": true,
+          "clearanceLowerBound": -1.44242
+        }
+      ]
+    }
+  },
+  "validation": {
+    "allProposedRoofFootprintsOutsideRoadCapsules": true,
+    "allProposedRoofFootprintsOutsideWater": true,
+    "noNeighborRoofOrApproachOverlap": true,
+    "foreignColliderOverlaps": [
+      {
+        "id": "main-street-apothecary",
+        "walls": 4,
+        "approach": 1
+      },
+      {
+        "id": "main-street-clockwork",
+        "walls": 1,
+        "approach": 2
+      },
+      {
+        "id": "main-street-lanterns",
+        "walls": 4,
+        "approach": 0
+      },
+      {
+        "id": "main-street-curios",
+        "walls": 4,
+        "approach": 10
+      },
+      {
+        "id": "main-street-tailor",
+        "walls": 4,
+        "approach": 0
+      }
+    ],
+    "notValidated": [
+      "尚未对新Blender网格、地形接缝与无碰撞装饰物做目视检查。",
+      "尚未建造、导出、集成或真实走楼梯；不能把本JSON当作运行或美术验收。",
+      "入口与小游戏坐标迁移仅为建议，必须与新资产一起更新并回归。"
+    ],
+    "currentSceneDirectPlacementClear": false,
+    "clearAfterSpecifiedFurnitureReplacementAndFiveRelocations": true
+  },
+  "requiredSceneRelocations": {
+    "status": "尚未执行；这些移动与旧室内家具替换是方案成立的前置条件。不能仅凭道路/邻栋零交叉宣称现有场景可直接放入新屋。",
+    "groups": [
+      {
+        "id": "apothecary-planter",
+        "owner": "main-street-apothecary",
+        "wholeObjectMustMove": true,
+        "currentColliderIds": [
+          "w1:common:Carved limestone planter:32388"
+        ],
+        "currentBounds": {
+          "minX": -13.319999694824219,
+          "maxX": -11.880000114440918,
+          "minY": 4,
+          "maxY": 5.159999847412109,
+          "minZ": -46.619998931884766,
+          "maxZ": -45.18000030517578
+        },
+        "translationGame": {
+          "x": 0,
+          "z": -6.6
+        },
+        "proposedBounds": {
+          "minX": -13.319999694824219,
+          "maxX": -11.880000114440918,
+          "minY": 4,
+          "maxY": 5.159999847412109,
+          "minZ": -53.21999893188477,
+          "maxZ": -51.78000030517578
+        },
+        "nearestRoad": {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": 25.296806,
+          "overlapStripArea": 0,
+          "capsuleIntersects": false,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        },
+        "nearestWater": {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 1.721054,
+          "intersects": false,
+          "clearanceLowerBound": 8.652651
+        },
+        "newRoomOverlap": [],
+        "remainingCurrentColliderOverlap": [],
+        "otherPlannedObjects": [
+          {
+            "id": "clockwork-market-stall",
+            "overlapX": 0,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 16.279819,
+            "clearanceZ": 6.907267,
+            "minimumDistance": 17.684537
+          },
+          {
+            "id": "clockwork-harvest-display",
+            "overlapX": 0,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 1.559,
+            "clearanceZ": 9.659001,
+            "minimumDistance": 9.784007
+          },
+          {
+            "id": "clockwork-vendor-cart",
+            "overlapX": 0.07,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 0,
+            "clearanceZ": 6.430001,
+            "minimumDistance": 6.430001
+          },
+          {
+            "id": "curios-bench",
+            "overlapX": 0,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 23.245,
+            "clearanceZ": 7.680003,
+            "minimumDistance": 24.480859
+          }
+        ]
+      },
+      {
+        "id": "clockwork-market-stall",
+        "owner": "main-street-clockwork",
+        "wholeObjectMustMove": true,
+        "currentColliderIds": [
+          "w1:common:Market carved upright-0:32506",
+          "w1:common:Market carved upright-0:32507",
+          "w1:common:Market carved upright-0:32508",
+          "w1:common:Market carved upright-0:32509",
+          "w1:common:Market real counter:32510"
+        ],
+        "currentBounds": {
+          "minX": -34.30680847167969,
+          "maxX": -29.59981918334961,
+          "minY": 3.924999952316284,
+          "maxY": 7.375,
+          "minZ": -71.75982666015625,
+          "maxZ": -68.12726593017578
+        },
+        "translationGame": {
+          "x": 0,
+          "z": 8
+        },
+        "proposedBounds": {
+          "minX": -34.30680847167969,
+          "maxX": -29.59981918334961,
+          "minY": 3.924999952316284,
+          "maxY": 7.375,
+          "minZ": -63.75982666015625,
+          "maxZ": -60.12726593017578
+        },
+        "nearestRoad": {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": 27.425389,
+          "overlapStripArea": 0,
+          "capsuleIntersects": false,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        },
+        "nearestWater": {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 2.648611,
+          "intersects": false,
+          "clearanceLowerBound": 19.783335
+        },
+        "newRoomOverlap": [],
+        "remainingCurrentColliderOverlap": [],
+        "otherPlannedObjects": [
+          {
+            "id": "apothecary-planter",
+            "overlapX": 0,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 16.279819,
+            "clearanceZ": 6.907267,
+            "minimumDistance": 17.684537
+          },
+          {
+            "id": "clockwork-harvest-display",
+            "overlapX": 0,
+            "overlapZ": 0.880827,
+            "overlapArea": 0,
+            "clearanceX": 12.478819,
+            "clearanceZ": 0,
+            "minimumDistance": 12.478819
+          },
+          {
+            "id": "clockwork-vendor-cart",
+            "overlapX": 0,
+            "overlapZ": 2.222734,
+            "overlapArea": 0,
+            "clearanceX": 13.649819,
+            "clearanceZ": 0,
+            "minimumDistance": 13.649819
+          },
+          {
+            "id": "curios-bench",
+            "overlapX": 0,
+            "overlapZ": 2.199997,
+            "overlapArea": 0,
+            "clearanceX": 40.964819,
+            "clearanceZ": 0,
+            "minimumDistance": 40.964819
+          }
+        ]
+      },
+      {
+        "id": "clockwork-harvest-display",
+        "owner": "main-street-clockwork",
+        "wholeObjectMustMove": true,
+        "currentColliderIds": [
+          "festival:harvest-display:4"
+        ],
+        "currentBounds": {
+          "minX": -11.271,
+          "maxX": -9.029,
+          "minY": 4.06,
+          "maxY": 5.9479999999999995,
+          "minZ": -80.121,
+          "maxZ": -77.879
+        },
+        "translationGame": {
+          "x": -5.85,
+          "z": 15
+        },
+        "proposedBounds": {
+          "minX": -17.121000000000002,
+          "maxX": -14.879,
+          "minY": 4.06,
+          "maxY": 5.9479999999999995,
+          "minZ": -65.121,
+          "maxZ": -62.879000000000005
+        },
+        "nearestRoad": {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": 16.955668,
+          "overlapStripArea": 0,
+          "capsuleIntersects": false,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        },
+        "nearestWater": {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 2.646878,
+          "intersects": false,
+          "clearanceLowerBound": 19.762538
+        },
+        "newRoomOverlap": [],
+        "remainingCurrentColliderOverlap": [],
+        "otherPlannedObjects": [
+          {
+            "id": "apothecary-planter",
+            "overlapX": 0,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 1.559,
+            "clearanceZ": 9.659001,
+            "minimumDistance": 9.784007
+          },
+          {
+            "id": "clockwork-market-stall",
+            "overlapX": 0,
+            "overlapZ": 0.880827,
+            "overlapArea": 0,
+            "clearanceX": 12.478819,
+            "clearanceZ": 0,
+            "minimumDistance": 12.478819
+          },
+          {
+            "id": "clockwork-vendor-cart",
+            "overlapX": 1.071,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 0,
+            "clearanceZ": 0.529,
+            "minimumDistance": 0.529
+          },
+          {
+            "id": "curios-bench",
+            "overlapX": 0,
+            "overlapZ": 0.220998,
+            "overlapArea": 0,
+            "clearanceX": 26.244,
+            "clearanceZ": 0,
+            "minimumDistance": 26.244
+          }
+        ]
+      },
+      {
+        "id": "clockwork-vendor-cart",
+        "owner": "main-street-clockwork",
+        "wholeObjectMustMove": true,
+        "currentColliderIds": [
+          "festival:festival-vendor-cart:20"
+        ],
+        "currentBounds": {
+          "minX": -15.95,
+          "maxX": -13.25,
+          "minY": 4.06,
+          "maxY": 7.31,
+          "minZ": -77.35,
+          "maxZ": -74.65
+        },
+        "translationGame": {
+          "x": 0,
+          "z": 15
+        },
+        "proposedBounds": {
+          "minX": -15.95,
+          "maxX": -13.25,
+          "minY": 4.06,
+          "maxY": 7.31,
+          "minZ": -62.349999999999994,
+          "maxZ": -59.650000000000006
+        },
+        "nearestRoad": {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": 18.070002,
+          "overlapStripArea": 0,
+          "capsuleIntersects": false,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        },
+        "nearestWater": {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 2.369384,
+          "intersects": false,
+          "clearanceLowerBound": 16.432607
+        },
+        "newRoomOverlap": [],
+        "remainingCurrentColliderOverlap": [],
+        "otherPlannedObjects": [
+          {
+            "id": "apothecary-planter",
+            "overlapX": 0.07,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 0,
+            "clearanceZ": 6.430001,
+            "minimumDistance": 6.430001
+          },
+          {
+            "id": "clockwork-market-stall",
+            "overlapX": 0,
+            "overlapZ": 2.222734,
+            "overlapArea": 0,
+            "clearanceX": 13.649819,
+            "clearanceZ": 0,
+            "minimumDistance": 13.649819
+          },
+          {
+            "id": "clockwork-harvest-display",
+            "overlapX": 1.071,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 0,
+            "clearanceZ": 0.529,
+            "minimumDistance": 0.529
+          },
+          {
+            "id": "curios-bench",
+            "overlapX": 0,
+            "overlapZ": 1.449998,
+            "overlapArea": 0,
+            "clearanceX": 24.615,
+            "clearanceZ": 0,
+            "minimumDistance": 24.615
+          }
+        ]
+      },
+      {
+        "id": "curios-bench",
+        "owner": "main-street-curios",
+        "wholeObjectMustMove": true,
+        "currentColliderIds": [
+          "w1:common:Promenade bench iron leg:32464",
+          "w1:common:Promenade bench iron leg:32465",
+          "w1:common:Promenade bench iron leg:32466",
+          "w1:common:Promenade bench iron leg:32467",
+          "w1:common:Promenade bench real walnut seat slat:32468",
+          "w1:common:Promenade bench real walnut seat slat:32469",
+          "w1:common:Promenade bench real walnut seat slat:32470",
+          "w1:common:Promenade bench real walnut seat slat:32471",
+          "w1:common:Promenade bench real walnut seat slat:32472",
+          "w1:common:Promenade bench returned back slat:32473",
+          "w1:common:Promenade bench returned back slat:32474",
+          "w1:common:Promenade bench returned back slat:32475"
+        ],
+        "currentBounds": {
+          "minX": 11.364999771118164,
+          "maxX": 12.085000038146973,
+          "minY": 4.059999942779541,
+          "maxY": 5.215000152587891,
+          "minZ": -56.099998474121094,
+          "maxZ": -53.900001525878906
+        },
+        "translationGame": {
+          "x": 0,
+          "z": -7
+        },
+        "proposedBounds": {
+          "minX": 11.364999771118164,
+          "maxX": 12.085000038146973,
+          "minY": 4.059999942779541,
+          "maxY": 5.215000152587891,
+          "minZ": -63.099998474121094,
+          "maxZ": -60.900001525878906
+        },
+        "nearestRoad": {
+          "roadId": "road:entry:west-gate",
+          "width": 8,
+          "edgeClearance": 16.365983,
+          "overlapStripArea": 0,
+          "capsuleIntersects": false,
+          "nearestSegment": {
+            "index": 0,
+            "a": {
+              "x": 0,
+              "y": 4,
+              "z": -80
+            },
+            "b": {
+              "x": -60,
+              "y": 4,
+              "z": -130
+            }
+          }
+        },
+        "nearestWater": {
+          "waterId": "entry-court",
+          "minimumNormalizedEllipseRadius": 2.454447,
+          "intersects": false,
+          "clearanceLowerBound": 17.453368
+        },
+        "newRoomOverlap": [],
+        "remainingCurrentColliderOverlap": [],
+        "otherPlannedObjects": [
+          {
+            "id": "apothecary-planter",
+            "overlapX": 0,
+            "overlapZ": 0,
+            "overlapArea": 0,
+            "clearanceX": 23.245,
+            "clearanceZ": 7.680003,
+            "minimumDistance": 24.480859
+          },
+          {
+            "id": "clockwork-market-stall",
+            "overlapX": 0,
+            "overlapZ": 2.199997,
+            "overlapArea": 0,
+            "clearanceX": 40.964819,
+            "clearanceZ": 0,
+            "minimumDistance": 40.964819
+          },
+          {
+            "id": "clockwork-harvest-display",
+            "overlapX": 0,
+            "overlapZ": 0.220998,
+            "overlapArea": 0,
+            "clearanceX": 26.244,
+            "clearanceZ": 0,
+            "minimumDistance": 26.244
+          },
+          {
+            "id": "clockwork-vendor-cart",
+            "overlapX": 0,
+            "overlapZ": 1.449998,
+            "overlapArea": 0,
+            "clearanceX": 24.615,
+            "clearanceZ": 0,
+            "minimumDistance": 24.615
+          }
+        ]
+      }
+    ]
+  },
+  "localRoomAxes": {
+    "u": "game Z减该店centerZ，范围[-7,7]；不是旧indoorGPoint的local X。",
+    "v": "abs(game X)-18.3，0为临街内墙、12为后内墙。",
+    "toGame": "gameX=side*(18.3+v), gameZ=centerZ+u；西侧side=-1，东侧side=+1。",
+    "toNativeLocal": "西侧yaw=+pi/2: localX=-u；东侧yaw=-pi/2: localX=u；两侧localN=v-6。",
+    "buildingAnchorHeight": 4.16,
+    "roomFloorHeight": 4.24
+  }
+}

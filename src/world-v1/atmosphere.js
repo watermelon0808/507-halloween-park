@@ -14,9 +14,12 @@ export function createAuthoredAtmosphere(root,layout,{reducedMotion=false,hidden
  };
  const entries=(layout.animations||[]).map(def=>{
   const target=node(def.node);
+  // Node-only records register controller-owned pivots and protect batching.
+  // Validate their names, but leave their pose to the gameplay controller.
+  if(def.type===undefined)return null;
   return {def,target,position:target.position.clone(),quaternion:target.quaternion.clone(),
    wings:(def.wingNodes||[]).map(wing=>{const target=node(wing.node);return {def:wing,target,quaternion:target.quaternion.clone()};})};
- });
+ }).filter(Boolean);
  const inside=(target,ancestor)=>{for(let n=target;n;n=n.parent)if(n===ancestor)return true;return false;};
  const rootsFor=(names,extra)=>{
   const roots=[...new Set([...names,...extra])].map(node);

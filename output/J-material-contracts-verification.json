@@ -1,0 +1,88 @@
+{
+  "checkedAt": "2026-11-14T18:13:51.534Z",
+  "scope": "CPU-only actual selected GLBs, actual material cache/calibration/night-update functions and actual indoor controller. Image decoding is stubbed; the H2 paper and legacy tea glow materials under test have no texture channels, so texture UUID stubs do not affect their actual cache keys. No renderer, browser, service, world or authored asset modification.",
+  "changedFiles": [
+    "src/world-v1/scene.js",
+    "src/world-v1/material-cache.js",
+    "src/world-v1/indoor-games-g-view.js",
+    "tools/audit-world-v1-material-contracts-j.mjs",
+    "tests/world-v1-material-contracts-j.test.mjs"
+  ],
+  "sourceSha256": {
+    "src/world-v1/scene.js": "1371eb9261583124a53907f0fbec29aa655e2b14cfca31198e5bf901aef438d4",
+    "src/world-v1/material-cache.js": "7416b41949a0b4c51f25be94bf0a02017cb57ba4c5af84eaf5917902a96d445e",
+    "src/world-v1/indoor-games-g-view.js": "600c70dace10de4892465fac542734df639dd99db5db7f71291428bb25697a8e",
+    "tools/audit-world-v1-material-contracts-j.mjs": "29e56fdd84a0d94846e37ded5d44f1eeab20a45cf2864d7df704934759b84390",
+    "tests/world-v1-material-contracts-j.test.mjs": "7243762d6df4cbc0b0920c88cf99ac7376083cab38b0ef954780af115cd621c2"
+  },
+  "before": {
+    "evidence": "output/J-material-contracts-before-02.json",
+    "testLog": "output/J-material-contracts-before-02.tap",
+    "passed": 1,
+    "failed": 2,
+    "bookLastPaperIntensity": 1.3650000000000002,
+    "newShopLastBookIntensity": 0.462,
+    "carryPulseValues": [
+      1.3791000067617227,
+      1.5415318960646769,
+      1.2651641985326005
+    ]
+  },
+  "after": {
+    "evidence": "output/J-material-contracts-after-final.json",
+    "testLog": "output/J-material-contracts-related-final.tap",
+    "passed": 18,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 4326.1613,
+    "bookPaperIntensity": 1.3650000000000002,
+    "newShopPaperIntensity": 0.462,
+    "allFourDiffuserContractsPerOrder": [
+      24,
+      24
+    ],
+    "sameProfileSharingRetained": true,
+    "differentProfileMaterialsSeparated": true,
+    "carryPulseValues": [
+      1,
+      1,
+      1
+    ],
+    "memory": {
+      "roomId": "ocean-crown-hall",
+      "assetId": "interiors-g-ocean",
+      "independentItemMaterials": true,
+      "samples": [
+        {
+          "time": 1,
+          "selected": 0,
+          "intensities": [
+            1.75,
+            0.55,
+            0.55
+          ]
+        },
+        {
+          "time": 2,
+          "selected": 2,
+          "intensities": [
+            0.55,
+            0.55,
+            1.75
+          ]
+        }
+      ]
+    },
+    "slotCloneDisposal": true,
+    "authoredMaterialNotDisposed": true
+  },
+  "notes": [
+    "The material key retains all original fields and photo/glass namespaces. Only a finite nonnegative explicitly named diffuser contract appends a distinct key suffix; absent or invalid calibration retains the old key.",
+    "Each actual controller slot root owns one clone map keyed by its original material. Materials remain shared inside that subtree, while different slots and different rooms have independent pulse intensity.",
+    "The verified pulse bug is in legacy tea/glow and memory-shell slots. The current H2 paper lantern has no guidance/core/result emissive slot; its observed native 1.265 intensity is not assigned to a guidance cause without evidence.",
+    "A dynamic clone captures its source intensity at registration. This patch does not add ongoing day/night updates to clones or change pulse amplitudes; the main agent owns the native reload and close-up acceptance."
+  ],
+  "worldOrSourceAssetsChanged": false,
+  "browserOrGpuUsed": false
+}

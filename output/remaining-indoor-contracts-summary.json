@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "worldBuild": "20261114I",
+  "worldSha256": "42524cc7aaf201547bd92b9412a386fe9fd65a6e4c82d2106f048c7790e9ae49",
+  "excludedRooms": [
+    "main-street-books",
+    "main-street-apothecary",
+    "main-street-clockwork",
+    "main-street-lanterns",
+    "main-street-curios",
+    "main-street-tailor"
+  ],
+  "auditedRooms": 48,
+  "findings": [
+    {
+      "id": "anime-paper-launch-intersects-upper-floor",
+      "severity": "visible-game-result",
+      "rooms": [
+        "anime-street-house-3"
+      ],
+      "proof": "output/remaining-indoor-contracts-fixture-geometry.json",
+      "predictedContactAgeSeconds": 2.5812536239624024,
+      "penetrationBeforeDespawnMetres": 0.2931224632263181,
+      "recommendation": "Create a real guarded opening over the output and synchronize the source floor/mesh/collision/walkSurface, or relocate the full-size output into adequate clear height. Do not shrink the paper prop."
+    }
+  ],
+  "notProvenDefects": {
+    "shrunkPropsOutsideSixRebuiltShops": false,
+    "emptyGRoomWithoutResultOrRequiredNodes": false,
+    "smallFurnitureScaleFlagCausesActualShrinking": false,
+    "upperViewingFloorsMustContainIndependentGames": false
+  },
+  "evidenceFiles": [
+    "output/remaining-indoor-contracts-models.json",
+    "output/remaining-indoor-contracts-fixture-geometry.json",
+    "output/remaining-indoor-contracts-academy-floors.json",
+    "output/remaining-indoor-contracts-npc-sockets.json",
+    "output/remaining-indoor-contracts-academy-entrances.json"
+  ],
+  "optionalSelectionReadability": [
+    {
+      "roomId": "entrance-ticket-west",
+      "actualItemRootSize": [
+        0.684722900390625,
+        0.8743734359741211,
+        0.6800000667572021
+      ],
+      "materials": [
+        "E2_bronze",
+        "E2_wood",
+        "E2_wood_dark"
+      ],
+      "source": "tools/world-v1-build-interiors-g.py:114 and Kit.satchel()",
+      "limitation": "No native visual claim. All three source models have the same shape and material semantics; interaction text still gives the three names, so this is not a proven completion failure."
+    },
+    {
+      "roomId": "entrance-ticket-east",
+      "actualItemRootSize": [
+        0.684722900390625,
+        0.8743734359741211,
+        0.6800000667572021
+      ],
+      "materials": [
+        "E2_bronze",
+        "E2_wood",
+        "E2_wood_dark"
+      ],
+      "source": "tools/world-v1-build-interiors-g.py:114 and Kit.satchel()",
+      "limitation": "No native visual claim. All three source models have the same shape and material semantics; interaction text still gives the three names, so this is not a proven completion failure."
+    },
+    {
+      "roomId": "sky-west-boarding",
+      "actualItemRootSize": [
+        0.6800003051757812,
+        0.8743743896484375,
+        0.68475341796875
+      ],
+      "materials": [
+        "E2_bronze",
+        "E2_wood",
+        "E2_wood_dark"
+      ],
+      "source": "tools/world-v1-build-interiors-g.py:114 and Kit.satchel()",
+      "limitation": "No native visual claim. All three source models have the same shape and material semantics; interaction text still gives the three names, so this is not a proven completion failure."
+    },
+    {
+      "roomId": "academy-station-hall",
+      "actualItemRootSize": [
+        0.67999267578125,
+        0.8743734359741211,
+        0.68475341796875
+      ],
+      "materials": [
+        "E2_bronze",
+        "E2_wood",
+        "E2_wood_dark"
+      ],
+      "source": "tools/world-v1-build-interiors-g.py:114 and Kit.satchel()",
+      "limitation": "No native visual claim. All three source models have the same shape and material semantics; interaction text still gives the three names, so this is not a proven completion failure."
+    }
+  ],
+  "optionalSelectionReadabilityRecommendation": "Add actual Blender labels or colored seals matching the three named postal bags, without changing booth size or gameplay coordinates. This is not a spatial failure.",
+  "readOnly": true,
+  "worldWritten": false,
+  "assetsWritten": false,
+  "blenderOpened": false,
+  "gpuUsed": false,
+  "withdrawnInference": {
+    "id": "academy-three-visible-floors-missing-runtime-surface",
+    "reason": "world-v1-server.mjs:78-80 loads the complete saved region layout when the inline region has no colliders field; the read-only manifest helper omitted that fallback. Visible/source floors and actual runtime registration agree.",
+    "runtimeDefect": false
+  },
+  "geometryObservationPendingRouteCheck": {
+    "id": "academy-conservatory-buried-stair",
+    "roomId": "academy-old-greenhouse",
+    "actualGlbCoveredTreads": 19,
+    "sourceTreads": 20,
+    "proof": "output/remaining-indoor-contracts-academy-entrances.json",
+    "limitation": "Not yet a proved inaccessible greenhouse: the top courtyard approaches may provide a valid alternate route. Parent is rechecking the real server environment."
+  }
+}

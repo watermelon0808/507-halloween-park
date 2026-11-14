@@ -1,0 +1,96 @@
+✖ actual current combined night environment leaves all parade lane samples clear of solid architecture (824.7617ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1093.9758
+
+✖ failing tests:
+
+test at tests\world-v1-parade-rules.test.mjs:39:1
+✖ actual current combined night environment leaves all parade lane samples clear of solid architecture (824.7617ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+  + [
+  +   {
+  +     index: 0,
+  +     position: {
+  +       x: 1.9648991788750299,
+  +       y: 5.859999942779541,
+  +       z: 6.441333667597064
+  +     },
+  +     reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423'
+  +   },
+  +   {
+  +     index: 1,
+  +     position: {
+  +       x: 1.9739141479311535,
+  +       y: 6.082892036233098,
+  +       z: 6.441333667597064
+  +     },
+  +     reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423'
+  +   },
+  +   {
+  +     index: 9,
+  +     position: {
+  +       x: 1.9876542586389192,
+  +       y: 6.128534020278603,
+  +       z: 6.441333667597064
+  +     },
+  +     reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423'
+  +   },
+  +   {
+  +     index: 16,
+  +     position: {
+  +       x: 1.5511413991291783,
+  +       y: 5.859999942779541,
+  +       z: 6.441333667597064
+  +     },
+  +     reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423'
+  +   },
+  +   {
+  +     index: 24,
+  +     position: {
+  +       x: 1.6183456696452037,
+  +       y: 5.859999942779541,
+  +       z: 6.441333667597064
+  +     },
+  +     reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423'
+  +   },
+  +   {
+  +     index: 40,
+  +     position: {
+  +       x: 1.7072863563406804,
+  +       y: 5.859999942779541,
+  +       z: 6.441333667597064
+  +     },
+  +     reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423'
+  +   },
+  +   {
+  +     index: 41,
+  +     position: {
+  +       x: 1.5414157249533234,
+  +       y: 6.055897503513843,
+  +       z: 6.441333667597064
+  +     },
+  +     reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423'
+  +   }
+  + ]
+  - []
+  
+      at TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-parade-rules.test.mjs:47:9)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ { index: 0, position: [Object], reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423' }, { index: 1, position: [Object], reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423' }, { index: 9, position: [Object], reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423' }, { index: 16, position: [Object], reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423' }, { index: 24, position: [Object], reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423' }, { index: 40, position: [Object], reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423' }, { index: 41, position: [Object], reason: 'w1:five-shops-h2:lanterns front returned window wall actual glass collision:423' } ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

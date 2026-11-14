@@ -1,0 +1,6 @@
+### Result
+{"ready":true,"playing":true,"body":{"x":0,"y":4.014999866485596,"z":68},"errors":[]}
+### Ran Playwright code
+```js
+await (async page=>{const errors=[];page.on("pageerror",e=>errors.push(e.message));await page.locator("#enter").waitFor({state:"visible",timeout:60000});await page.waitForFunction(()=>!document.querySelector("#enter").disabled,null,{timeout:120000});await page.locator("#enter").click();await page.locator("#settings-button").click();await page.locator("#host-controls button[data-host=night]").click();await page.locator("#settings .close").click();return await page.evaluate(errors=>({ready:worldV1Review.stats().ready,playing:worldV1Review.stats().playing,body:worldV1Review.stats().self.position,errors}),errors);})(page);
+```

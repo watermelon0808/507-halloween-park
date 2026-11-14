@@ -1,0 +1,18 @@
+### Result
+{"url":"http://127.0.0.1:8798/public/world-v1.html?room=LOCAL_J_SHOPS&review=1","stats":{"playing":true,"ready":true,"p":{"x":0,"y":4.014999866485596,"z":68},"choice":"avatar"},"errors":[]}
+### Ran Playwright code
+```js
+await (async page=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.bringToFront();await page.setViewportSize({width:1280,height:720});
+ await page.waitForFunction(()=>window.worldV1Review?.stats().ready,null,{timeout:60000,polling:100});
+ await page.locator('#enter').click();
+ await page.waitForFunction(()=>worldV1Review.stats().playing,null,{timeout:10000,polling:100});
+ await page.locator('#settings-button').click();
+ await page.locator('#settings [data-host="night"]').click();
+ await page.locator('#settings .close').click();
+ await page.locator('#game').focus();await page.waitForTimeout(600);
+ return {url:page.url(),stats:await page.evaluate(()=>{const s=worldV1Review.stats();return {playing:s.playing,ready:s.ready,p:s.self.position,choice:document.querySelector('#aim-mode').value};}),errors};
+}
+)(page);
+```

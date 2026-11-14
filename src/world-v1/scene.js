@@ -25,6 +25,7 @@ import {createSpiritSystem} from './spirit-system.js';
 import {createTemplateTextureCache} from './template-textures-g1.js';
 import {calibratedAuthoredMarker,calibrateAuthoredDiffuser} from './authored-lighting.js';
 import {removeLegacySkyVisualsH,updateSkyVisibilityH} from './sky-world-view-h.js';
+import {shareWorldMaterial} from './material-cache.js';
 
 const lerp=THREE.MathUtils.lerp;
 const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
@@ -83,17 +84,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   }
  }
  function shareMaterial(m,assetId){
-  const namespace=PHOTO_PROP_IDS.has(assetId)||m.name==='E2_glass'?assetId:'';
-  // Authored image names identify source maps; include sampler and dimensions.
-  // Different zone tints remain different materials even when maps are shared.
-  for(const channel of ['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap']){
-   const t=m[channel];if(!t?.image)continue;
-   const im=t.image,w=im.width||im.naturalWidth,h=im.height||im.naturalHeight;
-   if(!(w>0&&h>0))throw new Error('材质贴图未解码：'+m.name);
-   m[channel].anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);
-  }
-  const key=[namespace,m.name,m.type,m.color?.getHex(),m.emissive?.getHex(),m.roughness,m.metalness,m.opacity,m.transparent,m.depthWrite,m.transmission,m.thickness,m.ior,m.clearcoat,m.clearcoatRoughness,m.normalMapType,m.normalScale?.x,m.normalScale?.y,m.aoMapIntensity,m.emissiveIntensity,m.side,m.vertexColors,m.alphaTest,...['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'].map(c=>m[c]?.uuid||'')].join('|');
-  if(cache.has(key)){const shared=cache.get(key);if(m!==shared)m.dispose();return shared;}cache.set(key,m);return m;
+  return shareWorldMaterial(cache,m,assetId,{maxAnisotropy:renderer.capabilities.getMaxAnisotropy(),lightingCalibration:world?.[assetId]?.lightingCalibration});
  }
  async function prewarmTextures(root){let start=performance.now();const textures=new Set();root.traverse(n=>{if(!n.isMesh)return;for(const m of[n.material].flat())for(const value of Object.values(m))if(value?.isTexture)textures.add(value);});for(const t of textures){if(warmedTextures.has(t))continue;renderer.initTexture(t);warmedTextures.add(t);if(performance.now()-start>4){await new Promise(resolve=>setTimeout(resolve,0));start=performance.now();}}}
  async function prepare(gltf,id){

@@ -1,0 +1,4582 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-14T19:03:20.566161+00:00",
+  "workspace": "C:\\Users\\ROG\\Desktop\\507\\halloween-park",
+  "objective": "Reviewable source-backup dependency inventory for the integrated J/J06 chain; no stage/commit or product/asset mutation.",
+  "world": {
+    "path": "assets/world-v1/world.json",
+    "build": "20261115J",
+    "sha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5",
+    "collisionPatch": {
+      "patch": "assets/production/world-v1/shops-h2/collision-06/migration-patch.json",
+      "patchSha256": "85bf71ff8502d37bcef87d0ef5b37fac6a55f2fa44ea3158e2611be3c91e5870",
+      "verification": "assets/production/world-v1/shops-h2/collision-06/verification-report-walk-body-v2.json",
+      "verificationSha256": "5e59fe804d65c05f07f562df8ea4c2f5e046f2d239bc951c949f90a0183c8e39",
+      "sourceModelsUnchanged": true
+    }
+  },
+  "stages": [
+    {
+      "id": "legacy03",
+      "inputs": [
+        "output/world-v1-five-shop-migration-selectors.json",
+        "assets/production/world-v1/shops-h2/books-02/legacy-shell",
+        "assets/production/world-v1/shops-h2/books-02/legacy-furnishings",
+        "assets/production/world-v1/seasonal"
+      ],
+      "outputs": [
+        "assets/production/world-v1/shops-h2/five-03/legacy-common",
+        "assets/production/world-v1/shops-h2/five-03/legacy-furnishings",
+        "assets/production/world-v1/shops-h2/five-03/legacy-seasonal"
+      ]
+    },
+    {
+      "id": "author04to05",
+      "inputs": [
+        "assets/production/world-v1/shops-h2/five-04",
+        "output/world-v1-main-street-five-shop-footprints.json"
+      ],
+      "outputs": [
+        "assets/production/world-v1/shops-h2/five-05"
+      ],
+      "note": "The final source restores the unchanged curios UVs from04; keep both first05 and uv-conserved05. The live authoring exporter now contains the J06 actual-pane fix; collision-06 contains its frozen snapshot."
+    },
+    {
+      "id": "collision06",
+      "inputs": [
+        "assets/production/world-v1/shops-h2/five-05",
+        "assets/production/world-v1/shops-h2/books-06"
+      ],
+      "outputs": [
+        "assets/production/world-v1/shops-h2/collision-06"
+      ],
+      "patchSha256": "85bf71ff8502d37bcef87d0ef5b37fac6a55f2fa44ea3158e2611be3c91e5870",
+      "note": "Only8 complete window collider records become12 actual panes in4 collider arrays; visible sources/raw GLBs remain unchanged. Use walk-body-v2; retain the withdrawn fly/GROUND report as evidence."
+    },
+    {
+      "id": "losslessDeliveryJ",
+      "inputs": [
+        "output/world-v1-shops-j-01-compression.json",
+        "output/J-five-shop-lossless-strict-verification.json"
+      ],
+      "outputs": [
+        "assets/world-v1/shops-j-01",
+        "assets/world-v1/shared-h-01"
+      ],
+      "note": "64 exact original encoded image files are referenced; NONE filters, no image resampling/vertex quantization. Preserve gzip bodies and source-byte hashes."
+    }
+  ],
+  "requiredTools": [
+    {
+      "path": "tools/world-v1-build-five-spacious-shops-h2.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 45123,
+      "sha256": "c7f612ff92d652f340402c7424b13ce0e19fe7783e45bf4a6ef75c9d258f10e8"
+    },
+    {
+      "path": "tools/world-v1-build-spacious-bookshop-h2.py",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 37510,
+      "sha256": "8f101c807d385b20551bcaff1584c7b14b7ed783240d230b6a4314f440a3867e"
+    },
+    {
+      "path": "tools/derive-world-v1-five-shop-legacy-h2.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 11759,
+      "sha256": "b9d84c9d75e6a21e086ebe8f56c37461227dcf4b17c869f2a9d5dd43d31f9780"
+    },
+    {
+      "path": "tools/preserve-world-v1-five-shop-runtime-h2.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 14061,
+      "sha256": "c7ee268e4258b30de95c66a6831ee8c8352cffe98ead255b9a629f87a58a1b66"
+    },
+    {
+      "path": "tools/preserve-world-v1-h2-legacy-glb.py",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 10814,
+      "sha256": "e4991d7382259f1bec24bf9630c556aae6e671d4a02a58663b8f3edb8711d0d9"
+    },
+    {
+      "path": "tools/conserve-world-v1-five-shop-curios-uv-h2.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3779,
+      "sha256": "b1c9f0ebf914d4332485624521c64381b69a4a293e8d19c3391352252857577d"
+    },
+    {
+      "path": "tools/prepare-world-v1-five-shop-migration-h2.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 11154,
+      "sha256": "90a25f5a9fa6368c021d551b530c3a720fe1a6718215955e231cde2e8b987832"
+    },
+    {
+      "path": "tools/integrate-world-v1-five-shops-j.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 21713,
+      "sha256": "099b55ce2a9e3b6db34d4a979e53e2083d7aa84886362b546e04bf1ec1c1f397"
+    },
+    {
+      "path": "tools/verify-world-v1-five-shop-routes-h2.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 7376,
+      "sha256": "3b2a41c893cf9bf7f9bd4afd0ea73fb66e0b341d5e4892ae41c523fe028c2e00"
+    },
+    {
+      "path": "tools/audit-world-v1-five-shop-extents.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 13403,
+      "sha256": "67dee37596b8cb451871a0201be0e314f5778bdcc7043f8d4141ba2dce598b54"
+    },
+    {
+      "path": "tools/compare-world-v1-glb-storage.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 4421,
+      "sha256": "ca55bd9da04ce243935a1355bb1cacaef5806ea19bfed6fdc625d5e1661eca09"
+    },
+    {
+      "path": "tools/compress-world-v1-h-glb.py",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 7533,
+      "sha256": "44b9baa6f9889342c3838a237d8bb7976217d0f3b1e21c0993829a8e0b93f9a7"
+    },
+    {
+      "path": "tools/verify-world-v1-lossless-derivative.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 8023,
+      "sha256": "e15df27f16db8bb4d7f5948fd44ae556ac97a084d1b85adc260a2e961c5f43b6"
+    },
+    {
+      "path": "tools/verify-world-v1-h-lossless.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2581,
+      "sha256": "2ffb780b35e3cad0a5dad5675d1bf7b913eaea786c8f82725565e8c770e1525f"
+    },
+    {
+      "path": "tools/apply-world-v1-shops-j-delivery.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5644,
+      "sha256": "9b8f20f4d7b2e126fb105aef3abff21a43337e66b6deb9c089b4c063de4862e8"
+    },
+    {
+      "path": "tools/calibrate-world-v1-five-shop-lighting-j.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1691,
+      "sha256": "e57cfc37d9423cd656ee5a23e4f28c780208f8bbe966fbae695365cb160087e6"
+    },
+    {
+      "path": "tools/apply-world-v1-glass-correction-j06.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3702,
+      "sha256": "332c0e61487dd419766befdf4e78469c22191c9d4b33584a70854a8f9fc3f4d7"
+    },
+    {
+      "path": "tools/verify-world-v1-park-architecture.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 101030,
+      "sha256": "5f84303120ade01a95fc1cd7f6cd2c144cb4215577304107e1b3ae8ec954a5d7"
+    },
+    {
+      "path": "tools/audit-world-v1-indoor-dynamic-ownership-j.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 13191,
+      "sha256": "a1dac91b61ed297214c0185ba34c3e08c9365e2c487794cfb359984e26edcde3"
+    },
+    {
+      "path": "tools/audit-world-v1-five-shop-metadata-h2.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3068,
+      "sha256": "4624890c5a56a5975604ff1e673538f9ca42ae5a6bd83d9657257efa96942b8c"
+    },
+    {
+      "path": "tools/world_v1_common_support.py",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 14521,
+      "sha256": "07bdef1978185042b95045c44f4709269161aa6ad8e8d085c04197d9ced79b10"
+    },
+    {
+      "path": "tools/world_v1_region_kit.py",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 28648,
+      "sha256": "9e49d0d7bffdafa0b6753c4fa7c27648c2b6086c41028759e84fca8e0e7f1c06"
+    },
+    {
+      "path": "tools/entrance_v2_common.py",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 8413,
+      "sha256": "4aa13d884000d729f49c6c9f985452408ff07f88c4e04bb84442d020d84dd33d"
+    },
+    {
+      "path": "tools/world-v1-build-interiors-g.py",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 31864,
+      "sha256": "1de973cf30dd5cb922e926343855c13e5c311c4d0b3a0f293e07dcff4706133a"
+    },
+    {
+      "path": "tools/audit-world-v1-material-contracts-j.mjs",
+      "exists": true,
+      "bytes": 9520,
+      "sha256": "29e56fdd84a0d94846e37ded5d44f1eeab20a45cf2864d7df704934759b84390",
+      "gitTracked": false,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup.",
+      "discoveredByDependencyClosure": true,
+      "requiredForIntegratedJRuntimeOrContracts": true
+    }
+  ],
+  "libHelpers": [
+    {
+      "path": "tools/lib/world-v1-manifest-environment.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2260,
+      "sha256": "c6a1084384cf5514f4241ff0e19b2a89a340f9a97f6da2ba52c4ada3a4edf6e5"
+    }
+  ],
+  "j06ReplayProbes": [
+    {
+      "path": "dev/audit-j06-five-shop-blend-proxies.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5634,
+      "sha256": "122cb31b080e01e3d609d7ea96f352e2efb5b69a8914d18ae974195096b8acaf"
+    },
+    {
+      "path": "dev/probe-j06-parade-glass-correction.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 13158,
+      "sha256": "71dbc3fe136e419917b0ed999abcc4bdf18f0b7d1aa98dda6a3610a13bc8ae8c"
+    },
+    {
+      "path": "dev/probe-j06-negative-collision-controls.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2705,
+      "sha256": "cc5b878046c363cde04ad23b05a78025255236e4de8e1bd1afdb756b5f99069b"
+    },
+    {
+      "path": "dev/verify-j06-future-exporter.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3762,
+      "sha256": "aa9e29de406b765255cf28b1e217020a7cf78639f107621c4a93794559182be6"
+    },
+    {
+      "path": "dev/audit-j06-remaining-indoor-space.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 8758,
+      "sha256": "3b23323da5ca4965622ac51abe6624d9ce54103d9b4cd9f1abd0d9ea0890b21f"
+    },
+    {
+      "path": "dev/finalize-j06-collision-verification.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5527,
+      "sha256": "6b950a03c4f4417bb91636fb3da9df44973478b94a0569a1f158a8cadb9b445c"
+    }
+  ],
+  "readonly48AndKNamedHelpers": [
+    {
+      "path": "tools/audit-world-v1-remaining-indoor-space.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 8745,
+      "sha256": "f7ff9ac60729f254dfc59030f10c04ef5b48753cd72865e92747f02ab4783066",
+      "scope": "Read-only audit helper; no K model/source integration",
+      "requiredForJ06StrictReplay": true
+    },
+    {
+      "path": "tools/audit-world-v1-remaining-indoor-arrivals.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 7819,
+      "sha256": "bac1227e50ee7f1aaf652bdd6f77d07aae5369889cef2d27c5941fa3f796e067",
+      "scope": "Read-only audit helper; no K model/source integration",
+      "requiredForJ06StrictReplay": false
+    },
+    {
+      "path": "tools/audit-world-v1-remaining-indoor-sightlines.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 6246,
+      "sha256": "87ccd95f1ee9c0b84ea04cb08803ad38c19c1e4e23044d5a966d4cbb083f710b",
+      "scope": "Read-only audit helper; no K model/source integration",
+      "requiredForJ06StrictReplay": false
+    },
+    {
+      "path": "tools/audit-world-v1-indoor-residents-g.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3685,
+      "sha256": "98c9940b709de8ae18ac1f855db7006fd874d9ac785c531d266d14cff8f4a3ea",
+      "scope": "Read-only audit helper; no K model/source integration",
+      "requiredForJ06StrictReplay": false
+    },
+    {
+      "path": "tools/audit-world-v1-interior-fixes-k-metadata.py",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 4346,
+      "sha256": "3fe932017de27c9e1193f58e22b564cdb85d33f1b244226c1318884d29c10b90",
+      "scope": "J screenshot audit requires --screenshots-only; default K model scan is NOT a J dependency",
+      "requiredForJ06StrictReplay": false
+    }
+  ],
+  "integratedProductEntryAndRuntimeFiles": [
+    {
+      "path": "assets/world-v1/world.json",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 40273986,
+      "sha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5"
+    },
+    {
+      "path": "src/world-v1/scene.js",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 30377,
+      "sha256": "1371eb9261583124a53907f0fbec29aa655e2b14cfca31198e5bf901aef438d4"
+    },
+    {
+      "path": "src/world-v1/scene.js.br",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 9957,
+      "sha256": "adbd2ffc381714d8eb086a7e89969e66b441fb99982ad78b82d58b3d9c49b8e3"
+    },
+    {
+      "path": "src/world-v1/scene.js.gz",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 10355,
+      "sha256": "f9ff87bc0ac7daf49a8eec7bab3afc07dc2f08d7437a63e942231fa05440fac9"
+    },
+    {
+      "path": "src/world-v1/atmosphere.js",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5456,
+      "sha256": "c887260042af417d78a67bcb47d97481ea3ed5278b176f22bcbfd66e32398456"
+    },
+    {
+      "path": "src/world-v1/indoor-games-g-view.js",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 15666,
+      "sha256": "600c70dace10de4892465fac542734df639dd99db5db7f71291428bb25697a8e"
+    },
+    {
+      "path": "src/world-v1/indoor-games-g-view.js.br",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5668,
+      "sha256": "3a49b29bab0424eaab67fe3c4c88b9b18cf4c772f0fcc65314e75f10d1102364"
+    },
+    {
+      "path": "src/world-v1/indoor-games-g-view.js.gz",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5886,
+      "sha256": "de86b00455806c4bcc0ac2c1ca03af9797d3ce3af619836118adc5e3abf6060e"
+    },
+    {
+      "path": "src/world-v1/authored-lighting.js",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1028,
+      "sha256": "f1dc681330b2b11f419c914110885af96d823e72db32c07b0ade0d7cc3121bfd"
+    },
+    {
+      "path": "src/world-v1/render-stability.js",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 4869,
+      "sha256": "c3182ec2553698bcab7469617d9c0a77f32db4c828d42f74cb6f416f4d37ab2f"
+    },
+    {
+      "path": "src/world-v1/static-batches.js",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 4281,
+      "sha256": "59abc544ac23dcd650fb991cee3611e778f7c7c3cc9e2f3ca4a7c398dc00f620"
+    },
+    {
+      "path": "src/world-v1/spatial-instances.js",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 11631,
+      "sha256": "dda309f48634c86f14157d7a1e21964fc8d1181f108249f648c5cce4b3960efa"
+    },
+    {
+      "path": "world-v1-server.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 63542,
+      "sha256": "421efa4001d8806face05ff698c8a110a7a5e0a0520c1cc0705b4c0c04fa82c3"
+    },
+    {
+      "path": "package.json",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 289,
+      "sha256": "bb4597a64e728b4980dcccb52e69a55ea9f2b1dce0012f79db6cca9f29515ee5"
+    },
+    {
+      "path": "package-lock.json",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 12435,
+      "sha256": "c23b9e7c59712f263657c4ba706f38f182f01c2e4471958199937a6e85c1dded"
+    },
+    {
+      "path": "src/world-v1/material-cache.js",
+      "exists": true,
+      "bytes": 1385,
+      "sha256": "7416b41949a0b4c51f25be94bf0a02017cb57ba4c5af84eaf5917902a96d445e",
+      "gitTracked": false,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup.",
+      "discoveredByDependencyClosure": true,
+      "requiredForIntegratedJRuntimeOrContracts": true
+    }
+  ],
+  "verificationTests": [
+    {
+      "path": "tests/world-v1-park-architecture.test.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 21627,
+      "sha256": "9ea47c9b65c3c77073585d21d967d547622918aca1b908b67537f55782ef1441"
+    },
+    {
+      "path": "tests/world-v1-authored-lighting.test.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1679,
+      "sha256": "5239e6143d7d32dce219ae3babb6dcedc52f8bafa801c59e95144a0a13ad8299"
+    },
+    {
+      "path": "tests/world-v1-material-contracts-j.test.mjs",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3725,
+      "sha256": "7243762d6df4cbc0b0920c88cf99ac7376083cab38b0ef954780af115cd621c2"
+    },
+    {
+      "path": "tests/world-v1-indoor-games-g-view.test.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2825,
+      "sha256": "f81c17ec1990d1d99440026de3e2568e7cf68a473ac641b5c093e58fe4759113"
+    },
+    {
+      "path": "tests/world-v1-render-stability.test.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 7135,
+      "sha256": "c33613def501bd79705d2ae3254db0a4a76aa23cd852042477575775ea58fd92"
+    },
+    {
+      "path": "tests/world-v1-parade-rules.test.mjs",
+      "exists": true,
+      "gitTracked": true,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 6832,
+      "sha256": "c33b3e9355d283bd9847bc8ce865e568b56b842962d04ef1322b9d77d452bac5"
+    }
+  ],
+  "productionDirectories": [
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03",
+      "exists": true,
+      "reason": "Legacy source removals, whole-object relocations, reference GLBs, raw conserved packs and their source/runtime conservation reports; retain 03 source review evidence.",
+      "selection": "folder; includes per-version source PNGs and original failed/superseded evidence within this version, excludes sibling five-01/five-02",
+      "files": 61,
+      "bytes": 952654131,
+      "gitTrackedFiles": 0,
+      "newOrUntrackedFiles": 61,
+      "directoryContentHashesNotComputed": true,
+      "ignoredUntrackedFileCount": 0,
+      "noteForRootStage": "Folder selection alone can omit ignored .blend/.glb/proof files; review criticalReferencedFiles and explicitly include approved ignored files."
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04",
+      "exists": true,
+      "reason": "Editable 04 source and per-shop raw exports; exact predecessor used by 05 UV/physics/light protection.",
+      "selection": "folder; includes per-version source PNGs and original failed/superseded evidence within this version, excludes sibling five-01/five-02",
+      "files": 34,
+      "bytes": 114193942,
+      "gitTrackedFiles": 0,
+      "newOrUntrackedFiles": 34,
+      "directoryContentHashesNotComputed": true,
+      "ignoredUntrackedFileCount": 0,
+      "noteForRootStage": "Folder selection alone can omit ignored .blend/.glb/proof files; review criticalReferencedFiles and explicitly include approved ignored files."
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05",
+      "exists": true,
+      "reason": "Final authored 05 source, first05 preserved source, UV-conserved derivative, five raw packs/layouts/batch/final migration-patch and runtime texture/source-view evidence.",
+      "selection": "folder; includes per-version source PNGs and original failed/superseded evidence within this version, excludes sibling five-01/five-02",
+      "files": 36,
+      "bytes": 174345948,
+      "gitTrackedFiles": 0,
+      "newOrUntrackedFiles": 36,
+      "directoryContentHashesNotComputed": true,
+      "ignoredUntrackedFileCount": 0,
+      "noteForRootStage": "Folder selection alone can omit ignored .blend/.glb/proof files; review criticalReferencedFiles and explicitly include approved ignored files."
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06",
+      "exists": true,
+      "reason": "Durable J06 exact patch, actual Blender+GLB vertex/parent proofs, final walk-body-v2 validation, physical negatives, exporter replay, 118/48 evidence and retained red/superseded reports.",
+      "selection": "folder; includes per-version source PNGs and original failed/superseded evidence within this version, excludes sibling five-01/five-02",
+      "files": 13,
+      "bytes": 1320214,
+      "gitTrackedFiles": 0,
+      "newOrUntrackedFiles": 13,
+      "directoryContentHashesNotComputed": true,
+      "ignoredUntrackedFileCount": 0,
+      "noteForRootStage": "Folder selection alone can omit ignored .blend/.glb/proof files; review criticalReferencedFiles and explicitly include approved ignored files."
+    },
+    {
+      "path": "assets/world-v1/shops-j-01",
+      "exists": true,
+      "reason": "Eight lossless Meshopt delivery GLBs and gzip bodies; do not drop .gz files.",
+      "selection": "folder; includes per-version source PNGs and original failed/superseded evidence within this version, excludes sibling five-01/five-02",
+      "files": 16,
+      "bytes": 102844153,
+      "gitTrackedFiles": 0,
+      "newOrUntrackedFiles": 16,
+      "directoryContentHashesNotComputed": true,
+      "ignoredUntrackedFileCount": 0,
+      "noteForRootStage": "Folder selection alone can omit ignored .blend/.glb/proof files; review criticalReferencedFiles and explicitly include approved ignored files."
+    }
+  ],
+  "criticalReferencedFiles": [
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/blend-proxy-evidence.json",
+      "exists": true,
+      "bytes": 293363,
+      "sha256": "7d233f7e3e52cf5c53d4334e704e0d26893d743238ae572dceaa4edd764f85b0",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/five-shop-118-routes.json",
+      "exists": true,
+      "bytes": 26112,
+      "sha256": "7150f9c3d00be78a7a82945e6ba8325af88ba431733a841e36fd52b8a528ab03",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/future-exporter-verification.json",
+      "exists": true,
+      "bytes": 1431,
+      "sha256": "811b355fc98d1874f0ab2e1f35c5618223c05c63e3b1ec508aa6ae05bf1a70bb",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/glb-window-evidence.json",
+      "exists": true,
+      "bytes": 167898,
+      "sha256": "a31c8db195e3890bdcd66bdb2d103fd9c5e0edc6c068b63383a32985d41d660c",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/migration-patch.json",
+      "exists": true,
+      "bytes": 17897,
+      "sha256": "85bf71ff8502d37bcef87d0ef5b37fac6a55f2fa44ea3158e2611be3c91e5870",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/negative-collision-controls.json",
+      "exists": true,
+      "bytes": 187339,
+      "sha256": "bd017fe3bce28cbe928a0ca28c186f1b0f5bee863a201668ca7b3bf844515a76",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/remaining-48-room-audit.json",
+      "exists": true,
+      "bytes": 440671,
+      "sha256": "83b8dc2b234d4429ebb959aeec90c73e49c465a451bb11cbd4a7d6fe5256ec7f",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/verification-report-walk-body-v2.json",
+      "exists": true,
+      "bytes": 68833,
+      "sha256": "5e59fe804d65c05f07f562df8ea4c2f5e046f2d239bc951c949f90a0183c8e39",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/collision-06/verification-report.json",
+      "exists": true,
+      "bytes": 58916,
+      "sha256": "f42f9d066c46e9e297fd8fbe6b010a8c13c7ee1cbb12496f0581c1f5c92db3f1",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/apothecary/layout.json",
+      "exists": true,
+      "bytes": 152440,
+      "sha256": "a9b6c55fa45575431f4b547a4de0926fe21e2b1c6fa04756526601ae26a05b7c",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/apothecary/shop-apothecary-h2.glb",
+      "exists": true,
+      "bytes": 17966412,
+      "sha256": "d3bf329909bb2e5d9ec476b8b68b53f72c739d39d01260ad79dd1baca2813493",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/batch.json",
+      "exists": true,
+      "bytes": 73060,
+      "sha256": "da77b5da2ddc729f877a0ef7c5731b37ca9a52a980a2314f1cb1993154f0cb75",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/clockwork/layout.json",
+      "exists": true,
+      "bytes": 251750,
+      "sha256": "56c0fd36a1cb416a114375b3cf98a3146d6dd25a01065c3726d6edf268eed718",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/clockwork/shop-clockwork-h2.glb",
+      "exists": true,
+      "bytes": 20026932,
+      "sha256": "34acefbd64a77fdd4b99e1623b4bcc4c4ce4727e39d67bcab22e35caffd957f2",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/cpu-route-verification.json",
+      "exists": true,
+      "bytes": 25826,
+      "sha256": "f1e28b950611e84b1c3e76b447d717c5121e1ee814d0f03535d8805daf0debe6",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/curios/layout.json",
+      "exists": true,
+      "bytes": 173525,
+      "sha256": "5d0d58c35103a0e033cb7752b854afd5a6e70065f63db4a9fd8a035f9cab6f49",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/curios/shop-curios-h2.glb",
+      "exists": true,
+      "bytes": 17868556,
+      "sha256": "d226915c04a880b76f592ea0ea3b727399746b6896e5ee53b645907f7d4e7ef3",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/editable.blend",
+      "exists": true,
+      "bytes": 4491816,
+      "sha256": "c0bef45032ea96d0208b0ea6d4bb0ae929676c184b93fcd09b386fb901b9230e",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/lanterns/layout.json",
+      "exists": true,
+      "bytes": 180020,
+      "sha256": "a45a5d904a12ee262243990c361c01c992ba647630cfc95d6bcc05c4289ada14",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/lanterns/shop-lanterns-h2.glb",
+      "exists": true,
+      "bytes": 18117992,
+      "sha256": "ec1e9ac68f8fd91ddb2f4e4d1be8e6d314b172b03aeff1fbc54da575b369694d",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/editable.blend",
+      "exists": true,
+      "bytes": 342787755,
+      "sha256": "f62c6ae5e539e13f6c054e21e1f76e42bf7e5103ca8c2bf40eae66e23c135d0e",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/layout.json",
+      "exists": true,
+      "bytes": 2684344,
+      "sha256": "d610be6a8798c9186d8227ab0ebc557b5ba56d3da332091642320991d326f4ec",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/legacy-common-preserved.glb",
+      "exists": true,
+      "bytes": 104310656,
+      "sha256": "e9ee30ad4c7b9e47db0bf38138d644c0ed621fd8607cb7983505d7b12e17b56d",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/reference-apothecary-planter.glb",
+      "exists": true,
+      "bytes": 14553596,
+      "sha256": "d4ac61f3322440106381eb97907de55048017557477331053183bab3fccdfda0",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/reference-clockwork-market-stall.glb",
+      "exists": true,
+      "bytes": 19159296,
+      "sha256": "78557fb95c31e11071835b2c17be7c88d354e4b35bb294064c2e4493c1e618f2",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/reference-curios-bench.glb",
+      "exists": true,
+      "bytes": 19781512,
+      "sha256": "4b334d887accde7137006d527dbe2ee41c46569a6c71e42d7f3541cc113a2b82",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/reference-remove.glb",
+      "exists": true,
+      "bytes": 96125080,
+      "sha256": "d98edcba5528c5441f9713a86b887f6d7ba9af0f48d5d0e6277ecb21e8b5fe45",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/runtime-conservation.json",
+      "exists": true,
+      "bytes": 2245,
+      "sha256": "95c344aab88be972b428c7fab91c0585a3492966e9d6f813822736a5ba922ad2",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/source-conservation.json",
+      "exists": true,
+      "bytes": 122891,
+      "sha256": "57ac0256ba403424d8e37b738bce11d94843640d93d33e44af57be58cbc97b0b",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-conservation.json",
+      "exists": true,
+      "bytes": 7400,
+      "sha256": "57ad4b3e1042fc24b815727d6f35d874cad4616527fab6b133fb13ea5e1c7204",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-furnishings/editable.blend",
+      "exists": true,
+      "bytes": 23866688,
+      "sha256": "8615b960fb0c906f756a1bc0d7aafd5a4330f52b1d610f8aa020dfa7862af556",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-furnishings/layout.json",
+      "exists": true,
+      "bytes": 3331486,
+      "sha256": "67ba38eb9f3689c1961951dd4b88178b756d85cd08a277d018ca8f7aa59f64eb",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-furnishings/legacy-furnishings-preserved.glb",
+      "exists": true,
+      "bytes": 21746024,
+      "sha256": "f81d526570311d00913eab8b844495dee5b6104b9c36ccbe6c63b9bea9f68aa9",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-furnishings/runtime-conservation.json",
+      "exists": true,
+      "bytes": 1013,
+      "sha256": "247856eb28170b22fc11123fc8162047315c51cf37c7795307c7ab16be5f8968",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-furnishings/source-conservation.json",
+      "exists": true,
+      "bytes": 45343,
+      "sha256": "b9d04764ac797bd271ba64c11d4ea095e09d0f979c23d70a12d5c4363fee2734",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/editable.blend",
+      "exists": true,
+      "bytes": 111819259,
+      "sha256": "0e15c94c9327ee3b1cae2a91420da5bd5d9e28fb11716efe2c3f545e4245f845",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/layout.json",
+      "exists": true,
+      "bytes": 890973,
+      "sha256": "d4eb4c0678e2908b4e28ecaa679c149acc4cd3966f880d52883f218e21ad9467",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/legacy-seasonal-preserved.glb",
+      "exists": true,
+      "bytes": 44147708,
+      "sha256": "2112c8215ebec03485bc823eedb260fbd271ff9840bf94dd44b346a609913d1c",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/reference-clockwork-vendor-cart.glb",
+      "exists": true,
+      "bytes": 28500540,
+      "sha256": "e3c7dd5d5efd7005cd4b4cca4fedf10317580e4e86fca71ac833777bda33f7fc",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/runtime-conservation.json",
+      "exists": true,
+      "bytes": 3134,
+      "sha256": "1050a798b6ea09578e9bcffa4ac68df971982e5f6b36d6f4a416de8ac2405162",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/source-conservation.json",
+      "exists": true,
+      "bytes": 98691,
+      "sha256": "a55be2a4f26c21b890c23492264304bbc9236c65196d4395951db2b31871846c",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/runtime-reachability-counts.json",
+      "exists": true,
+      "bytes": 1342,
+      "sha256": "cd55ede0d934edd6c7f33ade26e6f0667b2f3eba29398cf31a4c4a8a0c4a0cb8",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/tailor/layout.json",
+      "exists": true,
+      "bytes": 150472,
+      "sha256": "fd636aebab5cb6b3673a9075420a215dea807f602a5e7bac6c35d8b3386b3cf9",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/tailor/shop-tailor-h2.glb",
+      "exists": true,
+      "bytes": 17798136,
+      "sha256": "175284d3ed2edd411217a7ce8e97af606b1b249b582d707481bb7ac4b390621f",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-03/unmatched-common-reference-triangles.json",
+      "exists": true,
+      "bytes": 3465,
+      "sha256": "00b6371059cfc8b99b235496ba8ae9a26cfa8c2a08cfce034be021daa944e433",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/apothecary/layout.json",
+      "exists": true,
+      "bytes": 152655,
+      "sha256": "9ab8a44644dc4d4b7fec1c80af443fc433774b0fc2cab86fcf97607fc92ef715",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/apothecary/shop-apothecary-h2.glb",
+      "exists": true,
+      "bytes": 17997252,
+      "sha256": "2c29107d4e3e69ee4448c7bfac0d0a72cb22d5793d6b94be310f8613bda76873",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/batch.json",
+      "exists": true,
+      "bytes": 73060,
+      "sha256": "8ed19eb95ee4a8f6d8f4fb4e4ebeaadbd412207807116308cf7786d35009dfad",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/clockwork/layout.json",
+      "exists": true,
+      "bytes": 252253,
+      "sha256": "854e37b0ecc30732024682814f05ee0d743afbd1e3039ccff77d91f6dee4cb36",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/clockwork/shop-clockwork-h2.glb",
+      "exists": true,
+      "bytes": 20051972,
+      "sha256": "7a72c85ed393f8d0139ec4ce7a1fe62994a33be238fe1462d1d5a7403bd7077b",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/cpu-route-verification.json",
+      "exists": true,
+      "bytes": 25826,
+      "sha256": "7433a403b1f420c6e20fa7d0023a7978bafd8207ba2e46088920cb5e7bde1909",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/curios/layout.json",
+      "exists": true,
+      "bytes": 172904,
+      "sha256": "685243eb4e0f4306e35a1c9999556d880484b910fb45319e5e1ef1617318078d",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/curios/shop-curios-h2.glb",
+      "exists": true,
+      "bytes": 17819100,
+      "sha256": "b904355b84b11749efddc0f40109aad4aecc81d48b874ccc1feff98a0cfb3443",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/editable.blend",
+      "exists": true,
+      "bytes": 4471785,
+      "sha256": "2fdca82f51287e5b8066df6010b6010218633d468323a2072ff807ad18bb8300",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/lanterns/layout.json",
+      "exists": true,
+      "bytes": 179455,
+      "sha256": "a050a50dccb8464aec9aad3d7a5869f13d6143b11de950a62ef3ff78e0d8867a",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/lanterns/shop-lanterns-h2.glb",
+      "exists": true,
+      "bytes": 18027700,
+      "sha256": "497c86551360cb7c0662904b1cb01a0d42c031f638ce320e2e03d1760ebd7bc0",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/metadata-hygiene.json",
+      "exists": true,
+      "bytes": 245044,
+      "sha256": "ad9fc39c6f0d43b1361c15fd218da7a381933c7aa9eac70b14e5e2fc11f67b68",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/tailor/layout.json",
+      "exists": true,
+      "bytes": 149879,
+      "sha256": "03409eba4d28d5ee619a6ca84491e04065e8e81c2c5afbd856698952bef6a024",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-04/tailor/shop-tailor-h2.glb",
+      "exists": true,
+      "bytes": 17745088,
+      "sha256": "af651a732726e9ac3720cdd7721b4563b37178933fba633b7e38176cf18a294b",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/acceptance-review.json",
+      "exists": true,
+      "bytes": 2338,
+      "sha256": "e106d5d0cb877e80e7541fe2b3579ebee9eb5d514b037649584312c27c046855",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/apothecary/layout.json",
+      "exists": true,
+      "bytes": 152754,
+      "sha256": "227f61c84e1906eb742424af12efe390435f9d49f5c239fd2ff3d2b39b0df910",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/apothecary/shop-apothecary-h2.glb",
+      "exists": true,
+      "bytes": 17997252,
+      "sha256": "2c29107d4e3e69ee4448c7bfac0d0a72cb22d5793d6b94be310f8613bda76873",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/batch.json",
+      "exists": true,
+      "bytes": 73092,
+      "sha256": "990177f443c57b592d44e799adde3ef31bff962393fe8cd6faf7b9492cddc077",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/clockwork/layout.json",
+      "exists": true,
+      "bytes": 252664,
+      "sha256": "cbeafed1f8c3b07c3bed119e8245864d9d4ba76e0ba95c9635adda39933123d7",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/clockwork/shop-clockwork-h2.glb",
+      "exists": true,
+      "bytes": 20049856,
+      "sha256": "e023099da50cee7c9bae9e54e1b457be3607234434c2c7e03c6381364d7ea41c",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/cpu-route-verification.json",
+      "exists": true,
+      "bytes": 25826,
+      "sha256": "50f7484bd19e4357fc38d5707e2c26f4975e3675d08f23ad9e24ce6ec233f0f9",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/curios-uv-conservation.json",
+      "exists": true,
+      "bytes": 858,
+      "sha256": "d987b106d2e9fdc0d563a317435b07e821c4b5c259aa5e36238d12103aa5a2eb",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/curios/layout.json",
+      "exists": true,
+      "bytes": 173020,
+      "sha256": "1dfe3c2a723dadd345e177a40f772426ecf639c633b39c379acad3eb33cc4fd4",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/curios/shop-curios-h2-uv-conserved.glb",
+      "exists": true,
+      "bytes": 17819100,
+      "sha256": "b904355b84b11749efddc0f40109aad4aecc81d48b874ccc1feff98a0cfb3443",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/curios/shop-curios-h2.glb",
+      "exists": true,
+      "bytes": 17819100,
+      "sha256": "969107b43b7bed1d46f4bba4637c34d8c4996b402e1629aaa24971e2ef0c125a",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/editable-tower-uv-conserved.blend",
+      "exists": true,
+      "bytes": 4453786,
+      "sha256": "fdfa04d707e9be00b8b1bc8c955cc1a3104a36db5453d03c07f2540342125539",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/editable.blend",
+      "exists": true,
+      "bytes": 4400703,
+      "sha256": "562f928206f1592c9f221716f9866c1f3c0a53a2bdf99b089b8a91ad74230e22",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/lanterns/layout.json",
+      "exists": true,
+      "bytes": 179556,
+      "sha256": "00001a209eafce3a110807422638717e02c476791bb49fea5e83e47265168fb7",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/lanterns/shop-lanterns-h2.glb",
+      "exists": true,
+      "bytes": 18027700,
+      "sha256": "497c86551360cb7c0662904b1cb01a0d42c031f638ce320e2e03d1760ebd7bc0",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/metadata-hygiene.json",
+      "exists": true,
+      "bytes": 248469,
+      "sha256": "99c2fa7eb2343272407634b4a4b1326cf4a302f06767dcc3e5463500b99361d7",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/migration-patch.json",
+      "exists": true,
+      "bytes": 40993852,
+      "sha256": "caddf4fed4ed9ef382a98a1c8296c2691679ae77380250538c9042823c700197",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/tailor/layout.json",
+      "exists": true,
+      "bytes": 149982,
+      "sha256": "06acef5796c140d737416a0e37629cb0b05613e12ac43ec9c21ebdae6940f979",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/production/world-v1/shops-h2/five-05/tailor/shop-tailor-h2.glb",
+      "exists": true,
+      "bytes": 17745088,
+      "sha256": "af651a732726e9ac3720cdd7721b4563b37178933fba633b7e38176cf18a294b",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/common.glb",
+      "exists": true,
+      "bytes": 38094244,
+      "sha256": "2d06e9ca39f26f8fd2c738cda6b1db0262085aaa51e5c57d00d69a0a07e8271d",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/common.glb.gz",
+      "exists": true,
+      "bytes": 20508308,
+      "sha256": "8c13655a50e4cd95c6406eb8845fbb301201c30a0a87b0ed1ffc083b37aac623",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/interiors-g-common.glb",
+      "exists": true,
+      "bytes": 6851536,
+      "sha256": "5936e981accfee4ea0b955a80b7f5a4f060285dd17c82a2caf0f72b1122ebbe9",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/interiors-g-common.glb.gz",
+      "exists": true,
+      "bytes": 2455000,
+      "sha256": "0da26f3c3ef381614affea2d42f88d712a4727340196a509159ece6e3657abac",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/seasonal.glb",
+      "exists": true,
+      "bytes": 10929364,
+      "sha256": "e4d096a83cddbe86a8183b7625c46c37f32ba7383af0b8f5dfef64b8314ba02e",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/seasonal.glb.gz",
+      "exists": true,
+      "bytes": 5184484,
+      "sha256": "719ff20a380d25a5529cc332224f01b1383b61c0e6c15dfca938d3f147241f22",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-apothecary-h2.glb",
+      "exists": true,
+      "bytes": 2645876,
+      "sha256": "ad2ec6740625e3231d4b4d1d4dcb40c88b1be85d3bc88d4ceb5b2f1d56f44634",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-apothecary-h2.glb.gz",
+      "exists": true,
+      "bytes": 863781,
+      "sha256": "d1868e01f2cea6d0797ee528e59cf2c4cc82f0573f917b57fd77994d5dd1478b",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-clockwork-h2.glb",
+      "exists": true,
+      "bytes": 3866756,
+      "sha256": "2f5c0a145cd8e1eafd978c55afb2b93318d7ce45dde52dc700b2b73b97f3a210",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-clockwork-h2.glb.gz",
+      "exists": true,
+      "bytes": 1163736,
+      "sha256": "16dd9eb3018786708eb71298e767c68089d66bcc6674e4ac239e7c1a3cb81784",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-curios-h2.glb",
+      "exists": true,
+      "bytes": 2533060,
+      "sha256": "58a56f9741e95da2775790eaee240902b12faad506dca2ed2110cb2bc6e9ac05",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-curios-h2.glb.gz",
+      "exists": true,
+      "bytes": 862859,
+      "sha256": "b41ea7a4e0bf728a84037eef80bfa271334e8f9e5047a611851a01ab8a2fccb8",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-lanterns-h2.glb",
+      "exists": true,
+      "bytes": 2713004,
+      "sha256": "2c0379d983329020d01ee2f9ff2985365bf006532c94a880f81ba57ee73c8cff",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-lanterns-h2.glb.gz",
+      "exists": true,
+      "bytes": 873815,
+      "sha256": "d862dea0ffdc2891ed5381ff6454b3cbc1f7d332295ca0519f0a3197c346262d",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-tailor-h2.glb",
+      "exists": true,
+      "bytes": 2499388,
+      "sha256": "dcda75035ad84bef0e75ebf3cc125608646a0a04938a59c557e504e3ca57c055",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    },
+    {
+      "path": "assets/world-v1/shops-j-01/shop-tailor-h2.glb.gz",
+      "exists": true,
+      "bytes": 798942,
+      "sha256": "a9b8fdce1817432faa17a029567020a601cfc5875331215ddb5b6659b1a99d93",
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false
+    }
+  ],
+  "requiredReportsAndSelectorInputs": [
+    {
+      "path": "output/world-v1-main-street-five-shop-footprints.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 133720,
+      "sha256": "906aabeb1840b808e9b72eb2fd7874f98ef51c9bafc711abd765087abea1dbc0"
+    },
+    {
+      "path": "output/world-v1-five-shop-migration-selectors.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 11256567,
+      "sha256": "de88fcc813f5ac230680cafcf7be9cc308cdddc26761931272ef9dce11cf7159"
+    },
+    {
+      "path": "output/five-legacy-source-selector-audit.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 7798,
+      "sha256": "0170962bffa6588c60ee06b65923da1e1bcf7814dac49ef4f6e8a9f83befa3e6"
+    },
+    {
+      "path": "output/five-planter-real-source-all.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2172,
+      "sha256": "d252b12515f903becac02332ac69ecc9e77925f82bdf8ddbcc24331a42519e38"
+    },
+    {
+      "path": "output/five-relocation-actual-common.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2353,
+      "sha256": "1313a2bf5f43456c4fd187f712bc4fbc69bae0185ef69204faa8689709343f3e"
+    },
+    {
+      "path": "output/five-relocation-actual-seasonal.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 107161,
+      "sha256": "9671dde8784b9548f5bd105cc12b031680791c2b99cd7d35608fb55a3e032e45"
+    },
+    {
+      "path": "output/I-j-legacy-independent-verification.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 59184,
+      "sha256": "49226b045c93b8c0f40110011a3247d567c0d5e175da50ebdc69df7e3931e5d8"
+    },
+    {
+      "path": "output/world-v1-shops-j-01-compression.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1123819,
+      "sha256": "826a9feb53e5cf0fb6d3f2ce90ec4d8aa25083e2d9312a21e1b6a73968d59440"
+    },
+    {
+      "path": "output/J-five-shop-lossless-strict-verification.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1105549,
+      "sha256": "9e2020f9e7b9d2ea8544de353018c29589fa26edaaf9e321767603596e123cd6"
+    },
+    {
+      "path": "output/J-five-shop-integration-check.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 30145,
+      "sha256": "421a9f25334826e1531a26c4b1b97f413785aeb6e212b1dc38986d48c84b6718"
+    },
+    {
+      "path": "output/J-five-shop-full-environment-routes.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 26100,
+      "sha256": "e40b4c245f6c25b96366ef7df07e950d96b1b34434695ebbc9037d457347cc49"
+    },
+    {
+      "path": "output/J-five-shop-delivery-application.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 6953,
+      "sha256": "c02fefc39675d6fc7dc9c8194c6aa7e1ec3a7d144ca614c67526bcfecc0c62be"
+    },
+    {
+      "path": "output/J-five-shop-lighting-calibration.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5378,
+      "sha256": "273b374574db62005a66ccac966d8cf7c3c6324b4eeec15e08e7d6003c74f4a2"
+    },
+    {
+      "path": "output/J-five-shop-negative-preconditions.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 802,
+      "sha256": "04a818d5626df97f091dd7be32c3a9b00c5c79fea5d3b6708950a9edeba2699a"
+    },
+    {
+      "path": "output/I-five-04-05-layout-protection.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2169,
+      "sha256": "698aae1ff54b9cda4c35dac1446061ec2054906e08074a85c60adbf824a0582f"
+    },
+    {
+      "path": "output/I-five-clockwork-04-05-physics-light-diff.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 30450,
+      "sha256": "c1107c40acd4b56d3358ec0d74b8034499ae702fcf55b316cd17ca10d81c7ee2"
+    },
+    {
+      "path": "output/I-five-clockwork-04-05-storage-diff.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 221672,
+      "sha256": "d6cd48248b8026d00a8aaf27b8b0f31a323441b57fae1ee0622baaae324a74e5"
+    },
+    {
+      "path": "output/I-five-curios-04-05-storage-diff.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 6107,
+      "sha256": "d8913b78293ce9f7ab90a9f1080f0f66a945373475447eead2a5d2d57e8eff72"
+    },
+    {
+      "path": "output/I-five-curios-04-05-delivery-conservation.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2796,
+      "sha256": "bf7d461162685fccdbcd291b090e790a7642b08dca7867dba8b63a459df6bc65"
+    },
+    {
+      "path": "output/world-v1-five-shop-04-actual-extents-cpu.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 66941,
+      "sha256": "3503dc5e3c5711a7114514c6d5dae6f8923f358d695da90e64addade9793df46"
+    },
+    {
+      "path": "output/world-v1-five-shop-05-actual-extents-cpu.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 66967,
+      "sha256": "892b805891392c25f0bbc991f126c75efbd1767746fbc4e742973e9fd8c022b9"
+    },
+    {
+      "path": "output/J06-root-application.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1155,
+      "sha256": "0cc36639dcfbafa1202da2c5baad15d1e9660d7150f933e8e8f34e8d562d6e4e"
+    },
+    {
+      "path": "output/J06-independent-collision-provenance.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 6838,
+      "sha256": "f552b52179a57910c71cea1d5f3759e4b69be64162bf1106a98bff5c4a92f8fc"
+    },
+    {
+      "path": "output/J06-park-architecture-verification.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3267,
+      "sha256": "fb5b6ca0f8c1176de0f6e2282d93ebf2aa89fefdeba8388f2e30ae3e8c3ea858"
+    },
+    {
+      "path": "output/J06-five-shop-collision-correction-patch.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 17897,
+      "sha256": "85bf71ff8502d37bcef87d0ef5b37fac6a55f2fa44ea3158e2611be3c91e5870"
+    },
+    {
+      "path": "output/J06-five-shop-blend-proxy-evidence.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 293363,
+      "sha256": "7d233f7e3e52cf5c53d4334e704e0d26893d743238ae572dceaa4edd764f85b0"
+    },
+    {
+      "path": "output/J06-five-shop-glb-window-evidence.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 167898,
+      "sha256": "a31c8db195e3890bdcd66bdb2d103fd9c5e0edc6c068b63383a32985d41d660c"
+    },
+    {
+      "path": "output/J06-parade-glass-correction-report.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 68833,
+      "sha256": "5e59fe804d65c05f07f562df8ea4c2f5e046f2d239bc951c949f90a0183c8e39"
+    },
+    {
+      "path": "output/J06-negative-collision-controls.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 187339,
+      "sha256": "bd017fe3bce28cbe928a0ca28c186f1b0f5bee863a201668ca7b3bf844515a76"
+    },
+    {
+      "path": "output/J06-future-exporter-verification.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1431,
+      "sha256": "811b355fc98d1874f0ab2e1f35c5618223c05c63e3b1ec508aa6ae05bf1a70bb"
+    },
+    {
+      "path": "output/J06-five-shop-full-environment-routes.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 26112,
+      "sha256": "7150f9c3d00be78a7a82945e6ba8325af88ba431733a841e36fd52b8a528ab03"
+    },
+    {
+      "path": "output/J06-remaining-indoor-space-audit.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 440671,
+      "sha256": "83b8dc2b234d4429ebb959aeec90c73e49c465a451bb11cbd4a7d6fe5256ec7f"
+    },
+    {
+      "path": "output/J06-five-shop-collision-world-candidate.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 40273639,
+      "sha256": "6472a5eb5f4f9d6f51ae54b873fcfb9155643ed30e640b9b40ee90e282605098"
+    },
+    {
+      "path": "output/remaining-indoor-space-audit.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 442556,
+      "sha256": "dd42abef5f5e3429141a95806ed407dfa5ed3adfd0ab24a235c507cd681e918c"
+    },
+    {
+      "path": "output/remaining-indoor-arrivals.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 151239,
+      "sha256": "2b7e86a21e30379f523921ea8f5d0dc1d3fe17d26e81ac69bec8da694c93d1cf"
+    },
+    {
+      "path": "output/remaining-indoor-final-audit.md",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5381,
+      "sha256": "9b6ae3a10ad613ba2a60e66df5baee3df6909a8c3985cd9becbf6aa99199d45b"
+    },
+    {
+      "path": "output/remaining-indoor-contracts-report.md",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3608,
+      "sha256": "1743d9510348d95e10f9f8ca1205f11ba69dcca383dced61f871cf63966c87cf"
+    },
+    {
+      "path": "output/remaining-indoor-contracts-summary.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5015,
+      "sha256": "20ba6525d9298efe0b556975616e5219258f26cbd3d2c615e5305da004256260"
+    },
+    {
+      "path": "output/remaining-indoor-contracts-models.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 502392,
+      "sha256": "be7cd48029289908bdd33940b7511706497fc6f79144370895385c6c1dd588a2"
+    },
+    {
+      "path": "output/remaining-indoor-contracts-fixture-geometry.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 8579,
+      "sha256": "015ea1563944cf7033a2174340234389b6858de3af1a30b23ca2dee55ebf788b"
+    },
+    {
+      "path": "output/remaining-indoor-contracts-npc-sockets.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 121422,
+      "sha256": "8bf152181e0561da68a64268be2762226823277d99988d17edda31e9bfd9fa5e"
+    },
+    {
+      "path": "output/remaining-indoor-contracts-npc-full-server.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1741031,
+      "sha256": "8bab5a1b2d522c09a3834cb7ab441e5f4792dc70000733e56d23b765b80b0bd7"
+    },
+    {
+      "path": "output/remaining-indoor-contracts-academy-floors.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 9130,
+      "sha256": "e5d00790ef4d83b90dd1d9b2d336c72303be31c76661bae4ee5cd0b5555eb533"
+    },
+    {
+      "path": "output/remaining-indoor-contracts-academy-entrances.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 186909,
+      "sha256": "0b9705308cd9ff40e171151eaf02cf5a81a784eea52238aac61f5aaee09cbd78"
+    }
+  ],
+  "sharedTextureSubset": {
+    "directory": "assets/world-v1/shared-h-01",
+    "selection": "Exactly the64 entries referenced by output/world-v1-shops-j-01-compression.json; no need to force-add unrelated shared files.",
+    "count": 64,
+    "files": [
+      {
+        "path": "assets/world-v1/shared-h-01/e6e110fe0dc871f5d95830644bd44643a6a31648a4b4c54cba442b3f4204963e.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1036364,
+        "sha256": "e6e110fe0dc871f5d95830644bd44643a6a31648a4b4c54cba442b3f4204963e"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/1ef71afc6c0a684f62de5004c147022876213aee656e40475432a6200778fb90.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1207641,
+        "sha256": "1ef71afc6c0a684f62de5004c147022876213aee656e40475432a6200778fb90"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/12efca2f4d602cac7d268028b8b6562197e317241e192da72059f9c95d909fbd.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 83189,
+        "sha256": "12efca2f4d602cac7d268028b8b6562197e317241e192da72059f9c95d909fbd"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/1220ba1059e126255b5f39352632430232ebe3dd2f139784278374489232f5c8.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1477814,
+        "sha256": "1220ba1059e126255b5f39352632430232ebe3dd2f139784278374489232f5c8"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/adf3572124546da7dda3c05bde6409dfe925743fd09eea0ee948a4e2d1b7fee0.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 5595937,
+        "sha256": "adf3572124546da7dda3c05bde6409dfe925743fd09eea0ee948a4e2d1b7fee0"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/f0eea8a8ba96f81d624216ed884d0c3f39997d9c3a1a9ae2b159b32db71d7ebf.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 225002,
+        "sha256": "f0eea8a8ba96f81d624216ed884d0c3f39997d9c3a1a9ae2b159b32db71d7ebf"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/6afc5fde67e829cf919ed8e39d573acc773cf971e1a6fdae3058cd8e2fc3852d.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 608005,
+        "sha256": "6afc5fde67e829cf919ed8e39d573acc773cf971e1a6fdae3058cd8e2fc3852d"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/e1e04afc022870cc1056522b892a4a63a46cad2801a34d48a9a740c91f26b286.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1084032,
+        "sha256": "e1e04afc022870cc1056522b892a4a63a46cad2801a34d48a9a740c91f26b286"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/9867a4e83da48b41e04d7b86bb03fe9bbb984936a75e1a39a85f0a544fd87176.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 170488,
+        "sha256": "9867a4e83da48b41e04d7b86bb03fe9bbb984936a75e1a39a85f0a544fd87176"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/67059f652aeebe7b65f119c484af2ad299dedad29a1528b55c88cbc0972abd9d.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1529632,
+        "sha256": "67059f652aeebe7b65f119c484af2ad299dedad29a1528b55c88cbc0972abd9d"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/c61ae0579436eaa167a7c685fed69f33dbf850ee6f8f4b1f0bf90b05475956c4.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1021646,
+        "sha256": "c61ae0579436eaa167a7c685fed69f33dbf850ee6f8f4b1f0bf90b05475956c4"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/00d075baaa327e31b9ff18c22e5090357612cf22b42dc92718285fac3c97f284.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 137521,
+        "sha256": "00d075baaa327e31b9ff18c22e5090357612cf22b42dc92718285fac3c97f284"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/0de612a92cf4a9cc6708ce4dd974eb386bd8cee1dc8f564c15494b876041c32a.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1049087,
+        "sha256": "0de612a92cf4a9cc6708ce4dd974eb386bd8cee1dc8f564c15494b876041c32a"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/c6fddb2fd30692603c1199747bc9ed99f0cddbcff6b61115e4b350a878b7a077.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1525003,
+        "sha256": "c6fddb2fd30692603c1199747bc9ed99f0cddbcff6b61115e4b350a878b7a077"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/f51271f9ea3e18d9100352a70944d524f57ca5a7bbf8652376904d64129a0542.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 152474,
+        "sha256": "f51271f9ea3e18d9100352a70944d524f57ca5a7bbf8652376904d64129a0542"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 117901,
+        "sha256": "82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 107033,
+        "sha256": "f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/62cabd6588917b17192fb99c8855a455031e9ab5fbe29189e619c7bb989285cd.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 63519,
+        "sha256": "62cabd6588917b17192fb99c8855a455031e9ab5fbe29189e619c7bb989285cd"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/0778661138c34ce2a86db813f2c39f67062b4a3b37b6780be574aa75527ec342.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 101535,
+        "sha256": "0778661138c34ce2a86db813f2c39f67062b4a3b37b6780be574aa75527ec342"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/7c7b1b931761e628284180315a1d3d4696af08ca13adbeb5202c5bb396dd0482.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 150265,
+        "sha256": "7c7b1b931761e628284180315a1d3d4696af08ca13adbeb5202c5bb396dd0482"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/c5a3fe36aa09c1c509ee7eb2a34a5387471650873f8b906a2790eed23d8f50a7.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 170205,
+        "sha256": "c5a3fe36aa09c1c509ee7eb2a34a5387471650873f8b906a2790eed23d8f50a7"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/fa81cb460f5dff3ecfaba4fae48efa90b832f26a7d9f238ba2d74d6cd8f2c519.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 573931,
+        "sha256": "fa81cb460f5dff3ecfaba4fae48efa90b832f26a7d9f238ba2d74d6cd8f2c519"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/875fdc988ad6671301b8a23607d99291ac4a9bd073cfa89b80ed50d021b3b2a8.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1943439,
+        "sha256": "875fdc988ad6671301b8a23607d99291ac4a9bd073cfa89b80ed50d021b3b2a8"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/8d6d9c427b22425a65d0c53831018115bc575928f901411039cc94d91bd58706.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 283998,
+        "sha256": "8d6d9c427b22425a65d0c53831018115bc575928f901411039cc94d91bd58706"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/c29e6da8c48acfc68cad8e1cd86aa9362bd11c8bea0ebb9deebe5853a610df5b.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 506857,
+        "sha256": "c29e6da8c48acfc68cad8e1cd86aa9362bd11c8bea0ebb9deebe5853a610df5b"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/36cfc78a42129dbb598950ecc4d6d616a482e07f9233b47c4b377cff15b0797a.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1399611,
+        "sha256": "36cfc78a42129dbb598950ecc4d6d616a482e07f9233b47c4b377cff15b0797a"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/01a550cb3cf471d6898963e7dbf9565643328a96e4aae53c2700c00f3993b76c.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 237368,
+        "sha256": "01a550cb3cf471d6898963e7dbf9565643328a96e4aae53c2700c00f3993b76c"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/650d330f000d6a02aae02ea4db8ba77af49ffe4272adee809bc383130ce510bc.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 681749,
+        "sha256": "650d330f000d6a02aae02ea4db8ba77af49ffe4272adee809bc383130ce510bc"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/ca25e912313ce60b3cbcd504a585d46157f17752ea9c0e24bf1c20bd1f819b7e.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1814880,
+        "sha256": "ca25e912313ce60b3cbcd504a585d46157f17752ea9c0e24bf1c20bd1f819b7e"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/4bd8f76c3a0d933496c269c27d6a96dfb0eabcc0d36bef04b875d71f35a1f2eb.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 268269,
+        "sha256": "4bd8f76c3a0d933496c269c27d6a96dfb0eabcc0d36bef04b875d71f35a1f2eb"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/5a593b087935ed58c4b2259da3956e636ccffc98f4ca08d791987047d5a87d90.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 553711,
+        "sha256": "5a593b087935ed58c4b2259da3956e636ccffc98f4ca08d791987047d5a87d90"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/9bd2eff07af3c2e955c7f783cef1bd73d65645ba4c91a7728bae30015df7b467.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1551615,
+        "sha256": "9bd2eff07af3c2e955c7f783cef1bd73d65645ba4c91a7728bae30015df7b467"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/8eece7f29190a372876784d6658119efbaaa40cb3ad496f512582d2f7276a019.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 222552,
+        "sha256": "8eece7f29190a372876784d6658119efbaaa40cb3ad496f512582d2f7276a019"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/dad65cc30a9b513be906db27241b5056cc35573b885ca83bb6b816cf19e4bfe7.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1463921,
+        "sha256": "dad65cc30a9b513be906db27241b5056cc35573b885ca83bb6b816cf19e4bfe7"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/b51acedcd3658140a54175130a9d34ac687cd17245643016fca43c195b9c02eb.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1585494,
+        "sha256": "b51acedcd3658140a54175130a9d34ac687cd17245643016fca43c195b9c02eb"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/d8dc04e051981e53a6a8e3dc7cf680b1dfd2ed34b70f54a73820b417c373f16f.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 364508,
+        "sha256": "d8dc04e051981e53a6a8e3dc7cf680b1dfd2ed34b70f54a73820b417c373f16f"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/48ea714b91e05cc8f4da4fd30fb0cbd0abab7c273796407dcb6f69d17ca5f0c2.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1308751,
+        "sha256": "48ea714b91e05cc8f4da4fd30fb0cbd0abab7c273796407dcb6f69d17ca5f0c2"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/e67745f1ed10832bed751cb94cb72705fab86fdc10cad9cc7515238fde5a4655.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 154489,
+        "sha256": "e67745f1ed10832bed751cb94cb72705fab86fdc10cad9cc7515238fde5a4655"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/79010df0c819894d65d6be640d8064c0fe20adbc1be7664ed709e5aafe85b66c.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1158434,
+        "sha256": "79010df0c819894d65d6be640d8064c0fe20adbc1be7664ed709e5aafe85b66c"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/2fa7ceaa139ea7c72ef9242bc5a96ebf080ac300ac1df6814f9598083a4a2896.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 488585,
+        "sha256": "2fa7ceaa139ea7c72ef9242bc5a96ebf080ac300ac1df6814f9598083a4a2896"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/ec60633ef29fbd12dbf056600dcc72a72a43b64f7b19d187045ba09685913174.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 417364,
+        "sha256": "ec60633ef29fbd12dbf056600dcc72a72a43b64f7b19d187045ba09685913174"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/1b1b0f64887be67b24dc73f1f8330e6d9ecbda6f7c74b6f0d1cac56f4fab5947.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 317179,
+        "sha256": "1b1b0f64887be67b24dc73f1f8330e6d9ecbda6f7c74b6f0d1cac56f4fab5947"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/762d5bc47b47d006f05b6608c646a9341955be7422807cff6851b452f9c8786a.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 506040,
+        "sha256": "762d5bc47b47d006f05b6608c646a9341955be7422807cff6851b452f9c8786a"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/71f500285cc16c9155a27a5d88fb849fa21ce14ca409fb3817a2c3a5ce8bc4bf.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 473743,
+        "sha256": "71f500285cc16c9155a27a5d88fb849fa21ce14ca409fb3817a2c3a5ce8bc4bf"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/5314fb6b0fcc8685422979114b59d9ecb9c28b5bf985b7c7b8457b9ada42fef2.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 58568,
+        "sha256": "5314fb6b0fcc8685422979114b59d9ecb9c28b5bf985b7c7b8457b9ada42fef2"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/2dcd96112c3c6e3f578427dcf96955c611afca995afe88a120a6d86affde6646.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 548542,
+        "sha256": "2dcd96112c3c6e3f578427dcf96955c611afca995afe88a120a6d86affde6646"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/7ec581b984854d70ca5a042d23881b423cfae7d61f06ec2f1d12e8e6f338f68b.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 682356,
+        "sha256": "7ec581b984854d70ca5a042d23881b423cfae7d61f06ec2f1d12e8e6f338f68b"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/59301a0ccaf52dc88f77648e7a3888d299a8dac83a5a431945a31dd9fa55f3ec.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 595903,
+        "sha256": "59301a0ccaf52dc88f77648e7a3888d299a8dac83a5a431945a31dd9fa55f3ec"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/7c65c9318ba8cceb44f117671f7370ce87b422c1ac9138453d4a0b4e534ec39e.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 597696,
+        "sha256": "7c65c9318ba8cceb44f117671f7370ce87b422c1ac9138453d4a0b4e534ec39e"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/48ac5e89da4052dc5e69a3a77137764f0a3c154e1630dc1a64b32aec51dca6c4.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 558341,
+        "sha256": "48ac5e89da4052dc5e69a3a77137764f0a3c154e1630dc1a64b32aec51dca6c4"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/b913f6de6f65e5c608977b1caea10c429586e77d7132558ec9613804f0b0baad.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 492953,
+        "sha256": "b913f6de6f65e5c608977b1caea10c429586e77d7132558ec9613804f0b0baad"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/92362f6d6a107a289deee5f5c15379f5f6471e86a16869ee16f63b83c1a524a9.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 596020,
+        "sha256": "92362f6d6a107a289deee5f5c15379f5f6471e86a16869ee16f63b83c1a524a9"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/1dc1165bd666b2520ca04cd18c92b9a818772ed756f417b4cdc09511bd06642d.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 511865,
+        "sha256": "1dc1165bd666b2520ca04cd18c92b9a818772ed756f417b4cdc09511bd06642d"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/12e993efc737a83e0260270c2dae4d5a4c209ca4d6b9ad9cd5ac4bb44d0be089.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 95230,
+        "sha256": "12e993efc737a83e0260270c2dae4d5a4c209ca4d6b9ad9cd5ac4bb44d0be089"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/13654c410b15a853a02b3abf32a4b0a35ae89dc6ac381d5e6f68db3e4c9cc6a3.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 88145,
+        "sha256": "13654c410b15a853a02b3abf32a4b0a35ae89dc6ac381d5e6f68db3e4c9cc6a3"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/d33e146f611ea6df082500a06dbd79d344cc1c7839c9a1ffa132d8d037865c97.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 623726,
+        "sha256": "d33e146f611ea6df082500a06dbd79d344cc1c7839c9a1ffa132d8d037865c97"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/00302ea16fdccddc8d249e494ed8998fb96d786a6bfe01a4fc6edd6a33bcffb6.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 263784,
+        "sha256": "00302ea16fdccddc8d249e494ed8998fb96d786a6bfe01a4fc6edd6a33bcffb6"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/ac5c21184347a153ebf2fc55d97a1132d202b518aeb7a8c5eb569194388faa64.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1706466,
+        "sha256": "ac5c21184347a153ebf2fc55d97a1132d202b518aeb7a8c5eb569194388faa64"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/86295033f6a749c49e12fd0ffecf46d7c4024532ffabf8a636bbb0349638740e.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1062597,
+        "sha256": "86295033f6a749c49e12fd0ffecf46d7c4024532ffabf8a636bbb0349638740e"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/19e375729041a10be607eac3d05115b443bd27e3e036015bd9bfc6f80d3302a9.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 1373,
+        "sha256": "19e375729041a10be607eac3d05115b443bd27e3e036015bd9bfc6f80d3302a9"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/a612e9a1a478d1cb399eedcae8081669af59c2a846fb75b077bc69967a8fdd52.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 45617,
+        "sha256": "a612e9a1a478d1cb399eedcae8081669af59c2a846fb75b077bc69967a8fdd52"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/92250018416abe635a2c9ecc2f984fe8b0b03eec377919cae88c15be4f3ef7e3.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 40290,
+        "sha256": "92250018416abe635a2c9ecc2f984fe8b0b03eec377919cae88c15be4f3ef7e3"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/5508ad7cc15fb80aa60ae1eb45525a0a054f6e6f0384a077f393348489014055.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 573931,
+        "sha256": "5508ad7cc15fb80aa60ae1eb45525a0a054f6e6f0384a077f393348489014055"
+      },
+      {
+        "path": "assets/world-v1/shared-h-01/bb922dd28b0ffc6cde60842ed98d7491ce7f572d95ded4e9428a8786817ec68b.png",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 506857,
+        "sha256": "bb922dd28b0ffc6cde60842ed98d7491ce7f572d95ded4e9428a8786817ec68b"
+      }
+    ]
+  },
+  "preExistingIAndH1Prerequisites": {
+    "stagePolicy": "Existing baseline dependencies; verify they are already in the independent I/H1 backup before deciding whether any extra files need staging. Do not re-stage unrelated historical variants.",
+    "files": [
+      {
+        "path": ".runtime/world-v1-published/20261114H1/assets/world-v1/world.json",
+        "exists": true,
+        "gitTracked": false,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 74926283,
+        "sha256": "f6aba3acaffcdc56ab50a740f7eddf168952d5d8cabd2544ecea0b0832122f45"
+      },
+      {
+        "path": ".runtime/world-v1-published/20261114I/assets/world-v1/world.json",
+        "exists": true,
+        "gitTracked": false,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 65964888,
+        "sha256": "42524cc7aaf201547bd92b9412a386fe9fd65a6e4c82d2106f048c7790e9ae49"
+      },
+      {
+        "path": "assets/production/world-v1/interiors-g/frozen.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 6324,
+        "sha256": "8cd1cbad4e78620a26fb3e9bd6753404982d426a5b5ab40500673c9d521577c6"
+      },
+      {
+        "path": "assets/production/world-v1/interiors-g/patches.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 26192700,
+        "sha256": "07c74ee52126c03abf605ea9c709f4089c8fd126ee0c8cd9bbe0f9af4d1f51bd"
+      },
+      {
+        "path": "assets/production/world-v1/interiors-g/plan.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 36383555,
+        "sha256": "cc9dbc20b03c8da12012bd30542d46d02b8ae7de53f200e5d78e571776a734e1"
+      },
+      {
+        "path": "assets/production/world-v1/interiors-g/source-inventory.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 25554588,
+        "sha256": "3bf18ce129c9b89cda52579682f2b2fe3f3fc4f80a501b665795ef7b04147a9a"
+      },
+      {
+        "path": "assets/production/world-v1/regions/academy/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 332694,
+        "sha256": "2e366cbb3e1a76773848b41882f562ee09798aa5dfc9873b72a99a117639f61f"
+      },
+      {
+        "path": "assets/production/world-v1/regions/ancient/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 36328,
+        "sha256": "217166002d039da16bfe302bf86c9f9655635b65795cf5d460d129ff68f785d0"
+      },
+      {
+        "path": "assets/production/world-v1/regions/anime/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 38338,
+        "sha256": "8cbb3a0e032562eec03bcffae6fcd16f47d6cd43f8ec747a23fcdbc786ac2de2"
+      },
+      {
+        "path": "assets/production/world-v1/regions/common/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 20368632,
+        "sha256": "3446a5e2089221400a1a57acacda748193a9fa3832a2c80fcb1d438cc8efe17d"
+      },
+      {
+        "path": "assets/production/world-v1/regions/forest/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 265049,
+        "sha256": "48521f1050f9f725bb636e95147c7c1a20790568ae5bb7470be936941a56ab08"
+      },
+      {
+        "path": "assets/production/world-v1/regions/ground-reference.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 436715,
+        "sha256": "c6f11a8f97e7792de75aff1c69ac11a0748e95c8045e6c39719c97b670c275a9"
+      },
+      {
+        "path": "assets/production/world-v1/regions/ocean/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 228880,
+        "sha256": "80b5d1b03731973b4679dd96ff960f1857bae6d9318038591d2997882f0c79f0"
+      },
+      {
+        "path": "assets/production/world-v1/regions/sky/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 107090,
+        "sha256": "d126c402ecf001ddaf7742d0da3f2845f3e3552264f85cf28eeb8b55bfd4a9e0"
+      },
+      {
+        "path": "assets/production/world-v1/regions/underground/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 71265,
+        "sha256": "20d77591cee9de564caf0e3b18158f3a63b7de1294d80ec6983cdce0d78fcefa"
+      },
+      {
+        "path": "assets/production/world-v1/seasonal/classification.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 830005,
+        "sha256": "39f7226e7081b3df17a2c5af8f6c88b7f8238fef230cf3f3218b1f6fc64747dc"
+      },
+      {
+        "path": "assets/production/world-v1/seasonal/editable.blend",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 111828493,
+        "sha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93"
+      },
+      {
+        "path": "assets/production/world-v1/seasonal/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 891496,
+        "sha256": "7b9f864dc807c254983664c7ae493493a06cb28bbcef9338530f9ab1953f1050"
+      },
+      {
+        "path": "assets/production/world-v1/shops-h2/books-02/legacy-conservation.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 2912,
+        "sha256": "362dca13ab2eac034495938f04e73591f8ff5d3d7e9839216e9dcf04b0138297"
+      },
+      {
+        "path": "assets/production/world-v1/shops-h2/books-02/legacy-furnishings/editable.blend",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 25581526,
+        "sha256": "89a10031ce56e0a53808554f000cd41d621f12baa0c728ca985f6554e23f8d6e"
+      },
+      {
+        "path": "assets/production/world-v1/shops-h2/books-02/legacy-furnishings/interiors-g-common-preserved-without-books.glb",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 21783440,
+        "sha256": "d34fe86eccf9f985dcc22ea855a242760c60759588258363aa53c991639d4fc9"
+      },
+      {
+        "path": "assets/production/world-v1/shops-h2/books-02/legacy-furnishings/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 3624364,
+        "sha256": "dbc80fc9fc451120420a6e71a988e20a3ebf54df9aec1e7e466a73b30765e446"
+      },
+      {
+        "path": "assets/production/world-v1/shops-h2/books-02/legacy-shell/common-interiors-g-preserved-without-books.glb",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 100911584,
+        "sha256": "ad40a22e0bbf0fedd589c375799bbe9ae1870e149628b2baaca6241fb09fec4e"
+      },
+      {
+        "path": "assets/production/world-v1/shops-h2/books-02/legacy-shell/editable.blend",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 345205468,
+        "sha256": "031f71373c5309745fc8525498178dd2a7ab6196c6e04d75d2c477d509fab395"
+      },
+      {
+        "path": "assets/production/world-v1/shops-h2/books-02/legacy-shell/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 15062828,
+        "sha256": "fd2f501555902d3803fbbfef503fb2f1f576f930e4ae8277aac2b2c59e1d6dc7"
+      },
+      {
+        "path": "assets/production/world-v1/shops-h2/books-02/migration-patch.json",
+        "exists": true,
+        "gitTracked": false,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 23356395,
+        "sha256": "8d026a72a8c6262eb4c9563d8088df3f4774fb95b1dee84e22a72b894000207c"
+      },
+      {
+        "path": "assets/production/world-v1/terrain/shared-terrain.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 32425,
+        "sha256": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe"
+      },
+      {
+        "path": "assets/world-v1/rides/layout.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 15172163,
+        "sha256": "bb348280688e12bf5020f8454375432b7b0239aebeff32aabac47ce42cb3cc45"
+      },
+      {
+        "path": "assets/world-v1/seasonal.glb",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 43933720,
+        "sha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49"
+      },
+      {
+        "path": "assets/world-v1/terrain-extra-colliders.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 7785,
+        "sha256": "7e2beb2e3bacefd63b8fb205974cb7eadc6ba4a2dd45db41659640d4172067e9"
+      },
+      {
+        "path": "docs/masterplan-2026-11-13/masterplan-v1.json",
+        "exists": true,
+        "gitTracked": true,
+        "gitIgnoredByRules": false,
+        "forceAddNeededIfSelected": false,
+        "bytes": 37244,
+        "sha256": "3fedc1fd5f3d39d506bdcaffa674d169a3d77f13a85719c3404709207b4cf3da"
+      }
+    ],
+    "folders": [
+      "assets/production/world-v1/shops-h2/books-02/legacy-shell",
+      "assets/production/world-v1/shops-h2/books-02/legacy-furnishings",
+      "assets/production/world-v1/shops-h2/books-04",
+      "assets/production/world-v1/shops-h2/books-05",
+      "assets/production/world-v1/shops-h2/books-06",
+      "assets/production/world-v1/regions/common/runtime-textures"
+    ],
+    "sourceLibrarySupport": [
+      {
+        "path": "tools/world-v1-build-common.py",
+        "exists": true,
+        "sha256": "0b3f08ab0749e6ed9dfbcacf39a63e3de90e8548fab767cce7a3c2b0213d552b",
+        "gitTracked": true
+      },
+      {
+        "path": "tools/world-v1-build-festival.py",
+        "exists": true,
+        "sha256": "4495234fe65ccc34bef89f7b1cb56cc2ab9236493a520ffb8965d6a11ea9c74c",
+        "gitTracked": true
+      },
+      {
+        "path": "tools/world-v1-build-seasonal.py",
+        "exists": true,
+        "sha256": "493ec30a8b121ae8cccf03cffd2e9d73e828d3f575afdcc5588e8c59011306cd",
+        "gitTracked": true
+      }
+    ]
+  },
+  "retainedFailureAndNativeLogs": [
+    {
+      "path": "output/J-five-facades-day-night-native-01.txt",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 261,
+      "sha256": "38131921845c44b614cfbfb0b457c410ef53697539f7c111328bdf3797f3e029"
+    },
+    {
+      "path": "output/J-five-facades-day-night-native-02.txt",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 252,
+      "sha256": "94e1e7e50165a7ee90a3332dfce49e1e716d467ef8698ca57285a18d69a1bb8e"
+    },
+    {
+      "path": "output/J-five-facades-day-night-native-03.txt",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 6803,
+      "sha256": "4e9625a8d43bf049943ff3245cb50cb6d8bb34ca7283b9d93a3a3f438c9e0642"
+    },
+    {
+      "path": "output/J-five-facades-day-night-native-final.txt",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 7847,
+      "sha256": "bf90bac0c049bd0fa3f12c6ecb6187e40af4d133df721bc728afc2fa3e95b34d"
+    },
+    {
+      "path": "output/J-five-shop-compression.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 727,
+      "sha256": "70b8419bc36f43fc000f9df7cf2ed4dcd676cf47d6d14eac8a57d15dd06a5ffd"
+    },
+    {
+      "path": "output/J-five-shop-full-environment-routes.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 43,
+      "sha256": "4819320769e2feb4724e2f8afd14566533624e95c7e3105f2cbf1a3ea91abcb8"
+    },
+    {
+      "path": "output/J-five-shop-full-fallback-recheck.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 265,
+      "sha256": "1531f2d764ad953f1bacf43cb5717eb485ed319916ef4a1bdd9015e876b614af"
+    },
+    {
+      "path": "output/J-parade-lane-single-readonly-repro.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3870,
+      "sha256": "aae32d9d651c47f5952af902b46bdcce0dfee99a6ad4f2500f336914d531d51d"
+    },
+    {
+      "path": "output/J06-final-verification-walk-v2.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 456,
+      "sha256": "3d4ed408fa00b4e06d14820376700c153fa75def928de5a69201ad98c87df767"
+    },
+    {
+      "path": "output/J06-final-verification.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 456,
+      "sha256": "3d4ed408fa00b4e06d14820376700c153fa75def928de5a69201ad98c87df767"
+    },
+    {
+      "path": "output/J06-five-shop-blend-proxy-audit.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 448,
+      "sha256": "6b6a0c81016911338c8a7cae54b8610b81fe2e0cdc382d7ae5a3b046ac705a2a"
+    },
+    {
+      "path": "output/J06-five-shop-blend-proxy-final-audit.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 448,
+      "sha256": "544fb0b2a598af2de161088d3b283415c623f01e93980c689e3f0c050d66c58d"
+    },
+    {
+      "path": "output/J06-five-shop-routes.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 44,
+      "sha256": "2de0241f7b52f0e7b1f0b1ae51420e4a1655f4f07d1a275fd0c23d75672cdb79"
+    },
+    {
+      "path": "output/J06-future-exporter-verification.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 295,
+      "sha256": "429fa7b8b88d10cd7cfd27b90dad9dd35ee7344b832934588a58f4149619864d"
+    },
+    {
+      "path": "output/J06-negative-collision-controls-first-fly-error.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 648,
+      "sha256": "7f6e8b13b832f3f61e7a30fec63a785c6b7db388b4e853809af9531211ba30bb"
+    },
+    {
+      "path": "output/J06-negative-collision-controls-walk-v2.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 449,
+      "sha256": "dec89009be9cd8285ab8bfe9e6ea8df3a2904e64e38a57a6d88ef6c9bb8ccb2f"
+    },
+    {
+      "path": "output/J06-negative-collision-controls.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 648,
+      "sha256": "7f6e8b13b832f3f61e7a30fec63a785c6b7db388b4e853809af9531211ba30bb"
+    },
+    {
+      "path": "output/J06-parade-glass-correction-final.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 300,
+      "sha256": "4b74fc2eb96a7586716aa33def0cf2c3806a64c385db9af7b1671d9729318dd9"
+    },
+    {
+      "path": "output/J06-parade-glass-correction-walk-v2.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 300,
+      "sha256": "4b74fc2eb96a7586716aa33def0cf2c3806a64c385db9af7b1671d9729318dd9"
+    },
+    {
+      "path": "output/J06-parade-glass-correction.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 300,
+      "sha256": "4b74fc2eb96a7586716aa33def0cf2c3806a64c385db9af7b1671d9729318dd9"
+    },
+    {
+      "path": "output/J06-park-architecture-before-01.tap",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 141385,
+      "sha256": "35bbc39b83912a929567c3bb0eebdfbc4d13041cd04a51f7529df9b3a4530787"
+    },
+    {
+      "path": "output/J06-park-architecture-full-01.tap",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 101460,
+      "sha256": "fcc8fbbdfbdb6af6f4d193f4f5029bc7ec329ff5744645e5710e4d9c1ba0eb98"
+    },
+    {
+      "path": "output/J06-park-architecture-full-02.tap",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 27806,
+      "sha256": "043930e29968ae764c86c8ac9c17beda6f0aa2d435dba74b0940afbfafe5de29"
+    },
+    {
+      "path": "output/J06-park-architecture-full-03.tap",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 101745,
+      "sha256": "a700a17b9bb9e4b6cd58328e211e2401f826526ffbc55e7a90c793503e256e65"
+    },
+    {
+      "path": "output/J06-park-architecture-negative-01.tap",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1633,
+      "sha256": "2729ce1aeb1ec5e1ca27b2f4fc61caee75204e93f76a9235c28b969f8cf3ce61"
+    },
+    {
+      "path": "output/J06-park-architecture-negative-02.tap",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 1923,
+      "sha256": "187a5587d29db1d011aa36f76622b6161dd094bd8c049a00917c97d02af0f810"
+    },
+    {
+      "path": "output/J06-remaining-indoor-space-final-run.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 5676,
+      "sha256": "92c6451ba979e6f2713f750d0f955b05000669f73dae4d07e2126350d46485f2"
+    },
+    {
+      "path": "output/J06-remaining-indoor-space-invocation-error.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 813,
+      "sha256": "7555f2b24ba4bdab405a4feeda4686a2972a45ec6b17d240727de495163a10bc"
+    },
+    {
+      "path": "output/J06-remaining-indoor-space-run.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 813,
+      "sha256": "7555f2b24ba4bdab405a4feeda4686a2972a45ec6b17d240727de495163a10bc"
+    },
+    {
+      "path": "output/five-legacy-common-source.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 3360,
+      "sha256": "64821abb02080a2e1e2232ee844c0ce48e2d41dd30ee1dfce17a92fdf6acd7d6"
+    },
+    {
+      "path": "output/five-legacy-furnishings-seasonal-source.log",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 2560,
+      "sha256": "b29479f69342fdb5f9863182a8cae4ed4f601c2d21b52ae67482a9f86de58349"
+    },
+    {
+      "path": "output/remaining-indoor-arrivals-incomplete-environment-first.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 142775,
+      "sha256": "418557692add64c870d7d6eeb9f13eb7d03825424037a942fcb84eb8bcb7d8a8"
+    },
+    {
+      "path": "output/remaining-indoor-sightlines-incomplete-environment-first.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 178218,
+      "sha256": "503052a3f685bc5eb04fb3ab273f5704305170d83503e05e689b1b0a3b342968"
+    },
+    {
+      "path": "output/remaining-indoor-space-audit-incomplete-environment-first.json",
+      "exists": true,
+      "gitTracked": false,
+      "gitIgnoredByRules": false,
+      "forceAddNeededIfSelected": false,
+      "bytes": 457478,
+      "sha256": "401f43818819d36bb4af81ede1d0e83d8b456f10dc538e99055583dae3797ea9"
+    }
+  ],
+  "externalInstalledPrerequisites": [
+    {
+      "path": "C:/Program Files/Blender Foundation/Blender 5.2/blender.exe",
+      "role": "Existing Blender 5.2 CPU authoring/source probe; not copied or run by this inventory.",
+      "exists": true
+    },
+    {
+      "path": "C:/Program Files/Blender Foundation/Blender 5.2/5.2/python/bin/python.exe",
+      "role": "Existing bundled Python/numpy used by raw GLB preservation.",
+      "exists": true
+    },
+    {
+      "path": "C:/Program Files/Blender Foundation/Blender 5.2/5.2/scripts/addons_core/io_scene_gltf2/bf_intern_meshopt_bridge.dll",
+      "role": "Pinned installed lossless encoder dependency referenced by compress-world-v1-h-glb.py.",
+      "exists": true
+    },
+    {
+      "path": "C:/Windows/Fonts/msyh.ttc",
+      "role": "System font required by authored sign source; do not copy/distribute as a new asset.",
+      "exists": true
+    }
+  ],
+  "replayCautions": [
+    "This is a dependency inventory, not authorization to rerun mutating authoring/apply tools against the live J world. Replays need the indicated immutable I/H1 inputs or a private copy.",
+    "preserve-world-v1-h2-legacy-glb.py is used for its GLB class through AST; its top-level I repair script should not be blindly executed as J replay.",
+    "J06-dev validators reference output/J06-five-shop-collision-world-candidate.json; this is a J-only metadata replay input, not an unintegrated K world.",
+    "No Blender, GPU, browser, service, git stage or commit was run. Files are inventoried statically from actual script/manifest references."
+  ],
+  "explicitExclusions": {
+    "KStatus": "K remains an unintegrated candidate; neither K completion nor K integration is claimed.",
+    "excludedProductionDirectories": [
+      "assets/production/world-v1/interior-fixes-k",
+      "assets/production/world-v1/shops-h2/five-01",
+      "assets/production/world-v1/shops-h2/five-02"
+    ],
+    "excludedWorldCandidates": [
+      "output/K-interior-world-candidate.json",
+      "assets/production/world-v1/interior-fixes-k/sky-wind-tea-01/candidate-world.json",
+      ".runtime/k-sky-wind-tea-physics"
+    ],
+    "excludedKModelDependentTools": [
+      "tools/integrate-world-v1-interior-fixes-k.mjs",
+      "tools/world-v1-build-sky-wind-tea-access-k.py",
+      "tools/world-v1-build-anime-house3-lantern-clearance-k.py",
+      "tools/verify-world-v1-sky-wind-tea-access-k.mjs",
+      "tools/verify-world-v1-anime-house3-clearance-k.mjs"
+    ],
+    "excludedOtherAssets": "Unrelated historical cast/character variants, unrelated prior production iterations, transient unrelated browser captures and K model/render assets."
+  },
+  "missingRequiredFiles": [],
+  "stageOrCommitPerformed": false,
+  "productOrAssetMetadataWritten": false,
+  "declaredShaVerificationBindings": [
+    {
+      "owner": "selectors.inputs",
+      "path": "assets/world-v1/world.json",
+      "expectedSha256": "09316a842b807e807b65fb23f0f9eab7255dd475ccf976c2cb1ebe82ebbc5222",
+      "currentSha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5",
+      "exists": true,
+      "matches": false,
+      "classification": "historical world provenance only; current J is intentionally newer"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "output/world-v1-main-street-five-shop-footprints.json",
+      "expectedSha256": "906aabeb1840b808e9b72eb2fd7874f98ef51c9bafc711abd765087abea1dbc0",
+      "currentSha256": "906aabeb1840b808e9b72eb2fd7874f98ef51c9bafc711abd765087abea1dbc0",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "assets/production/world-v1/interiors-g/source-inventory.json",
+      "expectedSha256": "3bf18ce129c9b89cda52579682f2b2fe3f3fc4f80a501b665795ef7b04147a9a",
+      "currentSha256": "3bf18ce129c9b89cda52579682f2b2fe3f3fc4f80a501b665795ef7b04147a9a",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "assets/production/world-v1/seasonal/classification.json",
+      "expectedSha256": "39f7226e7081b3df17a2c5af8f6c88b7f8238fef230cf3f3218b1f6fc64747dc",
+      "currentSha256": "39f7226e7081b3df17a2c5af8f6c88b7f8238fef230cf3f3218b1f6fc64747dc",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "tools/world-v1-build-common.py",
+      "expectedSha256": "0b3f08ab0749e6ed9dfbcacf39a63e3de90e8548fab767cce7a3c2b0213d552b",
+      "currentSha256": "0b3f08ab0749e6ed9dfbcacf39a63e3de90e8548fab767cce7a3c2b0213d552b",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "tools/world-v1-build-festival.py",
+      "expectedSha256": "4495234fe65ccc34bef89f7b1cb56cc2ab9236493a520ffb8965d6a11ea9c74c",
+      "currentSha256": "4495234fe65ccc34bef89f7b1cb56cc2ab9236493a520ffb8965d6a11ea9c74c",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "tools/world-v1-build-seasonal.py",
+      "expectedSha256": "493ec30a8b121ae8cccf03cffd2e9d73e828d3f575afdcc5588e8c59011306cd",
+      "currentSha256": "493ec30a8b121ae8cccf03cffd2e9d73e828d3f575afdcc5588e8c59011306cd",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "tools/world-v1-build-interiors-g.py",
+      "expectedSha256": "1de973cf30dd5cb922e926343855c13e5c311c4d0b3a0f293e07dcff4706133a",
+      "currentSha256": "1de973cf30dd5cb922e926343855c13e5c311c4d0b3a0f293e07dcff4706133a",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "output/five-legacy-source-selector-audit.json",
+      "expectedSha256": "0170962bffa6588c60ee06b65923da1e1bcf7814dac49ef4f6e8a9f83befa3e6",
+      "currentSha256": "0170962bffa6588c60ee06b65923da1e1bcf7814dac49ef4f6e8a9f83befa3e6",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "output/five-planter-real-source-all.json",
+      "expectedSha256": "d252b12515f903becac02332ac69ecc9e77925f82bdf8ddbcc24331a42519e38",
+      "currentSha256": "d252b12515f903becac02332ac69ecc9e77925f82bdf8ddbcc24331a42519e38",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "output/five-relocation-actual-common.json",
+      "expectedSha256": "1313a2bf5f43456c4fd187f712bc4fbc69bae0185ef69204faa8689709343f3e",
+      "currentSha256": "1313a2bf5f43456c4fd187f712bc4fbc69bae0185ef69204faa8689709343f3e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.inputs",
+      "path": "output/five-relocation-actual-seasonal.json",
+      "expectedSha256": "9671dde8784b9548f5bd105cc12b031680791c2b99cd7d35608fb55a3e032e45",
+      "currentSha256": "9671dde8784b9548f5bd105cc12b031680791c2b99cd7d35608fb55a3e032e45",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable selector evidence/source"
+    },
+    {
+      "owner": "selectors.sourceAssets.common",
+      "path": "assets/production/world-v1/shops-h2/books-02/legacy-shell/editable.blend",
+      "expectedSha256": "031f71373c5309745fc8525498178dd2a7ab6196c6e04d75d2c477d509fab395",
+      "currentSha256": "031f71373c5309745fc8525498178dd2a7ab6196c6e04d75d2c477d509fab395",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "selectors.sourceAssets.furnishings",
+      "path": "assets/production/world-v1/shops-h2/books-02/legacy-furnishings/editable.blend",
+      "expectedSha256": "89a10031ce56e0a53808554f000cd41d621f12baa0c728ca985f6554e23f8d6e",
+      "currentSha256": "89a10031ce56e0a53808554f000cd41d621f12baa0c728ca985f6554e23f8d6e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "selectors.sourceAssets.seasonal",
+      "path": "assets/production/world-v1/seasonal/editable.blend",
+      "expectedSha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93",
+      "currentSha256": "3b678b4efc5c3515917d2b1fb8b59f0a993cf59f1e4fcc8285a27c209729ca93",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.common",
+      "path": "assets/production/world-v1/shops-h2/books-02/legacy-shell/common-interiors-g-preserved-without-books.glb",
+      "expectedSha256": "ad40a22e0bbf0fedd589c375799bbe9ae1870e149628b2baaca6241fb09fec4e",
+      "currentSha256": "ad40a22e0bbf0fedd589c375799bbe9ae1870e149628b2baaca6241fb09fec4e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.common",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/editable.blend",
+      "expectedSha256": "f62c6ae5e539e13f6c054e21e1f76e42bf7e5103ca8c2bf40eae66e23c135d0e",
+      "currentSha256": "f62c6ae5e539e13f6c054e21e1f76e42bf7e5103ca8c2bf40eae66e23c135d0e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.common",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/legacy-common-preserved.glb",
+      "expectedSha256": "e9ee30ad4c7b9e47db0bf38138d644c0ed621fd8607cb7983505d7b12e17b56d",
+      "currentSha256": "e9ee30ad4c7b9e47db0bf38138d644c0ed621fd8607cb7983505d7b12e17b56d",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.furnishings",
+      "path": "assets/production/world-v1/shops-h2/books-02/legacy-furnishings/interiors-g-common-preserved-without-books.glb",
+      "expectedSha256": "d34fe86eccf9f985dcc22ea855a242760c60759588258363aa53c991639d4fc9",
+      "currentSha256": "d34fe86eccf9f985dcc22ea855a242760c60759588258363aa53c991639d4fc9",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.furnishings",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-furnishings/editable.blend",
+      "expectedSha256": "8615b960fb0c906f756a1bc0d7aafd5a4330f52b1d610f8aa020dfa7862af556",
+      "currentSha256": "8615b960fb0c906f756a1bc0d7aafd5a4330f52b1d610f8aa020dfa7862af556",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.furnishings",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-furnishings/legacy-furnishings-preserved.glb",
+      "expectedSha256": "f81d526570311d00913eab8b844495dee5b6104b9c36ccbe6c63b9bea9f68aa9",
+      "currentSha256": "f81d526570311d00913eab8b844495dee5b6104b9c36ccbe6c63b9bea9f68aa9",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.seasonal",
+      "path": "assets/world-v1/seasonal.glb",
+      "expectedSha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49",
+      "currentSha256": "49f3a41890736fc46d19f86e4aa46dae2ef3fa357c178d073fd466e249bd3f49",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.seasonal",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/editable.blend",
+      "expectedSha256": "0e15c94c9327ee3b1cae2a91420da5bd5d9e28fb11716efe2c3f545e4245f845",
+      "currentSha256": "0e15c94c9327ee3b1cae2a91420da5bd5d9e28fb11716efe2c3f545e4245f845",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five03.legacy.seasonal",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/legacy-seasonal-preserved.glb",
+      "expectedSha256": "2112c8215ebec03485bc823eedb260fbd271ff9840bf94dd44b346a609913d1c",
+      "currentSha256": "2112c8215ebec03485bc823eedb260fbd271ff9840bf94dd44b346a609913d1c",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five05.batch",
+      "path": "assets/production/world-v1/shops-h2/five-05/editable-tower-uv-conserved.blend",
+      "expectedSha256": "fdfa04d707e9be00b8b1bc8c955cc1a3104a36db5453d03c07f2540342125539",
+      "currentSha256": "fdfa04d707e9be00b8b1bc8c955cc1a3104a36db5453d03c07f2540342125539",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five05.batch.shop-apothecary-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/apothecary/shop-apothecary-h2.glb",
+      "expectedSha256": "2c29107d4e3e69ee4448c7bfac0d0a72cb22d5793d6b94be310f8613bda76873",
+      "currentSha256": "2c29107d4e3e69ee4448c7bfac0d0a72cb22d5793d6b94be310f8613bda76873",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five05.batch.shop-clockwork-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/clockwork/shop-clockwork-h2.glb",
+      "expectedSha256": "e023099da50cee7c9bae9e54e1b457be3607234434c2c7e03c6381364d7ea41c",
+      "currentSha256": "e023099da50cee7c9bae9e54e1b457be3607234434c2c7e03c6381364d7ea41c",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five05.batch.shop-lanterns-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/lanterns/shop-lanterns-h2.glb",
+      "expectedSha256": "497c86551360cb7c0662904b1cb01a0d42c031f638ce320e2e03d1760ebd7bc0",
+      "currentSha256": "497c86551360cb7c0662904b1cb01a0d42c031f638ce320e2e03d1760ebd7bc0",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five05.batch.shop-curios-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/curios/shop-curios-h2-uv-conserved.glb",
+      "expectedSha256": "b904355b84b11749efddc0f40109aad4aecc81d48b874ccc1feff98a0cfb3443",
+      "currentSha256": "b904355b84b11749efddc0f40109aad4aecc81d48b874ccc1feff98a0cfb3443",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "five05.batch.shop-tailor-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/tailor/shop-tailor-h2.glb",
+      "expectedSha256": "af651a732726e9ac3720cdd7721b4563b37178933fba633b7e38176cf18a294b",
+      "currentSha256": "af651a732726e9ac3720cdd7721b4563b37178933fba633b7e38176cf18a294b",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.source.common",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-common/legacy-common-preserved.glb",
+      "expectedSha256": "e9ee30ad4c7b9e47db0bf38138d644c0ed621fd8607cb7983505d7b12e17b56d",
+      "currentSha256": "e9ee30ad4c7b9e47db0bf38138d644c0ed621fd8607cb7983505d7b12e17b56d",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.glb.common",
+      "path": "assets/world-v1/shops-j-01/common.glb",
+      "expectedSha256": "2d06e9ca39f26f8fd2c738cda6b1db0262085aaa51e5c57d00d69a0a07e8271d",
+      "currentSha256": "2d06e9ca39f26f8fd2c738cda6b1db0262085aaa51e5c57d00d69a0a07e8271d",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.source.interiors-g-common",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-furnishings/legacy-furnishings-preserved.glb",
+      "expectedSha256": "f81d526570311d00913eab8b844495dee5b6104b9c36ccbe6c63b9bea9f68aa9",
+      "currentSha256": "f81d526570311d00913eab8b844495dee5b6104b9c36ccbe6c63b9bea9f68aa9",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.glb.interiors-g-common",
+      "path": "assets/world-v1/shops-j-01/interiors-g-common.glb",
+      "expectedSha256": "5936e981accfee4ea0b955a80b7f5a4f060285dd17c82a2caf0f72b1122ebbe9",
+      "currentSha256": "5936e981accfee4ea0b955a80b7f5a4f060285dd17c82a2caf0f72b1122ebbe9",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.source.seasonal",
+      "path": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/legacy-seasonal-preserved.glb",
+      "expectedSha256": "2112c8215ebec03485bc823eedb260fbd271ff9840bf94dd44b346a609913d1c",
+      "currentSha256": "2112c8215ebec03485bc823eedb260fbd271ff9840bf94dd44b346a609913d1c",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.glb.seasonal",
+      "path": "assets/world-v1/shops-j-01/seasonal.glb",
+      "expectedSha256": "e4d096a83cddbe86a8183b7625c46c37f32ba7383af0b8f5dfef64b8314ba02e",
+      "currentSha256": "e4d096a83cddbe86a8183b7625c46c37f32ba7383af0b8f5dfef64b8314ba02e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.source.shop-apothecary-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/apothecary/shop-apothecary-h2.glb",
+      "expectedSha256": "2c29107d4e3e69ee4448c7bfac0d0a72cb22d5793d6b94be310f8613bda76873",
+      "currentSha256": "2c29107d4e3e69ee4448c7bfac0d0a72cb22d5793d6b94be310f8613bda76873",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.glb.shop-apothecary-h2",
+      "path": "assets/world-v1/shops-j-01/shop-apothecary-h2.glb",
+      "expectedSha256": "ad2ec6740625e3231d4b4d1d4dcb40c88b1be85d3bc88d4ceb5b2f1d56f44634",
+      "currentSha256": "ad2ec6740625e3231d4b4d1d4dcb40c88b1be85d3bc88d4ceb5b2f1d56f44634",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.source.shop-clockwork-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/clockwork/shop-clockwork-h2.glb",
+      "expectedSha256": "e023099da50cee7c9bae9e54e1b457be3607234434c2c7e03c6381364d7ea41c",
+      "currentSha256": "e023099da50cee7c9bae9e54e1b457be3607234434c2c7e03c6381364d7ea41c",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.glb.shop-clockwork-h2",
+      "path": "assets/world-v1/shops-j-01/shop-clockwork-h2.glb",
+      "expectedSha256": "2f5c0a145cd8e1eafd978c55afb2b93318d7ce45dde52dc700b2b73b97f3a210",
+      "currentSha256": "2f5c0a145cd8e1eafd978c55afb2b93318d7ce45dde52dc700b2b73b97f3a210",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.source.shop-lanterns-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/lanterns/shop-lanterns-h2.glb",
+      "expectedSha256": "497c86551360cb7c0662904b1cb01a0d42c031f638ce320e2e03d1760ebd7bc0",
+      "currentSha256": "497c86551360cb7c0662904b1cb01a0d42c031f638ce320e2e03d1760ebd7bc0",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.glb.shop-lanterns-h2",
+      "path": "assets/world-v1/shops-j-01/shop-lanterns-h2.glb",
+      "expectedSha256": "2c0379d983329020d01ee2f9ff2985365bf006532c94a880f81ba57ee73c8cff",
+      "currentSha256": "2c0379d983329020d01ee2f9ff2985365bf006532c94a880f81ba57ee73c8cff",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.source.shop-curios-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/curios/shop-curios-h2-uv-conserved.glb",
+      "expectedSha256": "b904355b84b11749efddc0f40109aad4aecc81d48b874ccc1feff98a0cfb3443",
+      "currentSha256": "b904355b84b11749efddc0f40109aad4aecc81d48b874ccc1feff98a0cfb3443",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.glb.shop-curios-h2",
+      "path": "assets/world-v1/shops-j-01/shop-curios-h2.glb",
+      "expectedSha256": "58a56f9741e95da2775790eaee240902b12faad506dca2ed2110cb2bc6e9ac05",
+      "currentSha256": "58a56f9741e95da2775790eaee240902b12faad506dca2ed2110cb2bc6e9ac05",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.source.shop-tailor-h2",
+      "path": "assets/production/world-v1/shops-h2/five-05/tailor/shop-tailor-h2.glb",
+      "expectedSha256": "af651a732726e9ac3720cdd7721b4563b37178933fba633b7e38176cf18a294b",
+      "currentSha256": "af651a732726e9ac3720cdd7721b4563b37178933fba633b7e38176cf18a294b",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.glb.shop-tailor-h2",
+      "path": "assets/world-v1/shops-j-01/shop-tailor-h2.glb",
+      "expectedSha256": "dcda75035ad84bef0e75ebf3cc125608646a0a04938a59c557e504e3ca57c055",
+      "currentSha256": "dcda75035ad84bef0e75ebf3cc125608646a0a04938a59c557e504e3ca57c055",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/e6e110fe0dc871f5d95830644bd44643a6a31648a4b4c54cba442b3f4204963e.png",
+      "expectedSha256": "e6e110fe0dc871f5d95830644bd44643a6a31648a4b4c54cba442b3f4204963e",
+      "currentSha256": "e6e110fe0dc871f5d95830644bd44643a6a31648a4b4c54cba442b3f4204963e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/1ef71afc6c0a684f62de5004c147022876213aee656e40475432a6200778fb90.png",
+      "expectedSha256": "1ef71afc6c0a684f62de5004c147022876213aee656e40475432a6200778fb90",
+      "currentSha256": "1ef71afc6c0a684f62de5004c147022876213aee656e40475432a6200778fb90",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/12efca2f4d602cac7d268028b8b6562197e317241e192da72059f9c95d909fbd.png",
+      "expectedSha256": "12efca2f4d602cac7d268028b8b6562197e317241e192da72059f9c95d909fbd",
+      "currentSha256": "12efca2f4d602cac7d268028b8b6562197e317241e192da72059f9c95d909fbd",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/1220ba1059e126255b5f39352632430232ebe3dd2f139784278374489232f5c8.png",
+      "expectedSha256": "1220ba1059e126255b5f39352632430232ebe3dd2f139784278374489232f5c8",
+      "currentSha256": "1220ba1059e126255b5f39352632430232ebe3dd2f139784278374489232f5c8",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/adf3572124546da7dda3c05bde6409dfe925743fd09eea0ee948a4e2d1b7fee0.png",
+      "expectedSha256": "adf3572124546da7dda3c05bde6409dfe925743fd09eea0ee948a4e2d1b7fee0",
+      "currentSha256": "adf3572124546da7dda3c05bde6409dfe925743fd09eea0ee948a4e2d1b7fee0",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/f0eea8a8ba96f81d624216ed884d0c3f39997d9c3a1a9ae2b159b32db71d7ebf.png",
+      "expectedSha256": "f0eea8a8ba96f81d624216ed884d0c3f39997d9c3a1a9ae2b159b32db71d7ebf",
+      "currentSha256": "f0eea8a8ba96f81d624216ed884d0c3f39997d9c3a1a9ae2b159b32db71d7ebf",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/6afc5fde67e829cf919ed8e39d573acc773cf971e1a6fdae3058cd8e2fc3852d.png",
+      "expectedSha256": "6afc5fde67e829cf919ed8e39d573acc773cf971e1a6fdae3058cd8e2fc3852d",
+      "currentSha256": "6afc5fde67e829cf919ed8e39d573acc773cf971e1a6fdae3058cd8e2fc3852d",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/e1e04afc022870cc1056522b892a4a63a46cad2801a34d48a9a740c91f26b286.png",
+      "expectedSha256": "e1e04afc022870cc1056522b892a4a63a46cad2801a34d48a9a740c91f26b286",
+      "currentSha256": "e1e04afc022870cc1056522b892a4a63a46cad2801a34d48a9a740c91f26b286",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/9867a4e83da48b41e04d7b86bb03fe9bbb984936a75e1a39a85f0a544fd87176.png",
+      "expectedSha256": "9867a4e83da48b41e04d7b86bb03fe9bbb984936a75e1a39a85f0a544fd87176",
+      "currentSha256": "9867a4e83da48b41e04d7b86bb03fe9bbb984936a75e1a39a85f0a544fd87176",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/67059f652aeebe7b65f119c484af2ad299dedad29a1528b55c88cbc0972abd9d.png",
+      "expectedSha256": "67059f652aeebe7b65f119c484af2ad299dedad29a1528b55c88cbc0972abd9d",
+      "currentSha256": "67059f652aeebe7b65f119c484af2ad299dedad29a1528b55c88cbc0972abd9d",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/c61ae0579436eaa167a7c685fed69f33dbf850ee6f8f4b1f0bf90b05475956c4.png",
+      "expectedSha256": "c61ae0579436eaa167a7c685fed69f33dbf850ee6f8f4b1f0bf90b05475956c4",
+      "currentSha256": "c61ae0579436eaa167a7c685fed69f33dbf850ee6f8f4b1f0bf90b05475956c4",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/00d075baaa327e31b9ff18c22e5090357612cf22b42dc92718285fac3c97f284.png",
+      "expectedSha256": "00d075baaa327e31b9ff18c22e5090357612cf22b42dc92718285fac3c97f284",
+      "currentSha256": "00d075baaa327e31b9ff18c22e5090357612cf22b42dc92718285fac3c97f284",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/0de612a92cf4a9cc6708ce4dd974eb386bd8cee1dc8f564c15494b876041c32a.png",
+      "expectedSha256": "0de612a92cf4a9cc6708ce4dd974eb386bd8cee1dc8f564c15494b876041c32a",
+      "currentSha256": "0de612a92cf4a9cc6708ce4dd974eb386bd8cee1dc8f564c15494b876041c32a",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/c6fddb2fd30692603c1199747bc9ed99f0cddbcff6b61115e4b350a878b7a077.png",
+      "expectedSha256": "c6fddb2fd30692603c1199747bc9ed99f0cddbcff6b61115e4b350a878b7a077",
+      "currentSha256": "c6fddb2fd30692603c1199747bc9ed99f0cddbcff6b61115e4b350a878b7a077",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/f51271f9ea3e18d9100352a70944d524f57ca5a7bbf8652376904d64129a0542.png",
+      "expectedSha256": "f51271f9ea3e18d9100352a70944d524f57ca5a7bbf8652376904d64129a0542",
+      "currentSha256": "f51271f9ea3e18d9100352a70944d524f57ca5a7bbf8652376904d64129a0542",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9.png",
+      "expectedSha256": "82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9",
+      "currentSha256": "82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524.png",
+      "expectedSha256": "f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524",
+      "currentSha256": "f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/62cabd6588917b17192fb99c8855a455031e9ab5fbe29189e619c7bb989285cd.png",
+      "expectedSha256": "62cabd6588917b17192fb99c8855a455031e9ab5fbe29189e619c7bb989285cd",
+      "currentSha256": "62cabd6588917b17192fb99c8855a455031e9ab5fbe29189e619c7bb989285cd",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/0778661138c34ce2a86db813f2c39f67062b4a3b37b6780be574aa75527ec342.png",
+      "expectedSha256": "0778661138c34ce2a86db813f2c39f67062b4a3b37b6780be574aa75527ec342",
+      "currentSha256": "0778661138c34ce2a86db813f2c39f67062b4a3b37b6780be574aa75527ec342",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/7c7b1b931761e628284180315a1d3d4696af08ca13adbeb5202c5bb396dd0482.png",
+      "expectedSha256": "7c7b1b931761e628284180315a1d3d4696af08ca13adbeb5202c5bb396dd0482",
+      "currentSha256": "7c7b1b931761e628284180315a1d3d4696af08ca13adbeb5202c5bb396dd0482",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/c5a3fe36aa09c1c509ee7eb2a34a5387471650873f8b906a2790eed23d8f50a7.png",
+      "expectedSha256": "c5a3fe36aa09c1c509ee7eb2a34a5387471650873f8b906a2790eed23d8f50a7",
+      "currentSha256": "c5a3fe36aa09c1c509ee7eb2a34a5387471650873f8b906a2790eed23d8f50a7",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/fa81cb460f5dff3ecfaba4fae48efa90b832f26a7d9f238ba2d74d6cd8f2c519.png",
+      "expectedSha256": "fa81cb460f5dff3ecfaba4fae48efa90b832f26a7d9f238ba2d74d6cd8f2c519",
+      "currentSha256": "fa81cb460f5dff3ecfaba4fae48efa90b832f26a7d9f238ba2d74d6cd8f2c519",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/875fdc988ad6671301b8a23607d99291ac4a9bd073cfa89b80ed50d021b3b2a8.png",
+      "expectedSha256": "875fdc988ad6671301b8a23607d99291ac4a9bd073cfa89b80ed50d021b3b2a8",
+      "currentSha256": "875fdc988ad6671301b8a23607d99291ac4a9bd073cfa89b80ed50d021b3b2a8",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/8d6d9c427b22425a65d0c53831018115bc575928f901411039cc94d91bd58706.png",
+      "expectedSha256": "8d6d9c427b22425a65d0c53831018115bc575928f901411039cc94d91bd58706",
+      "currentSha256": "8d6d9c427b22425a65d0c53831018115bc575928f901411039cc94d91bd58706",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/c29e6da8c48acfc68cad8e1cd86aa9362bd11c8bea0ebb9deebe5853a610df5b.png",
+      "expectedSha256": "c29e6da8c48acfc68cad8e1cd86aa9362bd11c8bea0ebb9deebe5853a610df5b",
+      "currentSha256": "c29e6da8c48acfc68cad8e1cd86aa9362bd11c8bea0ebb9deebe5853a610df5b",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/36cfc78a42129dbb598950ecc4d6d616a482e07f9233b47c4b377cff15b0797a.png",
+      "expectedSha256": "36cfc78a42129dbb598950ecc4d6d616a482e07f9233b47c4b377cff15b0797a",
+      "currentSha256": "36cfc78a42129dbb598950ecc4d6d616a482e07f9233b47c4b377cff15b0797a",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/01a550cb3cf471d6898963e7dbf9565643328a96e4aae53c2700c00f3993b76c.png",
+      "expectedSha256": "01a550cb3cf471d6898963e7dbf9565643328a96e4aae53c2700c00f3993b76c",
+      "currentSha256": "01a550cb3cf471d6898963e7dbf9565643328a96e4aae53c2700c00f3993b76c",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/650d330f000d6a02aae02ea4db8ba77af49ffe4272adee809bc383130ce510bc.png",
+      "expectedSha256": "650d330f000d6a02aae02ea4db8ba77af49ffe4272adee809bc383130ce510bc",
+      "currentSha256": "650d330f000d6a02aae02ea4db8ba77af49ffe4272adee809bc383130ce510bc",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/ca25e912313ce60b3cbcd504a585d46157f17752ea9c0e24bf1c20bd1f819b7e.png",
+      "expectedSha256": "ca25e912313ce60b3cbcd504a585d46157f17752ea9c0e24bf1c20bd1f819b7e",
+      "currentSha256": "ca25e912313ce60b3cbcd504a585d46157f17752ea9c0e24bf1c20bd1f819b7e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/4bd8f76c3a0d933496c269c27d6a96dfb0eabcc0d36bef04b875d71f35a1f2eb.png",
+      "expectedSha256": "4bd8f76c3a0d933496c269c27d6a96dfb0eabcc0d36bef04b875d71f35a1f2eb",
+      "currentSha256": "4bd8f76c3a0d933496c269c27d6a96dfb0eabcc0d36bef04b875d71f35a1f2eb",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/5a593b087935ed58c4b2259da3956e636ccffc98f4ca08d791987047d5a87d90.png",
+      "expectedSha256": "5a593b087935ed58c4b2259da3956e636ccffc98f4ca08d791987047d5a87d90",
+      "currentSha256": "5a593b087935ed58c4b2259da3956e636ccffc98f4ca08d791987047d5a87d90",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/9bd2eff07af3c2e955c7f783cef1bd73d65645ba4c91a7728bae30015df7b467.png",
+      "expectedSha256": "9bd2eff07af3c2e955c7f783cef1bd73d65645ba4c91a7728bae30015df7b467",
+      "currentSha256": "9bd2eff07af3c2e955c7f783cef1bd73d65645ba4c91a7728bae30015df7b467",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/8eece7f29190a372876784d6658119efbaaa40cb3ad496f512582d2f7276a019.png",
+      "expectedSha256": "8eece7f29190a372876784d6658119efbaaa40cb3ad496f512582d2f7276a019",
+      "currentSha256": "8eece7f29190a372876784d6658119efbaaa40cb3ad496f512582d2f7276a019",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/dad65cc30a9b513be906db27241b5056cc35573b885ca83bb6b816cf19e4bfe7.png",
+      "expectedSha256": "dad65cc30a9b513be906db27241b5056cc35573b885ca83bb6b816cf19e4bfe7",
+      "currentSha256": "dad65cc30a9b513be906db27241b5056cc35573b885ca83bb6b816cf19e4bfe7",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/b51acedcd3658140a54175130a9d34ac687cd17245643016fca43c195b9c02eb.png",
+      "expectedSha256": "b51acedcd3658140a54175130a9d34ac687cd17245643016fca43c195b9c02eb",
+      "currentSha256": "b51acedcd3658140a54175130a9d34ac687cd17245643016fca43c195b9c02eb",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/d8dc04e051981e53a6a8e3dc7cf680b1dfd2ed34b70f54a73820b417c373f16f.png",
+      "expectedSha256": "d8dc04e051981e53a6a8e3dc7cf680b1dfd2ed34b70f54a73820b417c373f16f",
+      "currentSha256": "d8dc04e051981e53a6a8e3dc7cf680b1dfd2ed34b70f54a73820b417c373f16f",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/48ea714b91e05cc8f4da4fd30fb0cbd0abab7c273796407dcb6f69d17ca5f0c2.png",
+      "expectedSha256": "48ea714b91e05cc8f4da4fd30fb0cbd0abab7c273796407dcb6f69d17ca5f0c2",
+      "currentSha256": "48ea714b91e05cc8f4da4fd30fb0cbd0abab7c273796407dcb6f69d17ca5f0c2",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/e67745f1ed10832bed751cb94cb72705fab86fdc10cad9cc7515238fde5a4655.png",
+      "expectedSha256": "e67745f1ed10832bed751cb94cb72705fab86fdc10cad9cc7515238fde5a4655",
+      "currentSha256": "e67745f1ed10832bed751cb94cb72705fab86fdc10cad9cc7515238fde5a4655",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/79010df0c819894d65d6be640d8064c0fe20adbc1be7664ed709e5aafe85b66c.png",
+      "expectedSha256": "79010df0c819894d65d6be640d8064c0fe20adbc1be7664ed709e5aafe85b66c",
+      "currentSha256": "79010df0c819894d65d6be640d8064c0fe20adbc1be7664ed709e5aafe85b66c",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/2fa7ceaa139ea7c72ef9242bc5a96ebf080ac300ac1df6814f9598083a4a2896.png",
+      "expectedSha256": "2fa7ceaa139ea7c72ef9242bc5a96ebf080ac300ac1df6814f9598083a4a2896",
+      "currentSha256": "2fa7ceaa139ea7c72ef9242bc5a96ebf080ac300ac1df6814f9598083a4a2896",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/ec60633ef29fbd12dbf056600dcc72a72a43b64f7b19d187045ba09685913174.png",
+      "expectedSha256": "ec60633ef29fbd12dbf056600dcc72a72a43b64f7b19d187045ba09685913174",
+      "currentSha256": "ec60633ef29fbd12dbf056600dcc72a72a43b64f7b19d187045ba09685913174",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/1b1b0f64887be67b24dc73f1f8330e6d9ecbda6f7c74b6f0d1cac56f4fab5947.png",
+      "expectedSha256": "1b1b0f64887be67b24dc73f1f8330e6d9ecbda6f7c74b6f0d1cac56f4fab5947",
+      "currentSha256": "1b1b0f64887be67b24dc73f1f8330e6d9ecbda6f7c74b6f0d1cac56f4fab5947",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/762d5bc47b47d006f05b6608c646a9341955be7422807cff6851b452f9c8786a.png",
+      "expectedSha256": "762d5bc47b47d006f05b6608c646a9341955be7422807cff6851b452f9c8786a",
+      "currentSha256": "762d5bc47b47d006f05b6608c646a9341955be7422807cff6851b452f9c8786a",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/71f500285cc16c9155a27a5d88fb849fa21ce14ca409fb3817a2c3a5ce8bc4bf.png",
+      "expectedSha256": "71f500285cc16c9155a27a5d88fb849fa21ce14ca409fb3817a2c3a5ce8bc4bf",
+      "currentSha256": "71f500285cc16c9155a27a5d88fb849fa21ce14ca409fb3817a2c3a5ce8bc4bf",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/5314fb6b0fcc8685422979114b59d9ecb9c28b5bf985b7c7b8457b9ada42fef2.png",
+      "expectedSha256": "5314fb6b0fcc8685422979114b59d9ecb9c28b5bf985b7c7b8457b9ada42fef2",
+      "currentSha256": "5314fb6b0fcc8685422979114b59d9ecb9c28b5bf985b7c7b8457b9ada42fef2",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/2dcd96112c3c6e3f578427dcf96955c611afca995afe88a120a6d86affde6646.png",
+      "expectedSha256": "2dcd96112c3c6e3f578427dcf96955c611afca995afe88a120a6d86affde6646",
+      "currentSha256": "2dcd96112c3c6e3f578427dcf96955c611afca995afe88a120a6d86affde6646",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/7ec581b984854d70ca5a042d23881b423cfae7d61f06ec2f1d12e8e6f338f68b.png",
+      "expectedSha256": "7ec581b984854d70ca5a042d23881b423cfae7d61f06ec2f1d12e8e6f338f68b",
+      "currentSha256": "7ec581b984854d70ca5a042d23881b423cfae7d61f06ec2f1d12e8e6f338f68b",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/59301a0ccaf52dc88f77648e7a3888d299a8dac83a5a431945a31dd9fa55f3ec.png",
+      "expectedSha256": "59301a0ccaf52dc88f77648e7a3888d299a8dac83a5a431945a31dd9fa55f3ec",
+      "currentSha256": "59301a0ccaf52dc88f77648e7a3888d299a8dac83a5a431945a31dd9fa55f3ec",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/7c65c9318ba8cceb44f117671f7370ce87b422c1ac9138453d4a0b4e534ec39e.png",
+      "expectedSha256": "7c65c9318ba8cceb44f117671f7370ce87b422c1ac9138453d4a0b4e534ec39e",
+      "currentSha256": "7c65c9318ba8cceb44f117671f7370ce87b422c1ac9138453d4a0b4e534ec39e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/48ac5e89da4052dc5e69a3a77137764f0a3c154e1630dc1a64b32aec51dca6c4.png",
+      "expectedSha256": "48ac5e89da4052dc5e69a3a77137764f0a3c154e1630dc1a64b32aec51dca6c4",
+      "currentSha256": "48ac5e89da4052dc5e69a3a77137764f0a3c154e1630dc1a64b32aec51dca6c4",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/b913f6de6f65e5c608977b1caea10c429586e77d7132558ec9613804f0b0baad.png",
+      "expectedSha256": "b913f6de6f65e5c608977b1caea10c429586e77d7132558ec9613804f0b0baad",
+      "currentSha256": "b913f6de6f65e5c608977b1caea10c429586e77d7132558ec9613804f0b0baad",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/92362f6d6a107a289deee5f5c15379f5f6471e86a16869ee16f63b83c1a524a9.png",
+      "expectedSha256": "92362f6d6a107a289deee5f5c15379f5f6471e86a16869ee16f63b83c1a524a9",
+      "currentSha256": "92362f6d6a107a289deee5f5c15379f5f6471e86a16869ee16f63b83c1a524a9",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/1dc1165bd666b2520ca04cd18c92b9a818772ed756f417b4cdc09511bd06642d.png",
+      "expectedSha256": "1dc1165bd666b2520ca04cd18c92b9a818772ed756f417b4cdc09511bd06642d",
+      "currentSha256": "1dc1165bd666b2520ca04cd18c92b9a818772ed756f417b4cdc09511bd06642d",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/12e993efc737a83e0260270c2dae4d5a4c209ca4d6b9ad9cd5ac4bb44d0be089.png",
+      "expectedSha256": "12e993efc737a83e0260270c2dae4d5a4c209ca4d6b9ad9cd5ac4bb44d0be089",
+      "currentSha256": "12e993efc737a83e0260270c2dae4d5a4c209ca4d6b9ad9cd5ac4bb44d0be089",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/13654c410b15a853a02b3abf32a4b0a35ae89dc6ac381d5e6f68db3e4c9cc6a3.png",
+      "expectedSha256": "13654c410b15a853a02b3abf32a4b0a35ae89dc6ac381d5e6f68db3e4c9cc6a3",
+      "currentSha256": "13654c410b15a853a02b3abf32a4b0a35ae89dc6ac381d5e6f68db3e4c9cc6a3",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/d33e146f611ea6df082500a06dbd79d344cc1c7839c9a1ffa132d8d037865c97.png",
+      "expectedSha256": "d33e146f611ea6df082500a06dbd79d344cc1c7839c9a1ffa132d8d037865c97",
+      "currentSha256": "d33e146f611ea6df082500a06dbd79d344cc1c7839c9a1ffa132d8d037865c97",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/00302ea16fdccddc8d249e494ed8998fb96d786a6bfe01a4fc6edd6a33bcffb6.png",
+      "expectedSha256": "00302ea16fdccddc8d249e494ed8998fb96d786a6bfe01a4fc6edd6a33bcffb6",
+      "currentSha256": "00302ea16fdccddc8d249e494ed8998fb96d786a6bfe01a4fc6edd6a33bcffb6",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/ac5c21184347a153ebf2fc55d97a1132d202b518aeb7a8c5eb569194388faa64.png",
+      "expectedSha256": "ac5c21184347a153ebf2fc55d97a1132d202b518aeb7a8c5eb569194388faa64",
+      "currentSha256": "ac5c21184347a153ebf2fc55d97a1132d202b518aeb7a8c5eb569194388faa64",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/86295033f6a749c49e12fd0ffecf46d7c4024532ffabf8a636bbb0349638740e.png",
+      "expectedSha256": "86295033f6a749c49e12fd0ffecf46d7c4024532ffabf8a636bbb0349638740e",
+      "currentSha256": "86295033f6a749c49e12fd0ffecf46d7c4024532ffabf8a636bbb0349638740e",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/19e375729041a10be607eac3d05115b443bd27e3e036015bd9bfc6f80d3302a9.png",
+      "expectedSha256": "19e375729041a10be607eac3d05115b443bd27e3e036015bd9bfc6f80d3302a9",
+      "currentSha256": "19e375729041a10be607eac3d05115b443bd27e3e036015bd9bfc6f80d3302a9",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/a612e9a1a478d1cb399eedcae8081669af59c2a846fb75b077bc69967a8fdd52.png",
+      "expectedSha256": "a612e9a1a478d1cb399eedcae8081669af59c2a846fb75b077bc69967a8fdd52",
+      "currentSha256": "a612e9a1a478d1cb399eedcae8081669af59c2a846fb75b077bc69967a8fdd52",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/92250018416abe635a2c9ecc2f984fe8b0b03eec377919cae88c15be4f3ef7e3.png",
+      "expectedSha256": "92250018416abe635a2c9ecc2f984fe8b0b03eec377919cae88c15be4f3ef7e3",
+      "currentSha256": "92250018416abe635a2c9ecc2f984fe8b0b03eec377919cae88c15be4f3ef7e3",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/5508ad7cc15fb80aa60ae1eb45525a0a054f6e6f0384a077f393348489014055.png",
+      "expectedSha256": "5508ad7cc15fb80aa60ae1eb45525a0a054f6e6f0384a077f393348489014055",
+      "currentSha256": "5508ad7cc15fb80aa60ae1eb45525a0a054f6e6f0384a077f393348489014055",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J.delivery.originalEncodedImage",
+      "path": "assets/world-v1/shared-h-01/bb922dd28b0ffc6cde60842ed98d7491ce7f572d95ded4e9428a8786817ec68b.png",
+      "expectedSha256": "bb922dd28b0ffc6cde60842ed98d7491ce7f572d95ded4e9428a8786817ec68b",
+      "currentSha256": "bb922dd28b0ffc6cde60842ed98d7491ce7f572d95ded4e9428a8786817ec68b",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J06.patch.sourceEvidence",
+      "path": "assets/production/world-v1/shops-h2/collision-06/blend-proxy-evidence.json",
+      "expectedSha256": "7d233f7e3e52cf5c53d4334e704e0d26893d743238ae572dceaa4edd764f85b0",
+      "currentSha256": "7d233f7e3e52cf5c53d4334e704e0d26893d743238ae572dceaa4edd764f85b0",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J06.patch.glbEvidence",
+      "path": "assets/production/world-v1/shops-h2/collision-06/glb-window-evidence.json",
+      "expectedSha256": "a31c8db195e3890bdcd66bdb2d103fd9c5e0edc6c068b63383a32985d41d660c",
+      "currentSha256": "a31c8db195e3890bdcd66bdb2d103fd9c5e0edc6c068b63383a32985d41d660c",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J06.patch.authoringExporter",
+      "path": "tools/world-v1-build-five-spacious-shops-h2.py",
+      "expectedSha256": "c7f612ff92d652f340402c7424b13ce0e19fe7783e45bf4a6ef75c9d258f10e8",
+      "currentSha256": "c7f612ff92d652f340402c7424b13ce0e19fe7783e45bf4a6ef75c9d258f10e8",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J06.patch.authoringExporterSnapshot",
+      "path": "assets/production/world-v1/shops-h2/collision-06/authoring-exporter-corrected.py",
+      "expectedSha256": "c7f612ff92d652f340402c7424b13ce0e19fe7783e45bf4a6ef75c9d258f10e8",
+      "currentSha256": "c7f612ff92d652f340402c7424b13ce0e19fe7783e45bf4a6ef75c9d258f10e8",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J06.actualBlenderSource",
+      "path": "assets/production/world-v1/shops-h2/books-06/editable.blend",
+      "expectedSha256": "611c392c7eef580b5de89fadcdd9cf2284ef8d7d7f0ce7c53565453c5aae8f13",
+      "currentSha256": "611c392c7eef580b5de89fadcdd9cf2284ef8d7d7f0ce7c53565453c5aae8f13",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    },
+    {
+      "owner": "J06.actualBlenderSource",
+      "path": "assets/production/world-v1/shops-h2/five-05/editable-tower-uv-conserved.blend",
+      "expectedSha256": "fdfa04d707e9be00b8b1bc8c955cc1a3104a36db5453d03c07f2540342125539",
+      "currentSha256": "fdfa04d707e9be00b8b1bc8c955cc1a3104a36db5453d03c07f2540342125539",
+      "exists": true,
+      "matches": true,
+      "classification": "immutable replay/verification dependency"
+    }
+  ],
+  "historicalShaDifferences": [
+    {
+      "owner": "selectors.inputs",
+      "path": "assets/world-v1/world.json",
+      "expectedSha256": "09316a842b807e807b65fb23f0f9eab7255dd475ccf976c2cb1ebe82ebbc5222",
+      "currentSha256": "823bd08a378ad67ea72639fff7e810602b3134e4594a8b3bd896c7bca88b05b5",
+      "exists": true,
+      "matches": false,
+      "classification": "historical world provenance only; current J is intentionally newer"
+    }
+  ],
+  "unexpectedShaDifferences": [],
+  "stageReviewSummary": {
+    "requiredToolFiles": 25,
+    "criticalSourceRuntimeProofFiles": 94,
+    "JExternalTextureFiles": 64,
+    "ignoredUntrackedProductionFiles": 0,
+    "historicalWorldShaDifferences": 1,
+    "unexpectedShaDifferences": 0,
+    "missingRequiredFiles": [],
+    "KModelsOrWorldCandidateIncluded": false,
+    "additionalRelativeModuleDependencies": 38,
+    "untrackedRelativeModuleDependencies": [],
+    "newUntrackedCriticalModules": [
+      "src/world-v1/material-cache.js",
+      "tools/audit-world-v1-material-contracts-j.mjs"
+    ]
+  },
+  "readerProseLayerAInspection": {
+    "unexpectedFormatCharacters": [],
+    "pathsHashesIdentifiersAndExactNumbersUnmodified": true,
+    "layerBRun": false
+  },
+  "relativeJavaScriptModuleClosure": [
+    {
+      "path": "src/park-rendering.js",
+      "exists": true,
+      "bytes": 4472,
+      "sha256": "69e302aac5fca2c028ab92ed3b9d8d78671a37aefbbce27c4bc4105f0c2bc285",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/sky.js",
+      "exists": true,
+      "bytes": 7845,
+      "sha256": "a6ad3bb9961e94a58ba2e52153877ddc0b29d92569fd30fbf8fcec648b33ed9b",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/academy-adventure.js",
+      "exists": true,
+      "bytes": 14739,
+      "sha256": "7e2e0482b3911925d0639c6a91e8a6e19007557398346da5c5a19225dc0bc8f7",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/asset-retry.js",
+      "exists": true,
+      "bytes": 778,
+      "sha256": "5be4d02a3cc0ed3f974cab7e76ce475b8a3f96bf8a6077fbd6629811df097f17",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/cast-personality-f.js",
+      "exists": true,
+      "bytes": 17892,
+      "sha256": "397e9d940f9d4cf8a582617d2099fefc8a3055f47323274819b4a718dfe41602",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/distinct-region-challenges.js",
+      "exists": true,
+      "bytes": 13277,
+      "sha256": "112452d7087dbe59046a7b166dc951365e4a04087ceae22e25f784f9f9e48388",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/element-combat.js",
+      "exists": true,
+      "bytes": 9310,
+      "sha256": "a6e3e7d314d7168c5e36f1841803cb86dcdf028806a068ef92c53503d800eac8",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/environment.js",
+      "exists": true,
+      "bytes": 924,
+      "sha256": "0d9c2173aee4ea1b98560ccfe3765279ecc0453d437a5c4ca9bbfe30f7edd2a7",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/forest-adventure.js",
+      "exists": true,
+      "bytes": 17702,
+      "sha256": "2525f2f72db1acae47b3801818341eaadee7882cf1feaeb2724b98bb4d1fd78f",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/game-rules.js",
+      "exists": true,
+      "bytes": 25513,
+      "sha256": "0caf6ef2d38431aead9c57bdf1c841974185b2ed41f27409b05a31c5f2a4655b",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/indoor-games-g.js",
+      "exists": true,
+      "bytes": 25028,
+      "sha256": "920b5eda6e5555dcc0f9bcfab2fcde631c3762a41ff9fe3981e88937540c5370",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/indoor-games.js",
+      "exists": true,
+      "bytes": 11443,
+      "sha256": "97110ada4f2b8c2677cde64b3a058647a31429aa3a103a9cb41d8b3bc72037ec",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/input-edges.js",
+      "exists": true,
+      "bytes": 4115,
+      "sha256": "e0c75bff4414a7f16ec05b363cbab4fa17d0e4b0bcda6e10e7f9bc6cd8622a30",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/lake-show.js",
+      "exists": true,
+      "bytes": 2505,
+      "sha256": "651dfe0db8705757a9d896e4f55e4fd70472fa7dbabac8267a8550bbce831263",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/load-plan.js",
+      "exists": true,
+      "bytes": 2129,
+      "sha256": "dfcd7ce7e0a35038f8f1f65db39a87684d79111419931f83c44233426d1a0e6c",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/named-npcs.js",
+      "exists": true,
+      "bytes": 23716,
+      "sha256": "18a92467b8be69d875bae04c52b8d31e29c33b8136d8b995bc19535e0b8e6d2d",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/night-lighting.js",
+      "exists": true,
+      "bytes": 6529,
+      "sha256": "dbd8a5c901c24ea16fdc6f81ccf56efd2b275197ed661d89786eca90d0918d0b",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/npc-residents-g.js",
+      "exists": true,
+      "bytes": 8446,
+      "sha256": "2dbea8c845750677390ae932e6e6a54b468efa55e1307686f9ae3a1e8941ed60",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/npcs.js",
+      "exists": true,
+      "bytes": 17787,
+      "sha256": "b4f3b0e4fd0e8d61000277d281cbb1948b6c96a96d782353aff6e3c1ae8b2a28",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/parade-rules.js",
+      "exists": true,
+      "bytes": 8613,
+      "sha256": "f8282ec6dff336a977d0c6ab4da6ea064e4ec7661156dd974a7adf806f663765",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/park-activities.js",
+      "exists": true,
+      "bytes": 18914,
+      "sha256": "8004bbf459e6553684767dd2346ef12cbbcbdc05030e25c090ebc10d15c0e800",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/park-cast.js",
+      "exists": true,
+      "bytes": 17714,
+      "sha256": "2fd002f19427bbe5e712be687c742c3c6f216d37e3ebb4b79328aa53cc58a2ad",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/photo-camera-proxy.js",
+      "exists": true,
+      "bytes": 2004,
+      "sha256": "5267e8b1009852d5d20bca1406d52dd0577789c04354a54ed07907bc4965900e",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/photo-props.js",
+      "exists": true,
+      "bytes": 2249,
+      "sha256": "3112853f4a41b18c78d37729799195a26565ce1576d73a3d9d7f613c08854dc7",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/player-wire.js",
+      "exists": true,
+      "bytes": 830,
+      "sha256": "66b948897abfafa2f0caba75b5f78c2ffe26a691e5f0b72c220aee7bb69c1e28",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/quidditch-f.js",
+      "exists": true,
+      "bytes": 25621,
+      "sha256": "654605fdccc7a666e67d0af62727a8c30ea0d096507d0a69d28c8a0543886548",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/refraction-lod.js",
+      "exists": true,
+      "bytes": 3014,
+      "sha256": "93b477f2fa876104450124b3392013263c3b3c2b3e3d045fa20049e5f4d1d026",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/region-location.js",
+      "exists": true,
+      "bytes": 1444,
+      "sha256": "4725de19b30874918d9c1001fa6f8ecda28ae23daa6f218b5a16ec0d95121888",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/render-work.js",
+      "exists": true,
+      "bytes": 961,
+      "sha256": "acabe0005289b03081de44872c9a188fe7e2f9880d7122ef8add9f5e015dc3d7",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/ride-display.js",
+      "exists": true,
+      "bytes": 1327,
+      "sha256": "054067c19d1160c8fc2729ad615ffe73dafafcc1d8082b975037fae6b819accc",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/sky-shape-h-data.js",
+      "exists": true,
+      "bytes": 3116911,
+      "sha256": "258be2425f8621e13fbc1f23a240cadea85a3eea3efa1b595a2ab5b29c32dc31",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/sky-world-collision-h.js",
+      "exists": true,
+      "bytes": 11047,
+      "sha256": "ecaa32f3c984b776b17e41722acef8c6569f92c5d0cc177969d26b3aae301417",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/sky-world-view-h.js",
+      "exists": true,
+      "bytes": 1301,
+      "sha256": "4928d513b8aa4c8c2fa5cfd7d83a6208331c9acedf3d7d06e2f49bd9ff172b4a",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/spirit-motion.js",
+      "exists": true,
+      "bytes": 7909,
+      "sha256": "5b9856ce2be323d7ba0587498dc70e84a43d3fba1d8a2eb3dde311fece5e2ccd",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/spirit-system.js",
+      "exists": true,
+      "bytes": 16208,
+      "sha256": "5fcd517ab27324092d9cc04d627a18da62f9652475aa9c115fe592f22eba59f0",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/template-textures-g1.js",
+      "exists": true,
+      "bytes": 7463,
+      "sha256": "30aa7d27095c22f266481ef8d2ae27ae5b876d41c0e82bcc161647f47f6cd1a0",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/terrain-data.js",
+      "exists": true,
+      "bytes": 14992,
+      "sha256": "4893c6d44f993b2a407864f86b4cad3fda1149f8303cdbf1abd5849082a4d0db",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    },
+    {
+      "path": "src/world-v1/terrain-rules.js",
+      "exists": true,
+      "bytes": 16755,
+      "sha256": "9ab984d0f1c5e61c71307524c13eec681ac0b79294d97ed1871bbe77d55d4fee",
+      "gitTracked": true,
+      "scope": "Relative JS module dependency; normally retained by the I/baseline repository backup."
+    }
+  ],
+  "missingRelativeJavaScriptModules": [],
+  "newUntrackedCriticalModules": [
+    "src/world-v1/material-cache.js",
+    "tools/audit-world-v1-material-contracts-j.mjs"
+  ]
+}
