@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {createGBackupCurlFetch} from './g-backup-curl-http.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const OUTPUT=path.join(ROOT,'docs/project-history/G备份核验.json');
@@ -11,6 +12,9 @@ const DEFAULT_TAG='checkpoint-world-v1-functional-20261114G';
 const LAKE_SAMPLE_OID='d798215038a94904a002d0ba2834313f26119bd2482793704bcdbd07417644be';
 const LAKE_SAMPLE_SIZE=22137524;
 const GIT_ENV={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never',GCM_GUI_PROMPT:'0',GIT_TRACE:'0',GIT_TRACE_CURL:'0',GIT_CURL_VERBOSE:'0',GCM_TRACE:'0'};
+let curlFetch;
+function httpTransport(){return curlFetch??=(createGBackupCurlFetch(path.resolve(ROOT,git(['rev-parse','--git-common-dir']).toString().trim())));}
+const progress=(stage,completed,total)=>console.log(JSON.stringify({stage,completed,total}));
 
 class VerificationError extends Error{constructor(code){super(code);this.code=code;}}
 const requireTrue=(condition,code)=>{if(!condition)throw new VerificationError(code);};
@@ -71,7 +75,7 @@ function credential(repo){
  requireTrue(fields.has('password')&&fields.get('password').length>0,'repository-credential-unavailable');return {username:fields.get('username')??'x-access-token',password:fields.get('password')};
 }
 async function fetchChecked(url,init,step){
- try{return await fetch(url,{...init,redirect:'error',signal:AbortSignal.timeout(45000)});}catch{throw new VerificationError(step+'-request-failed');}
+ try{return await httpTransport()(url,{...init,redirect:'error',timeoutMs:45000});}catch(error){throw new VerificationError(step+'-'+(error.code??'request-failed'));}
 }
 async function privateRepository(repo,credentials){
  const response=await fetchChecked(`https://api.github.com/repos/${repo.owner}/${repo.repo}`,{headers:{Authorization:'Bearer '+credentials.password,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'world-v1-G-backup-verifier'}},'github-private-repository');
@@ -93,13 +97,14 @@ async function downloadActions(repo,credentials,objects){
   requireTrue(response.status===200,'lfs-batch-status-'+response.status);let body;try{body=await response.json();}catch{throw new VerificationError('lfs-batch-invalid-json');}
   requireTrue(Array.isArray(body.objects),'lfs-batch-objects-missing');
   for(const wanted of chunk){const object=body.objects.find(row=>row.oid===wanted.oid);requireTrue(object&&!object.error&&object.size===wanted.size&&typeof object.actions?.download?.href==='string','lfs-object-download-action-unavailable');actionURL(object.actions.download.href);actions.set(wanted.oid,object.actions.download);}
+  progress('remote-download-actions',Math.min(offset+100,objects.length),objects.length);
  }
  return actions;
 }
 async function actionFetch(action,{range=false}={}){
  let url=actionURL(action.href),headers=new Headers(action.header??{});headers.set('Accept-Encoding','identity');if(range)headers.set('Range','bytes=0-0');else headers.delete('Range');
  for(let redirect=0;redirect<=3;redirect++){
-  let response;try{response=await fetch(url,{headers,redirect:'manual',signal:AbortSignal.timeout(90000)});}catch{throw new VerificationError('lfs-download-request-failed');}
+  let response;try{response=await httpTransport()(url,{headers,redirect:'manual',timeoutMs:90000,maxBodyBytes:range?1:64*1024*1024});}catch(error){throw new VerificationError('lfs-download-'+(error.code??'request-failed'));}
   if([301,302,303,307,308].includes(response.status)){
    const location=response.headers.get('location');await response.body?.cancel();requireTrue(!!location&&redirect<3,'lfs-download-redirect-limit');const next=actionURL(new URL(location,url).href);if(next.origin!==url.origin){headers.delete('Authorization');headers.delete('Cookie');}url=next;continue;
   }
@@ -123,20 +128,21 @@ async function coldRestore(action,gitDir){
 }
 
 async function run(){
- const report={checkedAt:new Date().toISOString(),passed:false,scope:'Requested commit versus base tree; read-only private GitHub ref and LFS download verification. No index changes, uploads, commits, pushes, force operations, visibility changes or global configuration.',credentials:'Git credential helper used internally for this repository only; no credentials, action URLs or authorization headers are recorded.',checks:[],newObjects:[],remoteObjectProbes:[]};
+ const report={checkedAt:new Date().toISOString(),passed:false,scope:'Requested commit versus base tree; read-only private GitHub ref and LFS download verification. No index changes, uploads, commits, pushes, force operations, visibility changes or global configuration.',httpTransport:'Windows native curl with TLS verification, secrets through stdin, manual redirects and a one-byte body limit for range probes.',verifierSha256:await hashFile(fileURLToPath(import.meta.url)),transportHelperSha256:await hashFile(path.join(ROOT,'tools/g-backup-curl-http.mjs')),credentials:'Git credential helper used internally for this repository only; no credentials, action URLs or authorization headers are recorded.',checks:[],newObjects:[],remoteObjectProbes:[]};
  try{
   const args=options(),repo=repository();report.base=args.base;report.commit=args.commit;report.tag=args.tag;report.repository=repo.fullName;
   requireTrue(git(['rev-parse','--verify',args.commit+'^{commit}']).toString().trim()===args.commit,'requested-local-commit-is-invalid');git(['merge-base','--is-ancestor',args.base,args.commit]);
   const resolved=pointers(tree(args.base),tree(args.commit));report.baseUniqueLfsOids=resolved.baseOidCount;report.newUniqueLfsOids=resolved.objects.length;report.newUniqueLfsBytes=resolved.objects.reduce((sum,row)=>sum+row.size,0);report.newLfsPathCount=resolved.objects.reduce((sum,row)=>sum+row.paths.length,0);
   const media=/^LocalMediaDir=(.+)$/m.exec(git(['lfs','env']).toString());requireTrue(!!media,'local-lfs-media-directory-unavailable');
-  report.newObjects=await limited(resolved.objects,2,async object=>{const file=path.join(media[1].trim(),object.oid.slice(0,2),object.oid.slice(2,4),object.oid);requireTrue(fs.existsSync(file),'local-lfs-object-missing');const size=fs.statSync(file).size,hash=await hashFile(file);return {...object,localVerifiedSize:size,localVerifiedSha256:hash,passed:size===object.size&&hash===object.oid};});
+  let localChecked=0;progress('local-lfs-content',0,resolved.objects.length);report.newObjects=await limited(resolved.objects,2,async object=>{const file=path.join(media[1].trim(),object.oid.slice(0,2),object.oid.slice(2,4),object.oid);requireTrue(fs.existsSync(file),'local-lfs-object-missing');const size=fs.statSync(file).size,hash=await hashFile(file);localChecked++;if(localChecked%25===0||localChecked===resolved.objects.length)progress('local-lfs-content',localChecked,resolved.objects.length);return {...object,localVerifiedSize:size,localVerifiedSha256:hash,passed:size===object.size&&hash===object.oid};});
   requireTrue(report.newObjects.every(row=>row.passed),'local-new-lfs-object-verification-failed');report.checks.push({id:'all-new-local-lfs-content-and-canonical-pointers',passed:true,count:report.newObjects.length});
-  const credentials=credential(repo);report.privateRepository=await privateRepository(repo,credentials);report.remoteRefs=remoteRefs(repo,args.commit,args.tag);report.checks.push({id:'private-repository-and-remote-head-main-tag',passed:true});
-  const actions=await downloadActions(repo,credentials,resolved.objects);report.remoteObjectProbes=await limited(resolved.objects,4,object=>probeObject(object,actions.get(object.oid)));requireTrue(report.remoteObjectProbes.every(row=>row.passed),'one-or-more-remote-lfs-download-probes-failed');report.checks.push({id:'every-new-remote-lfs-action-serves-a-one-byte-range',passed:true,count:report.remoteObjectProbes.length});
-  const gitDir=path.resolve(ROOT,git(['rev-parse','--git-common-dir']).toString().trim());report.coldRestore=await coldRestore(actions.get(LAKE_SAMPLE_OID),gitDir);report.checks.push({id:'new-storage-real-sampleLake-cold-download-sha-and-size',passed:true});report.passed=true;
+  progress('remote-ref-check',0,1);const credentials=credential(repo);report.privateRepository=await privateRepository(repo,credentials);report.remoteRefs=remoteRefs(repo,args.commit,args.tag);report.checks.push({id:'private-repository-and-remote-head-main-tag',passed:true});progress('remote-ref-check',1,1);
+  progress('remote-download-actions',0,resolved.objects.length);const actions=await downloadActions(repo,credentials,resolved.objects);let probed=0;progress('remote-bounded-ranges',0,resolved.objects.length);report.remoteObjectProbes=await limited(resolved.objects,4,async object=>{const result=await probeObject(object,actions.get(object.oid));probed++;if(probed%25===0||probed===resolved.objects.length)progress('remote-bounded-ranges',probed,resolved.objects.length);return result;});requireTrue(report.remoteObjectProbes.every(row=>row.passed),'one-or-more-remote-lfs-download-probes-failed');report.checks.push({id:'every-new-remote-lfs-action-serves-a-one-byte-range',passed:true,count:report.remoteObjectProbes.length});
+  progress('independent-cold-sample',0,1);const gitDir=path.resolve(ROOT,git(['rev-parse','--git-common-dir']).toString().trim());report.coldRestore=await coldRestore(actions.get(LAKE_SAMPLE_OID),gitDir);report.checks.push({id:'new-storage-real-sampleLake-cold-download-sha-and-size',passed:true});progress('independent-cold-sample',1,1);report.passed=true;
  }catch(error){report.failure=error instanceof VerificationError?error.code:'backup-verification-step-failed';}
  report.limits=['New OIDs are defined against file pointers in the requested base tree, not estimated remote billing or a declaration that every old historical object was restored.','Remote availability for all new objects is checked with bounded one-byte GET ranges. Only lake-life-g.glb is fully downloaded and SHA-verified from remote storage.','This is backup recovery evidence, not browser, game-performance or external-device verification.'];
  fs.mkdirSync(path.dirname(OUTPUT),{recursive:true});fs.writeFileSync(OUTPUT,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({passed:report.passed,commit:report.commit??null,newUniqueLfsOids:report.newUniqueLfsOids??null,newUniqueLfsBytes:report.newUniqueLfsBytes??null,remoteObjectsAvailable:report.remoteObjectProbes.filter(row=>row.passed).length,coldRestorePassed:report.coldRestore?.passed??false,failure:report.failure??null,report:path.relative(ROOT,OUTPUT).replaceAll('\\','/')}));if(!report.passed)process.exitCode=1;
 }
-if(process.argv.includes('--help'))console.log('node tools/verify-world-v1-G-backup.mjs --base '+DEFAULT_BASE+' --commit <40-character-commit> --tag '+DEFAULT_TAG+'\nRun only after the intended private-repository commit and tag have been pushed.');else await run();
+async function checkTransport(){const report={checkedAt:new Date().toISOString(),passed:false,scope:'Minimal actual remote transport check: private repository GET, single-object download batch POST and one-byte remote range. Not a complete backup or cold restoration.'};try{const repo=repository(),credentials=credential(repo);await privateRepository(repo,credentials);const object={oid:LAKE_SAMPLE_OID,size:LAKE_SAMPLE_SIZE},actions=await downloadActions(repo,credentials,[object]);report.probe=await probeObject(object,actions.get(object.oid));report.passed=true;}catch(error){report.failure=error instanceof VerificationError?error.code:'transport-check-failed';}fs.writeFileSync(path.join(ROOT,'output/G-native-curl-transport-check.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({stage:'transport-check',passed:report.passed,failure:report.failure??null}));if(!report.passed)process.exitCode=1;}
+if(process.argv.includes('--help'))console.log('node tools/verify-world-v1-G-backup.mjs --base '+DEFAULT_BASE+' --commit <40-character-commit> --tag '+DEFAULT_TAG+'\nRun only after the intended private-repository commit and tag have been pushed. Minimal transport check: --transport-check');else if(process.argv.includes('--transport-check'))await checkTransport();else await run();
