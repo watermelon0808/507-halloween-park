@@ -106,7 +106,7 @@ async function downloadActions(repo,credentials,objects){
 async function actionFetch(action,{range=false}={}){
  let url=actionURL(action.href),headers=new Headers(action.header??{});headers.set('Accept-Encoding','identity');if(range)headers.set('Range','bytes=0-0');else headers.delete('Range');
  for(let redirect=0;redirect<=3;redirect++){
-  let response;try{response=await httpTransport()(url,{headers,redirect:'manual',timeoutMs:90000,maxBodyBytes:range?1:64*1024*1024});}catch(error){throw new VerificationError('lfs-download-'+(error.code??'request-failed'));}
+  let response;try{response=await httpTransport()(url,{headers,redirect:'manual',timeoutMs:range?90000:240000,maxBodyBytes:range?1:64*1024*1024});}catch(error){throw new VerificationError('lfs-download-'+(error.code??'request-failed'));}
   if([301,302,303,307,308].includes(response.status)){
    const location=response.headers.get('location');await response.body?.cancel();requireTrue(!!location&&redirect<3,'lfs-download-redirect-limit');const next=actionURL(new URL(location,url).href);if(next.origin!==url.origin){headers.delete('Authorization');headers.delete('Cookie');}url=next;continue;
   }

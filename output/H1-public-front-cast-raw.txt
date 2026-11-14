@@ -1,0 +1,6 @@
+### Result
+{"before":{"hidden":false,"focus":true,"label":"万圣夜 · 奇幻夜游","position":{"x":3.0795374794324673,"y":4.014999866485596,"z":58.02742166686165},"mode":"walk"},"after":{"hidden":false,"focus":true,"label":"万圣夜 · 奇幻夜游","action":null,"notice":"","yaw":-1.2998999999999652}}
+### Ran Playwright code
+```js
+await (async page=>{await page.bringToFront();await page.locator('#game').focus();const before=await page.evaluate(()=>({hidden:document.hidden,focus:document.hasFocus(),label:document.querySelector('#time-label').textContent,stats:worldV1Review.stats().self}));await page.keyboard.press('z');await page.waitForTimeout(800);const after=await page.evaluate(()=>({hidden:document.hidden,focus:document.hasFocus(),label:document.querySelector('#time-label').textContent,action:worldV1Review.stats().self.action,notice:document.querySelector('#notice').textContent,yaw:worldV1Review.stats().controls.yaw}));await page.screenshot({path:'output/playwright/H1-public-controls.png'});return{before:{hidden:before.hidden,focus:before.focus,label:before.label,position:before.stats.position,mode:before.stats.mode},after};})(page);
+```
