@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import * as THREE from 'three';
 import {createSpiritSystem} from '../src/world-v1/spirit-system.js';
 import {createHostParade,getParadePose,WORLD_PARADE} from '../src/world-v1/parade-rules.js';
+import fs from 'node:fs';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
 const epoch=Date.UTC(2026,10,14,12,15)/1000;
 const camera=new THREE.Vector3(0,12,-70);
@@ -85,3 +87,26 @@ test('dispose releases owned clones and detaches the system while preserving reu
  for(const {geometry,material}of f.original){geometry.addEventListener('dispose',()=>sourceDisposed++);material.addEventListener('dispose',()=>sourceDisposed++);}
  f.system.dispose();assert.equal(clonedGeometry,16);assert.equal(clonedMaterial,16);assert.equal(sourceDisposed,0);assert.equal(f.scene.getObjectByName('night-spirits-and-procession'),undefined);
 });
+
+test('actual Blender white ghost retains volume, native morphs, moving heading and separate parade silhouettes',async t=>{
+ const f=fixture(t,{ambient:true}),bytes=fs.readFileSync('assets/production/world-v1/spirits-f/white-spirit-f.glb'),layout=JSON.parse(fs.readFileSync('assets/production/world-v1/spirits-f/layout.json'));
+ const gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');f.install();f.system.installAmbient(gltf,layout);
+ const body=f.group.getObjectByName('WHITE_AMBIENT_WHITE_SPIRIT_F_BODY');assert.ok(body);assert.ok(body.geometry.morphAttributes.position.length===3);assert.equal(body.morphTexture.image.height,64);assert.equal(body.material.depthWrite,true);
+ body.geometry.computeBoundingBox();const size=body.geometry.boundingBox.getSize(new THREE.Vector3());assert.ok(size.x>1.6&&size.y>2.2&&size.z>.9,'A true closed volume has depth as well as height');
+ const parade=createHostParade(epoch,4);f.system.update(parade.startAt+30,1,camera,parade);assert.equal(f.system.stats().whiteAmbientReady,true);assert.equal(f.system.stats().ambientVisible,8);assert.equal(f.system.stats().paradeVisible,48);assert.equal(body.count,8);assert.equal(f.body(0).count,6,'Old parade shapes are not replaced by the ambient ghost');
+ const matrix=matrixValues(body),weights=Array.from(body.morphTexture.image.data.slice(0,4));f.system.update(parade.startAt+31,1,camera,parade);assert.notDeepEqual(matrixValues(body),matrix);assert.notDeepEqual(Array.from(body.morphTexture.image.data.slice(0,4)),weights);
+ const saved=matrixValues(body);f.system.update(parade.startAt+31,1,new THREE.Vector3(50,20,-30),parade);assert.deepEqual(matrixValues(body),saved,'No camera-facing billboard rotation');
+ f.system.update(parade.startAt+31,0,camera,parade);assert.equal(f.group.visible,false);assert.equal(f.system.stats().ambientRealtimeLights,0);assert.throws(()=>f.system.installAmbient(gltf,layout),/already installed/);
+ gltf.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+});
+
+test('guide follows a supplied public corner and otherwise marks the target without claiming a route',async t=>{
+ const f=fixture(t,{ambient:true}),bytes=fs.readFileSync('assets/production/world-v1/spirits-f/white-spirit-f.glb'),layout=JSON.parse(fs.readFileSync('assets/production/world-v1/spirits-f/layout.json')),gltf=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');f.install();f.system.installAmbient(gltf,layout);
+ const p=new THREE.Vector3(0,4,0),body=f.group.getObjectByName('WHITE_AMBIENT_WHITE_SPIRIT_F_BODY');f.system.update(20,1,p,null);
+ f.system.setGuideTarget({x:10,y:4,z:-10},{waypoints:[{x:0,y:4,z:0},{x:10,y:4,z:0},{x:10,y:4,z:-10}]});f.system.update(21,1,p,null);let guide=position(body,body.count-1);nearScalar(guide.x,7);nearScalar(guide.z,0);assert.equal(f.system.stats().guideMode,'public-path');
+ f.system.update(22,1,new THREE.Vector3(9,4,0),null);guide=position(body,body.count-1);nearScalar(guide.x,10);nearScalar(guide.z,-6);
+ f.system.setGuideTarget({x:20,y:4,z:20});f.system.update(23,1,p,null);guide=position(body,body.count-1);nearScalar(guide.x,20);nearScalar(guide.z,20);assert.equal(f.system.stats().guideMode,'destination-beacon');
+ f.system.setGuideTarget(null);f.system.update(24,1,p,null);assert.equal(f.system.stats().guideVisible,false);assert.equal(body.count,8);assert.throws(()=>f.system.setGuideTarget({x:NaN,y:0,z:0}),/finite/);
+ gltf.scene.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+});
+function nearScalar(a,b){assert.ok(Math.abs(a-b)<.0001,`${a} != ${b}`);}

@@ -1,0 +1,22 @@
+{
+  "scope": "Current newly authored parade process prose, 194 semantically selected character greeting/hint strings and the quality-limit review prose; source code, identifiers and paths protected; inspection only, no Layer B",
+  "files": [
+    "docs/百鬼角色制作与验收.md",
+    "src/world-v1/cast-personality-f.js",
+    "assets/production/world-v1/parade-cast-f/source-quality-limitations.json"
+  ],
+  "selectedProseSha256": "842d9d7985defc5777bf459514d8cd578d57455ddaff69a4704bc2c864ec9f98",
+  "modifiedByCleaning": false,
+  "inspection": {
+    "length": 8080,
+    "suspicious_total": 0,
+    "hits": [],
+    "notes": [
+      "Layer A only: invisible/format Unicode and space homoglyphs (edit-based carriers).",
+      "Statistical (token-sampling) watermarks are not detectable here; use Layer B rewrite.",
+      "Inspect kinds: strip, bidi, tag_chars, variation_selector, zwj_family, private_use, space, confusable, other_cf.",
+      "Load-bearing invisibles are preserved by default during cleaning: emoji glue, CJK/Mongolian variation selectors, script joiners, complete flag tag sequences, same-script fillers/selectors (Mongolian FVS, Khmer inherent vowels, Hangul jamo fillers), RTL directional marks/paired embeddings, orthographic Arabic/Syriac Cf marks, and visible-layout format controls next to their own script (Egyptian hieroglyph quadrat, Duployan shorthand, musical beaming). Inspection still reports bidi controls. Use explicit strip flags only after review.",
+      "No deterministic Layer A (invisible Unicode/format) carriers detected; statistical and pixel-domain marks are out of scope here."
+    ]
+  }
+}

@@ -1,0 +1,1 @@
+async page=>({stats:await page.evaluate(()=>worldV1Review.stats()),console:await page.locator('#notice').textContent()})

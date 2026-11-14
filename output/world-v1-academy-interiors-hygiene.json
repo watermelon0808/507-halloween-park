@@ -1,0 +1,1931 @@
+{
+  "checkedAt": "2026-11-14T00:23:57.571612+00:00",
+  "health": {
+    "ok": true,
+    "version": "5a62be6338d2812372b1da440e55c82922f97d53"
+  },
+  "capabilityKeys": [
+    "ok",
+    "version",
+    "tools",
+    "pixel_backends",
+    "scorers",
+    "text_detectors",
+    "text_generators",
+    "harnesses"
+  ],
+  "files": 27,
+  "flaggedVerdicts": 0,
+  "records": [
+    {
+      "path": "docs/学院与室内F接线验收.md",
+      "ok": true,
+      "kind": "container",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-u70zjt08\\input.md",
+        "format": "markdown",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {},
+        "details": {
+          "has_frontmatter": false,
+          "keys": []
+        },
+        "notes": [],
+        "suspicious_total": 0,
+        "layer_a_hits": []
+      }
+    },
+    {
+      "path": "assets/production/world-v1/academy-adventure-f/court-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-yynvpuoe\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/academy-adventure-f/court-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-a2vpbbtn\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/academy-adventure-f/flight-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-waie6r9w\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/academy-adventure-f/flight-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-10tmgiyc\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/academy-adventure-f/furnace-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-e3kb_1ox\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/academy-adventure-f/furnace-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-4zcikkrp\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/academy-adventure-f/guardian-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-e19u4jzq\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/academy-adventure-f/guardian-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-ommfy8af\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/academy-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-pka5zrt5\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/academy-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-t20a9ifq\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/ancient-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-kvsd7lfl\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/ancient-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-v5ti0ea0\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/anime-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-ydzm2amc\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/anime-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-vfsi45v0\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/forest-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-n3y86kem\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/forest-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-zmhhfhfh\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/ocean-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-oacv8o4m\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/ocean-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-qkj11ldq\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/sky-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-fuc7rwmo\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/sky-exterior-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-vwlidn61\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/sky-exterior-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-uv8cd61k\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/sky-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-ms_5qsku\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/underground-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-rezfjv6a\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/underground-exterior-day.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-4ectyy3w\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/underground-exterior-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-3d0vvlvr\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    },
+    {
+      "path": "assets/production/world-v1/interiors-f/underground-night.png",
+      "ok": true,
+      "kind": "image",
+      "suspicious": {
+        "verdict": false,
+        "description": "Combined across heterogeneous evidence classes. A hint to inspect further, not a single provenance judgment: a file flagged here is not necessarily watermark-free or human-authored.",
+        "classes": {
+          "provenance": {
+            "present": false,
+            "strength": "definitive",
+            "description": "Observable, deterministic provenance metadata (C2PA/Content Credentials or AI-metadata markers) embedded in the file. Strongest evidence class: directly inspectable, not inferred.",
+            "signals": {
+              "has_c2pa": false,
+              "has_ai_metadata": false
+            }
+          },
+          "layer_a_unicode": {
+            "present": false,
+            "strength": "deterministic",
+            "description": "Invisible/format Unicode carriers (Layer A) detected in the text body. Deterministic but edit-based: a known carrier was present, not proof of AI authorship.",
+            "signals": {
+              "suspicious_total": 0
+            }
+          },
+          "watermark_detector": {
+            "present": false,
+            "strength": "scheme_specific",
+            "description": "A positive result from a detector configured for a specific watermark scheme. Strong only for that scheme; it is not evidence of any other mark.",
+            "signals": {
+              "detected_any": false,
+              "detectors": [],
+              "synthid": null
+            }
+          },
+          "stylometry": {
+            "present": false,
+            "strength": "heuristic",
+            "description": "Stylometric AI-density score reached the threshold. Heuristic and statistical: weaker than observable metadata and subject to false positives.",
+            "signals": {
+              "score": null,
+              "density_tier": null
+            }
+          }
+        }
+      },
+      "report": {
+        "path": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\watermarks-remover\\tmp\\wm-inspect-b44rgeh9\\input.png",
+        "format": "png",
+        "has_c2pa": false,
+        "has_ai_metadata": false,
+        "findings": [],
+        "findings_confidence": [],
+        "tools": {
+          "c2patool": {
+            "available": false
+          },
+          "exiftool": {
+            "available": true,
+            "interesting_lines": [
+              "[ExifTool]      ExifToolVersion                 : 13.62",
+              "[File]          ExifByteOrder                   : Big-endian (Motorola, MM)"
+            ]
+          }
+        },
+        "synthid": null,
+        "notes": [
+          "c2patool unavailable (not found); C2PA not fully inspected by this tool"
+        ]
+      }
+    }
+  ],
+  "scope": "Local service metadata/Layer A audit only; original sources, Blender/exporter credits and image pixels preserved. No statistical rewrite or pixel watermark claim."
+}

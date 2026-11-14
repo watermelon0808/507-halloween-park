@@ -1,0 +1,1362 @@
+{
+  "createdAt": "2026-11-13T23:49:57.023Z",
+  "method": "Inspect actual exported GLB and source hashes; sample authoritative current whole-world collision plus new furniture. Baseline blockers recorded separately from new regressions. Not a browser FPS or art acceptance test.",
+  "checks": [
+    {
+      "name": "Frozen src/world-v1/terrain-rules.js",
+      "pass": true,
+      "evidence": "19e2b0569f3e10c40ee835f8d6778d80ff2ec2ef6f1af0d47c1c39b7dbcfc1e7"
+    },
+    {
+      "name": "Frozen assets/production/world-v1/terrain/shared-terrain.json",
+      "pass": true,
+      "evidence": "317d8c0b570a1fdec029c0a1b35e3edf13364086324785c963e186bbae03bbbe"
+    },
+    {
+      "name": "street-common hashes",
+      "pass": true,
+      "evidence": {
+        "source": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+        "runtime": "76e5fa35cb51ec3cff23ca3e303f6c8a3772f8f5d5b542ef4878d75420b8bd54"
+      }
+    },
+    {
+      "name": "street-common actual geometry, PBR, vertex AO and phase nodes",
+      "pass": true,
+      "evidence": {
+        "id": "street-common",
+        "bytes": 5920344,
+        "triangles": 104052,
+        "meshes": 10,
+        "materials": 3,
+        "embeddedImages": 3,
+        "vertexCount": 122335,
+        "aoSamples": 122335,
+        "aoMin": 0.520988784618906,
+        "aoMax": 1,
+        "bounds": {
+          "min": [
+            -7.020000457763672,
+            3.9049999713897705,
+            -160.4199981689453
+          ],
+          "max": [
+            7.020000457763672,
+            7.715000152587891,
+            -107.58000183105469
+          ]
+        }
+      }
+    },
+    {
+      "name": "street-common day new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "common",
+        "phase": "day",
+        "samples": 605,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-common night new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "common",
+        "phase": "night",
+        "samples": 605,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-sky hashes",
+      "pass": true,
+      "evidence": {
+        "source": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+        "runtime": "feca53c1901578079ed12c9fc66a3a3f15fcfbe8c7f84be95d05b70d90602f5f"
+      }
+    },
+    {
+      "name": "street-sky actual geometry, PBR, vertex AO and phase nodes",
+      "pass": true,
+      "evidence": {
+        "id": "street-sky",
+        "bytes": 5976224,
+        "triangles": 101244,
+        "meshes": 10,
+        "materials": 3,
+        "embeddedImages": 3,
+        "vertexCount": 124159,
+        "aoSamples": 124159,
+        "aoMin": 0.520988784618906,
+        "aoMax": 1,
+        "bounds": {
+          "min": [
+            92.97999572753906,
+            99.84500122070312,
+            -880.4199829101562
+          ],
+          "max": [
+            107.02000427246094,
+            104.0199966430664,
+            -827.5800170898438
+          ]
+        }
+      }
+    },
+    {
+      "name": "street-sky day new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "sky",
+        "phase": "day",
+        "samples": 605,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-sky night new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "sky",
+        "phase": "night",
+        "samples": 605,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-ocean hashes",
+      "pass": true,
+      "evidence": {
+        "source": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+        "runtime": "7b8273ba1ed957686720da3cf47ef5629d341ab6426acd1cffd66ae1850a82e8"
+      }
+    },
+    {
+      "name": "street-ocean actual geometry, PBR, vertex AO and phase nodes",
+      "pass": true,
+      "evidence": {
+        "id": "street-ocean",
+        "bytes": 6118300,
+        "triangles": 102684,
+        "meshes": 10,
+        "materials": 3,
+        "embeddedImages": 3,
+        "vertexCount": 127488,
+        "aoSamples": 127488,
+        "aoMin": 0.520988784618906,
+        "aoMax": 1,
+        "bounds": {
+          "min": [
+            327.9800109863281,
+            -38.154998779296875,
+            -141.4199981689453
+          ],
+          "max": [
+            343.6499938964844,
+            -34.21146011352539,
+            -88.58000183105469
+          ]
+        }
+      }
+    },
+    {
+      "name": "street-ocean day new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "ocean",
+        "phase": "day",
+        "samples": 605,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 79,
+        "baselineCenterlineBlockedSamples": 17,
+        "baselineExamples": [
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -107
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -107.5
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -108
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -108.5
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -109
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -109.5
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -110
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Curved marine masonry bay:139"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -110.5
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Curved marine masonry bay:139"
+          }
+        ]
+      }
+    },
+    {
+      "name": "street-ocean night new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "ocean",
+        "phase": "night",
+        "samples": 605,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 79,
+        "baselineCenterlineBlockedSamples": 17,
+        "baselineExamples": [
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -107
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -107.5
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -108
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -108.5
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -109
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -109.5
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -110
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Curved marine masonry bay:139"
+          },
+          {
+            "at": {
+              "x": 337.15,
+              "y": -38,
+              "z": -110.5
+            },
+            "side": 2.15,
+            "reason": "w1:ocean:Curved marine masonry bay:139"
+          }
+        ]
+      }
+    },
+    {
+      "name": "street-underground hashes",
+      "pass": true,
+      "evidence": {
+        "source": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+        "runtime": "3c83a02b0ba81575e8bbacb50f132709294faed3eb0de951d07d033fbe1d26d3"
+      }
+    },
+    {
+      "name": "street-underground actual geometry, PBR, vertex AO and phase nodes",
+      "pass": true,
+      "evidence": {
+        "id": "street-underground",
+        "bytes": 4429024,
+        "triangles": 69367,
+        "meshes": 10,
+        "materials": 3,
+        "embeddedImages": 3,
+        "vertexCount": 90251,
+        "aoSamples": 90251,
+        "aoMin": 0.520988784618906,
+        "aoMax": 1,
+        "bounds": {
+          "min": [
+            -246.57601928710938,
+            -50.154998779296875,
+            -594.6681518554688
+          ],
+          "max": [
+            -204.60440063476562,
+            -46.34499740600586,
+            -571.5387573242188
+          ]
+        }
+      }
+    },
+    {
+      "name": "street-underground day new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "underground",
+        "phase": "day",
+        "samples": 560,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-underground night new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "underground",
+        "phase": "night",
+        "samples": 560,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-forest hashes",
+      "pass": true,
+      "evidence": {
+        "source": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+        "runtime": "d2e83904ee78047cd3281000fa1d6e90c499cb61db827688c6c72ebb31d777c8"
+      }
+    },
+    {
+      "name": "street-forest actual geometry, PBR, vertex AO and phase nodes",
+      "pass": true,
+      "evidence": {
+        "id": "street-forest",
+        "bytes": 2389544,
+        "triangles": 33317,
+        "meshes": 8,
+        "materials": 3,
+        "embeddedImages": 3,
+        "vertexCount": 44729,
+        "aoSamples": 44729,
+        "aoMin": 0.520988784618906,
+        "aoMax": 1,
+        "bounds": {
+          "min": [
+            -255.86923217773438,
+            5.960141658782959,
+            -347.1823425292969
+          ],
+          "max": [
+            -219.61474609375,
+            10.906587600708008,
+            -326.0902404785156
+          ]
+        }
+      }
+    },
+    {
+      "name": "street-forest day new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "forest",
+        "phase": "day",
+        "samples": 515,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-forest night new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "forest",
+        "phase": "night",
+        "samples": 515,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-academy hashes",
+      "pass": true,
+      "evidence": {
+        "source": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+        "runtime": "91db88ba80ff4a2f07458fd437b49360e1370c3c73712d9c8ab93503e2e3b3b0"
+      }
+    },
+    {
+      "name": "street-academy actual geometry, PBR, vertex AO and phase nodes",
+      "pass": true,
+      "evidence": {
+        "id": "street-academy",
+        "bytes": 3443196,
+        "triangles": 51768,
+        "meshes": 8,
+        "materials": 3,
+        "embeddedImages": 3,
+        "vertexCount": 68302,
+        "aoSamples": 68302,
+        "aoMin": 0.520988784618906,
+        "aoMax": 1,
+        "bounds": {
+          "min": [
+            -102.83122253417969,
+            9.524867057800293,
+            -694.7086181640625
+          ],
+          "max": [
+            -66.5470199584961,
+            13.939287185668945,
+            -673.7933349609375
+          ]
+        }
+      }
+    },
+    {
+      "name": "street-academy day new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "academy",
+        "phase": "day",
+        "samples": 575,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-academy night new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "academy",
+        "phase": "night",
+        "samples": 575,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-ancient hashes",
+      "pass": true,
+      "evidence": {
+        "source": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+        "runtime": "2aa089191045642d3c2a5152d0485f377d7260c78672836f4750795fc06ad15d"
+      }
+    },
+    {
+      "name": "street-ancient actual geometry, PBR, vertex AO and phase nodes",
+      "pass": true,
+      "evidence": {
+        "id": "street-ancient",
+        "bytes": 2520604,
+        "triangles": 37110,
+        "meshes": 10,
+        "materials": 3,
+        "embeddedImages": 3,
+        "vertexCount": 47383,
+        "aoSamples": 47383,
+        "aoMin": 0.520988784618906,
+        "aoMax": 1,
+        "bounds": {
+          "min": [
+            303.3500061035156,
+            3.8450000286102295,
+            -373.3699951171875
+          ],
+          "max": [
+            317.6499938964844,
+            8.753039360046387,
+            -336.75
+          ]
+        }
+      }
+    },
+    {
+      "name": "street-ancient day new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "ancient",
+        "phase": "day",
+        "samples": 525,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 3,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": [
+          {
+            "at": {
+              "x": 312.15,
+              "y": 4,
+              "z": -362.5
+            },
+            "side": -2.15,
+            "reason": "w1-practical:ancient-stage-west"
+          },
+          {
+            "at": {
+              "x": 312.15,
+              "y": 4,
+              "z": -362
+            },
+            "side": -2.15,
+            "reason": "w1-practical:ancient-stage-west"
+          },
+          {
+            "at": {
+              "x": 312.15,
+              "y": 4,
+              "z": -361.5
+            },
+            "side": -2.15,
+            "reason": "w1-practical:ancient-stage-west"
+          }
+        ]
+      }
+    },
+    {
+      "name": "street-ancient night new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "ancient",
+        "phase": "night",
+        "samples": 525,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 3,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": [
+          {
+            "at": {
+              "x": 312.15,
+              "y": 4,
+              "z": -362.5
+            },
+            "side": -2.15,
+            "reason": "w1-practical:ancient-stage-west"
+          },
+          {
+            "at": {
+              "x": 312.15,
+              "y": 4,
+              "z": -362
+            },
+            "side": -2.15,
+            "reason": "w1-practical:ancient-stage-west"
+          },
+          {
+            "at": {
+              "x": 312.15,
+              "y": 4,
+              "z": -361.5
+            },
+            "side": -2.15,
+            "reason": "w1-practical:ancient-stage-west"
+          }
+        ]
+      }
+    },
+    {
+      "name": "street-anime hashes",
+      "pass": true,
+      "evidence": {
+        "source": "4f65a853ed0f46473859c74a9252c7841bec843af0844b672435c9f371777403",
+        "runtime": "e15f8f87e23b70603a622df8d658e998e241ef98877361317b4000af9a9cf276"
+      }
+    },
+    {
+      "name": "street-anime actual geometry, PBR, vertex AO and phase nodes",
+      "pass": true,
+      "evidence": {
+        "id": "street-anime",
+        "bytes": 5698968,
+        "triangles": 95940,
+        "meshes": 10,
+        "materials": 3,
+        "embeddedImages": 3,
+        "vertexCount": 118023,
+        "aoSamples": 118023,
+        "aoMin": 0.520988784618906,
+        "aoMax": 1,
+        "bounds": {
+          "min": [
+            251.5800018310547,
+            3.737367630004883,
+            -697.02001953125
+          ],
+          "max": [
+            304.4200134277344,
+            7.662396430969238,
+            -682.97998046875
+          ]
+        }
+      }
+    },
+    {
+      "name": "street-anime day new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "anime",
+        "phase": "day",
+        "samples": 605,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "street-anime night new furniture preserves 5m corridor",
+      "pass": true,
+      "evidence": {
+        "region": "anime",
+        "phase": "night",
+        "samples": 605,
+        "testedWidth": 5,
+        "newIssues": [],
+        "newBlockedSamples": 0,
+        "baselineBlockedSamples": 0,
+        "baselineCenterlineBlockedSamples": 0,
+        "baselineExamples": []
+      }
+    },
+    {
+      "name": "NPCs and ride arrival/departure points clear of newly added solids",
+      "pass": true,
+      "evidence": {
+        "samples": 71
+      }
+    },
+    {
+      "name": "Reserved forest and academy adventure corridors retain geometry clearance",
+      "pass": true,
+      "evidence": {
+        "reservedVolumes": [
+          {
+            "minX": -308,
+            "maxX": -269,
+            "minY": 5,
+            "maxY": 16,
+            "minZ": -362.4,
+            "maxZ": -353.6
+          },
+          {
+            "minX": -151,
+            "maxX": -109,
+            "minY": 8,
+            "maxY": 30,
+            "minZ": -716,
+            "maxZ": -660
+          }
+        ],
+        "samples": 20
+      }
+    }
+  ],
+  "assets": [
+    {
+      "id": "street-common",
+      "bytes": 5920344,
+      "triangles": 104052,
+      "meshes": 10,
+      "materials": 3,
+      "embeddedImages": 3,
+      "vertexCount": 122335,
+      "aoSamples": 122335,
+      "aoMin": 0.520988784618906,
+      "aoMax": 1,
+      "bounds": {
+        "min": [
+          -7.020000457763672,
+          3.9049999713897705,
+          -160.4199981689453
+        ],
+        "max": [
+          7.020000457763672,
+          7.715000152587891,
+          -107.58000183105469
+        ]
+      }
+    },
+    {
+      "id": "street-sky",
+      "bytes": 5976224,
+      "triangles": 101244,
+      "meshes": 10,
+      "materials": 3,
+      "embeddedImages": 3,
+      "vertexCount": 124159,
+      "aoSamples": 124159,
+      "aoMin": 0.520988784618906,
+      "aoMax": 1,
+      "bounds": {
+        "min": [
+          92.97999572753906,
+          99.84500122070312,
+          -880.4199829101562
+        ],
+        "max": [
+          107.02000427246094,
+          104.0199966430664,
+          -827.5800170898438
+        ]
+      }
+    },
+    {
+      "id": "street-ocean",
+      "bytes": 6118300,
+      "triangles": 102684,
+      "meshes": 10,
+      "materials": 3,
+      "embeddedImages": 3,
+      "vertexCount": 127488,
+      "aoSamples": 127488,
+      "aoMin": 0.520988784618906,
+      "aoMax": 1,
+      "bounds": {
+        "min": [
+          327.9800109863281,
+          -38.154998779296875,
+          -141.4199981689453
+        ],
+        "max": [
+          343.6499938964844,
+          -34.21146011352539,
+          -88.58000183105469
+        ]
+      }
+    },
+    {
+      "id": "street-underground",
+      "bytes": 4429024,
+      "triangles": 69367,
+      "meshes": 10,
+      "materials": 3,
+      "embeddedImages": 3,
+      "vertexCount": 90251,
+      "aoSamples": 90251,
+      "aoMin": 0.520988784618906,
+      "aoMax": 1,
+      "bounds": {
+        "min": [
+          -246.57601928710938,
+          -50.154998779296875,
+          -594.6681518554688
+        ],
+        "max": [
+          -204.60440063476562,
+          -46.34499740600586,
+          -571.5387573242188
+        ]
+      }
+    },
+    {
+      "id": "street-forest",
+      "bytes": 2389544,
+      "triangles": 33317,
+      "meshes": 8,
+      "materials": 3,
+      "embeddedImages": 3,
+      "vertexCount": 44729,
+      "aoSamples": 44729,
+      "aoMin": 0.520988784618906,
+      "aoMax": 1,
+      "bounds": {
+        "min": [
+          -255.86923217773438,
+          5.960141658782959,
+          -347.1823425292969
+        ],
+        "max": [
+          -219.61474609375,
+          10.906587600708008,
+          -326.0902404785156
+        ]
+      }
+    },
+    {
+      "id": "street-academy",
+      "bytes": 3443196,
+      "triangles": 51768,
+      "meshes": 8,
+      "materials": 3,
+      "embeddedImages": 3,
+      "vertexCount": 68302,
+      "aoSamples": 68302,
+      "aoMin": 0.520988784618906,
+      "aoMax": 1,
+      "bounds": {
+        "min": [
+          -102.83122253417969,
+          9.524867057800293,
+          -694.7086181640625
+        ],
+        "max": [
+          -66.5470199584961,
+          13.939287185668945,
+          -673.7933349609375
+        ]
+      }
+    },
+    {
+      "id": "street-ancient",
+      "bytes": 2520604,
+      "triangles": 37110,
+      "meshes": 10,
+      "materials": 3,
+      "embeddedImages": 3,
+      "vertexCount": 47383,
+      "aoSamples": 47383,
+      "aoMin": 0.520988784618906,
+      "aoMax": 1,
+      "bounds": {
+        "min": [
+          303.3500061035156,
+          3.8450000286102295,
+          -373.3699951171875
+        ],
+        "max": [
+          317.6499938964844,
+          8.753039360046387,
+          -336.75
+        ]
+      }
+    },
+    {
+      "id": "street-anime",
+      "bytes": 5698968,
+      "triangles": 95940,
+      "meshes": 10,
+      "materials": 3,
+      "embeddedImages": 3,
+      "vertexCount": 118023,
+      "aoSamples": 118023,
+      "aoMin": 0.520988784618906,
+      "aoMax": 1,
+      "bounds": {
+        "min": [
+          251.5800018310547,
+          3.737367630004883,
+          -697.02001953125
+        ],
+        "max": [
+          304.4200134277344,
+          7.662396430969238,
+          -682.97998046875
+        ]
+      }
+    }
+  ],
+  "corridors": [
+    {
+      "region": "common",
+      "phase": "day",
+      "samples": 605,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "common",
+      "phase": "night",
+      "samples": 605,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "sky",
+      "phase": "day",
+      "samples": 605,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "sky",
+      "phase": "night",
+      "samples": 605,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "ocean",
+      "phase": "day",
+      "samples": 605,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 79,
+      "baselineCenterlineBlockedSamples": 17,
+      "baselineExamples": [
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -107
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -107.5
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -108
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -108.5
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -109
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -109.5
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -110
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Curved marine masonry bay:139"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -110.5
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Curved marine masonry bay:139"
+        }
+      ]
+    },
+    {
+      "region": "ocean",
+      "phase": "night",
+      "samples": 605,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 79,
+      "baselineCenterlineBlockedSamples": 17,
+      "baselineExamples": [
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -107
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -107.5
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -108
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -108.5
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -109
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -109.5
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Tide-palace fluted perimeter column:118"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -110
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Curved marine masonry bay:139"
+        },
+        {
+          "at": {
+            "x": 337.15,
+            "y": -38,
+            "z": -110.5
+          },
+          "side": 2.15,
+          "reason": "w1:ocean:Curved marine masonry bay:139"
+        }
+      ]
+    },
+    {
+      "region": "underground",
+      "phase": "day",
+      "samples": 560,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "underground",
+      "phase": "night",
+      "samples": 560,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "forest",
+      "phase": "day",
+      "samples": 515,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "forest",
+      "phase": "night",
+      "samples": 515,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "academy",
+      "phase": "day",
+      "samples": 575,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "academy",
+      "phase": "night",
+      "samples": 575,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "ancient",
+      "phase": "day",
+      "samples": 525,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 3,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": [
+        {
+          "at": {
+            "x": 312.15,
+            "y": 4,
+            "z": -362.5
+          },
+          "side": -2.15,
+          "reason": "w1-practical:ancient-stage-west"
+        },
+        {
+          "at": {
+            "x": 312.15,
+            "y": 4,
+            "z": -362
+          },
+          "side": -2.15,
+          "reason": "w1-practical:ancient-stage-west"
+        },
+        {
+          "at": {
+            "x": 312.15,
+            "y": 4,
+            "z": -361.5
+          },
+          "side": -2.15,
+          "reason": "w1-practical:ancient-stage-west"
+        }
+      ]
+    },
+    {
+      "region": "ancient",
+      "phase": "night",
+      "samples": 525,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 3,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": [
+        {
+          "at": {
+            "x": 312.15,
+            "y": 4,
+            "z": -362.5
+          },
+          "side": -2.15,
+          "reason": "w1-practical:ancient-stage-west"
+        },
+        {
+          "at": {
+            "x": 312.15,
+            "y": 4,
+            "z": -362
+          },
+          "side": -2.15,
+          "reason": "w1-practical:ancient-stage-west"
+        },
+        {
+          "at": {
+            "x": 312.15,
+            "y": 4,
+            "z": -361.5
+          },
+          "side": -2.15,
+          "reason": "w1-practical:ancient-stage-west"
+        }
+      ]
+    },
+    {
+      "region": "anime",
+      "phase": "day",
+      "samples": 605,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    },
+    {
+      "region": "anime",
+      "phase": "night",
+      "samples": 605,
+      "testedWidth": 5,
+      "newIssues": [],
+      "newBlockedSamples": 0,
+      "baselineBlockedSamples": 0,
+      "baselineCenterlineBlockedSamples": 0,
+      "baselineExamples": []
+    }
+  ],
+  "runtimeIntegrated": false,
+  "userApproved": false,
+  "passed": true,
+  "totals": {
+    "checks": 36,
+    "passed": 36,
+    "bytes": 36496204,
+    "triangles": 595482,
+    "meshes": 76
+  }
+}

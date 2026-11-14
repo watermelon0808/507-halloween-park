@@ -36,12 +36,12 @@ test('authoritative timed fishing settles success and map travel is trusted, del
   c.send({type:'cancel'});await c.wait(m=>m.type==='notice'&&m.message.includes('取消'));assert.equal(room.players.get(p.id).action,null);
   c.send({type:'travel',destination:'sky'});await new Promise(r=>setTimeout(r,20));const pending=room.players.get(p.id).action;time=pending.endAt+.2;app.tick();const arrived=room.players.get(p.id);assert.deepEqual(arrived.position,pending.target);assert.equal(arrived.mode,'walk');assert.equal(arrived.fishing,null);assert.ok(arrived.travelEpoch===1);c.ws.close();
 });
-test('six real clients start 3v3, active-phase ray damage scores and roster changes end the match',async t=>{
+test('six real clients start 3v3, a travelling fireball scores only on arrival and roster changes end the match',async t=>{
   let time=1.79e9;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});t.after(()=>app.close());const clients=[];for(let i=0;i<6;i++)clients.push(await connect(app.port,'arena','F'+i));const room=app.rooms.get('arena');
   for(const c of clients){const p=room.players.get(c.welcome.id);p.position={x:-224,y:getWorldSurface({x:-224,y:10,z:-675}).height,z:-675};c.send({type:'interact',npcId:'academy-arena',choice:'arena-join'});await new Promise(r=>setTimeout(r,10));}
   assert.equal(room.arena.phase,'running');assert.equal(room.players.get(clients[0].welcome.id).arena.team,0);assert.equal(room.players.get(clients[3].welcome.id).arena.team,1);time=room.arena.startAt+.1;app.tick();
-  const a=room.players.get(clients[0].welcome.id),b=room.players.get(clients[3].welcome.id);a.position={x:-285,y:10,z:-675};b.position={x:-285,y:10,z:-680};a.yaw=0;a.pitch=0;b.arena.hp=20;
-  clients[0].send({type:'action',kind:'cast',element:'fire',direction:{x:0,y:0,z:-1}});await clients[0].wait(m=>m.type==='action'&&m.action.element==='fire');time+=.6;app.tick();assert.equal(room.arena.scores[0],1);assert.equal(room.players.get(b.id).arena.hp,0);
+  const a=room.players.get(clients[0].welcome.id),b=room.players.get(clients[3].welcome.id);a.position={x:-285,y:getWorldSurface({x:-285,y:10,z:-675}).height,z:-675};b.position={x:-285,y:getWorldSurface({x:-285,y:10,z:-680}).height,z:-680};a.velocity={x:0,y:0,z:0};b.velocity={x:0,y:0,z:0};a.yaw=0;a.pitch=Math.atan2(b.position.y+.9-a.position.y-1.3,5);b.arena.hp=20;
+  clients[0].send({type:'action',kind:'cast',element:'fire',direction:{x:0,y:0,z:-1}});await clients[0].wait(m=>m.type==='action'&&m.action.element==='fire');time+=.6;app.tick();assert.equal(room.arena.scores[0],0);assert.equal(room.players.get(b.id).arena.hp,20);time+=.25;app.tick();assert.equal(room.arena.scores[0],1);assert.equal(room.players.get(b.id).arena.hp,0);
   // The public map exit is also the escape from an instance; no arbitrary coords.
   clients[0].send({type:'travel',destination:'entry'});await new Promise(r=>setTimeout(r,20));assert.equal(room.arena.phase,'waiting');for(const p of room.players.values())assert.equal(p.arena,null);for(const c of clients)c.ws.close();
 });

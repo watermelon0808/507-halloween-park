@@ -1,0 +1,5 @@
+async page=>{
+ await page.evaluate(()=>{const r=worldV1Review.stage.renderer,original=r.renderBufferDirect,rows=new Map();window.Fpasses={r,original,rows};r.renderBufferDirect=function(camera,scene,g,m,o,group){const target=r.getRenderTarget(),key=[camera.uuid===worldV1Review.stage.camera.uuid?'main':camera.type,target?.texture?.name||target?.texture?.uuid||'screen',m.type,m.transmission||0,o.isInstancedMesh?'instances':'mesh'].join('|');const row=rows.get(key)||{calls:0,triangles:0,materials:{}};row.calls++;row.triangles+=(g.index?.count??g.attributes.position?.count??0)/3*(o.isInstancedMesh?o.count:1);row.materials[m.name]=(row.materials[m.name]||0)+1;rows.set(key,row);return original.apply(this,arguments);};});
+ await page.waitForTimeout(1600);
+ return await page.evaluate(()=>{const f=Fpasses;f.r.renderBufferDirect=f.original;return[...f.rows].map(([key,row])=>({key,...row,materials:Object.entries(row.materials).sort((a,b)=>b[1]-a[1]).slice(0,8)})).sort((a,b)=>b.calls-a.calls);});
+}

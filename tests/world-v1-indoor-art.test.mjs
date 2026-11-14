@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {loadIndoorGamesView} from '../src/world-v1/indoor-games-view.js';
+test('actual indoor pack retains protected dynamic pivots, private materials, physical pressure/optics and a repositioned authored warning rune',async()=>{
+ globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:512,height:512,close(){}});const art=JSON.parse(fs.readFileSync('assets/production/world-v1/interiors-f/layout.json')),b=fs.readFileSync(art.runtime),pack=await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength),''),stage={scene:new THREE.Scene(),packs:new Map([['indoor-games-f',pack]])},world={indoorGames:{assetId:'indoor-games-f',art,rooms:art.rooms}};
+ stage.scene.add(pack.scene);const originalMeshes=[];pack.scene.traverse(n=>{if(n.isMesh)originalMeshes.push([n,n.material]);});const view=await loadIndoorGamesView({stage,world});assert.equal(view.root,pack.scene);assert.equal(stage.scene.children.length,1);
+ const needle=pack.scene.getObjectByName('INDOOR_UNDERGROUND_NEEDLE'),prism=pack.scene.getObjectByName('INDOOR_ACADEMY_PRISM'),warning=pack.scene.getObjectByName('INDOOR_ANIME_WARNING');assert.equal(needle.userData.runtime_no_batch,true);assert.equal(prism.userData.runtime_no_batch,true);assert.equal(warning.visible,false);
+ view.update(.05,1,{indoor:{games:[{roomId:'underground',kind:'pressure',phase:'pump',pressure:.7},{roomId:'academy',kind:'prism',phase:'freeze',orientation:3,frozenUntil:12},{roomId:'anime',kind:'parry',phase:'warning',telegraph:{position:{x:192,y:4.08,z:-709}}}]}});
+ assert.ok(Math.abs(needle.rotation.z+.3*Math.PI)<1e-6);assert.ok(prism.rotation.y>.5);assert.equal(warning.visible,true);pack.scene.updateMatrixWorld(true);const p=warning.getWorldPosition(new THREE.Vector3());assert.ok(p.distanceTo(new THREE.Vector3(192,4.115,-709))<1e-5);
+ view.dispose();for(const[n,m]of originalMeshes)assert.equal(n.material,m);assert.equal(stage.scene.children.length,1);assert.equal(warning.visible,false);
+});

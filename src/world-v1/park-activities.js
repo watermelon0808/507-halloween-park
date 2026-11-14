@@ -1,5 +1,5 @@
 import {createWorldAction,isWorldPoint,worldDistance} from './game-rules.js';
-import {getParadePose,getParadeState,sampleParadeRoute,PARADE_ROUTE_LENGTH,WORLD_PARADE} from './parade-rules.js';
+import {getParadePose,getParadeState,getParadeInteractionIndices,sampleParadeRoute,PARADE_ROUTE_LENGTH,WORLD_PARADE} from './parade-rules.js';
 
 const REGIONS=['sky','ocean','underground','forest','academy','ancient','anime'];
 const DEFAULT_PADS=[[-42,6,-237],[-8,6,-237]];
@@ -91,8 +91,7 @@ function projectRoute(position){
 }
 function paradeNear(parade,time,position){
  if(!getParadeState(parade,time)?.active)return false;
- for(let i=0;i<WORLD_PARADE.participantCount;i+=4){const pose=getParadePose(parade,i,time);if(pose&&horizontal(position,pose.position)<8&&Math.abs(position.y-pose.groundHeight)<3)return true;}
- const last=getParadePose(parade,WORLD_PARADE.participantCount-1,time);return !!last&&horizontal(position,last.position)<8&&Math.abs(position.y-last.groundHeight)<3;
+ return getParadeInteractionIndices(parade).some(i=>{const pose=getParadePose(parade,i,time);return !!pose&&horizontal(position,pose.position)<8&&Math.abs(position.y-pose.groundHeight)<3;});
 }
 function syncParade(state,parade,time,players){
  const p=state.parade;
@@ -105,9 +104,9 @@ function syncParade(state,parade,time,players){
  const phase=getParadeState(p.show,time),photo=p.photo;
  // Retain a short, visible final photo opportunity after the server removes
  // the expired parade event. Cancelling a show early closes it immediately.
- const naturalEnd=p.show&&time>=p.show.startAt+WORLD_PARADE.duration;
+ const duration=p.show?.duration??WORLD_PARADE.duration,naturalEnd=p.show&&time>=p.show.startAt+duration;
  if(p.show&&!parade&&!naturalEnd)p.cancelled=true;
- const photoAllowed=p.show&&!p.cancelled&&(phase?.phase==='finale'||naturalEnd&&time<p.show.startAt+WORLD_PARADE.duration+45)&&(!parade?naturalEnd:true);
+ const photoAllowed=p.show&&!p.cancelled&&(phase?.phase==='finale'||naturalEnd&&time<p.show.startAt+duration+45)&&(!parade?naturalEnd:true);
  if(photoAllowed&&photo.phase==='closed')photo.phase='available';
  if(!photoAllowed){for(const id of photo.members){const player=players.get(id);if(player?.paradePhoto)player.paradePhoto.active=false;}photo.phase='closed';photo.members.clear();photo.endAt=null;}
  return {phase,active:!!parade&&!p.cancelled&&!!phase?.active,photoAllowed};
@@ -182,11 +181,11 @@ export function interactParkActivity(state,id,player,{time,players,parade=null,d
   const {photoAllowed}=syncParade(state,parade,time,visitors),photo=state.parade.photo;
   if((dayMode??environment.dayMode)==='day'||!photoAllowed)return fail('请等巡游尾声，到主街合照点留影。');
   if(worldDistance(player.position,state.config.paradePhotoSpot)>3.5)return fail('请走到巡游合照点的 3.5 米内。');
-  if(photo.phase!=='countdown'&&time+5>state.parade.show.startAt+WORLD_PARADE.duration+45)return fail('本场留影即将收场，请参加下一场巡游合照。');
+  if(photo.phase!=='countdown'&&time+5>state.parade.show.startAt+(state.parade.show.duration??WORLD_PARADE.duration)+45)return fail('本场留影即将收场，请参加下一场巡游合照。');
   if(photo.phase==='complete'){photo.phase='available';photo.members.clear();}
   photo.members.add(player.id);player.paradePhoto={active:true,showId:state.parade.show.id};
   if(photo.phase!=='countdown'){photo.phase='countdown';photo.endAt=time+5;photo.serial++;}
-  result={handled:true,notice:'已站入合照，五秒倒计时中；可自由转动镜头，走开或再次选择取消。'};
+  result={handled:true,notice:'已站入合照，五秒后拍摄；镜头会自动取景，按 Esc 可取消。'};
  }
  refreshSnapshot(state,time);return result??fail('活动暂不可用。');
 }

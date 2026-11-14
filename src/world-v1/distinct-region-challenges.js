@@ -58,7 +58,7 @@ function attackHit(state,player,time){const a=state.attack;if(!a||time<a.impactA
 
 /** Only mutates its private challenge. The integration copies stage/snapshot
  * to the active quest and handles a safe checkpoint return on failure. */
-export function advanceDistinctRegionChallenge(state,player,time,environment={}){
+export function advanceDistinctRegionChallenge(state,player,time,environment={},context={}){
  if(!state)return{handled:false};
  const result={handled:true,stage:state.stage,total:3,completed:state.stage>=3,failure:null};
  const finish=()=>({...result,stage:state.stage,completed:state.stage>=3,notice:state.notice,snapshot:publicDistinctRegionChallenge(state,Number.isFinite(time)?time:state.updatedAt)});
@@ -78,7 +78,9 @@ export function advanceDistinctRegionChallenge(state,player,time,environment={})
   if(!normalBody||!['walk','fly'].includes(player.mode))return finish();
   if(attackHit(state,player,time)){result.failure=fail(state,time,environment,'靶灵的预警圈落下了，请移出圈外再反击');return finish();}
   const a=player.action;
-  if(a?.element&&typeof a.id==='string'&&time>=a.effectAt&&time<a.recoverAt&&!state.consumedCasts.includes(a.id)){
+  if(Array.isArray(context.elementHits)){
+   for(const hit of context.elementHits){if(hit.actorId!==player.id||hit.targetId!==target.id||state.consumedCasts.includes(hit.projectileId))continue;state.consumedCasts.push(hit.projectileId);state.consumedCasts=state.consumedCasts.slice(-20);if(hit.element===target.element){state.stage++;state.attack=null;state.nextAttackAt=time+1.5;state.notice=`实体命中 ${state.stage}／3，下一只靶灵已准备。`;break;}state.notice='命中了护盾，请使用目标标出的元素。';}
+  }else if(a?.element&&typeof a.id==='string'&&time>=a.effectAt&&time<a.recoverAt&&!state.consumedCasts.includes(a.id)){
    const origin={...position,y:position.y+1.3},direction=normalizeWorldDirection(a.direction??worldLookDirection(player.yaw,player.pitch)),offset=subtract(target.position,origin),distance=direction?dot(offset,direction):-1,miss=direction?worldDistance(add(origin,direction,distance),target.position):Infinity,range=Math.min(22,Number.isFinite(a.range)?a.range:22);
    if(distance>0&&distance<=range&&miss<=target.radius&&time-a.effectAt>=distance/24){const obstruction=traceWorldRay(origin,direction,range,environment);if(!obstruction||obstruction.distance>=distance-target.radius){if(a.element===target.element){state.consumedCasts.push(a.id);state.consumedCasts=state.consumedCasts.slice(-12);state.stage++;state.attack=null;state.nextAttackAt=time+1.5;state.notice=`瞄准命中 ${state.stage}／3，下一只靶灵已准备。`;}else if(state.lastRejectedCast!==a.id){state.lastRejectedCast=a.id;state.notice='命中了护盾，请改用目标标出的元素。';}}}
   }

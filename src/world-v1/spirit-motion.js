@@ -69,3 +69,21 @@ export function sampleSpiritMotion(time,options={},out={}){return sample(time,op
  * routeYaw itself. This adds <0.6m local float, a small glance, corner banking
  * and lagging cloth. Route movement remains authoritative when float freezes. */
 export function sampleParadeSpiritMotion(time,options={},out={}){return sample(time,options,out,true);}
+
+/** Faster closed 3D figure-eight with analytic tangent and acceleration.
+ * A smooth time warp alternates gliding and darts without stop/teleport frames.
+ * It intentionally ignores building collision: this is a flying ghost path. */
+export function sampleAmbientSpiritMotion(time,options={},out={}){
+ const t=options.reducedMotion?finite(options.freezeAt,0):finite(time,0),u=seedUnit(options.seed,options.index),v=seedUnit(options.seed,finite(options.index,0)+37);
+ const p=out.parameters??={};p.period=clamp(finite(options.period,17+v*11),8,50);p.radius=clamp(finite(options.radius,12+u*8),0,28);p.height=clamp(finite(options.height,4+v*5),0,14);p.phase=u*TAU;
+ const w=TAU/p.period,a=wrap((t%p.period)*w+p.phase),q=a+.42*Math.sin(a+v*TAU),dq=w*(1+.42*Math.cos(a+v*TAU)),ddq=-.42*w*w*Math.sin(a+v*TAU),r=p.radius,h=p.height*.5,c=u*3;
+ const point=vector(out,'offset'),velocity=vector(out,'velocity'),acc=vector(out,'acceleration');
+ point.x=r*Math.sin(q);point.z=r*.62*Math.sin(2*q+c);point.y=finite(options.baseHeight,0)+h*Math.sin(3*q+c);
+ velocity.x=r*Math.cos(q)*dq;velocity.z=r*1.24*Math.cos(2*q+c)*dq;velocity.y=h*3*Math.cos(3*q+c)*dq;
+ acc.x=r*(-Math.sin(q)*dq*dq+Math.cos(q)*ddq);acc.z=r*1.24*(-2*Math.sin(2*q+c)*dq*dq+Math.cos(2*q+c)*ddq);acc.y=h*3*(-3*Math.sin(3*q+c)*dq*dq+Math.cos(3*q+c)*ddq);
+ const speed=Math.hypot(velocity.x,velocity.z),yaw=speed>.00001?Math.atan2(-velocity.x,-velocity.z):p.phase,turn=(velocity.z*acc.x-velocity.x*acc.z)/(speed*speed+.1);
+ out.yaw=yaw;out.pitch=-.35*Math.tanh(velocity.y/Math.max(1,speed));out.roll=.34*Math.tanh(turn*.45);out.torsoYaw=0;out.phase=a;out.tailPhase=wrap(a*4);out.tailStrength=.45+.4*Math.tanh(speed*.15);out.speed=Math.hypot(speed,velocity.y);out.sampledTime=t;
+ const tail=vector(out,'tailWind');tail.x=.34*Math.tanh(-turn);tail.y=-.16*Math.tanh(velocity.y);tail.z=.28+.32*Math.tanh(speed*.15);
+ out.breath=.5+.5*Math.sin(a*3+c);out.tailLeft=Math.max(0,-tail.x)*2;out.tailRight=Math.max(0,tail.x)*2;
+ return out;
+}

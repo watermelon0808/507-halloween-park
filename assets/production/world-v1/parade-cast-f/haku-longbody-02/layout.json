@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": "parade-cast-haku-longbody-02",
+  "source": "assets/production/world-v1/parade-cast-f/haku-longbody-02/editable.blend",
+  "sourceSha256": "c712f3ca9db23cded3d0ae6686389d9dd682629864aa6fea50e4e178e12d1131",
+  "runtime": "assets/production/world-v1/parade-cast-f/haku-longbody-02/staging/characters.glb",
+  "runtimeSha256": "86709518aa1fc15a3e80f9a03a51f19d6488767fd9cc4f886ba48baed308d29c",
+  "upAxis": "Y",
+  "forwardAxis": "-Z",
+  "characters": [
+    {
+      "id": "haku",
+      "name": "白龙",
+      "source": "千与千寻",
+      "region": "sky",
+      "locomotion": "air",
+      "matchingFeatures": [
+        "细长白龙身",
+        "蓝绿色鬃毛",
+        "额角与纤须",
+        "四足游空"
+      ],
+      "referenceImages": [
+        "https://www.ghibli.jp/gallery/chihiro045.jpg"
+      ],
+      "characterRoot": "PARADE_HAKU_ROOT",
+      "rig": "PARADE_HAKU_ROOT_RIG",
+      "clips": {
+        "idle": "haku__idle",
+        "walk": "haku__walk",
+        "greet": "haku__greet",
+        "parade": "haku__parade"
+      },
+      "height": 3.176151931285858,
+      "radius": 1.9965486526489258,
+      "headSocket": "PARADE_HAKU_ROOT_HEAD_SOCKET",
+      "mouthSocket": "PARADE_HAKU_ROOT_MOUTH_SOCKET",
+      "forwardAxis": "-Z",
+      "upAxis": "Y",
+      "boundsNative": {
+        "min": [
+          -1.9965486526489258,
+          -6.2944746017456055,
+          0.7851172089576721
+        ],
+        "max": [
+          1.9965486526489258,
+          4.957974433898926,
+          3.9612691402435303
+        ]
+      },
+      "actualSourceModeled": true,
+      "visualReviewed": true,
+      "sourceVisualReview": "passed-by-agent-user-unapproved",
+      "sourceVisualReviewNote": "Long double-S flying-serpent outline, continuous blue-green dorsal mane, long curled whiskers, exposed trailing four limbs, ivory paired horns and ventral scutes individually source-reviewed. Stylized fan draft; hair locks remain regular and facial/ear surfaces simplified, not final exact original-film geometry.",
+      "visualReviewCoverage": "Actually inspected 1440x1000 front and side rest poses, flying three-quarter pose and greeting source render; all four clips CPU sampled on the exported 40-bone GLB. Integrated game placement and final original-film likeness acceptance remain separate.",
+      "sourceRenderReview": "assets/production/world-v1/parade-cast-f/haku-longbody-02/haku-source-side.png",
+      "sourceRenderReviews": [
+        "assets/production/world-v1/parade-cast-f/haku-longbody-02/haku-source-front.png",
+        "assets/production/world-v1/parade-cast-f/haku-longbody-02/haku-source-side.png",
+        "assets/production/world-v1/parade-cast-f/haku-longbody-02/haku-source-three-quarter.png",
+        "assets/production/world-v1/parade-cast-f/haku-longbody-02/haku-source-greet.png"
+      ]
+    }
+  ],
+  "runtimeIntegrated": false,
+  "userApproved": false,
+  "reviewStatus": "1 individually source-reviewed fan drafts in this batch; any other characters remain explicitly unreviewed and excluded from the ready registry",
+  "sourceCredits": [
+    "Original Blender fan rendition meshes, original local material texture maps and skeletal performances; official movie stills viewed only as modeling reference. No downloaded character mesh, image projection or movie footage in runtime."
+  ],
+  "silhouetteRevision": {
+    "replaces": "parade-cast-ghibli-two-fixes-04:haku",
+    "change": "New continuous double-S long flying serpent topology, 26 body joints, 76 ventral scutes, layered swept mane, exposed trailing limbs and articulated curled whiskers. Not a scale transform of the previous model.",
+    "bodyChainBones": 26,
+    "nativeBoneCount": 40,
+    "sourceViewsActuallyInspected": [
+      "front",
+      "side",
+      "three-quarter flight",
+      "greet"
+    ],
+    "qualityLimit": "Stylized fan draft. Regular hair locks, simplified facial surfaces and final likeness still require user art approval."
+  }
+}

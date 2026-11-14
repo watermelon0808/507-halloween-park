@@ -16,6 +16,14 @@ export function createWorldClock(epochSeconds,monotonicMs){
    else if(rtt<=bestRtt+4)target=candidate;
    bestRtt=Math.min(bestRtt,rtt);
   },
+  observe(serverTime,receivedMs){
+   // Receipt cannot precede the server's timestamp. An asymmetric ping may
+   // otherwise leave prediction behind a new snapshot and freeze a short tap.
+   if(!Number.isFinite(serverTime)||!Number.isFinite(receivedMs))return;
+   const floor=serverTime-receivedMs/1000;
+   if(floor>offset){offset=floor;target=Math.max(target,floor);}
+   last=Math.max(last,serverTime);
+  },
   // A slow/asymmetric welcome can be hundreds of ms off. Better early pings
   // must settle in seconds, without reversing time or freezing action clocks.
   now(ms){const dt=Math.max(0,ms-lastMs)/1000;lastMs=Math.max(lastMs,ms);offset+=Math.max(-dt*.1,Math.min(dt*.1,target-offset));last=Math.max(last,ms/1000+offset);return last;},
@@ -29,6 +37,7 @@ export function createWorldClock(epochSeconds,monotonicMs){
 export function createWorldPrediction(){
  let state=null,history=[],lastAuthority=-Infinity,authorityPosition=null,authorityVelocity=null,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0,boundedCorrections=0,presentationClamps=0;
  let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0;
+ let lastMotion={x:0,z:0},lastPresented=null,idleStopHolds=0;
  function integrate(player,input,to,environment){
   let p=player;
   while(to-p.updatedAt>1e-6){const dt=Math.min(.05,to-p.updatedAt);p=advanceWorldPlayer(p,input,dt,p.updatedAt+dt,environment);steps++;}
@@ -62,7 +71,7 @@ export function createWorldPrediction(){
   for(const frame of history){if(frame.to<=next.updatedAt||frame.from>=target)continue;const end=Math.min(frame.to,target);if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);next=integrate(next,frame.input,end,environment);}
   if(target>next.updatedAt)next=integrate(next,lastInput??zero(next),target,environment);
   state=next;lastCorrection=shown?distance(shown,next.position):0;
-  if(hard){offset={x:0,y:0,z:0};if(old)snaps++;}
+  if(hard){offset={x:0,y:0,z:0};lastPresented=null;if(old)snaps++;}
   else offset={x:shown.x-next.position.x,y:shown.y-next.position.y,z:shown.z-next.position.z};
   constrainPresentation(environment);
   history=history.filter(frame=>frame.to>authority.updatedAt-.05);
@@ -78,19 +87,26 @@ export function createWorldPrediction(){
   // visibly walk backwards on WAN. Bound its speed and opposite-travel part.
   const amount=1-Math.exp(-Math.max(0,dt)*10),length=Math.hypot(offset.x,offset.y,offset.z),factor=length?Math.min(amount,Math.max(0,dt)*4/length):0;
   const correction={x:-offset.x*factor,y:-offset.y*factor,z:-offset.z*factor},move={x:state.position.x-before.x,y:state.position.y-before.y,z:state.position.z-before.z};let bounded=factor<amount&&length>.000001;
+  const horizontal=Math.hypot(move.x,move.z);if(horizontal>.000001)lastMotion={x:move.x/horizontal,z:move.z/horizontal};
   for(const axis of ['x','y','z'])if(Math.abs(move[axis])>.000001&&correction[axis]*move[axis]<0&&Math.abs(correction[axis])>Math.abs(move[axis])*.5){correction[axis]=-move[axis]*.5;bounded=true;}if(bounded)boundedCorrections++;
   offset.x+=correction.x;offset.y+=correction.y;offset.z+=correction.z;
+  // After a negotiated tap, a tiny presentation-only stop offset may wait
+  // for the next movement. Clamp against the last drawn frame, not an
+  // intermediate replay position. Real walls, rides and relocations win.
+  if(pendingEdgeSeq>=0&&input.forward===0&&input.strafe===0&&!state.blocked&&state.grounded&&state.mode==='walk'&&lastPresented&&Math.hypot(lastPresented.x-state.position.x,lastPresented.z-state.position.z)<=.18){const shown=presentation(),back=(shown.x-lastPresented.x)*lastMotion.x+(shown.z-lastPresented.z)*lastMotion.z;if(back<0){offset.x-=back*lastMotion.x;offset.z-=back*lastMotion.z;idleStopHolds++;}}
   constrainPresentation(environment);
+  lastPresented=presentation();
   history=history.filter(frame=>frame.to>state.updatedAt-2);
   advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
+ return {receive,advance,presentation,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){
  if(player.ride)return player.yaw;
- if(player.action?.element||player.action?.kind?.startsWith('broom-')||player.fishing)return lookYaw;
+ if(player.action?.element)return player.aimYaw??lookYaw;
+ if(player.action?.kind?.startsWith('broom-')||player.fishing)return lookYaw;
  const v=player.velocity||{};if(Math.hypot(v.x||0,v.z||0)>.12)return Math.atan2(-v.x,-v.z);
  if(input&&!player.blocked&&Math.hypot(input.forward,input.strafe)>.01){const x=-Math.sin(lookYaw)*input.forward+Math.cos(lookYaw)*input.strafe,z=-Math.cos(lookYaw)*input.forward-Math.sin(lookYaw)*input.strafe;return Math.atan2(-x,-z);}
  return previousYaw;

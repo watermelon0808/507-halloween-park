@@ -208,7 +208,7 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     const id=String(e.actionId??e.id);if(seen.has('cast:'+id))return false;
     if(Math.hypot(e.direction.x,e.direction.y,e.direction.z)<1e-10)return false;
     const slot=slots.find(s=>!s.active||s.endAt<=clock);if(!slot)return false;
-    activate(activeSlots,slot);slot.id=id;slot.actorId=e.actorId;slot.element=e.element;
+    activate(activeSlots,slot);slot.id=id;slot.actorId=e.actorId;slot.element=e.element;slot.projectileDriven=!!e.projectileDriven;
     for(const k of times)slot[k]=e[k];slot.range=clamp(e.range??(e.element==='lightning'?28:20),2,60);slot.seq=-1;
     slot.getOrigin=typeof e.getOrigin==='function'?e.getOrigin:null;slot.getDirection=typeof e.getDirection==='function'?e.getDirection:null;
     slot.group.position.copy(e.position);orient(slot,e.direction);slot.group.userData.actionId=id;slot.hasHit=false;
@@ -273,8 +273,9 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
       const u=s.u;u.uAge.value=time-s.startAt;u.uActiveAge.value=Math.max(0,time-s.effectAt);u.uPhase.value=phase;u.uWeight.value=fade*(reducedMotion?.6:1);u.uScale.value=scale;
       const length=hasHit?Math.max(.02,Math.min(s.range,s.group.position.distanceTo(s.hit))):s.range;u.uRange.value=length;
       const front=hasHit?1:clamp((time-s.effectAt)*24/length);s.beam.scale.set(s.element==='fire'?.7:s.element==='shadow'?.85:.22,s.element==='fire'?.7:s.element==='shadow'?.85:.22,Math.max(.001,length*front));
-      s.beam.visible=phase>0&&!!art.fire&&s.hasVolume;
-      s.instance.visible=phase>0&&!!art.bolt&&!s.hasVolume;
+      s.beam.visible=!s.projectileDriven&&phase>0&&!!art.fire&&s.hasVolume;
+      s.instance.visible=!s.projectileDriven&&phase>0&&!!art.bolt&&!s.hasVolume;
+      s.points.visible=!s.projectileDriven||phase===0;
       u.uRange.value=length*Math.max(.001,front);
       s.ring.visible=!!art.rune&&fade>.005;s.ring.scale.setScalar((phase===0?.16+progress*.26:.42+Math.sin(u.uAge.value*5)*.02));s.ring.rotation.z=u.uAge.value*(s.element==='shadow'?-1:1);s.ring.material.opacity=fade*(phase===0?.65:.23);
       s.group.userData.phase=PHASE_NAMES[phase];

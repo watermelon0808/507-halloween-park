@@ -1,0 +1,5 @@
+import test from'node:test';import assert from'node:assert/strict';import{castAim}from'../src/world-v1/aim-control.js';
+const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8);
+test('third person casts follow eight intended travel headings with a stationary camera',()=>{const seen=new Set();for(const[f,s]of[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]]){const a=castAim({forward:f,strafe:s}),n=Math.hypot(f,s);near(a.direction.x,s/n);near(a.direction.z,-f/n);seen.add(a.yaw.toFixed(6));}assert.equal(seen.size,8);});
+test('idle cast keeps actual body facing; first person and deliberate reticle override it',()=>{near(castAim({bodyYaw:Math.PI/2}).direction.x,-1);near(castAim({bodyYaw:Math.PI/2,firstPerson:true}).direction.z,-1);near(castAim({strafe:1,reticle:true}).direction.z,-1);});
+test('vertical and diagonal casts remain normalized and do not mutate camera or movement input',()=>{const v={lookYaw:1,bodyYaw:2,pitch:.7,forward:1,strafe:1},before=structuredClone(v),a=castAim(v);near(Math.hypot(...Object.values(a.direction)),1);near(a.direction.y,Math.sin(.7));assert.deepEqual(v,before);});

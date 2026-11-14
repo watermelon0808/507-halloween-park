@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sampleSpiritMotion,sampleParadeSpiritMotion} from '../src/world-v1/spirit-motion.js';
+import {sampleSpiritMotion,sampleParadeSpiritMotion,sampleAmbientSpiritMotion} from '../src/world-v1/spirit-motion.js';
 
 const near=(a,b,epsilon=1e-6)=>assert.ok(Math.abs(a-b)<epsilon,`${a} != ${b}`);
 const angular=(a,b)=>Math.atan2(Math.sin(a-b),Math.cos(a-b));
@@ -61,4 +61,15 @@ test('pure vertical hover retains a stable seed heading instead of signed-zero a
 
 test('normal styles turn and bank continuously through a whole loop',()=>{
  for(const style of ['drift','wisp','heavy','swoop']){const options={seed:'continuous',style},period=sampleSpiritMotion(0,options).parameters.period;let previous=sampleSpiritMotion(0,options);for(let t=.02;t<=period;t+=.02){const s=sampleSpiritMotion(t,options);assert.ok(Math.abs(angular(s.yaw,previous.yaw))<.15);assert.ok(Math.abs(s.roll-previous.roll)<.08);assert.ok(Math.abs(s.tailWind.x-previous.tailWind.x)<.1);previous=s;}}
+});
+
+test('white ambient ghosts dart across a broad 3D route and turn with their actual velocity',()=>{
+ const options={seed:'white-guide',index:4},samples=Array.from({length:600},(_,i)=>sampleAmbientSpiritMotion(i/20,options));
+ for(const axis of ['x','z'])assert.ok(Math.max(...samples.map(s=>s.offset[axis]))-Math.min(...samples.map(s=>s.offset[axis]))>12);
+ assert.ok(Math.max(...samples.map(s=>s.offset.y))-Math.min(...samples.map(s=>s.offset.y))>4);
+ assert.ok(Math.max(...samples.map(s=>s.speed))>6);assert.ok(samples.some(s=>s.velocity.x>3)&&samples.some(s=>s.velocity.x< -3));
+ for(const s of samples){const v=s.velocity,n=Math.hypot(v.x,v.z);if(n>.001)near((-Math.sin(s.yaw)*v.x-Math.cos(s.yaw)*v.z)/n,1);assert.ok(Math.abs(s.roll)<=.34);}
+ for(const t of [.2,3,8,1794595030]){const e=.0001,c=sampleAmbientSpiritMotion(t,options),lo=sampleAmbientSpiritMotion(t-e,options),hi=sampleAmbientSpiritMotion(t+e,options);for(const axis of ['x','y','z']){near((hi.offset[axis]-lo.offset[axis])/(2*e),c.velocity[axis],.012);near((hi.velocity[axis]-lo.velocity[axis])/(2*e),c.acceleration[axis],.012);}}
+ const p=samples[0].parameters.period;for(const t of [0,2,1794595030]){const a=sampleAmbientSpiritMotion(t,options),b=sampleAmbientSpiritMotion(t+p,options);for(const axis of ['x','y','z'])near(a.offset[axis],b.offset[axis],.00002);}
+ const frozen=sampleAmbientSpiritMotion(7,options);assert.deepEqual(sampleAmbientSpiritMotion(100,{...options,reducedMotion:true,freezeAt:7}),frozen);
 });

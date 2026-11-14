@@ -58,7 +58,7 @@ function nearbyNPC(npc,environment){
 function setFixturePosition(client,p,time){Object.assign(client.player,{position:{...p},mode:'walk',velocity:{x:0,y:0,z:0},grounded:true,updatedAt:time,action:null,ride:null});}
 
 export async function checkArchitectureCatalog(f){
- const {world}=f.catalog,park=world.park,guestCount=world.namedNPCs?.characters?.length||0;assert.deepEqual(park.components,COMPONENTS);assert.equal(park.destinations.length,10+guestCount+(world.life?1:0));assert.equal(park.landmarks.length,7);assert.equal(new Set(park.destinations.map(d=>d.id)).size,10+guestCount+(world.life?1:0));
+ const {world}=f.catalog,park=world.park,guestCount=world.namedNPCs?.characters?.length||0;assert.deepEqual(park.components,COMPONENTS);assert.equal(park.destinations.length,10+guestCount+(world.life?1:0)+(world.quidditch?1:0));assert.equal(park.landmarks.length,7);assert.equal(new Set(park.destinations.map(d=>d.id)).size,10+guestCount+(world.life?1:0)+(world.quidditch?1:0));
  near(point(park.arrivalSpawn),{x:0,y:4.015,z:68},.003);assert.equal(park.wardrobe.customizationReady,false);near(point(park.entranceGuide.position),{x:7,y:4,z:40});near(WORLD_SPAWN,{x:0,y:4,z:-80});
  const architectureAssets=world.assets.filter(a=>a.kind==='park-architecture');assert.equal(architectureAssets.length,8);const evidence=[];
  for(const id of COMPONENTS){
@@ -146,14 +146,14 @@ export async function checkNineNPCsAndOriginalTasks(f){
 }
 
 export async function checkActualCoreAndLandmarkTurnIn(f){
- const c=await f.connect('Real mechanism turn-in'),env=getWorldEnvironment(f.environment,'day'),host=f.catalog.npcs.find(n=>n.id==='landmark-host:forest'),core=f.catalog.npcs.find(n=>n.id==='forest-core');
+ const c=await f.connect('Real delivery turn-in'),env=getWorldEnvironment(f.environment,'day'),host=f.catalog.npcs.find(n=>n.id==='landmark-host:ancient');
  try{
-  setFixturePosition(c,nearbyNPC(host,env),f.time);await c.flush({type:'interact',npcId:host.id,choice:'start'});assert.equal(c.player.quest.active.stage,0);setFixturePosition(c,nearbyNPC(core,env),f.time);f.advance(.7);const contacts=[];
-  for(const symbol of WORLD_REGION_TASKS.forest.sequence){
-   const after=c.messages.length;c.send({type:'interact',npcId:core.id,choice:'step:'+symbol});const event=await c.wait(m=>m.type==='action'&&m.action.kind==='contact',after);f.advance(event.action.effectAt-f.time+.01);contacts.push({symbol,stage:c.player.quest.active.stage,effectAt:event.action.effectAt});assert.equal(c.player.quest.active.stage,contacts.length);f.advance(event.action.endAt-f.time+.2);
+  setFixturePosition(c,nearbyNPC(host,env),f.time);await c.flush({type:'interact',npcId:host.id,choice:'start'});assert.equal(c.player.quest.active.stage,0);const contacts=[];
+  for(const symbol of WORLD_REGION_TASKS.ancient.sequence){
+   const core=f.catalog.npcs.find(n=>n.regionId==='ancient'&&n.markerId===symbol);setFixturePosition(c,nearbyNPC(core,env),f.time);f.advance(.7);const after=c.messages.length;c.send({type:'interact',npcId:core.id,choice:'deliver'});const event=await c.wait(m=>m.type==='action'&&m.action.kind==='contact',after);f.advance(event.action.effectAt-f.time+.01);contacts.push({symbol,stage:c.player.quest.active.stage,effectAt:event.action.effectAt});assert.equal(c.player.quest.active.stage,contacts.length);f.advance(event.action.endAt-f.time+.2);
   }
-  setFixturePosition(c,nearbyNPC(host,env),f.time);const after=c.messages.length;c.send({type:'interact',npcId:host.id,choice:'finish'});await c.wait(m=>m.type==='notice'&&/区域印记已记录|区印记已收入游园护照/.test(m.message),after);assert.equal(c.player.quest.active,null);assert.deepEqual(c.player.quest.completed,['forest']);
-  return {region:'forest',contacts,returnedAtNewLandmarkGuide:true,method:'Real original mechanism contact actions and effect phases. No direct stage/total/completed mutation; authority positions and monotonic time are explicit test fixtures, not a claim of browser play.'};
+  setFixturePosition(c,nearbyNPC(host,env),f.time);const after=c.messages.length;c.send({type:'interact',npcId:host.id,choice:'finish'});await c.wait(m=>m.type==='notice'&&/区域印记已记录|区印记已收入游园护照/.test(m.message),after);assert.equal(c.player.quest.active,null);assert.deepEqual(c.player.quest.completed,['ancient']);
+  return {region:'ancient',contacts,returnedAtNewLandmarkGuide:true,method:'Retained delivery contact actions and effect phases. Forest now has a separate real creature escort adventure and dedicated WSS coverage. No direct stage/total/completed mutation; authority positions and monotonic time are explicit test fixtures, not browser play.'};
  }finally{await c.close();}
 }
 

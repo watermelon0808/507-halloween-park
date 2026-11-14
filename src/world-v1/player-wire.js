@@ -1,0 +1,7 @@
+// Other visitors need animation and pose, not a copy of our private challenge
+// graphs or collision-tested routes. Shared badges/photo participation remain
+// visible so cooperative feedback and old visitor clients keep working.
+export function remoteWorldPlayer(p){
+ const out={};for(const k of['id','name','accent','position','velocity','yaw','pitch','aimYaw','aimPitch','mode','action','giantUntil','ride','fishing','arena','quidditch','grounded','updatedAt','travelEpoch','npcHeldProp','lastSeq','souvenirs','paradeVisit','paradePhoto','lastParadeRewardShow'])if(p[k]!==undefined)out[k]=p[k];return out;
+}
+export function playerStateForViewer(message,viewerId){if(!Array.isArray(message.players))return message;return{...message,players:message.players.map(p=>p.id===viewerId?p:remoteWorldPlayer(p))};}

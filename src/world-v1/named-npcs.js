@@ -238,8 +238,8 @@ function paradeStep(s,players,dt,time,parade,environment,definitions){
       const d=definition(definitions,s.id);move(s,d?.path?.[1]??d?.home,dt,time,environment,definitions);s.opacity=1-smooth((time-priv.departAt)/1.2);
       if(time<priv.departAt+1.2)return true;phase(s,'parade','parade',priv.departAt+1.2);s.prompt='正在参加百鬼夜游';
     }
-    const index={noface:8,nyanko:14,hagrid:20}[s.id],pose=getParadePose(parade,index,time,{sampleGround:p=>ground(p,environment)?.height});
-    if(pose){const lateral={noface:1.05,nyanko:-1.2,hagrid:1.4}[s.id];s.position={x:pose.position.x+pose.tangent.z*lateral,y:pose.groundHeight+(s.id==='noface'?.12:0),z:pose.position.z-pose.tangent.x*lateral};s.yaw=pose.yaw;s.opacity=pose.opacity;}
+    const index=Array.isArray(parade.castIds)?parade.castIds.indexOf(s.id):{noface:8,nyanko:14,hagrid:20}[s.id],pose=index>=0?getParadePose(parade,index,time,{sampleGround:p=>ground(p,environment)?.height}):null;
+    if(pose){const lateral=pose.finale?0:{noface:1.05,nyanko:-1.2,hagrid:1.4}[s.id];s.position={x:pose.position.x+pose.tangent.z*lateral,y:pose.groundHeight+(s.id==='noface'?.12:0),z:pose.position.z-pose.tangent.x*lateral};s.yaw=pose.yaw;s.opacity=pose.opacity;}
     else s.opacity=0;
     return true;
   }

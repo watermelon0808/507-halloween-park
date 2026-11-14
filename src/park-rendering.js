@@ -11,7 +11,7 @@ export const PARK_RENDERING = Object.freeze({
 });
 
 // The park has one scene render. The other passes only process its HDR image.
-export function createParkRendering({ renderer, scene, camera }) {
+export function createParkRendering({ renderer, scene, camera,profile=PARK_RENDERING }) {
   let composer, renderPass, bloomPass, outputPass, environmentTarget;
   let low = false, disposed = false, environmentActive = false;
   let previousEnvironment, previousIntensity;
@@ -27,9 +27,11 @@ export function createParkRendering({ renderer, scene, camera }) {
 
   function prepare() {
     if (!composer) {
-      composer = new EffectComposer(renderer);
+      const samples=Math.min(renderer.capabilities?.maxSamples??0,Math.max(0,profile.antialiasSamples??0));
+      const target=samples?new THREE.WebGLRenderTarget(width,height,{type:THREE.HalfFloatType,samples}):undefined;
+      composer = new EffectComposer(renderer,target);
       renderPass = new RenderPass(scene, camera);
-      bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), PARK_RENDERING.bloomStrength, PARK_RENDERING.bloomRadius, PARK_RENDERING.bloomThreshold);
+      bloomPass = new UnrealBloomPass(new THREE.Vector2(width, height), profile.bloomStrength??PARK_RENDERING.bloomStrength, profile.bloomRadius??PARK_RENDERING.bloomRadius, profile.bloomThreshold??PARK_RENDERING.bloomThreshold);
       outputPass = new OutputPass();
       composer.addPass(renderPass);
       composer.addPass(bloomPass);
@@ -82,6 +84,8 @@ export function createParkRendering({ renderer, scene, camera }) {
       }
     },
     setQuality(value) { low = !!value; if (low) restoreEnvironment(); },
+    setAntialiasSamples(value){profile={...profile,antialiasSamples:value};if(composer){const samples=Math.min(renderer.capabilities?.maxSamples??0,Math.max(0,value));for(const t of[composer.renderTarget1,composer.renderTarget2])if(t.samples!==samples){t.samples=samples;t.dispose();}}},
+    stats:()=>({antialiasSamples:composer?.renderTarget1.samples??0}),
     dispose() {
       if (disposed) return;
       disposed = true; restoreEnvironment();

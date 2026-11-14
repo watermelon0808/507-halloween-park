@@ -46,9 +46,9 @@ test('ride samples interpolate the real foot/eye and shortest quaternion with na
 test('Beijing day/night and deterministic hourly nighttime fireworks use seconds',()=>{
   const t=Date.parse('2026-11-13T12:00:07Z')/1000;assert.equal(getBeijingDayMode(t),'night');assert.equal(getBeijingDayMode(t,'day'),'day');assert.deepEqual(getNightFireworkSlot(t),getNightFireworkSlot(t+.5));assert.equal(getNightFireworkSlot(t+100),null);assert.equal(getNightFireworkSlot(Date.parse('2026-11-13T04:00:07Z')/1000),null);
 });
-test('NPCs derive exact authored markers, enforce proximity and settle an actual timed sequence',()=>{
+test('NPCs derive authored markers and proximity; forest no longer accepts the old click sequence',()=>{
   const layouts={};for(const id of ['sky','forest','underground','ocean','academy','ancient','anime'])layouts[id]=JSON.parse(fs.readFileSync(new URL(`../assets/production/world-v1/regions/${id}/layout.json`,import.meta.url)));
-  const npcs=createWorldNPCs({layouts}),host=npcs.find(n=>n.id==='forest-host'),core=npcs.find(n=>n.id==='forest-core');let p=createWorldPlayer('q','Q',epoch,host.position);p=interactWorldNPC(p,host,'start',epoch).player;assert.equal(p.quest.active.stage,0);assert.ok(interactWorldNPC(p,core,'step:root',epoch+1).error);p.position={...core.position};p=interactWorldNPC(p,core,'step:root',epoch+1).player;p=advanceWorldQuest(p,epoch+1.3,npcs);assert.equal(p.quest.active.stage,1);p=advanceWorldQuest(p,epoch+1.4,npcs);assert.equal(p.quest.active.stage,1);
+  const npcs=createWorldNPCs({layouts}),host=npcs.find(n=>n.id==='forest-host'),core=npcs.find(n=>n.id==='forest-core');let p=createWorldPlayer('q','Q',epoch,host.position);p=interactWorldNPC(p,host,'start',epoch).player;assert.equal(p.quest.active.total,4);assert.ok(interactWorldNPC(p,core,'step:root',epoch+1).error);p.position={...core.position};assert.ok(interactWorldNPC(p,core,'step:root',epoch+1).error);p=advanceWorldQuest(p,epoch+2,npcs);assert.equal(p.quest.active.stage,0);
   assert.equal(npcs.filter(n=>n.role==='wind-ring').length,6);assert.equal(npcs.filter(n=>n.role==='lesson').length,3);
 });
 test('travel applies only after its visible preparation and transition, and clears flight/fishing',()=>{
@@ -57,7 +57,7 @@ test('travel applies only after its visible preparation and transition, and clea
 });
 test('retained marker missions complete only in order; distinct ocean, underground and anime challenges use their dedicated rules',()=>{
   const layouts={};for(const id of Object.keys(WORLD_REGION_TASKS))layouts[id]=JSON.parse(fs.readFileSync(new URL(`../assets/production/world-v1/regions/${id}/layout.json`,import.meta.url)));const npcs=createWorldNPCs({layouts});
-  for(const[regionId,task]of Object.entries(WORLD_REGION_TASKS).filter(([id])=>!['ocean','underground','anime'].includes(id))){
+  for(const[regionId,task]of Object.entries(WORLD_REGION_TASKS).filter(([id])=>['sky','ancient'].includes(id))){
     const host=npcs.find(n=>n.id===regionId+'-host');let time=epoch,p=createWorldPlayer(regionId,regionId,time,host.position);p=interactWorldNPC(p,host,'start',time).player;
     while(p.quest.active.stage<p.quest.active.total){const stage=p.quest.active.stage;time+=5;p.action=null;
       if(task.type==='rings'){const n=npcs.find(n=>n.role==='wind-ring'&&n.sequence===stage);p.position={...n.position};p.mode='fly';p=advanceWorldQuest(p,time,npcs);}

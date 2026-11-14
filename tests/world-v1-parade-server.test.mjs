@@ -1,10 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from'node:fs';
 import {WebSocket} from 'ws';
 import {createWorldV1Server,resolveWorldParadeLeader} from '../world-v1-server.mjs';
 import {getParadeState,getParadePose,WORLD_PARADE} from '../src/world-v1/parade-rules.js';
 
 const slot=Date.UTC(2026,10,14,12,15)/1000;
+const expectedCast=JSON.parse(fs.readFileSync(new URL('../assets/world-v1/world.json',import.meta.url))).paradeCast?.characters?.map(d=>d.id)||[];
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 async function fixture(t,start){
  let time=start,echo=0;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});t.after(()=>app.close());
@@ -19,22 +21,22 @@ test('actual WSS schedule announces at :14, late joiners share absolute event an
  const f=await fixture(t,slot-61),host=await f.connect('Host');assert.equal(host.welcome.parade,null);f.at(slot-60);const scheduled=structuredClone(host.room.parade);assert.equal(scheduled.startAt,slot);assert.equal(scheduled.source,'scheduled');assert.equal(getParadeState(scheduled,f.time).phase,'announcement');
  const late1=await f.connect('Late announcement');assert.deepEqual(late1.welcome.parade,scheduled);f.at(slot+95);const late2=await f.connect('Late procession');assert.deepEqual(late2.welcome.parade,scheduled);assert.equal(getParadeState(late2.welcome.parade,late2.welcome.time).phase,'main');
  assert.deepEqual(getParadePose(host.room.parade,9,f.time),getParadePose(late2.welcome.parade,9,late2.welcome.time));assert.equal(host.messages.filter(m=>m.type==='notice'&&m.message.includes('百鬼巡游')).length,1);
- const state=await late1.wait(m=>m.type==='state'&&m.time===slot+95);assert.deepEqual(state.parade,scheduled);assert.equal(state.parade.positions,undefined);assert.equal(state.parade.ghosts,undefined);assert.equal(state.parade.participantCount,48);
- f.at(slot+210);assert.equal(host.room.parade,null);f.at(slot+211);assert.equal(host.room.parade,null);assert.equal(host.room.paradeSuppressedId,scheduled.id);
+ const state=await late1.wait(m=>m.type==='state'&&m.time===slot+95);assert.deepEqual(state.parade,scheduled);assert.equal(state.parade.positions,undefined);assert.equal(state.parade.ghosts,undefined);assert.equal(state.parade.participantCount,expectedCast.length||48);assert.deepEqual(state.parade.castIds,expectedCast);
+ f.at(slot+scheduled.duration);assert.equal(host.room.parade,null);f.at(slot+scheduled.duration+1);assert.equal(host.room.parade,null);assert.equal(host.room.paradeSuppressedId,scheduled.id);
  f.at(slot+3600-60);assert.ok(host.room.parade);assert.notEqual(host.room.parade.id,scheduled.id);assert.equal(host.room.parade.startAt,slot+3600);
  t.diagnostic('Three real sockets; injected monotonic epoch clock, no simulated external devices or real-time waiting.');
 });
 test('new server at an active slot reconstructs the same event and never restarts the late visitor at zero',async t=>{
- const a=await fixture(t,slot+112),b=await fixture(t,slot+112),one=await a.connect('Server A','restart-a'),two=await b.connect('Server B','restart-b');assert.deepEqual(one.welcome.parade,two.welcome.parade);assert.equal(getParadeState(one.welcome.parade,one.welcome.time).elapsed,112);assert.ok(getParadePose(one.welcome.parade,0,one.welcome.time).progress>.5);
+ const a=await fixture(t,slot+112),b=await fixture(t,slot+112),one=await a.connect('Server A','restart-a'),two=await b.connect('Server B','restart-b');assert.deepEqual(one.welcome.parade,two.welcome.parade);assert.equal(getParadeState(one.welcome.parade,one.welcome.time).elapsed,112);assert.ok(getParadePose(one.welcome.parade,0,one.welcome.time).progress>.3);
 });
 test('host manual event uses trusted constants, wins over overlapping scheduled slot, and duplicate presses do not reset it',async t=>{
  const f=await fixture(t,slot-120),host=await f.connect('Host'),guest=await f.connect('Guest');
  let responses=await guest.command({type:'host',action:'parade',role:'host'});assert.ok(responses.some(m=>m.type==='notice'&&m.message.includes('只有主持人')));assert.equal(host.room.parade,null);
  await host.command({type:'host',action:'parade',startAt:0,time:0,seed:'client-seed',duration:9999,participantCount:999,leaderNpcId:'https://invalid.example/run.js',position:{x:999,y:999,z:999}});const manual=structuredClone(host.room.parade);
- assert.equal(manual.source,'host');assert.equal(manual.startAt,f.time+8);assert.equal(manual.duration,210);assert.equal(manual.participantCount,48);assert.equal(manual.leaderNpcId,null);assert.ok(Number.isSafeInteger(manual.seed)&&manual.seed>=0&&manual.seed<=0xffffffff);assert.equal(manual.position,undefined);
+ assert.equal(manual.source,'host');assert.equal(manual.startAt,f.time+8);assert.equal(manual.duration,expectedCast.length?Math.ceil((expectedCast.length>48?230:184)+Math.max(0,expectedCast.length-1)*(expectedCast.length>48?1.1:.5)+12)+22:210);assert.equal(manual.participantCount,expectedCast.length||48);assert.deepEqual(manual.castIds,expectedCast);assert.equal(manual.leaderNpcId,null);assert.ok(Number.isSafeInteger(manual.seed)&&manual.seed>=0&&manual.seed<=0xffffffff);assert.equal(manual.position,undefined);
  f.at(f.time+1);responses=await host.command({type:'host',action:'parade'});assert.ok(responses.some(m=>m.type==='notice'&&m.message.includes('已经安排')));assert.deepEqual(host.room.parade,manual);
  f.at(slot-60);assert.deepEqual(host.room.parade,manual);f.at(slot+70);assert.deepEqual(host.room.parade,manual);const late=await f.connect('Late manual');assert.deepEqual(late.welcome.parade,manual);
- f.at(manual.startAt+210);assert.equal(host.room.parade,null);f.at(f.time+1);assert.equal(host.room.parade,null,'The overlapping scheduled slot cannot begin after manual finale');
+ f.at(manual.startAt+manual.duration);assert.equal(host.room.parade,null);f.at(f.time+1);assert.equal(host.room.parade,null,'The overlapping scheduled slot cannot begin after manual finale');
 });
 test('manual stop, day cancellation and prelude duplicate controls preserve same-slot suppression',async t=>{
  const f=await fixture(t,slot-30),host=await f.connect('Host'),guest=await f.connect('Guest');const scheduled=structuredClone(host.room.parade);assert.ok(scheduled);

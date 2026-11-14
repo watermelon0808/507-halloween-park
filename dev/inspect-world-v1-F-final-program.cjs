@@ -1,0 +1,1 @@
+async page=>({state:await page.evaluate(()=>{const s=worldV1Review.stats();return{self:s.self,loading:s.loading,loaded:s.loaded,view:worldV1Review.stage.scene.getObjectByName('quidditch-f-playable')?.children.map(n=>n.name),notice:document.querySelector('#notice').textContent,stats:s.parkCast}})})

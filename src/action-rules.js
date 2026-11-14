@@ -108,7 +108,10 @@ export function getActionPose(action, time) {
   // Carry the anticipation into the release. Crossing effectAt must not teleport
   // a palm (and therefore its attached effect) to an unrelated target.
   const release = smooth((time - action.effectAt + .10) / .24);
-  if (action.kind.startsWith('npc-')) {
+  if (action.kind==='guest-greet') {
+    const reach=smooth(w),wave=active?Math.sin((time-action.effectAt)*15)*.07:0;
+    pose.right=[.25+wave,1.15+.55*reach,-.12-.16*reach];pose.left=[-.2,1.04,-.1];pose.lean=-.025*reach;
+  } else if (action.kind.startsWith('npc-')) {
     const reach=smooth(w),feeding=action.kind==='npc-feed';pose.crouch=feeding?.32*reach:0;pose.lean=feeding?-.12*reach:-.035*reach;
     pose.right=[.2,(feeding?.84:1.3)+.08*reach,-.12-.42*reach];pose.left=[-.2,feeding?1.0:1.22,-.15-.2*reach];
     if(Array.isArray(action.npcContactPoint))pose.right=pose.right.map((v,i)=>v+(action.npcContactPoint[i]-v)*reach);

@@ -3,10 +3,10 @@ import {worldDistance,createWorldAction,forceWorldTravel,getWorldSurface,isWorld
 
 export const WORLD_REGION_TASKS=Object.freeze({
   sky:{name:'逐风环线',brief:'骑扫帚按顺序飞过六个真实风环，再向向导交回记录。',type:'rings'},
-  forest:{name:'根影记忆',brief:'在树纹台依次触碰根、月、枭；选错会重置本轮。',type:'sequence',sequence:['root','moon','owl']},
+  forest:{name:'苔角归巢',brief:'慢行观察两处足迹，向苔角灵兽递出月莓，取得信任后带它穿过两道预警荧藤回巢，再近身喂食。奔跑会惊动它，水与冰可安抚荧藤。',type:'adventure',sequence:['observe','offer','escort','feed']},
   underground:{name:'熔流穿越',brief:'前往矿站东侧三道热区，观察橙色预警，等绿色安全窗口再向东穿越。触到喷涌回最近检查点，保留进度。',type:'sequence',sequence:['vent','drain','ignite']},
   ocean:{name:'深海潮门',brief:'从王城西闸进入海域，按顺序潜游穿过三道青色水门；先向西游，再向浅海上升，最后返回领航员。',type:'sequence',sequence:['west','east','crown']},
-  academy:{name:'三系入门',brief:'在三处教学点依次释放火、水、雷。移动与转向保持有效。',type:'elements',sequence:['fire','water','lightning']},
+  academy:{name:'黑月学徒考核',brief:'真实命中炉膛，以火水蒸汽升镜，再用水雷导通；骑扫帚实飞三环并落地，最后躲开守卫预警，完成两次水雷反击。',type:'adventure',sequence:['fire','water','lightning','guardian']},
   ancient:{name:'水街送笺',brief:'依次到纸坊、药铺、茶馆送笺，再返回街口。',type:'deliveries',sequence:['PAPER WORKS-door','HERBAL HOUSE-door','MOON TEA-door']},
   anime:{name:'靶灵试炼',brief:'前往道场北侧，瞄准三只靶灵依次使用火、雷、暗影。施法时可移动，提前离开脚下预警圈。',type:'elements',sequence:['fire','lightning','shadow']},
 });

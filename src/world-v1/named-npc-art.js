@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
+import{actorCullingSphere,applyActorCulling}from'./actor-culling.js';
 
 const LOOPING=new Set(['idle','rest','walk','parade','creature_idle']);
 const clamp=(value,a,b)=>Math.max(a,Math.min(b,value));
@@ -65,7 +66,7 @@ export async function loadNamedNPCArt({stage,world}={}){
     if(art.handSocket&&!socket(root,art.handSocket))throw new Error('角色手部挂点缺失：'+def.id);
     if(art.headSocket&&!socket(root,art.headSocket))throw new Error('角色头部挂点缺失：'+def.id);
     if(art.creature){const beast=socket(gltf.scene,art.creature.root);if(!beast)throw new Error('独立幼兽根节点缺失');for(const name of Object.values(art.creature.clips??{}))validateTracks(beast,clips.get(name),def.id+'/'+name);}
-    packs.set(def.id,{def,art,gltf,root,clips});
+    packs.set(def.id,{def,art,gltf,root,clips,culling:art.conservativeCulling?actorCullingSphere(root):null});
   }));
 
   function packFor(id){return packs.get(id)??[...packs.values()].find(pack=>pack.def.assetId===id||pack.art.id===id);}
@@ -91,6 +92,7 @@ export async function loadNamedNPCArt({stage,world}={}){
     const group=new THREE.Group();group.name='named-npc:'+id;group.visible=false;group.add(root);
     group.userData.namedNPC={id,characterId:pack.def.id,isCreature,sourceRoot:root.name,authoring:'Blender',sourceSha256:pack.art.sourceSha256};
     const owned=ownMaterials(root),mixer=new THREE.AnimationMixer(root),clipMap=new Map();
+    if(pack.culling&&!isCreature)applyActorCulling(root,pack.culling);
     for(const [role,name]of Object.entries(art.clips??{}))clipMap.set(role,pack.clips.get(name));
     // Server snapshots use native clip names. Accept semantic role names too.
     for(const clip of clipMap.values())clipMap.set(clip.name,clip);
@@ -107,7 +109,7 @@ export async function loadNamedNPCArt({stage,world}={}){
     function record(clip,state,origin){
       const slot=current?.slot===0?1:0;
       const action=actionFor(clip,slot);action.reset().play();action.paused=true;
-      return{clip,origin,holdAt:state.holdAt,loop:LOOPING.has(clip.name),action,slot};
+      return{clip,origin,holdAt:state.holdAt,loop:LOOPING.has(clip.name)||Object.entries(art.clips??{}).some(([role,name])=>name===clip.name&&LOOPING.has(role)),action,slot};
     }
     function heldProp(state,time,opacity){
       if(isCreature||!hand)return;

@@ -7,6 +7,9 @@ import {gzipSync} from 'node:zlib';
 import {WebSocketServer,WebSocket} from 'ws';
 import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,getWorldInputLease,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
 import {createDistinctRegionChallenge,advanceDistinctRegionChallenge} from './src/world-v1/distinct-region-challenges.js';
+import {createAcademyAdventure,advanceAcademyAdventure,interactAcademyAdventure,publicAcademyAdventure} from './src/world-v1/academy-adventure.js';
+import {createForestAdventure,advanceForestAdventure,interactForestAdventure,publicForestAdventure} from './src/world-v1/forest-adventure.js';
+import {createElementCombat,advanceElementCombat,publicElementCombat} from './src/world-v1/element-combat.js';
 import {createNamedNPCs,advanceNamedNPCs,interactNamedNPC,publicNamedNPCs} from './src/world-v1/named-npcs.js';
 import {createParkActivities,advanceParkActivities,interactParkActivity,publicParkActivities} from './src/world-v1/park-activities.js';
 import {createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from './src/world-v1/npcs.js';
@@ -14,6 +17,10 @@ import {WORLD_V1_DATA as D,getWaterFootprint,getWaterVolume} from './src/world-v
 import {getWorldEnvironment} from './src/world-v1/environment.js';
 import {getScheduledParade,createHostParade} from './src/world-v1/parade-rules.js';
 import {scheduleInputEdge,trimInputHistory} from './src/world-v1/input-edges.js';
+import {playerStateForViewer} from './src/world-v1/player-wire.js';
+import {buildParkCastConfig,createParkCast,advanceParkCast,publicParkCast,interactParkCast} from './src/world-v1/park-cast.js';
+import {createIndoorGames,advanceIndoorGames,interactIndoorGame,publicIndoorGames} from './src/world-v1/indoor-games.js';
+import {buildQuidditchFConfig,createQuidditchF,commandQuidditchF,advanceQuidditchF,publicQuidditchF,isInQuidditchF} from './src/world-v1/quidditch-f.js';
 
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const json=p=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8').replace(/^\uFEFF/,''));}catch{return null;}};
@@ -25,6 +32,12 @@ const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=u
 const parkFiles=new Set(['skeleton-soldier.glb','broom-v1.glb','fishing-action-props.glb']);
 const acceptsGzip=req=>(req.headers['accept-encoding']??'').split(',').some(part=>{const[token,...params]=part.trim().split(';');return token==='gzip'&&!params.some(p=>/^\s*q\s*=\s*0(?:\.0*)?\s*$/.test(p));});
 export function resolveWorldParadeLeader(world,npcs){const id=world?.spirits?.leaderNpcId;return typeof id==='string'&&npcs.some(n=>n.id===id&&n.visibleNPC!==false)?id:null;}
+export function projectWorldPhysicsForWire(environment){
+  // Native authoring coordinates duplicate the exact exported game coordinates.
+  // Remove only these known redundant fields; retain unknown future rules.
+  const result={};for(const key of ['colliders','dayColliders','nightColliders'])result[key]=(environment[key]??[]).map(({nativeBounds,...collider})=>collider);
+  for(const key of ['walkSurfaces','dayWalkSurfaces','nightWalkSurfaces'])result[key]=(environment[key]??[]).map(({nativeVertices,...surface})=>surface);return result;
+}
 function staticFile(raw){
   let p;try{p=decodeURIComponent(raw.split('?')[0]);}catch{return null;}if(p.includes('\0')||p.includes('\\')||p.split('/').some(s=>s==='..'||s==='.')||p.includes(':'))return null;
   if(p==='/')p='/public/world-v1.html';let relative,base;
@@ -45,7 +58,10 @@ function loadWorld(){
   worldColliders.push(...(manifest?.corrections?.colliders??[]));walkSurfaces.push(...(manifest?.corrections?.walkSurfaces??[]));
   for(const id of manifest?.seasonal?['seasonal']:['festival','icons']){worldColliders.push(...(manifest?.[id]?.colliders??[]));walkSurfaces.push(...(manifest?.[id]?.walkSurfaces??[]));}
   worldColliders.push(...(manifest?.photoProps?.colliders??[]));
-  const architecture=[...(manifest?.park?.components??[]),...(manifest?.life?.components??[])].map(id=>manifest[id]).filter(Boolean);
+  const quidditchArt=manifest?.quidditch?.art??manifest?.['quidditch-f']??json('assets/production/world-v1/quidditch-f/layout.json');
+  if(quidditchArt){world.quidditch={...(world.quidditch??{}),assetId:'quidditch-f',art:quidditchArt};world['quidditch-f']??=quidditchArt;}
+  const componentIds=[...(manifest?.park?.components??[]),...(manifest?.life?.components??[]),...(manifest?.streets?.components??[]),...(manifest?.adventures?.components??[]),manifest?.academyAdventure?.assetId,manifest?.forestAdventure?.assetId,world.quidditch?.assetId];
+  const architecture=[...new Set(componentIds.filter(Boolean))].map(id=>world[id]??(id===manifest?.academyAdventure?.assetId?manifest.academyAdventure.art:id===manifest?.forestAdventure?.assetId?manifest.forestAdventure.art:null)).filter(Boolean);
   for(const layout of architecture){worldColliders.push(...(layout.colliders??[]));walkSurfaces.push(...(layout.walkSurfaces??[]));}
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
   const phaseLayers=[manifest?.seasonal,...architecture].filter(Boolean);
@@ -60,6 +76,12 @@ function loadWorld(){
     for(const paths of [b.paths,b.exitPaths])if(paths)for(const key of Object.keys(paths))paths[key]=paths[key].map(project);
   }
   const npcs=createWorldNPCs({layouts,rides:rideDefs,park:world.park});for(const n of npcs){if(n.role==='wind-ring')continue;const ground=getWorldSurface(n.position,environment);if(ground)n.position.y=ground.height;}
+  if(quidditchArt){
+    const config=buildQuidditchFConfig({environment,layout:quidditchArt});
+    npcs.push({id:'academy-quidditch',name:'镜湖飞行赛裁判',regionId:'academy',role:'quidditch-referee',position:{...config.referee},interactionRadius:4.5,visibleNPC:true,accent:0xc3a275,brief:'镜湖上空的三对三飞行赛：每队一名找球手、两名攻守手；单人可由嘉宾补位。投环10分，飞贼50分并结束，五分钟到时允许平局。'});
+    world.park??={};world.park.destinations??=[];
+    if(!world.park.destinations.some(d=>d.id==='quidditch:mirror-lake'))world.park.destinations.push({id:'quidditch:mirror-lake',name:'镜湖飞行赛 · 岸边裁判',regionId:'academy',assetId:'quidditch-f',position:[config.landing.x,config.landing.y,config.landing.z],yaw:Math.PI/4,description:'1–6人，嘉宾补位；先报名，再骑扫帚飞入真实三维球场。'});
+  }
   for(const d of world.namedNPCs?.characters||[])npcs.push({id:d.id,characterId:d.id,assetId:d.assetId,name:d.name,regionId:d.regionId,role:'named-character',position:{...d.home},height:d.height,interactionRadius:d.id==='hagrid'?3.5:3.2,visibleNPC:true});
   const h=world.namedNPCs?.characters?.find(d=>d.id==='hagrid');if(h)npcs.push({id:'hagrid-creature',characterId:'hagrid',assetId:h.assetId,isCreature:true,name:'微翼幼兽',regionId:'academy',role:'named-character',position:{...h.creaturePosition},height:.65,interactionRadius:2.5,visibleNPC:true});
   const pads=world['life-common']?.featureMarkers?.filter(m=>m.kind==='duet-pad')||[];
@@ -71,10 +93,13 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   if(!Number.isInteger(port)||port<0||port>65535||typeof now!=='function')throw new TypeError('Invalid server options');
   const data=loadWorld(),rooms=new Map(),sessions=new Map(),wss=new WebSocketServer({noServer:true,maxPayload:8192,perMessageDeflate:false});let lastTime=now();if(!Number.isFinite(lastTime))throw new TypeError('now must return epoch seconds');
   const paradeLeaderNpcId=resolveWorldParadeLeader(data.world,data.npcs);
+  const castConfig=buildParkCastConfig(data.world,data.environment);
+  const castIds=(data.world.paradeCast?.characters||[]).map(d=>d.id),castRouteSeconds=castIds.length>48?230:184,castStagger=castIds.length>48?1.1:.5,castDuration=castIds.length?Math.ceil(castRouteSeconds+Math.max(0,castIds.length-1)*castStagger+12)+22:210;
+  function castParade(event){if(event&&castIds.length){event.castIds=castIds;event.mainstreetCastIds=castIds.filter(id=>['noface','nyanko','hagrid'].includes(id)||castConfig.characters.some(d=>d.id===id&&d.paradePlacement==='mainstreet'));event.participantCount=castIds.length;event.duration=castDuration;event.routeSeconds=castRouteSeconds;event.staggerSeconds=castStagger;event.formationSeconds=12;event.mainSeconds=castDuration-event.openingSeconds-22;event.finaleSeconds=22;}return event;}
   const clock=()=>{const n=now();if(Number.isFinite(n)&&n>=lastTime)lastTime=n;return lastTime;};
   const catalogWorld={...data.world,regions:Object.values(data.world.regions).map(({colliders,walkSurfaces,...region})=>region)};
-  for(const id of [...(data.world.park?.components??[]),...(data.world.life?.components??[])]){const{colliders,walkSurfaces,dayColliders,nightColliders,dayWalkSurfaces,nightWalkSurfaces,...appearance}=data.world[id];catalogWorld[id]=appearance;}
-  const apiPlain=Buffer.from(JSON.stringify({version:'1.0-dev',world:catalogWorld,assets:data.assets,npcs:data.npcs,worldColliders:data.worldColliders,walkSurfaces:data.walkSurfaces,dayColliders:data.environment.dayColliders,nightColliders:data.environment.nightColliders,dayWalkSurfaces:data.environment.dayWalkSurfaces,nightWalkSurfaces:data.environment.nightWalkSurfaces,rideDefs:data.rideDefs,limits:WORLD_LIMITS,serverTime:clock()})),apiGzip=gzipSync(apiPlain,{level:6});
+  for(const id of new Set([...(data.world.park?.components??[]),...(data.world.life?.components??[]),...(data.world.streets?.components??[]),...(data.world.adventures?.components??[]),data.world.academyAdventure?.assetId,data.world.forestAdventure?.assetId,data.world.quidditch?.assetId].filter(Boolean))){if(!data.world[id])continue;const{colliders,walkSurfaces,dayColliders,nightColliders,dayWalkSurfaces,nightWalkSurfaces,...appearance}=data.world[id];catalogWorld[id]=appearance;}
+  const wire=projectWorldPhysicsForWire(data.environment),apiPlain=Buffer.from(JSON.stringify({version:'1.0-dev',world:catalogWorld,assets:data.assets,npcs:data.npcs,worldColliders:wire.colliders,walkSurfaces:wire.walkSurfaces,dayColliders:wire.dayColliders,nightColliders:wire.nightColliders,dayWalkSurfaces:wire.dayWalkSurfaces,nightWalkSurfaces:wire.nightWalkSurfaces,rideDefs:data.rideDefs,limits:WORLD_LIMITS,serverTime:clock()})),apiGzip=gzipSync(apiPlain,{level:6});
   const environmentFor=(room,time)=>getWorldEnvironment(data.environment,getBeijingDayMode(time,room.dayMode));
   const server=http.createServer((req,res)=>{
     const raw=req.url??'/';if(req.method!=='GET'&&req.method!=='HEAD'){res.writeHead(405);res.end();return;}
@@ -83,32 +108,66 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if((req.headers['if-none-match']??'').split(',').some(tag=>tag.trim()===etag||tag.trim()==='*')){const{'Content-Length':_length,'Content-Encoding':_encoding,...validationHeaders}=headers;res.writeHead(304,validationHeaders);res.end();return;}res.writeHead(200,headers);if(req.method==='HEAD')res.end();else fs.createReadStream(file).on('error',()=>res.destroy()).pipe(res);
   });
   function notice(session,message){send(session.ws,{type:'notice',message});}
-  function emit(room,message){for(const s of sessions.values())if(s.room===room)send(s.ws,message);}
+  function emit(room,message){for(const s of sessions.values())if(s.room===room)send(s.ws,message.type==='state'?playerStateForViewer({...message,quidditch:publicQuidditchF(room.quidditch,s.id,message.time)},s.id):message);}
   function publicPlayer(p){return structuredClone(p);}
   const paradeOverlaps=(a,b)=>a&&b&&a.startAt<b.startAt+b.duration&&a.startAt+a.duration>b.announcementAt;
   function stopParade(room,time){const scheduled=getScheduledParade(time,'night',paradeLeaderNpcId);if(room.parade)room.paradeSuppressedId=paradeOverlaps(room.parade,scheduled)?scheduled.id:room.parade.id;room.parade=null;}
   function announceParade(room,time){if(!room.parade||room.paradeLastAnnouncedId===room.parade.id)return;room.paradeLastAnnouncedId=room.parade.id;emit(room,{type:'notice',message:time<room.parade.startAt?'百鬼巡游即将在暮光大街开始，可在道路两侧观看。':'百鬼巡游正在暮光大街进行。'});}
   function updateParade(room,time){
-    const scheduled=getScheduledParade(time,'night',paradeLeaderNpcId);
+    const scheduled=castParade(getScheduledParade(time,'night',paradeLeaderNpcId,{duration:castDuration}));
     if(getBeijingDayMode(time,room.dayMode)!=='night'){if(room.parade)stopParade(room,time);return;}
     if(room.parade){
       if(room.parade.source==='host'&&paradeOverlaps(room.parade,scheduled))room.paradeSuppressedId=scheduled.id;
       if(time<room.parade.startAt+room.parade.duration)return;
       if(room.parade.source==='scheduled')room.paradeSuppressedId=room.parade.id;room.parade=null;
     }
-    if(scheduled&&scheduled.id!==room.paradeSuppressedId){room.parade=scheduled;announceParade(room,time);}
+    if(scheduled&&scheduled.id!==room.paradeSuppressedId){room.parade=castParade(scheduled);announceParade(room,time);}
   }
-  function snapshot(room,type='state',id){const time=clock();updateParade(room,time);return{type,...(id?{id}:{}),time,room:room.id,hostId:room.hostId,dayMode:getBeijingDayMode(time,room.dayMode),timeMode:room.dayMode,players:[...room.players.values()].map(publicPlayer),rides:structuredClone(room.rides),fireworks:room.fireworks?{...room.fireworks}:null,parade:room.parade?{...room.parade}:null,arena:structuredClone(room.arena),namedNPCs:publicNamedNPCs(room.namedNPCs),activities:publicParkActivities(room.activities)};}
-  function newRoom(id){const time=clock(),markers=data.world['life-common']?.featureMarkers?.filter(m=>m.kind==='duet-pad')||[],pads=markers.length===2?markers.map(m=>({id:m.id==='duet-left'?'lake-duet-left':'lake-duet-right',position:m.game||m.position,contactPosition:m.contactPosition})):undefined;const r={id,regionChallenges:new Map(),namedNPCs:createNamedNPCs(data.world.namedNPCs,time),activities:createParkActivities(time,{duetPads:pads??[{id:'lake-duet-left',position:[-55,4,-188.1],contactPosition:[-55,5.19,-189.2]},{id:'lake-duet-right',position:[-45,4,-188.1],contactPosition:[-45,5.19,-189.2]}]}),players:new Map(),hostId:null,dayMode:'auto',rides:{},fireworks:null,lastFireworkSlot:null,parade:null,paradeLastAnnouncedId:null,paradeSuppressedId:null,arena:{phase:'waiting',queue:[],scores:[0,0],startAt:null,endAt:null}};rooms.set(id,r);return r;}
+  function snapshot(room,type='state',id){const time=clock();updateParade(room,time);return{type,...(id?{id}:{}),time,room:room.id,hostId:room.hostId,dayMode:getBeijingDayMode(time,room.dayMode),timeMode:room.dayMode,players:[...room.players.values()].map(publicPlayer),rides:structuredClone(room.rides),fireworks:room.fireworks?{...room.fireworks}:null,parade:room.parade?{...room.parade}:null,arena:structuredClone(room.arena),quidditch:publicQuidditchF(room.quidditch,id,time),combat:publicElementCombat(room.combat),namedNPCs:publicNamedNPCs(room.namedNPCs),activities:publicParkActivities(room.activities),...(type==='welcome'?{parkCast:publicParkCast(room.cast)}:{})};}
+  function newRoom(id){const time=clock(),markers=data.world['life-common']?.featureMarkers?.filter(m=>m.kind==='duet-pad')||[],pads=markers.length===2?markers.map(m=>({id:m.id==='duet-left'?'lake-duet-left':'lake-duet-right',position:m.game||m.position,contactPosition:m.contactPosition})):undefined;const r={id,quidditch:createQuidditchF(time,{config:buildQuidditchFConfig({environment:getWorldEnvironment(data.environment,getBeijingDayMode(time)),layout:data.world.quidditch?.art})}),cast:createParkCast(castConfig,time),indoor:createIndoorGames(time,{rooms:data.world.indoorGames?.rooms??[]}),regionChallenges:new Map(),adventures:new Map(),combat:createElementCombat(time),namedNPCs:createNamedNPCs(data.world.namedNPCs,time),activities:createParkActivities(time,{duetPads:pads??[{id:'lake-duet-left',position:[-55,4,-188.1],contactPosition:[-55,5.19,-189.2]},{id:'lake-duet-right',position:[-45,4,-188.1],contactPosition:[-45,5.19,-189.2]}]}),players:new Map(),hostId:null,dayMode:'auto',rides:{},fireworks:null,lastFireworkSlot:null,parade:null,paradeLastAnnouncedId:null,paradeSuppressedId:null,arena:{phase:'waiting',queue:[],scores:[0,0],startAt:null,endAt:null}};rooms.set(id,r);return r;}
+  function adventureFor(room,p,time){
+    const q=p.quest.active;if(!q||!['forest','academy'].includes(q.regionId)){room.adventures.delete(p.id);return null;}
+    let state=room.adventures.get(p.id);if(!state||state.regionId!==q.regionId||state.startedAt!==q.startedAt){const config={environment:environmentFor(room,time),playerId:p.id};state=q.regionId==='forest'?createForestAdventure(q.startedAt,config):createAcademyAdventure(q.startedAt,config);state.regionId=q.regionId;room.adventures.set(p.id,state);}
+    q.total=4;q.challenge=q.regionId==='forest'?publicForestAdventure(state,time,getBeijingDayMode(time,room.dayMode)):publicAcademyAdventure(state,time);return state;
+  }
+  function checkpointReturn(room,p,failure,time){
+    if(!failure?.checkpoint)return p;const landing=safeWalkingLanding(failure.checkpoint,environmentFor(room,time));if(!landing)return p;
+    const quest=p.quest,next=forceWorldTravel(p,landing,time);next.quest=quest;next.travelEpoch=(p.travelEpoch??0)+1;return next;
+  }
   function actionEvent(room,p,event){if(event)emit(room,event);else if(p.action)emit(room,{type:'action',playerId:p.id,action:p.action});}
-  function leave(s){clearTimeout(s.joinTimer);const r=s.room;if(!r)return;const wasArena=r.arena.queue.includes(s.id);r.players.delete(s.id);r.arena.queue=r.arena.queue.filter(id=>id!==s.id);if(wasArena&&r.arena.phase==='running'){r.arena.phase='waiting';for(const p of r.players.values())p.arena=null;emit(r,{type:'notice',message:'试炼成员离开，本轮结束。'});}for(const ride of Object.values(r.rides))for(const[key,id]of Object.entries(ride.seats??{}))if(id===s.id)delete ride.seats[key];if(r.hostId===s.id)r.hostId=r.players.keys().next().value??null;if(!r.players.size)rooms.delete(r.id);else emit(r,snapshot(r));s.room=null;}
+  const inQuidditch=(room,id)=>room.quidditch?.slots.some(q=>q.playerId===id);
+  function quidditchEvents(room,events){for(const event of events??[]){
+    if(event.kind==='reward'){const p=room.players.get(event.playerId);if(p){p.souvenirs??=[];if(!p.souvenirs.includes(event.stamp))p.souvenirs.push(event.stamp);p.quidditchResults??=[];if(!p.quidditchResults.some(r=>r.matchId===room.quidditch.id))p.quidditchResults=[...p.quidditchResults.slice(-7),{matchId:room.quidditch.id,at:event.time,score:event.score,winner:event.winner}];}}
+    emit(room,{type:'quidditch-event',event});
+    if(event.kind==='boundary')for(const session of sessions.values())if(session.room===room&&session.id===event.playerId)notice(session,event.notice);
+    if(event.kind==='complete')for(const session of sessions.values())if(session.room===room&&inQuidditch(room,session.id))notice(session,`飞行赛结束 ${room.quidditch.scores.amber} : ${room.quidditch.scores.violet}${event.winner==='draw'?' · 平局':''}。请飞回岸边，用 F 降落后找裁判领取。`);
+  }}
+  function leaveQuidditch(room,p,time){if(!p||!inQuidditch(room,p.id))return;const result=commandQuidditchF(room.quidditch,p,{action:'leave'},time,{players:room.players,environment:environmentFor(room,time)});quidditchEvents(room,result.events);}
+  function quidditchService(s,m,time){
+    const room=s.room,p=room.players.get(s.id),action=m.action;
+    if(typeof action!=='string'){notice(s,'飞行赛指令无效。');return;}
+    if(action==='join'&&(p.ride||p.arena||room.arena.queue.includes(p.id)||p.fishing||p.giantUntil>time||p.action&&time<p.action.endAt)){const message='请先结束当前乘坐、试炼、钓鱼或变身，再报名飞行赛。';notice(s,message);send(s.ws,{type:'quidditch-result',action,accepted:false,message,requestId:Number.isSafeInteger(m.requestId)||typeof m.requestId==='string'?m.requestId:null});return;}
+    const result=commandQuidditchF(room.quidditch,p,{action,team:m.team,role:m.role},time,{players:room.players,environment:environmentFor(room,time)});
+    if(result.error)notice(s,result.error);else if(result.notice)notice(s,result.notice);quidditchEvents(room,result.events);
+    send(s.ws,{type:'quidditch-result',action,accepted:!result.error,message:result.error??result.notice??'',requestId:Number.isSafeInteger(m.requestId)||typeof m.requestId==='string'?m.requestId:null});
+    emit(room,snapshot(room));
+  }
+  function quidditchDialogue(s,m,time){
+    const npc=data.npcs.find(n=>n.id==='academy-quidditch'),p=s.room.players.get(s.id);if(!npc||worldDistance(p.position,npc.position)>npc.interactionRadius+.15){notice(s,'请走近岸边飞行赛裁判。');return;}
+    if(m.choice?.startsWith('qf-join-')){const[,team,role]=m.choice.slice(3).split('-');quidditchService(s,{action:'join',team,role},time);return;}
+    const actions={'qf-start':'start','qf-leave':'leave','qf-claim':'claim','qf-role-seeker':'role','qf-role-chaser':'role'};
+    if(Object.hasOwn(actions,m.choice??'')){quidditchService(s,{action:actions[m.choice],...(m.choice.startsWith('qf-role-')?{role:m.choice.slice(8)}:{})},time);return;}
+    const match=publicQuidditchF(s.room.quidditch,p.id,time),joined=!!match.selfSlotId,choices=joined?[{id:'qf-start',label:'准备开赛 · 嘉宾补齐空位'},{id:'qf-claim',label:'降落后领取本场记录'},{id:'qf-role-seeker',label:'局间轮换为找球手'},{id:'qf-role-chaser',label:'局间轮换为攻守手'},{id:'qf-leave',label:'退出本场 · 自由飞回降落'}]:['amber','violet'].flatMap(team=>['seeker','chaser'].map(role=>({id:`qf-join-${team}-${role}`,label:`${team==='amber'?'金队':'紫队'} · ${role==='seeker'?'找球手':'攻守手'}`})));
+    send(s.ws,{type:'dialogue',npcId:npc.id,name:npc.name,role:npc.role,line:npc.brief+' 按 F 真实起飞，沿西侧入口飞入场；B 投球、P 传球、E 接球或抢断、J 抓飞贼、Q 退出本场。球出手前可以移动转向。',choices});
+  }
+  function leave(s){clearTimeout(s.joinTimer);const r=s.room;if(!r)return;leaveQuidditch(r,r.players.get(s.id),clock());const wasArena=r.arena.queue.includes(s.id);r.players.delete(s.id);r.regionChallenges.delete(s.id);r.adventures.delete(s.id);r.arena.queue=r.arena.queue.filter(id=>id!==s.id);if(wasArena&&r.arena.phase==='running'){r.arena.phase='waiting';for(const p of r.players.values())p.arena=null;emit(r,{type:'notice',message:'试炼成员离开，本轮结束。'});}for(const ride of Object.values(r.rides))for(const[key,id]of Object.entries(ride.seats??{}))if(id===s.id)delete ride.seats[key];if(r.hostId===s.id)r.hostId=r.players.keys().next().value??null;if(!r.players.size)rooms.delete(r.id);else emit(r,snapshot(r));s.room=null;}
   function join(s,m){
     if(s.room){notice(s,'已经进入房间。');return;}if(typeof m.room!=='string'||!/^[a-zA-Z0-9_-]{1,32}$/.test(m.room)||typeof m.name!=='string'){notice(s,'房间名请用1–32位字母、数字、下划线或连字符。');return;}
     const name=m.name.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24);if(!name){notice(s,'请填写昵称。');return;}let room=rooms.get(m.room);if(!room&&rooms.size>=32){notice(s,'房间数量已满。');return;}room??=newRoom(m.room);if(room.players.size>=20){notice(s,'本房间已满20人。');return;}
     clearTimeout(s.joinTimer);s.id=crypto.randomUUID();s.room=room;s.inputAt=-Infinity;s.inputHistory=[];s.lastSeq=-1;const environment=environmentFor(room,clock()),arrival=data.world.park?.arrivalSpawn;
     const target=Array.isArray(arrival)?safeWalkingLanding({x:arrival[0],y:arrival[1],z:arrival[2]},environment):null;
     if(arrival&&!target){notice(s,'入口外广场缺少安全落点，请联系房主。');s.ws.close(1011,'Park arrival unavailable');s.room=null;s.id=null;return;}
-    const p=createWorldPlayer(s.id,name,clock(),target??WORLD_SPAWN);const floor=getWorldSurface(p.position,environment);if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;send(s.ws,snapshot(room,'welcome',s.id));emit(room,snapshot(room));
+    const p=createWorldPlayer(s.id,name,clock(),target??WORLD_SPAWN);const floor=getWorldSurface(p.position,environment);if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;send(s.ws,playerStateForViewer(snapshot(room,'welcome',s.id),s.id));emit(room,snapshot(room));
   }
   function safeWalkingLanding(target,environment,{skipExact=false,angle=Math.PI/2,radius=.35,bodyHeight=1.8}={}){
     if(!isWorldPoint(target))return null;
@@ -120,7 +179,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   function performTravel(s,destination,time){
     const rideId=typeof destination==='string'&&destination.startsWith('ride:')?destination.slice(5):null;
     const photo=data.world.photoProps;
-    const parkDestination=data.world.park?.destinations?.find(d=>d.id===destination);
+    const parkDestination=[...(data.world.park?.destinations||[]),...(data.world.indoorDestinations||[])].find(d=>d.id===destination);
     if(typeof destination!=='string'||!(parkDestination|| (rideId?Object.hasOwn(data.rideDefs,rideId):['entry',...(Array.isArray(photo?.arrival)?['photo']:[]),...Object.keys(data.layouts)].includes(destination)))){notice(s,'目的地不存在。');return;}
     const p=s.room.players.get(s.id);
     if(p.action?.kind==='ride-recall'&&time<p.action.endAt){notice(s,'正在安全返回，请稍候。');return;}
@@ -131,11 +190,12 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const environment=environmentFor(s.room,time),next=rideId?data.rideDefs[rideId].boarding.path?.[1]:null,angle=next?Math.atan2(target.z-next.z,target.x-next.x):Math.PI/2;
     const giant=p.giantUntil>time,landing=safeWalkingLanding(target,environment,{skipExact:!!rideId,angle,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8});
     if(!landing){notice(s,'目的地缺少安全步面。');return;}const safe=forceWorldTravel(p,landing,time);
+    leaveQuidditch(s.room,p,time);
     if(p.ride){const r=s.room.rides[p.ride.id];if(r)delete r.seats[p.ride.seatIndex];}if(p.arena){s.room.arena.queue=s.room.arena.queue.filter(id=>id!==p.id);s.room.arena.phase='waiting';for(const q of s.room.players.values())q.arena=null;}
     const q=structuredClone(p);q.fishing=null;q.ride=null;q.arena=null;q.action=createWorldAction('zone-transit',time,{windup:3,active:2,recovery:.7},{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...safe.position},zoneId:destination,...(Number.isFinite(parkDestination?.yaw)?{targetYaw:parkDestination.yaw}:Number.isFinite(regionYaw)?{targetYaw:regionYaw}:destination==='entry'?{targetYaw:0}:{})});s.room.players.set(s.id,q);actionEvent(s.room,q);notice(s,'传送准备中，五秒后抵达。');
   }
   function fishService(s,kind,time){
-    const room=s.room,p=room.players.get(s.id);if(kind==='fish-cast'){
+    const room=s.room,p=room.players.get(s.id);if(inQuidditch(room,p.id)){notice(s,'请先退出飞行赛，再使用钓竿。');return;}if(kind==='fish-cast'){
       if(p.fishing){notice(s,'请先收竿。');return;}let target=null;for(let radius=4;radius<=20&&!target;radius+=2)for(let i=0;i<16;i++){const angle=i*Math.PI/8,x=p.position.x+Math.cos(angle)*radius,z=p.position.z+Math.sin(angle)*radius,w=getWaterFootprint(x,z);if(w?.inside&&w.depth>.5){target={x,y:w.surface,z};break;}}
       if(!target){notice(s,'附近没有可垂钓水面。');return;}p.action=createWorldAction('fishing-cast',time,{windup:.5,active:.85,recovery:.35},{id:`${p.id}:fish:${time}`,actorId:p.id,origin:{...p.position},target});const delay=3+parseInt(crypto.createHash('sha256').update(p.action.id).digest('hex').slice(0,4),16)%5000/1000;
       p.fishing={phase:'casting',target,origin:{...p.position},castAt:time,releaseAt:p.action.effectAt,waterAt:p.action.recoverAt,biteAt:p.action.endAt+delay,biteEndAt:p.action.endAt+delay+2.5};actionEvent(room,p);
@@ -145,6 +205,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   }
   function boardRide(s,id,time){
     const room=s.room,p=room.players.get(s.id),def=data.rideDefs[id],boarding=def?.boarding;if(!def||!boarding||!Array.isArray(boarding.path)||boarding.path.length<2){notice(s,'本设施尚缺已验证的实际登乘路径，暂不开放。');return;}
+    if(inQuidditch(room,p.id)){notice(s,'请先退出飞行赛，再排队乘坐。');return;}
     const ride=room.rides[id]??={id,phase:'idle',seats:{},startAt:null,departAt:null};if(ride.phase==='running'||ride.phase==='exiting'||p.mode!=='walk'||p.giantUntil>time||p.ride){notice(s,'请等本轮结束并在地面排队。');return;}
     const allowed=boarding.boardableSeatIndices??def.boardableSeatIndices??def.seats.map(x=>x.index),seat=def.seats.find(x=>allowed.includes(x.index)&&!ride.seats[x.index]);if(!seat){notice(s,'当前站台可登座位已满。');return;}const pose=getRideSeatPose(def,seat.index,0);if(!pose){notice(s,'座位真实姿态数据无效。');return;}
     const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v,provided=(boarding.paths?.[seat.index]??boarding.path).map(toPoint);if(!provided.every(isWorldPoint)||worldDistance(provided[0],p.position)>5){notice(s,'请先走到设施入口。');return;}
@@ -165,12 +226,19 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   }
   function arenaService(s,kind,time){
     const room=s.room,a=room.arena,p=room.players.get(s.id);if(kind==='arena-join'){
+      if(inQuidditch(room,p.id)){notice(s,'请先退出飞行赛，再报名地面试炼。');return;}
       if(a.phase==='running'||p.ride||p.mode!=='walk'){notice(s,'请等待下一轮地面试炼。');return;}if(!a.queue.includes(p.id))a.queue.push(p.id);notice(s,`三对三排队：${a.queue.length}/6。`);
       if(a.queue.length===6){a.phase='running';a.startAt=time+3;a.endAt=a.startAt+90;a.scores=[0,0];for(let i=0;i<6;i++){const q=room.players.get(a.queue[i]),target={x:-285+(i<3?-13:13),y:10,z:-675+((i%3)-1)*7},floor=getWorldSurface(target,environmentFor(room,time));Object.assign(q,forceWorldTravel(q,{...target,y:floor?.height??10},time));q.arena={team:i<3?0:1,hp:100,respawnAt:null};}}
     }else{a.queue=a.queue.filter(id=>id!==p.id);p.arena=null;Object.assign(p,forceWorldTravel(p,D.transportNodes.academy,time));if(a.phase==='running'){a.phase='waiting';for(const q of room.players.values())q.arena=null;notice(s,'人数变化，本轮试炼结束。');}}
   }
   function interact(s,m,time){
     const room=s.room,p=room.players.get(s.id),context={time,players:room.players,parade:room.parade,environment:environmentFor(room,time),dayMode:getBeijingDayMode(time,room.dayMode),definitions:data.world.namedNPCs};
+    if(m.npcId==='academy-quidditch'){quidditchDialogue(s,m,time);return;}
+    const cast=interactParkCast(room.cast,m.npcId,p,time),indoor=cast.handled?null:interactIndoorGame(room.indoor,m.npcId,p,{time}),newInteraction=cast.handled?cast:indoor;
+    if(newInteraction?.handled){if(newInteraction.error)notice(s,newInteraction.error);if(newInteraction.notice)notice(s,newInteraction.notice);if(newInteraction.event)actionEvent(room,p,newInteraction.event);return;}
+    const adventure=adventureFor(room,p,time),adventureId=m.npcId??m.choice;
+    const course=adventure?.regionId==='forest'?interactForestAdventure(adventure,adventureId,p,context):adventure?.regionId==='academy'?interactAcademyAdventure(adventure,p,adventureId,time,context.environment):null;
+    if(course?.handled){if(course.error)notice(s,course.error);if(course.notice)notice(s,course.notice);if(course.event)actionEvent(room,p,course.event);if(course.failure)room.players.set(p.id,checkpointReturn(room,p,course.failure,time));return;}
     advanceNamedNPCs(room.namedNPCs,context);
     const named=interactNamedNPC(room.namedNPCs,m.npcId,p,context),activity=named.handled?null:interactParkActivity(room.activities,m.npcId,p,context),special=named.handled?named:activity;
     if(special?.handled){if(special.error)notice(s,special.error);if(special.notice)notice(s,special.notice);if(special.event)actionEvent(room,p,special.event);return;}
@@ -178,7 +246,10 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     // A seated guest is intentionally far from the ticket NPC. This one choice
     // authenticates against the session's current ride, never a client role/id.
     if(m.choice==='ride-leave'){recallRide(s,npc,time);return;}
-    const result=interactWorldNPC(p,npc,m.choice,time,{environment:environmentFor(s.room,time)});if(result.error){notice(s,result.error);return;}s.room.players.set(s.id,result.player);
+    const result=interactWorldNPC(p,npc,m.choice,time,{environment:environmentFor(s.room,time)});if(result.error){notice(s,result.error);return;}
+    if(m.choice==='finish'&&adventure&&p.quest.active?.stage>=4&&result.player.quest.active===null){const reward=adventure.regionId==='academy'?'academy-apprentice':'forest-mossling-friend';result.player.souvenirs??=[];if(!result.player.souvenirs.includes(reward))result.player.souvenirs.push(reward);room.adventures.delete(p.id);result.notice+=' '+(adventure.regionId==='academy'?'学徒徽章':'幻兽友谊纪念')+'已收入护照。';}
+    if(result.player.action?.kind==='zone-transit'&&inQuidditch(room,p.id)){leaveQuidditch(room,p,time);result.player.quidditch=null;}
+    s.room.players.set(s.id,result.player);if(m.choice==='start')adventureFor(room,result.player,time);
     if(result.dialogue)send(s.ws,{type:'dialogue',npcId:npc.id,name:npc.name,role:npc.role,line:result.dialogue.text,choices:result.dialogue.choices});if(result.notice)notice(s,result.notice);if(result.event)actionEvent(s.room,result.player,result.event);
     if(result.service){const kind=result.service.kind;if(kind.startsWith('fish-'))fishService(s,kind,time);else if(kind==='ride-board')boardRide(s,result.service.rideId,time);else if(kind==='ride-leave'){const p=s.room.players.get(s.id);if(p.ride&&s.room.rides[p.ride.id]?.phase!=='running')exitRide(s.room,p,time);else notice(s,'设施运行中，请等待回站。');}else if(kind.startsWith('arena-'))arenaService(s,kind,time);}
   }
@@ -188,19 +259,21 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       // Learn application delivery gaps only during continuous held movement.
       // Idle/resume and long absences cannot inflate the next movement lease.
       s.heldInputGapSeconds=movingInput(v)&&movingInput(s.input)&&gap>=0&&gap<=2?Math.max(gap,(s.heldInputGapSeconds??0)*Math.exp(-gap/8)):0;
-      s.lastSeq=v.seq;s.input=v;s.inputAt=time;const frame={at:schedule.at,input:v,leaseSeconds:m.edgeSeq===undefined?inputLease(s):2},history=s.inputHistory;if(schedule.forceNeutral)history.splice(0,history.length);if(history.at(-1)?.at===frame.at)history[history.length-1]=frame;else history.push(frame);trimInputHistory(history,p.updatedAt);return;}
+      s.lastSeq=v.seq;s.input=v;s.inputAt=time;s.latestAim={yaw:v.aimYaw??v.yaw,pitch:v.aimPitch??v.pitch};const frame={at:schedule.at,input:v,leaseSeconds:m.edgeSeq===undefined?inputLease(s):2},history=s.inputHistory;if(schedule.forceNeutral)history.splice(0,history.length);if(history.at(-1)?.at===frame.at)history[history.length-1]=frame;else history.push(frame);trimInputHistory(history,p.updatedAt);return;}
     if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null,inputLeaseSeconds:inputLease(s),transportRttMs:s.transportRttMs??null,inputReceiptGapSeconds:s.heldInputGapSeconds??0});return;}
     if(m.type==='cancel'||m.type==='action'&&m.kind==='cancel'){if(p.action?.kind==='zone-transit'&&time<p.action.recoverAt){p.action=null;notice(s,'传送已取消。');emit(room,{type:'action-cancelled',playerId:p.id});}return;}
     if(m.type==='action'){
       if(p.arena?.respawnAt&&p.arena.respawnAt>time){notice(s,'请等待复位。');return;}
-      const teaching=data.npcs.some(n=>n.role==='lesson'&&worldDistance(p.position,n.position)<=n.interactionRadius),trial=p.quest.active?.regionId==='anime'&&(p.quest.active.challenge?.targets?.some(t=>worldDistance(p.position,t.position)<26)||data.npcs.some(n=>n.id==='anime-core'&&worldDistance(p.position,n.position)<=n.interactionRadius));
-      if(m.kind==='cast'&&getBeijingDayMode(time,room.dayMode)!=='night'&&!teaching&&!trial&&!p.arena){notice(s,'白天仅在元素教学点或当前试炼中开放施法。');return;}if(m.kind==='giant'&&getBeijingDayMode(time,room.dayMode)!=='night'){notice(s,'巨化在夜晚开放。');return;}
+      const teaching=data.npcs.some(n=>n.role==='lesson'&&worldDistance(p.position,n.position)<=n.interactionRadius),trial=['anime','forest','academy'].includes(p.quest.active?.regionId)&&(p.quest.active.challenge?.targets?.some(t=>t.active&&worldDistance(p.position,t.position)<30)||data.npcs.some(n=>n.id===p.quest.active.regionId+'-core'&&worldDistance(p.position,n.position)<=n.interactionRadius));
+      const flyingMatch=inQuidditch(room,p.id)&&room.quidditch.status==='running'&&isInQuidditchF(p.position,room.quidditch.config);
+      if(m.kind==='cast'&&getBeijingDayMode(time,room.dayMode)!=='night'&&!teaching&&!trial&&!p.arena&&!flyingMatch&&!p.indoorGames?.targets?.some(t=>worldDistance(p.position,t.position)<15)){notice(s,'白天仅在元素教学点或当前试炼中开放施法。');return;}if(m.kind==='giant'&&getBeijingDayMode(time,room.dayMode)!=='night'){notice(s,'巨化在夜晚开放。');return;}
       const result=startWorldAction(p,m,time,environmentFor(room,time));if(result.error)notice(s,result.error);else{room.players.set(s.id,result.player);actionEvent(room,result.player,result.event);}return;}
+    if(m.type==='quidditch'){quidditchService(s,m,time);return;}
     if(m.type==='interact'){interact(s,m,time);return;}if(m.type==='travel'){performTravel(s,m.destination,time);return;}
     if(m.type==='host'){if(room.hostId!==p.id){notice(s,'只有主持人可调整演出。');return;}if(['day','night','auto'].includes(m.action))room.dayMode=m.action;
       else if(m.action==='parade'){
         updateParade(room,time);if(getBeijingDayMode(time,room.dayMode)!=='night'){notice(s,'百鬼巡游仅在夜晚开放，请先切换夜晚。');return;}if(room.parade){notice(s,'当前巡游已经安排或正在进行，请等待结束或先停止。');return;}
-        room.parade=createHostParade(time,crypto.randomBytes(4).readUInt32LE(),paradeLeaderNpcId);announceParade(room,time);
+        room.parade=castParade(createHostParade(time,crypto.randomBytes(4).readUInt32LE(),paradeLeaderNpcId));announceParade(room,time);
       }else if(m.action==='parade-stop'){updateParade(room,time);if(!room.parade){notice(s,'当前没有正在安排或进行的巡游。');return;}stopParade(room,time);notice(s,'本场百鬼巡游已停止，当前场次不会自动重播。');}
       else if(m.action==='fireworks')room.fireworks={id:'host:'+crypto.randomUUID(),startAt:time+3,seed:crypto.randomBytes(4).readUInt32LE(),position:{x:0,y:4,z:-190},span:240,duration:65};else{notice(s,'未知主持指令。');return;}emit(room,snapshot(room));return;}
     notice(s,'未知消息。');
@@ -218,13 +291,37 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     ws.on('close',()=>{leave(s);sessions.delete(ws);});ws.on('error',()=>{});
     probeTransport(s);
   });
-  function updateCombat(room,p,time){
-    const a=p.action;if(!a?.element||time<a.effectAt||time>=a.recoverAt||time-(a.lastTraceAt??-Infinity)<.09)return;a.lastTraceAt=time;a.hitIds??=[];const origin={x:p.position.x,y:p.position.y+1.3,z:p.position.z},d=normalizeWorldDirection(a.direction??worldLookDirection(p.yaw,p.pitch));if(!d)return;
-    const obstruction=traceWorldRay(origin,d,22,environmentFor(room,time));let nearest=null;
-    for(const target of room.players.values()){if(target.id===p.id||!p.arena||!target.arena||p.arena.team===target.arena.team||target.arena.respawnAt||a.hitIds.includes(target.id)||time<room.arena.startAt)continue;const c={x:target.position.x,y:target.position.y+.9,z:target.position.z},v={x:c.x-origin.x,y:c.y-origin.y,z:c.z-origin.z},t=v.x*d.x+v.y*d.y+v.z*d.z;if(t<0||t>22||Math.hypot(v.x-d.x*t,v.y-d.y*t,v.z-d.z*t)>.85)continue;if(!nearest||t<nearest.distance)nearest={target,distance:t};}
-    if(!nearest||obstruction&&obstruction.distance<nearest.distance){if(obstruction&&(!a.lastWorldHit||worldDistance(a.lastWorldHit,obstruction.position)>1||time-(a.lastWorldHitAt??0)>.4)){a.lastWorldHit=obstruction.position;a.lastWorldHitAt=time;emit(room,{type:'impact',id:`${a.id}:world:${time}`,actionId:a.id,actorId:p.id,element:a.element,position:obstruction.position,startAt:time,normal:obstruction.normal});}return;}const impact={x:origin.x+d.x*nearest.distance,y:origin.y+d.y*nearest.distance,z:origin.z+d.z*nearest.distance};
-    const target=nearest.target;a.hitIds.push(target.id);target.arena.hp-=({fire:22,water:14,lightning:18,ice:12,shadow:18})[a.element];emit(room,{type:'impact',id:`${a.id}:hit:${target.id}`,actionId:a.id,actorId:p.id,targetId:target.id,element:a.element,position:impact,startAt:time,normal:{x:-d.x,y:-d.y,z:-d.z}});
-    if(target.arena.hp<=0){room.arena.scores[p.arena.team]++;target.arena.hp=0;target.arena.respawnAt=time+3;target.action=null;}
+  function updateCombat(room,time){
+    const targets=[];
+    for(const p of room.players.values()){
+      adventureFor(room,p,time);
+      for(const t of p.quest.active?.challenge?.targets??[])if(t.active&&t.combattable!==false&&['academy','forest','anime'].includes(p.quest.active.regionId))targets.push({...t,ownerId:p.id});
+      for(const t of p.indoorGames?.targets??[])if(t.active)targets.push({...t,ownerId:p.id});
+      if(room.arena.phase==='running'&&time>=room.arena.startAt&&p.arena&&!p.arena.respawnAt)targets.push({id:'arena:'+p.id,playerId:p.id,position:{...p.position,y:p.position.y+.9},radius:.75,arenaTeam:String(p.arena.team),combattable:true});
+    }
+    const result=advanceElementCombat(room.combat,{time,players:room.players,targets,environment:environmentFor(room,time)});
+    for(const event of result.events)emit(room,event);
+    for(const hit of result.hits){
+      if(!hit.targetPlayerId)continue;const target=room.players.get(hit.targetPlayerId),actor=room.players.get(hit.actorId);
+      if(room.arena.phase!=='running'||time<room.arena.startAt||!actor?.arena||!target?.arena||actor.arena.team===target.arena.team||target.arena.respawnAt)continue;
+      target.arena.hp=Math.max(0,target.arena.hp-hit.damage);if(target.arena.hp===0){room.arena.scores[actor.arena.team]++;target.arena.respawnAt=time+3;target.action=null;}
+    }
+    return result.hits;
+  }
+  function updateQuests(room,time,hits){
+    const environment=environmentFor(room,time),dayMode=getBeijingDayMode(time,room.dayMode);
+    for(const s of sessions.values()){
+      if(s.room!==room)continue;let p=room.players.get(s.id);const q=p.quest.active;let result=null;
+      if(q&&['forest','academy'].includes(q.regionId)){
+        room.regionChallenges.delete(p.id);const state=adventureFor(room,p,time),elementHits=hits.filter(h=>h.actorId===p.id);
+        result=q.regionId==='forest'?advanceForestAdventure(state,p,time,{environment,dayMode,elementHits}):advanceAcademyAdventure(state,p,time,environment,{elementHits});
+      }else if(q&&['underground','ocean','anime'].includes(q.regionId)){
+        room.adventures.delete(p.id);let challenge=room.regionChallenges.get(p.id);if(!challenge||challenge.startedAt!==q.startedAt||challenge.regionId!==q.regionId){challenge=createDistinctRegionChallenge(q.regionId,q.startedAt,{npcs:data.npcs,environment,timeOrigin:q.startedAt,stage:q.stage});room.regionChallenges.set(p.id,challenge);}
+        result=advanceDistinctRegionChallenge(challenge,p,time,environment,{elementHits:hits.filter(h=>h.actorId===p.id)});
+      }else{room.adventures.delete(p.id);room.regionChallenges.delete(p.id);p=advanceWorldQuest(p,time,data.npcs);}
+      if(result){q.stage=result.stage;q.total=result.total??result.snapshot.total;q.challenge=result.snapshot;if(result.completed)q.objectivesCompletedAt??=time;if(result.failure){p=checkpointReturn(room,p,result.failure,time);notice(s,result.notice);}}
+      room.players.set(p.id,p);
+    }
   }
   function tick(){
     const time=clock();for(const room of rooms.values()){
@@ -235,23 +332,22 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
         const beforeTravelEpoch=p.travelEpoch;p=applyWorldTransit(p,time);if(p.travelEpoch!==beforeTravelEpoch)notice(s,'已抵达，走近工作人员按 E 互动。');if(p.action?.kind==='zone-transit'&&p.action.applied&&time>=p.action.endAt)p.action=null;const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success)p.quest.fish++;p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
         const rideBefore=p.ride,history=s.inputHistory;
         p=advanceWorldPlayerToTime(p,p.arena?.respawnAt&&time<p.arena.respawnAt?zero(p):history,time,{...environmentFor(room,time),inputLeaseSeconds:inputLease(s)});
+        if(s.latestAim){p.aimYaw=s.latestAim.yaw;p.aimPitch=s.latestAim.pitch;}
         trimInputHistory(history,p.updatedAt);
         if(rideBefore&&!p.ride&&pending?.kind==='ride-recall'){const ride=room.rides[rideBefore.id];if(ride?.seats?.[rideBefore.seatIndex]===p.id)delete ride.seats[rideBefore.seatIndex];}
-        const q=p.quest.active;
-        if(q&&['underground','ocean','anime'].includes(q.regionId)){
-          let challenge=room.regionChallenges.get(p.id);if(!challenge||challenge.startedAt!==q.startedAt||challenge.regionId!==q.regionId){challenge=createDistinctRegionChallenge(q.regionId,q.startedAt,{npcs:data.npcs,environment:environmentFor(room,time),timeOrigin:q.startedAt,stage:q.stage});room.regionChallenges.set(p.id,challenge);}
-          const result=advanceDistinctRegionChallenge(challenge,p,time,environmentFor(room,time));q.stage=result.stage;q.total=3;q.challenge=result.snapshot;if(result.completed)q.objectivesCompletedAt??=time;
-          if(result.failure?.checkpoint){const landing=safeWalkingLanding(result.failure.checkpoint,environmentFor(room,time));if(landing){const quest=p.quest;p=forceWorldTravel(p,landing,time);p.quest=quest;p.travelEpoch=(p.travelEpoch??0)+1;}notice(s,result.notice);}
-        }else{room.regionChallenges.delete(p.id);p=advanceWorldQuest(p,time,data.npcs);}
         if(p.fishing?.phase==='casting'&&time>=p.fishing.waterAt)p.fishing.phase='waiting';if(p.fishing?.phase==='waiting'&&time>=p.fishing.biteAt)p.fishing.phase='bite';if(p.fishing?.phase==='bite'&&time>p.fishing.biteEndAt)p.fishing.phase='missed';
         if(p.arena?.respawnAt&&time>=p.arena.respawnAt){const team=p.arena.team,target={x:-285+(team===0?-13:13),y:10,z:-675};target.y=getWorldSurface(target,environmentFor(room,time))?.height??target.y;const q=forceWorldTravel(p,target,time);p={...q,arena:{team,hp:100,respawnAt:null}};}
         if(p.arena){const center={x:-285,z:-675};if(Math.abs(p.position.x-center.x)>25||Math.abs(p.position.z-center.z)>18)p.position={x:Math.max(-310,Math.min(-260,p.position.x)),y:p.position.y,z:Math.max(-693,Math.min(-657,p.position.z))};}
         room.players.set(s.id,p);
       }
+      quidditchEvents(room,advanceQuidditchF(room.quidditch,{time,players:room.players,environment:environmentFor(room,time)}).events);
       const context={time,players:room.players,parade:room.parade,environment:environmentFor(room,time),dayMode:getBeijingDayMode(time,room.dayMode),definitions:data.world.namedNPCs};
       advanceNamedNPCs(room.namedNPCs,context);for(const p of room.players.values())p.npcHeldProp=room.namedNPCs.hagrid?._private.feedHolders[p.id]?{characterId:'hagrid',kind:'feed'}:null;
       const activityResult=advanceParkActivities(room.activities,context);for(const n of activityResult.notices)for(const session of sessions.values())if(session.room===room&&session.id===n.playerId)notice(session,n.text);for(const event of activityResult.events)emit(room,event);
-      for(const p of room.players.values())updateCombat(room,p,time);
+      const hits=updateCombat(room,time);updateQuests(room,time,hits);
+      const indoorResult=advanceIndoorGames(room.indoor,{time,players:room.players,elementHits:hits});for(const n of indoorResult.notices)for(const s of sessions.values())if(s.room===room&&s.id===n.playerId)notice(s,n.text||n.message);for(const event of indoorResult.events)emit(room,event);
+      for(const p of room.players.values()){const{rooms,...personal}=publicIndoorGames(room.indoor,p.id,time);personal.interactions=personal.interactions.filter(i=>worldDistance(p.position,i.position)<55);p.indoorGames=personal;}
+      advanceParkCast(room.cast,{time,players:room.players,parade:room.parade});if(time-(room.castSentAt??0)>=.2){room.castSentAt=time;emit(room,{type:'cast-state',time,characters:publicParkCast(room.cast)});}
       for(const[id,r]of Object.entries(room.rides)){if(r.phase==='boarding'&&time>=r.departAt){r.phase='running';r.startAt=r.departAt;}if(r.phase==='running'&&time>=r.startAt+data.rideDefs[id].duration){r.phase='exiting';for(const p of room.players.values())if(p.ride?.id===id&&p.action?.kind!=='ride-recall')exitRide(room,p,time);}if(r.phase==='exiting'&&![...room.players.values()].some(p=>p.ride?.id===id)){r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;}}
       if(room.arena.phase==='running'&&time>=room.arena.endAt){room.arena.phase='finished';for(const p of room.players.values())p.arena=null;emit(room,{type:'notice',message:'试炼结束：'+room.arena.scores.join(' : ')});room.arena.queue=[];}
       emit(room,snapshot(room));

@@ -1,0 +1,8 @@
+import http from'node:http';import{createWorldV1Server}from'../world-v1-server.mjs';import{forceWorldTravel}from'../src/world-v1/game-rules.js';
+// Explicit local-only authority/time fixture for rendering the finale quickly.
+// Never imported by the public server, client or publisher entry point.
+let epoch=Date.now()/1000;const origin=performance.now(),now=()=>epoch+(performance.now()-origin)/1000;
+const app=await createWorldV1Server({port:8798,host:'127.0.0.1',now});
+const control=http.createServer(async(req,res)=>{res.setHeader('Access-Control-Allow-Origin','http://127.0.0.1:8798');res.setHeader('Access-Control-Allow-Headers','Content-Type');if(req.method==='OPTIONS'){res.end();return;}let body='';for await(const b of req){body+=b;if(body.length>1024){res.writeHead(413);res.end();return;}}try{const m=JSON.parse(body||'{}'),room=app.rooms.get(m.room);if(!room)throw Error('No such local review room');if(m.action!=='finale'||!room.parade)throw Error('Start a parade first');epoch+=Math.max(0,room.parade.startAt+room.parade.duration-17-now());for(const[id,p]of room.players){const next=forceWorldTravel(p,{x:0,y:4,z:38},now());next.travelEpoch=(p.travelEpoch??0)+1;room.players.set(id,next);}app.tick();res.setHeader('Content-Type','application/json');res.end(JSON.stringify({fixture:true,time:now(),parade:room.parade,placement:'Explicit test-authority photo spot; not native walking proof'}));}catch(e){res.writeHead(400);res.end(JSON.stringify({error:e.message}));}});
+await new Promise(r=>control.listen(8799,'127.0.0.1',r));console.log('Local-only photo render fixture: 8798 / controller8799');
+for(const signal of['SIGINT','SIGTERM'])process.on(signal,async()=>{await app.close();control.close();process.exit(0);});

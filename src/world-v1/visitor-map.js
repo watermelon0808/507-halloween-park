@@ -6,8 +6,8 @@ export const REGION_GUIDE={
  sky:{name:'坠月天域',color:'#a6cddb',brief:'骑扫帚穿越六个高空风环'},
  ocean:{name:'沉冠海国',color:'#64bab7',brief:'空气穹顶城、潜游与潮汐遗迹'},
  underground:{name:'灰烬深城',color:'#d99362',brief:'矿站复压与熔岩节拍挑战'},
- forest:{name:'噬影密林',color:'#94b977',brief:'树纹记忆、幻兽踪迹与猫咪带路'},
- academy:{name:'黑月学院',color:'#bba1e2',brief:'元素教学、幼兽照料与三对三试炼'},
+ forest:{name:'噬影密林',color:'#94b977',brief:'观察足迹、取得信任、带灵兽穿藤归巢'},
+ academy:{name:'黑月学院',color:'#bba1e2',brief:'蒸汽与导电课程、实飞落地、守卫连携'},
  ancient:{name:'灯尽古都',color:'#d6a37e',brief:'水街送笺、茶庭与水上戏台'},
  anime:{name:'结界之都',color:'#dc91ba',brief:'移动瞄准试炼与无脸男递票'},
 };
@@ -17,7 +17,8 @@ export function visitorDestinations(api){
  for(const r of api.world.regions){const m=r.markers?.find(m=>m.role==='arrival');result.push({id:r.id,name:r.name||REGION_GUIDE[r.id].name,regionId:r.id,position:point(m?.game||[r.nativeOrigin[0],r.nativeOrigin[2],-r.nativeOrigin[1]]),brief:r.id==='common'?'抵达暮光大街，沿水岸开始游园':REGION_GUIDE[r.id].brief});}
  for(const[id,r]of Object.entries(api.rideDefs||{}))if(r.boarding?.entrance)result.push({id:'ride:'+id,name:r.name||({ferris:'月蚀摩天轮',carousel:'幻夜旋转木马',pirate:'幽灵海盗船',coaster:'暗林过山车'})[id],regionId:'common',position:point(r.boarding.entrance),brief:({ferris:'高空环湖观景 · NPC 售票登乘',carousel:'旋转木马 · 轻松游玩',pirate:'往复高摆 · 可提前结束',coaster:'爬升与俯冲 · 自动第一视角'})[id]});
  if(api.world.photoProps?.arrival)result.push({id:'photo',name:api.world.photoProps.name||'湖畔合照打卡区',regionId:'common',position:point(api.world.photoProps.arrival),brief:'和同学在湖边装置前合影'});
- for(const d of api.world.park?.destinations||[])result.push({...d,position:point(d.position),brief:d.id==='wardrobe'?'参观入口换装室 · 自定义角色尚未开放':d.id.startsWith('npc:')?'靠近按 E，与嘉宾实际互动':d.id==='landmark:lake'?'天象剧场、湖岸观景与大型合照':'区域标志建筑 · 前场探索与向导服务'});
+ for(const d of api.world.park?.destinations||[])result.push({...d,position:point(d.position),brief:d.brief||d.description||(d.id==='wardrobe'?'参观入口换装室 · 自定义角色尚未开放':d.id.startsWith('npc:')?'靠近按 E，与嘉宾实际互动':d.id==='landmark:lake'?'天象剧场、湖岸观景与大型合照':'区域标志建筑 · 前场探索与向导服务')});
+ for(const d of api.world.indoorDestinations||[])result.push({...d,position:point(d.position)});
  return result;
 }
 export function createVisitorMap({svg,list,status,api,onTravel}){
@@ -38,12 +39,13 @@ export function createVisitorMap({svg,list,status,api,onTravel}){
  let lastRegion=null;
  return{update(p,region,{expand=false}={}){if(!p)return;player.setAttribute('transform',`translate(${p.position.x} ${p.position.z})`);player.querySelector('#map-heading').setAttribute('transform',`rotate(${-((p.yaw||0)*180/Math.PI)})`);for(const{p:q,node}of distanceNodes){const d=Math.hypot(q.x-p.position.x,q.y-p.position.y,q.z-p.position.z);node.textContent=`直线 ${Math.round(d)} 米${Math.abs(q.y-p.position.y)>30?' · 跨层':''} · 约 5 秒传送`;}if(expand||region!==lastRegion){for(const[id,details]of groups){details.open=id===region;details.dataset.current=String(id===region);}lastRegion=region;}status.textContent=`你在${REGION_GUIDE[region]?.name||'园区'} · ${Math.round(p.position.y)} 米高度。选择地点传送，抵达后按 E 参加项目。`;}};
 }
-export function renderVisitorPassport(root,player,onTravel){
+export function renderVisitorPassport(root,player,onTravel,world={}){
  const doc=root.ownerDocument,p=getVisitorProgress(player);root.replaceChildren();
  const heading=doc.createElement('p');heading.className='passport-title';heading.textContent=`${p.title} · 七域印记 ${p.stampCount} / 7`;root.append(heading);
  const grid=doc.createElement('div');grid.className='passport-stamps';
  for(const[id,g]of Object.entries(REGION_GUIDE).filter(([id])=>id!=='common')){const b=doc.createElement('button'),done=p.stamps.includes(id);b.className=done?'stamped':'';b.textContent=(done?'✓ 已盖章 · ':'前往 · ')+g.name;b.onclick=()=>onTravel(id);grid.append(b);}root.append(grid);
  const unlocked=doc.createElement('p');unlocked.textContent=p.unlocks.includes('firefly-trail')?'已解锁萤火尾迹：移动时会在身后留下流光。':'集齐 3 区印记解锁萤火尾迹；集齐 7 区获得七域夜游大师称号。';root.append(unlocked);
- const names={'lake-duet':'湖畔合奏','parade-visit':'巡游同行','parade-photo':'巡游留影','parade-photo-group':'百鬼同框','noface-ticket':'无脸男的车票','nyanko-guide':'猫咪老师的引路铃','hagrid-care':'幼兽照料纪念'};
+ const names={'lake-duet':'湖畔合奏','parade-visit':'巡游同行','parade-photo':'巡游留影','parade-photo-group':'百鬼同框','noface-ticket':'无脸男的车票','nyanko-guide':'猫咪老师的引路铃','hagrid-care':'幼兽照料纪念','forest-mossling-friend':'苔角灵兽的信任','academy-apprentice':'黑月学徒徽章','academy-quidditch':'镜湖飞行赛记录','indoor-sky':'风向掌舵章','indoor-ocean':'贝壳回声章','indoor-underground':'阀门工匠章','indoor-forest':'草药照料章','indoor-academy':'冰晶折光章','indoor-ancient':'灯谜茶会章','indoor-anime':'结界反击章'};
  const souvenirs=doc.createElement('p');souvenirs.textContent='纪念物：'+((player?.souvenirs||[]).map(id=>names[id]).filter(Boolean).join('、')||'尚未收集。与嘉宾互动、完成双人钟或参与巡游即可获得。');root.append(souvenirs);
+ const cast=world.paradeCast?.characters;if(cast?.length){const seen=new Set(player?.guestGreetings||[]);for(const[id,reward]of[['noface','noface-ticket'],['nyanko','nyanko-guide'],['hagrid','hagrid-care']])if(player?.souvenirs?.includes(reward))seen.add(id);const title=doc.createElement('p');title.className='passport-title';title.textContent=`嘉宾见闻 · ${cast.filter(c=>seen.has(c.id)).length} / ${cast.length}`;root.append(title);const found=doc.createElement('div');found.className='passport-stamps';for(const c of cast.filter(c=>seen.has(c.id))){const b=doc.createElement('button');b.className='stamped';b.textContent=c.name+' · '+(REGION_GUIDE[c.regionId||c.region]?.name||'游园嘉宾');b.onclick=()=>onTravel(c.regionId||c.region);found.append(b);}root.append(found);if(!seen.size){const hint=doc.createElement('p');hint.textContent='走近游园嘉宾按 E 打招呼，或完成三位常驻嘉宾的互动。见闻记录会保存在本次房间会话。';root.append(hint);}}
 }
