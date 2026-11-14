@@ -8,8 +8,8 @@ const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const OUTPUT=path.join(ROOT,'docs/project-history/F1运行修订备份核验.json');
 const DEFAULT_BASE='e909dbcd22b190d6036ba0d6545d593f77184436';
 const DEFAULT_TAG='checkpoint-world-v1-operations-20261114F1';
-const NPC_SAMPLE_OID='544643706b7400695a669d4e2e4a5c7e360c2f909444070aba34ed13942db666';
-const NPC_SAMPLE_SIZE=843220;
+const NPC_SAMPLE_OID='6e4cfbe96cbda267d6d504eca8cca1b44c96a30680005125a8699277cdc3a407';
+const NPC_SAMPLE_SIZE=1367168;
 const GIT_ENV={...process.env,GIT_TERMINAL_PROMPT:'0',GCM_INTERACTIVE:'Never',GCM_GUI_PROMPT:'0',GIT_TRACE:'0',GIT_TRACE_CURL:'0',GIT_CURL_VERBOSE:'0',GCM_TRACE:'0'};
 
 class VerificationError extends Error{constructor(code){super(code);this.code=code;}}
@@ -53,7 +53,7 @@ function pointers(baseEntries,commitEntries){
  const baseOids=new Set(baseEntries.flatMap(e=>parsed.has(e.blob)?[parsed.get(e.blob).oid]:[])),newObjects=new Map();let sampleNpc=null;
  for(const entry of commitEntries){
   const pointer=parsed.get(entry.blob);if(!pointer)continue;
-  if(entry.path==='assets/world-v1/ambient-spirits-f.glb')sampleNpc=pointer;
+  if(entry.path==='assets/world-v1/sky-landmark-lod-g.glb')sampleNpc=pointer;
   if(baseOids.has(pointer.oid))continue;
   let row=newObjects.get(pointer.oid);if(!row){row={oid:pointer.oid,size:pointer.size,paths:[],blobs:new Set()};newObjects.set(pointer.oid,row);}requireTrue(row.size===pointer.size,'conflicting-lfs-pointer-size');row.paths.push(entry.path);row.blobs.add(entry.blob);
  }
@@ -74,7 +74,7 @@ async function fetchChecked(url,init,step){
  try{return await fetch(url,{...init,redirect:'error',signal:AbortSignal.timeout(45000)});}catch{throw new VerificationError(step+'-request-failed');}
 }
 async function privateRepository(repo,credentials){
- const response=await fetchChecked(`https://api.github.com/repos/${repo.owner}/${repo.repo}`,{headers:{Authorization:'Bearer '+credentials.password,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'world-v1-F-backup-verifier'}},'github-private-repository');
+ const response=await fetchChecked(`https://api.github.com/repos/${repo.owner}/${repo.repo}`,{headers:{Authorization:'Bearer '+credentials.password,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','User-Agent':'world-v1-F1-backup-verifier'}},'github-private-repository');
  requireTrue(response.status===200,'github-repository-status-'+response.status);let data;try{data=await response.json();}catch{throw new VerificationError('github-repository-invalid-json');}
  requireTrue(data.private===true&&data.full_name?.toLowerCase()===repo.fullName.toLowerCase(),'repository-is-not-the-expected-private-repository');return {fullName:repo.fullName,private:true,verifiedReadOnly:true};
 }
@@ -115,7 +115,7 @@ async function probeObject(object,action){
  requireTrue(total===1,'bounded-lfs-range-empty');return {oid:object.oid,size:object.size,passed:true,httpStatus:206,boundedProbeBodyBytes:1,downloadActionAvailable:true,fullObjectDownloaded:false};
 }
 async function coldRestore(action,gitDir){
- const base=path.join(gitDir,'world-v1-F-cold-restore');fs.mkdirSync(base,{recursive:true});const directory=fs.mkdtempSync(path.join(base,'restore-')),target=path.join(directory,'ambient-spirits-f.glb'),response=await actionFetch(action);requireTrue(response.status===200,'cold-lfs-download-status-'+response.status);
+ const base=path.join(gitDir,'world-v1-F-cold-restore');fs.mkdirSync(base,{recursive:true});const directory=fs.mkdtempSync(path.join(base,'restore-')),target=path.join(directory,'sky-landmark-lod-g.glb'),response=await actionFetch(action);requireTrue(response.status===200,'cold-lfs-download-status-'+response.status);
  const handle=await fs.promises.open(target,'wx'),hash=crypto.createHash('sha256'),reader=response.body.getReader();let size=0;
  try{while(true){const{value,done}=await reader.read();if(done)break;size+=value.byteLength;requireTrue(size<=NPC_SAMPLE_SIZE,'cold-lfs-download-too-large');hash.update(value);await handle.writeFile(value);}}finally{await reader.cancel().catch(()=>{});await handle.close();}
  const streamSha=hash.digest('hex'),diskSha=await hashFile(target);requireTrue(size===NPC_SAMPLE_SIZE&&fs.statSync(target).size===NPC_SAMPLE_SIZE&&streamSha===NPC_SAMPLE_OID&&diskSha===NPC_SAMPLE_OID,'cold-lfs-content-verification-failed');
@@ -135,7 +135,7 @@ async function run(){
   const actions=await downloadActions(repo,credentials,resolved.objects);report.remoteObjectProbes=await limited(resolved.objects,4,object=>probeObject(object,actions.get(object.oid)));requireTrue(report.remoteObjectProbes.every(row=>row.passed),'one-or-more-remote-lfs-download-probes-failed');report.checks.push({id:'every-new-remote-lfs-action-serves-a-one-byte-range',passed:true,count:report.remoteObjectProbes.length});
   const gitDir=path.resolve(ROOT,git(['rev-parse','--git-common-dir']).toString().trim());report.coldRestore=await coldRestore(actions.get(NPC_SAMPLE_OID),gitDir);report.checks.push({id:'new-storage-real-sampleNpc-cold-download-sha-and-size',passed:true});report.passed=true;
  }catch(error){report.failure=error instanceof VerificationError?error.code:'backup-verification-step-failed';}
- report.limits=['New OIDs are defined against file pointers in the requested base tree, not estimated remote billing or a declaration that every old historical object was restored.','Remote availability for all new objects is checked with bounded one-byte GET ranges. Only ambient-spirits-f.glb is fully downloaded and SHA-verified from remote storage.','This is backup recovery evidence, not browser, game-performance or external-device verification.'];
+ report.limits=['New OIDs are defined against file pointers in the requested base tree, not estimated remote billing or a declaration that every old historical object was restored.','Remote availability for all new objects is checked with bounded one-byte GET ranges. Only sky-landmark-lod-g.glb is fully downloaded and SHA-verified from remote storage.','This is backup recovery evidence, not browser, game-performance or external-device verification.'];
  fs.mkdirSync(path.dirname(OUTPUT),{recursive:true});fs.writeFileSync(OUTPUT,JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify({passed:report.passed,commit:report.commit??null,newUniqueLfsOids:report.newUniqueLfsOids??null,newUniqueLfsBytes:report.newUniqueLfsBytes??null,remoteObjectsAvailable:report.remoteObjectProbes.filter(row=>row.passed).length,coldRestorePassed:report.coldRestore?.passed??false,failure:report.failure??null,report:path.relative(ROOT,OUTPUT).replaceAll('\\','/')}));if(!report.passed)process.exitCode=1;
 }
