@@ -1,0 +1,15 @@
+### Result
+{"readyMs":7208,"beforeEntry":{"loaded":["terrain-water","ambient-spirits-f","element-projectiles","spirits","terrain-base","practicals","landscape","street-common","corrections","life-common","ride-carousel","parade-cast-second-05","sky-district-lod-H-08","seasonal","arrival-landmarks","terrain-structures","common"],"cast":{"uniqueReadyModels":6,"definedModels":100,"requestedTotal":100,"loadedLibraries":1,"visibleGuests":0,"posedGuests":0,"serviceInstances":7}},"afterEntry":{"p":{"x":0,"y":4.014999866485596,"z":66.00804014205931},"loaded":["terrain-water","ambient-spirits-f","element-projectiles","spirits","terrain-base","practicals","landscape","street-common","corrections","life-common","ride-carousel","parade-cast-second-05","sky-district-lod-H-08","seasonal","arrival-landmarks","terrain-structures","common","parade-cast-first-06","parade-cast-ghibli-three-03","parade-cast-academy-cast"],"version":"TWILIGHT PARK / 1.0制作试玩 · 20261114H1"},"errors":[],"scope":"Actual local browser ready-time observation, native entry and W. Not a public startup or independent-device performance claim."}
+### Ran Playwright code
+```js
+await (async page=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.setViewportSize({width:1280,height:720});const at=Date.now();await page.goto('http://127.0.0.1:8796/public/world-v1.html?room=H1_LOCAL_NATIVE&review=1');await page.waitForFunction(()=>window.worldV1Review?.stats().ready,null,{timeout:30000});const readyMs=Date.now()-at,beforeEntry=await page.evaluate(()=>{const s=worldV1Review.stats();return{loaded:s.loaded,cast:s.parkCast};});await page.locator('#enter').click();await page.waitForFunction(()=>worldV1Review.stats().playing);await page.waitForTimeout(400);await page.keyboard.down('w');await page.waitForTimeout(500);await page.keyboard.up('w');await page.screenshot({path:'output/playwright/H1-native-entrance.png'});return{readyMs,beforeEntry,afterEntry:await page.evaluate(()=>{const s=worldV1Review.stats();return{p:s.self.position,loaded:s.loaded,version:document.querySelector('#hud small').textContent};}),errors,scope:'Actual local browser ready-time observation, native entry and W. Not a public startup or independent-device performance claim.'};
+}
+)(page);
+```
+### Page
+- Page URL: http://127.0.0.1:8796/public/world-v1.html?room=H1_LOCAL_NATIVE&review=1
+- Page Title: 暮光乐园 · 连续世界
+- Console: 0 errors, 1 warnings
+### Events
+- New console entries: .playwright-cli\console-2026-11-14T14-11-41-704Z.log#L1-L5

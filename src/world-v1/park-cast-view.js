@@ -12,9 +12,8 @@ export async function loadParkCastView({stage,world,npcs=[]}={}){
   actor.group.position.set(n.position.x,n.position.y,n.position.z);actor.group.rotation.y=yaw;actor.castName=d.name+'装扮';actor.castHeight=d.height;
   actor.update=(dt,{time,wave=false,conversing=false,playerPosition}={})=>{const near=wave||conversing;if(near&&!wasNear){phase='greet';phaseAt=time;}if(phase==='greet'&&time-phaseAt>1.5){phase='idle';phaseAt=time;}if(playerPosition&&near)yaw+=angle(yaw,Math.atan2(actor.group.position.x-playerPosition.x,actor.group.position.z-playerPosition.z))*(1-Math.exp(-dt*8));wasNear=near;baseUpdate(dt,{time,state:{position:{x:actor.group.position.x,y:actor.group.position.y,z:actor.group.position.z},yaw,clip:phase,clipAt:phaseAt,phase,opacity:d.opacity??1}});};services.add(actor);return actor;
  }
- let requestedRegion=null;
  function update(dt,time,{player,states=[],parade,region,night=false}={}){
-  if(disposed||!player)return;visible=posed=0;interactions=[];labels=[];if(region!==requestedRegion){requestedRegion=region;Promise.all(definitions.filter(d=>d.regionId===region&&!['noface','nyanko','hagrid'].includes(d.id)).map(d=>ensure(d.id))).catch(e=>console.error('Cast region load failed',e));}
+  if(disposed||!player)return;visible=posed=0;interactions=[];labels=[];
   const view=stage.camera.position;
   // Placement belongs to the authoritative cast, including aquatic and large
   // performers. Reconstructing a generic land parade here bypassed its route

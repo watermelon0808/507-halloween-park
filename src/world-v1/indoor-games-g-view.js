@@ -2,7 +2,7 @@ import * as THREE from 'three';
 
 // All visible meshes and templates come from the editable Blender pack. This
 // controller only places/animates authored nodes and plays the musical cues.
-export async function loadIndoorGamesGView({stage,world,onNote,onError}={}){
+export async function loadIndoorGamesGView({stage,world,onNote,onError,deferInitial=false}={}){
  const definition=world?.indoorGamesG;if(!definition)return null;
  const regional=definition.assetIds??definition.art?.assetIds;
  const root=new THREE.Group();root.name='INDOOR_G_REGIONAL_CONTROLLER';stage.scene.add(root);root.visible=true;
@@ -33,7 +33,7 @@ export async function loadIndoorGamesGView({stage,world,onNote,onError}={}){
   const failure=loadErrors.get(region);if(failure&&Date.now()<failure.retryAt)return false;
   const promise=(async()=>{const pack=stage.packs?.get(id)??await stage.load(id);root.add(pack.scene);pack.scene.visible=true;register(regional?region:null);loadedRegions.add(region);loadErrors.delete(region);return true;})().catch(error=>{loadErrors.set(region,{error:String(error),retryAt:Date.now()+10000});onError?.(error,region);return false;}).finally(()=>pendingLoads.delete(region));pendingLoads.set(region,promise);return promise;
  }
- const ready=ensureRegion(regional?'common':'all');if(!await ready)throw Error('室内模型加载失败，请重试。');
+ const ready=deferInitial?Promise.resolve(true):ensureRegion(regional?'common':'all');if(!deferInitial&&!await ready)throw Error('室内模型加载失败，请重试。');
  let disposed=false,lastTime=-Infinity,snapshot=null,localPlayer=null,heldNode=null,heldData=null,audio=null,gain=null,muted=false;const remoteHeld=new Map(),remoteActors=new Map(),releaseContacts=new Map();
  function worldPosition(n,p){n.parent?.updateMatrixWorld(true);n.position.copy(n.parent?n.parent.worldToLocal(new THREE.Vector3(p.x,p.y,p.z)):new THREE.Vector3(p.x,p.y,p.z));}
  function pulse(n,value){n?.traverse(o=>{if(!o.isMesh)return;for(const m of[o.material].flat())if(m.emissive?.getHex())m.emissiveIntensity=.45+value;});}

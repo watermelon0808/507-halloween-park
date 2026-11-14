@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-14T14:20:02.900Z",
+  "build": "20261114H1",
+  "passed": false,
+  "scope": "Local live catalog, selected bounded public range and actual WSS ordinary inputs. No player position, clock or camera injection. Browser evidence and full asset restore are separate.",
+  "checks": [
+    {
+      "id": "live-H1-catalog",
+      "passed": true,
+      "characters": 100,
+      "residents": 54,
+      "images": 147
+    },
+    {
+      "id": "new-interior-public-bounded-range",
+      "passed": true,
+      "status": 206,
+      "bodyBytes": 1,
+      "totalBytes": 6897296,
+      "fullBodyVerified": false
+    }
+  ],
+  "errors": [
+    "Cannot read properties of undefined (reading 'id')"
+  ],
+  "limits": [
+    "The public model check is one byte and a length header, not a full model hash.",
+    "Local catalog identity does not establish public cold-load speed or20-device performance.",
+    "A new browser is separately loading the public H1; never replace its result with local timing."
+  ]
+}

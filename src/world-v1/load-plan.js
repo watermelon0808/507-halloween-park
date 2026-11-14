@@ -15,3 +15,7 @@ export function shouldStreamRegion(region,distance,currentRegion,position){
  if((region==='ocean'||region==='underground')&&position.y> -3)return false;
  return distance<420;
 }
+export function entranceStaff(npcs,spawn=[0,4,68]){
+ const p=Array.isArray(spawn)?{x:spawn[0],y:spawn[1],z:spawn[2]}:spawn;
+ return npcs.filter(n=>n.regionId==='common'&&n.visibleNPC!==false&&n.role!=='named-character').sort((a,b)=>Math.hypot(a.position.x-p.x,a.position.y-p.y,a.position.z-p.z)-Math.hypot(b.position.x-p.x,b.position.y-p.y,b.position.z-p.z)||a.id.localeCompare(b.id)).slice(0,1);
+}

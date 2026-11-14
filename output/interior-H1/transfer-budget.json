@@ -1,0 +1,29 @@
+{
+  "common": {
+    "originalGzipBytes": 13151303,
+    "runtimeGzipBytes": 2458058,
+    "uniqueEncodedImages": 26,
+    "uniqueEncodedImageBytes": 10725170,
+    "newToHImages": 16,
+    "newToHImageBytes": 7028530,
+    "incrementalBytesAssumingPriorHSharedImagesCached": 9486588,
+    "incrementalSavedBytes": 3664715,
+    "incrementalSavedPercent": 27.866,
+    "standaloneColdBytesWithAllImagesUncached": 13183228,
+    "standaloneColdSavedBytes": -31925,
+    "scope": "Exact file-byte budget, not measured HAR/Cloudflare timing. Shared images are already PNG/JPEG; no extra gzip reduction assumed."
+  },
+  "all8": {
+    "originalBytes": 150900164,
+    "originalGzipBytes": 88547943,
+    "runtimeBytes": 45562000,
+    "runtimeGzipBytes": 13684976,
+    "uniqueEncodedImages": 33,
+    "newToHImages": 20,
+    "newToHImageBytes": 7716421
+  },
+  "warnings": [
+    "Common alone with every shared image uncached is slightly larger than its old gzip GLB; do not claim an81% cold total saving.",
+    "The GLB becomes smaller and exact image caching/reuse improves shared-world totals. It does not prove the CF693-second startup is solved."
+  ]
+}

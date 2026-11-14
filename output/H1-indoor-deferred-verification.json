@@ -1,0 +1,43 @@
+{
+  "checkedAt": "2026-11-14T13:08:45.475Z",
+  "passed": true,
+  "scope": "CPU controller/load scheduling and actual authored GLB regression checks. No first-load timing claim, remote networking, rendering, runtime service restart, publication or commit.",
+  "contract": {
+    "option": "deferInitial",
+    "default": false,
+    "deferredReady": "Controller constructed without model loading; room models are loaded by ensureRegion or existing proximity updates.",
+    "defaultReady": "The original common/all initial pack has finished loading before the controller returns."
+  },
+  "verification": {
+    "testFiles": [
+      "tests/world-v1-indoor-games-g-deferred.test.mjs",
+      "tests/world-v1-indoor-games-g-view.test.mjs",
+      "tests/world-v1-indoor-games-g-visibility.test.mjs",
+      "tests/world-v1-indoor-games-g-client-poses.test.mjs"
+    ],
+    "concurrency": 2,
+    "tests": 10,
+    "pass": 10,
+    "fail": 0,
+    "raw": "output/H1-indoor-deferred-targeted.log",
+    "newCases": [
+      "Deferred construction and ready issue zero stage.load calls; distant frame updates remain unloaded.",
+      "Thirty approaching frames plus concurrent explicit ensures issue one regional load; actual authored common GLB nodes attach after resolution.",
+      "Omitted option eagerly requests and waits for actual common GLB, preserving default behavior."
+    ]
+  },
+  "files": [
+    {
+      "path": "src/world-v1/indoor-games-g-view.js",
+      "bytes": 15282,
+      "sha256": "151d4cca6439194ef0a1dc05378ce73312ec5c0a39163c33ebedf749ac32e586"
+    },
+    {
+      "path": "tests/world-v1-indoor-games-g-deferred.test.mjs",
+      "bytes": 3497,
+      "sha256": "8b2bcceac74e4779728628593844047f97cce30cb90bf81c4a83684d6759cda1"
+    }
+  ],
+  "commonStaffAudit": "output/H1-common-staff-load-audit.json",
+  "remaining": "Root owns client use of deferInitial and staged staff loading; this isolated change does not change the frozen H installation."
+}
