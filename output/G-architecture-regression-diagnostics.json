@@ -1,0 +1,126 @@
+{
+  "checkedAt": "2026-11-14T07:49:38.230Z",
+  "scope": "Isolated actual G server; original two architecture checks unmodified. Iterator observes only which destination is under test.",
+  "rows": [
+    {
+      "name": "catalog",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n... Skipped lines\n\n  [\n    'arrival-landmarks',\n    'landmark-sky',\n    'landmark-ocean',\n    'landmark-underground',\n...\n    'landmark-anime',\n+   'lake-life-g'\n  ]\n\n    at checkArchitectureCatalog (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-park-architecture.mjs:61:99)\n    at file:///C:/Users/ROG/Desktop/507/halloween-park/tools/diagnose-world-v1-g-architecture-regressions.mjs:11:48\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+      "destination": null,
+      "giant": false,
+      "time": 1790000000,
+      "player": null,
+      "floor": null,
+      "stationaryStep": null,
+      "nearbyColliders": []
+    },
+    {
+      "name": "destinations",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== undefined\n\n    at checkTenDestinations (file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-park-architecture.mjs:114:593)\n    at async file:///C:/Users/ROG/Desktop/507/halloween-park/tools/diagnose-world-v1-g-architecture-regressions.mjs:11:42",
+      "destination": {
+        "id": "lake:lake-dock",
+        "name": "月灯码头",
+        "position": [
+          62,
+          4,
+          -235
+        ],
+        "brief": "码头观景，近看浮灯和湖上节目",
+        "regionId": "common",
+        "assetId": "lake-life-g"
+      },
+      "phase": "day",
+      "giant": false,
+      "time": 1790000085.8000004,
+      "player": {
+        "id": "ca632450-ee4c-45c8-98ab-10245876d66c",
+        "name": "Ten destination visitor",
+        "position": {
+          "x": 62,
+          "y": 4.025000095367432,
+          "z": -235
+        },
+        "yaw": 0,
+        "pitch": 0,
+        "mode": "walk",
+        "action": null,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "giantUntil": 0,
+        "ride": null,
+        "quest": {
+          "completed": [],
+          "active": null,
+          "fish": 0
+        },
+        "cooldowns": {},
+        "grounded": true,
+        "lastSeq": 0,
+        "updatedAt": 1790000085.8000004,
+        "fishing": null,
+        "arena": null,
+        "visitedRegions": [
+          "common",
+          "sky",
+          "ocean",
+          "underground",
+          "forest",
+          "academy",
+          "ancient",
+          "anime"
+        ],
+        "npcHeldProp": null,
+        "indoorGames": {
+          "time": 1790000085.8000004,
+          "games": [],
+          "interactions": [],
+          "targets": []
+        },
+        "indoorGamesG": {
+          "time": 1790000085.8000004,
+          "games": [],
+          "interactions": [],
+          "targets": [],
+          "heldProp": null
+        },
+        "indoorGHeld": null,
+        "aimYaw": 0,
+        "aimPitch": 0,
+        "blocked": null,
+        "travelEpoch": 15
+      },
+      "point": {
+        "x": 62,
+        "y": 4.025000095367432,
+        "z": -235
+      },
+      "floor": {
+        "id": "lake-dock-view-platform",
+        "height": 4.025000095367432,
+        "layer": "authored",
+        "walkable": true
+      },
+      "stationaryStep": {
+        "position": {
+          "x": 62,
+          "y": 4.025000095367432,
+          "z": -235
+        },
+        "mode": "walk",
+        "blocked": false,
+        "reason": null,
+        "surface": {
+          "id": "lake-dock-view-platform",
+          "height": 4.025000095367432,
+          "layer": "authored",
+          "walkable": true
+        }
+      },
+      "nearbyColliders": []
+    }
+  ]
+}

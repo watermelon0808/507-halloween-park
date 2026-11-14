@@ -68,6 +68,15 @@ function routeValidator(shape,mode,environments){
   }return true;
  }return{at,line};
 }
+export function createIndoorCastRouteProbe(def,environment={}){
+ const shape=castShape(def),check=routeValidator(shape,'land',[getWorldEnvironment(environment,'day'),getWorldEnvironment(environment,'night')]),root=p=>({...p,y:p.y-shape.footOffset});
+ return{shape,root,at:foot=>check.at(root(foot)),line:(a,b)=>check.line(root(a),root(b))};
+}
+export function checkedIndoorCastRoute(def,room,environment={}){
+ if((def.locomotion??def.art?.locomotion??'land')!=='land')return{route:null,reason:'Not a terrestrial indoor actor'};
+ const probe=createIndoorCastRouteProbe(def,environment),feet=room.npcPatrolRoute??(room.npcWorkSockets??[]).map(s=>s.position),points=feet.map(probe.root);
+ return points.length>=2&&feet.every(probe.at)&&feet.slice(1).every((p,i)=>probe.line(feet[i],p))?{route:points,shape:probe.shape}:{route:null,shape:probe.shape,reason:'Complete model envelope does not fit both phase routes'};
+}
 function longestRoute(points,check){
  let best=[],part=[];for(const p of points){if(!p||!check.at(p)){if(routeLength(part)>routeLength(best)||!best.length)best=part;part=[];continue;}if(part.length&&!check.line(part.at(-1),p)){if(routeLength(part)>routeLength(best))best=part;part=[];}part.push(p);}return routeLength(part)>routeLength(best)||!best.length?part:best;
 }
@@ -94,8 +103,14 @@ export function buildParkCastConfig(world,environment={}){
    for(const level of levels){const candidate=longestRoute(raw.map(p=>project(pt(p),level)),check);if(routeLength(candidate)>routeLength(route)||!route.length)route=candidate;if(routeLength(route)>10)break;}
    if(routeLength(route)<3&&isWorldPoint(home))for(const distance of[0,4,8,14,22]){let found=false;for(let i=0;i<(distance?12:1);i++){const a=i/12*Math.PI*2,p=project({...home,x:home.x+Math.cos(a)*distance,z:home.z+Math.sin(a)*distance},mode==='air'?levels[0]:0);if(!p||!check.at(p))continue;const candidates=[p];for(const delta of[[6,0],[-6,0],[0,6],[0,-6]]){const end=project({...p,x:p.x+delta[0],z:p.z+delta[1]},mode==='air'?levels[0]:0);if(end&&check.at(end)&&check.line(p,end)){candidates.push(end);break;}}if(routeLength(candidates)>routeLength(route)||!route.length)route=candidates;if(routeLength(route)>3){found=true;break;}}if(found)break;}
   }
-  const status=!route.length?'unavailable':routeLength(route)<.1?'stationary':routeLength(route)<10?'short-patrol':'patrol';diagnostics.push({id:def.id,mode,status,points:route.length,length:routeLength(route),radius:shape.radius,bodyHeight:shape.height,waterId,reason:status==='unavailable'?'No placement fits the complete model in both world phases.':status==='stationary'?'Only a checked standing/hover position fits; long route rejected.':status==='short-patrol'?'Only a short checked patrol fits near the assigned zone.':null});
-  if(route.length)characters.push({...def,regionId:region,route,closedRoute,waterId,routeStatus:status,collisionRadius:shape.radius,bodyHeight:shape.height,footOffset:shape.footOffset,paradePlacement:mode!=='land'||shape.radius>1.1||shape.height>3.2||status!=='patrol'?'regional-safe-route':'mainstreet',speed:status==='stationary'?0:def.id==='nurikabe'?.12:.65+(hash(def.id)%4)*.12});
+  const paradeRouteGood=routeLength(route)>=10,resident=world.indoorResidents?.find(r=>r.castId===def.id),room=resident&&world.indoorGamesG?.rooms.find(r=>r.id===resident.roomId);let residentRoomId=null,residentRejected=null;
+  if(room&&mode==='land'){
+   const checked=checkedIndoorCastRoute(def,resident.route?{...room,npcPatrolRoute:resident.route}:room,environment);
+   if(checked.route){route=checked.route;closedRoute=false;residentRoomId=room.id;}
+   else residentRejected='Full character envelope does not fit the checked resident route; retained outdoor route.';
+  }
+  const status=!route.length?'unavailable':routeLength(route)<.1?'stationary':routeLength(route)<10?'short-patrol':'patrol';diagnostics.push({id:def.id,mode,status,points:route.length,length:routeLength(route),radius:shape.radius,bodyHeight:shape.height,waterId,residentRoomId,residentRejected,reason:status==='unavailable'?'No placement fits the complete model in both world phases.':status==='stationary'?'Only a checked standing/hover position fits; long route rejected.':status==='short-patrol'?'Only a short checked patrol fits near the assigned zone.':null});
+  if(route.length)characters.push({...def,regionId:room&&residentRoomId?room.regionId:region,route,closedRoute,waterId,residentRoomId,residentFunction:residentRoomId?room.roomFunction:null,routeStatus:status,collisionRadius:shape.radius,bodyHeight:shape.height,footOffset:shape.footOffset,paradePlacement:mode!=='land'||shape.radius>1.1||shape.height>3.2||!paradeRouteGood?'regional-safe-route':'mainstreet',speed:status==='stationary'?0:def.id==='nurikabe'?.12:.65+(hash(def.id)%4)*.12});
  }return{characters,diagnostics};
 }
 export function createParkCast(config,time){return{time,origin:time,characters:config.characters,states:new Map(config.characters.map(d=>[d.id,{id:d.id,phase:d.speed?'walk':'idle',phaseAt:time,waitUntil:0,...sample(d,time,time),routeTime:0,clip:d.speed?'walk':'idle',clipAt:time}]))};}
@@ -116,6 +131,6 @@ export function interactParkCast(state,id,p,time){
  if(p.ride||p.action&&time<p.action.endAt)return{handled:true,error:'请完成当前动作再打招呼。'};s.phase='greet';s.clip='greet';s.phaseAt=s.clipAt=time;s.waitUntil=time+2.3;s.lastGreetAt=time;s.yaw=Math.atan2(s.position.x-p.position.x,s.position.z-p.position.z);p.action=createWorldAction('guest-greet',time,{windup:.35,active:.65,recovery:.3},{id:p.id+':greet:'+key+':'+time,actorId:p.id,npcId:id,origin:{...p.position}});
  p.guestGreetings??=[];if(!p.guestGreetings.includes(key))p.guestGreetings.push(key);
  const response=d.paradePlacement==='regional-safe-route'?(d.locomotion==='water'?'可以在水边合照；巡游时会在这片水域呼应表演。':d.locomotion==='air'?'巡游时会在本区空中呼应表演，也可以在附近合照。':'可以在身边合照；巡游时会在本区宽阔路线呼应表演。'):'可以走到身边合照，巡游开场时再一起同行。';
- const personality=getCastPersonalityF(key),line=personality?(personality.mode==='gesture'?d.name+'：'+personality.response:d.name+'说：'+personality.response)+' '+personality.parkTip:d.name+'回应了你的招呼。'+response;
+ const personality=getCastPersonalityF(key),line=(personality?(personality.mode==='gesture'?d.name+'：'+personality.response:d.name+'说：'+personality.response)+' '+personality.parkTip:d.name+'回应了你的招呼。'+response)+(d.residentFunction?' 这里可以'+d.residentFunction+'。走到实物工作台旁按 E 参加。':'');
  return{handled:true,event:{type:'action',playerId:p.id,action:p.action},notice:line};
 }

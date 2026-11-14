@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+
+const publicationFile='.runtime/world-v1-published/20261114G/publication.json',publication=JSON.parse(fs.readFileSync(publicationFile));
+const hash=p=>createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+const log='output/G1-final-targeted-node-tests.log',text=fs.readFileSync(log,'utf8'),count=name=>Number(new RegExp('(?:^|\\n)ℹ '+name+' ([0-9.]+)').exec(text)?.[1]??NaN);
+const sources=publication.files.filter(f=>f.file.startsWith('src/')||f.file==='world-v1-server.mjs'||f.file==='assets/world-v1/world.json');
+const rows=sources.map(f=>({file:f.file,expectedFrozenSha256:f.sha256,frozenSha256:hash(publication.relativeRoot+'/'+f.file),currentSha256:hash(f.file)}));
+const modified=rows.filter(f=>f.currentSha256!==f.expectedFrozenSha256),frozenChanges=rows.filter(f=>f.frozenSha256!==f.expectedFrozenSha256);
+function sourceFiles(dir){return fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?sourceFiles(dir+'/'+e.name):/\.(?:js|mjs|css)$/.test(e.name)?[dir+'/'+e.name]:[]);}
+const known=new Set(sources.map(f=>f.file)),added=sourceFiles('src').filter(f=>!known.has(f)).map(file=>({file,sha256:hash(file)}));
+const expectedModified=['src/world-v1/indoor-games-g-view.js','src/world-v1/scene.js'],expectedAdded=['src/world-v1/template-textures-g1.js'];
+const scopePassed=JSON.stringify(modified.map(f=>f.file).sort())===JSON.stringify(expectedModified)&&JSON.stringify(added.map(f=>f.file).sort())===JSON.stringify(expectedAdded)&&frozenChanges.length===0;
+const counts={tests:count('tests'),passed:count('pass'),failed:count('fail'),cancelled:count('cancelled'),skipped:count('skipped'),durationMs:count('duration_ms')};
+const report={checkedAt:new Date().toISOString(),passed:scopePassed&&counts.tests>0&&counts.tests===counts.passed&&counts.failed===0,scope:'G1 targeted CPU verification only: template payload sharing, high-storey visibility, real authored props/poses, indoor rules/interaction and scene loading/batching/render-work checks. The previous complete 815-test G run remains separate.',counts,log,publication:{file:publicationFile,build:publication.build,files:publication.files.length,sha256:hash(publicationFile)},runtimeDelta:{passed:scopePassed,comparedFrozenRuntimeFiles:rows.length,unchangedFrozenRuntimeFiles:rows.length-frozenChanges.length,frozenChanges,modified,added,otherOriginalRuntimeFilesUnchanged:rows.length-modified.length},textureEvidence:'output/G1-template-texture-sharing-verification.json',limits:['No browser/GPU or FPS test was run by this agent. RGBA8 memory is a theoretical base-image estimate.','Only eight explicitly registered template packs share textures; NPC/parade/adventure templates retain their previous loading path.','No G asset/source model, gameplay/server/client/rules or frozen G snapshot is changed by this rendering-only increment.']};
+fs.writeFileSync('output/G1-final-targeted-verification.json',JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({passed:report.passed,counts,modified:modified.map(r=>r.file),added:added.map(r=>r.file),frozenChanges:frozenChanges.map(r=>r.file),report:'output/G1-final-targeted-verification.json'},null,2));if(!report.passed)process.exitCode=1;

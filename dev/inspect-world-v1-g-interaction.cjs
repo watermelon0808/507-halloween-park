@@ -1,0 +1,1 @@
+async page=>{return page.evaluate(()=>{const s=worldV1Review.stats();return{notice:document.querySelector('#notice').textContent,objective:document.querySelector('#objective-text').textContent,dialogue:document.querySelector('#dialogue').open,dialogueText:document.querySelector('#npc-line').textContent,self:s.self,indoor:s.indoorG};});}

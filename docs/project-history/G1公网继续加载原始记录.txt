@@ -1,0 +1,12 @@
+### Result
+{"ready":true,"playing":false,"loading":"场景与人物已准备好","connection":"正在连接","loaded":["terrain-base","terrain-structures","terrain-water","common","practicals","spirits","street-common","landscape","corrections","ride-carousel","life-common","seasonal","arrival-landmarks","ambient-spirits-f","sky-landmark-lod-g-02","npc-hagrid","npc-nyanko","npc-noface","parade-cast-first-06","parade-cast-second-05","parade-cast-ghibli-three-03","forest-adventure","element-projectiles","adventure-academy","indoor-games-f","interiors-g-common"],"playingAfter":true}
+### Ran Playwright code
+```js
+await (async page=>{
+ try{await page.waitForFunction(()=>worldV1Review?.stats().ready,null,{timeout:30000});}catch{}
+ const state=await page.evaluate(()=>({ready:window.worldV1Review?.stats().ready,playing:window.worldV1Review?.stats().playing,loading:document.querySelector('#load-text').textContent,connection:document.querySelector('#connection').textContent,loaded:window.worldV1Review?.stats().loaded}));
+ if(state.ready&&!state.playing){await page.click('#enter');await page.waitForFunction(()=>worldV1Review.stats().playing,null,{timeout:20000});}
+ return{...state,playingAfter:await page.evaluate(()=>worldV1Review?.stats().playing)};
+}
+)(page);
+```

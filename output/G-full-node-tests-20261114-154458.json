@@ -1,0 +1,83 @@
+{
+  "scope": "Complete current repository Node test suite, package test glob; concurrency 2; CPU only",
+  "startedAt": "2026-11-14T07:44:58.1503266Z",
+  "finishedAt": "2026-11-14T07:49:28.2867447Z",
+  "seconds": 270.1365244,
+  "exitCode": 1,
+  "log": "output/G-full-node-tests-20261114-154458.log",
+  "sources": [
+    {
+      "path": "world-v1-server.mjs",
+      "sha256": "ff966015fcad954e509e5d372e9777039eee954fa9d7a33208a135d1ad8e302f"
+    },
+    {
+      "path": "src/world-v1/client.js",
+      "sha256": "b8e2b5c54b89346cc7e25a6d23bb233ba1e55d3d2d18bf4c9f629300aa6b17db"
+    },
+    {
+      "path": "src/world-v1/indoor-games-g-view.js",
+      "sha256": "2c0116a451cc526ea48cb1f1a949695edc5e92b65fc542be731fdb6d2ea655a7"
+    },
+    {
+      "path": "assets/world-v1/world.json",
+      "sha256": "8da0ec8ffaa743eb605bb8c848c699152907b83c8799c981630e38cf1380a94e"
+    }
+  ],
+  "counts": {
+    "tests": 813,
+    "passed": 810,
+    "failed": 3,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "nodeDurationMs": 269959.9884
+  },
+  "failures": [
+    {
+      "file": "tests/world-v1-park-architecture.test.mjs",
+      "check": "Eight exact authored components and public metadata",
+      "cause": "Old exact component/destination/landmark registry did not include lake-life-g and six G source/physics replacements",
+      "owner": "academy audit update authorized by root"
+    },
+    {
+      "file": "tests/world-v1-park-architecture.test.mjs",
+      "check": "Ten destinations, both phases and normal/giant landing bodies",
+      "cause": "lake:lake-dock had undefined authored yaw while actual travel normalized to 0; supported walkable landing had no collision",
+      "owner": "root explicit lake destination yaw configuration"
+    },
+    {
+      "file": "tests/world-v1-server.test.mjs",
+      "check": "authoritative timed fishing settles success and map travel is trusted, delayed and cancellable",
+      "cause": "Fixture retained old fisher coordinates (-24,8,-330) after moon-fisher moved to west shore; cast distance rejected and wait timed out",
+      "owner": "root real API-derived fisher fixture update"
+    }
+  ],
+  "scopeAfterFixes": "This complete run genuinely found three failures. Subsequent targeted retest is recorded separately; do not relabel this full run as 813/813.",
+  "sourceComparisonAtSummary": [
+    {
+      "path": "world-v1-server.mjs",
+      "initialSha256": "ff966015fcad954e509e5d372e9777039eee954fa9d7a33208a135d1ad8e302f",
+      "currentSha256": "ff966015fcad954e509e5d372e9777039eee954fa9d7a33208a135d1ad8e302f",
+      "lastWriteTime": "2026-11-14T07:23:40.6480636Z"
+    },
+    {
+      "path": "src/world-v1/client.js",
+      "initialSha256": "b8e2b5c54b89346cc7e25a6d23bb233ba1e55d3d2d18bf4c9f629300aa6b17db",
+      "currentSha256": "bea59f7b29c1a4ec26f9731f1fd7e3655f375257844635a20b7623bd4d2f7220",
+      "lastWriteTime": "2026-11-14T07:57:20.7516804Z"
+    },
+    {
+      "path": "src/world-v1/indoor-games-g-view.js",
+      "initialSha256": "2c0116a451cc526ea48cb1f1a949695edc5e92b65fc542be731fdb6d2ea655a7",
+      "currentSha256": "2c0116a451cc526ea48cb1f1a949695edc5e92b65fc542be731fdb6d2ea655a7",
+      "lastWriteTime": "2026-11-14T07:40:50.6679030Z"
+    },
+    {
+      "path": "assets/world-v1/world.json",
+      "initialSha256": "8da0ec8ffaa743eb605bb8c848c699152907b83c8799c981630e38cf1380a94e",
+      "currentSha256": "2449df839b666b93591f9d1d27244d5f05a5d24d5ebc76047e020135982646f4",
+      "lastWriteTime": "2026-11-14T07:51:26.6420097Z"
+    }
+  ],
+  "sourceComparisonTime": "2026-11-14T08:00:03.0194272Z"
+}

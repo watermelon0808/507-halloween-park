@@ -1,0 +1,14 @@
+### Result
+{"errors":[],"moving":[{"sprint":false,"before":{"x":0,"y":4.014999866485596,"z":68},"after":{"x":0,"y":4.014999866485596,"z":65.4581808567047},"distance":2.5418191432952995},{"sprint":true,"before":{"x":0,"y":4.014999866485596,"z":65.4581808567047},"after":{"x":0,"y":4.014999866485596,"z":60.16217942237853},"distance":5.296001434326172}],"aimingYaw":-0.30630000000001745,"cast":null,"effectAction":{"id":"f082c38e-ec8a-4cca-8168-e248a746aa20:cast:1794646763.564","actorId":"f082c38e-ec8a-4cca-8168-e248a746aa20","origin":{"x":0,"y":4.014999866485596,"z":60.16411933898921},"position":{"x":0,"y":4.014999866485596,"z":60.16411933898921},"element":"fire","direction":{"x":0.29936448910541885,"y":0.11971220728891936,"z":-0.9465991179420497},"range":22,"kind":"element-fire","startAt":1794646763.564,"effectAt":1794646764.1139998,"recoverAt":1794646765.6139998,"endAt":1794646765.9139998},"projectiles":[],"scope":"Real public HTTPS/WSS and native W/Shift/arrow/Z input, stationary reticle cast. This host PC only,not an independent20-device test."}
+### Ran Playwright code
+```js
+await (async page=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.waitForFunction(()=>worldV1Review.stats().playing);
+ const read=()=>page.evaluate(()=>{const s=worldV1Review.stats();return{p:s.self.position,mode:s.self.mode,action:s.self.action,yaw:s.controls.yaw,firstPerson:s.controls.firstPerson,projectiles:s.combat?.projectiles};});
+ const moving=[];for(const sprint of[false,true]){const before=await read();if(sprint)await page.keyboard.down('Shift');await page.keyboard.down('w');await page.waitForTimeout(650);await page.keyboard.up('w');if(sprint)await page.keyboard.up('Shift');await page.waitForTimeout(250);const after=await read();moving.push({sprint,before:before.p,after:after.p,distance:Math.hypot(after.p.x-before.p.x,after.p.z-before.p.z)});}
+ await page.click('#settings-button');await page.locator('#settings [data-host="night"]').click();await page.locator('#settings .close').click();await page.waitForTimeout(700);
+ await page.keyboard.down('ArrowRight');await page.waitForTimeout(500);await page.keyboard.up('ArrowRight');await page.waitForTimeout(250);const aiming=await read();await page.keyboard.press('z');await page.waitForTimeout(500);const cast=await read();await page.waitForTimeout(450);const effect=await read();await page.screenshot({path:'output/playwright/G1-public-controls.png'});
+ return{errors,moving,aimingYaw:aiming.yaw,cast:cast.action,effectAction:effect.action,projectiles:effect.projectiles,scope:'Real public HTTPS/WSS and native W/Shift/arrow/Z input, stationary reticle cast. This host PC only,not an independent20-device test.'};
+}
+)(page);
+```

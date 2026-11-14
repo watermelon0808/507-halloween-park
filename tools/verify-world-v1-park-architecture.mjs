@@ -3,6 +3,7 @@ import path from 'node:path';
 import http from 'node:http';
 import crypto from 'node:crypto';
 import assert from 'node:assert/strict';
+import {isDeepStrictEqual} from 'node:util';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {WebSocket} from 'ws';
 import {createWorldV1Server} from '../world-v1-server.mjs';
@@ -58,17 +59,43 @@ function nearbyNPC(npc,environment){
 function setFixturePosition(client,p,time){Object.assign(client.player,{position:{...p},mode:'walk',velocity:{x:0,y:0,z:0},grounded:true,updatedAt:time,action:null,ride:null});}
 
 export async function checkArchitectureCatalog(f){
- const {world}=f.catalog,park=world.park,guestCount=world.namedNPCs?.characters?.length||0;assert.deepEqual(park.components,COMPONENTS);assert.equal(park.destinations.length,10+guestCount+(world.life?1:0)+(world.quidditch?1:0));assert.equal(park.landmarks.length,7);assert.equal(new Set(park.destinations.map(d=>d.id)).size,10+guestCount+(world.life?1:0)+(world.quidditch?1:0));
+ const {world}=f.catalog,park=world.park,lake=world.lakeLife?world['lake-life-g']:null,lakeLayout=lake?read(path.posix.join(path.posix.dirname(lake.source),'layout.json')):null;
+ const lakeIds=['lake-dock','lake-theatre','lake-fishing','lake-fireworks','lake-waterstage','lake-cafe-room'];
+ if(lakeLayout)assert.deepEqual(lakeLayout.destinations.map(d=>d.id),lakeIds);
+ assert.deepEqual(park.components,[...COMPONENTS,...(lake?['lake-life-g']:[])]);
+ const destinations=['arrival','wardrobe','landmark:lake',...REGIONS.map(r=>'landmark:'+r),...(world.namedNPCs?.characters??[]).map(d=>'npc:'+d.id),...(world.life?['activity:duet']:[]),...(lake?lakeIds.map(id=>'lake:'+id):[]),...(world.quidditch?['quidditch:mirror-lake']:[])];
+ assert.deepEqual(park.destinations.map(d=>d.id).sort(),[...destinations].sort());assert.equal(new Set(park.destinations.map(d=>d.id)).size,destinations.length);
+ assert.deepEqual(park.landmarks.map(d=>d.id).sort(),[...REGIONS.map(r=>'landmark:'+r),...(lake?['lake-life']:[])].sort());
  near(point(park.arrivalSpawn),{x:0,y:4.015,z:68},.003);assert.equal(park.wardrobe.customizationReady,false);near(point(park.entranceGuide.position),{x:7,y:4,z:40});near(WORLD_SPAWN,{x:0,y:4,z:-80});
- const architectureAssets=world.assets.filter(a=>a.kind==='park-architecture');assert.equal(architectureAssets.length,8);const evidence=[];
- for(const id of COMPONENTS){
-  const layout=read(`assets/world-v1/${id}/layout.json`),appearance=world[id],asset=architectureAssets.find(a=>a.id===id);assert.ok(asset);assert.equal(layout.id,id);assert.equal(asset.url,`/assets/world-v1/${id}.glb`);assert.equal(asset.sha256,layout.runtimeSha256);assert.equal(sha(asset.url.slice(1)),asset.sha256);assert.equal(fs.statSync(path.join(ROOT,asset.url)).size,asset.bytes);assert.equal(sha(layout.source),layout.sourceSha256);assert.equal(appearance.sourceSha256,layout.sourceSha256);
-  assert.equal(appearance.colliders,undefined,'Catalog must not duplicate per-component physics');assert.ok(layout.sharedNodes.length);for(const root of [...layout.sharedNodes,...layout.nightNodes,...layout.dayNodes])assert.equal(typeof root,'string');
-  for(const c of layout.colliders??[])assert.ok(f.environment.colliders.some(existing=>existing.id===c.id),'Missing authored collider: '+c.id);
-  evidence.push({id,bytes:asset.bytes,runtimeSha256:asset.sha256,sourceSha256:layout.sourceSha256,colliders:layout.colliders.length});
+ const patches=world.indoorGamesG?read('assets/production/world-v1/interiors-g/patches.json'):[],patchIds=['common','ancient','anime','landmark-academy','landmark-ancient','landmark-anime'],sourcePlan=world.indoorGamesG?read('assets/production/world-v1/interiors-g/plan.json').sources:[];
+ if(world.indoorGamesG){assert.equal(sha('assets/production/world-v1/interiors-g/patches.json'),read('assets/production/world-v1/interiors-g/frozen.json').patchesSha256);assert.deepEqual(patches.map(p=>p.oldAssetId).sort(),[...patchIds].sort());assert.deepEqual(world.indoorGamesG.patches.map(p=>p.oldAssetId).sort(),[...patchIds].sort());}
+ const patchById=new Map(patches.map(p=>[p.oldAssetId,p])),architectureAssets=world.assets.filter(a=>a.kind==='park-architecture');assert.deepEqual(architectureAssets.map(a=>a.id).sort(),[...COMPONENTS].sort());const evidence=[];
+ const physicsLayers=['colliders','walkSurfaces','dayColliders','nightColliders','dayWalkSurfaces','nightWalkSurfaces'],physicsProof=[],physicsIndices=new Map(physicsLayers.map(layer=>{const index=new Map();for(const c of f.environment[layer]??[]){const entries=index.get(c.id)??[];entries.push(c);index.set(c.id,entries);}return[layer,index];}));
+ function assertPhysics(active,original,label){
+  for(const layer of physicsLayers){
+   const current=physicsIndices.get(layer),expected=active[layer]??[],expectedById=new Map(),wire=c=>{const {nativeBounds,nativeVertices,...projected}=c;return projected;};
+   for(const c of expected){const entries=expectedById.get(c.id)??[];entries.push(wire(c));expectedById.set(c.id,entries);}
+   for(const c of expected){const matches=(current.get(c.id)??[]).filter(x=>isDeepStrictEqual(x,wire(c)));assert.equal(matches.length,1,label+' '+layer+' current authored geometry must occur exactly once: '+c.id);}
+   const removed=(original?.[layer]??[]).filter(c=>!(expectedById.get(c.id)??[]).some(x=>isDeepStrictEqual(x,wire(c))));for(const c of removed)assert.equal((current.get(c.id)??[]).some(x=>isDeepStrictEqual(x,wire(c))),false,label+' obsolete sealed wall/surface remains: '+c.id);
+   if(expected.length||removed.length)physicsProof.push({id:label,layer,current:expected.length,removedOld:removed.length});
+  }
  }
- for(const landmark of park.landmarks){assert.ok(REGIONS.includes(landmark.regionId));assert.equal(landmark.id,'landmark:'+landmark.regionId);assert.equal(landmark.assetId,'landmark-'+landmark.regionId);assert.ok(landmark.photo?.every(Number.isFinite));assert.ok(Number.isFinite(landmark.yaw));}
- return {components:evidence,destinations:park.destinations.map(d=>d.id),newVisibleNPCs:9,customizationReady:false};
+ function assertAsset(id,active,expectedUrl){
+  const asset=world.assets.find(a=>a.id===id),appearance=world[id]??world.regions.find(r=>r.id===id);assert.ok(asset,id+' manifest asset');assert.ok(appearance,id+' catalog appearance');assert.equal(asset.url,expectedUrl);assert.equal(asset.sha256,active.runtimeSha256);assert.equal(sha(asset.url.slice(1)),active.runtimeSha256);assert.equal(sha(active.runtime.replace(/^\//,'')),active.runtimeSha256);assert.equal(fs.statSync(path.join(ROOT,asset.url)).size,asset.bytes);assert.equal(sha(active.source),active.sourceSha256);assert.equal(appearance.sourceSha256,active.sourceSha256);assert.equal(appearance.runtimeSha256,active.runtimeSha256);assert.equal(appearance.colliders,undefined,'Catalog must not duplicate per-component physics');return asset;
+ }
+ for(const id of COMPONENTS){
+  const original=read(`assets/world-v1/${id}/layout.json`),replacement=patchById.get(id),active=replacement??original;assert.equal(original.id,id);assert.equal(sha(original.source),original.sourceSha256);assert.equal(sha(original.runtime.replace(/^\//,'')),original.runtimeSha256);assert.ok(original.sharedNodes.length);for(const root of [...original.sharedNodes,...original.nightNodes,...original.dayNodes])assert.equal(typeof root,'string');
+  const asset=assertAsset(id,active,`/assets/world-v1/${replacement?.newAssetId??id}.glb`);assertPhysics(active,replacement?original:null,id);
+  evidence.push({id,bytes:asset.bytes,runtimeSha256:asset.sha256,sourceSha256:active.sourceSha256,originalSource:original.source,originalSourceSha256:original.sourceSha256,replacement:replacement?.newAssetId??null,colliders:active.colliders.length});
+ }
+ for(const replacement of patches){
+  assert.equal(replacement.replacePhysics,true);assert.equal(sha(replacement.oldSource),replacement.oldSourceSha256);assert.equal(sha(replacement.source),replacement.sourceSha256);assert.equal(sha(replacement.runtime),replacement.runtimeSha256);
+  const derivative=read(`assets/production/world-v1/interiors-g/shell-derivatives/${replacement.oldAssetId}/layout.json`);assert.equal(derivative.sourceSha256,replacement.sourceSha256);assert.equal(derivative.runtimeSha256,replacement.runtimeSha256);assert.deepEqual(derivative.colliders,replacement.colliders);assert.deepEqual(derivative.walkSurfaces??[],replacement.walkSurfaces??[]);
+  if(!COMPONENTS.includes(replacement.oldAssetId)){const reference=sourcePlan.find(s=>s.assetId===replacement.oldAssetId);assert.ok(reference,'Original source audit reference '+replacement.oldAssetId);const original=read(reference.layout);assert.equal(original.id,replacement.oldAssetId);assert.equal(replacement.oldSource,reference.source);assertAsset(replacement.oldAssetId,replacement,`/assets/world-v1/${replacement.newAssetId}.glb`);assertPhysics(replacement,original,replacement.oldAssetId);}
+ }
+ if(lake){assert.equal(lakeLayout.id,'lake-life-g');assert.equal(world.assets.find(a=>a.id==='lake-life-g').kind,'authored-lake-life');assertAsset('lake-life-g',lakeLayout,'/assets/world-v1/lake-life-g.glb');assertPhysics(lakeLayout,null,'lake-life-g');}
+ for(const landmark of park.landmarks){if(landmark.id==='lake-life'){assert.equal(landmark.assetId,'lake-life-g');assert.equal(landmark.regionId,'common');assert.ok(landmark.position?.length===3&&landmark.position.every(Number.isFinite));continue;}assert.ok(REGIONS.includes(landmark.regionId));assert.equal(landmark.id,'landmark:'+landmark.regionId);assert.equal(landmark.assetId,'landmark-'+landmark.regionId);assert.ok(landmark.photo?.every(Number.isFinite));assert.ok(Number.isFinite(landmark.yaw));}
+ return {components:evidence,replacementShells:patches.map(p=>({oldAssetId:p.oldAssetId,newAssetId:p.newAssetId,sourceSha256:p.sourceSha256,oldSourceSha256:p.oldSourceSha256,runtimeSha256:p.runtimeSha256})),lake:lake?{sourceSha256:lakeLayout.sourceSha256,runtimeSha256:lakeLayout.runtimeSha256,colliders:lakeLayout.colliders.length,walkSurfaces:lakeLayout.walkSurfaces.length}:null,physicsProof,destinations:park.destinations.map(d=>d.id),newVisibleNPCs:9,customizationReady:false};
 }
 
 export async function checkOutsideArrivalAndGateWalk(f){
@@ -108,11 +135,13 @@ export async function checkTenDestinations(f){
  const c=await f.connect('Ten destination visitor'),rows=[];
  try{
   for(const phase of['day','night'])for(const giant of[false,true])for(const destination of f.catalog.world.park.destinations){
+   try{
    await c.flush({type:'host',action:phase});c.player.giantUntil=giant?f.time+60:0;c.player.action=null;const before={...c.player.position},after=c.messages.length;
    c.send({type:'travel',destination:destination.id,position:{x:999,y:999,z:999},target:{x:999,y:999,z:999},yaw:999,targetYaw:999,role:'host'});
    const message=await c.wait(m=>m.type==='action'&&m.action.kind==='zone-transit'&&m.action.zoneId===destination.id,after),a=message.action,env=getWorldEnvironment(f.environment,phase);assert.ok(a.recoverAt-a.startAt>=5);assert.ok(worldDistance(a.target,point(destination.position))<=2.1);assert.equal(a.targetYaw,destination.yaw);assertLanding(a.target,env,{giant});
    f.advance(2);near(c.player.position,before,.02);f.advance(a.endAt-f.time+.02);if(destination.id.startsWith('npc:')){const npc=[...f.app.rooms.values()].find(room=>room.players.has(c.player.id)).namedNPCs[destination.id.slice(4)];assert.ok(npc);if(!giant&&!['parade','depart','return'].includes(npc.phase))assert.ok(worldDistance(c.player.position,npc.position)<1.9,JSON.stringify({destination:destination.id,phase,giant,actual:c.player.position,npc:npc.position,npcPhase:npc.phase,distance:worldDistance(c.player.position,npc.position)}));}else{near(c.player.position,a.target,.02);assert.equal(c.player.yaw,destination.yaw);}assert.equal(c.player.mode,'walk');assert.equal(c.player.action,null);assertLanding(c.player.position,env,{giant});
    rows.push({destination:destination.id,phase,giant,position:c.player.position,yaw:c.player.yaw});
+   }catch(error){error.message+='\nDestination context: '+JSON.stringify({id:destination.id,phase,giant,position:destination.position,authoredYaw:destination.yaw??null,actual:c.player.position,actualYaw:c.player.yaw,action:c.player.action});throw error;}
   }
   return {cases:rows,fixtures:'The private authority fixture selects normal or active giant state to test both landing dimensions, including a giant carried into daytime. Client messages never grant giant state or coordinates.'};
  }finally{await c.close();}

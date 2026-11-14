@@ -1,0 +1,34 @@
+### Result
+{"scope":"Map UI travel then native mouse/W along verified door route and E. No position injection.","errors":[],"results":[{"id":"ancient-paper","arrival":{"x":279,"y":4.026174469558315,"z":-383},"inside":{"x":270.6943393230436,"y":4.079999923706055,"z":-383},"prompt":"E 体验：月纸工坊","game":{"roomId":"ancient-paper","kind":"paper","family":"craft","phase":"choose","actionPhase":"recovery","startedAt":1794642528.597,"completedAt":null,"progress":0,"index":0,"expected":0,"playbackIndex":-1,"lastNote":null,"lastIngredient":null,"orientations":[0,0,0],"solution":[0,1,2],"temperature":0,"pressure":0,"stir":0,"beat":0.9996447426438932,"orientation":0,"wetUntil":0,"frozenUntil":0,"failures":0,"notice":"挑选月兔纸。观察工具台的亮线，用动作完成制作。","heldProp":null,"placedProp":null,"guidance":null,"telegraph":null,"launchAt":null,"launchYaw":0,"target":{"id":"indoor-g-target:ancient-paper:core","ownerId":"45e794be-6f7e-415c-bf8a-3d141b83479e","roomId":"ancient-paper","position":{"x":269.3999938964844,"y":5.429999828338623,"z":-383},"radius":0.72,"combattable":true,"active":false}},"fps":35,"passed":true},{"id":"anime-street-house-1","arrival":{"x":170,"y":4,"z":-720},"inside":{"x":170,"y":4.079999923706055,"z":-735.2779006958019},"prompt":"E 体验：结界漫画馆","game":{"roomId":"anime-street-house-1","kind":"book","family":"delivery","phase":"choose","actionPhase":"recovery","startedAt":1794642543.695,"completedAt":null,"progress":0,"index":0,"expected":0,"playbackIndex":-1,"lastNote":null,"lastIngredient":null,"orientations":[0,0,0],"solution":[0,1,2],"temperature":0,"pressure":0,"stir":0,"beat":0.9995437010628351,"orientation":0,"wetUntil":0,"frozenUntil":0,"failures":0,"notice":"委托需要潮汐卷。拿起真实道具，步行送到另一侧标记台。","heldProp":null,"placedProp":null,"guidance":null,"telegraph":null,"launchAt":null,"launchYaw":0,"target":{"id":"indoor-g-target:anime-street-house-1:core","ownerId":"45e794be-6f7e-415c-bf8a-3d141b83479e","roomId":"anime-street-house-1","position":{"x":170,"y":5.429999828338623,"z":-736.5999755859375},"radius":0.72,"combattable":true,"active":false}},"fps":30,"passed":true},{"id":"lake-cafe-room","arrival":{"x":-172,"y":8.079999923706055,"z":-293},"inside":{"x":-172,"y":8.079999923706055,"z":-302.3263397216797},"prompt":"E 体验：湖岸暖灯餐厅","game":{"roomId":"lake-cafe-room","kind":"recipe","family":"recipe","phase":"ingredients","actionPhase":"recovery","startedAt":1794642556.414,"completedAt":null,"progress":0,"index":0,"expected":0,"playbackIndex":-1,"lastNote":null,"lastIngredient":null,"orientations":[0,0,0],"solution":[0,1,2],"temperature":0,"pressure":0,"stir":0,"beat":1,"orientation":0,"wetUntil":0,"frozenUntil":0,"failures":0,"notice":"配方顺序：月莓、薄荷、星糖。依次实际倒入，左右移动准星搅拌，最后观察炉温取出。","heldProp":null,"placedProp":null,"guidance":null,"telegraph":null,"launchAt":null,"launchYaw":0,"target":{"id":"indoor-g-target:lake-cafe-room:core","ownerId":"45e794be-6f7e-415c-bf8a-3d141b83479e","roomId":"lake-cafe-room","position":{"x":-172,"y":9.430000305175781,"z":-303.6000061035156},"radius":0.72,"combattable":true,"active":false}},"fps":34,"passed":true}]}
+### Ran Playwright code
+```js
+await (async page=>{
+ const roomsToCheck=['ancient-paper','anime-street-house-1','lake-cafe-room'];
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.reload();await page.waitForFunction(()=>window.worldV1Review?.stats().ready,null,{timeout:120000});await page.click('#enter');await page.waitForFunction(()=>worldV1Review.stats().playing);
+ await page.evaluate(()=>{worldV1Review.clearCamera();window.gNativeRoomResults=[];});
+ const rooms=await page.evaluate(()=>fetch('/api/world').then(r=>r.json()).then(a=>a.world.indoorGamesG.rooms));
+ const read=()=>page.evaluate(()=>{const s=worldV1Review.stats();return{p:s.self.position,yaw:s.controls.yaw,epoch:s.self.travelEpoch,action:s.self.action,prompt:document.querySelector('#interact').textContent,games:s.indoorG.games,fps:s.fps};});
+ const angle=a=>Math.atan2(Math.sin(a),Math.cos(a));
+ async function face(yaw){
+  for(let i=0;i<8;i++){const current=await read(),delta=angle(yaw-current.yaw);if(Math.abs(delta)<.01)return;
+   const dx=Math.max(-300,Math.min(300,-delta/.002));await page.mouse.move(650,450);await page.mouse.down();await page.mouse.move(650+dx,450,{steps:2});await page.mouse.up();}
+ }
+ async function walk(target){
+  let blocked=0;for(let i=0;i<32;i++){const before=await read(),dx=target.x-before.p.x,dz=target.z-before.p.z,d=Math.hypot(dx,dz);if(d<.24)return before.p;
+   await face(Math.atan2(-dx,-dz));await page.keyboard.down('w');await page.waitForTimeout(Math.min(350,Math.max(45,(d-.1)/4*1000)));await page.keyboard.up('w');await page.waitForTimeout(75);const after=await read();
+   if(Math.hypot(after.p.x-before.p.x,after.p.z-before.p.z)<.025){if(++blocked>=3)throw Error('Native walk blocked: '+JSON.stringify({target,before:before.p,after:after.p}));}else blocked=0;
+  }throw Error('Native walk iteration limit');
+ }
+ function corners(route){const result=[route[0]];for(let i=1;i<route.length-1;i++){const a=route[i-1],b=route[i],c=route[i+1],v=[b.x-a.x,b.z-a.z],w=[c.x-b.x,c.z-b.z],den=Math.hypot(...v)*Math.hypot(...w);if(den&&v[0]*w[0]+v[1]*w[1]<den*.99)result.push(b);}result.push(route.at(-1));return result;}
+ const results=[];
+ for(const id of roomsToCheck){const room=rooms.find(r=>r.id===id),before=await read();await page.click('#map-button');const button=page.locator('#destinations button[data-destination="room-g:'+id+'"]');if(!await button.isVisible())await page.locator('#destinations details[data-region="'+room.regionId+'"] summary').click();await button.click();
+  await page.waitForFunction(epoch=>{const s=worldV1Review.stats().self;return s.travelEpoch>epoch&&!s.action;},before.epoch??0,{timeout:45000});await page.waitForTimeout(500);const arrival=await read(),waypoints=corners(room.samples);
+  try{for(const p of waypoints.slice(1))await walk(p);const inside=await read();await page.keyboard.press('e');await page.waitForTimeout(950);const active=await read();await page.screenshot({path:'output/playwright/G-native-'+id+'.png'});results.push({id,arrival:arrival.p,inside:inside.p,prompt:inside.prompt,game:active.games.find(g=>g.roomId===id),fps:active.fps,passed:!!active.games.find(g=>g.roomId===id)});}
+  catch(error){results.push({id,arrival:arrival.p,error:error.message,last:await read(),passed:false});await page.keyboard.up('w');}
+  await page.evaluate(results=>window.gNativeRoomResults=results,results);
+ }
+ return{scope:'Map UI travel then native mouse/W along verified door route and E. No position injection.',errors,results};
+}
+)(page);
+```

@@ -1,0 +1,85 @@
+{
+  "checkedAt": "2026-11-14T08:22:56.5790968Z",
+  "status": "Final complete current G Node suite passed 815/815; working and frozen runtime source SHAs match before and after",
+  "completeSuite": {
+    "report": "output/G-full-node-tests-20261114-154458.json",
+    "tests": 813,
+    "passed": 810,
+    "failed": 3,
+    "seconds": 270.1365244
+  },
+  "targetedAfterFixes": {
+    "report": "output/G-targeted-final-20261114-155816.json",
+    "tests": 25,
+    "passed": 24,
+    "failed": 1,
+    "seconds": 99.4721015
+  },
+  "remainingCaseAfterFixtureFix": {
+    "report": "output/G-fishing-final-20261114-160055.json",
+    "tests": 1,
+    "passed": 1,
+    "failed": 0,
+    "seconds": 7.3123163
+  },
+  "limitations": [
+    "The earlier 813-test run and targeted reruns are preserved as dated failure/fix history; the final complete current run independently passed 815/815.",
+    "The final before/after equality check covers all 164 src/server/world.json runtime files listed inside the 491-file frozen publication; it does not declare a new remote cold restoration.",
+    "CPU/local HTTP/WebSocket tests use disclosed fixtures and do not certify browser FPS, public connectivity, art quality or user approval."
+  ],
+  "catalogEvidence": "output/G-catalog-equivalence-verification.json",
+  "handoffEvidence": "output/indoor-g-handoff-verification.json",
+  "localApiEvidence": "output/G-local-api-size-verification.json",
+  "sourcesAtFinalCheck": [
+    {
+      "path": "world-v1-server.mjs",
+      "sha256": "ff966015fcad954e509e5d372e9777039eee954fa9d7a33208a135d1ad8e302f",
+      "modifiedAt": "2026-11-14T07:23:40.6480636Z"
+    },
+    {
+      "path": "src/world-v1/client.js",
+      "sha256": "bea59f7b29c1a4ec26f9731f1fd7e3655f375257844635a20b7623bd4d2f7220",
+      "modifiedAt": "2026-11-14T07:57:20.7516804Z"
+    },
+    {
+      "path": "src/world-v1/indoor-games-g.js",
+      "sha256": "86145a7a76a4e57ccf6325782389b5e872a7b1a14e611bbc022c534a4268c31e",
+      "modifiedAt": "2026-11-14T07:57:20.7506778Z"
+    },
+    {
+      "path": "src/world-v1/indoor-games-g-view.js",
+      "sha256": "2c0116a451cc526ea48cb1f1a949695edc5e92b65fc542be731fdb6d2ea655a7",
+      "modifiedAt": "2026-11-14T07:40:50.667903Z"
+    },
+    {
+      "path": "tools/verify-world-v1-park-architecture.mjs",
+      "sha256": "c937652e1482bb3b1957f1be30a621f309dbc8e924bf3b6efa4f36f9aa8fdefb",
+      "modifiedAt": "2026-11-14T07:55:51.4311814Z"
+    },
+    {
+      "path": "tests/world-v1-server.test.mjs",
+      "sha256": "75b1e8843a98e8ad6d0c2d7444ad90c74b79828747c07f352291de52a543be64",
+      "modifiedAt": "2026-11-14T08:00:49.1657893Z"
+    },
+    {
+      "path": "assets/world-v1/world.json",
+      "sha256": "2449df839b666b93591f9d1d27244d5f05a5d24d5ebc76047e020135982646f4",
+      "modifiedAt": "2026-11-14T07:51:26.6420097Z"
+    }
+  ],
+  "finalCompleteSuite": {
+    "report": "output/G-final-complete-node-tests-20261114T081724Z.json",
+    "raw": "output/G-final-complete-node-tests-20261114T081724Z.tap",
+    "tests": 815,
+    "passed": 815,
+    "failed": 0,
+    "skipped": 0,
+    "seconds": 259.7344944,
+    "runtimeSourceFiles": 164,
+    "runtimeSourceMatchesBefore": true,
+    "runtimeSourceMatchesAfter": true,
+    "publicationUnchanged": true,
+    "publicationFiles": 491,
+    "publicationSha256": "7aeef9a2f3cc5a6c58957b673357b02c4ebd7b2d7df90ae140cc812827a4004c"
+  }
+}

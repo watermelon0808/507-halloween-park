@@ -1,0 +1,8 @@
+async page=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));await page.waitForFunction(()=>worldV1Review.stats().playing);
+ const read=()=>page.evaluate(()=>{const s=worldV1Review.stats();return{p:s.self.position,mode:s.self.mode,action:s.self.action,yaw:s.controls.yaw,firstPerson:s.controls.firstPerson,projectiles:s.combat?.projectiles};});
+ const moving=[];for(const sprint of[false,true]){const before=await read();if(sprint)await page.keyboard.down('Shift');await page.keyboard.down('w');await page.waitForTimeout(650);await page.keyboard.up('w');if(sprint)await page.keyboard.up('Shift');await page.waitForTimeout(250);const after=await read();moving.push({sprint,before:before.p,after:after.p,distance:Math.hypot(after.p.x-before.p.x,after.p.z-before.p.z)});}
+ await page.click('#settings-button');await page.locator('#settings [data-host="night"]').click();await page.locator('#settings .close').click();await page.waitForTimeout(700);
+ await page.keyboard.down('ArrowRight');await page.waitForTimeout(500);await page.keyboard.up('ArrowRight');await page.waitForTimeout(250);const aiming=await read();await page.keyboard.press('z');await page.waitForTimeout(500);const cast=await read();await page.waitForTimeout(450);const effect=await read();await page.screenshot({path:'output/playwright/G1-public-controls.png'});
+ return{errors,moving,aimingYaw:aiming.yaw,cast:cast.action,effectAction:effect.action,projectiles:effect.projectiles,scope:'Real public HTTPS/WSS and native W/Shift/arrow/Z input, stationary reticle cast. This host PC only,not an independent20-device test.'};
+}

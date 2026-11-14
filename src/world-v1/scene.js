@@ -20,6 +20,7 @@ import { mergeStaticFixtures } from './static-batches.js';
 import {PHOTO_PROP_IDS,validatePhotoProps,placePhotoProp,nearbyPhotoPropIds,syncPhotoPropVisibility} from './photo-props.js';
 import {createPhotoCameraProxy} from './photo-camera-proxy.js';
 import {createSpiritSystem} from './spirit-system.js';
+import {createTemplateTextureCache} from './template-textures-g1.js';
 
 const lerp=THREE.MathUtils.lerp;
 const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
@@ -51,9 +52,15 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  const refractions=createRefractionLOD({enabled:refractionLOD});
  const streetLight=createNightLighting(scene,{surfaceAt:p=>getWorldSurface(p,world?.runtimeEnvironment??{}),maxSpills:128});
  const washLights=Array.from({length:2},()=>{const light=new THREE.SpotLight('#b98a70',0,90,1.15,1,2);light.castShadow=false;scene.add(light,light.target);return light;});
+ // The floating district is backlit from the lake. A broad upward bounce
+ // reveals its existing sculpted underside without brightening the sky dome.
+ const skyBounce=new THREE.SpotLight('#aaa1c5',0,360,.95,1,2);skyBounce.castShadow=false;
+ skyBounce.position.set(TERRAIN.sky.center.x,30,TERRAIN.sky.center.z+150);skyBounce.target.position.set(TERRAIN.sky.center.x,88,TERRAIN.sky.center.z);
+ scene.add(skyBounce,skyBounce.target);
  const wetPaving=new Map();
  const cache=new Map(),textureCache=new Map(),boundFixtures=new Map(),atmospheres=new Map();let reducedMotion=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const warmedTextures=new WeakSet();
+ const templateTextures=createTemplateTextureCache();
  const spatialInstances=new Map(),staticBatches=new Map(),photoCameraProxies=new Map(),photoVisibility={near:false,ready:false,visible:false};let photoPlayerPosition=null,reflectionUpdate=null,ridePoseSamples=0,ridePoseSkips=0;
  function nodeNamed(root,name){return root.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(name));}
  function occluderMode(mesh,layout=world?.seasonal){
@@ -89,7 +96,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  }
  async function prewarmTextures(root){let start=performance.now();const textures=new Set();root.traverse(n=>{if(!n.isMesh)return;for(const m of[n.material].flat())for(const value of Object.values(m))if(value?.isTexture)textures.add(value);});for(const t of textures){if(warmedTextures.has(t))continue;renderer.initTexture(t);warmedTextures.add(t);if(performance.now()-start>4){await new Promise(resolve=>setTimeout(resolve,0));start=performance.now();}}}
  async function prepare(gltf,id){
-  if(id.startsWith('npc-')||['forest-adventure','adventure-academy','element-projectiles','quidditch-f'].includes(id)||id.startsWith('parade-cast-')){gltf.scene.visible=false;await prewarmTextures(gltf.scene);await renderer.compileAsync(gltf.scene,camera,scene);packs.set(id,gltf);return gltf;}
+  if(id.startsWith('npc-')||['forest-adventure','adventure-academy','element-projectiles','quidditch-f'].includes(id)||id.startsWith('parade-cast-')||world?.templateAssetIds?.includes(id)){gltf.scene.visible=false;if(world?.templateAssetIds?.includes(id))await templateTextures.share(gltf);await prewarmTextures(gltf.scene);await renderer.compileAsync(gltf.scene,camera,scene);packs.set(id,gltf);return gltf;}
   if(id==='spirits'){
    gltf.scene.traverse(n=>{if(n.isMesh)n.material=shareMaterial(n.material,id);});
    spirits.install(gltf,world.spirits);packs.set(id,gltf);mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
@@ -212,12 +219,13 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  }
  function update(dt,time,dayMode,player,rideStates={},parade=null){
   clock=time;const night=dayMode==='night'?1:0;nightBlend=lerp(nightBlend,night,1-Math.exp(-dt*1.6));
-  for(const d of world?.distantLandmarks||[]){const far=packs.get(d.assetId);if(far)far.scene.visible=!packs.has(d.nearAssetId);}
+  for(const d of world?.distantLandmarks||[]){const far=packs.get(d.assetId);if(far){if(d.parts?.length){let any=false;for(const p of d.parts){const n=nodeNamed(far.scene,p.node);if(n){n.visible=!packs.has(p.nearAssetId);any||=n.visible;}}far.scene.visible=any;}else far.scene.visible=!packs.has(d.nearAssetId);}}
   photoPlayerPosition=player.position;if(world?.photoProps)syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);
   const city=isInDryCityAir(camera.position),wet=!!getWaterVolume(camera.position)&&!city,underground=camera.position.y< -15&&camera.position.x<50;
   shadowInput.copy(camera.position);shadowInput.y-=4;shadowGrid.snap(shadowInput,sun.target.position);sun.position.copy(sun.target.position).add(sunOffset);
   sun.intensity=lerp(3.1,.64,nightBlend)*(underground?.05:1);sun.color.set(lerpColor('#ffe4bf','#adbfdf',nightBlend));
   ambient.intensity=lerp(2.05,1.02,nightBlend)*(underground?.3:wet?.55:city?.65:1);ambient.color.set(wet||city?'#5598ae':lerpColor('#d2e3ed','#8c9fca',nightBlend));ambient.groundColor.set(lerpColor('#4c4941','#6f5142',nightBlend));
+  skyBounce.intensity=!wet&&!city&&!underground&&camera.position.y<100&&camera.position.distanceToSquared(skyBounce.target.position)<1000**2?nightBlend*34000:0;
   renderer.toneMappingExposure=1.05;
   scene.fog.color.set(wet?'#0b4151':city?'#143844':underground?'#15141b':lerpColor('#a8b5bd','#192238',nightBlend));scene.fog.density=wet?.013:city?.003:underground?.004:.0007+nightBlend*.0019;
   const far=Math.min(2400,4/scene.fog.density);if(Math.abs(camera.far-far)>.1){camera.far=far;camera.updateProjectionMatrix();}

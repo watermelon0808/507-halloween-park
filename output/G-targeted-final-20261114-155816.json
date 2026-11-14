@@ -1,0 +1,24 @@
+{
+  "scope": "Targeted current G run after fixing the three failures found by the 813-test full suite; five files, concurrency 2, CPU only",
+  "startedAt": "2026-11-14T07:58:16.0850094Z",
+  "finishedAt": "2026-11-14T07:59:55.5569975Z",
+  "seconds": 99.4721015,
+  "exitCode": 1,
+  "log": "output/G-targeted-final-20261114-155816.log",
+  "fullSuiteBaseline": "output/G-full-node-tests-20261114-154458.json",
+  "counts": {
+    "tests": 25,
+    "passed": 24,
+    "failed": 1,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "failures": [
+    {
+      "file": "tests/world-v1-server.test.mjs:36",
+      "test": "authoritative timed fishing settles success and map travel is trusted, delayed and cancellable",
+      "cause": "Fixture exact-float comparison: supported authored surface height 8.050000190734863 versus NPC metadata height 8.05",
+      "runtimeIssue": false
+    }
+  ]
+}

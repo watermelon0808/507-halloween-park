@@ -11,6 +11,7 @@
 <header class="page-header"><div><h1>暮光乐园 · 角色审阅</h1><p class="review-state">角色建模审阅稿，尚未完成最终还原验收</p></div><a href="/public/world-v1.html">进入游乐园</a></header>
 <main>
  <aside aria-label="角色清单">
+  <label for="cast-revision">模型版本</label><select id="cast-revision"><option value="f">F · 当前试玩造型</option><option value="g" disabled>G · 精修候选，未完成验收</option></select>
   <label for="cast-search">查找角色或作品</label><input id="cast-search" type="search" placeholder="例如：白龙、夏目、咒术回战" autocomplete="off">
   <label for="cast-region">所属园区</label><select id="cast-region"><option value="">全部园区</option></select>
   <p id="list-count" class="muted" role="status">正在读取角色清单</p><nav id="cast-list" aria-label="选择角色"></nav>
@@ -20,7 +21,7 @@
   <div class="view-tools"><div class="button-group" role="group" aria-label="原生动作"><button data-clip="idle" disabled aria-pressed="true">待机</button><button data-clip="walk" disabled aria-pressed="false">行走 / 游动</button><button data-clip="greet" disabled aria-pressed="false">招呼</button><button data-clip="parade" disabled aria-pressed="false">巡游</button></div><div class="button-group" role="group" aria-label="审阅灯光"><button data-light="day" aria-pressed="true">日间</button><button data-light="night" aria-pressed="false">夜间</button></div></div>
   <div id="viewport" aria-busy="true"><canvas id="cast-canvas" tabindex="0" aria-label="真实三维角色，拖动旋转，滚轮缩放"></canvas><div id="load-panel" role="status" aria-live="polite"><p id="load-message">正在读取清单…</p><progress id="load-progress" aria-label="模型载入进度"></progress><button id="retry" hidden>重新加载</button></div><p class="view-hint">拖动旋转 · 滚轮缩放 · 右键平移</p></div>
   <div class="playback"><div class="button-group"><button id="previous" disabled>上一个</button><button id="next" disabled>下一个</button></div><span id="clip-time" class="muted">原生动作</span><div class="button-group"><button id="play-pause" disabled>暂停</button><button id="restart" disabled>重新播放</button><button id="frame" disabled>重置视角</button></div></div>
-  <details class="source-details"><summary>造型特征与制作来源</summary><p id="character-features"></p><p id="source-work" class="muted"></p><p id="source-file" class="source-path"></p><p>此处使用实际游戏 GLB、原生骨架和动作。地面与灯光用于中性审阅，不代表园区实景。</p></details>
+  <details class="source-details"><summary>造型特征与制作来源</summary><p id="character-features"></p><p id="character-remaining"></p><p id="source-work" class="muted"></p><p id="source-file" class="source-path"></p><p>此处使用实际 GLB、原生骨架和动作。F/G使用相同单位、灯光和取景范围，切换版本保留当前相机。地面与灯光用于中性审阅，不代表园区实景。</p></details>
  </section>
 </main>
 <noscript>角色审阅需要启用 JavaScript 和 WebGL。请从正在运行的乐园网址打开此页。</noscript>

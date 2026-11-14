@@ -1,0 +1,53 @@
+{
+  "checkedAt": "2026-11-14T08:35:59.638Z",
+  "passed": true,
+  "scope": "G1 targeted CPU verification only: template payload sharing, high-storey visibility, real authored props/poses, indoor rules/interaction and scene loading/batching/render-work checks. The previous complete 815-test G run remains separate.",
+  "counts": {
+    "tests": 49,
+    "passed": 49,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "durationMs": 2242.2898
+  },
+  "log": "output/G1-final-targeted-node-tests.log",
+  "publication": {
+    "file": ".runtime/world-v1-published/20261114G/publication.json",
+    "build": "20261114G",
+    "files": 491,
+    "sha256": "7aeef9a2f3cc5a6c58957b673357b02c4ebd7b2d7df90ae140cc812827a4004c"
+  },
+  "runtimeDelta": {
+    "passed": true,
+    "comparedFrozenRuntimeFiles": 164,
+    "unchangedFrozenRuntimeFiles": 164,
+    "frozenChanges": [],
+    "modified": [
+      {
+        "file": "src/world-v1/indoor-games-g-view.js",
+        "expectedFrozenSha256": "2c0116a451cc526ea48cb1f1a949695edc5e92b65fc542be731fdb6d2ea655a7",
+        "frozenSha256": "2c0116a451cc526ea48cb1f1a949695edc5e92b65fc542be731fdb6d2ea655a7",
+        "currentSha256": "568b2215fcf0b92d80d3fa3976767e775ac06ae5620afbec31a36b9486d3790d"
+      },
+      {
+        "file": "src/world-v1/scene.js",
+        "expectedFrozenSha256": "98ebf1eda43705ec6d92c01a4c62f4fff366a88cb0afe24e6ab326885bd6dc71",
+        "frozenSha256": "98ebf1eda43705ec6d92c01a4c62f4fff366a88cb0afe24e6ab326885bd6dc71",
+        "currentSha256": "1cc57c7d3b1d9184cea55c0be440b56cc4e9ac0a93e7f4279cae94ccc1d0b3a5"
+      }
+    ],
+    "added": [
+      {
+        "file": "src/world-v1/template-textures-g1.js",
+        "sha256": "e2051bfee8ad295462fd391ec95fb40377a1c520c5cece1f4b3034ba583b4799"
+      }
+    ],
+    "otherOriginalRuntimeFilesUnchanged": 162
+  },
+  "textureEvidence": "output/G1-template-texture-sharing-verification.json",
+  "limits": [
+    "No browser/GPU or FPS test was run by this agent. RGBA8 memory is a theoretical base-image estimate.",
+    "Only eight explicitly registered template packs share textures; NPC/parade/adventure templates retain their previous loading path.",
+    "No G asset/source model, gameplay/server/client/rules or frozen G snapshot is changed by this rendering-only increment."
+  ]
+}
