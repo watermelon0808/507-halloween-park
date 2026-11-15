@@ -7,13 +7,66 @@ import {createHash} from 'node:crypto';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {createCameraRaycastAcceleration,markCameraRaycaster,withCameraRaycastAllHits,CAMERA_RAYCAST_TARGETS} from '../src/world-v1/camera-raycast.js';
+import {createCameraRaycastAcceleration,markCameraRaycaster,withCameraRaycastAllHits,createCameraSightSweep,CAMERA_RAYCAST_TARGETS} from '../src/world-v1/camera-raycast.js';
 import {freezeAuthoredMatrices} from '../src/world-v1/authored-transforms.js';
 
 const hash=b=>createHash('sha256').update(b).digest('hex');
 const snapshot=g=>[['index',g.index],...Object.entries(g.attributes)].map(([name,a])=>{const b=a.isInterleavedBufferAttribute?a.data.array:a.array;return{name,itemSize:a.itemSize,count:a.count,normalized:a.normalized,sha256:hash(new Uint8Array(b.buffer,b.byteOffset,b.byteLength))};});
 function plane(){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(12,16,16,16),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));freezeAuthoredMatrices(mesh);return mesh;}
 function ray(){return new THREE.Raycaster(new THREE.Vector3(0,0,10),new THREE.Vector3(0,0,-1),0,20);}
+
+function sweepBlocker(side=THREE.DoubleSide){const g=new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([2,.9,-1,2,1.1,-1,2,1,1],3)).setIndex([0,1,2]),mesh=new THREE.Mesh(g,new THREE.MeshBasicMaterial({side}));freezeAuthoredMatrices(mesh);return mesh;}
+function startSightSweep(sweep,transform=new THREE.Matrix4(),cameraMotion=null){const from=new THREE.Vector3().applyMatrix4(transform),to=new THREE.Vector3(4,0,0).applyMatrix4(transform),delta=new THREE.Vector3(0,2,0).applyMatrix3(new THREE.Matrix3().setFromMatrix4(transform));sweep.begin(from,to,delta,null,cameraMotion);}
+
+test('continuous camera sight sweep catches a thin blocker between clear endpoint rays, including the stationary-camera head fan',()=>{
+ const mesh=sweepBlocker(),sweep=createCameraSightSweep(),r=new THREE.Raycaster();for(const y of[0,2]){r.set(new THREE.Vector3(0,y,0),new THREE.Vector3(1,0,0));r.far=4;assert.equal(r.intersectObject(mesh).length,0);}r.ray.origin.y=1;assert.ok(r.intersectObject(mesh).length>0);
+ startSightSweep(sweep);assert.equal(sweep.intersects(mesh),true);assert.ok(sweep.stats().triangles>0);assert.equal(sweep.stats().unknowns,0);
+ // The head-only path is a subset of the conservative four-point sweep.
+ sweep.begin(new THREE.Vector3(),new THREE.Vector3(4,0,0),new THREE.Vector3(0,2,0),null,new THREE.Vector3(0,0,2));assert.equal(sweep.intersects(mesh),true);mesh.geometry.dispose();mesh.material.dispose();
+});
+
+test('sight sweep preserves all material sides, draw range, overlapping groups and source bytes with and without an index tree',async()=>{
+ const mesh=sweepBlocker(),before=snapshot(mesh.geometry),manager=createCameraRaycastAcceleration({minTriangles:1,yieldTask:async()=>{}}),sweep=createCameraSightSweep();
+ const check=()=>{for(const[side,expected]of[[THREE.FrontSide,false],[THREE.BackSide,true],[THREE.DoubleSide,true]]){mesh.material.side=side;startSightSweep(sweep);assert.equal(sweep.intersects(mesh),expected);}mesh.geometry.setDrawRange(3,0);startSightSweep(sweep);assert.equal(sweep.intersects(mesh),false);mesh.geometry.setDrawRange(0,Infinity);};
+ check();await manager.prepare([mesh]);check();assert.deepEqual(snapshot(mesh.geometry),before);assert.equal(sweep.stats().bvhQueries,1);
+ manager.dispose();const front=new THREE.MeshBasicMaterial({side:THREE.FrontSide}),back=new THREE.MeshBasicMaterial({side:THREE.BackSide});mesh.material=[front,back];mesh.geometry.clearGroups();mesh.geometry.addGroup(0,3,0);mesh.geometry.addGroup(0,3,1);startSightSweep(sweep);assert.equal(sweep.intersects(mesh),true,'A culled first group must not hide a visible overlapping group');await manager.prepare([mesh]);startSightSweep(sweep);assert.equal(sweep.intersects(mesh),true);manager.dispose();mesh.geometry.dispose();front.dispose();back.dispose();
+});
+
+test('sight sweep uses real nonuniform mirrored instance transforms and does not trust stale aggregate bounds',()=>{
+ const template=sweepBlocker(THREE.BackSide),mesh=new THREE.InstancedMesh(template.geometry,template.material,2),transform=new THREE.Matrix4().makeRotationY(.37).scale(new THREE.Vector3(-2,.7,1.3)).setPosition(40,3,-20),sweep=createCameraSightSweep();mesh.setMatrixAt(0,new THREE.Matrix4().makeTranslation(500,0,0));mesh.setMatrixAt(1,new THREE.Matrix4().makeTranslation(500,0,0));mesh.updateMatrixWorld(true);mesh.computeBoundingSphere();
+ mesh.setMatrixAt(1,transform);startSightSweep(sweep,transform);assert.equal(sweep.intersects(mesh),true);assert.equal(sweep.stats().unknowns,0);assert.equal(sweep.stats().instances,2);mesh.setMatrixAt(1,new THREE.Matrix4().makeTranslation(500,0,0));startSightSweep(sweep,transform);assert.equal(sweep.intersects(mesh),false);template.geometry.dispose();template.material.dispose();
+});
+
+test('sight sweep tracks current morph vertices and respects hidden ancestors and camera layers',()=>{
+ const mesh=sweepBlocker(),g=mesh.geometry,target=g.attributes.position.clone();for(let i=0;i<target.count;i++)target.setX(i,target.getX(i)+20);g.morphAttributes.position=[target];mesh.updateMorphTargets();const parent=new THREE.Group();parent.add(mesh);parent.updateMatrixWorld(true);const sweep=createCameraSightSweep(),layers=new THREE.Layers();
+ startSightSweep(sweep);assert.equal(sweep.intersects(mesh),true);mesh.morphTargetInfluences[0]=1;startSightSweep(sweep);assert.equal(sweep.intersects(mesh),false);mesh.morphTargetInfluences[0]=0;parent.visible=false;startSightSweep(sweep);assert.equal(sweep.intersects(mesh),false);parent.visible=true;mesh.layers.set(31);sweep.begin(new THREE.Vector3(),new THREE.Vector3(4,0,0),new THREE.Vector3(0,2,0),layers);assert.equal(sweep.intersects(mesh),false);layers.enable(31);sweep.begin(new THREE.Vector3(),new THREE.Vector3(4,0,0),new THREE.Vector3(0,2,0),layers);assert.equal(sweep.intersects(mesh),true);g.dispose();mesh.material.dispose();
+});
+
+test('sight sweep covers a source triangle wholly inside its forecast volume and degenerate line/coplanar hulls',()=>{
+ const sweep=createCameraSightSweep(),small=new THREE.Mesh(new THREE.BufferGeometry().setAttribute('position',new THREE.Float32BufferAttribute([2,.99,.49,2,1.01,.49,2,1,.51],3)),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}));small.updateMatrixWorld(true);
+ sweep.begin(new THREE.Vector3(),new THREE.Vector3(4,0,0),new THREE.Vector3(0,2,0),null,new THREE.Vector3(0,0,2));assert.equal(sweep.intersects(small),true,'No face crossing is required for a triangle wholly inside the convex forecast');
+ const mesh=sweepBlocker();mesh.matrixWorld.makeTranslation(0,-1,0);sweep.begin(new THREE.Vector3(),new THREE.Vector3(4,0,0),new THREE.Vector3(2,0,0));assert.equal(sweep.intersects(mesh),true);sweep.begin(new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(),null,new THREE.Vector3(4,0,0));assert.equal(sweep.intersects(mesh),true);
+ sweep.begin(new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3(3,0,0));assert.equal(sweep.intersects(mesh),true,'Coincident paired endpoints must retain the head-only stationary-camera path');
+ // C lies inside triangle A-B-D; checking only A-B-C and B-D-C misses this hull.
+ mesh.matrixWorld.makeTranslation(-1,.3,0);sweep.begin(new THREE.Vector3(),new THREE.Vector3(4,0,0),new THREE.Vector3(1,.2,0),null,new THREE.Vector3(-5,1.8,0));assert.equal(sweep.intersects(mesh),true);for(const m of[small,mesh]){m.geometry.dispose();m.material.dispose();}
+});
+
+test('unknown custom picking remains conservative and sweep queries never call or alter the live raycaster path',()=>{
+ const mesh=sweepBlocker(),sweep=createCameraSightSweep(),original=mesh.raycast;let calls=0;mesh.position.set(100,100,100);mesh.updateMatrixWorld(true);mesh.raycast=()=>{calls++;};startSightSweep(sweep);assert.equal(sweep.intersects(mesh),true);assert.equal(sweep.stats().unknowns,1);assert.equal(calls,0);assert.notEqual(mesh.raycast,original);mesh.geometry.dispose();mesh.material.dispose();
+});
+
+test('single-sided forecast retains the head-only fan when both translated endpoint rays face the other way',()=>{
+ const mesh=sweepBlocker(THREE.FrontSide),sweep=createCameraSightSweep();mesh.matrixWorld.makeTranslation(0,-1,0);sweep.begin(new THREE.Vector3(),new THREE.Vector3(1,0,0),new THREE.Vector3(3,0,0),null,new THREE.Vector3(3,0,0));assert.equal(sweep.intersects(mesh),true,'Head3 to stationary camera1 sees the front at2 even though both paired endpoint rays face+x');assert.equal(sweep.stats().unknowns,0);mesh.geometry.dispose();mesh.material.dispose();
+});
+
+test('forecast work limits return conservative early warning rather than declaring unqueried geometry clear',async()=>{
+ const mesh=sweepBlocker();for(const options of[{maxTriangleTests:0},{maxMeshes:0}]){const sweep=createCameraSightSweep(options);startSightSweep(sweep);assert.equal(sweep.intersects(mesh),true);assert.equal(sweep.stats().budgetLimited,1);}
+ const manager=createCameraRaycastAcceleration({minTriangles:1,yieldTask:async()=>{}});await manager.prepare([mesh]);const sweep=createCameraSightSweep({maxTriangleTests:0});startSightSweep(sweep);assert.equal(sweep.intersects(mesh),true);assert.equal(sweep.stats().budgetLimited,1);manager.dispose();mesh.geometry.dispose();mesh.material.dispose();
+});
+
+test('nearly coplanar small nonuniform mirrored sweeps retain intermediate thin geometry',()=>{
+ const mesh=sweepBlocker(),transform=new THREE.Matrix4().makeRotationY(.37).scale(new THREE.Vector3(-.0001,.00017,.0002)).setPosition(1,2,3),sweep=createCameraSightSweep();mesh.matrixWorld.copy(transform);startSightSweep(sweep,transform,new THREE.Vector3(0,0,1e-12));assert.equal(sweep.intersects(mesh),true);assert.equal(sweep.stats().unknowns,0);mesh.geometry.dispose();mesh.material.dispose();
+});
 
 test('only marked camera rays accelerate; shared render geometry and ordinary picking retain every native hit',async()=>{
  const a=plane(),b=new THREE.Mesh(a.geometry,a.material),original=THREE.Mesh.prototype.raycast,before=snapshot(a.geometry),originalIndex=a.geometry.index,existingTree={externalOwner:true};a.geometry.boundsTree=existingTree;freezeAuthoredMatrices(b);

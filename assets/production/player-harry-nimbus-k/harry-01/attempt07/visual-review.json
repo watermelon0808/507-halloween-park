@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "status": "draft-unaccepted",
+  "allSevenActual3DImagesViewed": true,
+  "reviewedImages": [
+    {
+      "file": "01-front.png",
+      "sha256": "de9dee5ef9f95e2214fcbf8daf7f9bbd5bb36201622c1bd5fd20bdc6bfaf895e"
+    },
+    {
+      "file": "02-side.png",
+      "sha256": "17122eb41d6bce3d18a6c2f984c33c04cf5897c1634623e1172b23f7a7f380da"
+    },
+    {
+      "file": "03-back.png",
+      "sha256": "eec1376fb47cd94c45e669902975a08ca07340d71dc393705699846245f00110"
+    },
+    {
+      "file": "04-face-close.png",
+      "sha256": "58021b0488264da27294cda117bfa783af410b34278f84f8e32c2ffa911b44d8"
+    },
+    {
+      "file": "04a-face-no-lens-diagnostic.png",
+      "sha256": "2e8543bad607f49693932b54864a27d386dc4fbb9174f1ecee34193da2f9f8c4"
+    },
+    {
+      "file": "05-raised-hand.png",
+      "sha256": "517e63ede8438c0a45da7cd9497606647e33f58084ee60c8f2f8ec0624cf6d8a"
+    },
+    {
+      "file": "06-riding-pose.png",
+      "sha256": "39a7228242f125c4f45bcecc6755e5f5e113146bd103c2c7870f310fedef0537"
+    }
+  ],
+  "fixedEvidence": [
+    "Actual official continuous base topology and real skin export, rather than old G puppet recolour",
+    "Iris cap raycast against actual rebased eye geometry; both lens/no-lens actual renders no longer show eye-white occlusion",
+    "Independent garment pieces replace muscular torso surface recolour; gray clothing no longer covers hands",
+    "Outer cloth face winding and inner lining UV regions corrected; coat exterior black and inner lining burgundy"
+  ],
+  "blockingVisualFindings": [
+    {
+      "images": [
+        "04-face-close.png"
+      ],
+      "finding": "Generic face remains visibly plastic; no Daniel Radcliffe/film likeness acceptance. Eyebrows are weak and hair reads as carved clumps rather than convincing fine hair."
+    },
+    {
+      "images": [
+        "01-front.png",
+        "02-side.png",
+        "03-back.png"
+      ],
+      "finding": "Cloth lacks convincing gravity folds, seams and detailed fabric response. Shoulder/sleeve openings are not sewn into a continuous garment; white gaps visible from side/back. Back collar/hood silhouette is stiff."
+    },
+    {
+      "images": [
+        "05-raised-hand.png"
+      ],
+      "finding": "Robe/sleeve folds and intersections at elbow/armpit; accessories or tie-colored pieces pull away near chest. Four-nearest-bone binding is not a finished anatomical cloth skin."
+    },
+    {
+      "images": [
+        "06-riding-pose.png"
+      ],
+      "finding": "Hands overlap instead of fitting a real shaft; robe skirt intersects/bunches through knees/thigh. This preview has no actual Nimbus/contact proof."
+    },
+    {
+      "images": [
+        "03-back.png"
+      ],
+      "finding": "Exposed foot/ankle sliver remains at rear shoe edge."
+    }
+  ],
+  "structuralLimits": [
+    "13 material draw primitives exceed the original 12-material target; the extra pure sclera material is reported, not hidden.",
+    "2 glTF mesh definitions are 13 actual loaded SkinnedMeshes, not 2 draw calls.",
+    "No runtime player replacement, first-person Harry skin, complete game action or multiplayer test.",
+    "Studio Cycles images are actual 3D but are not Three.js appearance/performance acceptance."
+  ],
+  "nextPrecisionWork": [
+    "Tailor and weld sleeve-to-bodice pattern; transfer intentional torso/arm weights and add elbow deformation support.",
+    "Constrain tie, collar and crest weights to appropriate torso bones; remove nearest-arm influence.",
+    "Author separate riding/robe corrective shapes and true shaft/contact pose before gameplay integration.",
+    "Use close film front/side references for facial sculpt and real hair grooming; do not solve likeness by adding triangles."
+  ],
+  "sourceGlbSha256": "2249a686f2afdb04f8a0eeb723f4ba3ae788ba9f6cc723abd2a88865919c6eea",
+  "rawProfileSha256": "80b64a7a3158889ee1161230d8450a9f25ca7e98b055e00bdb3879a03fcb6c34",
+  "runtimeProfileSha256": "924660861d9555b19ee84332020a2e811e7e6b071c4e11a7778f08ae8ac182b4",
+  "builderSha256": "77ce77a93f6402840dd59fa059dba2d2a884d7152ac046959a034b5dc8e3878f",
+  "sourceOfficialUnchangedReported": true,
+  "acceptance": {
+    "filmQuality": false,
+    "originalLikeness": false,
+    "clothDeformation": false,
+    "gameReady": false
+  },
+  "noFurtherWorkerRunning": true
+}

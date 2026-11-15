@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-11-16",
+  "status": "authored-drafts-under-review",
+  "request": "Replace the starting avatar with Harry Potter and a film-referenced broom; show actual character and prop quality.",
+  "initialAvatarReplaced": false,
+  "gameIntegrated": false,
+  "filmQualityAccepted": false,
+  "userApproved": false,
+  "harry": {
+    "folder": "harry-01/attempt07",
+    "source": "harry-01/attempt07/editable.blend",
+    "runtime": "harry-01/attempt07/harry-player-candidate.glb",
+    "runtimeSha256": "2249a686f2afdb04f8a0eeb723f4ba3ae788ba9f6cc723abd2a88865919c6eea",
+    "runtimeProfile": "harry-01/attempt07/runtime-three-profile.json",
+    "visualReview": "harry-01/attempt07/visual-review.json",
+    "deformationAccepted": false,
+    "actorLikenessAccepted": false,
+    "reproducibleTool": "tools/build-harry-player-k.py",
+    "savedBuilderIsAsRunSnapshotNotAnInPlaceEntrypoint": true
+  },
+  "nimbus": {
+    "folder": "nimbus-01/attempt05",
+    "source": "nimbus-01/attempt05/nimbus-2000-editable.blend",
+    "runtime": "nimbus-01/attempt05/nimbus-2000-flight-candidate.glb",
+    "runtimeSha256": "5e0349179973c4813ae25db6e66a1300bc39f8bea821fb42b2a5386339dde358",
+    "delivery": "assets/park/player-harry-nimbus-k/nimbus05-lossless-02/nimbus-2000-flight-candidate.glb",
+    "deliverySha256": "c28cfc4a1996af649a4a32da724dc646a430b145dfd2243d8a1bdf66566e126c",
+    "independentDecode": "output/nimbus05-lossless-independent-verification-02b.json",
+    "nativeMaterialComparison": "output/nimbus05-native-delivery-03-verification.json",
+    "nativeComparisonScope": "Isolated studio on one native browser/GPU with two model requests proxied from an owned loopback source host; original vs lossless copy, four lighting/camera combinations. Not game integration, full-scene performance or ride/grip acceptance.",
+    "nativeComparisonChangedChannels": 0,
+    "gripAndRidingAccepted": false,
+    "visualReviewNotes": [
+      "The browser studio camera touches the handle tip at the image edge.",
+      "Close wood texture still has regular linear patterns; identical export appearance is not film-quality acceptance.",
+      "The wordmark is an independently drawn approximation."
+    ],
+    "reproducibleTool": "tools/build-nimbus-2000-k.py"
+  },
+  "sources": {
+    "bodyLibrary": "third-party/blender-human-base-v1.4.1/extracted/human-base-meshes-bundle-v1.4.1/human_base_meshes_bundle.blend",
+    "licenseProvenance": "third-party/blender-human-base-v1.4.1/embedded-license-provenance.json",
+    "originalLibraryAndLegacyLicenseTextsPreserved": true,
+    "referencePhotosUsedAsTextures": false
+  },
+  "protection": {
+    "previousAttemptsPreservedLocally": true,
+    "frozenK2AndK3Changed": false,
+    "publicEntranceChanged": false
+  }
+}

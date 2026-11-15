@@ -155,36 +155,42 @@ function heldHandSolver(solve){
 function armPoseTransition(left, right) {
   const nodes = [left.upper, left.lower, right.upper, right.lower];
   const shown = nodes.map(node => node.quaternion.clone());
-  const from = shown.map(q => q.clone()), targets = shown.map(q => q.clone());
+  const targets = shown.map(q => q.clone());
   const duration = .12, result = { visible: false, left: 0, right: 0 };
-  let seen = false, displayed = false, requested = false, previousKey = '', previousTime = null, elapsed = duration;
+  let seen = false, displayed = false, requested = false, previousKey = '', previousTime = null, elapsed = duration, transitioning = false;
   let fromLeft = 0, fromRight = 0;
   return {
     capture() { if (displayed) nodes.forEach((node, i) => shown[i].copy(node.quaternion)); },
-    hide() { displayed = requested = result.visible = false; },
+    hide() { displayed = requested = result.visible = transitioning = false; },
     apply(dt, time, key, visible, leftGrip, rightGrip) {
       if (!visible && !displayed && seen) { result.visible = false; return result; }
       const delta = Number.isFinite(dt) ? Math.max(0, Math.min(dt, .1)) : 0;
       if (!seen) {
         seen = true; previousKey = key; requested = visible;
       } else if (key !== previousKey || visible !== requested || Number.isFinite(time) && time < previousTime) {
-        shown.forEach((q, i) => from[i].copy(q));
-        fromLeft = result.left; fromRight = result.right; elapsed = 0;
+        fromLeft = result.left; fromRight = result.right; elapsed = 0; transitioning = true;
         previousKey = key; requested = visible;
       }
       previousTime = Number.isFinite(time) ? time : previousTime;
       elapsed = Math.min(duration, elapsed + delta);
       const progress = elapsed / duration, weight = progress * progress * (3 - 2 * progress);
+      let joined = true;
       nodes.forEach((node, i) => {
-        if (elapsed < duration) {
+        if (transitioning) {
           targets[i].copy(node.quaternion);
-          node.quaternion.slerpQuaternions(from[i], targets[i], weight);
+          // A moving absolute target plus a fixed-from easing curve can move
+          // 45 degrees in one frame. Bound the actual displayed joint instead.
+          node.quaternion.copy(shown[i]).rotateTowards(targets[i], 8 * delta);
+          if (node.quaternion.angleTo(targets[i]) > 1e-7) joined = false;
         }
         shown[i].copy(node.quaternion);
       });
+      // Cover the entry envelope, then join without a deadline residual snap.
+      // Ordinary gait is unfiltered again as soon as the finite join completes.
+      if (elapsed >= duration && joined) transitioning = false;
       result.left = elapsed < duration ? THREE.MathUtils.lerp(fromLeft, leftGrip, weight) : leftGrip;
       result.right = elapsed < duration ? THREE.MathUtils.lerp(fromRight, rightGrip, weight) : rightGrip;
-      displayed = result.visible = visible || elapsed < duration;
+      displayed = result.visible = visible || transitioning;
       return result;
     },
   };

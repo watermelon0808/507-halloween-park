@@ -1,0 +1,209 @@
+{
+  "schemaVersion": 1,
+  "revision": "scenery-lod-batch-01-attempt05",
+  "state": "source-prepared-not-executed",
+  "outputRoot": "assets/production/world-v1/lod-candidates/batch-01/authored-attempt05",
+  "runtimeOutputRoot": "assets/world-v1/lod-candidates/batch-01-attempt05",
+  "frozenBaseRoot": ".runtime/world-v1-published/20261115K2",
+  "baseBuild": "20261115K2",
+  "minimumMaterialTriangles": 4,
+  "thresholds": [
+    32,
+    8
+  ],
+  "hysteresis": 0.15,
+  "nearGeometryMustRemainOriginal": true,
+  "newPerInstanceObjects": false,
+  "enabledByDefault": false,
+  "families": [
+    {
+      "id": "seasonal",
+      "source": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/editable.blend",
+      "sourceSha256": "0e15c94c9327ee3b1cae2a91420da5bd5d9e28fb11716efe2c3f545e4245f845",
+      "l0Asset": {
+        "id": "seasonal",
+        "url": "/assets/world-v1/shops-j-01/seasonal.glb",
+        "sha256": "e4d096a83cddbe86a8183b7625c46c37f32ba7383af0b8f5dfef64b8314ba02e",
+        "file": ".runtime/world-v1-published/20261115K2/assets/world-v1/shops-j-01/seasonal.glb"
+      },
+      "templates": [
+        {
+          "id": "flower-basket-0",
+          "sourceObject": "DAY_TEMPLATE_flower-basket-0",
+          "match": {
+            "template": "flower-basket-0",
+            "mode": "day"
+          },
+          "levels": [
+            2200,
+            450
+          ],
+          "sourcePrimitiveMaterialNames": [
+            "DAY_handwoven_willow",
+            "DAY_ivory_petal",
+            "DAY_marigold_silk",
+            "DAY_rose_silk",
+            "DAY_waxy_leaf"
+          ],
+          "runtimeTemplateNodes": [
+            "LOD_seasonal_flower-basket-0_L1",
+            "LOD_seasonal_flower-basket-0_L2"
+          ]
+        },
+        {
+          "id": "pumpkin-0",
+          "sourceObject": "pumpkin-0",
+          "match": {
+            "template": "pumpkin-0",
+            "mode": "night"
+          },
+          "levels": [
+            1100,
+            280
+          ],
+          "sourcePrimitiveMaterialNames": [
+            "E2_leaf_green",
+            "E2_wood_dark",
+            "FESTIVAL_pumpkin_wick_glow",
+            "FESTIVAL_real_unlit_cavity",
+            "FESTIVAL_ribbed_pumpkin_skin"
+          ],
+          "runtimeTemplateNodes": [
+            "LOD_seasonal_pumpkin-0_L1",
+            "LOD_seasonal_pumpkin-0_L2"
+          ]
+        },
+        {
+          "id": "flower-basket-1",
+          "sourceObject": "DAY_TEMPLATE_flower-basket-1",
+          "match": {
+            "template": "flower-basket-1",
+            "mode": "day"
+          },
+          "levels": [
+            2200,
+            450
+          ],
+          "sourcePrimitiveMaterialNames": [
+            "DAY_handwoven_willow",
+            "DAY_ivory_petal",
+            "DAY_marigold_silk",
+            "DAY_rose_silk",
+            "DAY_waxy_leaf"
+          ],
+          "runtimeTemplateNodes": [
+            "LOD_seasonal_flower-basket-1_L1",
+            "LOD_seasonal_flower-basket-1_L2"
+          ]
+        },
+        {
+          "id": "pumpkin-1",
+          "sourceObject": "pumpkin-1",
+          "match": {
+            "template": "pumpkin-1",
+            "mode": "night"
+          },
+          "levels": [
+            1100,
+            280
+          ],
+          "sourcePrimitiveMaterialNames": [
+            "E2_leaf_green",
+            "E2_wood_dark",
+            "FESTIVAL_pumpkin_wick_glow",
+            "FESTIVAL_real_unlit_cavity",
+            "FESTIVAL_ribbed_pumpkin_skin"
+          ],
+          "runtimeTemplateNodes": [
+            "LOD_seasonal_pumpkin-1_L1",
+            "LOD_seasonal_pumpkin-1_L2"
+          ]
+        },
+        {
+          "id": "flower-basket-2",
+          "sourceObject": "DAY_TEMPLATE_flower-basket-2",
+          "match": {
+            "template": "flower-basket-2",
+            "mode": "day"
+          },
+          "levels": [
+            2200,
+            450
+          ],
+          "sourcePrimitiveMaterialNames": [
+            "DAY_handwoven_willow",
+            "DAY_ivory_petal",
+            "DAY_marigold_silk",
+            "DAY_rose_silk",
+            "DAY_waxy_leaf"
+          ],
+          "runtimeTemplateNodes": [
+            "LOD_seasonal_flower-basket-2_L1",
+            "LOD_seasonal_flower-basket-2_L2"
+          ]
+        },
+        {
+          "id": "pumpkin-2",
+          "sourceObject": "pumpkin-2",
+          "match": {
+            "template": "pumpkin-2",
+            "mode": "night"
+          },
+          "levels": [
+            1100,
+            280
+          ],
+          "sourcePrimitiveMaterialNames": [
+            "E2_leaf_green",
+            "E2_wood_dark",
+            "FESTIVAL_pumpkin_wick_glow",
+            "FESTIVAL_real_unlit_cavity",
+            "FESTIVAL_ribbed_pumpkin_skin"
+          ],
+          "runtimeTemplateNodes": [
+            "LOD_seasonal_pumpkin-2_L1",
+            "LOD_seasonal_pumpkin-2_L2"
+          ]
+        }
+      ]
+    }
+  ],
+  "pilotRenderTemplates": [
+    "flower-basket-0"
+  ],
+  "previousFailedAttempts": [
+    {
+      "spec": "assets/production/world-v1/lod-candidates/batch-01/spec.json",
+      "stderr": "output/K3-lod-batch01-build.stderr.log",
+      "reason": "Library loading mutated requested names; original source hash preserved."
+    },
+    {
+      "spec": "assets/production/world-v1/lod-candidates/batch-01/spec-attempt02.json",
+      "stderr": "output/K3-lod-batch01-attempt02.stderr.log",
+      "reason": "QEM geometry expanded beyond source/material bounds; read-only diagnosis retained."
+    },
+    {
+      "spec": "assets/production/world-v1/lod-candidates/batch-01/spec-attempt03.json",
+      "stderr": "output/K3-lod-batch01-attempt03.stderr.log",
+      "reason": "ACTIVE vertex-color mode changed runtime COLOR_0/COLOR_1 ordering; restore original MATERIAL export interpretation, retain the actual second color attribute."
+    }
+  ],
+  "retainedL0Families": [
+    {
+      "id": "landscape",
+      "sourceAssetId": "landscape",
+      "reason": "Preserve current L0 foliage; no duplicate L1/L2 export and no claimed triangle savings.",
+      "triangleSavings": 0
+    }
+  ],
+  "protectedMaterialNames": [
+    "DAY_waxy_leaf",
+    "DAY_rose_silk",
+    "DAY_ivory_petal",
+    "DAY_marigold_silk"
+  ],
+  "planarMaterialNames": [
+    "DAY_handwoven_willow"
+  ],
+  "budgetPolicy": "Requested triangle counts remain historical requests, not achieved budgets. Preserve protected geometry and report actual counts, over-budget flags and actual reduction ratios."
+}

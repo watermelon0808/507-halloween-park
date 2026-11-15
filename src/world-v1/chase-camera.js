@@ -2,7 +2,7 @@ import {Raycaster,Vector3,Matrix3,Matrix4,Sphere,Mesh} from 'three';
 import {terrainSafeCameraEnd,cameraSideAngles,isSoftCameraMaterial} from './camera-comfort.js';
 import {isCameraObstacle} from './ride-camera.js';
 import {STATIC_CAMERA_PROXY_LAYER} from './static-batches.js';
-import {markCameraRaycaster,withCameraRaycastAllHits} from './camera-raycast.js';
+import {markCameraRaycaster,withCameraRaycastAllHits,createCameraSightSweep} from './camera-raycast.js';
 
 // Decorative canvas can intersect the avatar's head during a normal jump.
 // It may locally fade for visibility; it remains a physical camera obstacle.
@@ -25,10 +25,11 @@ export function isNearHeadSoftCameraHit(hit,anchor,scale=1,contactCache=null,cou
 // filter would discard. Scratch storage is reused across angles and frames.
 export function createChaseCameraProbe(){
  const ray=new Raycaster(),active=[],activeBounds=[],rayCandidates=[],worldBounds=new WeakMap(),hits=[],up=new Vector3(0,1,0),origin=new Vector3(),base=new Vector3(),offset=new Vector3(),desired=new Vector3(),end=new Vector3(),point={},probeDirection=new Vector3();
- const softOccluders=[],softSeen=new Set(),softContacts=new Map(),best={angle:0,allowed:0,direction:new Vector3()},result={angle:0,allowed:0,direction:new Vector3(),target:origin,position:new Vector3(),softOccluders},counts={sourceCandidates:0,visibleCandidates:0,raycasts:0,floorSamples:0,shoulderChecks:0,shoulderClamped:false,trajectoryChecks:0,trajectorySlides:0,trajectoryEscapes:0,softOcclusions:0,softContactRays:0,boundsCacheHits:0,boundsRefreshed:0,broadPhaseTests:0,broadPhaseRejected:0,triangleCandidates:0,trajectoryLimited:false,safetyClamped:false};
+ const softOccluders=[],softSeen=new Set(),softContacts=new Map(),best={angle:0,allowed:0,direction:new Vector3()},result={angle:0,allowed:0,direction:new Vector3(),target:origin,position:new Vector3(),softOccluders},counts={sourceCandidates:0,visibleCandidates:0,raycasts:0,floorSamples:0,shoulderChecks:0,shoulderClamped:false,trajectoryChecks:0,trajectorySlides:0,trajectoryEscapes:0,anticipationChecks:0,anticipationMeshes:0,anticipationInstances:0,anticipationBoundsTests:0,anticipationTriangles:0,anticipationBvhNodes:0,anticipationUnknowns:0,anticipationBudgetLimited:0,anticipationMs:0,anticipating:false,softOcclusions:0,softContactRays:0,boundsCacheHits:0,boundsRefreshed:0,broadPhaseTests:0,broadPhaseRejected:0,triangleCandidates:0,trajectoryLimited:false,safetyClamped:false};
  const previousPosition=new Vector3(),previousAnchor=new Vector3(),previousShoulder=new Vector3(),shoulderGoal=new Vector3(),translated=new Vector3(),candidate=new Vector3(),ideal=new Vector3(),toward=new Vector3(),fallback=new Vector3(),terrainEnd=new Vector3();let following=false,visibilityFloor=null,visibilityScale=1;
  const slideStart=new Vector3(),slideGoal=new Vector3(),slideRemaining=new Vector3(),slideNormal=new Vector3(),normalMatrix=new Matrix3(),instanceMatrix=new Matrix4();let lastHit=null,softAnchor=null,softScale=1;
  const edgeVertices=[new Vector3(),new Vector3(),new Vector3()],edgeNormal=new Vector3(),edgeDelta=new Vector3(),edgeBase=new Vector3(),edgeInstanceMatrix=new Matrix4();
+ const forecastDelta=new Vector3(),forecastCameraMotion=new Vector3(),headMotion=new Vector3(),previousHeadMotion=new Vector3(),anticipationGoal=new Vector3(),sightSweep=createCameraSightSweep();let anticipationTime=0;
  const escapeDirections=[new Vector3(0,1,0),new Vector3(0,-1,0),new Vector3(1,0,0),new Vector3(-1,0,0),new Vector3(0,0,1),new Vector3(0,0,-1)];
  markCameraRaycaster(ray);
  ray.layers.enable(STATIC_CAMERA_PROXY_LAYER);
@@ -91,7 +92,7 @@ export function createChaseCameraProbe(){
  }
  function follow(anchor,dt,reset,scale){
   ideal.copy(origin).addScaledVector(result.direction,result.allowed);
-  if(!following||reset){result.position.copy(ideal);sweep(anchor,result.position);}
+  if(!following||reset){anticipationTime=0;previousHeadMotion.set(0,0,0);result.position.copy(ideal);sweep(anchor,result.position);}
   else{
    // A new boom ray can hit the near face of a wall after a tiny orbit step.
    // Shortening its radius immediately teleports the view by several metres.
@@ -99,6 +100,23 @@ export function createChaseCameraProbe(){
    // visible ray while it gradually retracts toward the new feasible view.
    const step=Math.min(.05,Math.max(0,dt))*Math.max(10,12*scale);
    translated.copy(previousPosition).add(toward.copy(anchor).sub(previousAnchor));
+   headMotion.copy(anchor).sub(previousAnchor);
+   // A thin nearby detail can close the old sight line before a bounded
+   // recovery can reach any of its edges. Anticipate that closure while the
+   // old view is still clear. Open, stationary and locally faded cloth views
+   // do no extra work. One continuous sight sweep covers the prediction window,
+   // including the head-only fan to the camera if it has to hold its old place.
+   const moving=Number.isFinite(dt)&&dt>0&&headMotion.lengthSq()>1e-10&&headMotion.length()<=.8*scale;
+   if(!moving||headMotion.dot(previousHeadMotion)<0||softOccluders.length)anticipationTime=0;
+   if(moving&&!softOccluders.length&&(anticipationTime>0||counts.shoulderClamped||result.allowed<2.6*scale||previousPosition.distanceToSquared(previousAnchor)<9*scale*scale)){
+    forecastDelta.copy(headMotion).multiplyScalar(.24/dt);if(forecastDelta.length()>.8*scale)forecastDelta.setLength(.8*scale);
+    forecastCameraMotion.copy(ideal).sub(previousPosition);if(forecastCameraMotion.length()>.24*Math.max(10,12*scale))forecastCameraMotion.setLength(.24*Math.max(10,12*scale));
+    sightSweep.begin(anchor,previousPosition,forecastDelta,ray.layers,forecastCameraMotion);
+    for(let i=0;i<active.length;i++)if(sightSweep.intersects(active[i],activeBounds[i])){anticipationGoal.copy(anchor);anticipationTime=.24;break;}
+    const forecast=sightSweep.stats();counts.anticipationChecks=forecast.queries;counts.anticipationMeshes=forecast.meshes;counts.anticipationInstances=forecast.instances;counts.anticipationBoundsTests=forecast.triangleBoundsTests;counts.anticipationBudgetLimited=forecast.budgetLimited;counts.anticipationTriangles=forecast.triangles;counts.anticipationBvhNodes=forecast.bvhNodes;counts.anticipationUnknowns=forecast.unknowns;counts.anticipationMs=forecast.ms;
+   }
+   if(anticipationTime>0){counts.anticipating=true;ideal.copy(anticipationGoal);anticipationTime=Math.max(0,anticipationTime-Math.max(0,dt));}
+   previousHeadMotion.copy(headMotion);
    toward.copy(ideal).sub(translated);const length=toward.length();if(length>step){toward.multiplyScalar(step/length);counts.trajectoryLimited=true;}
    candidate.copy(translated).add(toward);slide(previousPosition,candidate);
    if(visible(anchor,candidate))result.position.copy(candidate);
@@ -144,7 +162,8 @@ export function createChaseCameraProbe(){
   previousPosition.copy(result.position);previousAnchor.copy(anchor);previousShoulder.copy(origin).sub(anchor);following=true;
  }
  function sample({target,anchor=null,direction,distance,lift=.55,scale=1,side=0,dt=0,reset=false,seated=false,continuous=false,sampleFloor,occluders=[],ignoredVehicle=null}){
-  active.length=activeBounds.length=0;softOccluders.length=0;softSeen.clear();softContacts.clear();softAnchor=continuous&&!seated?anchor:null;softScale=scale;counts.sourceCandidates=occluders.length;counts.raycasts=counts.floorSamples=counts.shoulderChecks=counts.trajectoryChecks=counts.trajectorySlides=counts.trajectoryEscapes=counts.softOcclusions=counts.softContactRays=counts.boundsCacheHits=counts.boundsRefreshed=counts.broadPhaseTests=counts.broadPhaseRejected=counts.triangleCandidates=0;counts.shoulderClamped=counts.trajectoryLimited=counts.safetyClamped=false;origin.copy(target);
+  dt=Number.isFinite(dt)?Math.max(0,dt):0;
+  active.length=activeBounds.length=0;softOccluders.length=0;softSeen.clear();softContacts.clear();softAnchor=continuous&&!seated?anchor:null;softScale=scale;counts.sourceCandidates=occluders.length;counts.raycasts=counts.floorSamples=counts.shoulderChecks=counts.trajectoryChecks=counts.trajectorySlides=counts.trajectoryEscapes=counts.anticipationChecks=counts.anticipationMeshes=counts.anticipationInstances=counts.anticipationBoundsTests=counts.anticipationBudgetLimited=counts.anticipationTriangles=counts.anticipationBvhNodes=counts.anticipationUnknowns=counts.anticipationMs=counts.softOcclusions=counts.softContactRays=counts.boundsCacheHits=counts.boundsRefreshed=counts.broadPhaseTests=counts.broadPhaseRejected=counts.triangleCandidates=0;counts.shoulderClamped=counts.trajectoryLimited=counts.safetyClamped=counts.anticipating=false;origin.copy(target);
   for(const mesh of occluders)if(isCameraObstacle(mesh,ignoredVehicle)){active.push(mesh);activeBounds.push(bound(mesh));}
   counts.visibleCandidates=active.length;
   if(anchor){
@@ -170,7 +189,7 @@ export function createChaseCameraProbe(){
   // metres. Turn toward that choice, then test the actual intermediate ray.
   const turnStep=Math.min(.05,Math.max(0,dt))*1.8,delta=Math.max(-turnStep,Math.min(turnStep,best.angle-current)),angle=seated?0:current+delta;
   if(Math.abs(angle-best.angle)>.000001)probe(angle,result);else{result.angle=best.angle;result.allowed=best.allowed;result.direction.copy(best.direction);}
-  if(continuous&&!seated)follow(anchor||origin,dt,reset,scale);else{following=false;result.position.copy(origin).addScaledVector(result.direction,result.allowed);}
+  if(continuous&&!seated)follow(anchor||origin,dt,reset,scale);else{following=false;anticipationTime=0;previousHeadMotion.set(0,0,0);result.position.copy(origin).addScaledVector(result.direction,result.allowed);}
   result.limited=counts.trajectoryLimited;hits.length=active.length=activeBounds.length=rayCandidates.length=0;return result;
  }
  return{sample,stats:()=>({...counts})};

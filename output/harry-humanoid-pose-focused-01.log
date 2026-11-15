@@ -1,0 +1,34 @@
+TAP version 13
+# Subtest: different authored rest axes and limb lengths preserve the neutral bind pose
+ok 1 - different authored rest axes and limb lengths preserve the neutral bind pose
+  ---
+  duration_ms: 1.4261
+  type: 'test'
+  ...
+# Subtest: late model attachment uses saved neutral driver rest and model-space rotations
+ok 2 - late model attachment uses saved neutral driver rest and model-space rotations
+  ---
+  duration_ms: 0.7583
+  type: 'test'
+  ...
+# Subtest: explicit pelvis translation is converted through a rotated authored parent
+ok 3 - explicit pelvis translation is converted through a rotated authored parent
+  ---
+  duration_ms: 0.7403
+  type: 'test'
+  ...
+# Subtest: bridge rejects missing rest, duplicate target bones and out-of-root nodes
+ok 4 - bridge rejects missing rest, duplicate target bones and out-of-root nodes
+  ---
+  duration_ms: 0.4121
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104.3983

@@ -88,10 +88,12 @@ test('a ride seat takes priority over stale broom flags and NPCs keep their norm
   seated.update(1 / 60, { seated: true, time: 3 });
   assert.equal(rider.group.getObjectByName('skeleton-broom').visible, false);
   arms.forEach((arm, i) => assert.ok(arm.quaternion.angleTo(before[i]) < .2, 'seat entry releases the actually displayed broom grip without a first-frame snap'));
-  for (let i = 1; i <= 8; i++) {
+  for (let i = 1; i <= 30; i++) {
+    const prior = arms.map(arm => arm.quaternion.clone());
     rider.update(1 / 60, { seated: true, broom: true, flightMoving: true, flightBank: 1, time: 3 + i / 60 });
     seated.update(1 / 60, { seated: true, time: 3 + i / 60 });
     assert.equal(rider.group.getObjectByName('skeleton-broom').visible, false, 'the seat hides the stale broom immediately throughout entry');
+    arms.forEach((arm, j) => assert.ok(arm.quaternion.angleTo(prior[j]) <= 8 / 60 + 1e-7, 'each seat-entry frame respects the angular budget'));
   }
   const actual = matrices(rider.group), expected = matrices(seated.group);
   assert.ok(actual.every((value, index) => Math.abs(value - expected[index]) < 1e-10));

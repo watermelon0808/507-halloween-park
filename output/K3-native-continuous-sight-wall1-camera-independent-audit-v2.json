@@ -1,0 +1,4486 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T16:36:06.531Z",
+  "scope": "Independent read-only audit of captured native RAF/motion samples and retained CPU windows. No geometry/physics replay, browser/GPU, tests or source edits. All adjacent pairs, large time gaps and tail frames are retained.",
+  "source": {
+    "file": "output/K3-native-continuous-sight-wall-day-wire-round1.txt",
+    "sha256": "9af224fc7434077240036a32b4d42657608f0dc20399ecbc8959426fc19f589b",
+    "build": "20261115K3",
+    "sourcePins": {
+      "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+      "src/world-v1/client.js": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+      "src/world-v1/motion.js": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858",
+      "src/world-v1/game-rules.js": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+      "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+      "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+      "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "src/world-v1/chase-camera.js": "d461c237412c99744c1bcc65d3746d5aba1d2bce5c0dd7a35006de275e4b1b53",
+      "src/world-v1/scene.js": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+      "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+      "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+      "src/world-v1/camera-raycast.js": "f96a82b0cb33eea980e27ebd01017febe85664f0d59aff434a965355e12d9f80",
+      "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+      "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+      "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+      "src/park-rendering.js": "fbc93b80319036a3813d104517dd7606220859079d674d9d0aad26c5e6127eea",
+      "src/world-v1/quidditch-view-f.js": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+      "src/avatar.js": "361162fefcc3e9518b5740c9058a8602923380ff72f62d138d5a010274c9f1c6"
+    },
+    "rawScope": "Local HTTP/native WS, actual keyboard and unmodified game physics.",
+    "notes": [
+      {
+        "type": "day-comparison",
+        "method": "Real room-host settings UI before measurement; no clock, position or render-state injection.",
+        "driverCachesCleared": false
+      }
+    ]
+  },
+  "capture": {
+    "frames": 1534,
+    "adjacentPairs": 1533,
+    "states": 123,
+    "startAt": 15752.8,
+    "endAt": 41406.7,
+    "errors": [],
+    "consoleErrors": [],
+    "wireDrops": {
+      "records": 0,
+      "bytes": 0,
+      "frames": 0
+    },
+    "programs": 86,
+    "failedLinks": [],
+    "quality": "medium",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "loadedAtStart": [
+      "terrain-water",
+      "spirits",
+      "ambient-spirits-f",
+      "element-projectiles",
+      "practicals",
+      "landscape",
+      "terrain-base",
+      "corrections",
+      "ride-carousel",
+      "street-common",
+      "life-common",
+      "sky-district-lod-H-08",
+      "seasonal",
+      "arrival-landmarks",
+      "terrain-structures",
+      "parade-cast-second-05",
+      "common",
+      "shop-clockwork-h2",
+      "shop-apothecary-h2",
+      "shop-lanterns-h2",
+      "shop-curios-h2",
+      "shop-tailor-h2",
+      "shop-books-h2",
+      "parade-cast-first-06",
+      "parade-cast-academy-cast",
+      "parade-cast-ghibli-three-03",
+      "interiors-g-common",
+      "parade-cast-h-sally-04",
+      "lake-life-g"
+    ],
+    "loadedNearModel": [
+      "terrain-water",
+      "spirits",
+      "ambient-spirits-f",
+      "element-projectiles",
+      "practicals",
+      "landscape",
+      "terrain-base",
+      "corrections",
+      "ride-carousel",
+      "street-common",
+      "life-common",
+      "sky-district-lod-H-08",
+      "seasonal",
+      "arrival-landmarks",
+      "terrain-structures",
+      "parade-cast-second-05",
+      "common",
+      "shop-clockwork-h2",
+      "shop-apothecary-h2",
+      "shop-lanterns-h2",
+      "shop-curios-h2",
+      "shop-tailor-h2",
+      "shop-books-h2",
+      "parade-cast-first-06",
+      "parade-cast-academy-cast",
+      "parade-cast-ghibli-three-03",
+      "interiors-g-common",
+      "parade-cast-h-sally-04",
+      "lake-life-g",
+      "parade-cast-coco-coraline",
+      "ride-ferris"
+    ],
+    "wireErrors": []
+  },
+  "cameraMotion": {
+    "worldStep": {
+      "samples": 1533,
+      "min": 0,
+      "mean": 0.07454353827975534,
+      "p95": 0.2306364367174238,
+      "max": 1.6056006170714205
+    },
+    "relativeStep": {
+      "samples": 1533,
+      "min": 0,
+      "mean": 0.02033581133107421,
+      "p95": 0.15239999999996476,
+      "max": 0.40850048916185616
+    },
+    "rotationRadians": {
+      "samples": 1533,
+      "min": 0,
+      "mean": 0.0034022759421738864,
+      "p95": 0.031200000000025634,
+      "max": 0.08360000000000153
+    },
+    "largestWorldSteps": [
+      {
+        "index": 261,
+        "at": 21277.7,
+        "phase": "sprint-entry",
+        "rafDeltaMs": 200,
+        "sampleDeltaMs": 28.200000047683716,
+        "requestedTimeDeltaMs": 200.700044631958,
+        "bodyStepMetres": 1.6056006170714205,
+        "cameraWorldStepMetres": 1.6056006170714205,
+        "cameraRelativeStepMetres": 0,
+        "rotationRadians": 0,
+        "conservativeMovementBudgetMetres": 2.2056006170714206,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          0.82,
+          5.601582802690485,
+          31.260850343429645
+        ],
+        "cameraAfter": [
+          0.82,
+          5.601582802690485,
+          29.655249726358225
+        ],
+        "bodyBefore": [
+          0,
+          4.059999942779541,
+          25.800402846233382
+        ],
+        "bodyAfter": [
+          0,
+          4.059999942779541,
+          24.19480222916196
+        ],
+        "qBefore": [
+          0.009926028646819334,
+          0,
+          0,
+          0.9999507357641688
+        ],
+        "qAfter": [
+          0.009926028646819334,
+          0,
+          0,
+          0.9999507357641688
+        ]
+      },
+      {
+        "index": 77,
+        "at": 17236.1,
+        "phase": "sprint-entry",
+        "rafDeltaMs": 41.69999999999709,
+        "sampleDeltaMs": 78.39999997615814,
+        "requestedTimeDeltaMs": 78.29999923706055,
+        "bodyStepMetres": 0.6264008221316217,
+        "cameraWorldStepMetres": 0.6264008221316217,
+        "cameraRelativeStepMetres": 0,
+        "rotationRadians": 0,
+        "conservativeMovementBudgetMetres": 1.1268008221315868,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          0.82,
+          5.55658272639654,
+          62.156847304066964
+        ],
+        "cameraAfter": [
+          0.82,
+          5.55658272639654,
+          61.53044648193534
+        ],
+        "bodyBefore": [
+          0,
+          4.014999866485596,
+          56.6963998068707
+        ],
+        "bodyAfter": [
+          0,
+          4.014999866485596,
+          56.06999898473908
+        ],
+        "qBefore": [
+          0.009926028646819334,
+          0,
+          0,
+          0.9999507357641688
+        ],
+        "qAfter": [
+          0.009926028646819334,
+          0,
+          0,
+          0.9999507357641688
+        ]
+      },
+      {
+        "index": 84,
+        "at": 17469.4,
+        "phase": "sprint-entry",
+        "rafDeltaMs": 37.5,
+        "sampleDeltaMs": 69.39999997615814,
+        "requestedTimeDeltaMs": 63.300132751464844,
+        "bodyStepMetres": 0.5064021866652624,
+        "cameraWorldStepMetres": 0.5064021866652624,
+        "cameraRelativeStepMetres": 0,
+        "rotationRadians": 0,
+        "conservativeMovementBudgetMetres": 0.9564021866652623,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          0.82,
+          5.55658272639654,
+          60.30884879765584
+        ],
+        "cameraAfter": [
+          0.82,
+          5.55658272639654,
+          59.80244661099058
+        ],
+        "bodyBefore": [
+          0,
+          4.014999866485596,
+          54.84840130045958
+        ],
+        "bodyAfter": [
+          0,
+          4.014999866485596,
+          54.341999113794316
+        ],
+        "qBefore": [
+          0.009926028646819334,
+          0,
+          0,
+          0.9999507357641688
+        ],
+        "qAfter": [
+          0.009926028646819334,
+          0,
+          0,
+          0.9999507357641688
+        ]
+      },
+      {
+        "index": 413,
+        "at": 25444.3,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 29.200000000000728,
+        "sampleDeltaMs": 26.09999990463257,
+        "requestedTimeDeltaMs": 27.80008316040039,
+        "bodyStepMetres": 0.22240034820541985,
+        "cameraWorldStepMetres": 0.5035164961759317,
+        "cameraRelativeStepMetres": 0.38028851555063653,
+        "rotationRadians": 0.03024128677247036,
+        "conservativeMovementBudgetMetres": 0.5728003482054286,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          8.178767364366408,
+          5.640246579718393,
+          10.205538231962088
+        ],
+        "cameraAfter": [
+          8.534817834656039,
+          5.64676824073943,
+          9.84956858091674
+        ],
+        "bodyBefore": [
+          7.727861321401329,
+          4.059999942779541,
+          6.692398368326068
+        ],
+        "bodyAfter": [
+          7.950261669606724,
+          4.059999942779541,
+          6.69239847423221
+        ],
+        "qBefore": [
+          0.009858195325468251,
+          -0.052312050651076934,
+          0.000516434720753695,
+          0.9985819939478098
+        ],
+        "qAfter": [
+          0.009977846015887241,
+          -0.03720782427790234,
+          0.0003715297405182785,
+          0.9992576656533789
+        ]
+      },
+      {
+        "index": 409,
+        "at": 25336,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 25,
+        "sampleDeltaMs": 26,
+        "requestedTimeDeltaMs": 25.39992332458496,
+        "bodyStepMetres": 0.20319914394184316,
+        "cameraWorldStepMetres": 0.4795427568537865,
+        "cameraRelativeStepMetres": 0.30000000000000054,
+        "rotationRadians": 0.04881129433608262,
+        "conservativeMovementBudgetMetres": 0.5031991439418432,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          6.88386663841463,
+          5.623531845745462,
+          11.047377853861077
+        ],
+        "cameraAfter": [
+          7.329860741902124,
+          5.627029840676318,
+          10.871201012770143
+        ],
+        "bodyBefore": [
+          6.887063741956074,
+          4.059999942779541,
+          6.692397602129424
+        ],
+        "bodyAfter": [
+          7.090262885897748,
+          4.059999942779541,
+          6.692397864121178
+        ],
+        "qBefore": [
+          0.009710843504173401,
+          -0.09326982010727086,
+          0.0009097377537844606,
+          0.9955930958744212
+        ],
+        "qAfter": [
+          0.009808279979561544,
+          -0.0689464347676517,
+          0.0006778919144246805,
+          0.9975719158232278
+        ]
+      },
+      {
+        "index": 411,
+        "at": 25390.2,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 25.100000000002183,
+        "sampleDeltaMs": 26.100000023841858,
+        "requestedTimeDeltaMs": 27.199983596801758,
+        "bodyStepMetres": 0.21759941052219264,
+        "cameraWorldStepMetres": 0.4762356663165371,
+        "cameraRelativeStepMetres": 0.3012000000000258,
+        "rotationRadians": 0.04196722413752545,
+        "conservativeMovementBudgetMetres": 0.5187994105222189,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          7.36912420843788,
+          5.631101508250641,
+          10.666131023400558
+        ],
+        "cameraAfter": [
+          7.790606373178457,
+          5.6355025987481495,
+          10.444469513255054
+        ],
+        "bodyBefore": [
+          7.301462902725345,
+          4.059999942779541,
+          6.692398097018681
+        ],
+        "bodyAfter": [
+          7.519062313247484,
+          4.059999942779541,
+          6.692398250078053
+        ],
+        "qBefore": [
+          0.009710171690512014,
+          -0.09341575006177988,
+          0.0009111106096975746,
+          0.9955794192748225
+        ],
+        "qAfter": [
+          0.009795831143622575,
+          -0.07250592932155764,
+          0.0007121647124939804,
+          0.99731962014534
+        ]
+      },
+      {
+        "index": 414,
+        "at": 25469.3,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 25,
+        "sampleDeltaMs": 28.40000009536743,
+        "requestedTimeDeltaMs": 26.900053024291992,
+        "bodyStepMetres": 0.21519979545830156,
+        "cameraWorldStepMetres": 0.4560117434520165,
+        "cameraRelativeStepMetres": 0.2455622886145827,
+        "rotationRadians": 0.07443663465412644,
+        "conservativeMovementBudgetMetres": 0.5151997954583016,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          8.534817834656039,
+          5.64676824073943,
+          9.84956858091674
+        ],
+        "cameraAfter": [
+          8.985461465065015,
+          5.648698992584301,
+          9.779831211198063
+        ],
+        "bodyBefore": [
+          7.950261669606724,
+          4.059999942779541,
+          6.69239847423221
+        ],
+        "bodyAfter": [
+          8.165461465065015,
+          4.059999942779541,
+          6.69239854331551
+        ],
+        "qBefore": [
+          0.009977846015887241,
+          -0.03720782427790234,
+          0.0003715297405182785,
+          0.9992576656533789
+        ],
+        "qAfter": [
+          0.009926028646819325,
+          0,
+          0,
+          0.9999507357641688
+        ]
+      },
+      {
+        "index": 412,
+        "at": 25415.1,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 24.899999999997817,
+        "sampleDeltaMs": 28.5,
+        "requestedTimeDeltaMs": 26.09992027282715,
+        "bodyStepMetres": 0.20879900815387903,
+        "cameraWorldStepMetres": 0.4558284958356124,
+        "cameraRelativeStepMetres": 0.2987999999999745,
+        "rotationRadians": 0.04046937078672783,
+        "conservativeMovementBudgetMetres": 0.5075990081538528,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          7.790606373178457,
+          5.6355025987481495,
+          10.444469513255054
+        ],
+        "cameraAfter": [
+          8.178767364366408,
+          5.640246579718393,
+          10.205538231962088
+        ],
+        "bodyBefore": [
+          7.519062313247484,
+          4.059999942779541,
+          6.692398250078053
+        ],
+        "bodyAfter": [
+          7.727861321401329,
+          4.059999942779541,
+          6.692398368326068
+        ],
+        "qBefore": [
+          0.009795831143622575,
+          -0.07250592932155764,
+          0.0007121647124939804,
+          0.99731962014534
+        ],
+        "qAfter": [
+          0.009858195325468251,
+          -0.052312050651076934,
+          0.000516434720753695,
+          0.9985819939478098
+        ]
+      }
+    ],
+    "largestRelativeSteps": [
+      {
+        "index": 406,
+        "at": 25261,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 29.200000000000728,
+        "sampleDeltaMs": 25.299999952316284,
+        "requestedTimeDeltaMs": 27.199983596801758,
+        "bodyStepMetres": 0.2175986086713632,
+        "cameraWorldStepMetres": 0.34572103981913654,
+        "cameraRelativeStepMetres": 0.40850048916185616,
+        "rotationRadians": 0.0471415685351812,
+        "conservativeMovementBudgetMetres": 0.567998608671372,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          6.88386663841463,
+          5.606537632083068,
+          11.903292852981284
+        ],
+        "cameraAfter": [
+          6.88386663841463,
+          5.6134005810018355,
+          11.557639938476338
+        ],
+        "bodyBefore": [
+          6.254266565146225,
+          4.059999942779541,
+          6.692396171583499
+        ],
+        "bodyAfter": [
+          6.471865173816581,
+          4.059999942779541,
+          6.692396833773977
+        ],
+        "qBefore": [
+          0.009917757298882448,
+          -0.01825936425049405,
+          0.00018113105340372161,
+          0.9997840771380938
+        ],
+        "qAfter": [
+          0.009882666354684183,
+          -0.04181779985875775,
+          0.0004136534594926584,
+          0.9990762900857525
+        ]
+      },
+      {
+        "index": 413,
+        "at": 25444.3,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 29.200000000000728,
+        "sampleDeltaMs": 26.09999990463257,
+        "requestedTimeDeltaMs": 27.80008316040039,
+        "bodyStepMetres": 0.22240034820541985,
+        "cameraWorldStepMetres": 0.5035164961759317,
+        "cameraRelativeStepMetres": 0.38028851555063653,
+        "rotationRadians": 0.03024128677247036,
+        "conservativeMovementBudgetMetres": 0.5728003482054286,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          8.178767364366408,
+          5.640246579718393,
+          10.205538231962088
+        ],
+        "cameraAfter": [
+          8.534817834656039,
+          5.64676824073943,
+          9.84956858091674
+        ],
+        "bodyBefore": [
+          7.727861321401329,
+          4.059999942779541,
+          6.692398368326068
+        ],
+        "bodyAfter": [
+          7.950261669606724,
+          4.059999942779541,
+          6.69239847423221
+        ],
+        "qBefore": [
+          0.009858195325468251,
+          -0.052312050651076934,
+          0.000516434720753695,
+          0.9985819939478098
+        ],
+        "qAfter": [
+          0.009977846015887241,
+          -0.03720782427790234,
+          0.0003715297405182785,
+          0.9992576656533789
+        ]
+      },
+      {
+        "index": 415,
+        "at": 25498.5,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 29.200000000000728,
+        "sampleDeltaMs": 24.699999928474426,
+        "requestedTimeDeltaMs": 27.60004997253418,
+        "bodyStepMetres": 0.2207998392116132,
+        "cameraWorldStepMetres": 0.4141651508178433,
+        "cameraRelativeStepMetres": 0.3504000000000104,
+        "rotationRadians": 0,
+        "conservativeMovementBudgetMetres": 0.571199839211622,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          8.985461465065015,
+          5.648698992584301,
+          9.779831211198063
+        ],
+        "cameraAfter": [
+          9.20626130427662,
+          5.6417431743985595,
+          10.130162225739259
+        ],
+        "bodyBefore": [
+          8.165461465065015,
+          4.059999942779541,
+          6.69239854331551
+        ],
+        "bodyAfter": [
+          8.38626130427662,
+          4.059999942779541,
+          6.692398604908819
+        ],
+        "qBefore": [
+          0.009926028646819325,
+          0,
+          0,
+          0.9999507357641688
+        ],
+        "qAfter": [
+          0.009926028646819325,
+          0,
+          0,
+          0.9999507357641688
+        ]
+      },
+      {
+        "index": 518,
+        "at": 28402.7,
+        "phase": "wall-contact",
+        "rafDeltaMs": 29.200000000000728,
+        "sampleDeltaMs": 32,
+        "requestedTimeDeltaMs": 31.400203704833984,
+        "bodyStepMetres": 0.1181150550610576,
+        "cameraWorldStepMetres": 0.369771992222345,
+        "cameraRelativeStepMetres": 0.35040000000000937,
+        "rotationRadians": 0.08049795081059989,
+        "conservativeMovementBudgetMetres": 0.4685150550610664,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          9.617459220886225,
+          7.201492305279556,
+          6.971738338057198
+        ],
+        "cameraAfter": [
+          9.267059220886217,
+          7.08337728349967,
+          6.971649670059834
+        ],
+        "bodyBefore": [
+          8.797459220886225,
+          5.659909445368612,
+          1.5112908408609333
+        ],
+        "bodyAfter": [
+          8.797459220886227,
+          5.541794423588726,
+          1.5112021728635692
+        ],
+        "qBefore": [
+          0.009926028646819332,
+          0,
+          0,
+          0.9999507357641688
+        ],
+        "qAfter": [
+          0.009885882677782086,
+          0.04023612690023179,
+          -0.0003981115226637748,
+          0.999141213704532
+        ]
+      },
+      {
+        "index": 407,
+        "at": 25286,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 25,
+        "sampleDeltaMs": 26.600000023841858,
+        "requestedTimeDeltaMs": 25.39992332458496,
+        "bodyStepMetres": 0.20319898652667046,
+        "cameraWorldStepMetres": 0.26777871427146416,
+        "cameraRelativeStepMetres": 0.3361480317234179,
+        "rotationRadians": 0.04850184992050829,
+        "conservativeMovementBudgetMetres": 0.5031989865266705,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          6.88386663841463,
+          5.6134005810018355,
+          11.557639938476338
+        ],
+        "cameraAfter": [
+          6.88386663841463,
+          5.618716286065954,
+          11.289913990730234
+        ],
+        "bodyBefore": [
+          6.471865173816581,
+          4.059999942779541,
+          6.692396833773977
+        ],
+        "bodyAfter": [
+          6.675064160342792,
+          4.059999942779541,
+          6.692397265725354
+        ],
+        "qBefore": [
+          0.009882666354684183,
+          -0.04181779985875775,
+          0.0004136534594926584,
+          0.9990762900857525
+        ],
+        "qAfter": [
+          0.009818010581810619,
+          -0.06603163167030053,
+          0.0006497488381179942,
+          0.9977690154106916
+        ]
+      },
+      {
+        "index": 408,
+        "at": 25311,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 25,
+        "sampleDeltaMs": 25.700000047683716,
+        "requestedTimeDeltaMs": 26.49998664855957,
+        "bodyStepMetres": 0.21199958161354848,
+        "cameraWorldStepMetres": 0.24258393867369177,
+        "cameraRelativeStepMetres": 0.32216603341607597,
+        "rotationRadians": 0.054654518066432435,
+        "conservativeMovementBudgetMetres": 0.5119995816135485,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          6.88386663841463,
+          5.618716286065954,
+          11.289913990730234
+        ],
+        "cameraAfter": [
+          6.88386663841463,
+          5.623531845745462,
+          11.047377853861077
+        ],
+        "bodyBefore": [
+          6.675064160342792,
+          4.059999942779541,
+          6.692397265725354
+        ],
+        "bodyAfter": [
+          6.887063741956074,
+          4.059999942779541,
+          6.692397602129424
+        ],
+        "qBefore": [
+          0.009818010581810619,
+          -0.06603163167030053,
+          0.0006497488381179942,
+          0.9977690154106916
+        ],
+        "qAfter": [
+          0.009710843504173401,
+          -0.09326982010727086,
+          0.0009097377537844606,
+          0.9955930958744212
+        ]
+      },
+      {
+        "index": 405,
+        "at": 25231.8,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 20.799999999999272,
+        "sampleDeltaMs": 27.399999976158142,
+        "requestedTimeDeltaMs": 23.800134658813477,
+        "bodyStepMetres": 0.19039992673255562,
+        "cameraWorldStepMetres": 0.24959939550564236,
+        "cameraRelativeStepMetres": 0.31393039371713166,
+        "rotationRadians": 0.036522557511388956,
+        "conservativeMovementBudgetMetres": 0.4399999267325469,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          6.88386663841463,
+          5.601582802690485,
+          12.152843064166273
+        ],
+        "cameraAfter": [
+          6.88386663841463,
+          5.606537632083068,
+          11.903292852981284
+        ],
+        "bodyBefore": [
+          6.06386663841463,
+          4.059999942779541,
+          6.692395566970008
+        ],
+        "bodyAfter": [
+          6.254266565146225,
+          4.059999942779541,
+          6.692396171583499
+        ],
+        "qBefore": [
+          0.00992602864681933,
+          0,
+          0,
+          0.9999507357641688
+        ],
+        "qAfter": [
+          0.009917757298882448,
+          -0.01825936425049405,
+          0.00018113105340372161,
+          0.9997840771380938
+        ]
+      },
+      {
+        "index": 411,
+        "at": 25390.2,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 25.100000000002183,
+        "sampleDeltaMs": 26.100000023841858,
+        "requestedTimeDeltaMs": 27.199983596801758,
+        "bodyStepMetres": 0.21759941052219264,
+        "cameraWorldStepMetres": 0.4762356663165371,
+        "cameraRelativeStepMetres": 0.3012000000000258,
+        "rotationRadians": 0.04196722413752545,
+        "conservativeMovementBudgetMetres": 0.5187994105222189,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          7.36912420843788,
+          5.631101508250641,
+          10.666131023400558
+        ],
+        "cameraAfter": [
+          7.790606373178457,
+          5.6355025987481495,
+          10.444469513255054
+        ],
+        "bodyBefore": [
+          7.301462902725345,
+          4.059999942779541,
+          6.692398097018681
+        ],
+        "bodyAfter": [
+          7.519062313247484,
+          4.059999942779541,
+          6.692398250078053
+        ],
+        "qBefore": [
+          0.009710171690512014,
+          -0.09341575006177988,
+          0.0009111106096975746,
+          0.9955794192748225
+        ],
+        "qAfter": [
+          0.009795831143622575,
+          -0.07250592932155764,
+          0.0007121647124939804,
+          0.99731962014534
+        ]
+      }
+    ],
+    "largestRotationSteps": [
+      {
+        "index": 683,
+        "at": 31886,
+        "phase": "wall-look-around",
+        "rafDeltaMs": 20.900000000001455,
+        "sampleDeltaMs": 21.300000071525574,
+        "requestedTimeDeltaMs": 21.600008010864258,
+        "bodyStepMetres": 0,
+        "cameraWorldStepMetres": 0.015424944830333152,
+        "cameraRelativeStepMetres": 0.015424944830333152,
+        "rotationRadians": 0.08360000000000153,
+        "conservativeMovementBudgetMetres": 0.25080000000001745,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          8.03025516536108,
+          6.562045916810682,
+          1.2486114245609286
+        ],
+        "cameraAfter": [
+          8.045637229649044,
+          6.561986005064013,
+          1.2474636302229163
+        ],
+        "bodyBefore": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "bodyAfter": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "qBefore": [
+          0.004558368595868433,
+          -0.989119831022046,
+          0.05564498866240028,
+          0.136105901383534
+        ],
+        "qAfter": [
+          0.0044773064820651,
+          -0.9939779717580317,
+          0.055131086912864266,
+          0.0945955001163437
+        ]
+      },
+      {
+        "index": 681,
+        "at": 31844.3,
+        "phase": "wall-look-around",
+        "rafDeltaMs": 20.899999999997817,
+        "sampleDeltaMs": 22.600000023841858,
+        "requestedTimeDeltaMs": 20.600080490112305,
+        "bodyStepMetres": 0,
+        "cameraWorldStepMetres": 0.14949404247607032,
+        "cameraRelativeStepMetres": 0.14949404247607032,
+        "rotationRadians": 0.08359999999999092,
+        "conservativeMovementBudgetMetres": 0.2507999999999738,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          7.995951984065229,
+          6.565045246901362,
+          1.3976279786973698
+        ],
+        "cameraAfter": [
+          8.01517437158029,
+          6.562086987978326,
+          1.249404440559184
+        ],
+        "bodyBefore": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "bodyAfter": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "qBefore": [
+          0.004764589279082154,
+          -0.9742266686558084,
+          0.0572861586726567,
+          0.21812380152871588
+        ],
+        "qAfter": [
+          0.004657243591093873,
+          -0.982551137057023,
+          0.05640011347727271,
+          0.17717392683415695
+        ]
+      },
+      {
+        "index": 682,
+        "at": 31865.1,
+        "phase": "wall-look-around",
+        "rafDeltaMs": 20.799999999999272,
+        "sampleDeltaMs": 21.399999976158142,
+        "requestedTimeDeltaMs": 21.399974822998047,
+        "bodyStepMetres": 0,
+        "cameraWorldStepMetres": 0.015101685411668706,
+        "cameraRelativeStepMetres": 0.015101685411668706,
+        "rotationRadians": 0.08320000000000821,
+        "conservativeMovementBudgetMetres": 0.24959999999999127,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          8.01517437158029,
+          6.562086987978326,
+          1.249404440559184
+        ],
+        "cameraAfter": [
+          8.03025516536108,
+          6.562045916810682,
+          1.2486114245609286
+        ],
+        "bodyBefore": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "bodyAfter": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "qBefore": [
+          0.004657243591093873,
+          -0.982551137057023,
+          0.05640011347727271,
+          0.17717392683415695
+        ],
+        "qAfter": [
+          0.004558368595868433,
+          -0.989119831022046,
+          0.05564498866240028,
+          0.136105901383534
+        ]
+      },
+      {
+        "index": 680,
+        "at": 31823.4,
+        "phase": "wall-look-around",
+        "rafDeltaMs": 20.80000000000291,
+        "sampleDeltaMs": 19.5,
+        "requestedTimeDeltaMs": 19.40011978149414,
+        "bodyStepMetres": 0,
+        "cameraWorldStepMetres": 0.2496000000000348,
+        "cameraRelativeStepMetres": 0.2496000000000348,
+        "rotationRadians": 0.08320000000000288,
+        "conservativeMovementBudgetMetres": 0.2496000000000349,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          7.988838916031737,
+          6.570000076293946,
+          1.647077400281904
+        ],
+        "cameraAfter": [
+          7.995951984065229,
+          6.565045246901362,
+          1.3976279786973698
+        ],
+        "bodyBefore": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "bodyAfter": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "qBefore": [
+          0.004841972170655524,
+          -0.9642597872981113,
+          0.05792511406291677,
+          0.25850396334698184
+        ],
+        "qAfter": [
+          0.004764589279082154,
+          -0.9742266686558084,
+          0.0572861586726567,
+          0.21812380152871588
+        ]
+      },
+      {
+        "index": 518,
+        "at": 28402.7,
+        "phase": "wall-contact",
+        "rafDeltaMs": 29.200000000000728,
+        "sampleDeltaMs": 32,
+        "requestedTimeDeltaMs": 31.400203704833984,
+        "bodyStepMetres": 0.1181150550610576,
+        "cameraWorldStepMetres": 0.369771992222345,
+        "cameraRelativeStepMetres": 0.35040000000000937,
+        "rotationRadians": 0.08049795081059989,
+        "conservativeMovementBudgetMetres": 0.4685150550610664,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          9.617459220886225,
+          7.201492305279556,
+          6.971738338057198
+        ],
+        "cameraAfter": [
+          9.267059220886217,
+          7.08337728349967,
+          6.971649670059834
+        ],
+        "bodyBefore": [
+          8.797459220886225,
+          5.659909445368612,
+          1.5112908408609333
+        ],
+        "bodyAfter": [
+          8.797459220886227,
+          5.541794423588726,
+          1.5112021728635692
+        ],
+        "qBefore": [
+          0.009926028646819332,
+          0,
+          0,
+          0.9999507357641688
+        ],
+        "qAfter": [
+          0.009885882677782086,
+          0.04023612690023179,
+          -0.0003981115226637748,
+          0.999141213704532
+        ]
+      },
+      {
+        "index": 414,
+        "at": 25469.3,
+        "phase": "approach-ticket-house",
+        "rafDeltaMs": 25,
+        "sampleDeltaMs": 28.40000009536743,
+        "requestedTimeDeltaMs": 26.900053024291992,
+        "bodyStepMetres": 0.21519979545830156,
+        "cameraWorldStepMetres": 0.4560117434520165,
+        "cameraRelativeStepMetres": 0.2455622886145827,
+        "rotationRadians": 0.07443663465412644,
+        "conservativeMovementBudgetMetres": 0.5151997954583016,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          8.534817834656039,
+          5.64676824073943,
+          9.84956858091674
+        ],
+        "cameraAfter": [
+          8.985461465065015,
+          5.648698992584301,
+          9.779831211198063
+        ],
+        "bodyBefore": [
+          7.950261669606724,
+          4.059999942779541,
+          6.69239847423221
+        ],
+        "bodyAfter": [
+          8.165461465065015,
+          4.059999942779541,
+          6.69239854331551
+        ],
+        "qBefore": [
+          0.009977846015887241,
+          -0.03720782427790234,
+          0.0003715297405182785,
+          0.9992576656533789
+        ],
+        "qAfter": [
+          0.009926028646819325,
+          0,
+          0,
+          0.9999507357641688
+        ]
+      },
+      {
+        "index": 624,
+        "at": 30873.5,
+        "phase": "wall-look-around",
+        "rafDeltaMs": 16.799999999999272,
+        "sampleDeltaMs": 12.5,
+        "requestedTimeDeltaMs": 13.700008392333984,
+        "bodyStepMetres": 8.881784197001252e-16,
+        "cameraWorldStepMetres": 0.2015999999999913,
+        "cameraRelativeStepMetres": 0.20159999999999104,
+        "rotationRadians": 0.06720000000001684,
+        "conservativeMovementBudgetMetres": 0.20159999999999217,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          7.659894161014758,
+          6.5468390943045645,
+          1.8198950842632655
+        ],
+        "cameraAfter": [
+          7.85440892684197,
+          6.550799441845919,
+          1.7670662898180642
+        ],
+        "bodyBefore": [
+          8.79745922088623,
+          4.920000076293945,
+          1.510940694808966
+        ],
+        "bodyAfter": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089652
+        ],
+        "qBefore": [
+          0.01462949278093538,
+          -0.8338510147428775,
+          0.02307587060264397,
+          0.5513129486500168
+        ],
+        "qAfter": [
+          0.01832710855491733,
+          -0.8511529639521054,
+          0.030433371926560798,
+          0.5237141958365666
+        ]
+      },
+      {
+        "index": 651,
+        "at": 31286,
+        "phase": "wall-look-around",
+        "rafDeltaMs": 16.700000000000728,
+        "sampleDeltaMs": 16.600000023841858,
+        "requestedTimeDeltaMs": 16.499996185302734,
+        "bodyStepMetres": 0,
+        "cameraWorldStepMetres": 0.013311031482826861,
+        "cameraRelativeStepMetres": 0.013311031482826861,
+        "rotationRadians": 0.066800000000011,
+        "conservativeMovementBudgetMetres": 0.20040000000000874,
+        "worldBudgetExceeded": false,
+        "relativeBudgetExceeded": false,
+        "safetyClamped": false,
+        "anticipating": false,
+        "cameraBefore": [
+          8.048876363222654,
+          6.569646322166527,
+          1.8725540606896587
+        ],
+        "cameraAfter": [
+          8.056120064432239,
+          6.570000076293946,
+          1.8613921966006997
+        ],
+        "bodyBefore": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089605
+        ],
+        "bodyAfter": [
+          8.79745922088623,
+          4.920000076293945,
+          1.5109406948089605
+        ],
+        "qBefore": [
+          0.012842079530018851,
+          -0.9603656772182118,
+          0.052146136264435906,
+          0.2735207990030028
+        ],
+        "qAfter": [
+          0.012744691474169671,
+          -0.9506297734381999,
+          0.05331675422262641,
+          0.3054470992025114
+        ]
+      }
+    ],
+    "allMovementBudgetExceptions": [],
+    "budgetScope": "Conservative reference equals unchanged12m/s follow cap with min(dt,.05), plus actual displayed-body translation. Does not pretend every arbitrary camera mode/input must use the comfort-only angular cap.",
+    "largestWorldStepInterpretation": "At index261/RAF21277.7, the1.605600617m world camera step equals the displayed body step exactly; relative camera step and rotation are both0. RAF delta200ms differs from sample delta28.2ms and requested-time delta200.7ms. This is the retained sprint render-stall/body-advance event, not a2m camera-only radial recovery; it still represents visible stutter and is not filtered out.",
+    "angularFourRadReferenceExceptions": []
+  },
+  "queryWork": {
+    "raycasts": {
+      "samples": 1534,
+      "min": 3,
+      "mean": 4.458930899608866,
+      "p95": 11,
+      "max": 16
+    },
+    "floorSamples": {
+      "samples": 1534,
+      "min": 24,
+      "mean": 30.852672750977835,
+      "p95": 108,
+      "max": 120
+    },
+    "trajectoryChecks": {
+      "samples": 1534,
+      "min": 1,
+      "mean": 1.8846153846153846,
+      "p95": 2,
+      "max": 6
+    },
+    "trajectorySlides": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 0.01955671447196871,
+      "p95": 0,
+      "max": 2
+    },
+    "trajectoryEscapes": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "anticipationChecks": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 0.12255541069100391,
+      "p95": 1,
+      "max": 1
+    },
+    "anticipationMeshes": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 156.59973924380705,
+      "p95": 1449,
+      "max": 1449
+    },
+    "anticipationInstances": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 25.423728813559322,
+      "p95": 442,
+      "max": 442
+    },
+    "anticipationBoundsTests": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 2689.882007822686,
+      "p95": 24686,
+      "max": 32769
+    },
+    "anticipationTriangles": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 8.89374185136897,
+      "p95": 72,
+      "max": 284
+    },
+    "anticipationBvhNodes": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 8.468057366362451,
+      "p95": 82,
+      "max": 158
+    },
+    "anticipationUnknowns": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "anticipationBudgetLimited": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 0.014341590612777053,
+      "p95": 0,
+      "max": 1
+    },
+    "anticipationMs": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 0.14237288071869872,
+      "p95": 1.2999999523162842,
+      "max": 3.600000023841858
+    }
+  },
+  "safetyEvents": [],
+  "anticipation": {
+    "frames": 170,
+    "queryFrames": 188,
+    "maxQueriesPerFrame": 1,
+    "budgetLimitedFrames": 22,
+    "budgetEvents": [
+      {
+        "index": 706,
+        "at": 32323.5,
+        "phase": "wall-backpedal",
+        "p": [
+          8.796828238783247,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.410419656832037,
+          6.56421293004548,
+          1.3321288610420812
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 108,
+          "shoulderChecks": 1,
+          "shoulderClamped": false,
+          "trajectoryChecks": 2,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 0,
+          "anticipationBvhNodes": 52,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 3.600000023841858,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14278,
+          "triangleCandidates": 1661,
+          "trajectoryLimited": true,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 708,
+        "at": 32369.3,
+        "phase": "wall-backpedal",
+        "p": [
+          8.753068551322599,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.753068551322599,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 108,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 2,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 9,
+          "anticipationBvhNodes": 62,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 2.5,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14278,
+          "triangleCandidates": 1661,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 709,
+        "at": 32390.1,
+        "phase": "wall-backpedal",
+        "p": [
+          8.72544292700979,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.72544292700979,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 12,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 2,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 2,
+          "anticipationBvhNodes": 62,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.8000000715255737,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 17388,
+          "broadPhaseRejected": 15574,
+          "triangleCandidates": 1814,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 710,
+        "at": 32410.9,
+        "phase": "wall-backpedal",
+        "p": [
+          8.696917353722656,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.696917353722656,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 12,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 2,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 0,
+          "anticipationBvhNodes": 62,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.6999999284744263,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 17388,
+          "broadPhaseRejected": 15574,
+          "triangleCandidates": 1814,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 711,
+        "at": 32431.8,
+        "phase": "wall-backpedal",
+        "p": [
+          8.668892823821674,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.668892823821674,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 0,
+          "anticipationBvhNodes": 62,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.5,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 712,
+        "at": 32452.6,
+        "phase": "wall-backpedal",
+        "p": [
+          8.643233880320658,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.643233880320658,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 0,
+          "anticipationBvhNodes": 62,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.5999999046325684,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14274,
+          "triangleCandidates": 1665,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 713,
+        "at": 32473.4,
+        "phase": "wall-backpedal",
+        "p": [
+          8.615960793422959,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.615960793422959,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 9,
+          "anticipationBvhNodes": 62,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.7000000476837158,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14274,
+          "triangleCandidates": 1665,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 714,
+        "at": 32494.4,
+        "phase": "wall-backpedal",
+        "p": [
+          8.588937940419394,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.588937940419394,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 24,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.600000023841858,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 715,
+        "at": 32515.1,
+        "phase": "wall-backpedal",
+        "p": [
+          8.56283020878198,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.56283020878198,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 31,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.600000023841858,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 716,
+        "at": 32531.8,
+        "phase": "wall-backpedal",
+        "p": [
+          8.534578401991807,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.534578401991807,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 56,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.5999999046325684,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 717,
+        "at": 32552.6,
+        "phase": "wall-backpedal",
+        "p": [
+          8.508187283365604,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.508187283365604,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 41,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.7000000476837158,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 718,
+        "at": 32573.4,
+        "phase": "wall-backpedal",
+        "p": [
+          8.481257722313034,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.481257722313034,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 49,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.7000000476837158,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 719,
+        "at": 32594.3,
+        "phase": "wall-backpedal",
+        "p": [
+          8.452728138955818,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.452728138955818,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 49,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.5,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 720,
+        "at": 32615.1,
+        "phase": "wall-backpedal",
+        "p": [
+          8.425123574768,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.425123574768,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 49,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 2,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 721,
+        "at": 32636,
+        "phase": "wall-backpedal",
+        "p": [
+          8.397382132913227,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.397382132913227,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 49,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.600000023841858,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14274,
+          "triangleCandidates": 1665,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 722,
+        "at": 32656.8,
+        "phase": "wall-backpedal",
+        "p": [
+          8.369239093779766,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.369239093779766,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 56,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.7999999523162842,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14274,
+          "triangleCandidates": 1665,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 723,
+        "at": 32681.8,
+        "phase": "wall-backpedal",
+        "p": [
+          8.341360810978168,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.341360810978168,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 49,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.600000023841858,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14274,
+          "triangleCandidates": 1665,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 724,
+        "at": 32698.6,
+        "phase": "wall-backpedal",
+        "p": [
+          8.315455887613062,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.315455887613062,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 67,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.7000000476837158,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14274,
+          "triangleCandidates": 1665,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 725,
+        "at": 32719.3,
+        "phase": "wall-backpedal",
+        "p": [
+          8.288315205714232,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.288315205714232,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 67,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.7999999523162842,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14274,
+          "triangleCandidates": 1665,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 726,
+        "at": 32744.2,
+        "phase": "wall-backpedal",
+        "p": [
+          8.259501307178866,
+          4.920000076293945,
+          1.5109406948089603
+        ],
+        "camera": [
+          8.259501307178866,
+          6.570000076293946,
+          1.5109406948089603
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 57,
+          "anticipationBvhNodes": 60,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.600000023841858,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14275,
+          "triangleCandidates": 1664,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 728,
+        "at": 32781.8,
+        "phase": "wall-backpedal",
+        "p": [
+          8.205452794823406,
+          4.920000076293945,
+          1.4793154192132236
+        ],
+        "camera": [
+          8.205452794823406,
+          6.570000076293946,
+          1.4793154192132236
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 72,
+          "anticipationBvhNodes": 72,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.600000023841858,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14277,
+          "triangleCandidates": 1662,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      },
+      {
+        "index": 729,
+        "at": 32806.7,
+        "phase": "wall-backpedal",
+        "p": [
+          8.17650295875709,
+          4.920000076293945,
+          1.4718537855121183
+        ],
+        "camera": [
+          8.17650295875709,
+          6.570000076293946,
+          1.4718537855121183
+        ],
+        "stats": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 120,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 1,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "anticipationChecks": 1,
+          "anticipationMeshes": 1158,
+          "anticipationInstances": 18,
+          "anticipationBoundsTests": 32769,
+          "anticipationTriangles": 67,
+          "anticipationBvhNodes": 72,
+          "anticipationUnknowns": 0,
+          "anticipationBudgetLimited": 1,
+          "anticipationMs": 1.6999999284744263,
+          "anticipating": true,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14277,
+          "triangleCandidates": 1662,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "occlusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    ],
+    "unknownFrames": 0,
+    "scope": "Budget-limited prediction means a conservative possible-occlusion warning, NOT that every local triangle was queried exactly. Current real visibility/sweep/terrain logic remains separate.",
+    "budgetLimitedPhaseCounts": {
+      "wall-backpedal": 22
+    }
+  },
+  "softFade": {
+    "activeFrames": 68,
+    "shaderCompiles": {
+      "samples": 1534,
+      "min": 3,
+      "mean": 3,
+      "p95": 3,
+      "max": 3
+    },
+    "lateRegistrations": {
+      "samples": 1534,
+      "min": 0,
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+    },
+    "preparationRegistrations": {
+      "samples": 1534,
+      "min": 3,
+      "mean": 3,
+      "p95": 3,
+      "max": 3
+    },
+    "firstActive": {
+      "index": 470,
+      "at": 26919.3,
+      "phase": "wall-contact",
+      "p": [
+        8.797459211462098,
+        5.1673279944152455,
+        2.0501121640862667
+      ],
+      "camera": [
+        9.617459211462098,
+        6.70891085432619,
+        7.510559661282531
+      ],
+      "stats": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 5,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 2,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 0,
+        "anticipationChecks": 0,
+        "anticipationMeshes": 0,
+        "anticipationInstances": 0,
+        "anticipationBoundsTests": 0,
+        "anticipationTriangles": 0,
+        "anticipationBvhNodes": 0,
+        "anticipationUnknowns": 0,
+        "anticipationBudgetLimited": 0,
+        "anticipationMs": 0,
+        "anticipating": false,
+        "softOcclusions": 1,
+        "softContactRays": 1,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 5796,
+        "broadPhaseRejected": 5204,
+        "triangleCandidates": 592,
+        "trajectoryLimited": false,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 1,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    "lastActive": {
+      "index": 544,
+      "at": 29202.6,
+      "phase": "wall-contact",
+      "p": [
+        8.79745922088623,
+        4.920000076293945,
+        1.5109407826128356
+      ],
+      "camera": [
+        9.94358137137775,
+        6.4615829362048895,
+        6.961640848897508
+      ],
+      "stats": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 4,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 2,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 0,
+        "anticipationChecks": 0,
+        "anticipationMeshes": 0,
+        "anticipationInstances": 0,
+        "anticipationBoundsTests": 0,
+        "anticipationTriangles": 0,
+        "anticipationBvhNodes": 0,
+        "anticipationUnknowns": 0,
+        "anticipationBudgetLimited": 0,
+        "anticipationMs": 0,
+        "anticipating": false,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 5796,
+        "broadPhaseRejected": 5199,
+        "triangleCandidates": 597,
+        "trajectoryLimited": false,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 1,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    "tail": {
+      "registeredMaterials": 3,
+      "activeMaterials": 0,
+      "shaderCompiles": 3,
+      "preparationRegistrations": 3,
+      "lateRegistrations": 0,
+      "localRadius": 0.65
+    }
+  },
+  "terrain": {
+    "floorSamples": {
+      "samples": 1534,
+      "min": 24,
+      "mean": 30.852672750977835,
+      "p95": 108,
+      "max": 120
+    },
+    "everyFrameFloorCountMultipleOf12": true,
+    "limit": "Raw capture has query counts, not each queried floor height or source triangle hit. This read-only audit cannot independently prove all terrain clearances or wall crossings without the forbidden geometry replay; no such proof is claimed."
+  },
+  "retainedCpuWindows": {
+    "camera": {
+      "largestRetainedWindow": {
+        "at": 32431.8,
+        "phase": "wall-backpedal",
+        "calls": 840,
+        "triangles": 9383881,
+        "heap": 495501779,
+        "samples": 7,
+        "meanMs": 12.371428574834551,
+        "p95Ms": 14.800000071525574,
+        "maxMs": 14.800000071525574
+      },
+      "lastRetainedWindow": {
+        "at": 41223.3,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 427808472,
+        "samples": 138,
+        "meanMs": 1.2318840579710144,
+        "p95Ms": 1.399999976158142,
+        "maxMs": 1.600000023841858
+      },
+      "scope": "Maxima and means are from retained CPU sample windows, often overlapping. They are not a per-frame GPU timer and the last window is not the whole-run maximum."
+    },
+    "renderSubmit": {
+      "largestRetainedWindow": {
+        "at": 21277.7,
+        "phase": "sprint-entry",
+        "calls": 7971,
+        "triangles": 38365601,
+        "heap": 462831908,
+        "samples": 180,
+        "meanMs": 17.81944444378217,
+        "p95Ms": 18.700000047683716,
+        "maxMs": 197.60000002384186
+      },
+      "lastRetainedWindow": {
+        "at": 41223.3,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 427808472,
+        "samples": 138,
+        "meanMs": 5.3528985519340075,
+        "p95Ms": 6,
+        "maxMs": 7
+      },
+      "scope": "Maxima and means are from retained CPU sample windows, often overlapping. They are not a per-frame GPU timer and the last window is not the whole-run maximum."
+    },
+    "frameCpu": {
+      "largestRetainedWindow": {
+        "at": 21277.7,
+        "phase": "sprint-entry",
+        "calls": 7971,
+        "triangles": 38365601,
+        "heap": 462831908,
+        "samples": 180,
+        "meanMs": 20.252222214804757,
+        "p95Ms": 21.299999952316284,
+        "maxMs": 199.80000007152557
+      },
+      "lastRetainedWindow": {
+        "at": 41223.3,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 427808472,
+        "samples": 138,
+        "meanMs": 8.217391305211661,
+        "p95Ms": 9,
+        "maxMs": 10.5
+      },
+      "scope": "Maxima and means are from retained CPU sample windows, often overlapping. They are not a per-frame GPU timer and the last window is not the whole-run maximum."
+    },
+    "frameInterval": {
+      "largestRetainedWindow": {
+        "at": 21277.7,
+        "phase": "sprint-entry",
+        "calls": 7971,
+        "triangles": 38365601,
+        "heap": 462831908,
+        "samples": 180,
+        "meanMs": 21.64333333333333,
+        "p95Ms": 25,
+        "maxMs": 200
+      },
+      "lastRetainedWindow": {
+        "at": 41223.3,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 427808472,
+        "samples": 138,
+        "meanMs": 8.997101449275405,
+        "p95Ms": 12.5,
+        "maxMs": 16.60000000000582
+      },
+      "scope": "Maxima and means are from retained CPU sample windows, often overlapping. They are not a per-frame GPU timer and the last window is not the whole-run maximum."
+    },
+    "prediction": {
+      "largestRetainedWindow": {
+        "at": 25702.6,
+        "phase": "approach-ticket-house",
+        "calls": 6199,
+        "triangles": 30983344,
+        "heap": 497285657,
+        "samples": 51,
+        "meanMs": 0.9862745112063838,
+        "p95Ms": 1.5,
+        "maxMs": 5.700000047683716
+      },
+      "lastRetainedWindow": {
+        "at": 41223.3,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 427808472,
+        "samples": 138,
+        "meanMs": 0.8210144941357599,
+        "p95Ms": 1.100000023841858,
+        "maxMs": 1.7999999523162842
+      },
+      "scope": "Maxima and means are from retained CPU sample windows, often overlapping. They are not a per-frame GPU timer and the last window is not the whole-run maximum."
+    },
+    "stage": {
+      "largestRetainedWindow": {
+        "at": 15752.8,
+        "phase": "idle",
+        "calls": 4209,
+        "triangles": 23528961,
+        "heap": 560912765,
+        "samples": 180,
+        "meanMs": 0.15000000264909533,
+        "p95Ms": 0.2999999523162842,
+        "maxMs": 0.5
+      },
+      "lastRetainedWindow": {
+        "at": 41223.3,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 427808472,
+        "samples": 138,
+        "meanMs": 0.1188405786735424,
+        "p95Ms": 0.20000004768371582,
+        "maxMs": 0.3999999761581421
+      },
+      "scope": "Maxima and means are from retained CPU sample windows, often overlapping. They are not a per-frame GPU timer and the last window is not the whole-run maximum."
+    },
+    "actors": {
+      "largestRetainedWindow": {
+        "at": 40210.9,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 419261322,
+        "samples": 26,
+        "meanMs": 0.17692309159498948,
+        "p95Ms": 0.30000007152557373,
+        "maxMs": 0.8999999761581421
+      },
+      "lastRetainedWindow": {
+        "at": 41223.3,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 427808472,
+        "samples": 138,
+        "meanMs": 0.18550724827724954,
+        "p95Ms": 0.30000007152557373,
+        "maxMs": 0.8999999761581421
+      },
+      "scope": "Maxima and means are from retained CPU sample windows, often overlapping. They are not a per-frame GPU timer and the last window is not the whole-run maximum."
+    },
+    "npcs": {
+      "largestRetainedWindow": {
+        "at": 15752.8,
+        "phase": "idle",
+        "calls": 4209,
+        "triangles": 23528961,
+        "heap": 560912765,
+        "samples": 180,
+        "meanMs": 0.0955555518468221,
+        "p95Ms": 0.20000004768371582,
+        "maxMs": 0.3999999761581421
+      },
+      "lastRetainedWindow": {
+        "at": 41223.3,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "heap": 427808472,
+        "samples": 138,
+        "meanMs": 0.07826087008351865,
+        "p95Ms": 0.19999992847442627,
+        "maxMs": 0.20000004768371582
+      },
+      "scope": "Maxima and means are from retained CPU sample windows, often overlapping. They are not a per-frame GPU timer and the last window is not the whole-run maximum."
+    }
+  },
+  "phaseSummary": [
+    {
+      "phase": "idle",
+      "frames": 1,
+      "startAt": 15752.8,
+      "endAt": 15752.8,
+      "cameraWorldStep": {
+        "samples": 0,
+        "min": null,
+        "mean": null,
+        "p95": null,
+        "max": null
+      },
+      "cameraRelativeStep": {
+        "samples": 0,
+        "min": null,
+        "mean": null,
+        "p95": null,
+        "max": null
+      },
+      "rotation": {
+        "samples": 0,
+        "min": null,
+        "mean": null,
+        "p95": null,
+        "max": null
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 15752.8,
+        "phase": "idle",
+        "calls": 4209,
+        "triangles": 23528961,
+        "samples": 180,
+        "meanMs": 0.7938888960414463,
+        "p95Ms": 1,
+        "maxMs": 1.4000000953674316
+      }
+    },
+    {
+      "phase": "sprint-entry",
+      "frames": 372,
+      "startAt": 15773.6,
+      "endAt": 24381.9,
+      "cameraWorldStep": {
+        "samples": 372,
+        "min": 0,
+        "mean": 0.16484819408518814,
+        "p95": 0.244800601757877,
+        "max": 1.6056006170714205
+      },
+      "cameraRelativeStep": {
+        "samples": 372,
+        "min": 0,
+        "mean": 7.258232247011777e-16,
+        "p95": 7.105427357601002e-15,
+        "max": 7.105427357601002e-15
+      },
+      "rotation": {
+        "samples": 372,
+        "min": 0,
+        "mean": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 17469.4,
+        "phase": "sprint-entry",
+        "calls": 4204,
+        "triangles": 23399755,
+        "samples": 84,
+        "meanMs": 0.9999999985808418,
+        "p95Ms": 1.2999999523162842,
+        "maxMs": 2.1999999284744263
+      }
+    },
+    {
+      "phase": "approach-ticket-house",
+      "frames": 74,
+      "startAt": 24411,
+      "endAt": 26277.7,
+      "cameraWorldStep": {
+        "samples": 74,
+        "min": 0,
+        "mean": 0.14505135059188945,
+        "p95": 0.4560117434520165,
+        "max": 0.5035164961759317
+      },
+      "cameraRelativeStep": {
+        "samples": 74,
+        "min": 0,
+        "mean": 0.05195389549278082,
+        "p95": 0.3361480317234179,
+        "max": 0.40850048916185616
+      },
+      "rotation": {
+        "samples": 74,
+        "min": 0,
+        "mean": 0.0063763615384028255,
+        "p95": 0.04881129433608262,
+        "max": 0.07443663465412644
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 25286,
+        "phase": "approach-ticket-house",
+        "calls": 6147,
+        "triangles": 30936685,
+        "samples": 35,
+        "meanMs": 0.9742857047489711,
+        "p95Ms": 1.5,
+        "maxMs": 2.5
+      }
+    },
+    {
+      "phase": "wall-contact",
+      "frames": 106,
+      "startAt": 26298.5,
+      "endAt": 29448.5,
+      "cameraWorldStep": {
+        "samples": 106,
+        "min": 0,
+        "mean": 0.06854950725999433,
+        "p95": 0.24620806052540228,
+        "max": 0.369771992222345
+      },
+      "cameraRelativeStep": {
+        "samples": 106,
+        "min": 0,
+        "mean": 0.027543951558157725,
+        "p95": 0.21132532679745814,
+        "max": 0.35040000000000937
+      },
+      "rotation": {
+        "samples": 106,
+        "min": 0,
+        "mean": 0.0013334867734691096,
+        "p95": 0,
+        "max": 0.08049795081059989
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 28502.6,
+        "phase": "wall-contact",
+        "calls": 7965,
+        "triangles": 37574593,
+        "samples": 75,
+        "meanMs": 1.7573333263397217,
+        "p95Ms": 2.5,
+        "maxMs": 6.299999952316284
+      }
+    },
+    {
+      "phase": "wall-look-around",
+      "frames": 152,
+      "startAt": 29486,
+      "endAt": 32285.9,
+      "cameraWorldStep": {
+        "samples": 152,
+        "min": 0,
+        "mean": 0.10174513832069239,
+        "p95": 0.24394188818675253,
+        "max": 0.2790225421512127
+      },
+      "cameraRelativeStep": {
+        "samples": 152,
+        "min": 0,
+        "mean": 0.10174513830716247,
+        "p95": 0.24394188816796208,
+        "max": 0.2790225421322683
+      },
+      "rotation": {
+        "samples": 152,
+        "min": 0,
+        "mean": 0.024031733144310907,
+        "p95": 0.06640000000002352,
+        "max": 0.08360000000000153
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 32027.6,
+        "phase": "wall-look-around",
+        "calls": 848,
+        "triangles": 9407772,
+        "samples": 138,
+        "meanMs": 5.805797098339468,
+        "p95Ms": 12,
+        "maxMs": 13
+      }
+    },
+    {
+      "phase": "wall-backpedal",
+      "frames": 196,
+      "startAt": 32302.6,
+      "endAt": 34877.6,
+      "cameraWorldStep": {
+        "samples": 196,
+        "min": 0,
+        "mean": 0.035667515955995766,
+        "p95": 0.15122758665456051,
+        "max": 0.30443977984427734
+      },
+      "cameraRelativeStep": {
+        "samples": 196,
+        "min": 0,
+        "mean": 0.03210086088931113,
+        "p95": 0.15119999999998218,
+        "max": 0.29999999999999966
+      },
+      "rotation": {
+        "samples": 196,
+        "min": 0,
+        "mean": 0.004422715493044631,
+        "p95": 0.04959999999999729,
+        "max": 0.05080000000000357
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 170,
+      "budgetLimitedFrames": 22,
+      "maxAnticipationMs": 3.600000023841858,
+      "cameraCpuRetainedWindow": {
+        "at": 32431.8,
+        "phase": "wall-backpedal",
+        "calls": 840,
+        "triangles": 9383881,
+        "samples": 7,
+        "meanMs": 12.371428574834551,
+        "p95Ms": 14.800000071525574,
+        "maxMs": 14.800000071525574
+      }
+    },
+    {
+      "phase": "wall-slide",
+      "frames": 152,
+      "startAt": 34894.2,
+      "endAt": 36673.4,
+      "cameraWorldStep": {
+        "samples": 152,
+        "min": 2.159024727457219e-9,
+        "mean": 0.020218690777594618,
+        "p95": 0.16499975495985553,
+        "max": 0.25265857291366794
+      },
+      "cameraRelativeStep": {
+        "samples": 152,
+        "min": 0,
+        "mean": 0.017457380802055066,
+        "p95": 0.15000000000000027,
+        "max": 0.20040000000005243
+      },
+      "rotation": {
+        "samples": 152,
+        "min": 0,
+        "mean": 0.000544713557701664,
+        "p95": 0.00477047209333057,
+        "max": 0.011211399882860348
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 35923.4,
+        "phase": "wall-slide",
+        "calls": 1232,
+        "triangles": 8569850,
+        "samples": 87,
+        "meanMs": 2.1390804627846025,
+        "p95Ms": 2.399999976158142,
+        "maxMs": 2.799999952316284
+      }
+    },
+    {
+      "phase": "stop-wall-slide",
+      "frames": 127,
+      "startAt": 36690.1,
+      "endAt": 38110.9,
+      "cameraWorldStep": {
+        "samples": 127,
+        "min": 1.241384775931715e-11,
+        "mean": 0.0000010447750086761859,
+        "p95": 0.000007061453565070514,
+        "max": 0.0000155903310518829
+      },
+      "cameraRelativeStep": {
+        "samples": 127,
+        "min": 0,
+        "mean": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "rotation": {
+        "samples": 127,
+        "min": 0,
+        "mean": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 37144.2,
+        "phase": "stop-wall-slide",
+        "calls": 1232,
+        "triangles": 8569850,
+        "samples": 41,
+        "meanMs": 2.1000000005815087,
+        "p95Ms": 2.200000047683716,
+        "maxMs": 2.5
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "frames": 195,
+      "startAt": 38131.8,
+      "endAt": 39981.7,
+      "cameraWorldStep": {
+        "samples": 195,
+        "min": 2.3578916663901472e-11,
+        "mean": 0.048309011064131886,
+        "p95": 0.08638573881228374,
+        "max": 0.09194796454626422
+      },
+      "cameraRelativeStep": {
+        "samples": 195,
+        "min": 0,
+        "mean": 7.51535585900106e-17,
+        "p95": 8.881784197001252e-16,
+        "max": 8.881784197001252e-16
+      },
+      "rotation": {
+        "samples": 195,
+        "min": 0,
+        "mean": 3.617970180226562e-8,
+        "p95": 5.960464477539063e-8,
+        "max": 5.960464477539063e-8
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 38169.2,
+        "phase": "walk-away-from-wall",
+        "calls": 1232,
+        "triangles": 8569850,
+        "samples": 4,
+        "meanMs": 2.025000035762787,
+        "p95Ms": 2.200000047683716,
+        "maxMs": 2.200000047683716
+      }
+    },
+    {
+      "phase": "stop-after-wall-exit",
+      "frames": 159,
+      "startAt": 39990.1,
+      "endAt": 41406.7,
+      "cameraWorldStep": {
+        "samples": 159,
+        "min": 1.1828937829250208e-10,
+        "mean": 0.0000122218589247517,
+        "p95": 0.00009777046430237135,
+        "max": 0.00020986397686861835
+      },
+      "cameraRelativeStep": {
+        "samples": 159,
+        "min": 0,
+        "mean": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "rotation": {
+        "samples": 159,
+        "min": 5.960464477539063e-8,
+        "mean": 5.960464477539063e-8,
+        "p95": 5.960464477539063e-8,
+        "max": 5.960464477539063e-8
+      },
+      "safetyFrames": 0,
+      "anticipatingFrames": 0,
+      "budgetLimitedFrames": 0,
+      "maxAnticipationMs": 0,
+      "cameraCpuRetainedWindow": {
+        "at": 40615.1,
+        "phase": "stop-after-wall-exit",
+        "calls": 1041,
+        "triangles": 6700091,
+        "samples": 72,
+        "meanMs": 1.2319444417953491,
+        "p95Ms": 1.399999976158142,
+        "maxMs": 1.600000023841858
+      }
+    }
+  ],
+  "tail": {
+    "frames": [
+      {
+        "at": 41348.4,
+        "sampleAt": 41356.700000047684,
+        "phase": "stop-after-wall-exit",
+        "p": [
+          7.569486110096505,
+          4.059999942779541,
+          10.336639810535365
+        ],
+        "camera": [
+          2.125572730473861,
+          5.601582802690485,
+          7.586508167319405
+        ],
+        "q": [
+          -0.004819098383173471,
+          0.8741929564594182,
+          -0.008677691828520578,
+          -0.4854772382223953
+        ],
+        "motion": {
+          "sampleAt": 41356.700000047684,
+          "position": {
+            "x": 7.569155691489901,
+            "y": 4.059999942779541,
+            "z": 10.336639808086792
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "updatedAt": 1794760247.97125,
+          "grounded": true,
+          "blocked": null,
+          "action": null,
+          "prediction": {
+            "pendingEdgeSeq": 1779,
+            "deferredSnapshots": 11,
+            "idleStopHolds": 183,
+            "timelineRebases": 529,
+            "edgeTimelineRebases": 529,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 2,
+            "jumpRejections": 0,
+            "jumpConfirmations": 2,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794760247.959,
+            "latestAuthorityLastSeq": 1924,
+            "latestAuthorityMotionEdgeSeq": 1779,
+            "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+            "acknowledgedEdgeMark": 1794760246.60585,
+            "latestAuthorityLastInputAt": 1794760247.907,
+            "acknowledgedMark": 1794760247.9021502,
+            "inputMarks": 226,
+            "oldestInputMark": 1794760245.97695,
+            "requestedTime": 1794760247.97125,
+            "stateUpdatedAt": 1794760247.97125,
+            "historyFrames": 8,
+            "correctionDistance": 0.00033041860661427646,
+            "remainingDisplayError": 0.0003304186066127377,
+            "hardSnaps": 0,
+            "boundedCorrections": 11,
+            "presentationClamps": 57,
+            "integrationSteps": 2965,
+            "lastReplaySteps": 1,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 13.500000047686626,
+            "clockCorrectionSeconds": 0
+          },
+          "presentation": {
+            "x": 7.569486110096505,
+            "y": 4.059999942779541,
+            "z": 10.336639810535365
+          },
+          "cameraCollision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "anticipationChecks": 0,
+            "anticipationMeshes": 0,
+            "anticipationInstances": 0,
+            "anticipationBoundsTests": 0,
+            "anticipationTriangles": 0,
+            "anticipationBvhNodes": 0,
+            "anticipationUnknowns": 0,
+            "anticipationBudgetLimited": 0,
+            "anticipationMs": 0,
+            "anticipating": false,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 855,
+            "boundsRefreshed": 460,
+            "broadPhaseTests": 4347,
+            "broadPhaseRejected": 3921,
+            "triangleCandidates": 426,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          },
+          "cameraOcclusion": {
+            "registeredMaterials": 3,
+            "activeMaterials": 0,
+            "shaderCompiles": 3,
+            "preparationRegistrations": 3,
+            "lateRegistrations": 0,
+            "localRadius": 0.65
+          }
+        }
+      },
+      {
+        "at": 41356.7,
+        "sampleAt": 41364.800000071526,
+        "phase": "stop-after-wall-exit",
+        "p": [
+          7.569486110096505,
+          4.059999942779541,
+          10.336639810340339
+        ],
+        "camera": [
+          2.125572730473861,
+          5.601582802690485,
+          7.586508167124379
+        ],
+        "q": [
+          -0.004819098383173471,
+          0.8741929564594182,
+          -0.008677691828520578,
+          -0.4854772382223953
+        ],
+        "motion": {
+          "sampleAt": 41364.800000071526,
+          "position": {
+            "x": 7.569155691489901,
+            "y": 4.059999942779541,
+            "z": 10.336639808086792
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "updatedAt": 1794760247.97935,
+          "grounded": true,
+          "blocked": null,
+          "action": null,
+          "prediction": {
+            "pendingEdgeSeq": 1779,
+            "deferredSnapshots": 11,
+            "idleStopHolds": 184,
+            "timelineRebases": 529,
+            "edgeTimelineRebases": 529,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 2,
+            "jumpRejections": 0,
+            "jumpConfirmations": 2,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794760247.959,
+            "latestAuthorityLastSeq": 1924,
+            "latestAuthorityMotionEdgeSeq": 1779,
+            "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+            "acknowledgedEdgeMark": 1794760246.60585,
+            "latestAuthorityLastInputAt": 1794760247.907,
+            "acknowledgedMark": 1794760247.9021502,
+            "inputMarks": 226,
+            "oldestInputMark": 1794760245.98545,
+            "requestedTime": 1794760247.97935,
+            "stateUpdatedAt": 1794760247.97935,
+            "historyFrames": 9,
+            "correctionDistance": 0.00033041860661427646,
+            "remainingDisplayError": 0.0003304186066111526,
+            "hardSnaps": 0,
+            "boundedCorrections": 11,
+            "presentationClamps": 57,
+            "integrationSteps": 2966,
+            "lastReplaySteps": 1,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 13.500000047686626,
+            "clockCorrectionSeconds": 0
+          },
+          "presentation": {
+            "x": 7.569486110096505,
+            "y": 4.059999942779541,
+            "z": 10.336639810340339
+          },
+          "cameraCollision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "anticipationChecks": 0,
+            "anticipationMeshes": 0,
+            "anticipationInstances": 0,
+            "anticipationBoundsTests": 0,
+            "anticipationTriangles": 0,
+            "anticipationBvhNodes": 0,
+            "anticipationUnknowns": 0,
+            "anticipationBudgetLimited": 0,
+            "anticipationMs": 0,
+            "anticipating": false,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 855,
+            "boundsRefreshed": 460,
+            "broadPhaseTests": 4347,
+            "broadPhaseRejected": 3921,
+            "triangleCandidates": 426,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          },
+          "cameraOcclusion": {
+            "registeredMaterials": 3,
+            "activeMaterials": 0,
+            "shaderCompiles": 3,
+            "preparationRegistrations": 3,
+            "lateRegistrations": 0,
+            "localRadius": 0.65
+          }
+        }
+      },
+      {
+        "at": 41365,
+        "sampleAt": 41373,
+        "phase": "stop-after-wall-exit",
+        "p": [
+          7.569486110096505,
+          4.059999942779541,
+          10.336639810160847
+        ],
+        "camera": [
+          2.125572730473861,
+          5.601582802690485,
+          7.586508166944887
+        ],
+        "q": [
+          -0.004819098383173471,
+          0.8741929564594182,
+          -0.008677691828520578,
+          -0.4854772382223953
+        ],
+        "motion": {
+          "sampleAt": 41373,
+          "position": {
+            "x": 7.569155691489901,
+            "y": 4.059999942779541,
+            "z": 10.336639808086792
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "updatedAt": 1794760247.9874501,
+          "grounded": true,
+          "blocked": null,
+          "action": null,
+          "prediction": {
+            "pendingEdgeSeq": 1779,
+            "deferredSnapshots": 11,
+            "idleStopHolds": 185,
+            "timelineRebases": 529,
+            "edgeTimelineRebases": 529,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 2,
+            "jumpRejections": 0,
+            "jumpConfirmations": 2,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794760247.959,
+            "latestAuthorityLastSeq": 1924,
+            "latestAuthorityMotionEdgeSeq": 1779,
+            "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+            "acknowledgedEdgeMark": 1794760246.60585,
+            "latestAuthorityLastInputAt": 1794760247.907,
+            "acknowledgedMark": 1794760247.9021502,
+            "inputMarks": 226,
+            "oldestInputMark": 1794760245.9941502,
+            "requestedTime": 1794760247.9874501,
+            "stateUpdatedAt": 1794760247.9874501,
+            "historyFrames": 10,
+            "correctionDistance": 0.00033041860661427646,
+            "remainingDisplayError": 0.0003304186066097734,
+            "hardSnaps": 0,
+            "boundedCorrections": 11,
+            "presentationClamps": 57,
+            "integrationSteps": 2967,
+            "lastReplaySteps": 1,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 13.500000047686626,
+            "clockCorrectionSeconds": 0
+          },
+          "presentation": {
+            "x": 7.569486110096505,
+            "y": 4.059999942779541,
+            "z": 10.336639810160847
+          },
+          "cameraCollision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "anticipationChecks": 0,
+            "anticipationMeshes": 0,
+            "anticipationInstances": 0,
+            "anticipationBoundsTests": 0,
+            "anticipationTriangles": 0,
+            "anticipationBvhNodes": 0,
+            "anticipationUnknowns": 0,
+            "anticipationBudgetLimited": 0,
+            "anticipationMs": 0,
+            "anticipating": false,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 855,
+            "boundsRefreshed": 460,
+            "broadPhaseTests": 4347,
+            "broadPhaseRejected": 3921,
+            "triangleCandidates": 426,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          },
+          "cameraOcclusion": {
+            "registeredMaterials": 3,
+            "activeMaterials": 0,
+            "shaderCompiles": 3,
+            "preparationRegistrations": 3,
+            "lateRegistrations": 0,
+            "localRadius": 0.65
+          }
+        }
+      },
+      {
+        "at": 41373.4,
+        "sampleAt": 41382.200000047684,
+        "phase": "stop-after-wall-exit",
+        "p": [
+          7.569486110096505,
+          4.059999942779541,
+          10.336639809993743
+        ],
+        "camera": [
+          2.125572730473861,
+          5.601582802690485,
+          7.586508166777783
+        ],
+        "q": [
+          -0.004819098383173471,
+          0.8741929564594182,
+          -0.008677691828520578,
+          -0.4854772382223953
+        ],
+        "motion": {
+          "sampleAt": 41382.200000047684,
+          "position": {
+            "x": 7.569155691489901,
+            "y": 4.059999942779541,
+            "z": 10.336639808086792
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "updatedAt": 1794760247.9960501,
+          "grounded": true,
+          "blocked": null,
+          "action": null,
+          "prediction": {
+            "pendingEdgeSeq": 1779,
+            "deferredSnapshots": 11,
+            "idleStopHolds": 186,
+            "timelineRebases": 529,
+            "edgeTimelineRebases": 529,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 2,
+            "jumpRejections": 0,
+            "jumpConfirmations": 2,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794760247.959,
+            "latestAuthorityLastSeq": 1924,
+            "latestAuthorityMotionEdgeSeq": 1779,
+            "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+            "acknowledgedEdgeMark": 1794760246.60585,
+            "latestAuthorityLastInputAt": 1794760247.907,
+            "acknowledgedMark": 1794760247.9021502,
+            "inputMarks": 226,
+            "oldestInputMark": 1794760246.00445,
+            "requestedTime": 1794760247.9960501,
+            "stateUpdatedAt": 1794760247.9960501,
+            "historyFrames": 11,
+            "correctionDistance": 0.00033041860661427646,
+            "remainingDisplayError": 0.0003304186066089103,
+            "hardSnaps": 0,
+            "boundedCorrections": 11,
+            "presentationClamps": 57,
+            "integrationSteps": 2968,
+            "lastReplaySteps": 1,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 13.500000047686626,
+            "clockCorrectionSeconds": 0
+          },
+          "presentation": {
+            "x": 7.569486110096505,
+            "y": 4.059999942779541,
+            "z": 10.336639809993743
+          },
+          "cameraCollision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "anticipationChecks": 0,
+            "anticipationMeshes": 0,
+            "anticipationInstances": 0,
+            "anticipationBoundsTests": 0,
+            "anticipationTriangles": 0,
+            "anticipationBvhNodes": 0,
+            "anticipationUnknowns": 0,
+            "anticipationBudgetLimited": 0,
+            "anticipationMs": 0,
+            "anticipating": false,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 855,
+            "boundsRefreshed": 460,
+            "broadPhaseTests": 4347,
+            "broadPhaseRejected": 3921,
+            "triangleCandidates": 426,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          },
+          "cameraOcclusion": {
+            "registeredMaterials": 3,
+            "activeMaterials": 0,
+            "shaderCompiles": 3,
+            "preparationRegistrations": 3,
+            "lateRegistrations": 0,
+            "localRadius": 0.65
+          }
+        }
+      },
+      {
+        "at": 41381.7,
+        "sampleAt": 41390.5,
+        "phase": "stop-after-wall-exit",
+        "p": [
+          7.569486110096505,
+          4.059999942779541,
+          10.336639809841856
+        ],
+        "camera": [
+          2.125572730473861,
+          5.601582802690485,
+          7.5865081666258956
+        ],
+        "q": [
+          -0.004819098383173471,
+          0.8741929564594182,
+          -0.008677691828520578,
+          -0.4854772382223953
+        ],
+        "motion": {
+          "sampleAt": 41390.5,
+          "position": {
+            "x": 7.569155691489901,
+            "y": 4.059999942779541,
+            "z": 10.336639808086792
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "updatedAt": 1794760248.00475,
+          "grounded": true,
+          "blocked": null,
+          "action": null,
+          "prediction": {
+            "pendingEdgeSeq": 1779,
+            "deferredSnapshots": 11,
+            "idleStopHolds": 187,
+            "timelineRebases": 529,
+            "edgeTimelineRebases": 529,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 2,
+            "jumpRejections": 0,
+            "jumpConfirmations": 2,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794760247.959,
+            "latestAuthorityLastSeq": 1924,
+            "latestAuthorityMotionEdgeSeq": 1779,
+            "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+            "acknowledgedEdgeMark": 1794760246.60585,
+            "latestAuthorityLastInputAt": 1794760247.907,
+            "acknowledgedMark": 1794760247.9021502,
+            "inputMarks": 226,
+            "oldestInputMark": 1794760246.01295,
+            "requestedTime": 1794760248.00475,
+            "stateUpdatedAt": 1794760248.00475,
+            "historyFrames": 12,
+            "correctionDistance": 0.00033041860661427646,
+            "remainingDisplayError": 0.00033041860660789176,
+            "hardSnaps": 0,
+            "boundedCorrections": 11,
+            "presentationClamps": 57,
+            "integrationSteps": 2969,
+            "lastReplaySteps": 1,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 13.500000047686626,
+            "clockCorrectionSeconds": 0
+          },
+          "presentation": {
+            "x": 7.569486110096505,
+            "y": 4.059999942779541,
+            "z": 10.336639809841856
+          },
+          "cameraCollision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "anticipationChecks": 0,
+            "anticipationMeshes": 0,
+            "anticipationInstances": 0,
+            "anticipationBoundsTests": 0,
+            "anticipationTriangles": 0,
+            "anticipationBvhNodes": 0,
+            "anticipationUnknowns": 0,
+            "anticipationBudgetLimited": 0,
+            "anticipationMs": 0,
+            "anticipating": false,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 855,
+            "boundsRefreshed": 460,
+            "broadPhaseTests": 4347,
+            "broadPhaseRejected": 3921,
+            "triangleCandidates": 426,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          },
+          "cameraOcclusion": {
+            "registeredMaterials": 3,
+            "activeMaterials": 0,
+            "shaderCompiles": 3,
+            "preparationRegistrations": 3,
+            "lateRegistrations": 0,
+            "localRadius": 0.65
+          }
+        }
+      },
+      {
+        "at": 41390,
+        "sampleAt": 41399.90000009537,
+        "phase": "stop-after-wall-exit",
+        "p": [
+          7.569486110096505,
+          4.059999942779541,
+          10.336639809702067
+        ],
+        "camera": [
+          2.125572730473861,
+          5.601582802690485,
+          7.586508166486107
+        ],
+        "q": [
+          -0.004819098383173471,
+          0.8741929564594182,
+          -0.008677691828520578,
+          -0.4854772382223953
+        ],
+        "motion": {
+          "sampleAt": 41399.90000009537,
+          "position": {
+            "x": 7.569155691489901,
+            "y": 4.059999942779541,
+            "z": 10.336639808086792
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "updatedAt": 1794760248.01325,
+          "grounded": true,
+          "blocked": null,
+          "action": null,
+          "prediction": {
+            "pendingEdgeSeq": 1779,
+            "deferredSnapshots": 11,
+            "idleStopHolds": 188,
+            "timelineRebases": 529,
+            "edgeTimelineRebases": 529,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 2,
+            "jumpRejections": 0,
+            "jumpConfirmations": 2,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794760247.959,
+            "latestAuthorityLastSeq": 1924,
+            "latestAuthorityMotionEdgeSeq": 1779,
+            "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+            "acknowledgedEdgeMark": 1794760246.60585,
+            "latestAuthorityLastInputAt": 1794760247.907,
+            "acknowledgedMark": 1794760247.9021502,
+            "inputMarks": 226,
+            "oldestInputMark": 1794760246.02355,
+            "requestedTime": 1794760248.01325,
+            "stateUpdatedAt": 1794760248.01325,
+            "historyFrames": 13,
+            "correctionDistance": 0.00033041860661427646,
+            "remainingDisplayError": 0.0003304186066078821,
+            "hardSnaps": 0,
+            "boundedCorrections": 11,
+            "presentationClamps": 57,
+            "integrationSteps": 2970,
+            "lastReplaySteps": 1,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 13.500000047686626,
+            "clockCorrectionSeconds": 0
+          },
+          "presentation": {
+            "x": 7.569486110096505,
+            "y": 4.059999942779541,
+            "z": 10.336639809702067
+          },
+          "cameraCollision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "anticipationChecks": 0,
+            "anticipationMeshes": 0,
+            "anticipationInstances": 0,
+            "anticipationBoundsTests": 0,
+            "anticipationTriangles": 0,
+            "anticipationBvhNodes": 0,
+            "anticipationUnknowns": 0,
+            "anticipationBudgetLimited": 0,
+            "anticipationMs": 0,
+            "anticipating": false,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 855,
+            "boundsRefreshed": 460,
+            "broadPhaseTests": 4347,
+            "broadPhaseRejected": 3921,
+            "triangleCandidates": 426,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          },
+          "cameraOcclusion": {
+            "registeredMaterials": 3,
+            "activeMaterials": 0,
+            "shaderCompiles": 3,
+            "preparationRegistrations": 3,
+            "lateRegistrations": 0,
+            "localRadius": 0.65
+          }
+        }
+      },
+      {
+        "at": 41398.4,
+        "sampleAt": 41409.300000071526,
+        "phase": "stop-after-wall-exit",
+        "p": [
+          7.569486110096505,
+          4.059999942779541,
+          10.336639809571928
+        ],
+        "camera": [
+          2.125572730473861,
+          5.601582802690485,
+          7.5865081663559675
+        ],
+        "q": [
+          -0.004819098383173471,
+          0.8741929564594182,
+          -0.008677691828520578,
+          -0.4854772382223953
+        ],
+        "motion": {
+          "sampleAt": 41409.300000071526,
+          "position": {
+            "x": 7.569155691489901,
+            "y": 4.059999942779541,
+            "z": 10.336639808086792
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "updatedAt": 1794760248.0227501,
+          "grounded": true,
+          "blocked": null,
+          "action": null,
+          "prediction": {
+            "pendingEdgeSeq": 1779,
+            "deferredSnapshots": 11,
+            "idleStopHolds": 189,
+            "timelineRebases": 529,
+            "edgeTimelineRebases": 529,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 2,
+            "jumpRejections": 0,
+            "jumpConfirmations": 2,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794760247.959,
+            "latestAuthorityLastSeq": 1924,
+            "latestAuthorityMotionEdgeSeq": 1779,
+            "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+            "acknowledgedEdgeMark": 1794760246.60585,
+            "latestAuthorityLastInputAt": 1794760247.907,
+            "acknowledgedMark": 1794760247.9021502,
+            "inputMarks": 227,
+            "oldestInputMark": 1794760246.02355,
+            "requestedTime": 1794760248.0227501,
+            "stateUpdatedAt": 1794760248.0227501,
+            "historyFrames": 14,
+            "correctionDistance": 0.00033041860661427646,
+            "remainingDisplayError": 0.00033041860660647286,
+            "hardSnaps": 0,
+            "boundedCorrections": 11,
+            "presentationClamps": 57,
+            "integrationSteps": 2971,
+            "lastReplaySteps": 1,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 13.500000047686626,
+            "clockCorrectionSeconds": 0
+          },
+          "presentation": {
+            "x": 7.569486110096505,
+            "y": 4.059999942779541,
+            "z": 10.336639809571928
+          },
+          "cameraCollision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "anticipationChecks": 0,
+            "anticipationMeshes": 0,
+            "anticipationInstances": 0,
+            "anticipationBoundsTests": 0,
+            "anticipationTriangles": 0,
+            "anticipationBvhNodes": 0,
+            "anticipationUnknowns": 0,
+            "anticipationBudgetLimited": 0,
+            "anticipationMs": 0,
+            "anticipating": false,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 855,
+            "boundsRefreshed": 460,
+            "broadPhaseTests": 4347,
+            "broadPhaseRejected": 3921,
+            "triangleCandidates": 426,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          },
+          "cameraOcclusion": {
+            "registeredMaterials": 3,
+            "activeMaterials": 0,
+            "shaderCompiles": 3,
+            "preparationRegistrations": 3,
+            "lateRegistrations": 0,
+            "localRadius": 0.65
+          }
+        }
+      },
+      {
+        "at": 41406.7,
+        "sampleAt": 41418.5,
+        "phase": "stop-after-wall-exit",
+        "p": [
+          7.569486110096505,
+          4.059999942779541,
+          10.336639809453638
+        ],
+        "camera": [
+          2.125572730473861,
+          5.601582802690485,
+          7.586508166237678
+        ],
+        "q": [
+          -0.004819098383173471,
+          0.8741929564594182,
+          -0.008677691828520578,
+          -0.4854772382223953
+        ],
+        "motion": {
+          "sampleAt": 41418.5,
+          "position": {
+            "x": 7.569155691489901,
+            "y": 4.059999942779541,
+            "z": 10.336639808086792
+          },
+          "velocity": {
+            "x": 0,
+            "y": 0,
+            "z": 0
+          },
+          "updatedAt": 1794760248.03265,
+          "grounded": true,
+          "blocked": null,
+          "action": null,
+          "prediction": {
+            "pendingEdgeSeq": 1779,
+            "deferredSnapshots": 11,
+            "idleStopHolds": 190,
+            "timelineRebases": 530,
+            "edgeTimelineRebases": 530,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 2,
+            "jumpRejections": 0,
+            "jumpConfirmations": 2,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794760248.017,
+            "latestAuthorityLastSeq": 1930,
+            "latestAuthorityMotionEdgeSeq": 1779,
+            "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+            "acknowledgedEdgeMark": 1794760246.60585,
+            "latestAuthorityLastInputAt": 1794760247.959,
+            "acknowledgedMark": 1794760247.95395,
+            "inputMarks": 227,
+            "oldestInputMark": 1794760246.03355,
+            "requestedTime": 1794760248.03265,
+            "stateUpdatedAt": 1794760248.03265,
+            "historyFrames": 8,
+            "correctionDistance": 0.0003304186066068818,
+            "remainingDisplayError": 0.00033041860660618344,
+            "hardSnaps": 0,
+            "boundedCorrections": 11,
+            "presentationClamps": 57,
+            "integrationSteps": 2974,
+            "lastReplaySteps": 2,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 13.500000047686626,
+            "clockCorrectionSeconds": 0
+          },
+          "presentation": {
+            "x": 7.569486110096505,
+            "y": 4.059999942779541,
+            "z": 10.336639809453638
+          },
+          "cameraCollision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "anticipationChecks": 0,
+            "anticipationMeshes": 0,
+            "anticipationInstances": 0,
+            "anticipationBoundsTests": 0,
+            "anticipationTriangles": 0,
+            "anticipationBvhNodes": 0,
+            "anticipationUnknowns": 0,
+            "anticipationBudgetLimited": 0,
+            "anticipationMs": 0,
+            "anticipating": false,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 855,
+            "boundsRefreshed": 460,
+            "broadPhaseTests": 4347,
+            "broadPhaseRejected": 3921,
+            "triangleCandidates": 426,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          },
+          "cameraOcclusion": {
+            "registeredMaterials": 3,
+            "activeMaterials": 0,
+            "shaderCompiles": 3,
+            "preparationRegistrations": 3,
+            "lateRegistrations": 0,
+            "localRadius": 0.65
+          }
+        }
+      }
+    ],
+    "lastState": {
+      "at": 41223.3,
+      "phase": "stop-after-wall-exit",
+      "p": {
+        "x": 7.569155691489901,
+        "y": 4.059999942779541,
+        "z": 10.336639808086792
+      },
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "mode": "walk",
+      "blocked": null,
+      "grounded": true,
+      "prediction": {
+        "pendingEdgeSeq": 1779,
+        "deferredSnapshots": 11,
+        "idleStopHolds": 169,
+        "timelineRebases": 526,
+        "edgeTimelineRebases": 526,
+        "pendingJumpRequestId": null,
+        "jumpPredictions": 2,
+        "jumpRejections": 0,
+        "jumpConfirmations": 2,
+        "jumpTimeouts": 0,
+        "latestAuthorityUpdatedAt": 1794760247.793,
+        "latestAuthorityLastSeq": 1906,
+        "latestAuthorityMotionEdgeSeq": 1779,
+        "latestAuthorityMotionEdgeAt": 1794760246.6100998,
+        "acknowledgedEdgeMark": 1794760246.60585,
+        "latestAuthorityLastInputAt": 1794760247.74,
+        "acknowledgedMark": 1794760247.73525,
+        "inputMarks": 226,
+        "oldestInputMark": 1794760245.85025,
+        "requestedTime": 1794760247.84975,
+        "stateUpdatedAt": 1794760247.84975,
+        "historyFrames": 12,
+        "correctionDistance": 0.0003304186069039873,
+        "remainingDisplayError": 0.00033041860671450163,
+        "hardSnaps": 0,
+        "boundedCorrections": 11,
+        "presentationClamps": 57,
+        "integrationSteps": 2948,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "cpu": {
+        "frameInterval": {
+          "samples": 138,
+          "meanMs": 8.997101449275405,
+          "p95Ms": 12.5,
+          "maxMs": 16.60000000000582
+        },
+        "prediction": {
+          "samples": 138,
+          "meanMs": 0.8210144941357599,
+          "p95Ms": 1.100000023841858,
+          "maxMs": 1.7999999523162842
+        },
+        "rides": {
+          "samples": 138,
+          "meanMs": 0.005797100239905758,
+          "p95Ms": 0.09999990463256836,
+          "maxMs": 0.10000002384185791
+        },
+        "actors": {
+          "samples": 138,
+          "meanMs": 0.18550724827724954,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.8999999761581421
+        },
+        "camera": {
+          "samples": 138,
+          "meanMs": 1.2318840579710144,
+          "p95Ms": 1.399999976158142,
+          "maxMs": 1.600000023841858
+        },
+        "npcs": {
+          "samples": 138,
+          "meanMs": 0.07826087008351865,
+          "p95Ms": 0.19999992847442627,
+          "maxMs": 0.20000004768371582
+        },
+        "hudAudio": {
+          "samples": 138,
+          "meanMs": 0.3913043460984161,
+          "p95Ms": 0.5,
+          "maxMs": 0.6999999284744263
+        },
+        "stage": {
+          "samples": 138,
+          "meanMs": 0.1188405786735424,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.3999999761581421
+        },
+        "effects": {
+          "samples": 138,
+          "meanMs": 0.003623189269632533,
+          "p95Ms": 0,
+          "maxMs": 0.10000002384185791
+        },
+        "fishing": {
+          "samples": 138,
+          "meanMs": 0.004347826259723608,
+          "p95Ms": 0,
+          "maxMs": 0.10000002384185791
+        },
+        "renderSubmit": {
+          "samples": 138,
+          "meanMs": 5.3528985519340075,
+          "p95Ms": 6,
+          "maxMs": 7
+        },
+        "frameCpu": {
+          "samples": 138,
+          "meanMs": 8.217391305211661,
+          "p95Ms": 9,
+          "maxMs": 10.5
+        },
+        "replay": {
+          "samples": 22,
+          "meanMs": 0.3636363690549677,
+          "p95Ms": 1,
+          "maxMs": 1.0999999046325684
+        }
+      },
+      "calls": 1041,
+      "triangles": 6700091,
+      "heap": 427808472,
+      "yaw": -2.9748000000000028
+    }
+  },
+  "old3736DescriptiveComparison": {
+    "file": "output/K3-native-pose-first-use-wall-day-wire-round1.txt",
+    "sha256": "5f8e429503c5d954d89fab58dae1a608854ce76d3e909161c17f3f7d6458a9bf",
+    "frames": 1592,
+    "sourceChase": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+    "maxWorldStep": 2.0819623728175283,
+    "maxRelativeStep": 2.109294953484767,
+    "safetyFrames": 1,
+    "quality": "medium",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "scope": "Different native captures/routes/frame clocks/loaded geometry and authored-day controls. Descriptive comparison only, not pixel-identical same-route A/B or universal FPS improvement."
+  },
+  "limits": [
+    "Quaternion steps include real user look/orbit and comfort recovery; angular maxima are reported without filtering, not automatically labelled a bug.",
+    "All actual camera/body positions and both RAF/sample clocks are retained in exceptional records. No sampleAt gap filter removes bad frames.",
+    "CPU window maxima at different timestamps must not be combined into one synthetic bad frame. Render submission is CPU work, not a measured whole-phase GPU time.",
+    "0 safety flags does not by itself establish complete game acceptance. Geometry correctness remains source/focused evidence plus parent native functional/visual review."
+  ],
+  "previousReport": {
+    "file": "output/K3-native-continuous-sight-wall1-camera-independent-audit.json",
+    "sha256": "ee20a2b7c36e27c687cd88ebc0bcc0fd2360c64b09fd46a497f8b6c69c8611ed"
+  },
+  "erratum": "The first report accidentally repeated the global camera retained-window maximum inside every phaseSummary entry. Version2 replaces that entry with each phase own retained-state window maximum. All original global extrema, raw frame pairs, incidents and safety/query counters remain unchanged."
+}

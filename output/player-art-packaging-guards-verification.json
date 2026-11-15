@@ -1,0 +1,68 @@
+{
+  "checkedAt": "2026-11-15T17:50:48.121629+00:00",
+  "source": "tools/package-player-art-k.py",
+  "sourceSha256": "15e340126ac8c9d637b73d118a21fa3cd328bd4597a47bd8b5ded911559c2c4a",
+  "verificationTool": "dev/k3-player-art-packaging-guards.py",
+  "verificationToolSha256": "c6fb63e75876a32a2c271ab63e91544aa0b262835e04f9f1d42c07707f5274be",
+  "runtime": {
+    "python": "C:\\Users\\ROG\\Desktop\\GPT SKILL LIST\\_runtimes\\ppt-master\\Scripts\\python.exe",
+    "pythonVersion": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "pillowVersion": "13.0.0",
+    "libwebpVersion": "1.6.0"
+  },
+  "syntaxPassed": true,
+  "imageCases": [
+    {
+      "case": "RGB8-PNG",
+      "accepted": true,
+      "decodedRgbaByteExact": true,
+      "transparentHiddenRgbCovered": false
+    },
+    {
+      "case": "RGBA8-PNG",
+      "accepted": true,
+      "decodedRgbaByteExact": true,
+      "transparentHiddenRgbCovered": true
+    },
+    {
+      "case": "RGB16-PNG-exposed-as-RGB",
+      "rejected": true,
+      "reason": "Expected an 8-bit PNG source image"
+    },
+    {
+      "case": "L-PNG",
+      "rejected": true,
+      "reason": "Expected an 8-bit RGB/RGBA source image"
+    },
+    {
+      "case": "P-PNG",
+      "rejected": true,
+      "reason": "Expected an 8-bit RGB/RGBA source image"
+    },
+    {
+      "case": "I;16-PNG",
+      "rejected": true,
+      "reason": "Expected an 8-bit RGB/RGBA source image"
+    },
+    {
+      "case": "two-frame-APNG",
+      "rejected": true,
+      "reason": "Expected a single-frame source image"
+    }
+  ],
+  "virtualAllocation": {
+    "executesActualSourceAstBranch": true,
+    "oddUint16IndexCount": 301,
+    "firstByteOffset": 0,
+    "firstByteLength": 602,
+    "firstEnd": 602,
+    "floatByteOffset": 604,
+    "floatByteLength": 120,
+    "finalVirtualBytes": 724,
+    "aligned": true,
+    "nonOverlapping": true,
+    "viewLengthsPreserved": true
+  },
+  "allAssertionsPassed": true,
+  "scope": "In-memory image fixtures and actual allocation source branch only. Only this verification JSON is written; no package, GLB or asset is created or changed."
+}
