@@ -10,8 +10,8 @@ import {worldControlIntent} from './control-intent.js';
 import { createActorPoseVisibility, hasFishingPose, writeText, placeLabel } from './actor-work.js';
 import { getInviteDetails } from './invite.js';
 import { createSkillHud } from './skill-hud.js';
-import { STATIC_CAMERA_PROXY_LAYER } from './static-batches.js';
-import { createRideCamera, getBoundedRideSeat, rideRecallOpacity, isCameraObstacle } from './ride-camera.js';
+import { createRideCamera, getBoundedRideSeat, rideRecallOpacity } from './ride-camera.js';
+import {createChaseCameraProbe} from './chase-camera.js';
 import { createSkeleton, createFirstPersonHands } from '../avatar.js';
 import { loadSkeletonArt } from '../skeleton-art.js';
 import { loadBroomArt } from '../broom-model.js';
@@ -24,7 +24,7 @@ import { isActionBusy } from '../action-rules.js';
 import {loadNamedNPCArt} from './named-npc-art.js';
 import {createVisitorActivitiesView} from './visitor-activities-view.js';
 import {createVisitorMap,renderVisitorPassport} from './visitor-map.js';
-import {terrainSafeCameraEnd,cameraBodyOpacity,cameraSideAngles} from './camera-comfort.js';
+import {cameraBodyOpacity,createCameraComfortOrientation,createCameraSoftOcclusionFade} from './camera-comfort.js';
 import {getGroundSurface} from './terrain-rules.js';
 import {createFireworksAudio} from './fireworks-audio.js';
 import {getParadePose,getParadeState} from './parade-rules.js';
@@ -51,15 +51,16 @@ const movementControlCodes=new Set([...heldControlCodes].filter(code=>!code.star
 let movementEdgeSeq=0,movementSignature='0:0:0:0',jumpRequestSerial=0;
 const skillHud=createSkillHud($('#skills'));
 const sceneLoadStates=new Map();let entryBar=0,travelRequest=0,activeTravel=null;
-const stage=createWorldScene($('#game'),{quality,refractionLOD:!(params.has('review')&&params.get('refraction')==='0'),instanceCellSize:params.has('review')&&params.get('instanceCell')==='64'?64:96,fixtureBatchLimit:params.has('review')&&params.get('batchLimit')==='512'?512:4096,onProgress:(id,loaded,total,phase='fetch')=>{sceneLoadStates.set(id,phase);if(ready&&activeTravel){if(phase==='ready')activeTravel.done.add(id);notify(`正在前往${activeTravel.name} · 已准备${activeTravel.done.size}项 · ${phase==='prepare'?'准备画面':phase==='ready'?'已就绪':'下载'}：${label(id)}${phase==='fetch'&&total>0?'（此文件'+Math.min(100,Math.round(loaded/total*100))+'%）':''}`,30000);}if(!ready){const done=[...sceneLoadStates.values()].filter(s=>s==='ready').length;entryBar=Math.max(entryBar,Math.min(92,done/Math.max(1,sceneLoadStates.size)*92));$('.load-bar i').style.width=entryBar+'%';$('#load-text').textContent=`已准备 ${done} 项 · ${phase==='prepare'?'正在准备画面：':phase==='ready'?'已就绪：':'正在下载：'}${label(id)}${phase==='fetch'&&total>0?'（此文件 '+Math.min(100,Math.round(loaded/total*100))+'%）':''}`;}},onError:(id,error)=>{console.error('Authored scene failed',id,error);notify('场景载入失败，请刷新重试：'+label(id),9000);}});
+const cameraSoftFade=createCameraSoftOcclusionFade();
+const stage=createWorldScene($('#game'),{quality,prepareCameraMaterials:meshes=>cameraSoftFade.prepare(meshes),refractionLOD:!(params.has('review')&&params.get('refraction')==='0'),instanceCellSize:params.has('review')&&params.get('instanceCell')==='64'?64:96,fixtureBatchLimit:params.has('review')&&params.get('batchLimit')==='512'?512:4096,onProgress:(id,loaded,total,phase='fetch')=>{sceneLoadStates.set(id,phase);if(ready&&activeTravel){if(phase==='ready')activeTravel.done.add(id);notify(`正在前往${activeTravel.name} · 已准备${activeTravel.done.size}项 · ${phase==='prepare'?'准备画面':phase==='ready'?'已就绪':'下载'}：${label(id)}${phase==='fetch'&&total>0?'（此文件'+Math.min(100,Math.round(loaded/total*100))+'%）':''}`,30000);}if(!ready){const done=[...sceneLoadStates.values()].filter(s=>s==='ready').length;entryBar=Math.max(entryBar,Math.min(92,done/Math.max(1,sceneLoadStates.size)*92));$('.load-bar i').style.width=entryBar+'%';$('#load-text').textContent=`已准备 ${done} 项 · ${phase==='prepare'?'正在准备画面：':phase==='ready'?'已就绪：':'正在下载：'}${label(id)}${phase==='fetch'&&total>0?'（此文件 '+Math.min(100,Math.round(loaded/total*100))+'%）':''}`;}},onError:(id,error)=>{console.error('Authored scene failed',id,error);notify('场景载入失败，请刷新重试：'+label(id),9000);}});
 const effects=createWorldEffects(stage.scene,{quality,reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});
 const fireworksAudio=createFireworksAudio();
 const audio=createRideAudio();let lastSoundAction=null;
 const firstHands=createFirstPersonHands(stage.camera),broomView=createBroomView(stage.camera);
-const look=new THREE.Euler(0,0,0,'YXZ'),direction=new THREE.Vector3(),cameraTarget=new THREE.Vector3(),follow=new THREE.Vector3();
-const projected=new THREE.Vector3(),tmp=new THREE.Vector3(),ray=new THREE.Raycaster();
+const look=new THREE.Euler(0,0,0,'YXZ'),direction=new THREE.Vector3(),cameraTarget=new THREE.Vector3(),cameraHead=new THREE.Vector3();
+const projected=new THREE.Vector3(),tmp=new THREE.Vector3(),chaseCamera=createChaseCameraProbe();
+const cameraComfortOrientation=createCameraComfortOrientation();
 const cameraAimDirection=new THREE.Vector3(),cameraAimTarget=new THREE.Vector3(),castOrigin=new THREE.Vector3();
-ray.layers.enable(STATIC_CAMERA_PROXY_LAYER);
 const actorDesired=new THREE.Vector3(),audioPosition=new THREE.Vector3(),stagePlayer={position:new THREE.Vector3(0,4,-60),active:false};
 const frameTimer=new THREE.Timer();frameTimer.connect(document);
 const poseVisibility=createActorPoseVisibility(stage.camera),inactiveFishing={active:false},fishingPlayers=[];
@@ -325,27 +326,24 @@ function updateActors(dt,time){
  }
 }
 let followDistance=NaN;
+const cameraFloorPoint={x:0,y:0,z:0},cameraFloorOptions={layer:'ground',maxStep:0};
 function updateCamera(dt,time){
- if(reviewCamera){stage.camera.position.copy(reviewCamera.position);stage.camera.lookAt(reviewCamera.target);return;}
+ if(reviewCamera){cameraSoftFade.update(null,cameraHead,dt);stage.camera.position.copy(reviewCamera.position);stage.camera.lookAt(reviewCamera.target);return;}
  if(!predicted)return;const p=predicted,scale=actors.get(p.id)?.avatar.group.scale.x||1,seat=getSeat(p,time);
  const desiredFov=photographCamera?40:62;if(Math.abs(stage.camera.fov-desiredFov)>.01){stage.camera.fov=THREE.MathUtils.lerp(stage.camera.fov,desiredFov,1-Math.exp(-dt*6));stage.camera.updateProjectionMatrix();}
- if(photographCamera){const spot=network?.activities?.parade?.photo?.position||{x:0,y:4,z:38},target=new THREE.Vector3(spot.x,spot.y+3.5,spot.z-12),cameraPosition=new THREE.Vector3(spot.x,spot.y+9,spot.z+18);stage.camera.position.lerp(cameraPosition,1-Math.exp(-dt*5));stage.camera.lookAt(target);for(const e of actors.get(p.id)?.cameraMaterials||[]){e.m.opacity=e.opacity;e.m.transparent=e.transparent;e.m.depthWrite=e.depthWrite;}firstHands.group.visible=false;lastCamera=false;return;}
+ if(photographCamera){cameraSoftFade.update(null,cameraHead,dt,scale);const spot=network?.activities?.parade?.photo?.position||{x:0,y:4,z:38},target=new THREE.Vector3(spot.x,spot.y+3.5,spot.z-12),cameraPosition=new THREE.Vector3(spot.x,spot.y+9,spot.z+18);stage.camera.position.lerp(cameraPosition,1-Math.exp(-dt*5));stage.camera.lookAt(target);for(const e of actors.get(p.id)?.cameraMaterials||[]){e.m.opacity=e.opacity;e.m.transparent=e.transparent;e.m.depthWrite=e.depthWrite;}firstHands.group.visible=false;lastCamera=false;return;}
  cameraSampleTime=time;cameraSampleSeat=seat;cameraSampleRide=p.ride;
  const shown=prediction.presentation()||p.position;cameraTarget.set(shown.x,shown.y+1.65*scale,shown.z);
  if(seat?.eye){cameraTarget.copy(seat.eye);}const dir=seat?rideCamera.chaseDirection(direction):direction.set(0,0,-1).applyEuler(look.set(pitch,yaw,0,'YXZ')).normalize();
- if(firstPerson){for(const e of actors.get(p.id)?.cameraMaterials||[]){e.m.opacity=e.opacity;e.m.transparent=e.transparent;e.m.depthWrite=e.depthWrite;}stage.camera.position.copy(cameraTarget);if(seat)rideCamera.orientation(seat,$('#reduced-motion').checked,stage.camera.quaternion);else stage.camera.quaternion.setFromEuler(look.set(pitch,yaw,0,'YXZ'));}
+ if(firstPerson){cameraSoftFade.update(null,cameraHead,dt,scale);for(const e of actors.get(p.id)?.cameraMaterials||[]){e.m.opacity=e.opacity;e.m.transparent=e.transparent;e.m.depthWrite=e.depthWrite;}stage.camera.position.copy(cameraTarget);if(seat)rideCamera.orientation(seat,$('#reduced-motion').checked,stage.camera.quaternion);else stage.camera.quaternion.setFromEuler(look.set(pitch,yaw,0,'YXZ'));}
  else{
   // Look over the shoulder rather than through the back of the head. Keep
   // the reticle's horizontal heading equal to the movement/aim heading.
-  if(!seat)cameraTarget.addScaledVector(tmp.set(Math.cos(yaw),0,-Math.sin(yaw)),.82*scale);
-  const distance=seat&&p.ride.id==='coaster'?12:p.mode==='fly'?6.5:5.5*scale;follow.copy(cameraTarget).addScaledVector(dir,-distance);follow.y+=.55*scale;
-  const layer=getGroundSurface(p.position)?.layer||'ground',floor=q=>getGroundSurface({...q,y:p.position.y+6*scale},{layer,maxStep:0})?.height;
-  const base=follow.clone().sub(cameraTarget),angles=seat?[0]:cameraSideAngles(cameraSide);let best=null;
-  for(const angle of angles){const offset=base.clone().applyAxisAngle(THREE.Object3D.DEFAULT_UP,angle),end=terrainSafeCameraEnd(cameraTarget,cameraTarget.clone().add(offset),{sampleFloor:floor,maxLift:5*scale});follow.set(end.x,end.y,end.z);ray.set(cameraTarget,tmp.copy(follow).sub(cameraTarget).normalize());ray.far=cameraTarget.distanceTo(follow);
-   const hit=ray.intersectObjects(stage.getCameraOccluders?.()||stage.occluders,false).find(h=>h.distance>.05&&isCameraObstacle(h.object,rideVehicle));const allowed=hit?Math.max(.35,hit.distance-.25):ray.far;
-   if(!best||allowed>best.allowed+.1)best={allowed,angle,direction:ray.ray.direction.clone()};if(allowed>=Math.min(ray.far-.1,2.6*scale))break;
-  }
-  cameraSide=best.angle;followDistance=cameraArmLength(followDistance,best.allowed,dt,!lastCamera);stage.camera.position.copy(cameraTarget).addScaledVector(best.direction,followDistance);stage.camera.lookAt(cameraTarget);lastCamera=true;
+  if(!seat){cameraHead.copy(cameraTarget);cameraTarget.addScaledVector(tmp.set(Math.cos(yaw),0,-Math.sin(yaw)),.82*scale);}
+  const distance=seat&&p.ride.id==='coaster'?12:p.mode==='fly'?6.5:5.5*scale;
+  cameraFloorPoint.y=p.position.y+6*scale;cameraFloorOptions.layer=getGroundSurface(p.position)?.layer||'ground';const floor=q=>{cameraFloorPoint.x=q.x;cameraFloorPoint.z=q.z;return getGroundSurface(cameraFloorPoint,cameraFloorOptions)?.height;};
+  const best=chaseCamera.sample({target:cameraTarget,anchor:seat?null:cameraHead,direction:dir,distance,lift:.55*scale,scale,side:cameraSide,dt,reset:!lastCamera,seated:!!seat,continuous:!seat,sampleFloor:floor,occluders:stage.getCameraOccluders?.()||stage.occluders,ignoredVehicle:rideVehicle});cameraTarget.copy(best.target);
+  cameraSide=best.angle;if(seat){followDistance=cameraArmLength(followDistance,best.allowed,dt,!lastCamera);stage.camera.position.copy(cameraTarget).addScaledVector(best.direction,followDistance);stage.camera.lookAt(followDistance>.001?cameraTarget:tmp.copy(cameraTarget).sub(best.direction));cameraSoftFade.update(null,cameraHead,dt,scale);}else{stage.camera.position.copy(best.position);followDistance=stage.camera.position.distanceTo(cameraHead);cameraComfortOrientation(stage.camera.position,cameraTarget,cameraHead,dir,{dt,scale,reset:!lastCamera,limited:best.limited},stage.camera.quaternion);cameraSoftFade.update(best.softOccluders,cameraHead,dt,scale,stage.camera.position);}lastCamera=true;
   const actor=actors.get(p.id);if(actor){if(!actor.cameraMaterials){actor.cameraMaterials=[];actor.avatar.group.traverse(n=>{if(!n.isMesh)return;const copy=m=>{const c=m.clone();actor.cameraMaterials.push({m:c,transparent:m.transparent,opacity:m.opacity,depthWrite:m.depthWrite});return c;};n.material=Array.isArray(n.material)?n.material.map(copy):copy(n.material);});}const opacity=seat?1:cameraBodyOpacity(followDistance,scale);for(const entry of actor.cameraMaterials){entry.m.opacity=entry.opacity*opacity;entry.m.transparent=entry.transparent||opacity<.999;entry.m.depthWrite=opacity<.999?false:entry.depthWrite;}}
 
  }
@@ -453,7 +451,8 @@ async function boot(){
   buildMap();
   $('#enter').onclick=async()=>{if(!ready)return;audio.unlock();fireworksAudio.unlock();indoorView?.unlock();indoorGView?.unlock();$('#enter').disabled=true;$('#enter').textContent='正在入园';try{await connect();playing=true;$('#loading').hidden=true;document.body.classList.add('playing');stage.stream(new THREE.Vector3(self.position.x,self.position.y,self.position.z)).catch(console.error);$('#game').focus();}catch(error){notify(error.message,8000);$('#enter').disabled=false;$('#enter').textContent='重新连接';}};
   if(params.has('review')){
-   window.worldV1Review={cpu,cameraStats:()=>({time:cameraSampleTime,firstPerson,position:stage.camera.position.toArray(),rotation:stage.camera.quaternion.toArray(),seat:cameraSampleSeat,ride:cameraSampleRide,look:rideCamera.stats(),ignoredVehicle:rideVehicle?.name||null,followDistance,recallOpacity:recallOpacityDrawn,action:predicted?.action}),async loadAll(){await stage.stream(new THREE.Vector3(0,4,-400),true);return stage.stats();},setCamera(position,target){reviewCamera={position:new THREE.Vector3(...position),target:new THREE.Vector3(...target)};},clearCamera(){reviewCamera=null;lastCamera=false;},setDay(mode){dayMode=mode;},stats:()=>({...stage.stats(),parkCast:castView?.stats(),combat:network?.combat,quidditch:network?.quidditch,indoor:predicted?.indoorGames,indoorG:predicted?.indoorGamesG,lake:lakeView?.stats(),namedNPCs:network?.namedNPCs,activities:network?.activities,effects:effects.getStats(),cpu:cpu.stats(),fps,ready,playing,self:predicted,npcs:api.npcs.length,presentation:{position:prediction.presentation(),bodyYaw:actors.get(self?.id)?.yaw,camera:stage.camera.position.toArray(),prediction:prediction.stats(),clock:worldClock.stats()},controls:{yaw,pitch,firstPerson,pointerLocked:document.pointerLockElement===$('#game'),dragging:!!lookDrag,pointerLockFailed}}),stage,effects,send,enter:()=>$('#enter').click()};
+   window.worldV1Review={cpu,cameraStats:()=>({time:cameraSampleTime,firstPerson,position:stage.camera.position.toArray(),rotation:stage.camera.quaternion.toArray(),seat:cameraSampleSeat,ride:cameraSampleRide,look:rideCamera.stats(),ignoredVehicle:rideVehicle?.name||null,collision:chaseCamera.stats(),cameraSide,followDistance,recallOpacity:recallOpacityDrawn,action:predicted?.action}),async loadAll(){await stage.stream(new THREE.Vector3(0,4,-400),true);return stage.stats();},setCamera(position,target){reviewCamera={position:new THREE.Vector3(...position),target:new THREE.Vector3(...target)};},clearCamera(){reviewCamera=null;lastCamera=false;},setDay(mode){dayMode=mode;},stats:()=>({...stage.stats(),parkCast:castView?.stats(),combat:network?.combat,quidditch:network?.quidditch,indoor:predicted?.indoorGames,indoorG:predicted?.indoorGamesG,lake:lakeView?.stats(),namedNPCs:network?.namedNPCs,activities:network?.activities,effects:effects.getStats(),cpu:cpu.stats(),fps,ready,playing,self:predicted,npcs:api.npcs.length,presentation:{position:prediction.presentation(),bodyYaw:actors.get(self?.id)?.yaw,camera:stage.camera.position.toArray(),prediction:prediction.stats(),clock:worldClock.stats()},controls:{yaw,pitch,firstPerson,pointerLocked:document.pointerLockElement===$('#game'),dragging:!!lookDrag,pointerLockFailed}}),stage,effects,send,enter:()=>$('#enter').click()};
+   window.worldV1Review.motionSample=()=>({sampleAt:performance.now(),position:predicted?.position?{...predicted.position}:null,velocity:predicted?.velocity?{...predicted.velocity}:null,updatedAt:predicted?.updatedAt,grounded:predicted?.grounded,blocked:predicted?.blocked,action:predicted?.action?{id:predicted.action.id,kind:predicted.action.kind,requestId:predicted.action.requestId,startAt:predicted.action.startAt,effectAt:predicted.action.effectAt,endAt:predicted.action.endAt}:null,prediction:prediction.stats(),clock:worldClock.stats(),presentation:{...prediction.presentation()},cameraCollision:chaseCamera.stats(),cameraOcclusion:cameraSoftFade.stats()});
   }
  }catch(error){console.error(error);$('#load-text').textContent='场景传输中断，请重新加载。';$('#enter').textContent='重新加载';$('#enter').disabled=false;$('#enter').onclick=()=>location.reload();notify(error.message,15000);}
 }

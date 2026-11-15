@@ -36,7 +36,7 @@ export function createWorldClock(epochSeconds,monotonicMs){
 // the displayed body or the camera that follows it.
 export function createWorldPrediction(){
  let state=null,history=[],lastAuthority=-Infinity,authorityPosition=null,authorityVelocity=null,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0,boundedCorrections=0,presentationClamps=0;
- let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0,inputMarks=new Map(),timelineRebases=0;
+ let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0,inputMarks=new Map(),timelineRebases=0,edgeTimelineRebases=0;
  let lastMotion={x:0,z:0},lastPresented=null,idleStopHolds=0;
  let jumpIntent=null,lastAuthorityState=null,jumpPredictions=0,jumpRejections=0,jumpConfirmations=0,jumpTimeouts=0;
  function clearPendingJump(){jumpIntent=null;}
@@ -62,14 +62,24 @@ export function createWorldPrediction(){
  function constrainPresentation(environment){
   if(Math.hypot(offset.x,offset.y,offset.z)<.001||state.ride)return;
   const intended=presentation(),giant=state.giantUntil>state.updatedAt;
-  const safe=resolveWorldStep(state.position,intended,{...environment,mode:state.mode,airborne:state.mode!=='walk'||!state.grounded,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8});
+  const options={...environment,mode:state.mode,airborne:state.mode!=='walk'||!state.grounded,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8};
+  // The displayed body has its own continuous collision path. Sweeping from
+  // a freshly replayed authority position can cut across a column, discard
+  // the whole smoothing offset, and throw an already legal runner backward.
+  let origin=lastPresented??state.position;
+  if(lastPresented&&resolveWorldStep(origin,origin,{...options,airborne:true}).blocked)origin=state.position;
+  let safe=resolveWorldStep(origin,intended,options);
+  if(safe.blocked){
+   const move={x:intended.x-origin.x,y:intended.y-origin.y,z:intended.z-origin.z};let progress=0;
+   for(const axis of['x','z','y']){if(Math.abs(move[axis])<1e-9)continue;const alternative=resolveWorldStep(origin,{...origin,[axis]:intended[axis]},options),p=(alternative.position.x-origin.x)*move.x+(alternative.position.y-origin.y)*move.y+(alternative.position.z-origin.z)*move.z;if(!alternative.blocked&&p>progress){safe=alternative;progress=p;}}
+  }
   if(safe.blocked||distance(safe.position,intended)>.001){offset={x:safe.position.x-state.position.x,y:safe.position.y-state.position.y,z:safe.position.z-state.position.z};presentationClamps++;}
  }
  function receive(authority,environment){
   if(!authority||authority.updatedAt<lastAuthority)return state;
   lastAuthorityState=copy(authority);
   if(jumpIntent){
-   const request=jumpIntent,a=authority.action,otherAction=a&&a.endAt>request.requestedAt&& (a.kind!=='jump'||a.requestId!==request.requestId),interrupted=authority.id!==request.id||authority.travelEpoch!==request.epoch||authority.ride||authority.mode!=='walk'||authority.blocked||otherAction;
+   const request=jumpIntent,a=authority.action,otherAction=a&&a.endAt>request.requestedAt&& (a.kind!=='jump'||a.requestId!==request.requestId),interrupted=authority.id!==request.id||authority.travelEpoch!==request.epoch||authority.ride||authority.mode!=='walk'||otherAction;
    if(interrupted)jumpIntent=null;
    else{
     if(a?.kind==='jump'&&a.requestId===request.requestId){if(!request.serverAction)jumpConfirmations++;request.serverAction=copy(a);if(Number.isFinite(authority.cooldowns?.jump))request.serverCooldown=authority.cooldowns.jump;}
@@ -101,15 +111,15 @@ export function createWorldPrediction(){
   const pending=!hard&&authority.lastSeq<pendingEdgeSeq&&authority.updatedAt-pendingEdgeAt<5&&!authority.blocked&&old.mode===authority.mode&&old.action?.id===authority.action?.id;
   if(pending){const kept=aligned??old;state={...copy(authority),position:{...kept.position},velocity:{...kept.velocity},yaw:kept.yaw,pitch:kept.pitch,grounded:kept.grounded,updatedAt:kept.updatedAt,action:kept.action?copy(kept.action):null};deferredSnapshots++;constrainPresentation(environment);history=history.filter(frame=>frame.to>state.updatedAt-2);return state;}
   let next=copy(authority),replayFrom=authority.updatedAt;
-  // Server snapshots use the server clock, while each movement command took
-  // one uplink to reach that clock. Replay from the acknowledged command's
-  // client time plus its real consumed duration. Otherwise a turn or release
-  // gets replayed from a different point in the input history and drifts.
+  // A held-control edge has one stable, server-consumed clock anchor. A
+  // heartbeat's variable uplink must not move that anchor every snapshot.
+  // Older servers keep the acknowledged-input fallback.
   const ownJump=p=>jumpIntent&&p.action?.kind==='jump'&&p.action.requestId===jumpIntent.requestId;
-  const mark=inputMarks.get(authority.lastSeq),free=p=>!p.blocked&&!p.ride&&(!p.action||p.action.element||ownJump(p))&&(p.mode!=='walk'||p.grounded||ownJump(p));
-  if(!hard&&pendingEdgeSeq>=0&&old.mode===authority.mode&&free(old)&&free(authority)&&Number.isFinite(mark)&&Number.isFinite(authority.lastInputAt)&&authority.lastInputAt<=authority.updatedAt){
-   const at=mark+authority.updatedAt-authority.lastInputAt;
-   if(at<=target&&authority.updatedAt-at>=-.000001&&authority.updatedAt-at<=2){replayFrom=at;next.updatedAt=at;timelineRebases++;}
+  const edgeMark=inputMarks.get(authority.lastMotionEdgeSeq),edgeAnchored=Number.isFinite(edgeMark)&&Number.isFinite(authority.lastMotionEdgeAt)&&authority.lastMotionEdgeAt<=authority.updatedAt;
+  const mark=edgeAnchored?edgeMark:inputMarks.get(authority.lastSeq),consumedAt=edgeAnchored?authority.lastMotionEdgeAt:authority.lastInputAt,free=p=>(!p.blocked||edgeAnchored)&&!p.ride&&(!p.action||p.action.element||ownJump(p))&&(p.mode!=='walk'||p.grounded||ownJump(p));
+  if(!hard&&pendingEdgeSeq>=0&&old.mode===authority.mode&&free(old)&&free(authority)&&Number.isFinite(mark)&&Number.isFinite(consumedAt)&&consumedAt<=authority.updatedAt){
+   const at=mark+authority.updatedAt-consumedAt;
+   if(at<=target&&authority.updatedAt-at>=-.000001&&authority.updatedAt-at<=2){replayFrom=at;next.updatedAt=at;timelineRebases++;if(edgeAnchored)edgeTimelineRebases++;}
   }
   for(const frame of history){if(frame.to<=next.updatedAt||frame.from>=target)continue;const end=Math.min(frame.to,target);if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);next=integrate(next,frame.input,end,environment);}
   if(target>next.updatedAt)next=integrate(next,lastInput??zero(next),target,environment);
@@ -158,11 +168,11 @@ export function createWorldPrediction(){
   if(pendingEdgeSeq>=0&&input.forward===0&&input.strafe===0&&!state.blocked&&state.grounded&&state.mode==='walk'&&lastPresented&&Math.hypot(lastPresented.x-state.position.x,lastPresented.z-state.position.z)<=.18){const shown=presentation(),back=(shown.x-lastPresented.x)*lastMotion.x+(shown.z-lastPresented.z)*lastMotion.z;if(back<0){offset.x-=back*lastMotion.x;offset.z-=back*lastMotion.z;idleStopHolds++;}}
   constrainPresentation(environment);
   lastPresented=presentation();
-  history=history.filter(frame=>frame.to>state.updatedAt-2);for(const[seq,at]of inputMarks)if(at<state.updatedAt-2)inputMarks.delete(seq);
+  history=history.filter(frame=>frame.to>state.updatedAt-2);for(const[seq,at]of inputMarks)if(at<state.updatedAt-2&&seq!==pendingEdgeSeq&&seq!==lastAuthorityState?.lastMotionEdgeSeq)inputMarks.delete(seq);
   advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,predictJump,resolveJump,clearPendingJump,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,pendingJumpRequestId:jumpIntent?.requestId??null,jumpPredictions,jumpRejections,jumpConfirmations,jumpTimeouts,latestAuthorityUpdatedAt:lastAuthorityState?.updatedAt??null,latestAuthorityLastSeq:lastAuthorityState?.lastSeq??null,latestAuthorityLastInputAt:lastAuthorityState?.lastInputAt??null,acknowledgedMark:inputMarks.get(lastAuthorityState?.lastSeq)??null,inputMarks:inputMarks.size,oldestInputMark:inputMarks.values().next().value??null,requestedTime,stateUpdatedAt:state?.updatedAt??null,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
+ return {receive,advance,presentation,predictJump,resolveJump,clearPendingJump,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,edgeTimelineRebases,pendingJumpRequestId:jumpIntent?.requestId??null,jumpPredictions,jumpRejections,jumpConfirmations,jumpTimeouts,latestAuthorityUpdatedAt:lastAuthorityState?.updatedAt??null,latestAuthorityLastSeq:lastAuthorityState?.lastSeq??null,latestAuthorityMotionEdgeSeq:lastAuthorityState?.lastMotionEdgeSeq??null,latestAuthorityMotionEdgeAt:lastAuthorityState?.lastMotionEdgeAt??null,acknowledgedEdgeMark:inputMarks.get(lastAuthorityState?.lastMotionEdgeSeq)??null,latestAuthorityLastInputAt:lastAuthorityState?.lastInputAt??null,acknowledgedMark:inputMarks.get(lastAuthorityState?.lastSeq)??null,inputMarks:inputMarks.size,oldestInputMark:inputMarks.values().next().value??null,requestedTime,stateUpdatedAt:state?.updatedAt??null,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){

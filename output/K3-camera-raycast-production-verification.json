@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-11-15T10:44:41.709Z",
+  "passed": true,
+  "scope": "CPU-only actual frozen K3 geometry and production camera-raycast helper. Captured two rays; no browser/GPU/FPS or visual-approval claim. Full scene visibility reconstructed (source count exact; some runtime hidden flags not modeled). Heap deltas include unrelated GC; packedBytes is actual new BVH buffer size.",
+  "candidateCounts": {
+    "source": 1607,
+    "visible": 1607
+  },
+  "expectedCandidates": {
+    "sourceCandidates": 1607,
+    "visibleCandidates": 1449,
+    "raycasts": 2,
+    "floorSamples": 12,
+    "shoulderChecks": 1,
+    "shoulderClamped": false
+  },
+  "nativeFullSceneTwoRayMs": [
+    7.779199999999946,
+    5.514499999999998,
+    4.699800000000096,
+    4.433099999999968,
+    4.903099999999995,
+    4.5304000000001
+  ],
+  "productionFullSceneTwoRayMs": [
+    1.3314000000000306,
+    0.5781999999999243,
+    0.5611999999998716,
+    0.5008000000000266,
+    0.5666000000001077,
+    0.49350000000004,
+    0.49880000000007385,
+    0.484000000000151,
+    0.39629999999988286,
+    0.3079999999999927,
+    0.27700000000004366,
+    0.27310000000011314,
+    0.27070000000003347,
+    0.2702999999999065,
+    0.2825000000000273
+  ],
+  "stats": {
+    "builtGeometries": 2,
+    "acceleratedMeshes": 2,
+    "packedBytes": 1698280,
+    "buildMs": 33.20530000000008,
+    "maxBuildMs": 28.567800000000034,
+    "longBuilds": 0,
+    "failedBuilds": 0,
+    "cameraQueries": 60,
+    "queuedGeometries": 0,
+    "entries": [
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_1",
+        "state": "ready",
+        "buildMs": 28.567800000000034,
+        "packedBytes": 1527408
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_11",
+        "state": "ready",
+        "buildMs": 4.6375000000000455,
+        "packedBytes": 170872
+      }
+    ],
+    "scope": "Camera-only exact triangle BVH. Build occurs before this asset reports ready, one synchronous build per yielded task; >50ms builds are counted. Packed bytes exclude existing source vertex/index buffers and are not process RSS."
+  },
+  "memoryBefore": {
+    "rss": 643268608,
+    "heapTotal": 237572096,
+    "heapUsed": 97198248,
+    "external": 354886527,
+    "arrayBuffers": 339288022
+  },
+  "memoryAfter": {
+    "rss": 505610240,
+    "heapTotal": 237834240,
+    "heapUsed": 97226400,
+    "external": 230700571,
+    "arrayBuffers": 213805932
+  },
+  "explicitGc": true,
+  "sourceGeometryUnchanged": true,
+  "geometryBoundsTreeUnchanged": true,
+  "perMeshRaycastRestored": true,
+  "helperSha256": "a0424b927808eff85cc3a71eac650be3f1fab99ae0622db27114deb05d533172",
+  "upstreamSha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f"
+}

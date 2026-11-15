@@ -9,6 +9,17 @@ const smooth=t=>{t=clamp(t);return t*t*(3-2*t);};
 const finite=p=>p&&['x','y','z'].every(k=>Number.isFinite(p[k]));
 const radial=(p,o)=>Math.hypot((p.x-o.center.x)/o.radii.x,(p.z-o.center.z)/o.radii.z);
 const insideBounds=p=>p.x>=D.bounds.minX&&p.x<=D.bounds.maxX&&p.z>=D.bounds.minZ&&p.z<=D.bounds.maxZ;
+// The authored base grid is static. Cache its exact corner heights, never a
+// player's selected support or height-dependent layer.
+const baseGrid=D.terrainGrid,baseColumns=Math.ceil((baseGrid.maxX-baseGrid.minX)/baseGrid.step)+2,baseRows=Math.ceil((baseGrid.maxZ-baseGrid.minZ)/baseGrid.step)+2,baseHeights=new Float64Array(baseColumns*baseRows).fill(NaN);
+let baseHeightHits=0,baseHeightMisses=0;
+function baseGridHeight(x,z){
+ const ix=(x-baseGrid.minX)/baseGrid.step,iz=(z-baseGrid.minZ)/baseGrid.step;
+ if(!Number.isInteger(ix)||!Number.isInteger(iz)||ix<0||iz<0||ix>=baseColumns||iz>=baseRows)return getAnalyticGroundHeight(x,z);
+ const index=iz*baseColumns+ix,cached=baseHeights[index];if(!Number.isNaN(cached)){baseHeightHits++;return cached;}
+ baseHeightMisses++;return baseHeights[index]=getAnalyticGroundHeight(x,z);
+}
+export const getBaseTerrainCacheStats=()=>({hits:baseHeightHits,misses:baseHeightMisses,capacity:baseHeights.length,bytes:baseHeights.byteLength});
 function projection(p,a,b){const dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz,t=clamp(((p.x-a.x)*dx+(p.z-a.z)*dz)/(l2||1));return {t,x:mix(a.x,b.x,t),z:mix(a.z,b.z,t),distance:Math.hypot(p.x-mix(a.x,b.x,t),p.z-mix(a.z,b.z,t))};}
 function lineInfo(points){let length=0;const segments=[];for(let i=1;i<points.length;i++){const a=points[i-1],b=points[i],l=Math.hypot(b.x-a.x,b.z-a.z);segments.push({a,b,s:length,length:l});length+=l;}return {segments,length};}
 function nearest(p,line){let best=null;for(const seg of line.segments){const q=projection(p,seg.a,seg.b);if(!best||q.distance<best.distance)best={...q,s:seg.s+q.t*seg.length,height:mix(seg.a.y,seg.b.y,q.t),seg};}return best;}
@@ -81,7 +92,7 @@ export function isLiftShaft(x,z){return Math.hypot(x-D.cave.lift.top.x,z-D.cave.
 function normal(a,b,c){const u={x:b.x-a.x,y:b.y-a.y,z:b.z-a.z},v={x:c.x-a.x,y:c.y-a.y,z:c.z-a.z};let n={x:u.y*v.z-u.z*v.y,y:u.z*v.x-u.x*v.z,z:u.x*v.y-u.y*v.x};if(n.y<0)n={x:-n.x,y:-n.y,z:-n.z};const l=Math.hypot(n.x,n.y,n.z)||1;return {x:n.x/l,y:n.y/l,z:n.z/l};}
 export function sampleBaseSurface(x,z){
  const g=D.terrainGrid,k=g.step,x0=Math.floor((x-g.minX)/k)*k+g.minX,z0=Math.floor((z-g.minZ)/k)*k+g.minZ,tx=(x-x0)/k,tz=(z-z0)/k;
- const p=(xx,zz)=>({x:xx,y:getAnalyticGroundHeight(xx,zz),z:zz});const a=p(x0,z0),b=p(x0+k,z0),c=p(x0+k,z0+k),e=p(x0,z0+k),tri=tx+tz<=1?[a,b,e]:[b,c,e];
+ const p=(xx,zz)=>({x:xx,y:baseGridHeight(xx,zz),z:zz});const a=p(x0,z0),b=p(x0+k,z0),c=p(x0+k,z0+k),e=p(x0,z0+k),tri=tx+tz<=1?[a,b,e]:[b,c,e];
  if(isTerrainHole(tri.reduce((s,p)=>s+p.x,0)/3,tri.reduce((s,p)=>s+p.z,0)/3))return null;
  const h=tx+tz<=1?a.y+(b.y-a.y)*tx+(e.y-a.y)*tz:c.y+(e.y-c.y)*(1-tx)+(b.y-c.y)*(1-tz);
  return {id:'ground',layer:'ground',height:h,normal:normal(...tri),walkable:true};

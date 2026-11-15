@@ -1,0 +1,390 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T10:12:29.528Z",
+  "passed": true,
+  "scope": "Independent read-only filesystem/source/compression review. Content hashes and sizes are exact; inherited numeric mtime is allowed at most 0.0011ms (1.1 microseconds).",
+  "checks": [
+    {
+      "name": "20261115K-publication-baseline",
+      "passed": true,
+      "detail": {
+        "files": 767,
+        "sha256": "0ce1a9cae8c267589b473358b4f2db8c5eed45359fbc32c8fecd19bc3cfbdfce"
+      }
+    },
+    {
+      "name": "20261115K-every-payload-byte-hash-and-size",
+      "passed": true,
+      "detail": {
+        "files": 767,
+        "bytes": 3305131925,
+        "worldSha256": "4f332ef1876695595d38a986ace37520aaf89a6d7092bf55937250656320f5a1"
+      }
+    },
+    {
+      "name": "20261115K-no-unmanifested-payload-or-links",
+      "passed": true,
+      "detail": {
+        "actualFiles": 767
+      }
+    },
+    {
+      "name": "20261115K1-publication-baseline",
+      "passed": true,
+      "detail": {
+        "files": 774,
+        "sha256": "018d7c51fc86d843aaa0a2b7a743cc8bad4041d950dfc78984f19d9f4727c5f5"
+      }
+    },
+    {
+      "name": "20261115K1-every-payload-byte-hash-and-size",
+      "passed": true,
+      "detail": {
+        "files": 774,
+        "bytes": 3289161858,
+        "worldSha256": "62c94aecc0fe0f9ada7d0efb8777e5f790a06dbe95c8ec0c07d2eccac171462c"
+      }
+    },
+    {
+      "name": "20261115K1-no-unmanifested-payload-or-links",
+      "passed": true,
+      "detail": {
+        "actualFiles": 774
+      }
+    },
+    {
+      "name": "20261115K2-publication-baseline",
+      "passed": true,
+      "detail": {
+        "files": 777,
+        "sha256": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac"
+      }
+    },
+    {
+      "name": "20261115K2-every-payload-byte-hash-and-size",
+      "passed": true,
+      "detail": {
+        "files": 777,
+        "bytes": 3289172941,
+        "worldSha256": "81e3d5131deebf3b9c542cb2f9cc403e080836c7e379add19c0de2e33752dcea"
+      }
+    },
+    {
+      "name": "20261115K2-no-unmanifested-payload-or-links",
+      "passed": true,
+      "detail": {
+        "actualFiles": 777
+      }
+    },
+    {
+      "name": "20261115K3-publication-baseline",
+      "passed": true,
+      "detail": {
+        "files": 792,
+        "sha256": "418a0944bd97096721cc52959f45ff61abb6c29839dbc75930a213ecd459fcbb"
+      }
+    },
+    {
+      "name": "20261115K3-every-payload-byte-hash-and-size",
+      "passed": true,
+      "detail": {
+        "files": 792,
+        "bytes": 3289205385,
+        "worldSha256": "a1fc3ebba1f446b80632c867fea3e4e870925a667ed46b67d2ddc5d2f3b876dc"
+      }
+    },
+    {
+      "name": "20261115K3-no-unmanifested-payload-or-links",
+      "passed": true,
+      "detail": {
+        "actualFiles": 792
+      }
+    },
+    {
+      "name": "K3-bounded-change-and-precise-inherited-time-policy",
+      "passed": true,
+      "detail": {
+        "patchedFiles": 35,
+        "changedExisting": 20,
+        "newFiles": [
+          "src/world-v1/authored-transforms.js",
+          "src/world-v1/authored-transforms.js.br",
+          "src/world-v1/authored-transforms.js.gz",
+          "src/world-v1/camera-comfort.js.br",
+          "src/world-v1/camera-comfort.js.gz",
+          "src/world-v1/chase-camera.js",
+          "src/world-v1/chase-camera.js.br",
+          "src/world-v1/chase-camera.js.gz",
+          "src/world-v1/input-edges.js.br",
+          "src/world-v1/input-edges.js.gz",
+          "src/world-v1/model-lifetime.js",
+          "src/world-v1/model-lifetime.js.br",
+          "src/world-v1/model-lifetime.js.gz",
+          "src/world-v1/terrain-rules.js.br",
+          "src/world-v1/terrain-rules.js.gz"
+        ],
+        "inheritedFiles": 757,
+        "maximumInheritedMtimeDeltaMs": 0.000732421875,
+        "maximumAllowedMtimeDeltaMs": 0.0011,
+        "contentHashAndSizeTolerance": 0
+      }
+    },
+    {
+      "name": "K3-eleven-runtime-sources-exactly-match-reviewed-working-source",
+      "passed": true,
+      "detail": {
+        "sources": [
+          {
+            "file": "world-v1-server.mjs",
+            "sha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a"
+          },
+          {
+            "file": "src/world-v1/client.js",
+            "sha256": "c098561b06965bc8330b34afeb7ec9f86230f536c7f0c61c914d66cf5d917a85"
+          },
+          {
+            "file": "src/world-v1/motion.js",
+            "sha256": "ae95c23846f244fe5a90e1a99e4e55e473a72db6b49ce2fea57b4c3a534a5dc9"
+          },
+          {
+            "file": "src/world-v1/game-rules.js",
+            "sha256": "c631aa342c76650615870d91f164adbf6b54c5d37ca4c12b651fd936437d49b4"
+          },
+          {
+            "file": "src/world-v1/input-edges.js",
+            "sha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357"
+          },
+          {
+            "file": "src/world-v1/terrain-rules.js",
+            "sha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a"
+          },
+          {
+            "file": "src/world-v1/camera-comfort.js",
+            "sha256": "cb8214b582b36704e37deaafe68e8d9724a8608c9fbda6b844cdffd4edb7c38a"
+          },
+          {
+            "file": "src/world-v1/chase-camera.js",
+            "sha256": "7e0c5da555f25b9b46e98f6db3fbc7079fbbaf50836e94396474a130fa3592c5"
+          },
+          {
+            "file": "src/world-v1/scene.js",
+            "sha256": "38872b0a980747985bff3288d82c41afbfb8076656d2b0a1880c424bb50af9e4"
+          },
+          {
+            "file": "src/world-v1/model-lifetime.js",
+            "sha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc"
+          },
+          {
+            "file": "src/world-v1/authored-transforms.js",
+            "sha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1"
+          }
+        ]
+      }
+    },
+    {
+      "name": "K3-twenty-two-compression-sidecars-round-trip-without-byte-loss",
+      "passed": true,
+      "detail": {
+        "sidecars": [
+          {
+            "file": "world-v1-server.mjs.gz",
+            "decodedSha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+            "packedBytes": 20583
+          },
+          {
+            "file": "world-v1-server.mjs.br",
+            "decodedSha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+            "packedBytes": 17826
+          },
+          {
+            "file": "src/world-v1/client.js.gz",
+            "decodedSha256": "c098561b06965bc8330b34afeb7ec9f86230f536c7f0c61c914d66cf5d917a85",
+            "packedBytes": 22809
+          },
+          {
+            "file": "src/world-v1/client.js.br",
+            "decodedSha256": "c098561b06965bc8330b34afeb7ec9f86230f536c7f0c61c914d66cf5d917a85",
+            "packedBytes": 19344
+          },
+          {
+            "file": "src/world-v1/motion.js.gz",
+            "decodedSha256": "ae95c23846f244fe5a90e1a99e4e55e473a72db6b49ce2fea57b4c3a534a5dc9",
+            "packedBytes": 5738
+          },
+          {
+            "file": "src/world-v1/motion.js.br",
+            "decodedSha256": "ae95c23846f244fe5a90e1a99e4e55e473a72db6b49ce2fea57b4c3a534a5dc9",
+            "packedBytes": 5048
+          },
+          {
+            "file": "src/world-v1/game-rules.js.gz",
+            "decodedSha256": "c631aa342c76650615870d91f164adbf6b54c5d37ca4c12b651fd936437d49b4",
+            "packedBytes": 9969
+          },
+          {
+            "file": "src/world-v1/game-rules.js.br",
+            "decodedSha256": "c631aa342c76650615870d91f164adbf6b54c5d37ca4c12b651fd936437d49b4",
+            "packedBytes": 8791
+          },
+          {
+            "file": "src/world-v1/input-edges.js.gz",
+            "decodedSha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+            "packedBytes": 1671
+          },
+          {
+            "file": "src/world-v1/input-edges.js.br",
+            "decodedSha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+            "packedBytes": 1411
+          },
+          {
+            "file": "src/world-v1/terrain-rules.js.gz",
+            "decodedSha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+            "packedBytes": 6095
+          },
+          {
+            "file": "src/world-v1/terrain-rules.js.br",
+            "decodedSha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+            "packedBytes": 5516
+          },
+          {
+            "file": "src/world-v1/camera-comfort.js.gz",
+            "decodedSha256": "cb8214b582b36704e37deaafe68e8d9724a8608c9fbda6b844cdffd4edb7c38a",
+            "packedBytes": 518
+          },
+          {
+            "file": "src/world-v1/camera-comfort.js.br",
+            "decodedSha256": "cb8214b582b36704e37deaafe68e8d9724a8608c9fbda6b844cdffd4edb7c38a",
+            "packedBytes": 440
+          },
+          {
+            "file": "src/world-v1/chase-camera.js.gz",
+            "decodedSha256": "7e0c5da555f25b9b46e98f6db3fbc7079fbbaf50836e94396474a130fa3592c5",
+            "packedBytes": 1370
+          },
+          {
+            "file": "src/world-v1/chase-camera.js.br",
+            "decodedSha256": "7e0c5da555f25b9b46e98f6db3fbc7079fbbaf50836e94396474a130fa3592c5",
+            "packedBytes": 1223
+          },
+          {
+            "file": "src/world-v1/scene.js.gz",
+            "decodedSha256": "38872b0a980747985bff3288d82c41afbfb8076656d2b0a1880c424bb50af9e4",
+            "packedBytes": 10663
+          },
+          {
+            "file": "src/world-v1/scene.js.br",
+            "decodedSha256": "38872b0a980747985bff3288d82c41afbfb8076656d2b0a1880c424bb50af9e4",
+            "packedBytes": 9560
+          },
+          {
+            "file": "src/world-v1/model-lifetime.js.gz",
+            "decodedSha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+            "packedBytes": 356
+          },
+          {
+            "file": "src/world-v1/model-lifetime.js.br",
+            "decodedSha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+            "packedBytes": 310
+          },
+          {
+            "file": "src/world-v1/authored-transforms.js.gz",
+            "decodedSha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+            "packedBytes": 519
+          },
+          {
+            "file": "src/world-v1/authored-transforms.js.br",
+            "decodedSha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+            "packedBytes": 432
+          }
+        ]
+      }
+    },
+    {
+      "name": "K3-world-keeps-all-art-and-game-data-except-approved-build-metadata",
+      "passed": true,
+      "detail": {
+        "onlyChangedFields": [
+          "build",
+          "performanceFixesK3"
+        ],
+        "artChanged": false
+      }
+    },
+    {
+      "name": "K3-HTML-only-replaces-the-K2-build-marker",
+      "passed": true,
+      "detail": {
+        "onlyBuildMarkerChanged": true
+      }
+    },
+    {
+      "name": "K3-existing-verified-dependencies-and-lock-are-reused",
+      "passed": true,
+      "detail": {
+        "packageLockSha256": "c23b9e7c59712f263657c4ba706f38f182f01c2e4471958199937a6e85c1dded",
+        "newDependencies": false,
+        "nodeModulesLinkReused": true
+      }
+    },
+    {
+      "name": "K3-failed-first-attempt-and-regression-evidence-remain-preserved",
+      "passed": true,
+      "detail": {
+        "archive": ".runtime/world-v1-k3-attempts/initial-before-ledge",
+        "publicationSha256": "9b05fee8aa1709193c18cdd7797aca84381b2e23c01f58abab65a5ddc3ddad21",
+        "gameRulesSha256": "ec7d62a0778f519bf76437d4710686bbf898374abf884d5e417c3ff552ff2e1b",
+        "initialFullTests": {
+          "passed": 1030,
+          "failed": 3,
+          "sha256": "d764ddd78b05dc8ae203c193451616f8530c6c8fd0d7ee3f38c40e7c771571ba",
+          "file": "output/K3-full-tests-initial.log"
+        }
+      }
+    },
+    {
+      "name": "K3-output-freeze-record-is-byte-identical-to-immutable-publication",
+      "passed": true,
+      "detail": {
+        "matched": true
+      }
+    }
+  ],
+  "errors": [],
+  "publicationHashes": {
+    "20261115K": "0ce1a9cae8c267589b473358b4f2db8c5eed45359fbc32c8fecd19bc3cfbdfce",
+    "20261115K1": "018d7c51fc86d843aaa0a2b7a743cc8bad4041d950dfc78984f19d9f4727c5f5",
+    "20261115K2": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac",
+    "20261115K3": "418a0944bd97096721cc52959f45ff61abb6c29839dbc75930a213ecd459fcbb"
+  },
+  "payloadResults": {
+    "20261115K": {
+      "files": 767,
+      "bytes": 3305131925,
+      "worldSha256": "4f332ef1876695595d38a986ace37520aaf89a6d7092bf55937250656320f5a1"
+    },
+    "20261115K1": {
+      "files": 774,
+      "bytes": 3289161858,
+      "worldSha256": "62c94aecc0fe0f9ada7d0efb8777e5f790a06dbe95c8ec0c07d2eccac171462c"
+    },
+    "20261115K2": {
+      "files": 777,
+      "bytes": 3289172941,
+      "worldSha256": "81e3d5131deebf3b9c542cb2f9cc403e080836c7e379add19c0de2e33752dcea"
+    },
+    "20261115K3": {
+      "files": 792,
+      "bytes": 3289205385,
+      "worldSha256": "a1fc3ebba1f446b80632c867fea3e4e870925a667ed46b67d2ddc5d2f3b876dc"
+    }
+  },
+  "filesChecked": 3110,
+  "formalRelease": false,
+  "userVisualApproval": false,
+  "fullGameAcceptance": false,
+  "nativeAcceptance": "Root owns actual native browser and network tests; this review does not assert their results.",
+  "runtimeSourcesChanged": false,
+  "servicesChanged": false,
+  "networkOrBrowserProbes": false,
+  "outputFile": "output/K3-final-freeze-review-verification.json"
+}

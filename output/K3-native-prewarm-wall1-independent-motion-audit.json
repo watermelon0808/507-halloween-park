@@ -1,0 +1,687 @@
+{
+  "completed": true,
+  "at": "2026-11-15T12:01:22.175Z",
+  "contextPublicationSha256": "5927ab486285c774ff102ece946f255ca9c3fe2fd6e1f3d2335eb29762f85b93",
+  "raw": {
+    "file": "output/K3-native-prewarm-local-wall-round1.txt",
+    "sha256": "eed3934dab664222597ef1d5811c960ddaf586e2bb5ed3efd0c6c42cd094355e",
+    "frames": 677,
+    "errors": [],
+    "consoleErrors": [],
+    "sourceMetadata": {
+      "build": "20261115K3",
+      "performanceFixesK3": {
+        "baseBuild": "20261115K2",
+        "scope": [
+          "movement input timing and collision reconciliation",
+          "continuous chase-camera obstruction handling",
+          "prepared parser lifetime and static authored transforms"
+        ],
+        "sourceSha256": {
+          "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+          "src/world-v1/client.js": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+          "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+          "src/world-v1/game-rules.js": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+          "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+          "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+          "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+          "src/world-v1/chase-camera.js": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+          "src/world-v1/scene.js": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
+          "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+          "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+          "src/world-v1/camera-raycast.js": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+        },
+        "artChanged": false,
+        "formalRelease": false
+      }
+    }
+  },
+  "phaseMetrics": {
+    "sprint-entry": {
+      "frames": 241,
+      "actualVelocityMovingIntervals": 224,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 224,
+      "maxReverseAlongHeldKeysMeters": 0,
+      "reverseAbove1mmFrames": 0,
+      "maxCorrectionDistanceMeters": 0.008798262212394548,
+      "maxDisplayErrorMeters": 0.0049113763888557465,
+      "maximumDisplayHorizontalStepMeters": 0.7568013156283477
+    },
+    "approach-ticket-house": {
+      "frames": 62,
+      "actualVelocityMovingIntervals": 36,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 36,
+      "maxReverseAlongHeldKeysMeters": 0,
+      "reverseAbove1mmFrames": 0,
+      "maxCorrectionDistanceMeters": 0.060894133896058404,
+      "maxDisplayErrorMeters": 0.06046099382714293,
+      "maximumDisplayHorizontalStepMeters": 0.41553003949689093
+    },
+    "wall-contact": {
+      "frames": 87,
+      "actualVelocityMovingIntervals": 28,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 58,
+      "maxReverseAlongHeldKeysMeters": 0.01323927273699188,
+      "reverseAbove1mmFrames": 7,
+      "maxCorrectionDistanceMeters": 0.06870270405415277,
+      "maxDisplayErrorMeters": 0.06870270405415277,
+      "maximumDisplayHorizontalStepMeters": 0.37671296264639054
+    },
+    "wall-look-around": {
+      "frames": 65,
+      "actualVelocityMovingIntervals": 0,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 0,
+      "maxReverseAlongHeldKeysMeters": 0,
+      "reverseAbove1mmFrames": 0,
+      "maxCorrectionDistanceMeters": 2.3052160191676046e-10,
+      "maxDisplayErrorMeters": 1.1356150400813046e-10,
+      "maximumDisplayHorizontalStepMeters": 4.50319781464259e-11
+    },
+    "wall-backpedal": {
+      "frames": 53,
+      "actualVelocityMovingIntervals": 32,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 34,
+      "maxReverseAlongHeldKeysMeters": 0,
+      "reverseAbove1mmFrames": 0,
+      "maxCorrectionDistanceMeters": 0.13994333531340555,
+      "maxDisplayErrorMeters": 0.08843232700662486,
+      "maximumDisplayHorizontalStepMeters": 0.38067989267182273
+    },
+    "wall-slide": {
+      "frames": 46,
+      "actualVelocityMovingIntervals": 44,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 44,
+      "maxReverseAlongHeldKeysMeters": 0,
+      "reverseAbove1mmFrames": 0,
+      "maxCorrectionDistanceMeters": 0.010633699436220992,
+      "maxDisplayErrorMeters": 0.007014841720335806,
+      "maximumDisplayHorizontalStepMeters": 0.4047985600261683
+    },
+    "stop-wall-slide": {
+      "frames": 29,
+      "actualVelocityMovingIntervals": 0,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 0,
+      "maxReverseAlongHeldKeysMeters": 0,
+      "reverseAbove1mmFrames": 0,
+      "maxCorrectionDistanceMeters": 0.010978245158754906,
+      "maxDisplayErrorMeters": 0.007227661946912003,
+      "maximumDisplayHorizontalStepMeters": 0.0037505832118435094
+    },
+    "walk-away-from-wall": {
+      "frames": 42,
+      "actualVelocityMovingIntervals": 40,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 40,
+      "maxReverseAlongHeldKeysMeters": 0,
+      "reverseAbove1mmFrames": 0,
+      "maxCorrectionDistanceMeters": 0.20954389577517363,
+      "maxDisplayErrorMeters": 0.1076551694746845,
+      "maximumDisplayHorizontalStepMeters": 0.6769467132524585
+    },
+    "stop-after-wall-exit": {
+      "frames": 42,
+      "actualVelocityMovingIntervals": 0,
+      "maxReverseAlongActualVelocityMeters": 0,
+      "heldMovementIntervals": 0,
+      "maxReverseAlongHeldKeysMeters": 0,
+      "reverseAbove1mmFrames": 0,
+      "maxCorrectionDistanceMeters": 0.004581485041656656,
+      "maxDisplayErrorMeters": 0.003019294486862776,
+      "maximumDisplayHorizontalStepMeters": 0.0015621905547937873
+    }
+  },
+  "largeAuthorityCorrections": [
+    {
+      "phase": "approach-ticket-house",
+      "at": 16202,
+      "sampleAt": 16236,
+      "from": [
+        8.996463359128448,
+        4.059999942779541,
+        7.144279384617439
+      ],
+      "to": [
+        8.999408164804157,
+        4.059999942779541,
+        7.144279384616194
+      ],
+      "correctionDistance": 0.060894133896058404,
+      "displayError": 0.06046099382714293,
+      "clampBefore": 0,
+      "clampAfter": 1,
+      "action": null,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "phase": "wall-contact",
+      "at": 17118.7,
+      "sampleAt": 17147,
+      "from": [
+        9.006859546779124,
+        4,
+        5.6770424843930245
+      ],
+      "to": [
+        9.006859811729322,
+        4.1658670034247605,
+        5.466301634212647
+      ],
+      "correctionDistance": 0.06870270405415277,
+      "displayError": 0.0512537383501671,
+      "clampBefore": 3,
+      "clampAfter": 3,
+      "action": "jump",
+      "velocity": {
+        "x": 0,
+        "y": 5.390399932861328,
+        "z": -8
+      }
+    },
+    {
+      "phase": "wall-backpedal",
+      "at": 23718.6,
+      "sampleAt": 23808.699999928474,
+      "from": [
+        7.916700779217987,
+        4.736661874025337,
+        1.5108037948608448
+      ],
+      "to": [
+        7.7149781526972205,
+        4.4095119167163315,
+        1.4729276962768654
+      ],
+      "correctionDistance": 0.06289316876725838,
+      "displayError": 0.024105440289001294,
+      "clampBefore": 3,
+      "clampAfter": 3,
+      "action": null,
+      "velocity": {
+        "x": -2.2503547809102726,
+        "y": -3.908700370788574,
+        "z": 0
+      }
+    },
+    {
+      "phase": "wall-backpedal",
+      "at": 23889.4,
+      "sampleAt": 23971.099999904633,
+      "from": [
+        7.515430326191975,
+        4.059999942779541,
+        1.4592012761227067
+      ],
+      "to": [
+        7.315321553261239,
+        4.059999942779541,
+        1.401580807508301
+      ],
+      "correctionDistance": 0.10580782553237257,
+      "displayError": 0.04599922194114925,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": -2.2503547809102735,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "phase": "wall-backpedal",
+      "at": 24327,
+      "sampleAt": 24375.5,
+      "from": [
+        6.431686384754119,
+        4.059999942779541,
+        1.3174785510446618
+      ],
+      "to": [
+        6.318167483329385,
+        4.05999994277954,
+        1.2567969520451614
+      ],
+      "correctionDistance": 0.11989805555712035,
+      "displayError": 0.07264916123739401,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": -2.2503547809102833,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "phase": "wall-backpedal",
+      "at": 24568.6,
+      "sampleAt": 24608,
+      "from": [
+        6.008948764787869,
+        4.059999942779541,
+        1.1466542187233697
+      ],
+      "to": [
+        5.858963640439082,
+        4.059999942779541,
+        1.1620093586143638
+      ],
+      "correctionDistance": 0.13994333531340555,
+      "displayError": 0.08843232700662486,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": -2.2503547809102766,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "phase": "wall-backpedal",
+      "at": 24639.4,
+      "sampleAt": 24675.599999904633,
+      "from": [
+        5.748570674777984,
+        4.059999942779541,
+        1.1702708896476648
+      ],
+      "to": [
+        5.657035683244327,
+        4.059999942779541,
+        1.1753842687815326
+      ],
+      "correctionDistance": 0.060717329905341934,
+      "displayError": 0.043563914484653486,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": -2.2503547809102704,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "at": 29701.9,
+      "sampleAt": 29750,
+      "from": [
+        -7.422724721918964,
+        4.059999942779541,
+        -5.604722653918308
+      ],
+      "to": [
+        -7.3144840255058625,
+        4.059999942779541,
+        -5.5148732300912595
+      ],
+      "correctionDistance": 0.11112002047006084,
+      "displayError": 0.06733033531128238,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": 2.250354780910321,
+        "y": 0,
+        "z": 7.676972278185928
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "at": 29922.7,
+      "sampleAt": 29969.5,
+      "from": [
+        -6.907010048243184,
+        4.059999942779541,
+        -5.451598707249361
+      ],
+      "to": [
+        -6.81184006056327,
+        4.059999942779541,
+        -5.426183584760654
+      ],
+      "correctionDistance": 0.07468015558370504,
+      "displayError": 0.04926502523527372,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": 2.2503547809102757,
+        "y": 0,
+        "z": 0
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "at": 30018.6,
+      "sampleAt": 30068,
+      "from": [
+        -6.715314445993148,
+        4.059999942779541,
+        -5.408049885619825
+      ],
+      "to": [
+        -6.598755143923313,
+        4.059999942779541,
+        -5.368689297008152
+      ],
+      "correctionDistance": 0.06491376798277299,
+      "displayError": 0.039372190519024124,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": 2.2503547809105244,
+        "y": 0,
+        "z": 7.67697227818583
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "at": 30131,
+      "sampleAt": 30193.699999928474,
+      "from": [
+        -6.4909686906687165,
+        4.059999942779541,
+        -4.99157304196512
+      ],
+      "to": [
+        -6.351001185858171,
+        4.059999942779541,
+        -4.61595319338867
+      ],
+      "correctionDistance": 0.20954389577517363,
+      "displayError": 0.1076551694746845,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": 2.250354780910315,
+        "y": 0,
+        "z": 7.676972278185847
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "at": 30193.5,
+      "sampleAt": 30265.599999904633,
+      "from": [
+        -6.351001185858171,
+        4.059999942779541,
+        -4.61595319338867
+      ],
+      "to": [
+        -6.20923097924527,
+        4.059999942779541,
+        -4.182334681124061
+      ],
+      "correctionDistance": 0.10765370518895119,
+      "displayError": 0.05762287602480025,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": 2.250354780910315,
+        "y": 0,
+        "z": 7.676972278185847
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "at": 30264.4,
+      "sampleAt": 30352.399999976158,
+      "from": [
+        -6.20923097924527,
+        4.059999942779541,
+        -4.182334681124061
+      ],
+      "to": [
+        -6.046531368937443,
+        4.059999942779541,
+        -3.6565533829286316
+      ],
+      "correctionDistance": 0.05762141174152211,
+      "displayError": 0.02835757613429937,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": 2.2503547809102886,
+        "y": 0,
+        "z": 7.676972278185858
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "at": 30718.5,
+      "sampleAt": 30762.599999904633,
+      "from": [
+        -5.13131301685054,
+        4.059999942779541,
+        -0.8815710118706191
+      ],
+      "to": [
+        -5.019470490314184,
+        4.059999942779541,
+        -0.5575491579449895
+      ],
+      "correctionDistance": 0.1570890466504393,
+      "displayError": 0.09956521142366936,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": 2.250354780910288,
+        "y": 0,
+        "z": 7.676972278185864
+      }
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "at": 30797.7,
+      "sampleAt": 30842,
+      "from": [
+        -4.9299066220447845,
+        4.059999942779541,
+        -0.2859558631054617
+      ],
+      "to": [
+        -4.84101766778154,
+        4.059999942779541,
+        -0.0032341609826509465
+      ],
+      "correctionDistance": 0.06561555722685704,
+      "displayError": 0.045096869003914346,
+      "clampBefore": 4,
+      "clampAfter": 4,
+      "action": null,
+      "velocity": {
+        "x": 2.25035478091029,
+        "y": 0,
+        "z": 7.676972278185863
+      }
+    }
+  ],
+  "blockedGravityAtFrameResolution": {
+    "count": 0,
+    "samples": []
+  },
+  "stops": [
+    {
+      "phase": "stop-wall-slide",
+      "strictFromEvent": 0.36902651929158553,
+      "phaseFirstRafDriftMeters": 0.010978237751749838,
+      "event": {
+        "at": 27731.599999904633,
+        "p": [
+          -7.693815345902572,
+          4.059999942779541,
+          -7.199907074718753
+        ],
+        "simulationTime": 1794743902.4428,
+        "velocity": {
+          "x": -7.676972278185716,
+          "y": 0,
+          "z": 2.2503547809100697
+        },
+        "authority": 1794743902.348,
+        "clamps": 4
+      },
+      "firstPostEvent": {
+        "rafAt": 27731,
+        "sampleAt": 27776.599999904633,
+        "p": [
+          -8.040046905080127,
+          4.059999942779541,
+          -7.098416303615543
+        ],
+        "simulationTime": 1794743902.4895,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "authority": 1794743902.348,
+        "clamps": 4
+      },
+      "horizontalToFirstPostEventMeters": 0.36080004045127895,
+      "simulationDeltaToFirstPostEventSeconds": 0.04670000076293945,
+      "heldSprintBudgetMeters": 0.3736000061035156,
+      "verticalToFirstPostEventMeters": 0,
+      "afterFirstPostEventMaximumHorizontalChangeMeters": 0.01097857544530156
+    },
+    {
+      "phase": "stop-after-wall-exit",
+      "strictFromEvent": 0.3205808111575984,
+      "phaseFirstRafDriftMeters": 0.004581484701879915,
+      "event": {
+        "at": 31215.299999952316,
+        "p": [
+          -3.9998349355972973,
+          4.059999942779541,
+          2.8223836428000597
+        ],
+        "simulationTime": 1794743905.9320998,
+        "velocity": {
+          "x": 2.250354780910277,
+          "y": 0,
+          "z": 7.6769722781858665
+        },
+        "authority": 1794743905.867,
+        "clamps": 4
+      },
+      "firstPostEvent": {
+        "rafAt": 31214.6,
+        "sampleAt": 31257.5,
+        "p": [
+          -3.9108476453503878,
+          4.059999942779541,
+          3.125595224076262
+        ],
+        "simulationTime": 1794743905.9731998,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "authority": 1794743905.867,
+        "clamps": 4
+      },
+      "horizontalToFirstPostEventMeters": 0.3160000013378209,
+      "simulationDeltaToFirstPostEventSeconds": 0.04110002517700195,
+      "heldSprintBudgetMeters": 0.3288002014160156,
+      "verticalToFirstPostEventMeters": 0,
+      "afterFirstPostEventMaximumHorizontalChangeMeters": 0.004584887812504222
+    }
+  ],
+  "jump": {
+    "locallyPredictedAttempts": 2,
+    "confirmedAttempts": 2,
+    "rejectedAttempts": 0,
+    "timeouts": 0,
+    "finalPendingRequestId": null,
+    "jumpActionSamples": 10,
+    "perFrameJumpActionSamples": 55,
+    "observedJumpSegments": 2,
+    "uniqueActionIds": 4,
+    "segmentCountIsNotRequestCount": true,
+    "distinctRequestIds": [
+      "a701bf5f-3e39-405f-8b69-df7fbf9e16ff:jump:1",
+      "a701bf5f-3e39-405f-8b69-df7fbf9e16ff:jump:6"
+    ]
+  },
+  "wallExit": {
+    "from": {
+      "x": -8.049939040869143,
+      "y": 4.059999942779541,
+      "z": -7.103178123748289
+    },
+    "to": {
+      "x": -3.9093708327447616,
+      "y": 4.059999942779541,
+      "z": 3.1299357567504718
+    },
+    "horizontalMeters": 11.039063582450586,
+    "outwardMetresAlongPositiveZ": 10.23311388049876,
+    "sidewaysMetresAlongX": 4.140568208124382,
+    "verticalChangeMeters": 0,
+    "projectionAlongObservedWInputMeters": 10.984634880368219,
+    "lastState": {
+      "at": 32431,
+      "sampleOffsetMs": -89,
+      "phase": "stop-after-wall-exit",
+      "action": null,
+      "mode": "walk",
+      "grounded": true,
+      "blocked": null,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "predictionCorrectionMeters": 5.484624627297128e-8,
+      "hardSnaps": 0
+    }
+  },
+  "oldColumnCoverage": {
+    "center": [
+      9.781621057883976,
+      4,
+      9.488144654213665
+    ],
+    "nearestObserved": {
+      "at": 16864.5,
+      "phase": "wall-contact",
+      "p": [
+        9.00685070224919,
+        4,
+        7.144279384613047
+      ],
+      "horizontalDistanceMeters": 2.4685974775184443
+    },
+    "within075m": false,
+    "requiresDedicatedNativePathRetest": true
+  },
+  "limits": [
+    "Actor position captured at key-up is the last rendered body; a later input handler may integrate previously held input to the release instant. Event-to-first-render travel is separately measured from later drift.",
+    "Held-key direction uses the stable phase yaw and excludes arrow-turn intervals. It includes correction motion when simulated velocity is zero; actual-velocity projection is also reported.",
+    "API embedded source hashes identify the reported build; this audit does not independently rehash downloaded payloads.",
+    "No runtime or test changed, no browser/Blender/test suite started, original before/failed records retained. Whole-park smoothness and camera acceptance remain outside this report."
+  ],
+  "finalGameAccepted": false
+}

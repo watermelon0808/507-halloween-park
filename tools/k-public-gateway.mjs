@@ -20,7 +20,7 @@ export async function createKPublicGateway({port=8799,stateFile=STATE,backendPor
  const wss=new WebSocketServer({noServer:true,autoPong:false,maxPayload:8192,closeTimeout:3000,handleProtocols:protocols=>protocols.has(GZIP_PROTOCOL)?GZIP_PROTOCOL:false,perMessageDeflate:{threshold:1024,serverNoContextTakeover:true,clientNoContextTakeover:true,concurrencyLimit:4,zlibDeflateOptions:{level:1}}});
  async function current(){
   const state=JSON.parse((await fs.readFile(stateFile,'utf8')).replace(/^\uFEFF/,''));
-  if(!['20261115K','20261115K1','20261115K2'].includes(state.build)||state.ready!==true)throw Error('not ready');
+  if(!['20261115K','20261115K1','20261115K2','20261115K3'].includes(state.build)||state.ready!==true)throw Error('not ready');
   const origin=new URL(state.publicOrigin),game=new URL(state.gameUrl);
   if(origin.protocol!=='https:'||origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash||game.origin!==origin.origin||game.pathname!=='/public/world-v1.html'||game.searchParams.get('room')!=='CLASS507'||game.searchParams.get('v')!==state.build||game.username||game.password||game.hash)throw Error('invalid public route');
   return{publicOrigin:origin.origin,gameUrl:game.href};

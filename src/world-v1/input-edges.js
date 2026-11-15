@@ -7,7 +7,7 @@ const validSeq=n=>Number.isSafeInteger(n)&&n>=0;
 
 // Only control scheduling changes. Physics steps and every action keep the
 // real server clock; an untrusted client timestamp is never a movement delta.
-export function scheduleInputEdge(session,message,receivedAt){
+export function scheduleInputEdge(session,message,receivedAt,consumedAt=receivedAt){
  const input=validateWorldInput(message),limit=WORLD_INPUT_GRACE.maximum;
  if(!input||!Number.isFinite(receivedAt)||validSeq(session.lastSeq)&&message.seq<=session.lastSeq||message.forceNeutral!==undefined&&typeof message.forceNeutral!=='boolean')return null;
  const isNeutral=neutral(input),signature=held(input),hasStamp=message.edgeAt!==undefined,hasEdge=message.edgeSeq!==undefined;
@@ -36,7 +36,10 @@ export function scheduleInputEdge(session,message,receivedAt){
  // Once stopped for a genuinely long idle, there is no pending pulse whose
  // spacing needs to be carried into the next start.
  const idleReset=session.edgeHeld==='0:0:0:0'&&receivedAt-(session.edgeReceiptAt??receivedAt)>limit;
- const at=idleReset||session.edgeStamp===undefined?receivedAt:Math.max(receivedAt,session.edgeScheduleAt+(message.edgeAt-session.edgeStamp));
+ // A delayed edge may still belong to the server's unconsumed tick. Honour
+ // that verified interval without ever rewinding already simulated movement.
+ const earliest=Number.isFinite(consumedAt)&&consumedAt<=receivedAt?Math.max(consumedAt,receivedAt-.25):receivedAt;
+ const at=idleReset||session.edgeStamp===undefined?receivedAt:Math.max(earliest,session.edgeScheduleAt+(message.edgeAt-session.edgeStamp));
  if(at>receivedAt+limit+1e-8)return reset('edge-queue-budget');
  // Normal edge/heartbeat traffic fits well below this bound. On hostile
  // saturation, reject more movement; a stop is allowed to clear the future.

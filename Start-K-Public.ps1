@@ -26,7 +26,7 @@ if ($Stop) {
     return
 }
 $pointer = Get-Content -LiteralPath (Join-Path $PSScriptRoot '.runtime/world-v1-local-current.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($pointer.build -cnotin @('20261115K','20261115K1','20261115K2')) { throw 'The verified local pointer is not K or its K1/K2 bug-fix derivatives; this launcher will not publish another build.' }
+if ($pointer.build -cnotin @('20261115K','20261115K1','20261115K2','20261115K3')) { throw 'The verified local pointer is not K or its K1/K2/K3 bug-fix derivatives; this launcher will not publish another build.' }
 $publicBuild = $pointer.build
 & (Join-Path $PSScriptRoot 'Start-World-Local.ps1') -NoOpen
 if ((Get-FileHash -LiteralPath $tunnelExe -Algorithm SHA256).Hash.ToLowerInvariant() -cne '2493dbc168923bb3e59e5e7716f71deced92992eea9acd6e9d74f84ac7751343' -or (Get-AuthenticodeSignature -LiteralPath $tunnelExe).Status -ne 'Valid') { throw 'Pinned tunnel executable verification failed.' }

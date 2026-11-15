@@ -8,10 +8,11 @@ import WebSocket from 'ws';
 import QRCode from 'qrcode';
 import {parseGBackupCurlHeaders} from './g-backup-curl-http.mjs';
 import {WORLD_GZIP_PROTOCOL,createWorldNetworkReceiver} from '../src/world-v1/network-transport.js';
+import {K3_SOURCE_PATCHES} from './freeze-world-v1-k3.mjs';
 
 const input=new URL(process.argv[2]),origin=input.origin;
 assert.equal(input.protocol,'https:');assert.equal(input.username,'');assert.equal(input.password,'');
-const build=input.searchParams.get('v');assert.ok(['20261115K','20261115K1','20261115K2'].includes(build),'URL must select a verified K, K1 or K2 build');
+const build=input.searchParams.get('v');assert.ok(['20261115K','20261115K1','20261115K2','20261115K3'].includes(build),'URL must select a verified K, K1, K2 or K3 build');
 assert.equal(input.pathname,'/public/world-v1.html');assert.equal(input.searchParams.get('room'),'CLASS507');
 const label=build.slice(8),root=path.resolve(import.meta.dirname,'..'),frozen=path.join(root,'.runtime/world-v1-published',build);
 const output=path.join(root,'output',label+'-public-protocol-verification.json'),sha=b=>createHash('sha256').update(b).digest('hex'),sleep=ms=>new Promise(r=>setTimeout(r,ms)),run=promisify(execFile);
@@ -37,10 +38,16 @@ async function client(name){
 let failure=null;
 try{
  const manifest=JSON.parse(await fs.readFile(path.join(frozen,'assets/world-v1/world.json'),'utf8'));assert.equal(manifest.build,build);
- for(const relative of['/public/world-v1.html','/src/world-v1/world.css','/src/world-v1/client.js','/src/world-v1/aim-control.js','/src/world-v1/motion.js','/src/world-v1/game-rules.js','/src/world-v1/spirit-system.js','/src/world-v1/ghost-tail-morph-k.js',...(label!=='K'?['/src/world-v1/network-transport.js']:[]),...(label==='K2'?['/src/world-v1/control-intent.js']:[])]){
+ for(const relative of new Set(['/public/world-v1.html','/src/world-v1/world.css','/src/world-v1/client.js','/src/world-v1/aim-control.js','/src/world-v1/motion.js','/src/world-v1/game-rules.js','/src/world-v1/spirit-system.js','/src/world-v1/ghost-tail-morph-k.js',...(label!=='K'?['/src/world-v1/network-transport.js']:[]),...(['K2','K3'].includes(label)?['/src/world-v1/control-intent.js']:[]),...(label==='K3'?K3_SOURCE_PATCHES.filter(file=>file!=='world-v1-server.mjs').map(file=>'/'+file):[])])){
   const response=await request(relative,{cap:2*1024*1024}),expected=await fs.readFile(path.join(frozen,relative.slice(1)));assert.equal(response.status,200);assert.equal(sha(response.body),sha(expected));if(relative.endsWith('.html'))assert.ok(response.body.includes(Buffer.from(build)));check('frozen-'+label+'-resource-exact',{path:relative,bytes:response.body.length,sha256:sha(response.body)});
  }
  const response=await request('/api/world'),api=JSON.parse(response.body);assert.equal(response.status,200);assert.equal(api.world.build,manifest.build);assert.deepEqual(api.assets,manifest.assets);assert.equal(api.limits.roomCapacity,20);check(label+'-api-and-complete-asset-declarations',{decodedBytes:response.body.length,assetCount:api.assets.length,roomCapacity:20});
+ if(label==='K3'){
+  const publication=JSON.parse(await fs.readFile(path.join(frozen,'publication.json'),'utf8'));assert.equal(publication.build,build);assert.deepEqual(publication.sourcePatches.map(row=>row.file),K3_SOURCE_PATCHES);
+  for(const row of publication.sourcePatches)assert.equal(sha(await fs.readFile(path.join(frozen,row.file))),row.sha256,'Frozen K3 source changed '+row.file);
+  const expected=Object.fromEntries(publication.sourcePatches.map(row=>[row.file,row.sha256]));assert.deepEqual(api.world.performanceFixesK3?.sourceSha256,expected);
+  check('K3-reviewed-source-hashes-match-public-build-metadata',{sourcePatches:publication.sourcePatches,scope:'All listed browser and attribution files are independently fetched and hashed above. Server source is verified locally against publication and its SHA is exposed through matching build metadata; the server file itself remains private/404.'});
+ }
  if(label!=='K'){
   const ridePack=JSON.parse(await fs.readFile(path.join(frozen,'assets/world-v1/rides/layout.json'),'utf8'));
   const registered=[];

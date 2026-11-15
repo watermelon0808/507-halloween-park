@@ -6,6 +6,8 @@ export const WORLD_ELEMENTS=Object.freeze({fire:{windup:.55,active:1.5,recovery:
 export const WORLD_GIANT=Object.freeze({windup:.95,active:.25,recovery:.3,duration:15,cooldown:45});
 export const WORLD_INPUT_GRACE=Object.freeze({warmup:.75,maximum:2});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const CONTACT_SKIN=.012;
+const overlapsFootprint=(dx,dz,radius)=>dx*dx+dz*dz<radius*radius-1e-10;
 // Native server-measured RTT, plus bounded delivery/scheduling tolerance.
 export const getWorldInputLease=(rttMs,receiptGapSeconds=0)=>clamp(Math.max(Number.isFinite(rttMs)&&rttMs>=0?rttMs*.001*1.5+.25:WORLD_INPUT_GRACE.warmup,Number.isFinite(receiptGapSeconds)&&receiptGapSeconds>0?receiptGapSeconds+.15:0),WORLD_LIMITS.inputTimeout,WORLD_INPUT_GRACE.maximum);
 export const isWorldPoint=p=>!!p&&['x','y','z'].every(k=>typeof p[k]==='number'&&Number.isFinite(p[k]));
@@ -53,23 +55,33 @@ function nearbyWalkSurfaces(surfaces,p){
  }
  return index.cells.get(Math.floor(p.x/SURFACE_CELL)+','+Math.floor(p.z/SURFACE_CELL))??index.large;
 }
-export function getWorldSurface(p,{walkSurfaces=[]}={},maxStep=.65){
-  if(!isWorldPoint(p))return null;let best=getGroundSurface(p,{maxStep});const indexed=walkSurfaces.length>=32;for(const record of nearbyWalkSurfaces(walkSurfaces,p)){const w=indexed?record.surface:record,vs=indexed?record.vs:w.gameVertices??w.vertices;if(!vs)continue;const h=polygonHeight(p,vs);if(h!==null&&h<=p.y+maxStep&&(!best||h>best.height))best={id:w.id,height:h,layer:'authored',walkable:true};}return best;
+export function getWorldSurface(p,{walkSurfaces=[],colliders=[],solidSupports=false,solidStepUp=.65,radius=.35,bodyHeight=1.8}={},maxStep=.65){
+  if(!isWorldPoint(p))return null;let best=getGroundSurface(p,{maxStep});const indexed=walkSurfaces.length>=32;for(const record of nearbyWalkSurfaces(walkSurfaces,p)){const w=indexed?record.surface:record,vs=indexed?record.vs:w.gameVertices??w.vertices;if(!vs)continue;const h=polygonHeight(p,vs);if(h!==null&&h<=p.y+maxStep&&(!best||h>best.height))best={id:w.id,height:h,layer:'authored',walkable:true};}
+  // A low solid's real top must support landing/stepping. Otherwise the
+  // terrain snap can lower feet inside that solid and pin every direction.
+  if(solidSupports){const ceiling=p.y+Math.max(CONTACT_SKIN,Math.min(maxStep,solidStepUp)),nearby=getWorldCollidersInBounds(colliders,{minX:p.x-radius,maxX:p.x+radius,minY:best?.height??p.y-2,maxY:ceiling,minZ:p.z-radius,maxZ:p.z+radius});let obstructed=null;for(const c of nearby){const b=c.gameBounds??c,h=b.maxY;if(!Number.isFinite(h)||h>ceiling||best&&h<=best.height+.001||Math.min(b.maxX-b.minX,b.maxZ-b.minZ)<radius*2)continue;const dx=Math.max(b.minX-p.x,0,p.x-b.maxX),dz=Math.max(b.minZ-p.z,0,p.z-b.maxZ);if(!overlapsFootprint(dx,dz,radius))continue;
+   // Explicit stair/ramp support owns an ordinary side-step, just as blockAt
+   // permits its authored tread crossing. A higher slab must still support
+   // the circular foot at its edge instead of banking blocked gravity.
+   if((dx!==0||dz!==0)&&best?.layer==='authored'&&h-best.height<=Math.min(maxStep,solidStepUp))continue;
+   if(blockAt({...p,y:h},colliders,radius,bodyHeight,0)){if(h>p.y&&h-p.y<=CONTACT_SKIN&&!blockAt(p,colliders,radius,bodyHeight,0)){best={id:c.id,height:p.y,solidHeight:h,layer:'solid',walkable:true};continue;}if(h>p.y+CONTACT_SKIN&&(!obstructed||h>obstructed.height))obstructed={id:c.id,height:h};continue;}best={id:c.id,height:h,layer:'solid',walkable:true};}if(obstructed&&(!best||best.height<obstructed.height-.001))best={...(best??{id:obstructed.id,height:p.y,layer:'blocked',walkable:false}),blockedSolid:obstructed.id};}
+  return best;
 }
-function blockAt(p,colliders,radius,height){
+function blockAt(p,colliders,radius,height,stepHeight=.65,steppingSolid=null,authoredStep=false){
   const nearby=getWorldCollidersInBounds(colliders,{minX:p.x-radius,maxX:p.x+radius,minY:p.y,maxY:p.y+height,minZ:p.z-radius,maxZ:p.z+radius});
-  for(const c of nearby){const b=c.gameBounds??c;if(!Number.isFinite(b.minX)||p.y+height<=b.minY+.012||p.y>=b.maxY-.012||b.maxY<=p.y+.65)continue;const dx=Math.max(b.minX-p.x,0,p.x-b.maxX),dz=Math.max(b.minZ-p.z,0,p.z-b.maxZ);if(dx*dx+dz*dz<radius*radius)return c.id??'region-solid';}return null;
+  for(const c of nearby){const b=c.gameBounds??c;if(steppingSolid!==null&&c.id===steppingSolid||!Number.isFinite(b.minX)||p.y+height<=b.minY+CONTACT_SKIN||p.y>=b.maxY-CONTACT_SKIN)continue;const dx=Math.max(b.minX-p.x,0,p.x-b.maxX),dz=Math.max(b.minZ-p.z,0,p.z-b.maxZ);if(b.maxY<=p.y+stepHeight&&(dx!==0||dz!==0||authoredStep))continue;if(overlapsFootprint(dx,dz,radius))return c.id??'region-solid';}return null;
 }
 export function resolveWorldStep(current,next,{mode='walk',colliders=[],walkSurfaces=[],bodyHeight=1.8,radius=.35,airborne=false}={}){
-  let intended={...next},support=getWorldSurface({...next,y:Math.max(current.y,next.y)},{walkSurfaces},.7);
+  let intended={...next},support=getWorldSurface({...next,y:Math.max(current.y,next.y)},{walkSurfaces,colliders,solidSupports:true,solidStepUp:mode==='walk'&&!airborne?.65:0,radius,bodyHeight},.7);
+  if(support?.blockedSolid)return{position:{...current},mode,blocked:true,reason:support.blockedSolid,surface:null};
   if(mode==='walk'&&support&&(!airborne&&next.y-support.height<=.7||next.y<=support.height))intended.y=support.height;
   // The shared solver handles bridges, water, roofs and the dome. An authored
   // deck is a real extra support; airborne prevents snapping through it.
-  const result=resolveTerrainStep(current,intended,{mode,bodyHeight,radius,airborne:airborne||support?.layer==='authored'});
+  const supported=support?.layer==='authored'||support?.layer==='solid',result=resolveTerrainStep(current,intended,{mode,bodyHeight,radius,airborne:airborne||supported});
   if(result.blocked)return result;
-  if(mode==='walk'&&support?.layer==='authored'&&intended.y>=support.height-.01){result.position.y=intended.y;result.mode='walk';result.surface=support;}
-  const length=worldDistance(current,result.position),steps=Math.max(1,Math.ceil(length/.2));
-  for(let i=1;i<=steps;i++){const t=i/steps,p={x:current.x+(result.position.x-current.x)*t,y:current.y+(result.position.y-current.y)*t,z:current.z+(result.position.z-current.z)*t},hit=blockAt(p,colliders,radius,bodyHeight);if(hit)return{position:{...current},mode,blocked:true,reason:hit,surface:null};}return result;
+  if(mode==='walk'&&supported&&intended.y>=support.height-.01){result.position.y=intended.y;result.mode='walk';result.surface=support;}
+  const stepUp=mode==='walk'&&!airborne&&support?.layer==='solid'&&result.position.y>current.y+CONTACT_SKIN&&result.position.y-current.y<=.650001,raised={...current,y:result.position.y},segments=stepUp?[{from:current,to:raised,steppingSolid:support.id},{from:raised,to:result.position}]:[{from:current,to:result.position}];
+  for(const segment of segments){if(stepUp){const clear=resolveTerrainStep(segment.from,segment.to,{mode,bodyHeight,radius,airborne:true});if(clear.blocked)return{...clear,position:{...current}};}const length=worldDistance(segment.from,segment.to),steps=Math.max(1,Math.ceil(length/.2));for(let i=1;i<=steps;i++){const t=i/steps,p={x:segment.from.x+(segment.to.x-segment.from.x)*t,y:segment.from.y+(segment.to.y-segment.from.y)*t,z:segment.from.z+(segment.to.z-segment.from.z)*t},hit=blockAt(p,colliders,radius,bodyHeight,mode==='walk'&&!airborne?.65:0,segment.steppingSolid,support?.layer==='authored');if(hit)return{position:{...current},mode,blocked:true,reason:hit,surface:null};}}return result;
 }
 export function traceWorldRay(origin,direction,range=22,environment={}){
   const d=normalizeWorldDirection(direction);if(!isWorldPoint(origin)||!d||!Number.isFinite(range)||range<=0||range>60)return null;let closest=range,hit=null;
@@ -123,7 +135,7 @@ export function worldPathLength(path){let length=0;for(let i=1;i<path.length;i++
 export function sampleWorldPath(path,distance){if(!path?.length)return null;let left=Math.max(0,distance);for(let i=1;i<path.length;i++){const a=pointOf(path[i-1]),b=pointOf(path[i]),n=worldDistance(a,b);if(left<=n)return interpolatePoint(a,b,n?left/n:1);left-=n;}return{...pointOf(path.at(-1))};}
 export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurfaces=[],rides={}}={}){
   const p=copy(state);if(!Number.isFinite(dt)||dt<=0||dt>.25||!Number.isFinite(time)||time<=state.updatedAt)return p;
-  const v=validateWorldInput(input)??{seq:p.lastSeq,forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false},environment={colliders,walkSurfaces};
+  const v=validateWorldInput(input)??{seq:p.lastSeq,forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false},environment={colliders,walkSurfaces,solidSupports:true};
   p.yaw=v.yaw;p.pitch=v.pitch;p.aimYaw=v.aimYaw??v.yaw;p.aimPitch=v.aimPitch??v.pitch;p.lastSeq=Math.max(p.lastSeq,v.seq);p.updatedAt=time;
   if(p.action?.element){p.action.direction=worldLookDirection(p.aimYaw,p.aimPitch);p.action.position={...p.position};}
   const a=p.action,busy=actionBusy(p,time);
@@ -134,6 +146,7 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
   }
   if(a&&time>=a.effectAt){if(a.kind==='giant'&&!a.applied){p.giantUntil=a.effectAt+WORLD_GIANT.duration;a.applied=true;}if(a.kind==='dive'&&!a.applied){p.mode=a.targetMode;a.applied=true;}}
   const giant=p.giantUntil>time,radius=giant?1.05:.35,bodyHeight=giant?5.4:1.8;
+  environment.radius=radius;environment.bodyHeight=bodyHeight;environment.solidStepUp=p.mode==='walk'&&p.grounded&&!(busy&&a?.kind==='jump')?.65:0;
   if(p.ride){const r=p.ride,definition=rides[r.id],elapsed=r.startAt===null||r.startAt===undefined?0:Math.max(0,Math.min(time-r.startAt,definition?.duration??0)),pose=getRideSeatPose(definition,r.seatIndex,elapsed);if(pose){
     if(r.phase==='boarding'){p.position=sampleWorldPath(r.path,(time-r.boardAt)*3);if(time>=r.sitAt){const u=clamp((time-r.sitAt)/Math.max(.001,r.readyAt-r.sitAt),0,1),blend=u*u*(3-2*u);p.position=interpolatePoint(r.path.at(-1),pose.position,blend);if(time>=r.readyAt)r.phase='seated';}}
     else if(r.phase==='exiting'){if(time<r.exitAt){const u=clamp((time-r.standStartAt)/Math.max(.001,r.standEndAt-r.standStartAt),0,1);p.position=interpolatePoint(r.exitOrigin,r.exitPath[0],u*u*(3-2*u));}else p.position=sampleWorldPath(r.exitPath,(time-r.exitAt)*3);if(time>=r.exitEndAt&&a?.kind!=='ride-recall'){p.ride=null;p.action=null;p.mode='walk';p.grounded=true;}}
@@ -153,11 +166,11 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
   else if(p.mode==='walk'){
     const ground=getWorldSurface(next,environment),jump=busy&&a.kind==='jump'&&time>=a.effectAt&&time<a.recoverAt;
     if(jump){const age=time-a.effectAt;next.y=a.origin.y+Math.max(0,6*age-8*age*age);p.velocity.y=6-16*age;airborne=true;p.grounded=false;}
-    else if(ground&&p.position.y-ground.height<=.7){next.y=ground.height;p.velocity.y=0;p.grounded=true;}
+    else if(ground&&(p.grounded&&p.position.y-ground.height<=.7||p.position.y<=ground.height+CONTACT_SKIN)){next.y=ground.height;p.velocity.y=0;p.grounded=true;}
     else{p.velocity.y=Math.max(-30,p.velocity.y-18*dt);next.y+=p.velocity.y*dt;airborne=true;p.grounded=false;}
   }
   const previous={...p.position},landing=p.action?.kind==='broom-land'&&!p.action.groundContact,takeoff=busy&&a?.kind==='broom-takeoff'&&time>=a.effectAt&&time<a.recoverAt,transition=landing||takeoff,stepMode=transition?'walk':p.mode;let result=resolveWorldStep(p.position,next,{...environment,mode:stepMode,radius,bodyHeight,airborne:airborne||takeoff});
-  if(result.blocked&&next.x!==p.position.x&&next.z!==p.position.z){for(const slide of[{...next,z:p.position.z},{...next,x:p.position.x}]){const r=resolveWorldStep(p.position,slide,{...environment,mode:p.mode,radius,bodyHeight,airborne});if(!r.blocked){result=r;break;}}}
+  if(result.blocked){const slides=[];if(next.x!==p.position.x&&next.z!==p.position.z)slides.push({...next,z:p.position.z},{...next,x:p.position.x});if(next.y!==p.position.y&&(airborne||p.mode==='fly'||p.mode==='dive'))slides.push({...p.position,y:next.y},{...next,y:p.position.y});for(const slide of slides){const r=resolveWorldStep(p.position,slide,{...environment,mode:p.mode,radius,bodyHeight,airborne}),progress=(r.position.x-p.position.x)*(slide.x-p.position.x)+(r.position.y-p.position.y)*(slide.y-p.position.y)+(r.position.z-p.position.z)*(slide.z-p.position.z);if(!r.blocked&&progress>1e-12){result=r;break;}}}
   p.position=result.position;p.mode=transition?'fly':result.mode;p.blocked=result.blocked?result.reason:null;
   if(result.blocked&&['broom-takeoff','broom-land'].includes(a?.kind)){p.action=null;p.mode=a.kind==='broom-takeoff'?'walk':'fly';}
   const ground=getWorldSurface(p.position,environment);if(p.mode==='walk'&&ground&&Math.abs(p.position.y-ground.height)<.08){p.grounded=true;p.velocity.y=0;}
@@ -177,19 +190,20 @@ export function advanceWorldPlayerToTime(state,input,time,environment={}){
   let p=state.updatedAt<start?{...state,updatedAt:start}:state;
   let cursor=-1;
   for(let i=0;p.updatedAt<time&&i<6+(history?.length??0)*2;i++){
-    const from=p.updatedAt;let sample=time-from<=.050001?time:from+.05,controls=input,consumedAt=null;
+    const from=p.updatedAt;let sample=time-from<=.050001?time:from+.05,controls=input,consumedAt=null,motionEdge=null;
     if(history){
       while(cursor+1<history.length&&history[cursor+1].at<=from)cursor++;
       const frame=history[cursor],next=history[cursor+1]?.at,lease=Number.isFinite(frame?.leaseSeconds)?clamp(frame.leaseSeconds,WORLD_LIMITS.inputTimeout,WORLD_INPUT_GRACE.maximum):inputLease,expiry=frame?frame.at+lease:-Infinity;
       if(next>from)sample=Math.min(sample,next);if(expiry>from)sample=Math.min(sample,expiry);
       controls=frame&&from<expiry?frame.input:{seq:Math.max(0,p.lastSeq),forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false};
-      if(frame&&from<expiry)consumedAt=frame.at;
+      if(frame&&from<expiry){consumedAt=frame.at;if(Number.isSafeInteger(frame.edgeSeq)&&frame.edgeSeq>=0&&frame.edgeSeq<=frame.input.seq&&Number.isFinite(frame.edgeAt)&&frame.edgeAt<=frame.at)motionEdge=frame;}
     }
     p=advanceWorldPlayer(p,controls,sample-from,sample,environment);
     // This is the frame the solver actually consumed, never the newest queued
     // input. Its trusted receipt time lets prediction align an acknowledged
     // command with the client's own history rather than a delayed wall clock.
     p.lastInputAt=consumedAt;
+    p.lastMotionEdgeSeq=motionEdge?.edgeSeq??null;p.lastMotionEdgeAt=motionEdge?.edgeAt??null;
   }
   return p;
 }

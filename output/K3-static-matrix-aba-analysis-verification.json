@@ -1,0 +1,176 @@
+{
+  "checkedAt": "2026-11-15T11:19:41.444Z",
+  "passed": true,
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "views": [
+    {
+      "id": "entrance",
+      "phases": [
+        "A-frozen",
+        "B-auto",
+        "A2-restored"
+      ],
+      "renderSubmitMs": [
+        13.667857140302658,
+        14.025153376573433,
+        13.729940121759197
+      ],
+      "frameCpuMs": [
+        14.62500000070958,
+        15.016564416739106,
+        14.684431145291128
+      ],
+      "restoredMinusInitialMs": 0.06208298145653934,
+      "autoMinusFrozenMeanMs": 0.32625474554250466,
+      "calls": [
+        4210,
+        4210,
+        4210
+      ],
+      "triangles": [
+        23528963,
+        23528963,
+        23528963
+      ],
+      "textures": [
+        401,
+        401,
+        401
+      ],
+      "geometries": [
+        1455,
+        1455,
+        1455
+      ],
+      "loadedSetsIdentical": true,
+      "matrixDriftNodes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "shop-street",
+      "phases": [
+        "A-frozen",
+        "B-auto",
+        "A2-restored"
+      ],
+      "renderSubmitMs": [
+        12.527325577514116,
+        12.780473366996945,
+        12.498843933116493
+      ],
+      "frameCpuMs": [
+        14.213953490174093,
+        14.427810642846238,
+        14.17572254459293
+      ],
+      "restoredMinusInitialMs": -0.028481644397622574,
+      "autoMinusFrozenMeanMs": 0.26738861168164085,
+      "calls": [
+        3136,
+        3136,
+        3160
+      ],
+      "triangles": [
+        20140516,
+        20140516,
+        20188748
+      ],
+      "textures": [
+        494,
+        494,
+        494
+      ],
+      "geometries": [
+        1492,
+        1492,
+        1492
+      ],
+      "loadedSetsIdentical": true,
+      "matrixDriftNodes": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "id": "lake-skyline",
+      "phases": [
+        "A-frozen",
+        "B-auto",
+        "A2-restored"
+      ],
+      "renderSubmitMs": [
+        14.196894404310617,
+        14.65576923199189,
+        14.114197538958656
+      ],
+      "frameCpuMs": [
+        15.239751549981396,
+        15.703205124689983,
+        15.139506178873557
+      ],
+      "restoredMinusInitialMs": -0.08269686535196108,
+      "autoMinusFrozenMeanMs": 0.5002232603572523,
+      "calls": [
+        6021,
+        6021,
+        6014
+      ],
+      "triangles": [
+        31494309,
+        31494309,
+        31489113
+      ],
+      "textures": [
+        534,
+        534,
+        534
+      ],
+      "geometries": [
+        1530,
+        1530,
+        1530
+      ],
+      "loadedSetsIdentical": true,
+      "matrixDriftNodes": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "restoration": {
+    "needed": true,
+    "restoredNodes": 2951,
+    "flagMismatches": 0
+  },
+  "errors": [],
+  "closedSession": "K3-MATRIX-QA",
+  "harnessAndOriginalEvidenceSha256": {
+    "dev/k3-static-matrix-aba.cjs": "79853553fe17162a4cc9125906ad8b090e0720e028202cb38aed080ced3869d9",
+    "output/K3-render-K2-bvh-baseline.txt": "6b34569c9769c55e0ebc0883ca403ee81d4197c6b83897f17ab2dd9bba693daf",
+    "output/K3-render-K3-bvh-candidate.txt": "31d031372b8e6f4822db5ed33bd3348082afde989e3d89cda0e62e3353aadae8"
+  },
+  "runtimeSourceModified": false,
+  "frozenBuildModified": false,
+  "qualityModified": false,
+  "visibleGeometryModified": false,
+  "conclusions": [
+    "At the same candidate and within each fixed view, temporarily enabling transform updates costs approximately 0.28 to 0.50ms of measured render submission. Restoring all 2951 captured flag pairs returns close to initial timing, with no matrix drift.",
+    "This isolated headless run does not reproduce the earlier candidate renderSubmit of 16.83 to 23.42ms. It does not establish the cause of that cross-run difference. Headless Chrome and headed compositor scheduling differ despite matching physical GPU.",
+    "Small call and triangle changes occur with simulation time; the static flags do not create geometry. Loaded sets stay equal across each ABA group. A/B call snapshots alone do not attribute a rendering regression."
+  ],
+  "remainingUncertainty": [
+    "The prior K2 versus K3 +4 geometry/+8 call difference requires same-session baseline/candidate comparison or static-batch inventories; current ABA does not identify which geometry objects differ.",
+    "renderSubmit includes driver synchronization/command submission rather than GPU elapsed time. No GPU timer queries were run.",
+    "Full 1.0 gameplay acceptance and all-area performance are outside this isolated diagnostic."
+  ]
+}

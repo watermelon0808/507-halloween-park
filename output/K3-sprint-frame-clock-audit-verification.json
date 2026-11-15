@@ -1,0 +1,536 @@
+{
+  "schemaVersion": 1,
+  "completed": true,
+  "createdAt": "2026-11-15T10:49:16.283Z",
+  "scope": "Read-only historical native capture audit and a tiny in-process solver trace. No browser, server, network or stable runtime edits.",
+  "input": {
+    "file": "output/K3-native-K3-local-round1.txt",
+    "sha256": "0375b5589fa2cc96492dd7487f2005c4b80a6ef41c8f65a49abe76a11f48d9dc",
+    "build": "TWILIGHT PARK / 1.0本地测试 · 20261115K3",
+    "embeddedSourceSha256": null
+  },
+  "replaySources": {
+    "publication": ".runtime/world-v1-published/20261115K3",
+    "gameRulesSha256": "c631aa342c76650615870d91f164adbf6b54c5d37ca4c12b651fd936437d49b4",
+    "motionSha256": "ae95c23846f244fe5a90e1a99e4e55e473a72db6b49ce2fea57b4c3a534a5dc9",
+    "historicalCandidate": true,
+    "doesNotValidateCurrentSkinFix": true
+  },
+  "worstRafPair": {
+    "fromAt": 7389.7,
+    "toAt": 7427.1,
+    "rafDeltaSeconds": 0.037400000000000544,
+    "from": [
+      0,
+      4.883958834275877,
+      55.53401792565796
+    ],
+    "to": [
+      0,
+      5.084622276237596,
+      54.768416928952654
+    ],
+    "delta": {
+      "x": 0,
+      "y": 0.20066344196171926,
+      "z": -0.7656009967053095
+    },
+    "horizontalMeters": 0.7656009967053095,
+    "extraAgainstRaf8mpsBudgetMeters": 0.4664009967053051,
+    "direction": "forward along -Z, not reversal",
+    "cameraDeltaZ": -0.7656009967053095,
+    "cameraQuaternionUnchanged": true
+  },
+  "bracketingSamples": {
+    "before": {
+      "at": 7248,
+      "p": {
+        "x": 0,
+        "y": 4.230369543699908,
+        "z": 56.80041980743408
+      },
+      "velocity": {
+        "x": 0,
+        "y": 5.395198822021484,
+        "z": -8
+      },
+      "action": "jump",
+      "grounded": false,
+      "blocked": null,
+      "heap": 578096178,
+      "prediction": {
+        "hardSnaps": 0,
+        "presentationClamps": 1,
+        "boundedCorrections": 0,
+        "jumpPredictions": 2,
+        "jumpConfirmations": 2,
+        "jumpRejections": 0,
+        "jumpTimeouts": 0,
+        "pendingJumpRequestId": "0c8dfdeb-0d84-4728-b4e4-8007472a2366:jump:7",
+        "latestAuthorityMotionEdgeSeq": 61,
+        "latestAuthorityMotionEdgeAt": 1794737665.6421,
+        "acknowledgedEdgeMark": 1794737665.63465,
+        "correctionDistance": 8.787659880358735e-7,
+        "remainingDisplayError": 4.698994036582855e-7,
+        "timelineRebases": 21,
+        "edgeTimelineRebases": 20,
+        "requestedTime": 1794737667.02125,
+        "stateUpdatedAt": 1794737667.02125,
+        "lastReplaySteps": 3,
+        "lastAdvanceSteps": 1
+      }
+    },
+    "after": {
+      "at": 7522.9,
+      "p": {
+        "x": 0,
+        "y": 5.108046190659934,
+        "z": 54.60841617584229
+      },
+      "velocity": {
+        "x": 0,
+        "y": 1.0111961364746094,
+        "z": -8
+      },
+      "action": "jump",
+      "grounded": false,
+      "blocked": null,
+      "heap": 414784639,
+      "prediction": {
+        "hardSnaps": 0,
+        "presentationClamps": 1,
+        "boundedCorrections": 0,
+        "jumpPredictions": 2,
+        "jumpConfirmations": 2,
+        "jumpRejections": 0,
+        "jumpTimeouts": 0,
+        "pendingJumpRequestId": "0c8dfdeb-0d84-4728-b4e4-8007472a2366:jump:7",
+        "latestAuthorityMotionEdgeSeq": 61,
+        "latestAuthorityMotionEdgeAt": 1794737665.6421,
+        "acknowledgedEdgeMark": 1794737665.63465,
+        "correctionDistance": 0.000002083665878235075,
+        "remainingDisplayError": 3.475414932376311e-7,
+        "timelineRebases": 23,
+        "edgeTimelineRebases": 22,
+        "requestedTime": 1794737667.2952502,
+        "stateUpdatedAt": 1794737667.2952502,
+        "lastReplaySteps": 3,
+        "lastAdvanceSteps": 1
+      }
+    },
+    "actualRequestedTimeDeltaSeconds": 0.2740001678466797,
+    "simulationDeltaZ": -2.1920036315917955,
+    "residualToConstant8mpsMeters": -0.0000022888183579539145,
+    "heapDropBytes": 163311539,
+    "sampledStatePairs": [
+      {
+        "fromAt": 5981.3,
+        "toAt": 6189.7,
+        "requestedTimeDeltaSeconds": 0.23709988594055176,
+        "deltaZ": -1.8968013763427791,
+        "residualToConstant8mpsMeters": -0.000002288818365059342,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 6189.7,
+        "toAt": 6410.5,
+        "requestedTimeDeltaSeconds": 0.19630002975463867,
+        "deltaZ": -1.5703979492187443,
+        "residualToConstant8mpsMeters": 0.000002288818365059342,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 6410.5,
+        "toAt": 6631.3,
+        "requestedTimeDeltaSeconds": 0.214400053024292,
+        "deltaZ": -1.715200424194336,
+        "residualToConstant8mpsMeters": 0,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 6631.3,
+        "toAt": 6835.4,
+        "requestedTimeDeltaSeconds": 0.20390009880065918,
+        "deltaZ": -1.6312007904052734,
+        "residualToConstant8mpsMeters": 0,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 6835.4,
+        "toAt": 7035.4,
+        "requestedTimeDeltaSeconds": 0.19829988479614258,
+        "deltaZ": -1.5863971710205078,
+        "residualToConstant8mpsMeters": 0.0000019073486328125,
+        "firstAction": "jump",
+        "lastAction": null
+      },
+      {
+        "fromAt": 7035.4,
+        "toAt": 7248,
+        "requestedTimeDeltaSeconds": 0.21589994430541992,
+        "deltaZ": -1.7272014617919922,
+        "residualToConstant8mpsMeters": -0.0000019073486328125,
+        "firstAction": null,
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 7248,
+        "toAt": 7522.9,
+        "requestedTimeDeltaSeconds": 0.2740001678466797,
+        "deltaZ": -2.1920036315917955,
+        "residualToConstant8mpsMeters": -0.0000022888183579539145,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 7522.9,
+        "toAt": 7731.3,
+        "requestedTimeDeltaSeconds": 0.21630001068115234,
+        "deltaZ": -1.7303977966308608,
+        "residualToConstant8mpsMeters": 0.0000022888183579539145,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 7731.3,
+        "toAt": 7960.4,
+        "requestedTimeDeltaSeconds": 0.22159981727600098,
+        "deltaZ": -1.772796630859375,
+        "residualToConstant8mpsMeters": 0.0000019073486328125,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 7960.4,
+        "toAt": 8185.4,
+        "requestedTimeDeltaSeconds": 0.22140002250671387,
+        "deltaZ": -1.771200180053711,
+        "residualToConstant8mpsMeters": 0,
+        "firstAction": "jump",
+        "lastAction": null
+      },
+      {
+        "fromAt": 8185.4,
+        "toAt": 8402.1,
+        "requestedTimeDeltaSeconds": 0.21940016746520996,
+        "deltaZ": -1.7552013397216797,
+        "residualToConstant8mpsMeters": 0,
+        "firstAction": null,
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 8402.1,
+        "toAt": 8602.1,
+        "requestedTimeDeltaSeconds": 0.19769978523254395,
+        "deltaZ": -1.5815982818603516,
+        "residualToConstant8mpsMeters": 0,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 8602.1,
+        "toAt": 8810.5,
+        "requestedTimeDeltaSeconds": 0.20800018310546875,
+        "deltaZ": -1.6640033721923828,
+        "residualToConstant8mpsMeters": -0.0000019073486328125,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 8810.5,
+        "toAt": 9018.8,
+        "requestedTimeDeltaSeconds": 0.21219992637634277,
+        "deltaZ": -1.6975994110107422,
+        "residualToConstant8mpsMeters": 0,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 9018.8,
+        "toAt": 9235.4,
+        "requestedTimeDeltaSeconds": 0.2146000862121582,
+        "deltaZ": -1.7167987823486328,
+        "residualToConstant8mpsMeters": 0.0000019073486328125,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 9235.4,
+        "toAt": 9439.6,
+        "requestedTimeDeltaSeconds": 0.20260000228881836,
+        "deltaZ": -1.6208038330078125,
+        "residualToConstant8mpsMeters": -0.000003814697265625,
+        "firstAction": "jump",
+        "lastAction": null
+      },
+      {
+        "fromAt": 9439.6,
+        "toAt": 9643.8,
+        "requestedTimeDeltaSeconds": 0.2071998119354248,
+        "deltaZ": -1.6575946807861328,
+        "residualToConstant8mpsMeters": 0.000003814697265625,
+        "firstAction": null,
+        "lastAction": "jump"
+      },
+      {
+        "fromAt": 9643.8,
+        "toAt": 9860.4,
+        "requestedTimeDeltaSeconds": 0.21490001678466797,
+        "deltaZ": -1.7144031524658203,
+        "residualToConstant8mpsMeters": 0.0047969818115234375,
+        "firstAction": "jump",
+        "lastAction": "jump"
+      }
+    ]
+  },
+  "interpretation": {
+    "classification": "Strong evidence for RAF timestamp versus actual game-clock scheduling mismatch, with a real rendering pause. Per-frame causality still requires the next capture.",
+    "authorityHardSnapObserved": false,
+    "actionRestartOrEndObserved": false,
+    "edgeAnchorChangeObserved": false,
+    "clampCounterChangeObserved": false,
+    "why": [
+      "The same correlated jump request and the same held-motion edge span both sides of the worst pair.",
+      "The bracketing actual simulation timestamps and position obey 8m/s to micrometre rounding; hard-snap, presentation-clamp and bounded-correction counters do not increase.",
+      "The apparent 37.4ms/.7656m interval is followed by a 95.8ms/.1600m interval. A legal two-clock trace recreates this without authority packets or correction.",
+      "Heap drops by about163MB across the window. This supports a GC pause but does not by itself prove its exact timing.",
+      "client.frame(t) uses RAF t for frameTimer but now() calls performance.now() for motion simulation. The recorder stores t, not callback execution time."
+    ],
+    "limits": [
+      "Neither actual per-RAF requestedTime nor callback execution time was captured. Inferred times below are a constant-speed hypothesis, not independent timing observations.",
+      "Sampled correctionDistance is a last-value gauge at about5Hz; an unobserved temporary correction cannot be excluded solely from this gauge.",
+      "A genuine long render pause remains visible jank even when motion speed is legal. This report does not pass smoothness or final K3 acceptance."
+    ]
+  },
+  "minimalTrace": {
+    "purpose": "Shows that these RAF-only speed alarms can occur in unchanged frozen physics without any authority correction, action restart or edge-anchor change.",
+    "timeSource": "Derived from the constant-speed hypothesis; not a recovered native event trace.",
+    "reconstructedVerticalAction": "Jump origin.y/effectAt derived from sampled y/vY; horizontal origin is not used by the solver.",
+    "frames": [
+      {
+        "rafAt": 7248,
+        "body": [
+          0,
+          4.230369441277362,
+          56.800420266035296
+        ],
+        "impliedSimulationTime": 1794737667.02125,
+        "rafDeltaMs": null,
+        "impliedSimulationDeltaMs": null
+      },
+      {
+        "rafAt": 7277.1,
+        "body": [
+          0,
+          4.401159252515469,
+          56.53401885935212
+        ],
+        "impliedSimulationTime": 1794737667.0545502,
+        "rafDeltaMs": 29.100000000000364,
+        "impliedSimulationDeltaMs": 33.30017583539657
+      },
+      {
+        "rafAt": 7314.6,
+        "body": [
+          0,
+          4.540268748415734,
+          56.29321980195595
+        ],
+        "impliedSimulationTime": 1794737667.08465,
+        "rafDeltaMs": 37.5,
+        "impliedSimulationDeltaMs": 30.099882174521753
+      },
+      {
+        "rafAt": 7343.8,
+        "body": [
+          0,
+          4.6768934450135715,
+          56.02761953782412
+        ],
+        "impliedSimulationTime": 1794737667.11785,
+        "rafDeltaMs": 29.199999999999818,
+        "impliedSimulationDeltaMs": 33.200033016478336
+      },
+      {
+        "rafAt": 7364.6,
+        "body": [
+          0,
+          4.755962195718445,
+          55.85561826158616
+        ],
+        "impliedSimulationTime": 1794737667.1393502,
+        "rafDeltaMs": 20.800000000000182,
+        "impliedSimulationDeltaMs": 21.50015952974549
+      },
+      {
+        "rafAt": 7389.7,
+        "body": [
+          0,
+          4.883958834275877,
+          55.53401792565796
+        ],
+        "impliedSimulationTime": 1794737667.1795502,
+        "rafDeltaMs": 25.099999999999454,
+        "impliedSimulationDeltaMs": 40.20004199102445
+      },
+      {
+        "rafAt": 7427.1,
+        "body": [
+          0,
+          5.084622276237596,
+          54.768416928952654
+        ],
+        "impliedSimulationTime": 1794737667.2752504,
+        "rafDeltaMs": 37.400000000000546,
+        "impliedSimulationDeltaMs": 95.70012458816367
+      },
+      {
+        "rafAt": 7522.9,
+        "body": [
+          0,
+          5.108046184105729,
+          54.60841652332197
+        ],
+        "impliedSimulationTime": 1794737667.2952504,
+        "rafDeltaMs": 95.79999999999927,
+        "impliedSimulationDeltaMs": 20.00005070383537
+      }
+    ],
+    "replay": [
+      {
+        "rafAt": 7248,
+        "simulationTime": 1794737667.02125,
+        "p": {
+          "x": 0,
+          "y": 4.230369543699908,
+          "z": 56.80041980743408
+        },
+        "zResidualToRecordedMeters": -4.586012138929618e-7
+      },
+      {
+        "rafAt": 7277.1,
+        "simulationTime": 1794737667.0545502,
+        "p": {
+          "x": 0,
+          "y": 4.401159329077927,
+          "z": 56.53401851654053
+        },
+        "zResidualToRecordedMeters": -3.4281159599913735e-7
+      },
+      {
+        "rafAt": 7314.6,
+        "simulationTime": 1794737667.08465,
+        "p": {
+          "x": 0,
+          "y": 4.540268801036291,
+          "z": 56.293219566345215
+        },
+        "zResidualToRecordedMeters": -2.3561073447808667e-7
+      },
+      {
+        "rafAt": 7343.8,
+        "simulationTime": 1794737667.11785,
+        "p": {
+          "x": 0,
+          "y": 4.676893484308948,
+          "z": 56.02761936187744
+        },
+        "zResidualToRecordedMeters": -1.7594668122455914e-7
+      },
+      {
+        "rafAt": 7364.6,
+        "simulationTime": 1794737667.1393502,
+        "p": {
+          "x": 0,
+          "y": 4.755962227634427,
+          "z": 55.855618476867676
+        },
+        "zResidualToRecordedMeters": 2.1528151705751952e-7
+      },
+      {
+        "rafAt": 7389.7,
+        "simulationTime": 1794737667.1795502,
+        "p": {
+          "x": 0,
+          "y": 4.883958859107224,
+          "z": 55.53401851654053
+        },
+        "zResidualToRecordedMeters": 5.90882564210915e-7
+      },
+      {
+        "rafAt": 7427.1,
+        "simulationTime": 1794737667.2752504,
+        "p": {
+          "x": 0,
+          "y": 5.084622610702354,
+          "z": 54.768416023254396
+        },
+        "zResidualToRecordedMeters": -9.056982577249073e-7
+      },
+      {
+        "rafAt": 7522.9,
+        "simulationTime": 1794737667.2952504,
+        "p": {
+          "x": 0,
+          "y": 5.108046431747425,
+          "z": 54.60841617584229
+        },
+        "zResidualToRecordedMeters": -3.4747968413739727e-7
+      }
+    ],
+    "maxZResidualMeters": 9.056982577249073e-7,
+    "predictorCounters": {
+      "pendingEdgeSeq": -1,
+      "deferredSnapshots": 0,
+      "idleStopHolds": 0,
+      "timelineRebases": 0,
+      "edgeTimelineRebases": 0,
+      "pendingJumpRequestId": null,
+      "jumpPredictions": 0,
+      "jumpRejections": 0,
+      "jumpConfirmations": 0,
+      "jumpTimeouts": 0,
+      "latestAuthorityUpdatedAt": 1794737667.02125,
+      "latestAuthorityLastSeq": -1,
+      "latestAuthorityMotionEdgeSeq": null,
+      "latestAuthorityMotionEdgeAt": null,
+      "acknowledgedEdgeMark": null,
+      "latestAuthorityLastInputAt": null,
+      "acknowledgedMark": null,
+      "inputMarks": 8,
+      "oldestInputMark": 1794737667.02125,
+      "requestedTime": 1794737667.2952504,
+      "stateUpdatedAt": 1794737667.2952504,
+      "historyFrames": 7,
+      "correctionDistance": 0,
+      "remainingDisplayError": 0,
+      "hardSnaps": 0,
+      "boundedCorrections": 0,
+      "presentationClamps": 0,
+      "integrationSteps": 8,
+      "lastReplaySteps": 0,
+      "lastAdvanceSteps": 1,
+      "simulationLagMs": 0
+    }
+  },
+  "nextCapture": {
+    "perRaf": [
+      "rafAt",
+      "observedAt=performance.now() without calling worldClock.now()",
+      "actor.position",
+      "prediction.presentation()",
+      "predicted.position/velocity/updatedAt",
+      "prediction.stats() including requestedTime/counters",
+      "predicted.action id/kind/requestId/startAt/effectAt/recoverAt/endAt",
+      "grounded/blocked",
+      "worldClock.stats()"
+    ],
+    "decision": "Compare body displacement with requestedTime delta, callback observedAt delta and RAF delta independently. If only RAF delta mismatches, diagnose scheduling. If requestedTime jumps beyond callback time, inspect clock.observe/ping. If display residual jumps with fixed times, inspect authority replay/clamps.",
+    "stillRequiresNewNativeRun": true
+  },
+  "finalGameAccepted": false
+}

@@ -1,0 +1,1242 @@
+{
+  "completed": true,
+  "at": "2026-11-15T12:13:53.126Z",
+  "contextPublicationSha256": "5927ab486285c774ff102ece946f255ca9c3fe2fd6e1f3d2335eb29762f85b93",
+  "raw": {
+    "file": "output/K3-native-prewarm-local-flight-round1.txt",
+    "sha256": "63bfbbb459d63a1d381c242c674162f34f3669f50d4733f0229ca2aaef114c12",
+    "frames": 1064,
+    "sourceMetadata": {
+      "build": "20261115K3",
+      "performanceFixesK3": {
+        "baseBuild": "20261115K2",
+        "scope": [
+          "movement input timing and collision reconciliation",
+          "continuous chase-camera obstruction handling",
+          "prepared parser lifetime and static authored transforms"
+        ],
+        "sourceSha256": {
+          "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+          "src/world-v1/client.js": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+          "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+          "src/world-v1/game-rules.js": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+          "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+          "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+          "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+          "src/world-v1/chase-camera.js": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+          "src/world-v1/scene.js": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
+          "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+          "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+          "src/world-v1/camera-raycast.js": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+        },
+        "artChanged": false,
+        "formalRelease": false
+      }
+    },
+    "errors": [],
+    "consoleErrors": [],
+    "notices": []
+  },
+  "movementPhases": {
+    "sprint-jump": {
+      "intervals": 159,
+      "actualVelocityReverseMaxMeters": 0,
+      "stableYawHeldKeyReverseMaxMeters": 0,
+      "stableYawHeldKeyIntervals": 157,
+      "excludedArrowTurnIntervals": 0,
+      "reverseAbove1mmIntervals": 0,
+      "maximumCorrectionMeters": 0.0035791397094726562,
+      "maximumDisplayErrorMeters": 0.002787436808459265
+    },
+    "stop-after-jump": {
+      "intervals": 66,
+      "actualVelocityReverseMaxMeters": 0,
+      "stableYawHeldKeyReverseMaxMeters": 0,
+      "stableYawHeldKeyIntervals": 0,
+      "excludedArrowTurnIntervals": 0,
+      "reverseAbove1mmIntervals": 0,
+      "maximumCorrectionMeters": 0.0031993112843764493,
+      "maximumDisplayErrorMeters": 0.0027072559653860614
+    },
+    "strafe-model": {
+      "intervals": 75,
+      "actualVelocityReverseMaxMeters": 0,
+      "stableYawHeldKeyReverseMaxMeters": 0,
+      "stableYawHeldKeyIntervals": 73,
+      "excludedArrowTurnIntervals": 0,
+      "reverseAbove1mmIntervals": 0,
+      "maximumCorrectionMeters": 0.019672065608291794,
+      "maximumDisplayErrorMeters": 0.029850274877763157
+    },
+    "stop-near-model": {
+      "intervals": 69,
+      "actualVelocityReverseMaxMeters": 0,
+      "stableYawHeldKeyReverseMaxMeters": 0,
+      "stableYawHeldKeyIntervals": 0,
+      "excludedArrowTurnIntervals": 0,
+      "reverseAbove1mmIntervals": 0,
+      "maximumCorrectionMeters": 0.003198766160398492,
+      "maximumDisplayErrorMeters": 0.0022927802418475232
+    },
+    "run-turn": {
+      "intervals": 123,
+      "actualVelocityReverseMaxMeters": 0,
+      "stableYawHeldKeyReverseMaxMeters": 0,
+      "stableYawHeldKeyIntervals": 97,
+      "excludedArrowTurnIntervals": 24,
+      "reverseAbove1mmIntervals": 0,
+      "maximumCorrectionMeters": 0.10465009330070091,
+      "maximumDisplayErrorMeters": 0.07501006769355596
+    },
+    "stop-after-turn": {
+      "intervals": 217,
+      "actualVelocityReverseMaxMeters": 0,
+      "stableYawHeldKeyReverseMaxMeters": 0,
+      "stableYawHeldKeyIntervals": 0,
+      "excludedArrowTurnIntervals": 0,
+      "reverseAbove1mmIntervals": 0,
+      "maximumCorrectionMeters": 0.0016003044868073014,
+      "maximumDisplayErrorMeters": 0.0013541770347574873
+    },
+    "flight": {
+      "intervals": 196,
+      "actualVelocityReverseMaxMeters": 0,
+      "stableYawHeldKeyReverseMaxMeters": 0,
+      "stableYawHeldKeyIntervals": 194,
+      "excludedArrowTurnIntervals": 0,
+      "reverseAbove1mmIntervals": 0,
+      "maximumCorrectionMeters": 0.010794545195217968,
+      "maximumDisplayErrorMeters": 0.009526152699589284
+    },
+    "stop-flight": {
+      "intervals": 150,
+      "actualVelocityReverseMaxMeters": 0,
+      "stableYawHeldKeyReverseMaxMeters": 0,
+      "stableYawHeldKeyIntervals": 0,
+      "excludedArrowTurnIntervals": 0,
+      "reverseAbove1mmIntervals": 0,
+      "maximumCorrectionMeters": 0.022159233041583147,
+      "maximumDisplayErrorMeters": 0.019555454522847352
+    }
+  },
+  "stops": [
+    {
+      "phase": "stop-after-jump",
+      "strictKeyUpMaxDisplayedDisplacementMeters": 0.1527991546325751,
+      "phaseFirstRafMaxDriftMeters": 0.003199470224110712,
+      "event": {
+        "at": 9890,
+        "p": [
+          0,
+          5.013998417998664,
+          36.51067855493459
+        ],
+        "requestedTime": 1794743997.4444,
+        "velocity": {
+          "x": 0,
+          "y": 2.00799560546875,
+          "z": -8
+        },
+        "authority": 1794743997.405,
+        "clamps": 0
+      },
+      "firstPostEvent": {
+        "rafAt": 9886.7,
+        "sampleAt": 9907.400000095367,
+        "phase": "sprint-jump",
+        "display": [
+          0,
+          5.04960255540027,
+          36.36107925696139
+        ],
+        "body": {
+          "x": 0,
+          "y": 5.04960255540027,
+          "z": 36.36107802391052
+        },
+        "velocity": {
+          "x": 0,
+          "y": 1.7007980346679688,
+          "z": 0
+        },
+        "updatedAt": 1794743997.4636,
+        "requestedTime": 1794743997.4636,
+        "requestedUtc": "2026-11-15T11:59:57.463Z",
+        "authority": 1794743997.405,
+        "edge": 67,
+        "correction": 0.0000018672961559218493,
+        "displayError": 0.0000012330508677607695,
+        "clamps": 0,
+        "hardSnaps": 0,
+        "simulationLagMs": 0
+      },
+      "eventToFirstPostRenderHorizontalMeters": 0.1495992979732037,
+      "requestedTimeDeltaToFirstPostRenderSeconds": 0.019199848175048828,
+      "heldMotionDistanceBudgetMeters": 0.15359878540039062,
+      "afterFirstPostRenderMaximumHorizontalChangeMeters": 0.0031998566593713917,
+      "phaseVerticalEndpointChangeMeters": -1.0420223871074086
+    },
+    {
+      "phase": "stop-near-model",
+      "strictKeyUpMaxDisplayedDisplacementMeters": 0.2143977450073713,
+      "phaseFirstRafMaxDriftMeters": 0.003198766128260644,
+      "event": {
+        "at": 14532.400000095367,
+        "p": [
+          21.422481889817668,
+          4.014999866485174,
+          36.357879400253296
+        ],
+        "requestedTime": 1794744002.0791001,
+        "velocity": {
+          "x": 8,
+          "y": 0,
+          "z": 0
+        },
+        "authority": 1794744002.014,
+        "clamps": 1
+      },
+      "firstPostEvent": {
+        "rafAt": 14528.4,
+        "sampleAt": 14558.200000047684,
+        "phase": "strafe-model",
+        "display": [
+          21.63368076617397,
+          4.014999866485267,
+          36.357879400253296
+        ],
+        "body": {
+          "x": 21.63368101119995,
+          "y": 4.014999866485596,
+          "z": 36.357879400253296
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794744002.1061,
+        "requestedTime": 1794744002.1061,
+        "requestedUtc": "2026-11-15T12:00:02.106Z",
+        "authority": 1794744002.014,
+        "edge": 403,
+        "correction": 5.409702303898348e-7,
+        "displayError": 2.450259811240511e-7,
+        "clamps": 1,
+        "hardSnaps": 0,
+        "simulationLagMs": 0
+      },
+      "eventToFirstPostRenderHorizontalMeters": 0.21119887635630263,
+      "requestedTimeDeltaToFirstPostRenderSeconds": 0.026999950408935547,
+      "heldMotionDistanceBudgetMeters": 0.21599960327148438,
+      "afterFirstPostRenderMaximumHorizontalChangeMeters": 0.003198868651068665,
+      "phaseVerticalEndpointChangeMeters": 1.9095836023552692e-13
+    },
+    {
+      "phase": "stop-after-turn",
+      "strictKeyUpMaxDisplayedDisplacementMeters": 0.15999998334321022,
+      "phaseFirstRafMaxDriftMeters": 0.00160034471653749,
+      "event": {
+        "at": 19055,
+        "p": [
+          36.248555131180474,
+          4.014999866485596,
+          23.813728466869215
+        ],
+        "requestedTime": 1794744006.6082,
+        "velocity": {
+          "x": 6.785270789506056,
+          "y": 0,
+          "z": -4.237935855233694
+        },
+        "authority": 1794744006.588,
+        "clamps": 1
+      },
+      "firstPostEvent": {
+        "rafAt": 19053.3,
+        "sampleAt": 19072,
+        "phase": "run-turn",
+        "display": [
+          36.38290315964678,
+          4.014999866485596,
+          23.72981754476649
+        ],
+        "body": {
+          "x": 36.38290325287781,
+          "y": 4.014999866485596,
+          "z": 23.729817485416966
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794744006.6284,
+        "requestedTime": 1794744006.6284,
+        "requestedUtc": "2026-11-15T12:00:06.628Z",
+        "authority": 1794744006.588,
+        "edge": 597,
+        "correction": 1.6770140984271215e-7,
+        "displayError": 1.1051873739046937e-7,
+        "clamps": 1,
+        "hardSnaps": 0,
+        "simulationLagMs": 0
+      },
+      "eventToFirstPostRenderHorizontalMeters": 0.15839960732562694,
+      "requestedTimeDeltaToFirstPostRenderSeconds": 0.020200014114379883,
+      "heldMotionDistanceBudgetMeters": 0.16160011291503906,
+      "afterFirstPostRenderMaximumHorizontalChangeMeters": 0.0016003760175835493,
+      "phaseVerticalEndpointChangeMeters": 1.5999999999999996
+    },
+    {
+      "phase": "stop-flight",
+      "strictKeyUpMaxDisplayedDisplacementMeters": 0.2539977314420749,
+      "phaseFirstRafMaxDriftMeters": 0.019000019884111336,
+      "event": {
+        "at": 25818,
+        "p": [
+          83.27010795964004,
+          13.954396746842146,
+          -5.554933579460457
+        ],
+        "requestedTime": 1794744013.3781002,
+        "velocity": {
+          "x": 16.963176973757427,
+          "y": 0,
+          "z": -10.594839638083974
+        },
+        "authority": 1794744013.349,
+        "clamps": 1
+      },
+      "firstPostEvent": {
+        "rafAt": 25815.7,
+        "sampleAt": 25828.5,
+        "phase": "flight",
+        "display": [
+          83.48553791381241,
+          13.954396588555323,
+          -5.6894865480008345
+        ],
+        "body": {
+          "x": 83.48554002797582,
+          "y": 13.954395389556886,
+          "z": -5.689487868462358
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794744013.3914,
+        "requestedTime": 1794744013.3914,
+        "requestedUtc": "2026-11-15T12:00:13.391Z",
+        "authority": 1794744013.349,
+        "edge": 1079,
+        "correction": 0.000004020522338113457,
+        "displayError": 0.0000027660265421146834,
+        "clamps": 1,
+        "hardSnaps": 0,
+        "simulationLagMs": 0
+      },
+      "eventToFirstPostRenderHorizontalMeters": 0.25399717812947253,
+      "requestedTimeDeltaToFirstPostRenderSeconds": 0.013299942016601562,
+      "heldMotionDistanceBudgetMeters": 0.26599884033203125,
+      "afterFirstPostRenderMaximumHorizontalChangeMeters": 0.018999466571509045,
+      "phaseVerticalEndpointChangeMeters": 0.011403103708182982
+    }
+  ],
+  "jump": {
+    "locallyPredictedAttempts": 6,
+    "confirmedAttempts": 6,
+    "rejectedAttempts": 0,
+    "timeouts": 0,
+    "finalPendingRequestId": null,
+    "jumpActionSamples": 27,
+    "perFrameJumpActionSamples": 225,
+    "observedJumpSegments": 5,
+    "uniqueActionIds": 12,
+    "segmentCountIsNotRequestCount": true,
+    "distinctCorrelatedRequestIds": [
+      "3579e0c2-b8c7-4c71-b0aa-4646cb1c1131:jump:1",
+      "3579e0c2-b8c7-4c71-b0aa-4646cb1c1131:jump:7",
+      "3579e0c2-b8c7-4c71-b0aa-4646cb1c1131:jump:13",
+      "3579e0c2-b8c7-4c71-b0aa-4646cb1c1131:jump:19",
+      "3579e0c2-b8c7-4c71-b0aa-4646cb1c1131:jump:21",
+      "3579e0c2-b8c7-4c71-b0aa-4646cb1c1131:jump:25"
+    ],
+    "actionIdsAreNotRequestCount": true
+  },
+  "gravity": {
+    "sampleIntervals": 0,
+    "observedDurationSeconds": 0,
+    "worstVerticalVelocity": null,
+    "first": null,
+    "last": null
+  },
+  "flight": {
+    "modesObserved": [
+      "fly"
+    ],
+    "simultaneousLiftAndForward": {
+      "up": {
+        "stableInputIntervals": 122,
+        "horizontalSpeedRange": [
+          19.34526469666969,
+          20.00073927587895
+        ],
+        "verticalSpeedRange": [
+          11.561658139292053,
+          12.000443565527565
+        ],
+        "positionYRange": [
+          5.822601413726806,
+          25.878194904327394
+        ],
+        "velocityYFieldRange": [
+          0,
+          0
+        ]
+      },
+      "down": {
+        "stableInputIntervals": 66,
+        "horizontalSpeedRange": [
+          19.9995780145593,
+          20.000681198908822
+        ],
+        "verticalSpeedRange": [
+          -12.00040871934605,
+          -11.629128156825807
+        ],
+        "positionYRange": [
+          14.094797229766847,
+          25.878194904327394
+        ],
+        "velocityYFieldRange": [
+          0,
+          0
+        ]
+      }
+    },
+    "velocityYFieldIsStaleForFlight": true,
+    "verticalSpeedUsesPositionDeltaOverUpdatedAt": true
+  },
+  "boundaryIncident": {
+    "observedFramePauseSeconds": 0.7632000000476837,
+    "frameChain": [
+      {
+        "rafAt": 12478.4,
+        "sampleAt": 12508.5,
+        "phase": "strafe-model",
+        "display": [
+          5.224093661124361,
+          5.061728853366357,
+          36.35787940025333
+        ],
+        "body": {
+          "x": 5.2240797996521,
+          "y": 5.061991798980671,
+          "z": 36.357879400253296
+        },
+        "velocity": {
+          "x": 8,
+          "y": -1.9840011596679688,
+          "z": 0
+        },
+        "updatedAt": 1794744000.0543,
+        "requestedTime": 1794744000.0543,
+        "requestedUtc": "2026-11-15T12:00:00.054Z",
+        "authority": 1794743999.976,
+        "edge": 403,
+        "correction": 0.0005568716533900384,
+        "displayError": 0.00026331072234189745,
+        "clamps": 1,
+        "hardSnaps": 0,
+        "simulationLagMs": 0
+      },
+      {
+        "rafAt": 12507.6,
+        "sampleAt": 13271.700000047684,
+        "phase": "strafe-model",
+        "display": [
+          5.5144901853557355,
+          4.979234821197174,
+          36.357879400253324
+        ],
+        "body": {
+          "x": 5.514481258392334,
+          "y": 4.979431180708616,
+          "z": 36.357879400253296
+        },
+        "velocity": {
+          "x": 8,
+          "y": -2.564800262451172,
+          "z": 0
+        },
+        "updatedAt": 1794744000.0906,
+        "requestedTime": 1794744000.0906,
+        "requestedUtc": "2026-11-15T12:00:00.090Z",
+        "authority": 1794744000.039,
+        "edge": 403,
+        "correction": 0.0002632172052864089,
+        "displayError": 0.00019656232703472873,
+        "clamps": 1,
+        "hardSnaps": 0,
+        "simulationLagMs": 0
+      },
+      {
+        "rafAt": 13270.2,
+        "sampleAt": 13305.600000023842,
+        "phase": "strafe-model",
+        "display": [
+          11.514481262745193,
+          4.014999770739246,
+          36.357879400253296
+        ],
+        "body": {
+          "x": 11.514481258392339,
+          "y": 4.014999866485596,
+          "z": 36.357879400253296
+        },
+        "velocity": {
+          "x": 8.000000000000007,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794744000.8405993,
+        "requestedTime": 1794744000.8479,
+        "requestedUtc": "2026-11-15T12:00:00.847Z",
+        "authority": 1794744000.039,
+        "edge": 403,
+        "correction": 0.0002632172052864089,
+        "displayError": 9.584524369923682e-8,
+        "clamps": 1,
+        "hardSnaps": 0,
+        "simulationLagMs": 7.300615310668945
+      },
+      {
+        "rafAt": 13303.4,
+        "sampleAt": 13335.800000071526,
+        "phase": "strafe-model",
+        "display": [
+          11.834486678385574,
+          4.0149997977888034,
+          36.357879400253296
+        ],
+        "body": {
+          "x": 11.834486675262456,
+          "y": 4.014999866485596,
+          "z": 36.357879400253296
+        },
+        "velocity": {
+          "x": 8,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794744000.8806,
+        "requestedTime": 1794744000.8806,
+        "requestedUtc": "2026-11-15T12:00:00.880Z",
+        "authority": 1794744000.039,
+        "edge": 403,
+        "correction": 0.0002632172052864089,
+        "displayError": 6.876774731009788e-8,
+        "clamps": 1,
+        "hardSnaps": 0,
+        "simulationLagMs": 0
+      }
+    ],
+    "postPauseCatchup": {
+      "displayDistanceMeters": 5.999991077389457,
+      "observedDtSeconds": 0.03389999997615814,
+      "requestedDtSeconds": 0.7572999000549316,
+      "stateUpdatedAtDtSeconds": 0.7499992847442627,
+      "displayedMetresPerObservedSecond": 176.9908873631047
+    },
+    "subsequentResidualCatchup": {
+      "phase": "strafe-model",
+      "fromAt": 13270.2,
+      "toAt": 13303.4,
+      "dtSeconds": 0.03319999999999891,
+      "rafDtSeconds": 0.03319999999999891,
+      "sampleDtSeconds": 0.030200000047683716,
+      "simulationDtSeconds": 0.0327000617980957,
+      "stateUpdatedAtDtSeconds": 0.04000067710876465,
+      "rawRequestedTimeDeltaSeconds": 0.0327000617980957,
+      "horizontalMeters": 0.3200054156403809,
+      "totalMeters": 0.320005415640382,
+      "horizontalBudgetMeters": 0.2655999999999913,
+      "totalBudgetMeters": 0.889766261441725,
+      "horizontalExcessMeters": 0.05440541564038959,
+      "sampleHorizontalExcessMeters": 0.07840541525891115,
+      "simulationHorizontalExcessMeters": 0.05840492125561525,
+      "simulationBodyHorizontalMeters": 0.3200054168701172,
+      "simulationBodyHorizontalExcessMeters": 0.05840492248535156,
+      "totalExcessMeters": 0,
+      "horizontalMetresPerSecond": 9.638717338566005,
+      "sampleHorizontalMetresPerSecond": 10.596205799175975,
+      "simulationHorizontalMetresPerSecond": 9.786079843403124,
+      "timingClassification": "display-step-exceeds-simulation-time-budget",
+      "reverseAlongApproximateInputMeters": 0,
+      "from": {
+        "x": 11.514481262745193,
+        "y": 4.014999770739246,
+        "z": 36.357879400253296
+      },
+      "to": {
+        "x": 11.834486678385574,
+        "y": 4.0149997977888034,
+        "z": 36.357879400253296
+      },
+      "context": {
+        "at": 13270.2,
+        "sampleOffsetMs": -33.19999999999891,
+        "phase": "strafe-model",
+        "action": null,
+        "mode": "walk",
+        "grounded": true,
+        "blocked": null,
+        "velocity": {
+          "x": 8.000000000000007,
+          "y": 0,
+          "z": 0
+        },
+        "predictionCorrectionMeters": 9.584524369923682e-8,
+        "hardSnaps": 0
+      },
+      "fromMotion": {
+        "sampleAt": 13305.700000047684,
+        "position": {
+          "x": 11.514481258392339,
+          "y": 4.014999866485596,
+          "z": 36.357879400253296
+        },
+        "presentation": {
+          "x": 11.514481262745193,
+          "y": 4.014999770739246,
+          "z": 36.357879400253296
+        },
+        "velocity": {
+          "x": 8.000000000000007,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794744000.8405993,
+        "grounded": true,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 403,
+          "deferredSnapshots": 3,
+          "idleStopHolds": 0,
+          "timelineRebases": 105,
+          "edgeTimelineRebases": 104,
+          "pendingJumpRequestId": "3579e0c2-b8c7-4c71-b0aa-4646cb1c1131:jump:21",
+          "jumpPredictions": 5,
+          "jumpRejections": 0,
+          "jumpConfirmations": 5,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794744000.039,
+          "latestAuthorityLastSeq": 444,
+          "latestAuthorityMotionEdgeSeq": 403,
+          "latestAuthorityMotionEdgeAt": 1794743999.4176002,
+          "acknowledgedEdgeMark": 1794743999.4125,
+          "latestAuthorityLastInputAt": 1794743999.963,
+          "acknowledgedMark": 1794743999.9578,
+          "inputMarks": 67,
+          "oldestInputMark": 1794743998.8444,
+          "requestedTime": 1794744000.8479,
+          "stateUpdatedAt": 1794744000.8405993,
+          "historyFrames": 7,
+          "correctionDistance": 0.0002632172052864089,
+          "remainingDisplayError": 9.584524369923682e-8,
+          "hardSnaps": 0,
+          "boundedCorrections": 1,
+          "presentationClamps": 1,
+          "integrationSteps": 767,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 5,
+          "simulationLagMs": 7.300615310668945
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 23.400000047683534,
+          "clockCorrectionSeconds": 0
+        }
+      },
+      "toMotion": {
+        "sampleAt": 13335.800000071526,
+        "position": {
+          "x": 11.834486675262456,
+          "y": 4.014999866485596,
+          "z": 36.357879400253296
+        },
+        "presentation": {
+          "x": 11.834486678385574,
+          "y": 4.0149997977888034,
+          "z": 36.357879400253296
+        },
+        "velocity": {
+          "x": 8,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794744000.8806,
+        "grounded": true,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 403,
+          "deferredSnapshots": 3,
+          "idleStopHolds": 0,
+          "timelineRebases": 105,
+          "edgeTimelineRebases": 104,
+          "pendingJumpRequestId": "3579e0c2-b8c7-4c71-b0aa-4646cb1c1131:jump:21",
+          "jumpPredictions": 5,
+          "jumpRejections": 0,
+          "jumpConfirmations": 5,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794744000.039,
+          "latestAuthorityLastSeq": 444,
+          "latestAuthorityMotionEdgeSeq": 403,
+          "latestAuthorityMotionEdgeAt": 1794743999.4176002,
+          "acknowledgedEdgeMark": 1794743999.4125,
+          "latestAuthorityLastInputAt": 1794743999.963,
+          "acknowledgedMark": 1794743999.9578,
+          "inputMarks": 67,
+          "oldestInputMark": 1794743998.9103,
+          "requestedTime": 1794744000.8806,
+          "stateUpdatedAt": 1794744000.8806,
+          "historyFrames": 9,
+          "correctionDistance": 0.0002632172052864089,
+          "remainingDisplayError": 6.876774731009788e-8,
+          "hardSnaps": 0,
+          "boundedCorrections": 1,
+          "presentationClamps": 1,
+          "integrationSteps": 769,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 23.400000047683534,
+          "clockCorrectionSeconds": 0
+        }
+      }
+    },
+    "cpuAndHeapSamples": [
+      {
+        "at": 12403.5,
+        "utc": "2026-11-15T11:59:59.981Z",
+        "heap": 515836934,
+        "cpu": {
+          "frameInterval": {
+            "samples": 29,
+            "meanMs": 22.703448275862055,
+            "p95Ms": 29.299999999999272,
+            "maxMs": 37.5
+          },
+          "replay": {
+            "samples": 10,
+            "meanMs": 0.24000000953674316,
+            "p95Ms": 0.40000009536743164,
+            "maxMs": 0.40000009536743164
+          },
+          "prediction": {
+            "samples": 29,
+            "meanMs": 0.6068965484356058,
+            "p95Ms": 0.8999999761581421,
+            "maxMs": 1.100000023841858
+          },
+          "rides": {
+            "samples": 29,
+            "meanMs": 0.01034483005260599,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.20000004768371582
+          },
+          "actors": {
+            "samples": 29,
+            "meanMs": 0.18620690395092143,
+            "p95Ms": 0.30000007152557373,
+            "maxMs": 0.30000007152557373
+          },
+          "camera": {
+            "samples": 29,
+            "meanMs": 0.8586206929437046,
+            "p95Ms": 1.2000000476837158,
+            "maxMs": 1.2000000476837158
+          },
+          "npcs": {
+            "samples": 29,
+            "meanMs": 0.072413785704251,
+            "p95Ms": 0.19999992847442627,
+            "maxMs": 0.20000004768371582
+          },
+          "hudAudio": {
+            "samples": 29,
+            "meanMs": 0.4241379293902167,
+            "p95Ms": 0.6000000238418579,
+            "maxMs": 0.7000000476837158
+          },
+          "stage": {
+            "samples": 29,
+            "meanMs": 0.08275861575685699,
+            "p95Ms": 0.19999992847442627,
+            "maxMs": 0.19999992847442627
+          },
+          "effects": {
+            "samples": 29,
+            "meanMs": 0.003448276684201997,
+            "p95Ms": 0,
+            "maxMs": 0.10000002384185791
+          },
+          "fishing": {
+            "samples": 29,
+            "meanMs": 0.024137932678748822,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.10000002384185791
+          },
+          "renderSubmit": {
+            "samples": 29,
+            "meanMs": 18.693103449097997,
+            "p95Ms": 23.899999976158142,
+            "maxMs": 25.600000023841858
+          },
+          "frameCpu": {
+            "samples": 29,
+            "meanMs": 21.00344828490553,
+            "p95Ms": 26.5,
+            "maxMs": 28.899999976158142
+          }
+        }
+      },
+      {
+        "at": 13270.2,
+        "utc": "2026-11-15T12:00:00.847Z",
+        "heap": 531337076,
+        "cpu": {
+          "frameInterval": {
+            "samples": 34,
+            "meanMs": 44.85588235294119,
+            "p95Ms": 37.5,
+            "maxMs": 762.6000000000004
+          },
+          "replay": {
+            "samples": 12,
+            "meanMs": 0.75,
+            "p95Ms": 6.5,
+            "maxMs": 6.5
+          },
+          "prediction": {
+            "samples": 34,
+            "meanMs": 0.7970588172183317,
+            "p95Ms": 1.100000023841858,
+            "maxMs": 7
+          },
+          "rides": {
+            "samples": 34,
+            "meanMs": 0.020588236696579876,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.20000004768371582
+          },
+          "actors": {
+            "samples": 34,
+            "meanMs": 0.19117648110670202,
+            "p95Ms": 0.30000007152557373,
+            "maxMs": 0.30000007152557373
+          },
+          "camera": {
+            "samples": 34,
+            "meanMs": 0.9000000007012311,
+            "p95Ms": 1.2000000476837158,
+            "maxMs": 1.399999976158142
+          },
+          "npcs": {
+            "samples": 34,
+            "meanMs": 0.09117646778331083,
+            "p95Ms": 0.20000004768371582,
+            "maxMs": 0.7000000476837158
+          },
+          "hudAudio": {
+            "samples": 34,
+            "meanMs": 0.43529411273844104,
+            "p95Ms": 0.6999999284744263,
+            "maxMs": 0.7000000476837158
+          },
+          "stage": {
+            "samples": 34,
+            "meanMs": 0.18235293907277725,
+            "p95Ms": 0.6999999284744263,
+            "maxMs": 2.600000023841858
+          },
+          "effects": {
+            "samples": 34,
+            "meanMs": 0.008823528009302476,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.19999992847442627
+          },
+          "fishing": {
+            "samples": 34,
+            "meanMs": 0.026470591040218577,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.20000004768371582
+          },
+          "renderSubmit": {
+            "samples": 34,
+            "meanMs": 40.594117641448975,
+            "p95Ms": 27.899999976158142,
+            "maxMs": 740.7999999523163
+          },
+          "frameCpu": {
+            "samples": 34,
+            "meanMs": 43.282352941877704,
+            "p95Ms": 31.299999952316284,
+            "maxMs": 753.6999999284744
+          }
+        }
+      },
+      {
+        "at": 13495.1,
+        "utc": "2026-11-15T12:00:01.071Z",
+        "heap": 547473720,
+        "cpu": {
+          "frameInterval": {
+            "samples": 41,
+            "meanMs": 42.68292682926829,
+            "p95Ms": 37.5,
+            "maxMs": 762.6000000000004
+          },
+          "replay": {
+            "samples": 16,
+            "meanMs": 0.6375000029802322,
+            "p95Ms": 6.5,
+            "maxMs": 6.5
+          },
+          "prediction": {
+            "samples": 41,
+            "meanMs": 0.7707317049910383,
+            "p95Ms": 1.100000023841858,
+            "maxMs": 7
+          },
+          "rides": {
+            "samples": 41,
+            "meanMs": 0.024390246809982672,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.20000004768371582
+          },
+          "actors": {
+            "samples": 41,
+            "meanMs": 0.19512195412705585,
+            "p95Ms": 0.30000007152557373,
+            "maxMs": 0.30000007152557373
+          },
+          "camera": {
+            "samples": 41,
+            "meanMs": 0.9487804872233693,
+            "p95Ms": 1.2999999523162842,
+            "maxMs": 1.399999976158142
+          },
+          "npcs": {
+            "samples": 41,
+            "meanMs": 0.09512195063800347,
+            "p95Ms": 0.20000004768371582,
+            "maxMs": 0.7000000476837158
+          },
+          "hudAudio": {
+            "samples": 41,
+            "meanMs": 0.4414634123081114,
+            "p95Ms": 0.6999999284744263,
+            "maxMs": 0.7000000476837158
+          },
+          "stage": {
+            "samples": 41,
+            "meanMs": 0.23170731998071437,
+            "p95Ms": 0.6000000238418579,
+            "maxMs": 2.600000023841858
+          },
+          "effects": {
+            "samples": 41,
+            "meanMs": 0.00975609697946688,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.19999992847442627
+          },
+          "fishing": {
+            "samples": 41,
+            "meanMs": 0.02195122183823004,
+            "p95Ms": 0.10000002384185791,
+            "maxMs": 0.20000004768371582
+          },
+          "renderSubmit": {
+            "samples": 41,
+            "meanMs": 38.20487804238389,
+            "p95Ms": 27.899999976158142,
+            "maxMs": 740.7999999523163
+          },
+          "frameCpu": {
+            "samples": 41,
+            "meanMs": 40.97804878397686,
+            "p95Ms": 31.40000009536743,
+            "maxMs": 753.6999999284744
+          }
+        }
+      }
+    ],
+    "actualFireworksStateCaptured": false,
+    "actualNightBlendCaptured": false,
+    "automaticContracts": {
+      "atUtc": "2026-11-15T12:00:00.000Z",
+      "beijingAutoModeBefore": "day",
+      "beijingAutoModeAfter": "night",
+      "nightHourlyFireworkSlot": {
+        "id": "hour:1794744000",
+        "startAt": 1794744000,
+        "seed": "world-v1:1794744000",
+        "position": {
+          "x": 0,
+          "y": 4,
+          "z": -190
+        },
+        "span": 240,
+        "duration": 65
+      },
+      "serverContract": "world-v1-server.mjs snapshot carries room.fireworks; timer applies getNightFireworkSlot. A UI notice is not required.",
+      "lakeAutomaticStartOffsetSeconds": 20,
+      "runEndsBeforeLake20SecondSlot": true
+    },
+    "resourceSnapshots": [
+      {
+        "key": "before",
+        "at": 5681.900000095367,
+        "utc": "2026-11-15T11:59:53.209Z",
+        "programs": 124,
+        "loaded": [
+          "terrain-water",
+          "spirits",
+          "ambient-spirits-f",
+          "element-projectiles",
+          "landscape",
+          "practicals",
+          "corrections",
+          "terrain-base",
+          "ride-carousel",
+          "street-common",
+          "life-common",
+          "sky-district-lod-H-08",
+          "seasonal",
+          "parade-cast-second-05",
+          "terrain-structures",
+          "arrival-landmarks",
+          "common",
+          "shop-apothecary-h2",
+          "shop-curios-h2",
+          "shop-lanterns-h2",
+          "shop-clockwork-h2",
+          "shop-tailor-h2",
+          "shop-books-h2",
+          "parade-cast-first-06",
+          "interiors-g-common",
+          "parade-cast-ghibli-three-03",
+          "parade-cast-academy-cast",
+          "parade-cast-h-sally-04"
+        ],
+        "heap": {
+          "used": 368596159,
+          "total": 434071815,
+          "limit": 4395630592
+        }
+      },
+      {
+        "key": "afterJumps",
+        "at": 11752.400000095367,
+        "utc": "2026-11-15T11:59:59.289Z",
+        "programs": 126,
+        "loaded": [
+          "terrain-water",
+          "spirits",
+          "ambient-spirits-f",
+          "element-projectiles",
+          "landscape",
+          "practicals",
+          "corrections",
+          "terrain-base",
+          "ride-carousel",
+          "street-common",
+          "life-common",
+          "sky-district-lod-H-08",
+          "seasonal",
+          "parade-cast-second-05",
+          "terrain-structures",
+          "arrival-landmarks",
+          "common",
+          "shop-apothecary-h2",
+          "shop-curios-h2",
+          "shop-lanterns-h2",
+          "shop-clockwork-h2",
+          "shop-tailor-h2",
+          "shop-books-h2",
+          "parade-cast-first-06",
+          "interiors-g-common",
+          "parade-cast-ghibli-three-03",
+          "parade-cast-academy-cast",
+          "parade-cast-h-sally-04",
+          "lake-life-g",
+          "parade-cast-coco-coraline"
+        ],
+        "heap": {
+          "used": 528534725,
+          "total": 575933517,
+          "limit": 4395630592
+        }
+      },
+      {
+        "key": "nearModel",
+        "at": 16434.800000071526,
+        "utc": "2026-11-15T12:00:03.964Z",
+        "programs": 135,
+        "loaded": [
+          "terrain-water",
+          "spirits",
+          "ambient-spirits-f",
+          "element-projectiles",
+          "landscape",
+          "practicals",
+          "corrections",
+          "terrain-base",
+          "ride-carousel",
+          "street-common",
+          "life-common",
+          "sky-district-lod-H-08",
+          "seasonal",
+          "parade-cast-second-05",
+          "terrain-structures",
+          "arrival-landmarks",
+          "common",
+          "shop-apothecary-h2",
+          "shop-curios-h2",
+          "shop-lanterns-h2",
+          "shop-clockwork-h2",
+          "shop-tailor-h2",
+          "shop-books-h2",
+          "parade-cast-first-06",
+          "interiors-g-common",
+          "parade-cast-ghibli-three-03",
+          "parade-cast-academy-cast",
+          "parade-cast-h-sally-04",
+          "lake-life-g",
+          "parade-cast-coco-coraline"
+        ],
+        "heap": {
+          "used": 552736033,
+          "total": 596372037,
+          "limit": 4395630592
+        }
+      },
+      {
+        "key": "afterTurn",
+        "at": 20906.200000047684,
+        "utc": "2026-11-15T12:00:08.458Z",
+        "programs": 137,
+        "loaded": [
+          "terrain-water",
+          "spirits",
+          "ambient-spirits-f",
+          "element-projectiles",
+          "landscape",
+          "practicals",
+          "corrections",
+          "terrain-base",
+          "ride-carousel",
+          "street-common",
+          "life-common",
+          "sky-district-lod-H-08",
+          "seasonal",
+          "parade-cast-second-05",
+          "terrain-structures",
+          "arrival-landmarks",
+          "common",
+          "shop-apothecary-h2",
+          "shop-curios-h2",
+          "shop-lanterns-h2",
+          "shop-clockwork-h2",
+          "shop-tailor-h2",
+          "shop-books-h2",
+          "parade-cast-first-06",
+          "interiors-g-common",
+          "parade-cast-ghibli-three-03",
+          "parade-cast-academy-cast",
+          "parade-cast-h-sally-04",
+          "lake-life-g",
+          "parade-cast-coco-coraline",
+          "ride-ferris"
+        ],
+        "heap": {
+          "used": 575367531,
+          "total": 627992823,
+          "limit": 4395630592
+        }
+      },
+      {
+        "key": "afterFlight",
+        "at": 27466.5,
+        "utc": "2026-11-15T12:00:15.014Z",
+        "programs": 137,
+        "loaded": [
+          "terrain-water",
+          "spirits",
+          "ambient-spirits-f",
+          "element-projectiles",
+          "landscape",
+          "practicals",
+          "corrections",
+          "terrain-base",
+          "ride-carousel",
+          "street-common",
+          "life-common",
+          "sky-district-lod-H-08",
+          "seasonal",
+          "parade-cast-second-05",
+          "terrain-structures",
+          "arrival-landmarks",
+          "common",
+          "shop-apothecary-h2",
+          "shop-curios-h2",
+          "shop-lanterns-h2",
+          "shop-clockwork-h2",
+          "shop-tailor-h2",
+          "shop-books-h2",
+          "parade-cast-first-06",
+          "interiors-g-common",
+          "parade-cast-ghibli-three-03",
+          "parade-cast-academy-cast",
+          "parade-cast-h-sally-04",
+          "lake-life-g",
+          "parade-cast-coco-coraline",
+          "ride-ferris",
+          "landmark-ocean"
+        ],
+        "heap": {
+          "used": 424144700,
+          "total": 519133300,
+          "limit": 4395630592
+        }
+      }
+    ],
+    "afterJumpsToNearModel": {
+      "loadedSetUnchanged": true,
+      "programCountBefore": 126,
+      "programCountAfter": 135
+    },
+    "causalBoundary": "The real753ms-class render stall aligns with20:00, when automatic night mode and hourly fireworks are both eligible. Programs increase126 to135 across nearby coarse snapshots while loaded IDs stay the same. This supports a multi-event rendering-boundary association, not a unique shader, fireworks, resource or GC cause. No frame-level nightBlend/fireworks/GL-program/GC markers exist.",
+    "experiencePassed": false
+  },
+  "limits": [
+    "Stable-yaw held-key checks exclude actual arrow-turn intervals and use the final stable phase yaw after arrow release; actual-velocity projection is retained separately.",
+    "Event actor position is the last drawn frame; the input handler may catch up prior held motion before the first post-release render. Subsequent drift is separately measured.",
+    "This run crosses20:00 China time; do not use it as a controlled day-only FPS comparison with the wall run.",
+    "The6m post-pause display catch-up is a real failed experience even though elapsed simulation movement is legal. No full smoothness or final game acceptance is claimed.",
+    "No runtime/test edited, browser/Blender/test suite launched, or prior report overwritten."
+  ],
+  "finalGameAccepted": false
+}

@@ -309,11 +309,11 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   }
   function handle(s,m,time){
     if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.type!=='string')return;if(m.type==='join'){join(s,m);return;}if(!s.room){notice(s,'请先加入房间。');return;}const room=s.room,p=room.players.get(s.id);
-    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;const schedule=scheduleInputEdge(s,m,time);if(!schedule){notice(s,'无效移动时序。');return;}const gap=time-s.inputAt;
+    if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;const schedule=scheduleInputEdge(s,m,time,p.updatedAt);if(!schedule){notice(s,'无效移动时序。');return;}const gap=time-s.inputAt;
       // Learn application delivery gaps only during continuous held movement.
       // Idle/resume and long absences cannot inflate the next movement lease.
       s.heldInputGapSeconds=movingInput(v)&&movingInput(s.input)&&gap>=0&&gap<=2?Math.max(gap,(s.heldInputGapSeconds??0)*Math.exp(-gap/8)):0;
-      s.lastSeq=v.seq;s.input=v;s.inputAt=time;s.latestAim={yaw:v.aimYaw??v.yaw,pitch:v.aimPitch??v.pitch};const frame={at:schedule.at,input:v,leaseSeconds:m.edgeSeq===undefined?inputLease(s):2},history=s.inputHistory;if(schedule.forceNeutral)history.splice(0,history.length);if(history.at(-1)?.at===frame.at)history[history.length-1]=frame;else history.push(frame);trimInputHistory(history,p.updatedAt);return;}
+      s.lastSeq=v.seq;s.input=v;s.inputAt=time;s.latestAim={yaw:v.aimYaw??v.yaw,pitch:v.aimPitch??v.pitch};const frame={at:schedule.at,input:v,leaseSeconds:m.edgeSeq===undefined?inputLease(s):2,edgeSeq:s.edgeSeq,edgeAt:s.edgeScheduleAt},history=s.inputHistory;if(schedule.forceNeutral)history.splice(0,history.length);else if(m.edgeAt!==undefined)while(history.at(-1)?.at>=frame.at)history.pop();if(history.at(-1)?.at===frame.at)history[history.length-1]=frame;else history.push(frame);trimInputHistory(history,p.updatedAt);return;}
     if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null,inputLeaseSeconds:inputLease(s),transportRttMs:s.transportRttMs??null,inputReceiptGapSeconds:s.heldInputGapSeconds??0});return;}
     if(m.type==='cancel'||m.type==='action'&&m.kind==='cancel'){if(p.action?.kind==='zone-transit'&&time<p.action.recoverAt){p.action=null;notice(s,'传送已取消。');emit(room,{type:'action-cancelled',playerId:p.id});}return;}
     if(m.type==='action'){

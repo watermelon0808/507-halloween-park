@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-11-15T11:59:17.493241+00:00",
+  "scope": "Test-only integration dependency repair for actual source VM pose execution. No production runtime or frozen files edited.",
+  "originalFullSuiteLog": "output\\K3-full-tests-prewarm.log",
+  "originalFullSuiteLogSha256": "d6861f9ce548913c4e31fb701d2500bdcb15787b64ff26b558132ec63bd13213",
+  "originalFullSuiteCounts": {
+    "tests": 1096,
+    "passed": 1092,
+    "failed": 4
+  },
+  "allOriginalFailuresInSameFixture": true,
+  "originalFailure": "ReferenceError cameraSoftFade undefined in the source-VM context; next dependency cameraHead also lived outside the extracted functions.",
+  "testFile": "tests\\world-v1-indoor-games-g-client-poses.test.mjs",
+  "testFileSha256": "e62a610966d5039cfd7d79019bad9ba87b28b92c60ef66c9d9e4a0854ddc9331",
+  "repair": [
+    "Import and invoke actual createCameraSoftOcclusionFade from the production module in each VM fixture",
+    "Initialize cameraHead as the same THREE.Vector3 dependency used by production",
+    "Dispose the actual helper during fixture cleanup",
+    "All original pose/contact assertions retained; no stub or production workaround"
+  ],
+  "targetedTests": {
+    "passed": 12,
+    "failed": 0,
+    "fixtureCases": 4,
+    "realCameraComfortCases": 8,
+    "log": "output/K3-prewarm-vm-fixture-focused-tests.log"
+  },
+  "runtimeHashesUnchanged": true,
+  "runtimeSha256": {
+    "src/world-v1/client.js": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+    "src/world-v1/scene.js": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
+    "src/world-v1/chase-camera.js": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+    "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+    "src/world-v1/camera-raycast.js": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194"
+  },
+  "fullSuiteRerunOwnedByRoot": true
+}

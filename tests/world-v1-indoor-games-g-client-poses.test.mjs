@@ -9,6 +9,7 @@ import {installSkeletonArt,disposeSkeletonArt} from '../src/skeleton-art.js';
 import {isActionBusy} from '../src/action-rules.js';
 import {locomotionFacing,flightTurnBank} from '../src/world-v1/motion.js';
 import {loadIndoorGamesGView} from '../src/world-v1/indoor-games-g-view.js';
+import {createCameraSoftOcclusionFade} from '../src/world-v1/camera-comfort.js';
 
 globalThis.self=globalThis;globalThis.createImageBitmap=async()=>({width:512,height:512,close(){}});
 const layout=JSON.parse(fs.readFileSync('assets/production/world-v1/interiors-g/layout.json'));
@@ -28,9 +29,12 @@ async function fixture(){
  const r=layout.rooms.find(r=>r.id==='main-street-books'),p={id:'me',position:{x:r.fixtures.output.x+.45,y:r.room.y,z:r.fixtures.output.z},yaw:1.2,pitch:0,mode:'walk',velocity:{x:0,y:0,z:0},indoorGHeld:{roomId:r.id,kind:'book',index:0,pickedAt:8}};
  const a={avatar,target:p,display:new THREE.Vector3(p.position.x,p.position.y,p.position.z),yaw:p.yaw},actors=new Map([[p.id,a]]);
  const context={THREE,stage,actors,self:{id:p.id},predicted:p,indoorGView:view,indoorView:null,frameInput:{forward:0,strafe:0,sprint:false},prediction:{presentation:()=>p.position},yaw:p.yaw,pitch:.12,keys:new Set(),firstPerson:false,photographCamera:false,reviewCamera:null,network:null,frameDelta:.016,poseAction:null,posedPlayers:0,api:{limits:{walkSpeed:4}},currentAim:()=>({pitch:0}),getSeat:()=>null,locomotionFacing,flightTurnBank,isActionBusy,fishingPose:()=>({active:false}),quidditchView:null,forestView:null,castView:null,npcActors:new Map(),actorDesired:new THREE.Vector3(),direction:new THREE.Vector3(),cameraTarget:new THREE.Vector3(),look:new THREE.Euler(),tmp:new THREE.Vector3(),follow:new THREE.Vector3(),lastCamera:false,cameraSampleTime:0,cameraSampleSeat:null,cameraSampleRide:null,firstHands,broomView:{update(){},getHandTargets:()=>null,getGripAxis:()=>null}};
+ // These module-level camera dependencies precede scene creation in the real
+ // client, outside the extracted function ranges. Use their real constructor.
+ context.cameraSoftFade=createCameraSoftOcclusionFade();context.cameraHead=new THREE.Vector3();
  vm.createContext(context);vm.runInContext(actual,context,{filename:'actual-world-v1-client-poses.js'});
  const frame=(time,game)=>{p.indoorGamesG={games:[game]};context.updateActorTransforms(.016,time);context.updateIndoorGView(.016,time);context.updateActors(.016,time);context.firstPerson=true;context.updateCamera(.016,time);context.firstPerson=false;scene.updateMatrixWorld(true);};
- return{r,p,a,view,avatar,firstHands,camera,frame,setLookYaw(yaw){context.yaw=yaw;},addRemote(id){const remote={...p,id,position:{...p.position,x:p.position.x-.6},yaw:-.8,indoorGHeld:{...p.indoorGHeld}},model=createSkeleton();scene.add(model.group);actors.set(id,{avatar:model,target:remote,display:new THREE.Vector3(remote.position.x,remote.position.y,remote.position.z),yaw:remote.yaw});return{player:remote,avatar:model};},close(){view.dispose();for(const actor of actors.values())actor.avatar.dispose();firstHands.dispose();disposeSkeletonArt();}};
+ return{r,p,a,view,avatar,firstHands,camera,frame,setLookYaw(yaw){context.yaw=yaw;},addRemote(id){const remote={...p,id,position:{...p.position,x:p.position.x-.6},yaw:-.8,indoorGHeld:{...p.indoorGHeld}},model=createSkeleton();scene.add(model.group);actors.set(id,{avatar:model,target:remote,display:new THREE.Vector3(remote.position.x,remote.position.y,remote.position.z),yaw:remote.yaw});return{player:remote,avatar:model};},close(){context.cameraSoftFade.dispose();view.dispose();for(const actor of actors.values())actor.avatar.dispose();firstHands.dispose();disposeSkeletonArt();}};
 }
 test('actual client + authored G prop/skeleton: current-frame rotated TP/FP palms track the same held book',async()=>{
  const f=await fixture();try{

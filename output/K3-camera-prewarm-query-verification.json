@@ -1,0 +1,200 @@
+{
+  "checkedAt": "2026-11-15T11:52:50.326092+00:00",
+  "runtimeSourcesStableForRootFreeze": true,
+  "nativeRetestPending": true,
+  "noNewRuntimeFile": true,
+  "frozen6cd6Unmodified": true,
+  "focusedTests": {
+    "passed": 42,
+    "failed": 0,
+    "log": "output/K3-camera-prewarm-focused-tests.log"
+  },
+  "exactGeometryComparisons": {
+    "sourceHashes": {
+      "arrival-landmarks": "5bc5432969646b96c2f35419890b980e12d2ff11940492f7cd10b3184c8d7de7",
+      "common": "2d06e9ca39f26f8fd2c738cda6b1db0262085aaa51e5c57d00d69a0a07e8271d"
+    },
+    "originalClosestComparisons": 210,
+    "additionalClosestComparisons": 735,
+    "allHitComparisons": 945,
+    "totalComparisons": 1890,
+    "extraResults": [
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_9",
+        "triangles": 26144,
+        "closestComparisons": 273,
+        "positiveHitCases": 122,
+        "sourceIndexAndAttributeBytesUnchanged": true
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_bronze_0_-1",
+        "triangles": 21968,
+        "closestComparisons": 231,
+        "positiveHitCases": 64,
+        "sourceIndexAndAttributeBytesUnchanged": true
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_wood_dark_0_-1",
+        "triangles": 8924,
+        "closestComparisons": 231,
+        "positiveHitCases": 68,
+        "sourceIndexAndAttributeBytesUnchanged": true
+      }
+    ],
+    "builtGeometries": 5,
+    "acceleratedMeshes": 5,
+    "packedBytes": 2157984,
+    "buildMs": 47.48450000000025,
+    "maxBuildMs": 36.6626,
+    "longBuilds": 0,
+    "failedBuilds": 0,
+    "cameraQueries": 1890,
+    "queuedGeometries": 0,
+    "entries": [
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_1",
+        "state": "ready",
+        "buildMs": 36.6626,
+        "packedBytes": 1527408
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_11",
+        "state": "ready",
+        "buildMs": 2.9128999999999223,
+        "packedBytes": 170872
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_9",
+        "state": "ready",
+        "buildMs": 3.5960999999999785,
+        "packedBytes": 212256
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_bronze_0_-1",
+        "state": "ready",
+        "buildMs": 3.0148000000001502,
+        "packedBytes": 178752
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_wood_dark_0_-1",
+        "state": "ready",
+        "buildMs": 1.298100000000204,
+        "packedBytes": 68696
+      }
+    ],
+    "scope": "Camera-only exact triangle BVH. Build occurs before this asset reports ready, one synchronous build per yielded task; >50ms builds are counted. Packed bytes exclude existing source vertex/index buffers and are not process RSS."
+  },
+  "behaviorEquivalence": {
+    "passed": true,
+    "capture": "output/K3-native-K3-canvas-local-wall-round1.txt",
+    "frames": 897,
+    "maximumCameraPositionDifferenceMetres": 0.0,
+    "quaternionEquivalenceAsserted": true,
+    "safetyClamps": 0,
+    "solidVisibilityFailures": 0,
+    "fadedCanvasOcclusionFrames": 3,
+    "report": "output/K3-camera-prewarm-query-equivalence-verification.json"
+  },
+  "warmDescentQueries": {
+    "at": 22678.8,
+    "before": {
+      "sourceCandidates": 68,
+      "visibleCandidates": 68,
+      "raycasts": 38,
+      "floorSamples": 108,
+      "shoulderChecks": 1,
+      "shoulderClamped": false,
+      "trajectoryChecks": 6,
+      "trajectorySlides": 0,
+      "trajectoryEscapes": 0,
+      "softOcclusions": 1,
+      "softContactRays": 1,
+      "trajectoryLimited": true,
+      "safetyClamped": false
+    },
+    "after": {
+      "sourceCandidates": 68,
+      "visibleCandidates": 68,
+      "raycasts": 16,
+      "floorSamples": 108,
+      "shoulderChecks": 1,
+      "shoulderClamped": false,
+      "trajectoryChecks": 6,
+      "trajectorySlides": 0,
+      "trajectoryEscapes": 0,
+      "softOcclusions": 1,
+      "softContactRays": 1,
+      "boundsCacheHits": 63,
+      "boundsRefreshed": 0,
+      "broadPhaseTests": 1020,
+      "broadPhaseRejected": 654,
+      "triangleCandidates": 366,
+      "trajectoryLimited": true,
+      "safetyClamped": false
+    },
+    "terrainSamplesIntentionallyUnchanged": true
+  },
+  "cpuGeometryDiagnosis": {
+    "scope": "Node CPU only,68 nearby real blocker meshes, fixed same-layer floor callback height4. Not native browser/GPU, not full scene, not FPS/WAN. Source algorithm and source geometry are real; current five/historical two indexes match their production registrations at the measured frame.",
+    "repeatedPairs": [
+      {
+        "path": "output/K3-camera-prewarm-query-profile-indexed.json",
+        "beforeCpuMs": 59.83869999999979,
+        "afterCpuMs": 5.776100000000042
+      },
+      {
+        "path": "output/K3-camera-prewarm-query-profile2.json",
+        "beforeCpuMs": 59.50279999999975,
+        "afterCpuMs": 5.415199999999913
+      },
+      {
+        "path": "output/K3-camera-prewarm-query-profile3.json",
+        "beforeCpuMs": 60.8720000000003,
+        "afterCpuMs": 5.573200000000043
+      }
+    ]
+  },
+  "prewarm": {
+    "hook": "scene.prepare passes this asset camera blockers to cameraSoftFade.prepare before the existing two awaited compileAsync calls and asset-ready completion.",
+    "sourceContract": "Only semantically eligible camera cloth materials are registered; uniforms stay inactive while warming. First nearby activation changes uniforms only, not material.version. No fixed sleep, no global quality reduction.",
+    "streamedAssets": "The same preparation hook runs for later scenery loads.",
+    "observability": "cameraOcclusion.preparationRegistrations, lateRegistrations, shaderCompiles are captured by review motionSample.",
+    "pendingNativeChecks": [
+      "Source-prepared counters nonzero before first canvas touch",
+      "First soft activation adds no late material registration/program compile",
+      "No WebGL program/console failures with new inactive-uniform fastpath",
+      "Native cold/warm frame times and full-scene behavior still need retest"
+    ]
+  },
+  "changes": [
+    "Marked camera rays have a scoped all-hits channel; complete exact list scanned once for local canvas visibility. Physical sweeps remain closest-only.",
+    "Conservative segment-versus-world-sphere broad phase before exact triangle casts. Frozen world bounds cache verifies matrices, local sphere and source attributes; dynamic/native meshes refresh per sample; skinned/instanced/morph/custom raycasters bypass it.",
+    "Only three additional measured exact indirect BVHs: gate_shared_9, common bronze_0_-1, common wood_dark_0_-1. Existing vendor unchanged.",
+    "Original client CRLF style restored to avoid a whole-file newline diff."
+  ],
+  "additionalPackedIndexBytes": 459704,
+  "totalFivePackedIndexBytes": 2157984,
+  "memoryScope": "Serialized new tree buffers only, excluding existing source vertex/index buffers, process RSS and GPU memory.",
+  "oldPathsRegression": "output/K3-camera-prewarm-oldpaths-verification.json",
+  "sourceSha256": {
+    "src/world-v1/client.js": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+    "src/world-v1/scene.js": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
+    "src/world-v1/chase-camera.js": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+    "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+    "src/world-v1/camera-raycast.js": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194",
+    "tests/world-v1-chase-camera.test.mjs": "96f749d0e0fc36e66c4ac408feae43fc8085071ddb6a46180156d92d7e73b2af",
+    "tests/world-v1-camera-comfort.test.mjs": "73f105f9f7e9142e009d14fd1ec2b50f760e1933980e1c11489ffb453be72638",
+    "tests/world-v1-camera-raycast.test.mjs": "e2dccbe226a2886e2df8cceb7cfc9542be5aa85feb048a5fec7e1986cdd93c1b",
+    "dev/k3-camera-wall-replay.mjs": "218f05c73d5ccc49b73217cb1935413b157f3de84501b0abc2dd4f5957c14bb7"
+  },
+  "allOwnedCpuHelpersExited": true,
+  "browserOrBlenderStartedByThisAgent": false
+}

@@ -80,7 +80,7 @@ test('own jump clock mapping never conceals authoritative travel, blocking, mode
   if(kind==='mode')authority.mode='fly';
   if(kind==='ride')authority.ride={id:'carousel'};
   if(kind==='other-action')authority.action={id:'forced',kind:'giant',startAt:epoch,effectAt:epoch+.5,recoverAt:epoch+.8,endAt:epoch+1};
-  const state=prediction.receive(authority,environment);assert.equal(prediction.stats().pendingJumpRequestId,null,kind);assert.equal(state.blocked,authority.blocked);assert.equal(state.ride?.id,authority.ride?.id);assert.equal(state.mode,authority.mode);if(kind==='other-action')assert.equal(state.action.id,'forced');
+  const state=prediction.receive(authority,environment);assert.equal(prediction.stats().pendingJumpRequestId,kind==='wall'?kind+':jump:1':null,kind);assert.equal(state.blocked,authority.blocked);assert.equal(state.ride?.id,authority.ride?.id);assert.equal(state.mode,authority.mode);if(kind==='other-action')assert.equal(state.action.id,'forced');
  }
 });
 

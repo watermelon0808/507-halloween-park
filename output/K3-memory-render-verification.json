@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-11-15T09:44:32.055Z",
+  "passed": true,
+  "tests": {
+    "passed": 24,
+    "failed": 0,
+    "log": "output/K3-memory-render-tests.log",
+    "sha256": "283bf751d8a8166a9401d47ef11eb5092700d4cfbabbcc667b22f7b5a310370a"
+  },
+  "sourcePatches": [
+    {
+      "file": "src/world-v1/scene.js",
+      "sha256": "38872b0a980747985bff3288d82c41afbfb8076656d2b0a1880c424bb50af9e4"
+    },
+    {
+      "file": "src/world-v1/model-lifetime.js",
+      "sha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc"
+    },
+    {
+      "file": "src/world-v1/authored-transforms.js",
+      "sha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1"
+    }
+  ],
+  "actualGLTFParserContracts": [
+    "real ferris GLB geometry bytes/material/texture identities and animation matrices remain unchanged after parser detach",
+    "real Hagrid GLB keeps skeleton cloning/animation and decoded images remain open",
+    "concurrent/repeated actual scene load coalesces and only releases parser after preparation"
+  ],
+  "staticTransformContracts": [
+    "every world matrix equals unoptimized reference, including dynamic callback/bell/pivot descendants",
+    "reparented ride-bound pivot remains live",
+    "actual Blender life-common node transforms and four interaction pivots remain exact"
+  ],
+  "syntheticComposeCounts": {
+    "before": 24,
+    "after": 10,
+    "unchangedStaticNodes": 14
+  },
+  "qualityChanged": false,
+  "assetsChanged": false,
+  "materialsOrTexturesDisposed": false,
+  "nativePerformanceAccepted": false,
+  "scope": "CPU data/lifecycle contracts. No browser, GPU/RSS timing, server or public-network probes by this agent."
+}
