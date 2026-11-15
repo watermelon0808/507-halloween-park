@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "checkedAt": "2026-11-15T01:30:06.382Z",
+  "checks": [
+    "unready-invite-remains-503",
+    "K-and-K1-invite-state-accepted",
+    "ordinary-HTTP-body-unchanged",
+    "downstream-deflate-and-uncompressed-upstream-negotiated",
+    "all-52-early-and-burst-messages-byte-exact-binary-and-ordered",
+    "both-control-payloads-relayed-real-browser-RTT-not-local-auto-pong",
+    "actual-compressed-socket-read-below-35-percent-of-payload",
+    "ordinary-disconnect-closes-backend-peer",
+    "opt-in-application-gzip-works-without-WebSocket-extension-and-preserves-plain-frame-order",
+    "corrupt-application-gzip-explicitly-closes-and-cleans-backend",
+    "close-stays-after-all-80-application-gzip-pending-messages",
+    "clients-without-compression-remain-compatible",
+    "non-ws-upgrade-path-stays-404",
+    "unavailable-backend-closes-half-open-browser"
+  ],
+  "backendControlRttMs": 222,
+  "compression": {
+    "sample": "deterministic 100-character shape, not live gameplay",
+    "decodedBytes": 15766,
+    "level1DeflateBytes": 2252,
+    "burstDecodedBytes": 149630,
+    "actualSocketReadBytes": 4713
+  },
+  "productionProcessesRestarted": false
+}

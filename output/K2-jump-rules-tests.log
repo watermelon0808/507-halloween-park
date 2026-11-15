@@ -1,0 +1,181 @@
+TAP version 13
+# Subtest: input accepts only bounded finite controls and safe monotonic sequence values
+ok 1 - input accepts only bounded finite controls and safe monotonic sequence values
+  ---
+  duration_ms: 0.6736
+  type: 'test'
+  ...
+# Subtest: epoch clock preserves action phases, moving aim and horizontal movement during all five casts
+ok 2 - epoch clock preserves action phases, moving aim and horizontal movement during all five casts
+  ---
+  duration_ms: 16.6464
+  type: 'test'
+  ...
+# Subtest: jump has anticipation, a sampled arc, landing and recovery without locking sideways control
+ok 3 - jump has anticipation, a sampled arc, landing and recovery without locking sideways control
+  ---
+  duration_ms: 11.7098
+  type: 'test'
+  ...
+# Subtest: region AABBs stop swept movement and a real authored deck supports feet
+ok 4 - region AABBs stop swept movement and a real authored deck supports feet
+  ---
+  duration_ms: 8.2878
+  type: 'test'
+  ...
+# Subtest: takeoff/landing use real phase contact, descent starts immediately and steering remains live
+ok 5 - takeoff/landing use real phase contact, descent starts immediately and steering remains live
+  ---
+  duration_ms: 30.0599
+  type: 'test'
+  ...
+# Subtest: giant checks actual 3x avatar height and flight is blocked inside dry ocean city
+ok 6 - giant checks actual 3x avatar height and flight is blocked inside dry ocean city
+  ---
+  duration_ms: 0.2099
+  type: 'test'
+  ...
+# Subtest: continuous flight uses lift and water supports actual diving
+ok 7 - continuous flight uses lift and water supports actual diving
+  ---
+  duration_ms: 5.6081
+  type: 'test'
+  ...
+# Subtest: ride samples interpolate the real foot/eye and shortest quaternion with native looping
+ok 8 - ride samples interpolate the real foot/eye and shortest quaternion with native looping
+  ---
+  duration_ms: 0.4469
+  type: 'test'
+  ...
+# Subtest: Beijing day/night and deterministic hourly nighttime fireworks use seconds
+ok 9 - Beijing day/night and deterministic hourly nighttime fireworks use seconds
+  ---
+  duration_ms: 0.1556
+  type: 'test'
+  ...
+# Subtest: NPCs derive authored markers and proximity; forest no longer accepts the old click sequence
+ok 10 - NPCs derive authored markers and proximity; forest no longer accepts the old click sequence
+  ---
+  duration_ms: 53.6422
+  type: 'test'
+  ...
+# Subtest: travel applies only after its visible preparation and transition, and clears flight/fishing
+ok 11 - travel applies only after its visible preparation and transition, and clears flight/fishing
+  ---
+  duration_ms: 0.1727
+  type: 'test'
+  ...
+# Subtest: retained ancient marker mission completes only in order; other regions use physical challenges
+ok 12 - retained ancient marker mission completes only in order; other regions use physical challenges
+  ---
+  duration_ms: 2.9761
+  type: 'test'
+  ...
+# Subtest: directed skills hit actual solid rays and downward ground before their full range
+ok 13 - directed skills hit actual solid rays and downward ground before their full range
+  ---
+  duration_ms: 0.9586
+  type: 'test'
+  ...
+# Subtest: immutable spatial index retains cross-cell vertical solids and ray hits while discarding distant boxes
+ok 14 - immutable spatial index retains cross-cell vertical solids and ray hits while discarding distant boxes
+  ---
+  duration_ms: 0.5302
+  type: 'test'
+  ...
+# Subtest: jump prediction correlation is bounded while its clock and origin remain authoritative
+ok 15 - jump prediction correlation is bounded while its clock and origin remain authoritative
+  ---
+  duration_ms: 1.6159
+  type: 'test'
+  ...
+# Subtest: jump correlation does not bypass airborne, timed action or ride guards
+ok 16 - jump correlation does not bypass airborne, timed action or ride guards
+  ---
+  duration_ms: 5.7184
+  type: 'test'
+  ...
+# Subtest: authoritative jump results are ordered, quiet under repeated presses and cannot replay an old request
+ok 17 - authoritative jump results are ordered, quiet under repeated presses and cannot replay an old request
+  ---
+  duration_ms: 7677.8182
+  type: 'test'
+  ...
+# Subtest: two real WebSocket clients share authoritative clock/actions, host controls, room isolation and safe HTTP
+ok 18 - two real WebSocket clients share authoritative clock/actions, host controls, room isolation and safe HTTP
+  ---
+  duration_ms: 15516.1292
+  type: 'test'
+  ...
+# Subtest: room cap is twenty real sockets and invalid controls do not authorize movement
+ok 19 - room cap is twenty real sockets and invalid controls do not authorize movement
+  ---
+  duration_ms: 7521.0985
+  type: 'test'
+  ...
+# Subtest: authoritative timed fishing settles success and map travel is trusted, delayed and cancellable
+ok 20 - authoritative timed fishing settles success and map travel is trusted, delayed and cancellable
+  ---
+  duration_ms: 7439.6403
+  type: 'test'
+  ...
+# Subtest: six real clients start 3v3, a travelling fireball scores only on arrival and roster changes end the match
+ok 21 - six real clients start 3v3, a travelling fireball scores only on arrival and roster changes end the match
+  ---
+  duration_ms: 7231.6337
+  type: 'test'
+  ...
+# Subtest: world API gzip is negotiated with exact transferred lengths and a working identity response
+ok 22 - world API gzip is negotiated with exact transferred lengths and a working identity response
+  ---
+  duration_ms: 7185.4425
+  type: 'test'
+  ...
+# API transfer: Brotli 1453285 bytes, gzip 2656014 bytes, identity 17536188 bytes
+# Subtest: four actual Blender ride tables drive full walk, sit, native cycle, stand and exit authority
+ok 23 - four actual Blender ride tables drive full walk, sit, native cycle, stand and exit authority
+  ---
+  duration_ms: 7563.9259
+  type: 'test'
+  ...
+# ferris: 42s native cycle; 3.9147136211395264s actual boarding path; initial seat 0
+# carousel: 42s native cycle; 4.312440395355225s actual boarding path; initial seat 0
+# pirate: 42s native cycle; 3.045445203781128s actual boarding path; initial seat 0
+# coaster: 90s native cycle; 14.020010471343994s actual boarding path; initial seat 0
+# Subtest: authored ride solids and supports join shared physics while queue endpoints and frozen routes remain clear
+ok 24 - authored ride solids and supports join shared physics while queue endpoints and frozen routes remain clear
+  ---
+  duration_ms: 7431.686
+  type: 'test'
+  ...
+# Subtest: multiple carousel seats share departure only after full sitting and exit by their own authored route
+ok 25 - multiple carousel seats share departure only after full sitting and exit by their own authored route
+  ---
+  duration_ms: 6665.7559
+  type: 'test'
+  ...
+# Subtest: trusted ride map destinations land safely beside frozen Blender entrances within ticket interaction range
+ok 26 - trusted ride map destinations land safely beside frozen Blender entrances within ticket interaction range
+  ---
+  duration_ms: 6950.2413
+  type: 'test'
+  ...
+# ferris safe landing {"x":97.2,"y":4.065000057220459,"z":-208.6000061}; 1.801m from actual entrance
+# carousel safe landing {"x":-50,"y":4.065000057220459,"z":-159.5999939}; 1.801m from actual entrance
+# pirate safe landing {"x":268.6000061,"y":4.045000076293945,"z":-214.8999969}; 1.801m from actual entrance
+# coaster safe landing {"x":-206.6852184719539,"y":5.014999866485596,"z":-228.7904452288878}; 1.800m from actual entrance
+# Subtest: photo map travel uses the configured safe arrival and ignores forged client coordinates
+ok 27 - photo map travel uses the configured safe arrival and ignores forged client coordinates
+  ---
+  duration_ms: 6565.4873
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 80730.6685
