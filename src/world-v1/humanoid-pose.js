@@ -3,6 +3,10 @@ import { Matrix4, Quaternion, Vector3 } from 'three';
 const finiteMatrix = matrix => matrix.elements.every(Number.isFinite);
 const relativeMatrix = (node, inverseRoot, out) => out.multiplyMatrices(inverseRoot, node.matrixWorld);
 const restRoots = new WeakMap();
+// Float32 glTF export introduces ~2.5e-6 relative bone-scale spread in the
+// actual Harry rig. Admit numerical noise, while rejecting authored stretch,
+// shear, reflection and singular transforms that invalidate this rotation map.
+const bindTolerance = 1e-5;
 
 function checkBonePath(node, root, checked) {
   for (let current = node; current !== root; current = current.parent) {
@@ -10,8 +14,8 @@ function checkBonePath(node, root, checked) {
     if (checked.has(current)) continue;
     const e = current.matrix.elements;
     const lengths = [Math.hypot(e[0], e[1], e[2]), Math.hypot(e[4], e[5], e[6]), Math.hypot(e[8], e[9], e[10])];
-    const max = Math.max(...lengths), min = Math.min(...lengths), tolerance = max * max * 1e-7;
-    if (!finiteMatrix(current.matrix) || min < 1e-9 || max - min > max * 1e-7
+    const max = Math.max(...lengths), min = Math.min(...lengths), tolerance = max * max * bindTolerance;
+    if (!finiteMatrix(current.matrix) || min < 1e-9 || max - min > max * bindTolerance
         || Math.abs(e[0]*e[4]+e[1]*e[5]+e[2]*e[6]) > tolerance
         || Math.abs(e[0]*e[8]+e[1]*e[9]+e[2]*e[10]) > tolerance
         || Math.abs(e[4]*e[8]+e[5]*e[9]+e[6]*e[10]) > tolerance

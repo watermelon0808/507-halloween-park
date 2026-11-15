@@ -1,0 +1,69 @@
+{
+  "checkedAt": "2026-11-15T18:27:28.491Z",
+  "scope": "Source-only preparation; no browser, reload, service, rendering, runtime or frozen-source changes.",
+  "helper": {
+    "file": "dev/k3-native-seasonal-cells-ab.cjs",
+    "sha256": "e810081f6c521d3a42be177bd5986bdb09412386c77a339989590ddf28c3ce08",
+    "syntaxPassed": true
+  },
+  "runner": {
+    "file": "dev/k3-run-seasonal-cells-ab.ps1",
+    "sha256": "a99fea6f4597abdb2bfec3179db552959bb383f2ae0b44dfb870b590203261c9",
+    "scope": "Unique owned CLI session creation and finally closure; actual completed:false is treated as failed attempt, logs never overwritten."
+  },
+  "overlay": {
+    "baselineFile": ".runtime/world-v1-published/20261115K3/src/world-v1/scene.js",
+    "baselineSha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+    "candidateSceneSha256": "ba04820af6ae2dba4454f726ceca4173f62cf68a45b5cb79d371cb46651a86c2",
+    "from": "id==='landscape'?instanceCellSize:64",
+    "to": "['landscape','seasonal'].includes(id)?instanceCellSize:64",
+    "exactOccurrences": 1,
+    "default96Present": true,
+    "runtimeFileWritten": false
+  },
+  "runPlan": {
+    "order": [
+      "A1",
+      "B1",
+      "A2",
+      "B2"
+    ],
+    "eachRunModes": [
+      "day",
+      "night"
+    ],
+    "quality": "medium",
+    "viewport": [
+      1280,
+      720
+    ],
+    "warmFrames": 90,
+    "warmMinMs": 2000,
+    "measureFrames": 120,
+    "measureMinMs": 3000,
+    "maxWindowMs": 30000,
+    "maxSamples": 4096,
+    "measurement": "One stage.render CPU wrapper and independent RAF timestamps; no per-draw wrappers, stage.stats polling or screenshots within sample window.",
+    "camera": "Existing review.setCamera controlled census viewpoint; measured camera/FOV verified, player root/time never injected.",
+    "sourceGuards": "All18 baseline API source pins are fixed. Exact fetched scene source must match981b54...; one replacement yields ba0482... only. HTML and asset-manifest signatures must match across all4runs.",
+    "cleanup": "Finally stops/restores meter, removes source route, clears review camera and leaves page. Runner finally closes only its new unique CLI session.",
+    "parade": "Actual owned host UI parade-stop/day cleanup allowed. A show during a sample invalidates the retained attempt; no clock or other-room manipulation."
+  },
+  "runCommand": "& 'C:/Users/ROG/Desktop/507/halloween-park/dev/k3-run-seasonal-cells-ab.ps1'",
+  "nativeRunPerformed": false,
+  "nativeGlobalCryptoInCLIContextNotYetVerified": true,
+  "node24WebCryptoAvailable": true,
+  "powershellRunnerParser": "Passed actual PowerShell Parser.ParseFile without executing the runner.",
+  "rootExactnessEvidence": {
+    "file": "output/K3-seasonal-64-96-exactness-verification.json",
+    "sha256": "09eda80274ee67c71ff9db2fc610c9d41a2ab1121ac1e7e19b68ec79cbb96eb4",
+    "performedByThisAgent": false
+  },
+  "knownLimits": [
+    "Fixed review camera intentionally excludes chase-camera CPU and motion comfort.",
+    "Unique rooms, NPC/ghost real-time phases, network/server activity, OS/browser/driver caches are not strict identical world snapshots.",
+    "Routing disables HTTP cache on both variants; shader/driver warmth can drift through ABAB.",
+    "CPU submission timings and RAF are not GPU duration or universal60FPS acceptance.",
+    "First use of this new helper may reveal a CLI integration issue; preserve failure and fix only dev diagnostics."
+  ]
+}

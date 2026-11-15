@@ -1,0 +1,36 @@
+TAP version 13
+# Subtest: only the named seasonal pack with both independent mode roots enables automatic cross-source merging
+ok 1 - only the named seasonal pack with both independent mode roots enables automatic cross-source merging
+  ---
+  duration_ms: 8.9718
+  type: 'test'
+  ...
+# Subtest: post-load shadow and camera-occlusion metadata remain separate before renderer flags are assigned
+ok 2 - post-load shadow and camera-occlusion metadata remain separate before renderer flags are assigned
+  ---
+  duration_ms: 0.5952
+  type: 'test'
+  ...
+# Subtest: actual seasonal GLB at 64m cells preserves every occurrence, vertex/UV/normal byte, material, mode and animated pivot
+ok 3 - actual seasonal GLB at 64m cells preserves every occurrence, vertex/UV/normal byte, material, mode and animated pivot
+  ---
+  duration_ms: 477.6839
+  type: 'test'
+  ...
+# {"createdAt":"2026-11-15T18:20:53.677Z","scope":"CPU-only selected seasonal GLB verification; no GPU, browser, image decoding or source-asset mutation.","asset":"/assets/world-v1/shops-j-01/seasonal.glb","sha256":"e4d096a83cddbe86a8183b7625c46c37f32ba7383af0b8f5dfef64b8314ba02e","geometrySignatures":722,"occurrencesBefore":4784,"occurrencesAfter":4784,"animatedOrBoundPivots":112,"transparentMeshesUnchanged":2,"maxWorldMatrixElementDifference":0,"maxVertexPositionErrorMetresBound":0,"maxUnitNormalBasisDifference":0,"partitionCpuMs":100.85110000000003,"modeSamples":[{"time":0,"blend":0,"day":true,"night":false},{"time":12,"blend":0.5,"day":true,"night":true},{"time":24,"blend":1,"day":false,"night":true},{"time":36,"blend":0,"day":true,"night":false}],"stats":{"sourceMeshes":52,"chunkMeshes":554,"instances":2548,"cellSize":64,"crossSourceMeshes":300,"crossSourceBatches":220,"crossSourceInstances":1645,"crossSourceSavedDraws":80,"canonicalGeometries":47,"crossSourceCandidateMeshes":762,"crossSourceCandidateCells":970,"crossSourceOverlapCells":169},"passed":true}
+# Subtest: actual seasonal GLB at 96m cells preserves every occurrence, vertex/UV/normal byte, material, mode and animated pivot
+ok 4 - actual seasonal GLB at 96m cells preserves every occurrence, vertex/UV/normal byte, material, mode and animated pivot
+  ---
+  duration_ms: 411.317
+  type: 'test'
+  ...
+# {"createdAt":"2026-11-15T18:20:54.089Z","scope":"CPU-only selected seasonal GLB verification; no GPU, browser, image decoding or source-asset mutation.","asset":"/assets/world-v1/shops-j-01/seasonal.glb","sha256":"e4d096a83cddbe86a8183b7625c46c37f32ba7383af0b8f5dfef64b8314ba02e","geometrySignatures":722,"occurrencesBefore":4784,"occurrencesAfter":4784,"animatedOrBoundPivots":112,"transparentMeshesUnchanged":2,"maxWorldMatrixElementDifference":0,"maxVertexPositionErrorMetresBound":0,"maxUnitNormalBasisDifference":0,"partitionCpuMs":79.3555,"modeSamples":[{"time":0,"blend":0,"day":true,"night":false},{"time":12,"blend":0.5,"day":true,"night":true},{"time":24,"blend":1,"day":false,"night":true},{"time":36,"blend":0,"day":true,"night":false}],"stats":{"sourceMeshes":52,"chunkMeshes":403,"instances":2548,"cellSize":96,"crossSourceMeshes":239,"crossSourceBatches":165,"crossSourceInstances":1645,"crossSourceSavedDraws":74,"canonicalGeometries":47,"crossSourceCandidateMeshes":611,"crossSourceCandidateCells":751,"crossSourceOverlapCells":150},"passed":true}
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1022.0639

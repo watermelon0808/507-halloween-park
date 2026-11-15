@@ -1,0 +1,105 @@
+{
+  "scope": "Two real local WebSocket clients and an isolated actual G server. Explicit server-authority fixtures set safe player positions and clock; this is not a browser walk-through, public-network check, or user playtest.",
+  "cases": [
+    {
+      "name": "delivery-authority-and-public-held",
+      "passed": true,
+      "roomId": "academy-west-reading",
+      "positions": [
+        {
+          "playerId": "988fbc59-ef59-4577-b8b7-bd05b7ddc06a",
+          "operation": "start",
+          "position": {
+            "x": -168.80845642089844,
+            "y": 10.045000076293945,
+            "z": -710.6385009765625
+          }
+        },
+        {
+          "playerId": "7aacb533-2945-42c5-8e90-8cf08e232a03",
+          "operation": "start",
+          "position": {
+            "x": -168.80845642089844,
+            "y": 10.045000076293945,
+            "z": -710.6385009765625
+          }
+        },
+        {
+          "playerId": "988fbc59-ef59-4577-b8b7-bd05b7ddc06a",
+          "operation": "pick-1",
+          "position": {
+            "x": -168.86231994628906,
+            "y": 10.045000076293945,
+            "z": -710.1917236328125
+          }
+        },
+        {
+          "playerId": "988fbc59-ef59-4577-b8b7-bd05b7ddc06a",
+          "operation": "place",
+          "position": {
+            "x": -166.77743530273438,
+            "y": 10.045000076293945,
+            "z": -709.9403198242187
+          }
+        }
+      ],
+      "pickupEffectAt": 1790000001.469999,
+      "checks": [
+        "No state commit before contact",
+        "Two independent owner games",
+        "Four-key remote held whitelist",
+        "No remote private G graph or pending",
+        "Actual placed prop survives after hand release",
+        "Timed contact then result delay reward",
+        "Single souvenir and replay"
+      ]
+    },
+    {
+      "name": "owner-private-real-projectile",
+      "passed": true,
+      "roomId": "academy-east-lecture",
+      "positions": [
+        {
+          "playerId": "3abde54e-1ea1-4648-b7c7-ae478494e407",
+          "operation": "start",
+          "position": {
+            "x": -87.2232666015625,
+            "y": 10.045000076293945,
+            "z": -711.3343505859375
+          }
+        },
+        {
+          "playerId": "0f047dda-2b21-4993-bc36-a6b0cb265d4c",
+          "operation": "start",
+          "position": {
+            "x": -87.2232666015625,
+            "y": 10.045000076293945,
+            "z": -711.3343505859375
+          }
+        }
+      ],
+      "waterEffectAt": 1790000001.869999,
+      "impacts": [
+        {
+          "type": "impact",
+          "element": "water",
+          "actorId": "3abde54e-1ea1-4648-b7c7-ae478494e407",
+          "targetId": "indoor-g-target:academy-east-lecture:core"
+        }
+      ],
+      "checks": [
+        "White-day active challenge spell admission",
+        "Input/current-aim water projectile",
+        "Only caster-owned co-located target changes",
+        "No remote private graph",
+        "Forged ownerId/hit/completion ignored"
+      ]
+    }
+  ],
+  "world": {
+    "version": "1.0-dev",
+    "roomCount": 54,
+    "sourceSha": "8582536cb8c3fb4b70669a5e3cb6332f7f012a93374a7deb2563460645643219"
+  },
+  "checkedAt": "2026-11-15T19:08:34.015Z"
+}

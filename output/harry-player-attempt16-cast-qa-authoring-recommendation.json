@@ -1,0 +1,105 @@
+{
+  "schemaVersion": 1,
+  "scope": "Read-only source diagnosis and a concrete authoring plan for attempt16. No builder/runtime edit, Blender launch, geometry evaluation or CPU mesh scan was performed.",
+  "workspace": "C:/Users/ROG/Desktop/507/halloween-park",
+  "source": "tools/build-harry-player-k.py",
+  "sourceSha256FromAttempt15Validation": "58823430aecbbeddffd007ecbba25a84e8ccf81d33f7b0bb931d0c98e6ca903e",
+  "candidate": "assets/production/player-harry-nimbus-k/harry-01/attempt15",
+  "acceptance": {
+    "attempt15": "unaccepted",
+    "standingSleeveSidewall": "visible failure, not merely a fine edge or a normal cuff opening",
+    "collarStyle": "visible failure: broad stand-up band/boat-neck appearance",
+    "handShaftSampleAudit": "Retained as a separate numerical result. It does not approve sleeve appearance or film likeness.",
+    "firstPersonExport": "must wait for the sleeve construction to be corrected"
+  },
+  "confirmedCodeFacts": [
+    {
+      "location": "conceal_body_under_cloth, around line 985",
+      "fact": "The protected-hand predicate is abs(x) > abs(wrist.x)-0.025 and z < wrist.z+0.065. It is a world-coordinate box test, not an anatomical wrist-plane or finger membership test.",
+      "consequence": "It also protects distal forearm from the under-cloth clearance deformation. With the actual forearm direction, approximately 70 mm proximal to the wrist can still satisfy this predicate.",
+      "certainty": "Confirmed from the predicate and the existing measured elbow/wrist coordinates; no new mesh scan."
+    },
+    {
+      "location": "BODY_CLOTH_WEIGHTS collection around lines 671-673 and bind_weights around lines 963-972",
+      "fact": "Protected-hand does not directly guard weight assignment. Weight transfer is independently restricted to the original body vertices referenced by selected coat faces, with a z<1.305 restriction. Vertices outside this selected set retain the previous nearest-bone body binding.",
+      "consequence": "It is inaccurate to say protected-hand alone causes the weight split. It preserves more forearm volume, while face-selection boundaries determine where skin/coat weights match. Unmatched distal vertices may still blend Hand/Forearm while the black hem is forced to Forearm only."
+    },
+    {
+      "location": "connected_robe, around lines 560-573 and 603-614",
+      "fact": "The garment is selected by original face centroids, including a cut at dot(point-wrist,forearmAxis)<-0.018. The code later snaps a broad set of boundary vertices to a single wrist-0.024 m plane and 0.070 m radius.",
+      "consequence": "Only boundary vertices move to that plane; neighboring interior vertices keep their previous positions. There is no check that sleeve axial coordinates remain monotonic, no ordered closed-cuff-loop check, and no check for inverted/folded quads after snapping. This is a concrete construction hazard for a folded sidewall or window-like skin exposure.",
+      "certainty": "The missing guarantees and hazardous operation are confirmed. The exact intersecting triangles remain unverified until an isolated geometric inspection is allowed."
+    },
+    {
+      "location": "connected_robe black hem and school_uniform White_Cuff, around lines 605-613 and 751-755",
+      "fact": "Both cuffs use the same normalized wrist-minus-elbow direction in authoring space. The black hem center is wrist-axis*0.024. The white cuff spans wrist-axis*0.021 to wrist+axis*0.006, with radii 0.027 to 0.026 m. The black hem radius is 0.070 m.",
+      "consequence": "There is not a demonstrated whole-object coordinate-frame rotation mismatch. There is a 3 mm axial gap between the nominal black hem plane and the white cuff start, plus a 43-44 mm radial mismatch. The white radius is not fitted to actual skin sections. These facts need a unified cuff construction, not an assumption that the two independent objects line up.",
+      "limit": "The 3 mm gap alone cannot explain the entire large rectangular patch. A large patch in standing pose requires checking the actual wall/envelope and the crop-and-snap geometry."
+    },
+    {
+      "location": "pose, around lines 1118-1120",
+      "fact": "Standing reset only assigns XYZ rotation_euler=(0,0,0). It does not reset matrix_basis/location/scale after the matrix-based IK and finger posing.",
+      "consequence": "This is a pose-history hazard worth closing before geometric diagnosis. It is not proven to cause the centimeter-scale patch; the existing IK may leave only floating-point translation residuals. A fresh-neutral versus ride-to-neutral comparison must distinguish those cases."
+    },
+    {
+      "location": "school_uniform, around lines 697-745",
+      "fact": "collar_z is shoulder_z+0.075. The shirt ends with two equal-radius oval rings separated by 18 mm, then independent four-point front collar leaves. neck_rx/neck_ry use maximum absolute coordinates in a broad z slice rather than a centered fitted neck contour.",
+      "consequence": "This explicitly constructs a broad vertical stand band. Adding small front leaves does not turn the whole band into a rolled shirt collar. Raising collar_z to hide bare neck exaggerates the stand-up appearance."
+    },
+    {
+      "location": "school_uniform knit torso and neckline, around lines 740-743",
+      "fact": "The upper knit ring has rx=0.163 m and z=collar_z-0.022, with a front-only V cut. Its sides/back remain one high oval ring. The red/gold neckline is an independent curve rather than a border strip from the actual neckline topology.",
+      "consequence": "The ring is wider and higher than the measured shoulder landmarks and reads as a boat neckline. The independent trim can read as a necklace. A front V, shallow back neck and sloping shoulder seams need actual garment pattern topology."
+    }
+  ],
+  "diagnosticPriorities": [
+    "A static standing sidewall failure cannot be attributed solely to dynamic weight blending if the pose really is neutral. Check fresh neutral and full matrix reset first, then the rest-space sleeve wall and wrist envelope.",
+    "Keep geometry failure, protected-volume clearance, dynamic weight mismatch and pose-history residue as separate hypotheses. The source facts confirm risks; no unperformed mesh scan is claimed.",
+    "One connected mesh component and positive hand-to-shaft samples do not prove sleeve containment or correct collar style."
+  ],
+  "attempt16AuthoringPlan": {
+    "preserve": [
+      "Preserve attempt15 and all earlier candidates, the official source, main humanoid rest transforms, player height/eye height and the corrected eye geometry.",
+      "Do not delete/hide body skin or move the player root/camera to conceal the sleeve failure.",
+      "Keep the 30 geometry-fitted finger names and the independently measured grip data unless a new measured hand defect requires a separate revision."
+    ],
+    "neutralReset": [
+      "Reset every pose bone matrix_basis to identity, not only Euler rotation; explicitly return the rig to POSE evaluation and update the depsgraph.",
+      "Record local translation/scale/rotation residuals for fresh neutral and ride-to-neutral. If residuals are only micrometers, do not present reset as the explanation for the large visible sleeve patch."
+    ],
+    "wristFrameAndSkinCoverage": [
+      "Keep the wrist bone rest transform fixed. Derive one cloth wrist frame from measured neutral skin cross-sections around the existing wrist/forearm axis, including the center offset and radial extents. Store that offset relative to the forearm bone.",
+      "Replace the global abs(x)/z protected-hand box with signed axial position s=dot(vertex-wrist,forearmAxis) and actual hand/finger region membership. True hand protection starts near the actual wrist plane; the approximately 70 mm covered forearm region must not be indiscriminately exempt.",
+      "Use the same anatomical region source for corresponding body and sleeve weights, with Forearm support through the covered distal section. Introduce Hand blending only in the real wrist transition, not across a large global box."
+    ],
+    "connectedSleeveAndCuffs": [
+      "Remove the crop-and-snap distal garment section only. Select one ordered, closed proximal sleeve loop in a safe forearm section, then sew an explicit multi-ring quad extension to the hem. Preserve the connection to the existing shoulder/upper sleeve.",
+      "Initial longitudinal control stations can be around s=-0.09,-0.06,-0.035,-0.012 m, adjusted to the actual skin/garment. Require monotonic axial coordinates between loops and outward normals; reject inverted or folded quads.",
+      "Fit each ring to the actual skin section plus measured cloth ease. Do not assume a 70 mm circular black hem or a 26 mm white cuff fits the body. A reasonable starting ease is several millimeters for the white cuff and 10-20 mm for the robe, subject to actual sections and style.",
+      "Make the white cuff and black hem share the same frame and an intentional axial overlap, for example white starting around -0.018 m and robe ending around -0.012 m. These are authoring starting values, not unmeasured acceptance values.",
+      "Add a short rolled/stitched hem using actual connected loops. Avoid an isolated ring that looks like a separate floating strap. Confirm the intended opening is one clean loop and no body vertex exits through a covered sidewall."
+    ],
+    "shirtCollarAndVNeck": [
+      "Fit the shirt neck opening to a centered neck contour with 2-4 mm measured ease, rather than maximum absolute world-coordinate radii. Use the neck base and clavicle landmarks instead of raising a global collar_z until skin is covered.",
+      "Author a narrow collar stand with a front throat split and two rolled leaves that fold outward/down to pointed front tips. The collar band and leaves must form a coherent sewn pattern, not a tall oval tube plus two unrelated front quads.",
+      "Rebuild the knit upper pattern as front/back panels with sloping shoulder seams and real armholes. Use a front V and a shallow back neckline. Do not terminate the entire torso on a high, wide oval ring.",
+      "Create the red/gold rib as an actual strip bordering the V neckline, sharing its deformation weights and surface path. Keep the tie knot and crest constrained to Chest."
+    ]
+  },
+  "verificationAfterTheRegressionWindow": [
+    "Run an isolated neutral/fresh-neutral/ride-to-neutral check and record the actual pose matrices, without changing root/camera proportions.",
+    "For the covered sleeve interval, compare the actual evaluated skin against the actual sleeve inner wall by cross-section or directed containment rays. Body should remain inside clothing; do not reuse the hand-versus-solid-shaft outside-positive sign rule without reversing the containment meaning.",
+    "Check all covered forearm sections, including the protected-region boundary, the last sleeve rings and the black/white cuff overlap. Exclude only the intended terminal opening from sidewall containment tests.",
+    "Inspect actual 3D close crops of both standing sleeves, then raised arm, wrist pronation and riding. A good frontal silhouette or socket error is insufficient.",
+    "Inspect front/side collar close-ups against the movie-uniform reference: close-fitting folded shirt collar, visible tie knot, front V-neck and integrated red/gold rib.",
+    "Only after those checks pass should the matching first-person sleeve/arm template be exported from the same corrected pattern."
+  ],
+  "thisReadOnlyTurn": {
+    "builderChanged": false,
+    "runtimeChanged": false,
+    "blenderStarted": false,
+    "geometryOrSkinScanRun": false,
+    "testsRun": false,
+    "existingCandidateChanged": false
+  }
+}

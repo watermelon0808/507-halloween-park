@@ -1,0 +1,54 @@
+{
+  "scope": "CPU execution of actual client actor/camera functions, authored G GLB and skeleton GLB. Position/time are explicit pose fixtures; no browser/GPU or visual approval claim.",
+  "baseline": {
+    "fpReleasePalmMetres": 0.498,
+    "delayedHeldGripMetres": 0.182,
+    "rotatedSameFrame": "Passed before the fix; the earlier .197m report used mismatched camera/body yaw and is excluded as a game regression."
+  },
+  "cases": [
+    {
+      "name": "current-frame-rotated-held-palms",
+      "passed": true,
+      "tpMaxMetres": 0.0050000000000081715,
+      "fpMaxMetres": 0.005000000000002406,
+      "yawRadians": [
+        0.2,
+        1.3,
+        -2.1
+      ],
+      "cameraYawMatchesBody": true
+    },
+    {
+      "name": "authoritative-release-fp-palm",
+      "passed": true,
+      "from": 10.319,
+      "to": 10.321,
+      "previousJumpMetres": 0.498,
+      "currentJumpMetres": 0.000005326154090191452
+    },
+    {
+      "name": "delayed-authoritative-release",
+      "passed": true,
+      "from": 10.319,
+      "to": 10.321,
+      "previousJumpMetres": 0.182,
+      "currentGripJumpMetres": 0.000005321871999834879,
+      "currentPropOriginJumpMetres": 0.000005321871999834879,
+      "afterExpiredActionJumpMetres": 0
+    },
+    {
+      "name": "interrupt-and-remote-release",
+      "passed": true,
+      "oldLocalTargetsCleared": true,
+      "oldFpContactCacheCleared": true,
+      "remotePropRemoved": true,
+      "remoteTargetsCleared": true,
+      "remoteRestDistanceFromOldTargetMetres": 0.2753690493626028,
+      "newPickupDidNotInheritContact": true
+    }
+  ],
+  "checkedAt": "2026-11-15T19:08:26.664Z",
+  "tests": 4,
+  "passed": 4,
+  "result": "pass"
+}

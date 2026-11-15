@@ -112,7 +112,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   if(!gltf.animations.length&&!id.startsWith('ride-')){
    const excludedNodes=dynamicRoots;
    const visibilityRoots=new Set([...(world[id]?.dayNodes||[]),...(world[id]?.nightNodes||[])].map(THREE.PropertyBinding.sanitizeNodeName));
-   spatialInstances.set(id,partitionStaticInstances(gltf.scene,{excludedNodes,visibilityRoots,cellSize:id==='landscape'?instanceCellSize:64,mergeAcrossSources:id==='landscape'}));
+   spatialInstances.set(id,partitionStaticInstances(gltf.scene,{excludedNodes,visibilityRoots,cellSize:['landscape','seasonal'].includes(id)?instanceCellSize:64,mergeAcrossSources:id==='landscape'}));
   }
   gltf.scene.traverse(n=>{
    if(!n.isMesh)return;meshes++;n.castShadow=true;n.receiveShadow=true;n.frustumCulled=true;

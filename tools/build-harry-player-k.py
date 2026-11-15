@@ -29,6 +29,8 @@ parser.add_argument('--attempt', required=True)
 parser.add_argument('--render', action='store_true')
 parser.add_argument('--quick-preview', action='store_true')
 parser.add_argument('--front-only', action='store_true')
+parser.add_argument('--action-review', action='store_true')
+parser.add_argument('--grip-sweep', action='store_true')
 ARGS = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
 if not ARGS.attempt.replace('-', '').isalnum():
     raise ValueError('Simple unique attempt name required')
@@ -51,6 +53,15 @@ RIG = None
 ATLAS = {}
 EYE_CLEARANCES = []
 SURFACE_CHECKS = []
+CLOTH_REPORT = {}
+NIMBUS = None
+NIMBUS_PARTS = []
+NIMBUS_GRIPS = {}
+CONTACT_REPORT = {}
+GRIP_QUATERNIONS = {}
+ROBE_DRIVERS = {}
+BODY_CLOTH_WEIGHTS = {}
+HAND_AUTHORED_FRAMES = {}
 
 
 def write_json(name, value):
@@ -130,6 +141,18 @@ def atlas_uv(obj, tile, preserve=False):
         bpy.ops.mesh.select_all(action='SELECT')
         bpy.ops.uv.smart_project(angle_limit=1.05, island_margin=.018)
         bpy.ops.object.mode_set(mode='OBJECT')
+    if preserve and tile == 'skin':
+        before = [tuple(loop.uv) for loop in obj.data.uv_layers.active.data]
+        only(obj); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.uv.select_all(action='SELECT')
+        bpy.ops.uv.pack_islands(udim_source='ACTIVE_UDIM', rotate=True, margin=.008)
+        bpy.ops.object.mode_set(mode='OBJECT')
+        after = [tuple(loop.uv) for loop in obj.data.uv_layers.active.data]
+        if min(min(uv) for uv in after) < -1e-5 or max(max(uv) for uv in after) > 1 + 1e-5:
+            raise RuntimeError('Packed body UV is not in the intended single tile')
+        CLOTH_REPORT['bodyUV'] = {'originalBounds': [[min(uv[i] for uv in before) for i in range(2)], [max(uv[i] for uv in before) for i in range(2)]],
+                                 'packedBounds': [[min(uv[i] for uv in after) for i in range(2)], [max(uv[i] for uv in after) for i in range(2)]],
+                                 'method': 'Native UV island repack preserving island shapes from multi-UDIM source into one tile, then map into skin atlas rectangle; no source blend modified'}
     layer = obj.data.uv_layers.active
     for face in obj.data.polygons:
         material = obj.data.materials[face.material_index]
@@ -395,12 +418,54 @@ def fit_landmarks():
             return Vector((x, float(np.median(selected[:, 1])), float(z)))
         shoulder = arm_at(.36, True); elbow = arm_at(.64); wrist = arm_at(.84); palm = arm_at(.94)
         axis = (palm - wrist).normalized()
-        spread = Vector((axis.z, 0, -axis.x)).normalized()
-        if spread.x * sign < 0:
+        offsets = points - np.asarray(wrist)
+        along = offsets @ np.asarray(axis)
+        radial = offsets - along[:, None] * np.asarray(axis)[None, :]
+        chosen = (points[:, 0] * sign > abs(wrist.x) - .018) & (along > .012) & (along < .18) & (np.linalg.norm(radial, axis=1) < .075)
+        hand_points, hand_along, residual = points[chosen], along[chosen], radial[chosen]
+        values, vectors = np.linalg.eigh(np.cov(residual.T))
+        spread = Vector(vectors[:, np.argmax(values)]); spread -= axis * spread.dot(axis); spread.normalize()
+        if spread.y < 0:
             spread.negate()
+        palm_normal = axis.cross(spread).normalized()
+        if palm_normal.dot(Vector((-sign, 0, 0))) < 0:
+            palm_normal.negate()
+        length = float(np.quantile(hand_along, .985))
+        base_at = length * .45
+        across = (hand_points - np.asarray(wrist)) @ np.asarray(spread)
+        finger_mask = hand_along > length * .56
+        tip_across = across[finger_mask]
+        centers = np.quantile(tip_across, [.13, .38, .63, .87])
+        for iteration in range(12):
+            labels = np.argmin(np.abs(tip_across[:, None] - centers[None, :]), axis=1)
+            centers = np.array([tip_across[labels == i].mean() if np.any(labels == i) else centers[i] for i in range(4)])
+        centers = np.sort(centers)[::-1]
+        fingers = {}
+        for digit, center in zip(['Index', 'Middle', 'Ring', 'Little'], centers):
+            distances = np.abs(across - center)
+            band = max(.004, min(abs(center - other) for other in centers if other != center) * .43)
+            selected_finger = (distances < band) & (hand_along > base_at - .008)
+            rows_finger = hand_points[selected_finger]; t_finger = hand_along[selected_finger]
+            if len(rows_finger) < 6:
+                raise RuntimeError('Insufficient actual finger samples: ' + digit + side)
+            tip = Vector(rows_finger[t_finger >= np.quantile(t_finger, .90)].mean(axis=0))
+            near_base = selected_finger & (np.abs(hand_along - base_at) < .010)
+            base = Vector(hand_points[near_base].mean(axis=0)) if np.sum(near_base) >= 3 else wrist + axis * base_at + spread * float(center)
+            fingers[digit] = {'base': list(base), 'tip': list(tip), 'length': (tip - base).length, 'sourceSamples': int(np.sum(selected_finger))}
+        thumb_mask = (across > centers[0] + .010) & (hand_along < length * .82)
+        thumb_points = hand_points[thumb_mask]
+        if len(thumb_points) < 5:
+            raise RuntimeError('Actual thumb samples missing: ' + side)
+        distances = np.linalg.norm(thumb_points - np.asarray(wrist), axis=1)
+        thumb_tip = Vector(thumb_points[distances >= np.quantile(distances, .9)].mean(axis=0))
+        thumb_base = wrist + axis * .020 + spread * float(centers[0] + .010)
+        fingers['Thumb'] = {'base': list(thumb_base), 'tip': list(thumb_tip), 'length': (thumb_tip - thumb_base).length, 'sourceSamples': len(thumb_points)}
+        HAND_AUTHORED_FRAMES[side] = {'axis': axis.copy(), 'palmNormal': palm_normal.copy()}
         feet = points[(points[:, 2] < .10) & (points[:, 0] * sign > 0)]
         foot_x = float(np.median(feet[:, 0]))
-        data[side] = {'shoulder': shoulder, 'elbow': elbow, 'wrist': wrist, 'palm': palm, 'handAxis': axis, 'fingerSpread': spread, 'footX': foot_x}
+        data[side] = {'shoulder': shoulder, 'elbow': elbow, 'wrist': wrist, 'palm': palm, 'handAxis': axis, 'fingerSpread': spread, 'footX': foot_x,
+                      'handMetacarpalLength': base_at, 'fingerProfiles': fingers,
+                      'actualHandPlane': {'samples': len(hand_points), 'perpendicularCovarianceEigenvalues': values.tolist(), 'widthAxis': list(spread), 'palmNormalInward': list(palm_normal), 'wristToTipExtent': length}}
     return data
 
 
@@ -436,10 +501,200 @@ def tube(name, centers, radii, material, tile, sectors=32, sides=1):
     return obj
 
 
+def smooth01(value):
+    value = max(0, min(1, value))
+    return value * value * (3 - 2 * value)
+
+
+def mix_weights(first, second, weight):
+    result = {key: value * (1 - weight) for key, value in first.items()}
+    for key, value in second.items():
+        result[key] = result.get(key, 0) + value * weight
+    return result
+
+
+def torso_weights(point):
+    if point.z < 1.01:
+        t = smooth01((point.z - .83) / .18)
+        return {'HARRY_Pelvis': 1 - t, 'HARRY_Spine': t}
+    t = smooth01((point.z - 1.01) / .15)
+    return {'HARRY_Spine': 1 - t, 'HARRY_Chest': t}
+
+
+def arm_weights(point, data, side):
+    s, e, w = data['shoulder'], data['elbow'], data['wrist']
+    lengths = [(e - s).length, (w - e).length]
+    distances = []
+    for index, (a, b) in enumerate([(s, e), (e, w)]):
+        t = max(0, min(1, (point - a).dot(b - a) / (b - a).length_squared))
+        distances.append(((point - a.lerp(b, t)).length, index, t))
+    _, index, t = min(distances)
+    along = t * lengths[index] + (lengths[0] if index else 0)
+    bend = smooth01((along - lengths[0] + .065) / .13)
+    return {'HARRY_UpperArm.' + side: 1 - bend, 'HARRY_Forearm.' + side: bend}
+
+
+def skirt_weights(point):
+    left = smooth01((point.x + .035) / .07)
+    front = smooth01((point.y + .045) / .09)
+    helpers = {'HARRY_RobeFront.L': front * (1 - left), 'HARRY_RobeFront.R': front * left,
+               'HARRY_RobeBack.L': (1 - front) * (1 - left), 'HARRY_RobeBack.R': (1 - front) * left}
+    return mix_weights({'HARRY_Pelvis': 1}, helpers, smooth01((.84 - point.z) / .23))
+
+
+def assign_weights(obj, rows):
+    groups = {}
+    for index, row in enumerate(rows):
+        chosen = sorted(((name, value) for name, value in row.items() if value > 1e-8), key=lambda item: item[1], reverse=True)[:4]
+        total = sum(value for _, value in chosen)
+        for name, value in chosen:
+            group = groups.setdefault(name, None)
+            if group is None:
+                group = groups[name] = obj.vertex_groups.get(name) or obj.vertex_groups.new(name=name)
+            group.add([index], value / total, 'REPLACE')
+
+
+def connected_robe(landmarks, collar_z):
+    """One source-connected bodice/arm mesh and a sewn waist-to-hem extension."""
+    mesh = BODY.data
+    def arm_role(point):
+        side = 'R' if point.x >= 0 else 'L'
+        data = landmarks[side]
+        if abs(point.x) < .106:
+            return False
+        axis = (data['wrist'] - data['elbow']).normalized()
+        distances = []
+        for a, b in [(data['shoulder'], data['elbow']), (data['elbow'], data['wrist'])]:
+            t = max(0, min(1, (point - a).dot(b - a) / (b - a).length_squared))
+            distances.append((point - a.lerp(b, t)).length)
+        return min(distances) < .095 and (point - data['wrist']).dot(axis) < -.018 and point.z > .72
+    def include(point):
+        torso = .81 < point.z < collar_z + .006 and abs(point.x) < .20
+        if not (torso or arm_role(point)):
+            return False
+        opening = .062 if point.z < 1.1 else .050
+        return not (point.y > .015 and abs(point.x) < opening)
+    selected = [face for face in mesh.polygons if include(sum((mesh.vertices[i].co for i in face.vertices), Vector()) / len(face.vertices))]
+    indices = sorted({i for face in selected for i in face.vertices}); remap = {old: i for i, old in enumerate(indices)}
+    vertices, rows = [], []
+    for index in indices:
+        original = mesh.vertices[index].co.copy(); point = original.copy()
+        side = 'R' if point.x >= 0 else 'L'; data = landmarks[side]
+        arm_blend = smooth01((abs(point.x) - .11) / .085)
+        theta = math.atan2(point.x, point.y)
+        neck = smooth01((point.z - 1.25) / .07)
+        rx, ry = .19 * (1 - neck) + .082 * neck, .15 * (1 - neck) + .080 * neck
+        torso = Vector((rx * math.sin(theta), ry * math.cos(theta), point.z))
+        closest = []
+        for a, b in [(data['shoulder'], data['elbow']), (data['elbow'], data['wrist'])]:
+            t = max(0, min(1, (point - a).dot(b - a) / (b - a).length_squared)); center = a.lerp(b, t)
+            closest.append(((point - center).length, center))
+        radius, center = min(closest, key=lambda item: item[0])
+        direction = (point - center).normalized()
+        desired = .062 + .008 * smooth01((abs(point.x) - .22) / .10)
+        sleeve = center + direction * max(desired, radius + .018)
+        tailored = torso.lerp(sleeve, arm_blend)
+        vertices.append(tailored)
+        rows.append(mix_weights(torso_weights(original), arm_weights(original, data, side), arm_blend))
+    faces = [tuple(remap[i] for i in face.vertices) for face in selected]
+    obj = object_mesh('Harry_Connected_Tailored_Robe', vertices, faces, MATERIALS['robe'])
+    bm = bmesh.new(); bm.from_mesh(obj.data)
+    bm.verts.ensure_lookup_table()
+    cuff_vertices = set()
+    for side, data in landmarks.items():
+        axis = (data['wrist'] - data['elbow']).normalized(); center = data['wrist'] - axis * .024
+        selected = {v.index for edge in bm.edges if edge.is_boundary for v in edge.verts
+                    if abs(v.co.x) > .24 and (v.co - center).length < .14 and v.co.x * (1 if side == 'R' else -1) > 0}
+        if len(selected) < 6:
+            raise RuntimeError('Connected sleeve cuff boundary was not found: ' + side)
+        for index in selected:
+            radial = vertices[index] - center; radial -= axis * radial.dot(axis); radial.normalize()
+            vertices[index] = center + radial * .070
+            rows[index] = {'HARRY_Forearm.' + side: 1}
+        cuff_vertices.update(selected)
+    for edge in bm.edges:
+        if not edge.is_boundary:
+            continue
+        for vertex in edge.verts:
+            index = vertex.index
+            if index in cuff_vertices:
+                continue
+            original = BODY.data.vertices[indices[index]].co
+            p = vertices[index]
+            if original.y > .015 and abs(original.x) < .095 and p.z > .84:
+                side = 1 if p.x > 0 else -1
+                width = .10 - .045 * smooth01((p.z - .85) / .46)
+                neck = smooth01((p.z - 1.25) / .07)
+                rx, ry = .19 * (1 - neck) + .082 * neck, .15 * (1 - neck) + .080 * neck
+                p.x = side * width; p.y = ry * math.sqrt(max(.1, 1 - (width / rx) ** 2))
+            if original.z > collar_z - .012:
+                angle = math.atan2(p.x, p.y); p.x = .082 * math.sin(angle); p.y = .080 * math.cos(angle); p.z = collar_z + .003
+    waist_edges = [edge for edge in bm.edges if edge.is_boundary and all(v.co.z < .865 and abs(v.co.x) < .23 for v in edge.verts)]
+    if len(waist_edges) < 8:
+        raise RuntimeError('No sufficient connected torso waist seam found')
+    bm.verts.ensure_lookup_table()
+    adjacency = {}
+    for edge in waist_edges:
+        a, b = [v.index for v in edge.verts]
+        adjacency.setdefault(a, []).append(b); adjacency.setdefault(b, []).append(a)
+    ends = [index for index, neighbors in adjacency.items() if len(neighbors) == 1]
+    if len(ends) != 2 or any(len(neighbors) > 2 for neighbors in adjacency.values()):
+        raise RuntimeError('Waist seam boundary has branches or is not front-open')
+    waist = [max(ends, key=lambda index: bm.verts[index].co.x)]
+    while True:
+        following = [index for index in adjacency[waist[-1]] if index not in waist]
+        if not following:
+            break
+        waist.append(following[0])
+    segments = list(zip(waist, waist[1:]))
+    # A front-open waist seam is a single path; do not silently fill a hole.
+    if len(waist) != len(adjacency):
+        raise RuntimeError('Waist seam is not one connected front-open path')
+    for index in waist:
+        vertices[index].z = .83; rows[index] = {'HARRY_Pelvis': 1}
+    previous = {index: index for index in waist}
+    for z, rx, ry in [(.72, .215, .15), (.59, .23, .16), (.46, .245, .17), (.34, .255, .175), (.24, .26, .18)]:
+        current = {}
+        for index in waist:
+            angle = math.atan2(vertices[index].x, vertices[index].y)
+            fold = .007 * math.sin(angle * 12 + z * 1.7)
+            point = Vector(((rx + fold) * math.sin(angle), (ry + fold) * math.cos(angle), z))
+            current[index] = len(vertices); vertices.append(point); rows.append(skirt_weights(point))
+        for a, b in segments:
+            faces.append((previous[a], previous[b], current[b], current[a]))
+        previous = current
+    bm.free()
+    obj.data.clear_geometry(); obj.data.from_pydata(vertices, [], faces); obj.data.update()
+    for face in obj.data.polygons:
+        face.use_smooth = True
+    assign_weights(obj, rows)
+    for index, original_index in enumerate(indices):
+        if BODY.data.vertices[original_index].co.z < 1.305:
+            BODY_CLOTH_WEIGHTS[original_index] = rows[index].copy()
+    obj['preweighted'] = True
+    # Check the actual single garment component and boundary seams before shell.
+    bm = bmesh.new(); bm.from_mesh(obj.data); bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    pending = set(bm.verts); components = 0
+    while pending:
+        components += 1; stack = [pending.pop()]
+        while stack:
+            for edge in stack.pop().link_edges:
+                for vertex in edge.verts:
+                    if vertex in pending:
+                        pending.remove(vertex); stack.append(vertex)
+    if components != 1:
+        raise RuntimeError('Connected robe has disconnected components: ' + str(components))
+    boundary = [edge for edge in bm.edges if edge.is_boundary]
+    CLOTH_REPORT['connectedRobe'] = {'componentsBeforeSolidify': components, 'vertices': len(bm.verts), 'faces': len(bm.faces), 'boundaryEdgesBeforeSolidify': len(boundary), 'waistSeamVertices': len(waist), 'method': 'Same continuous official torso/arm topology with tailored ease; waist edge sewn to five new skirt rings. No detached sleeve tube.'}
+    bm.to_mesh(obj.data); bm.free(); obj.data.update()
+    solidify(obj, .0028, MATERIALS['lining']); atlas_uv(obj, 'robe')
+    return obj
+
+
 def school_uniform(landmarks):
     wrist_x = min(abs(data['wrist'].x) for data in landmarks.values())
     shoulder_z = sum(data['shoulder'].z for data in landmarks.values()) / 2
-    collar_z = shoulder_z + .047
+    collar_z = shoulder_z + .075
     neck_points = [v.co for v in BODY.data.vertices if abs(v.co.z - collar_z) < .012 and abs(v.co.x) < .11]
     neck_rx = max(abs(p.x) for p in neck_points) + .008
     neck_ry = max(abs(p.y) for p in neck_points) + .008
@@ -493,41 +748,21 @@ def school_uniform(landmarks):
     tie = object_mesh('Harry_Red_Gold_School_Tie', [(-.010, .107, tie_top), (.010, .107, tie_top), (.020, .12, tie_top - .19), (0, .122, tie_top - .223), (-.020, .12, tie_top - .19)], [(0, 1, 2, 3, 4)], MATERIALS['tie'], [(0, 1), (1, 1), (1, .15), (.5, 0), (0, .15)])
     solidify(tie, .002); atlas_uv(tie, 'tie')
     knot = ellipsoid('Harry_Tie_Knot', (0, .102, tie_top + .006), (.014, .010, .018), MATERIALS['tie'], 20, 12); atlas_uv(knot, 'tie')
-    # Open front, draped hem, black outer cloth and genuine burgundy inner faces.
-    rings = [(.24, .255, .16), (.34, .255, .16), (.50, .24, .15), (.68, .22, .145), (.83, .20, .14), (1.0, .18, .15), (shoulder_z - .06, .19, .15), (shoulder_z + .02, .195, .125), (collar_z + .003, neck_rx + .012, neck_ry + .012)]
-    vertices, faces, uv = [], [], []
-    sectors = 64
-    for i, (z, rx, ry) in enumerate(rings):
-        for j in range(sectors + 1):
-            opening = .38 if i < 5 else .57
-            angle = opening + (2 * math.pi - 2 * opening) * j / sectors
-            fold = math.sin(angle * 11 + z * .8) * .010 * (1 - i / len(rings))
-            vertices.append(((rx + fold) * math.sin(angle), (ry + fold * .7) * math.cos(angle), z + .005 * math.sin(angle * 4) * (1 - i / len(rings))))
-            uv.append((j / sectors, i / (len(rings) - 1)))
-    for i in range(len(rings) - 1):
-        for j in range(sectors):
-            a = i * (sectors + 1) + j; faces.append((a, a + sectors + 1, a + sectors + 2, a + 1))
-    robe = object_mesh('Harry_Open_School_Robe', vertices, faces, MATERIALS['robe'], uv)
-    check_radial_outward(robe)
-    subdivide(robe, 1); solidify(robe, .003, MATERIALS['lining']); atlas_uv(robe, 'robe')
-    robe['weightPolicy'] = 'robe'
-    # Narrow front piping helps the opening and cloth thickness read in silhouette.
-    for sign in [-1, 1]:
-        points = [(sign * rx * math.sin(.38 if i < 5 else .57), ry * math.cos(.38 if i < 5 else .57) + .002, z) for i, (z, rx, ry) in enumerate(rings)]
-        seam = curve_mesh('Harry_Robe_Front_Facing_' + str(sign), points, .0022, MATERIALS['lining'], resolution=1); atlas_uv(seam, 'lining'); seam['weightPolicy'] = 'robe'
+    connected_robe(landmarks, collar_z)
     for side, data in landmarks.items():
-        s, e, w = data['shoulder'], data['elbow'], data['wrist']
-        centers = [s, s.lerp(e, .35), s.lerp(e, .8), e, e.lerp(w, .5), e.lerp(w, .94)]
-        sleeve = tube('Harry_Robe_Sleeve_' + side, centers, [.059, .067, .065, .063, .066, .071], MATERIALS['robe'], 'robe')
-        sleeve['limbSide'] = side
+        w, e = data['wrist'], data['elbow']
         cuff_axis = (w - e).normalized()
-        tube('Harry_White_Cuff_' + side, [w - cuff_axis * .021, w + cuff_axis * .006], [.027, .026], MATERIALS['shirt'], 'shirt', 24)
+        cuff = tube('Harry_White_Cuff_' + side, [w - cuff_axis * .021, w + cuff_axis * .006], [.027, .026], MATERIALS['shirt'], 'shirt', 24)
+        cuff['limbSide'] = side
     hood_points = [(.12 * math.sin(t), -.055 - .046 * math.cos(t), collar_z - .03 + .024 * math.cos(t * 2)) for t in np.linspace(-1.4, 1.4, 10)]
     hood = curve_mesh('Harry_Folded_Back_Hood', hood_points, .024, MATERIALS['robe'], resolution=3); atlas_uv(hood, 'robe')
     # Modest school crest, not an armoured or ornate replacement costume.
     crest = object_mesh('Harry_Chest_Crest_Cloth', [(-.09, .111, shoulder_z - .085), (-.055, .115, shoulder_z - .085), (-.058, .12, shoulder_z - .12), (-.072, .123, shoulder_z - .135), (-.087, .118, shoulder_z - .12)], [(0, 1, 2, 3, 4)], MATERIALS['lining'])
     solidify(crest, .001); atlas_uv(crest, 'lining')
     curve_mesh('Harry_Crest_Edge_Stitch', [(-.09, .113, shoulder_z - .085), (-.055, .117, shoulder_z - .085), (-.058, .122, shoulder_z - .12), (-.072, .125, shoulder_z - .135), (-.087, .12, shoulder_z - .12)], .0007, MATERIALS['embroidery'], True, 1)
+    for obj in MESHES:
+        if obj.name.startswith(('Harry_Folded_Collar', 'Harry_Red_Gold_School_Tie', 'Harry_Tie_Knot', 'Harry_Chest_Crest', 'Harry_Crest_Edge', 'Harry_V_Neck_', 'Harry_Folded_Back_Hood')):
+            obj['rigidBone'] = 'HARRY_Chest'
     return collar_z
 
 
@@ -646,27 +881,24 @@ def make_rig(landmarks, eyes):
     bone('HARRY_Chest', (0, 0, 1.06), (0, 0, shoulder_z), 'HARRY_Spine', 'chest')
     bone('HARRY_Neck', (0, 0, shoulder_z), (0, 0, neck_z), 'HARRY_Chest', 'neck')
     bone('HARRY_Head', (0, 0, neck_z), (0, 0, eye.z + .07), 'HARRY_Neck', 'head')
+    for side, sign in [('L', -1), ('R', 1)]:
+        for section, forward in [('Front', 1), ('Back', -1)]:
+            bone('HARRY_Robe' + section + '.' + side, (sign * .09, forward * .07, .83), (sign * .16, forward * .15, .25), 'HARRY_Pelvis', 'robe' + section + '.' + side)
     for side, d in landmarks.items():
         bone('HARRY_Clavicle.' + side, (0, 0, shoulder_z - .02), d['shoulder'], 'HARRY_Chest', 'clavicle.' + side)
         bone('HARRY_UpperArm.' + side, d['shoulder'], d['elbow'], 'HARRY_Clavicle.' + side, 'upperArm.' + side)
         bone('HARRY_Forearm.' + side, d['elbow'], d['wrist'], 'HARRY_UpperArm.' + side, 'forearm.' + side)
-        hand_tail = d['wrist'] + d['handAxis'] * .041
+        hand_tail = d['wrist'] + d['handAxis'] * d['handMetacarpalLength']
         bone('HARRY_Hand.' + side, d['wrist'], hand_tail, 'HARRY_Forearm.' + side, 'hand.' + side)
-        offsets = [-.017, -.005, .007, .019]
-        for digit, offset, length in zip(['Index', 'Middle', 'Ring', 'Little'], offsets, [.036, .041, .038, .030]):
-            head = d['wrist'] + d['handAxis'] * .034 + d['fingerSpread'] * offset
+        for digit in ['Index', 'Middle', 'Ring', 'Little', 'Thumb']:
+            measured = d['fingerProfiles'][digit]
+            head, end = Vector(measured['base']), Vector(measured['tip'])
+            direction = (end - head).normalized(); length = (end - head).length
             previous = 'HARRY_Hand.' + side
             for j, fraction in enumerate([.43, .33, .24]):
-                tail = head + d['handAxis'] * length * fraction
+                tail = head + direction * length * fraction
                 name = 'HARRY_%s.%02d.%s' % (digit, j + 1, side)
                 bone(name, head, tail, previous, digit.lower() + '.%d.' % (j + 1) + side); head = tail; previous = name
-        head = d['wrist'] + d['handAxis'] * .010 + d['fingerSpread'] * .024
-        thumb_axis = (d['handAxis'] * .65 + d['fingerSpread'] * .75).normalized()
-        previous = 'HARRY_Hand.' + side
-        for j, length in enumerate([.018, .014, .011]):
-            tail = head + thumb_axis * length
-            name = 'HARRY_Thumb.%02d.%s' % (j + 1, side)
-            bone(name, head, tail, previous, 'thumb.%d.' % (j + 1) + side); head = tail; previous = name
         x = d['footX']
         hip = (x * .9, 0, .79); knee = (x, .012, .435); ankle = (x, -.008, .092)
         bone('HARRY_Thigh.' + side, hip, knee, 'HARRY_Pelvis', 'thigh.' + side)
@@ -679,10 +911,30 @@ def make_rig(landmarks, eyes):
 
 def bind_weights(obj):
     points = np.array([obj.matrix_world @ v.co for v in obj.data.vertices], dtype=np.float64)
-    if obj.get('rigidBone'):
+    if obj.get('preweighted'):
+        if not len(obj.vertex_groups):
+            raise RuntimeError('Preweighted cloth lost its vertex groups')
+    elif obj.get('rigidBone'):
         group = obj.vertex_groups.new(name=obj['rigidBone']); group.add(list(range(len(points))), 1, 'REPLACE')
+    elif obj.get('weightPolicy') == 'torso':
+        assign_weights(obj, [torso_weights(Vector(point)) for point in points])
+    elif obj.get('limbSide'):
+        side = obj['limbSide']
+        assign_weights(obj, [{'HARRY_Forearm.' + side: .8, 'HARRY_Hand.' + side: .2} for point in points])
+    elif obj.get('weightPolicy') == 'pants':
+        rows = []
+        for point in points:
+            p = Vector(point); side = 'R' if p.x >= 0 else 'L'
+            if p.z > .65:
+                rows.append(mix_weights({'HARRY_Pelvis': 1}, {'HARRY_Thigh.' + side: 1}, smooth01((.80 - p.z) / .15)))
+            elif p.z > .15:
+                bend = smooth01((.50 - p.z) / .13)
+                rows.append({'HARRY_Thigh.' + side: 1 - bend, 'HARRY_Shin.' + side: bend})
+            else:
+                rows.append(mix_weights({'HARRY_Shin.' + side: 1}, {'HARRY_Foot.' + side: 1}, smooth01((.15 - p.z) / .05)))
+        assign_weights(obj, rows)
     else:
-        names = [name for name in BONES if name != 'HARRY_Root']
+        names = [name for name in BONES if name != 'HARRY_Root' and not name.startswith('HARRY_Robe')]
         heads = np.array([BONES[name][0] for name in names]); tails = np.array([BONES[name][1] for name in names])
         segment = tails - heads
         t = np.sum((points[:, None, :] - heads[None, :, :]) * segment[None, :, :], axis=2) / np.maximum(np.sum(segment * segment, axis=1), 1e-10)[None, :]
@@ -706,6 +958,18 @@ def bind_weights(obj):
                 if value > .0001:
                     groups[int(index)].add([vertex], float(value), 'REPLACE')
     mod = obj.modifiers.new('Harry_Continuous_Weighted_Skin', 'ARMATURE'); mod.object = RIG
+    if obj == BODY:
+        matched = []
+        for index, row in BODY_CLOTH_WEIGHTS.items():
+            for membership in list(obj.data.vertices[index].groups):
+                obj.vertex_groups[membership.group].remove([index])
+            chosen = sorted(((name, value) for name, value in row.items() if value > 1e-8), key=lambda item: item[1], reverse=True)[:4]
+            total = sum(value for _, value in chosen)
+            for name, value in chosen:
+                group = obj.vertex_groups.get(name) or obj.vertex_groups.new(name=name)
+                group.add([index], value / total, 'REPLACE')
+            matched.append(index)
+        CLOTH_REPORT['matchedSkinAndCoatRegion'] = {'sourceBodyVertices': len(matched), 'method': 'Same authored regional chest/upper-arm/elbow/forearm weights on corresponding continuous body and coat vertices; no topology deletion or visibility mask'}
     obj.parent = RIG
     obj.matrix_parent_inverse = RIG.matrix_world.inverted()
 
@@ -764,9 +1028,99 @@ def socket(name, bone_name, position):
     return obj
 
 
+def append_nimbus_reference():
+    global NIMBUS
+    source = ROOT / 'assets/production/player-harry-nimbus-k/nimbus-01/attempt05/nimbus-2000-editable.blend'
+    names = ['BROOM_MODEL', 'broom-wooden-shaft', 'broom-bindings', 'broom-bristle-tail']
+    with bpy.data.libraries.load(str(source), link=False) as (available, requested):
+        if not set(names).issubset(available.objects):
+            raise RuntimeError('Actual Nimbus reference objects missing')
+        requested.objects = names
+    for obj in requested.objects:
+        bpy.context.scene.collection.objects.link(obj)
+    NIMBUS = requested.objects[0]
+    NIMBUS.matrix_world = Matrix.Translation((0, -.015, .77))
+    NIMBUS_PARTS.extend(requested.objects[1:])
+    bpy.context.view_layer.update()
+    shaft = requested.objects[1]
+    bvh = BVHTree.FromPolygons([v.co.copy() for v in shaft.data.vertices], [list(face.vertices) for face in shaft.data.polygons], all_triangles=False)
+    for side, along in [('L', .34), ('R', .50)]:
+        hit, normal, face, distance = bvh.ray_cast(Vector((0, along, .15)), Vector((0, 0, -1)), .4)
+        if hit is None:
+            raise RuntimeError('Actual Nimbus shaft grip projection missed')
+        neighbors = []
+        for y in [along - .008, along + .008]:
+            h, _, _, _ = bvh.ray_cast(Vector((0, y, .15)), Vector((0, 0, -1)), .4)
+            if h is None:
+                raise RuntimeError('Actual shaft axial samples missed')
+            neighbors.append(h)
+        tangent = (neighbors[1] - neighbors[0]).normalized()
+        palm_offset = Vector((-.018 if side == 'L' else .018, 0, .020))
+        NIMBUS_GRIPS[side] = {'point': shaft.matrix_world @ (hit + palm_offset), 'surface': shaft.matrix_world @ hit,
+                               'palmOffsetAuthor': palm_offset,
+                               'axis': (shaft.matrix_world.to_3x3() @ tangent).normalized()}
+    CONTACT_REPORT['nimbus'] = {'source': source.relative_to(ROOT).as_posix(), 'sourceSha256': SHA(source),
+                               'rootPlacementBlenderRows': [list(row) for row in NIMBUS.matrix_world],
+                               'method': 'Actual shaft BVH +Z ray; palm socket offset laterally +/-18mm and above surface 20mm to allow palm thickness and fingers wrapping the far side; actual skin penetration is measured separately',
+                               'grips': {side: {key: list(value) for key, value in info.items()} for side, info in NIMBUS_GRIPS.items()}}
+
+
+def apply_finger_curl(side, strength):
+    names = ['HARRY_%s.%02d.%s' % (digit, index, side) for digit in ['Index', 'Middle', 'Ring', 'Little', 'Thumb'] for index in [1, 2, 3]]
+    for name in names:
+        RIG.pose.bones[name].matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    for digit in ['Index', 'Middle', 'Ring', 'Little', 'Thumb']:
+        for index, angle in enumerate(([.70, .85, .50] if digit == 'Thumb' else [.85, 1.05, .65])):
+            finger = RIG.pose.bones['HARRY_%s.%02d.%s' % (digit, index + 1, side)]
+            rotation = Quaternion(NIMBUS_GRIPS[side]['axis'], angle * strength * (1 if side == 'L' else -1))
+            finger.matrix = Matrix.LocRotScale(finger.head.copy(), rotation @ finger.matrix.to_quaternion(), Vector((1, 1, 1)))
+            bpy.context.view_layer.update()
+            q = finger.matrix_basis.to_quaternion()
+            GRIP_QUATERNIONS[finger.name] = {'localRestToGripWXYZ': list(q), 'localRestToGripXYZW': list(q)[1:] + [q.w]}
+
+
+def measure_hand_surface(side, shaft_world):
+    evaluated = BODY.evaluated_get(bpy.context.evaluated_depsgraph_get()); skin = evaluated.to_mesh()
+    indices = [vertex.index for vertex in BODY.data.vertices
+               if sum(group.weight for group in vertex.groups if BODY.vertex_groups[group.group].name.endswith('.' + side)
+                      and any(part in BODY.vertex_groups[group.group].name for part in ['_Hand.', '_Thumb.', '_Index.', '_Middle.', '_Ring.', '_Little.'])) > .2]
+    points = [evaluated.matrix_world @ skin.vertices[index].co for index in indices]
+    gaps, violations = [], []
+    for index, point in zip(indices, points):
+        nearest, normal, face, distance = shaft_world.find_nearest(point)
+        gap = (point - nearest).dot(normal); gaps.append(gap)
+        if gap < -.001:
+            groups = sorted([{'bone': BODY.vertex_groups[group.group].name, 'weight': group.weight} for group in BODY.data.vertices[index].groups], key=lambda row: row['weight'], reverse=True)
+            violations.append({'vertex': index, 'signedGap': gap, 'restPositionBlender': list(BODY.data.vertices[index].co), 'posedPositionBlender': list(point), 'groups': groups})
+    vertex_gap = min(gaps)
+    vertex_set = set(indices); face_gaps, face_violations = [], []
+    for face in BODY.data.polygons:
+        if not all(index in vertex_set for index in face.vertices):
+            continue
+        corners = [evaluated.matrix_world @ skin.vertices[index].co for index in face.vertices]
+        samples = [('center', sum(corners, Vector()) / len(corners))]
+        samples.extend(('edge-' + str(index), point.lerp(corners[(index + 1) % len(corners)], .5)) for index, point in enumerate(corners))
+        for label, point in samples:
+            nearest, normal, hit_face, distance = shaft_world.find_nearest(point)
+            gap = (point - nearest).dot(normal); face_gaps.append(gap)
+            if gap < -.001:
+                face_violations.append({'face': face.index, 'sample': label, 'signedGap': gap, 'posedPositionBlender': list(point)})
+    result = {'vertices': len(points), 'boundsBlender': [[min(p[i] for p in points) for i in range(3)], [max(p[i] for p in points) for i in range(3)]],
+              'minimumVertexSignedShaftGap': vertex_gap, 'minimumSignedShaftGap': min(gaps + face_gaps), 'closestAbsoluteSurfaceGap': min(abs(gap) for gap in gaps + face_gaps), 'shaftPenetratingVerticesOver1mm': len(violations),
+              'allPenetratingVerticesOver1mm': sorted(violations, key=lambda row: row['signedGap']),
+              'faceSamples': len(face_gaps), 'minimumFaceSampleSignedGap': min(face_gaps), 'shaftPenetratingFaceSamplesOver1mm': len(face_violations), 'allPenetratingFaceSamplesOver1mm': face_violations,
+              'meaning': 'Actual evaluated continuous skin vertices plus face centers/edge midpoints against actual closed shaft BVH; finite samples are not an exact triangle intersection certificate'}
+    evaluated.to_mesh_clear()
+    return result, [min(p.y for p in points), max(p.y for p in points)]
+
+
 def pose(kind):
     for bone in RIG.pose.bones:
         bone.rotation_mode = 'XYZ'; bone.rotation_euler = (0, 0, 0)
+    if NIMBUS:
+        for obj in [NIMBUS, *NIMBUS_PARTS]:
+            obj.hide_render = kind != 'riding'
     def point_arm(side, target):
         upper = RIG.pose.bones['HARRY_UpperArm.' + side]
         lower = RIG.pose.bones['HARRY_Forearm.' + side]
@@ -787,9 +1141,89 @@ def pose(kind):
             RIG.pose.bones['HARRY_Thigh.' + side].rotation_euler.x = -1.15
             RIG.pose.bones['HARRY_Thigh.' + side].rotation_euler.z = sign * .15
             RIG.pose.bones['HARRY_Shin.' + side].rotation_euler.x = 1.2
-        RIG.pose.bones['HARRY_Chest'].rotation_euler.x = .12
+        spine = RIG.pose.bones['HARRY_Spine']
+        spine.matrix = Matrix.LocRotScale(spine.head.copy(), Quaternion((1, 0, 0), -.62) @ spine.bone.matrix_local.to_quaternion(), Vector((1, 1, 1)))
         bpy.context.view_layer.update()
-        point_arm('L', (-.05, .31, 1.02)); point_arm('R', (.05, .36, 1.02))
+        head = RIG.pose.bones['HARRY_Head']
+        head.matrix = Matrix.LocRotScale(head.head.copy(), head.bone.matrix_local.to_quaternion(), Vector((1, 1, 1)))
+        for side, sign in [('L', -1), ('R', 1)]:
+            for section, desired in [('Front', Vector((sign * .03, .43, -.32))), ('Back', Vector((sign * .02, -.18, -.55)))]:
+                bone = RIG.pose.bones['HARRY_Robe' + section + '.' + side]
+                correction = (bone.tail - bone.head).normalized().rotation_difference(desired.normalized())
+                bone.matrix = Matrix.LocRotScale(bone.head.copy(), correction @ bone.matrix.to_quaternion(), Vector((1, 1, 1)))
+                ROBE_DRIVERS[bone.name] = list(bone.matrix_basis.to_quaternion())
+        bpy.context.view_layer.update()
+        CONTACT_REPORT['hands'] = {}
+        for side, sign in [('L', -1), ('R', 1)]:
+            hand = RIG.pose.bones['HARRY_Hand.' + side]
+            axis = (BONES['HARRY_Hand.' + side][1] - BONES['HARRY_Hand.' + side][0]).normalized()
+            source_normal = HAND_AUTHORED_FRAMES[side]['palmNormal']
+            source_frame = Matrix((axis, source_normal, axis.cross(source_normal).normalized())).transposed()
+            shaft_axis = NIMBUS_GRIPS[side]['axis']
+            desired_finger = Vector((1 if side == 'L' else -1, 0, 0))
+            desired_finger -= shaft_axis * desired_finger.dot(shaft_axis); desired_finger.normalize()
+            target_normal = Vector((0, 0, -1)); target_normal -= shaft_axis * target_normal.dot(shaft_axis); target_normal.normalize()
+            target_frame = Matrix((desired_finger, target_normal, desired_finger.cross(target_normal).normalized())).transposed()
+            delta = (target_frame @ source_frame.inverted()).to_quaternion()
+            socket_obj = bpy.data.objects['HARRY_HAND_SOCKET.' + side]
+            wrist_rest = BONES['HARRY_Hand.' + side][0]
+            rest_socket = socket_obj.matrix_world.translation.copy()
+            # Rest socket is measured from the actual child marker, not arm lengths.
+            RIG.data.pose_position = 'REST'; bpy.context.view_layer.update()
+            rest_socket = socket_obj.matrix_world.translation.copy()
+            RIG.data.pose_position = 'POSE'; bpy.context.view_layer.update()
+            target = NIMBUS_GRIPS[side]['point']
+            wrist_target = target - delta @ (rest_socket - wrist_rest)
+            desired_rotation = delta @ hand.bone.matrix_local.to_quaternion()
+            for iteration in range(3):
+                point_arm(side, wrist_target)
+                hand.matrix = Matrix.LocRotScale(hand.head.copy(), desired_rotation, Vector((1, 1, 1)))
+                bpy.context.view_layer.update()
+                wrist_target += target - socket_obj.matrix_world.translation
+            apply_finger_curl(side, 1)
+            actual = socket_obj.matrix_world.translation.copy()
+            CONTACT_REPORT['hands'][side] = {'palmTargetBlender': list(target), 'actualPalmSocketBlender': list(actual),
+                                              'palmSocketErrorMeters': (actual - target).length,
+                                              'actualSocketMatrixBlenderRows': [list(row) for row in socket_obj.matrix_world],
+                                              'handLocalGripQuaternionWXYZ': list(hand.matrix_basis.to_quaternion())}
+        CONTACT_REPORT['longitudinalGripSeparationMeters'] = (NIMBUS_GRIPS['L']['point'] - NIMBUS_GRIPS['R']['point']).length
+        shaft = NIMBUS_PARTS[0]
+        shaft_world = BVHTree.FromPolygons([shaft.matrix_world @ v.co for v in shaft.data.vertices], [list(face.vertices) for face in shaft.data.polygons], all_triangles=False)
+        intervals = {}
+        for side in ['L', 'R']:
+            if ARGS.grip_sweep:
+                trials = []
+                for strength in [1, .8, .6, .45, .3, 0]:
+                    apply_finger_curl(side, strength)
+                    surface, interval = measure_hand_surface(side, shaft_world)
+                    trials.append({'strength': strength, 'surface': surface})
+                margin = .0005
+                safe = [row for row in trials if row['surface']['minimumSignedShaftGap'] >= margin]
+                if safe:
+                    low = max(row['strength'] for row in safe)
+                    above = [row['strength'] for row in trials if row['strength'] > low and row['surface']['minimumSignedShaftGap'] < margin]
+                    if above:
+                        high = min(above)
+                        for step in range(6):
+                            strength = (low + high) / 2
+                            apply_finger_curl(side, strength)
+                            surface, interval = measure_hand_surface(side, shaft_world)
+                            row = {'strength': strength, 'surface': surface, 'contactRefinement': True}; trials.append(row)
+                            if surface['minimumSignedShaftGap'] >= margin:
+                                low = strength; safe.append(row)
+                            else:
+                                high = strength
+                    chosen = max(safe, key=lambda row: row['strength'])
+                else:
+                    chosen = min(trials, key=lambda row: (row['surface']['shaftPenetratingVerticesOver1mm'], -row['surface']['minimumSignedShaftGap']))
+                apply_finger_curl(side, chosen['strength'])
+                CONTACT_REPORT.setdefault('curlSweep', {})[side] = {'trials': trials, 'chosenStrength': chosen['strength'], 'targetContactMarginMeters': margin,
+                                                                  'openHandFallbackNotGrip': chosen['strength'] < .2,
+                                                                  'allCandidatesPenetrateOver1mm': all(row['surface']['shaftPenetratingVerticesOver1mm'] for row in trials), 'notVisualAcceptance': True}
+            surface, intervals[side] = measure_hand_surface(side, shaft_world)
+            CONTACT_REPORT['hands'][side]['actualSkinSurface'] = surface
+        CONTACT_REPORT['actualSkinLongitudinalGapMeters'] = intervals['R'][0] - intervals['L'][1]
+        CONTACT_REPORT['authoredRideBoneBasisRows'] = {bone.name: [list(row) for row in bone.matrix_basis] for bone in RIG.pose.bones}
     bpy.context.view_layer.update()
 
 
@@ -868,6 +1302,9 @@ def main():
         socket('HARRY_BROOM_GRIP_HELPER.' + side, 'HARRY_Hand.' + side, d['wrist'] + d['handAxis'] * .031)
     socket('HARRY_EYE_SOCKET', 'HARRY_Head', eye)
     socket('HARRY_BROOM_SEAT_SOCKET', 'HARRY_Pelvis', (0, -.015, .79))
+    append_nimbus_reference()
+    pose('riding')
+    pose('stand')
     bpy.context.view_layer.update()
     body_weight_counts = [len(v.groups) for v in BODY.data.vertices]
     if min(body_weight_counts) < 1 or max(body_weight_counts) > 4:
@@ -886,6 +1323,11 @@ def main():
                'restBonesBlender': [{'name': b.name, 'parent': b.parent.name if b.parent else None, 'head': list(b.head_local), 'tail': list(b.tail_local), 'length': b.length, 'matrixLocalRows': [list(row) for row in b.matrix_local], 'deform': b.use_deform} for b in RIG.data.bones],
                'landmarksBlender': {side: {key: list(value) if isinstance(value, Vector) else value for key, value in d.items()} for side, d in landmarks.items()},
                'eyeCenterBlender': list(eye), 'irisGeometryClearance': EYE_CLEARANCES, 'outwardSurfaceChecks': SURFACE_CHECKS, 'skinWeights': weight_report,
+               'clothTopologyAndWeights': CLOTH_REPORT,
+               'robeHelperBones': {role: name for role, name in SEMANTICS.items() if role.startswith('robe')},
+               'robeRideDrivers': {'control': 'seated/broom ride blend 0..1; slerp identity to measured local delta; applies only skirt helpers', 'localDeltaWXYZ': ROBE_DRIVERS},
+               'fingerGripLocalDeltas': GRIP_QUATERNIONS,
+               'actualNimbusContact': CONTACT_REPORT,
                'runtimeBudget': {'targetTriangles': [60000, 100000], 'targetMaterials': [8, 12], 'atlasSize': [2048, 2048]},
                'reviewRequired': ['Youth facial likeness, hair shape and movie costume fidelity', 'Continuous elbow/knee/wrist/finger deformation in actual poses', 'Cloth interpenetration and robe behaviour while riding', 'Blender Cycles studio materials and lighting do not prove Three.js appearance; actual exported material extensions recorded below', 'Matched first-person hand mesh and new player adapter are not implemented']}
     pose('stand')
@@ -920,7 +1362,11 @@ def main():
     print(json.dumps({'assetReady': str(glb.relative_to(ROOT)), 'triangles': exported['triangles'], 'materials': len(exported['materials']), 'joints': exported['actualExportedJointCount'], 'profile': str((OUT / 'rig-profile.json').relative_to(ROOT))}), flush=True)
     if ARGS.render:
         camera = studio()
-        if not ARGS.front_only:
+        if ARGS.action_review:
+            render_preview(camera, '01-front', (0, 3.5, .94), (0, 0, .80), 2.0)
+            render_preview(camera, '05-raised-hand', (2.1, 3.3, 1.65), (0, 0, .9), 2.0, 'raised-hand')
+            render_preview(camera, '06-riding-pose', (2.5, 3.4, 1.5), (0, .12, .8), 2.25, 'riding')
+        elif not ARGS.front_only:
             lenses = [obj for obj in MESHES if obj.name.startswith('Harry_Clear_Lens_')]
             for obj in lenses:
                 obj.hide_render = True
@@ -928,8 +1374,9 @@ def main():
             for obj in lenses:
                 obj.hide_render = False
             render_preview(camera, '04-face-close', (.12, .9, 1.54), (0, .02, eye.z + .025), .34)
-        render_preview(camera, '01-front', (0, 3.5, .94), (0, 0, .80), 2.0)
-        if not ARGS.quick_preview and not ARGS.front_only:
+        if not ARGS.action_review:
+            render_preview(camera, '01-front', (0, 3.5, .94), (0, 0, .80), 2.0)
+        if not ARGS.quick_preview and not ARGS.front_only and not ARGS.action_review:
             render_preview(camera, '02-side', (3.5, 0, .94), (0, 0, .80), 2.0)
             render_preview(camera, '03-back', (0, -3.5, .94), (0, 0, .80), 2.0)
             render_preview(camera, '05-raised-hand', (2.1, 3.3, 1.65), (0, 0, .9), 2.0, 'raised-hand')
@@ -944,4 +1391,8 @@ try:
 except Exception:
     with (OUT / 'failure.txt').open('x', encoding='utf-8') as handle:
         handle.write(traceback.format_exc())
+    try:
+        bpy.ops.wm.save_as_mainfile(filepath=str(OUT / 'failure-scene.blend'))
+    except Exception:
+        pass
     raise

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "status": "technical-art-candidate-style-unaccepted",
+  "allThreeActual3DImagesViewed": true,
+  "images": [
+    {
+      "file": "01-front.png",
+      "sha256": "1edbdd7c6b4286b62af38c9101c363d48ae05a834044e4f9fc62eb69050fb36a"
+    },
+    {
+      "file": "05-raised-hand.png",
+      "sha256": "f9b0331fe927371c10e4bd6df499bd811d92a675c3f928ee20a4c1a1a0c22e5c"
+    },
+    {
+      "file": "06-riding-pose.png",
+      "sha256": "00c924a8a91628ed84019bb82d646a34523e0388820689c3a89c07f4831d5e49"
+    }
+  ],
+  "improvementsConfirmed": [
+    "One connected torso/sleeve surface and sewn waist-to-skirt topology instead of separate sleeve tubes",
+    "Corresponding regional body/coat weights close the large raised-arm skin protrusion; no visibility mask or source topology deletion",
+    "Original multi-UDIM body UV islands repacked into one tile before atlas mapping; false tie-colored skin patches removed",
+    "Tie and gold crest/neck details use Chest only, independently confirmed from actual GLB JOINTS/WEIGHTS",
+    "Actual hand-plane PCA and geometry-fitted metacarpal/finger lengths replace incorrect XZ-plane/short finger skeleton",
+    "Real Nimbus shaft BVH and physical skin/face samples drive bounded authored finger curl; original failed attempts and all trial details preserved"
+  ],
+  "remainingVisualIssues": [
+    "Face remains generic/plastic; no actor likeness or film quality acceptance",
+    "Hair still has sculpted clump appearance; cloth needs finer folds, seams and material response",
+    "Small skin edge remains visible under raised armpit; bell-cuff opening/hem needs further tailored cleanup",
+    "Riding skirt uses four authored helper bones and still appears stiff; no cloth simulation acceptance",
+    "Boots are not verified against Nimbus footrests; this round checks hands, not complete riding contact",
+    "No Blender-authored matched first-person sleeve/arm asset has been exported in this round"
+  ],
+  "contact": {
+    "L": {
+      "chosenCurl": 0.5671875,
+      "palmSocketErrorMeters": 9.453726962543667e-8,
+      "minVertexGap": 0.0006146486225815373,
+      "minFaceSampleGap": 0.0006891655320631074,
+      "penetratingVerticesOver1mm": 0,
+      "penetratingFaceSamplesOver1mm": 0
+    },
+    "R": {
+      "chosenCurl": 0.5765625000000001,
+      "palmSocketErrorMeters": 1.4381019880591047e-7,
+      "minVertexGap": 0.0005651039537656333,
+      "minFaceSampleGap": 0.000629877722872707,
+      "penetratingVerticesOver1mm": 0,
+      "penetratingFaceSamplesOver1mm": 0
+    }
+  },
+  "actualSkinLongitudinalGapMeters": 0.04027295112609863,
+  "limits": [
+    "Finite vertex/edge-midpoint/face-center samples are not an exact triangle-intersection certificate",
+    "Independent Three CPU pose replay is not live native gameplay or animation-transition testing",
+    "Blender Cycles lighting/material previews are not Three.js appearance/performance approval"
+  ],
+  "noRuntimeEdited": true,
+  "noFurtherWorker": true,
+  "allEarlierAttemptsPreserved": true,
+  "acceptance": {
+    "filmLikeness": false,
+    "finalStyle": false,
+    "firstPerson": false,
+    "nativeGameplay": false
+  },
+  "hashes": {
+    "builder": "58823430aecbbeddffd007ecbba25a84e8ccf81d33f7b0bb931d0c98e6ca903e",
+    "glb": "e06fe1f85bc07ba74a3a26eb412c888decd1a8c33c0662e7d41ecc5a28fa23f3",
+    "blend": "9ecc3cc30bb5e49a6ce2a0e485f37332e4d30790c3fad1be9b70ff8c14338e22",
+    "rawProfile": "cfd92acae98a0a544502a96ce855bc885932d3627540b0e5064ea78daef01757",
+    "runtimeThreeProfile": "c53942ca733e907d53f2436bfc95f119cbfaa461ac6c50e16245f5dd7d6c76cb",
+    "poseContactThreeProfile": "ca5b8f28d9ff2ad1a6a30973a3da7a951ed17e965e2d3a870b2a17276c3e5433",
+    "independentSkinAudit": "8e8d22b1b486012ea6fc508e9509b9de0b2585f95e553f6a49f4dbfe2536e29b",
+    "independentRideAudit": "ea8f6b26c6cd82dc38d8673a8563722edee6dbed0a3ff0020560326252e73ccf"
+  }
+}

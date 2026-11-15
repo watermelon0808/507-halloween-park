@@ -202,7 +202,7 @@ function armPoseKey(action, time, mode, broom, seated, handTargets, wave, conver
   return `${active}|${mode}|${!!broom}|${!!seated}|${!!handTargets?.left}|${!!handTargets?.right}|${!!wave}|${!!conversing}`;
 }
 
-export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
+export function createSkeleton({ accent = 0xf39c55, npc = false, authoredArt = true } = {}) {
   const group = new THREE.Group();
   group.name = npc ? 'skeleton-npc' : 'skeleton-player';
   group.userData.characterType = 'skeleton-soldier';
@@ -293,6 +293,7 @@ export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
   let gaitRate = 7.2;
   let conversation = 0;
   let gripLeft=0,gripRight=0;
+  let shownGripLeft=0,shownGripRight=0;
   const target = new THREE.Vector3(), solveArm = armSolver();
   const solveHeld=heldHandSolver(solveArm),shaftDirection=new THREE.Vector3();
   const leftGrip = broomModel.getObjectByName('broom-grip-left');
@@ -409,12 +410,13 @@ export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
     };
     gripLeft=transfer?wanted('left'):THREE.MathUtils.lerp(gripLeft,wanted('left'),blend);gripRight=transfer?wanted('right'):THREE.MathUtils.lerp(gripRight,wanted('right'),blend);
     const displayed = armTransition?.apply(delta, time, armPoseKey(action, time, mode, broom, seated, handTargets, wave, conversing), true, gripLeft, gripRight);
+    shownGripLeft=displayed?.left??gripLeft;shownGripRight=displayed?.right??gripRight;
     updateSkeletonHands(group,{grip:{left:displayed?.left??gripLeft,right:displayed?.right??gripRight}});
   }
 
   update(0);
   armTransition = armPoseTransition(leftArm, rightArm);
-  const unregisterArt=registerSkeletonArt({group,body,head,eyes,leftArm,rightArm,leftLeg,rightLeg},{accent,npc});
+  const unregisterArt=authoredArt?registerSkeletonArt({group,body,head,eyes,leftArm,rightArm,leftLeg,rightLeg},{accent,npc}):()=>{};
   // Geometry and materials are shared; removing an avatar must not dispose them.
   return { group, update, getHandPosition(side = 'right', target = new THREE.Vector3()) {
     const arm = side === 'left' ? leftArm : side === 'right' ? rightArm : null;
@@ -422,6 +424,8 @@ export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
   }, getHandQuaternion(side = 'right', target = new THREE.Quaternion()) {
     const arm = side === 'left' ? leftArm : side === 'right' ? rightArm : null;
     return arm ? arm.hand.getWorldQuaternion(target) : null;
+  }, getHandGrip(side = 'right') {
+    return side==='left'?shownGripLeft:side==='right'?shownGripRight:0;
   }, dispose() { unregisterArt();group.removeFromParent(); } };
 }
 

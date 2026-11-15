@@ -1,0 +1,19 @@
+{
+  "status": "preserved-initial-failure-before-alias-fix",
+  "scope": "Actual CPU GLTFLoader Harry08/Nimbus05 adapter test; no browser, image-pixel, GPU or visual acceptance claim.",
+  "command": "node --test tests/world-v1-harry-avatar.test.mjs",
+  "ikSourceSha256BeforeFix": "caec7720a485e0bcf2d6ae4f2174f2714f5bebd9fc424fef2f6f8b9f2b3dee21",
+  "test": "actual Harry08/Nimbus05 adapter removes A-pose, samples shared actions, grips at full-size markers and owns only cloned skeletons",
+  "failedAssertion": "left real palm grip error must be below 0.00002m",
+  "actualErrorMeters": 0.12785106728767842,
+  "beforeForearmRollErrorMeters": 0.12785107099581416,
+  "weight": 0.9999999999999921,
+  "clamped": false,
+  "targetDistanceMeters": 0.36079248403616987,
+  "reachMaximumMeters": 0.5187375747799622,
+  "actualPalmWorld": [10.677833015761394, 4.8052645462796955, -8.222034961352042],
+  "targetGripWorld": [10.659295756042575, 4.7883735864145285, -8.096667657466424],
+  "rootCause": "The solver used joint.quaternion.slerpQuaternions(original, joint.quaternion, weight). Three first copies original into this, overwriting the aliased target before interpolating. Every 0<weight<1 therefore returned the original pose. Flight blends approach but do not exactly reach1, exposing the defect that weight1 tests missed.",
+  "requiredCorrection": "Keep the solved quaternion as this and call .slerp(original,1-weight). Assert actual partial-weight effector motion, joint rotation and lower target residual; do not only assert that a residual is truthfully reported.",
+  "notAccepted": true
+}

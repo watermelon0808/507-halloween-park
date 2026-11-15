@@ -1,0 +1,84 @@
+{
+  "createdAt": "2026-11-15T18:41:47.389Z",
+  "scope": "Independent read-only source review plus two targeted real-asset CPU counterexamples. No source/test edits, full-suite rerun, Blender, browser, GPU or visual acceptance.",
+  "sourcePins": {
+    "src/world-v1/harry-avatar.js": "3da0a0bc443478112fc04f8e59bc0f40e53562cddfd0b52df9cbea87c2049906",
+    "src/world-v1/humanoid-ik.js": "cc16b26246447698fa8172bf61b9f6c1e6fac13ed2abf638267a9d02fecde189",
+    "src/world-v1/humanoid-pose.js": "d3abd0c2f135745a181cbad6b365a963ebde899d9adcda9fb8de2c0694579c8e",
+    "src/avatar.js": "2d99773fdabb5c8497b9c161a49c1008183c642b3ee85d682c89215d4ace9835",
+    "tests/world-v1-harry-avatar.test.mjs": "944c74fc723284df58f05cda6e6f035e344ba0c8e491b66dae0ae724e56534a0"
+  },
+  "inputs": {
+    "character": "assets/production/player-harry-nimbus-k/harry-01/attempt08/harry-player-candidate.glb",
+    "characterSha256": "aa197013532564bab9dc4ef96150b2b2a665e4172a58857af5b29914a40334d6",
+    "runtimeProfile": {
+      "file": "assets/production/player-harry-nimbus-k/harry-01/attempt08/runtime-three-profile.json",
+      "sha256": "54edfadda80f6d1363a8f85e770555ef8ceeb282d8854c8b613399f228ae47e6"
+    },
+    "poseProfile": {
+      "file": "assets/production/player-harry-nimbus-k/harry-01/attempt08/pose-contact-three-profile.json",
+      "sha256": "067db0d7df39e37caa267b243dee780f4654ef0ab3e0556a75ba7b5e13aedc45",
+      "characterSha256": "aa197013532564bab9dc4ef96150b2b2a665e4172a58857af5b29914a40334d6"
+    },
+    "nimbus": "assets/production/player-harry-nimbus-k/nimbus-01/attempt05/nimbus-2000-flight-candidate.glb",
+    "imageDecodeScope": "Actual GLTFLoader geometry/skins/inverse binds; only PNG header dimensions stubbed for createImageBitmap, no image pixel/GPU claim."
+  },
+  "findings": [
+    {
+      "priority": "P1",
+      "title": "Flying cast gesture and pitch are overwritten by unconditional broom IK",
+      "source": "src/world-v1/harry-avatar.js:154-184",
+      "reproduction": "Create two actual08/Nimbus05 avatars, warm180 frames at1/60 with broom:true. Give frozen element-fire actions at absolute start40 with aimPitch+.9 versus-.9. Run73 frames through41.2 with broom:true,moving:true and the unchanged absolute action clocks.",
+      "observed": {
+        "actionRightTargetSeparationMeters": 0.8152623224985786,
+        "hiddenDriverRightHandSeparationMeters": 0.8112316640329338,
+        "actualHarryRightHandSeparationMeters": 6.036220447035817e-8,
+        "positivePitchPalmToBroomGripMeters": 5.576819070141908e-8,
+        "negativePitchPalmToBroomGripMeters": 4.0044118612075546e-8,
+        "positivePitchHand": [
+          2.4689603639327373e-8,
+          0.7995677730016598,
+          -0.48499999382775394
+        ],
+        "negativePitchHand": [
+          1.389801801421342e-8,
+          0.7995677998226214,
+          -0.48500004681618125
+        ]
+      },
+      "cause": "flight>1e-6 makes taking true for both sides, and side.blend converges to1 even while driver applies an element gesture. The later IK re-solves both palms to fixed broom markers, erasing the correctly pitched driver pose.",
+      "minimalCorrection": "Give each hand an explicit casting/holding role using the existing getActionPose phase/weight. Release or blend out broom IK on the casting hand(s), preserve the support-hand role when appropriate, and restore grip continuously in recovery. Do not shift effectAt/recoverAt/endAt or add a restarted action clock.",
+      "missingRegression": "Existing fire subsection checks frozen action/root preservation only. Add moving flight cast at positive/negative pitch through preparation/release/recovery; assert actual Harry palm leaves the grip and follows pitch while the supporting hand remains intentional."
+    },
+    {
+      "priority": "P2",
+      "title": "Same-name mismatched pose profiles are silently accepted",
+      "source": "src/world-v1/harry-avatar.js:24-26,90,106-117",
+      "reproduction": "Pass the actual08 character and correct runtime profile, but clone its pose profile with glbSha256 replaced by64zeroes. All names/values remain valid.",
+      "observed": {
+        "factoryAccepted": true,
+        "runtimeProfileCharacterSha256": "aa197013532564bab9dc4ef96150b2b2a665e4172a58857af5b29914a40334d6",
+        "poseProfileCharacterSha256": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "cause": "The constructor checks semantic names and numeric height only. It never verifies the runtime profile and pose-profile asset identity. Finger rest axes may change with identical names in13, so old rest-to-grip deltas can silently be applied to a new basis.",
+      "minimalCorrection": "At creation, reject inconsistent runtime/pose profile glbSha256 (and corresponding raw profile identity where provided). The caller must verify/stamp the actual loaded GLB SHA or the constructor must compare actual rest basis against the supplied profile; do not infer compatibility from bone names alone. These checks belong at load/creation, not each frame.",
+      "actual13Scope": "13 is in progress and its new runtime pose-contact profile was not available in this audit. No claim that this finding proves the in-progress13 deltas themselves wrong."
+    }
+  ],
+  "reviewedWithoutNewCounterexample": {
+    "partialWeightAlias": "The prior slerpQuaternions(original,this,t) alias is removed. Current solver keeps solved quaternion as this and slerps back to originals; writes use distinct scratch quaternions. No equivalent alias found in inspected current paths.",
+    "restAndRoot": "Target hip source is the explicit true-hip child; per-model bridge uses absolute options.time without modifying action objects or player group transform. Constructor calibrates downward driver limbs separately from authored rest. Existing tests cover neutral pelvis and root immutability; not independently rerun here.",
+    "handPairing": "Current pose-row suffixL maps to driver.getHandGrip(left), otherwise right. Actual08 finger keys carryL/R suffixes, so that pairing is consistent. External loopAxisX is a hardcoded grip-frame assumption; actual13 finger-surface contact still requires the new authored profile and review.",
+    "cloningAndDisposal": "SkeletonUtils clone gives independent target bones/skeletons while geometry/materials remain shared. dispose guards repeated calls, disposes only collected target skeleton resources and removes the hidden driver; no shared geometry/material disposal in the reviewed adapter.",
+    "transitionScope": "Arm displayed-quaternion joins are bounded by8rad/s on semantic key/clock reversal, including zero-dt role changes. This does not fix the flying cast role overwrite or prove body/cloth/finger transitions visually."
+  },
+  "existingFocusedRecord": {
+    "file": "output/harry-avatar-candidate-runtime-focused-verification.log",
+    "sha256": "442d7d69ab1b5f34c6203c30fd20d943b8098008df0e75e13cae624fde87ea5c",
+    "reportedPasses": 51,
+    "rerunByReviewer": false,
+    "meaning": "Numerical focused evidence only; does not accept plastic face, cloth interpenetration, finger contact or actual browser animation."
+  },
+  "runtimeIntegrated": false,
+  "visualAccepted": false
+}

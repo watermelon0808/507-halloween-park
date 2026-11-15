@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import { Object3D, Bone, Matrix4, Quaternion, Vector3 } from 'three';
 import { captureHumanoidDriverRest, createHumanoidPoseBridge } from '../src/world-v1/humanoid-pose.js';
 
@@ -109,4 +111,43 @@ test('a bone used as the avatar root cannot be driven by its own binding', () =>
   const rest = captureHumanoidDriverRest(driverRoot, [source]);
   assert.throws(() => createHumanoidPoseBridge({ root, driverRoot, driverRest: rest,
     bindings: [{ bone: root, source }] }), /Invalid or duplicate/);
+});
+
+test('actual Harry07 float32 bone transforms preserve their neutral pose without accepting authored stretch', () => {
+  const bytes = fs.readFileSync(new URL('../assets/production/player-harry-nimbus-k/harry-01/attempt07/harry-player-candidate.glb', import.meta.url));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), '2249a686f2afdb04f8a0eeb723f4ba3ae788ba9f6cc723abd2a88865919c6eea');
+  assert.equal(bytes.readUInt32LE(0), 0x46546c67);
+  const document = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)));
+  const joints = new Set(document.skins.flatMap(skin => skin.joints));
+  const nodes = document.nodes.map((data, index) => {
+    const node = joints.has(index) ? new Bone() : new Object3D();
+    node.name = data.name ?? '';
+    if (data.matrix) new Matrix4().fromArray(data.matrix).decompose(node.position, node.quaternion, node.scale);
+    else {
+      if (data.translation) node.position.fromArray(data.translation);
+      if (data.rotation) node.quaternion.fromArray(data.rotation);
+      if (data.scale) node.scale.fromArray(data.scale);
+    }
+    return node;
+  });
+  document.nodes.forEach((data, index) => data.children?.forEach(child => nodes[index].add(nodes[child])));
+  const root = new Object3D(), driverRoot = new Object3D(), source = new Object3D();
+  document.scenes[document.scene ?? 0].nodes.forEach(index => root.add(nodes[index]));
+  driverRoot.add(source); root.updateWorldMatrix(true, true);
+  const bones = [...joints].map(index => nodes[index]), before = bones.map(bone => relative(bone, root));
+  const rest = captureHumanoidDriverRest(driverRoot, [source]);
+  const bridge = createHumanoidPoseBridge({ root, driverRoot, driverRest: rest, bindings: bones.map(bone => ({bone, source})) });
+  for (let frame = 0; frame < 120; frame++) bridge.update();
+  for (const [index, bone] of bones.entries()) {
+    const actual = relative(bone, root);
+    assert.ok(actual.elements.every(Number.isFinite));
+    const actualRotation = rotation(actual), priorRotation = rotation(before[index]);
+    const angularError = actualRotation.clone().normalize().angleTo(priorRotation.clone().normalize());
+    assert.ok(angularError < 1e-5, `${bone.name} neutral rotation error=${angularError}; decomposed quaternion norms=${actualRotation.length()},${priorRotation.length()}`);
+    assert.ok(new Vector3().setFromMatrixPosition(actual).distanceTo(new Vector3().setFromMatrixPosition(before[index])) < 1e-5, bone.name + ' neutral position');
+  }
+  const thigh = nodes.find(node => node.name === 'HARRY_Thigh.L');
+  thigh.scale.x *= 1.05;
+  assert.throws(() => createHumanoidPoseBridge({ root, driverRoot, driverRest: rest,
+    bindings: [{bone: thigh, source}] }), /applied uniform positive scale/);
 });

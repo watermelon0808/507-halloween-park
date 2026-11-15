@@ -1,0 +1,153 @@
+{
+  "schema": "mpfb-official-feasibility-research-1",
+  "checkedDateLocal": "2026-11-16",
+  "scope": {
+    "mode": "official documentation and version-pinned source inspection only",
+    "installed": false,
+    "executedAddon": false,
+    "startedBlender": false,
+    "downloadedAddonOrAssetArchive": false,
+    "modifiedBuilderRuntimeOrAttempt15": false,
+    "sourceTextRead": "Small documentation and source files; one 3,026,778-byte JSON weight definition was parsed in memory. No packages were saved or executed."
+  },
+  "verdict": {
+    "recommendation": "Promising replacement authoring foundation for one isolated human-character pilot, not an accepted replacement asset yet.",
+    "helpsWith": [
+      "Consistent child/adult proportions and detailed facial shape controls on one supported topology",
+      "Matching body UV and skin assets instead of applying an unrelated atlas to the official Blender base",
+      "An authored game skeleton with existing finger weights instead of hand-invented finger bones and global nearest-bone assignment",
+      "Repeatable saved human presets and fitting/refitting of compatible clothes"
+    ],
+    "doesNotSupply": [
+      "Daniel Radcliffe's film likeness or an approved Harry Potter model",
+      "A finished short messy film hairstyle, Hogwarts uniform, Nimbus grip pose or correct robe deformation",
+      "A validated glTF skin/material/animation pipeline for this game",
+      "Automatic authoring of ghosts, animals or the other nonhuman cast",
+      "Guaranteed quality or performance for twenty characters"
+    ],
+    "localBlender52Status": "not installed or tested; official compatibility claims and a known 5.2 bug are recorded separately"
+  },
+  "release": {
+    "version": "2.0.18",
+    "releaseDate": "2026-10-10",
+    "extensionListing": "https://extensions.blender.org/add-ons/mpfb/",
+    "advertisedArchiveSize": "43.8 MB (rounded official listing; no archive byte size or digest independently checked)",
+    "releaseNotes": "https://static.makehumancommunity.org/mpfb/releases/release_2018.html",
+    "repository": "https://github.com/makehumancommunity/mpfb2",
+    "tag": "v2.0.18",
+    "tagCommit": "d0a32e57a7f915cb2f2b95410e2117648c7bbb7e",
+    "tagEvidence": "https://api.github.com/repos/makehumancommunity/mpfb2/tags?per_page=12",
+    "manifest": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/src/mpfb/blender_manifest.toml",
+    "manifestMinimumBlender": "4.2.0",
+    "manifestMaximumBlender": null,
+    "manifestCodeLicense": "SPDX:GPL-3.0-or-later",
+    "permissions": ["files: load and save data", "network: optional local MakeHuman connection"]
+  },
+  "licenses": {
+    "primaryDeclaration": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/LICENSE.md",
+    "assetLicense": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/LICENSE.ASSETS.md",
+    "codeLicense": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/LICENSE.CODE.md",
+    "bundledAssetScope": "The project's license declaration assigns CC0 to its bundled basemesh/proxies, targets, textures, MHCLO clothes, rigs, poses, expressions and mesh metadata; addon program logic is GPLv3-or-later.",
+    "outputDeclaration": "The project distinguishes generated graphical output from addon program code.",
+    "externalAssets": "Do not extend the bundled-asset declaration to arbitrary community downloads. The official system pack lists asset-level CC0 entries; inspect the actual selected files and retain provenance when downloaded later.",
+    "likenessLimit": "CC0 technical source assets do not supply or certify the film character's appearance, identity or separate third-party rights."
+  },
+  "authoringApi": {
+    "pinnedHumanSource": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/src/mpfb/services/humanservice.py",
+    "pinnedTargetSource": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/src/mpfb/services/targetservice.py",
+    "scriptExamples": "https://github.com/makehumancommunity/mpfb2/tree/v2.0.18/script_samples",
+    "moduleImport": "Use the official script_samples dynamic import approach for modules whose suffix is mpfb.services.humanservice or mpfb.services.targetservice; do not assume a fixed Blender extension package prefix.",
+    "calls": [
+      "TargetService.get_default_macro_info_dict()",
+      "HumanService.create_human(mask_helpers=True, detailed_helpers=True, extra_vertex_groups=True, feet_on_ground=True, scale=0.1, macro_detail_dict=None)",
+      "HumanObjectProperties.set_value(property_name, value, entity_reference=basemesh)",
+      "TargetService.reapply_macro_details(basemesh, remove_zero_weight_targets=True)",
+      "TargetService.load_target(blender_object, full_path, weight=0.0, name=None) [weight and name are keyword-only]",
+      "HumanService.add_builtin_rig(basemesh, rig_name, import_weights=True) [import_weights is keyword-only]",
+      "AssetService.find_asset_absolute_path(filename, asset_subdir='skins')",
+      "HumanService.set_character_skin(mhmat_file, basemesh, skin_type='GAMEENGINE')",
+      "HumanService.add_mhclo_asset(mhclo_file, basemesh, asset_type='Clothes', set_up_rigging=True, interpolate_weights=True, import_weights=True)",
+      "HumanService.refit(blender_object)"
+    ],
+    "macroFields": ["gender", "age", "muscle", "weight", "proportions", "height", "cupsize", "firmness", "race"],
+    "ageLimit": "Age is a normalized macro control, not an asserted exact year-to-slider conversion in this research. A film-age youth still needs measured proportions and front/side-reference review.",
+    "faceControls": "Vertex-offset targets become Blender shape keys. Official modeling documentation demonstrates nose detail controls and symmetry; 2.0.18 exposes 31 asymmetry sliders. These are parameterized authoring controls, not face recognition or a film-face generator.",
+    "modelingDoc": "https://static.makehumancommunity.org/mpfb/docs/characters/modeling.html",
+    "noApiExecution": true
+  },
+  "rigAndWeights": {
+    "rigDoc": "https://static.makehumancommunity.org/mpfb/docs/characters/rig.html",
+    "pinnedDirectoryMetadata": "https://api.github.com/repos/makehumancommunity/mpfb2/contents/src/mpfb/data/rigs/standard?ref=v2.0.18",
+    "standardRigNames": ["default", "default_no_toes", "cmu_mb", "game_engine", "game_engine_with_breast", "mixamo", "mixamo_unity", "openpose"],
+    "recommendedPilot": "game_engine; compare its deformation with default before committing. Rigify is an optional authoring rig, not a runtime dependency.",
+    "gameRig": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/src/mpfb/data/rigs/standard/rig.game_engine.json",
+    "gameRigBytes": 40936,
+    "actualBoneCount": 53,
+    "actualFingerBoneCount": 30,
+    "semanticNames": {
+      "root": "Root",
+      "hips": "pelvis",
+      "spine": ["spine_01", "spine_02", "spine_03"],
+      "neck": "neck_01",
+      "head": "head",
+      "leftArm": ["clavicle_l", "upperarm_l", "lowerarm_l", "hand_l"],
+      "rightArm": ["clavicle_r", "upperarm_r", "lowerarm_r", "hand_r"],
+      "leftLeg": ["thigh_l", "calf_l", "foot_l", "ball_l"],
+      "rightLeg": ["thigh_r", "calf_r", "foot_r", "ball_r"],
+      "fingers": "thumb/index/middle/ring/pinky each have _01_, _02_, _03_ segments with l/r suffixes"
+    },
+    "weights": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/src/mpfb/data/rigs/standard/weights.game_engine.json",
+    "weightsBytes": 3026778,
+    "actualWeightGroupCount": 53,
+    "actualNonemptyFingerWeightGroups": 30,
+    "actualFingerGroupEntryRange": [115, 252],
+    "weightEvidenceLimit": "Parsed the actual pinned JSON and found nonempty definitions for all 30 finger groups. This is data availability, not a local posed-skin or influence-normalization quality acceptance.",
+    "weightLoader": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/src/mpfb/services/rigservice.py",
+    "weightLoaderFinding": "RigService.load_weights creates bone-named vertex groups from saved per-vertex weights; the builtin-rig API imports these by default.",
+    "integrationWork": "Export actual rest matrices, axis conversion, semantic mapping, height/eye level, hand sockets and authored grip deltas from the new asset. Existing Harry bone names/rest transforms, current puppet dimensions, and the existing robe helper schema cannot be assumed compatible."
+  },
+  "skinAndUv": {
+    "packPage": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+    "packVersion": null,
+    "packVersionLimit": "The official pack page is unversioned. No archive digest, internal file inventory or current HTTP byte length was checked.",
+    "advertisedPackSize": "267 mb (official page label)",
+    "downloadUrls": [
+      "https://files2.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+      "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip"
+    ],
+    "selectedCandidateNames": ["young_caucasian_male", "young_caucasian_male2", "blue", "bluegreen", "deepblue"],
+    "listedCandidateLicense": "CC0",
+    "skinExample": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/script_samples/05_setting_skin.py",
+    "matchingFinding": "The official example loads a system-pack .mhmat onto an MPFB-created base. Targets change positions while preserving that base's topology and UV correspondence. This is a coherent asset family, unlike mixing our current unrelated Blender human UV with these textures.",
+    "nativeSource": "https://raw.githubusercontent.com/makehumancommunity/mpfb2/v2.0.18/src/mpfb/services/objectservice.py",
+    "nativeSourceFinding": "The body loader imports the bundled base.obj; the selected MPFB skin must remain on that matching native base/UV, or be explicitly rebaked to a new atlas.",
+    "gameMaterialLimit": "GAMEENGINE is a simplified export-oriented material option. Blender procedural skin, SSS, hair geometry nodes and eye shaders are not guaranteed to export identically to Three.js glTF; bake/inspect the actual export.",
+    "doNotMix": "MPFB target vertex indices, rig weights and skin UV are not directly reusable on GEO-body_male_realistic from the separate Blender Foundation base. Do not overwrite attempt15's skin, weights or topology with them."
+  },
+  "blender52Compatibility": {
+    "localVersionKnownFromExistingProject": "Blender 5.2.2 LTS",
+    "localMpfbTested": false,
+    "advertised": "Blender 4.2 LTS and newer; manifest has a minimum and no maximum.",
+    "releaseNoteEvidence": "2.0.18 documents geometry-nodes modifier input access and EEVEE identifier fixes, and says its hair editor works across 4.2 through 5.2. This is upstream author evidence, not our local verification.",
+    "knownIssue": {
+      "url": "https://github.com/makehumancommunity/mpfb2/issues/453",
+      "api": "https://api.github.com/repos/makehumancommunity/mpfb2/issues/453",
+      "observedState": "open",
+      "observedUpdatedAt": "2026-10-28T04:15:49Z",
+      "observedLabels": ["bug", "fix exists - testing needed"],
+      "report": "MPFB 2.0.18 / Blender 5.2 / Fedora 44 flatpak: sculpt normal baking raises missing RenderSettings.use_bake_multires.",
+      "limit": "This report does not prove basic body creation or rigging fails on Windows. It does prevent an unqualified all-features-on-5.2 claim. No unreleased patch was installed or tested."
+    }
+  },
+  "nextPilotGatesNotRun": [
+    "Preserve all existing Harry attempts; use an isolated portable Blender user-extension directory, with no change to the user's installed Blender configuration.",
+    "Record the downloaded extension and selected pack file digests and their actual license files before installation/execution.",
+    "Create one youth on MPFB native topology, preserve native UV, select a matching skin and game_engine rig; measure feet-zero, height and eye level from actual geometry.",
+    "Inspect face front/side/three-quarter against the film reference. Parametric age alone does not approve likeness, hair, skin or cloth.",
+    "Render and inspect neutral, raised arms, pronation and real Nimbus riding with authored grip; check elbows, shoulders, wrists, all fingers and clothing containment.",
+    "Create well-fitted separate uniform panels and transfer/author clothing weights; MPFB fitting does not remove the need for manual robe/cuff and collar correction.",
+    "Export a controlled GLB and check normalized skin influences, inverse binds, semantic rest transforms, material/texture decoding, eyes, fingers, mesh cost and file size in real Three.js.",
+    "Only after one accepted human pilot, use saved presets for diverse human roles; evaluate nonhuman characters as separate authoring tasks."
+  ],
+  "status": "research complete; adoption and local compatibility remain pending an explicitly coordinated isolated pilot"
+}
