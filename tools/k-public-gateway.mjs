@@ -1,23 +1,28 @@
 import http from 'node:http';
-import net from 'node:net';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {gzip} from 'node:zlib';
+import {promisify} from 'node:util';
 import QRCode from 'qrcode';
+import WebSocket,{WebSocketServer} from 'ws';
 
 const ROOT=path.resolve(import.meta.dirname,'..'),STATE=path.join(ROOT,'.runtime/world-v1-k-tunnel.json');
 const BACKEND={hostname:'127.0.0.1',port:8796};
 const ACCESS='/assets/world-v1/preview/access.json',QR='/assets/world-v1/preview/k-public-join.png';
+const gzipAsync=promisify(gzip),GZIP_PROTOCOL='twilight-gzip-v1';
 
-// This local access adapter changes no frozen game files. All game bytes and
-// WebSocket frames still come from the fixed, already verified K backend.
-export async function createKPublicGateway({port=8799,stateFile=STATE}={}){
- const agent=new http.Agent({keepAlive:true,maxSockets:128,maxFreeSockets:16}),connections=new Set();let qrCache=null;
+// This local access adapter changes no frozen game files. Game payload bytes
+// still come from the fixed backend; only the downstream wire is compressed.
+export async function createKPublicGateway({port=8799,stateFile=STATE,backendPort=BACKEND.port}={}){
+ if(!Number.isInteger(backendPort)||backendPort<1||backendPort>65535)throw new TypeError('Invalid loopback backend port');
+ const backend={...BACKEND,port:backendPort},agent=new http.Agent({keepAlive:true,maxSockets:128,maxFreeSockets:16}),connections=new Set(),relays=new Set();let qrCache=null;
+ const wss=new WebSocketServer({noServer:true,autoPong:false,maxPayload:8192,closeTimeout:3000,handleProtocols:protocols=>protocols.has(GZIP_PROTOCOL)?GZIP_PROTOCOL:false,perMessageDeflate:{threshold:1024,serverNoContextTakeover:true,clientNoContextTakeover:true,concurrencyLimit:4,zlibDeflateOptions:{level:1}}});
  async function current(){
   const state=JSON.parse((await fs.readFile(stateFile,'utf8')).replace(/^\uFEFF/,''));
-  if(state.build!=='20261115K'||state.ready!==true)throw Error('not ready');
+  if(!['20261115K','20261115K1'].includes(state.build)||state.ready!==true)throw Error('not ready');
   const origin=new URL(state.publicOrigin),game=new URL(state.gameUrl);
-  if(origin.protocol!=='https:'||origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash||game.origin!==origin.origin||game.pathname!=='/public/world-v1.html'||game.searchParams.get('room')!=='CLASS507'||game.searchParams.get('v')!=='20261115K'||game.username||game.password||game.hash)throw Error('invalid public route');
+  if(origin.protocol!=='https:'||origin.username||origin.password||origin.pathname!=='/'||origin.search||origin.hash||game.origin!==origin.origin||game.pathname!=='/public/world-v1.html'||game.searchParams.get('room')!=='CLASS507'||game.searchParams.get('v')!==state.build||game.username||game.password||game.hash)throw Error('invalid public route');
   return{publicOrigin:origin.origin,gameUrl:game.href};
  }
  function reply(req,res,status,type,body){
@@ -37,7 +42,7 @@ export async function createKPublicGateway({port=8799,stateFile=STATE}={}){
    return;
   }
   let incoming;
-  const upstream=http.request({...BACKEND,path:req.url,method:req.method,headers:req.headers,agent},response=>{
+  const upstream=http.request({...backend,path:req.url,method:req.method,headers:req.headers,agent},response=>{
    incoming=response;res.writeHead(response.statusCode,response.statusMessage,response.rawHeaders);response.pipe(res);response.on('error',()=>res.destroy());
   });
   upstream.setTimeout(120000,()=>upstream.destroy(new Error('backend inactive')));
@@ -47,22 +52,45 @@ export async function createKPublicGateway({port=8799,stateFile=STATE}={}){
  server.on('connection',socket=>{connections.add(socket);socket.on('error',()=>socket.destroy());socket.once('close',()=>connections.delete(socket));});
  server.on('upgrade',(req,client,head)=>{
   if(req.url!=='/ws'){client.end('HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n');return;}
-  client.pause();client.setNoDelay(true);const upstream=net.connect(BACKEND.port,BACKEND.hostname);upstream.setNoDelay(true);connections.add(upstream);let connected=false;
-  const connectTimer=setTimeout(()=>upstream.destroy(new Error('backend connect timeout')),10000);
-  const destroy=()=>{clearTimeout(connectTimer);upstream.destroy();client.destroy();};
-  client.once('close',destroy);client.on('error',destroy);upstream.once('close',()=>{connections.delete(upstream);destroy();});
-  upstream.on('error',()=>{if(!connected&&!client.destroyed)client.end('HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\nConnection: close\r\n\r\n');else client.destroy();});
-  upstream.setTimeout(120000,destroy);
-  upstream.once('connect',()=>{
-   connected=true;clearTimeout(connectTimer);
-   const headers=[];for(let i=0;i<req.rawHeaders.length;i+=2)headers.push(req.rawHeaders[i]+': '+req.rawHeaders[i+1]);
-   upstream.write(req.method+' '+req.url+' HTTP/'+req.httpVersion+'\r\n'+headers.join('\r\n')+'\r\n\r\n');if(head.length)upstream.write(head);
-   upstream.pipe(client);client.pipe(upstream);client.resume();
+  client.setNoDelay(true);
+  wss.handleUpgrade(req,client,head,downstream=>{
+   const upstream=new WebSocket('ws://'+backend.hostname+':'+backend.port+'/ws',{perMessageDeflate:false,autoPong:false,maxPayload:8*1024*1024,handshakeTimeout:10000,closeTimeout:3000});
+   const pair={downstream,upstream};relays.add(pair);let ending=false;
+   const terminate=()=>{downstream.terminate();upstream.terminate();relays.delete(pair);};
+   const fail=()=>{if(ending)return;ending=true;downstream.close(1011,'K backend connection failed');upstream.terminate();setTimeout(terminate,3100).unref();};
+   for(const[from,to]of[[downstream,upstream],[upstream,downstream]]){
+    const queue=[];let bytes=0,sending=false,paused=false;
+    function drain(){
+     if(ending||sending||to.readyState!==WebSocket.OPEN||!queue.length)return;
+     const entry=queue.shift();sending=true;
+     if(entry.kind==='close'){bytes-=entry.size;sending=false;ending=true;to.close(entry.code===1005?1000:entry.code===1006?1011:entry.code,entry.data);setTimeout(terminate,3100).unref();return;}
+     const done=error=>{sending=false;bytes-=entry.size;if(error){fail();return;}if(paused&&bytes<128*1024){paused=false;from.resume();}drain();};
+     if(entry.kind==='message'){
+      const appGzip=to===downstream&&downstream.protocol===GZIP_PROTOCOL;
+      if(appGzip&&!entry.binary&&entry.data.length>=1024){gzipAsync(entry.data,{level:1}).then(data=>{if(ending)return;to.send(data,{binary:true,compress:false},done);},done);}
+      else to.send(entry.data,{binary:entry.binary,compress:to===downstream&&!appGzip},done);
+     }else to[entry.kind](entry.data,undefined,done);
+    }
+    function enqueue(kind,data,binary=false,code){
+     if(ending)return;const size=data.length+16;
+     // Bound stalled-peer memory without discarding or reordering snapshots.
+     if(bytes+size>2*1024*1024||queue.length>=512){ending=true;downstream.close(1013,'Connection too slow; reconnect');upstream.close(1013,'Connection too slow; reconnect');setTimeout(terminate,3100).unref();return;}
+     queue.push({kind,data,binary,size,code});bytes+=size;
+     if(!paused&&(to.readyState!==WebSocket.OPEN||bytes>=256*1024)){paused=true;from.pause();}drain();
+    }
+    from.on('message',(data,binary)=>enqueue('message',data,binary));
+    // Keep the backend's real browser round-trip measurement: never auto-pong
+    // on either relay leg, and preserve control payloads in both directions.
+    from.on('ping',data=>enqueue('ping',data));from.on('pong',data=>enqueue('pong',data));
+    to.on('open',()=>{if(paused&&bytes<128*1024){paused=false;from.resume();}drain();});
+    from.on('error',fail);
+    from.on('close',(code,reason)=>{if(!ending&&to.readyState!==WebSocket.CLOSED)enqueue('close',reason,false,code);if(downstream.readyState===WebSocket.CLOSED&&upstream.readyState===WebSocket.CLOSED)relays.delete(pair);});
+   }
   });
  });
  server.headersTimeout=30000;server.requestTimeout=120000;
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',()=>{server.off('error',reject);resolve();});});
- return{server,host:'127.0.0.1',port:server.address().port,backend:'http://127.0.0.1:8796',async close(){agent.destroy();for(const socket of connections)socket.destroy();await new Promise(resolve=>server.close(resolve));}};
+ return{server,host:'127.0.0.1',port:server.address().port,backend:'http://127.0.0.1:'+backend.port,async close(){agent.destroy();for(const pair of relays){pair.downstream.terminate();pair.upstream.terminate();}for(const socket of connections)socket.destroy();await Promise.all([new Promise(resolve=>wss.close(resolve)),new Promise(resolve=>server.close(resolve))]);}};
 }
 
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){

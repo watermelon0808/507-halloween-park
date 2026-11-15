@@ -1,0 +1,263 @@
+{
+  "checkedAt": "2026-11-15T01:20:38.586Z",
+  "scope": "Deterministic 60Hz client / 20Hz server simulation using actual shared input scheduling and physics, ordered bidirectional delay, native synchronize-old-input then emit-new-edge behavior; not public-network or twenty-device evidence.",
+  "changedFiles": [
+    "src/world-v1/motion.js",
+    "src/world-v1/game-rules.js",
+    "tests/world-v1-wan-prediction.test.mjs"
+  ],
+  "rootCause": "Server snapshots were replayed by server wall-clock time against client input history despite uplink command delay. Turning and release selected a different portion of movement history.",
+  "fix": "Expose trusted actual-consumed input frame.at alongside acknowledged lastSeq; map it to client input history before replaying free locomotion. Future queued controls and fake client timing cannot supply the field. Existing peer wire allowlist excludes it without a wire source change.",
+  "cases": [
+    {
+      "before": {
+        "rtt": 0.15,
+        "jitter": 0,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 1.53620949522633,
+        "maxReverse": 0,
+        "maxError": 0.9149924501375537,
+        "stopDrift": 0.7333335876140055,
+        "finalError": 0.3847032210613957
+      },
+      "after": {
+        "rtt": 0.15,
+        "jitter": 0,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 0.47975693793262003,
+        "maxReverse": 0,
+        "maxError": 0.38429476400405904,
+        "stopDrift": 0.1333332061767578,
+        "finalError": 0.3826163996556921
+      },
+      "timelineRebases": 152
+    },
+    {
+      "before": {
+        "rtt": 0.3,
+        "jitter": 0,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 2.544947362991081,
+        "maxReverse": 0,
+        "maxError": 1.4925888088869306,
+        "stopDrift": 1.3466663358404958,
+        "finalError": 0.3677466050388005
+      },
+      "after": {
+        "rtt": 0.3,
+        "jitter": 0,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 0.47757517060517735,
+        "maxReverse": 0,
+        "maxError": 0.37713675971932786,
+        "stopDrift": 0.14232074099360403,
+        "finalError": 0.36774660499032674
+      },
+      "timelineRebases": 146
+    },
+    {
+      "before": {
+        "rtt": 0.5,
+        "jitter": 0,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 3.7476567489471786,
+        "maxReverse": 0,
+        "maxError": 2.284340937207984,
+        "stopDrift": 2.1333332018045716,
+        "finalError": 0.37713824564203957
+      },
+      "after": {
+        "rtt": 0.5,
+        "jitter": 0,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 0.4775755786414488,
+        "maxReverse": 0,
+        "maxError": 0.37713932923269583,
+        "stopDrift": 0.1333332061767578,
+        "finalError": 0.3771380527850944
+      },
+      "timelineRebases": 138
+    },
+    {
+      "before": {
+        "rtt": 0.15,
+        "jitter": 0.08,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 2.5494693786716325,
+        "maxReverse": 0,
+        "maxError": 1.0933342944146072,
+        "stopDrift": 1.3466663359954616,
+        "finalError": 0.3978533307153958
+      },
+      "after": {
+        "rtt": 0.15,
+        "jitter": 0.08,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 1.8774426718590453,
+        "maxReverse": 0,
+        "maxError": 0.983572065863143,
+        "stopDrift": 1.0847082302070952,
+        "finalError": 0.39785333072092344
+      },
+      "timelineRebases": 147
+    },
+    {
+      "before": {
+        "rtt": 0.3,
+        "jitter": 0.08,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 2.9451937076646737,
+        "maxReverse": 0,
+        "maxError": 1.6933342814041508,
+        "stopDrift": 1.9466667170407241,
+        "finalError": 0.4007456705284547
+      },
+      "after": {
+        "rtt": 0.3,
+        "jitter": 0.08,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 3.105985368927691,
+        "maxReverse": 0,
+        "maxError": 1.0008145539850375,
+        "stopDrift": 0.6430474867685092,
+        "finalError": 0.40074567067878436
+      },
+      "timelineRebases": 140
+    },
+    {
+      "before": {
+        "rtt": 0.5,
+        "jitter": 0.08,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 3.689552589990512,
+        "maxReverse": 0,
+        "maxError": 2.4933314378112605,
+        "stopDrift": 2.746665938268496,
+        "finalError": 0.40074439599317246
+      },
+      "after": {
+        "rtt": 0.5,
+        "jitter": 0.08,
+        "mode": "walk",
+        "sprint": true,
+        "maxSide": 2.660390865811451,
+        "maxReverse": 0,
+        "maxError": 0.9877754610507026,
+        "stopDrift": 0.3340289976120981,
+        "finalError": 0.4214464463353652
+      },
+      "timelineRebases": 133
+    },
+    {
+      "before": {
+        "rtt": 0.5,
+        "jitter": 0,
+        "mode": "walk",
+        "sprint": false,
+        "maxSide": 1.8099669413237505,
+        "maxReverse": 0,
+        "maxError": 1.0850619451831662,
+        "stopDrift": 1.0133332721203878,
+        "finalError": 0.17914066578209042
+      },
+      "after": {
+        "rtt": 0.5,
+        "jitter": 0,
+        "mode": "walk",
+        "sprint": false,
+        "maxSide": 0.22684839985515715,
+        "maxReverse": 0,
+        "maxError": 0.17914118138584806,
+        "stopDrift": 0.06333327293395996,
+        "finalError": 0.17914057507322995
+      },
+      "timelineRebases": 138
+    },
+    {
+      "before": {
+        "rtt": 0.5,
+        "jitter": 0,
+        "mode": "fly",
+        "sprint": false,
+        "maxSide": 3.875370409396054,
+        "maxReverse": 0,
+        "maxError": 2.9696432108557613,
+        "stopDrift": 2.7733331494298525,
+        "finalError": 0.4902797264369765
+      },
+      "after": {
+        "rtt": 0.5,
+        "jitter": 0,
+        "mode": "fly",
+        "sprint": false,
+        "maxSide": 0.6208482522333718,
+        "maxReverse": 0,
+        "maxError": 0.4902814767336322,
+        "stopDrift": 0.17333282058612554,
+        "finalError": 0.4902797164389863
+      },
+      "timelineRebases": 138
+    },
+    {
+      "before": {
+        "rtt": 0.5,
+        "jitter": 0,
+        "mode": "fly",
+        "sprint": true,
+        "maxSide": 3.4080625534147644,
+        "maxReverse": 0,
+        "maxError": 5.710848820267086,
+        "stopDrift": 5.333249589787663,
+        "finalError": 0.9428496420090712
+      },
+      "after": {
+        "rtt": 0.5,
+        "jitter": 0,
+        "mode": "fly",
+        "sprint": true,
+        "maxSide": 1.193938946601064,
+        "maxReverse": 0,
+        "maxError": 0.9428489937081248,
+        "stopDrift": 0.3333323472810079,
+        "finalError": 0.9428456085262468
+      },
+      "timelineRebases": 138
+    }
+  ],
+  "gates": {
+    "constantRTTSprintReleaseUnderPoint2Metres": true,
+    "constantRTTSprintLateralUnderPoint6MetresPerSecond": true,
+    "allJitterCasesReduceReleaseDriftAndMaximumPositionError": true,
+    "allCasesNoHeldBackwardsOrHardSnaps": true
+  },
+  "safety": "Blocked states, travel, boarding, mode changes, airborne walking, jump and broom choreography retain the original authoritative path. Moving element casts keep their absolute effect clocks and live replayed aim.",
+  "tests": {
+    "currentBundle": "output/K1-network-motion-final-tests.txt",
+    "currentBundlePassed": 27,
+    "currentBundleFailed": 0,
+    "additionalAfterBundle": "Separate focused run passed trusted consumed timing, action/airborne/mode safety, and moving-element absolute-clock/live-aim checks (3 passed). Full repository suite belongs to parent.",
+    "priorBroaderBundle": "output/K1-network-motion-tests.txt (36 passed, including actual injected-clock socket and edge server checks; before native-edge fixture refinement)"
+  },
+  "limitations": [
+    "Variable uplink delay still changes the authoritative path. No playback buffer, speed change, or permanent display offset was added.",
+    "At 300ms RTT plus/minus 80ms jitter, maximum lateral correction rises from about 2.95 to 3.11m/s while maximum position error and release drift fall. Not every instantaneous jitter metric improves.",
+    "Residual release drift under plus/minus 80ms jitter is recorded in cases. Do not claim all network lag is eliminated.",
+    "No source asset, renderer quality, frozen K file, live process, or public URL changed by this subtask."
+  ],
+  "sha256": {
+    "src/world-v1/motion.js": "7fe60629c19d95e8449954e5e6341334553e4d3f476cea42ded39b920dabb8be",
+    "src/world-v1/game-rules.js": "9249af6ca1d2ca15c03d6503347e2fea2a270c45323b3d9609dbcae636f2c698",
+    "tests/world-v1-wan-prediction.test.mjs": "58346d6d9738d029fe427b559be3b970f590890e4a3f3f4d68dce71adc6da89a"
+  }
+}

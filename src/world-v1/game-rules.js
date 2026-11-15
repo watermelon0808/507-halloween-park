@@ -175,14 +175,19 @@ export function advanceWorldPlayerToTime(state,input,time,environment={}){
   let p=state.updatedAt<start?{...state,updatedAt:start}:state;
   let cursor=-1;
   for(let i=0;p.updatedAt<time&&i<6+(history?.length??0)*2;i++){
-    const from=p.updatedAt;let sample=time-from<=.050001?time:from+.05,controls=input;
+    const from=p.updatedAt;let sample=time-from<=.050001?time:from+.05,controls=input,consumedAt=null;
     if(history){
       while(cursor+1<history.length&&history[cursor+1].at<=from)cursor++;
       const frame=history[cursor],next=history[cursor+1]?.at,lease=Number.isFinite(frame?.leaseSeconds)?clamp(frame.leaseSeconds,WORLD_LIMITS.inputTimeout,WORLD_INPUT_GRACE.maximum):inputLease,expiry=frame?frame.at+lease:-Infinity;
       if(next>from)sample=Math.min(sample,next);if(expiry>from)sample=Math.min(sample,expiry);
       controls=frame&&from<expiry?frame.input:{seq:Math.max(0,p.lastSeq),forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false};
+      if(frame&&from<expiry)consumedAt=frame.at;
     }
     p=advanceWorldPlayer(p,controls,sample-from,sample,environment);
+    // This is the frame the solver actually consumed, never the newest queued
+    // input. Its trusted receipt time lets prediction align an acknowledged
+    // command with the client's own history rather than a delayed wall clock.
+    p.lastInputAt=consumedAt;
   }
   return p;
 }

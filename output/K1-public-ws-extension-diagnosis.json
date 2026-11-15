@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-11-15T01:25:45.240Z",
+  "build": "20261115K1",
+  "gatewayPid": 92264,
+  "cloudflaredPid": 143432,
+  "gatewaySourceSha256": "c2128008e7f8d83b4a9596cb3b778efd3bb6266999a1c79b854fddabfc4ea59c",
+  "publicCompressionActive": false,
+  "probes": [
+    {
+      "path": "host to active localhost gateway 8799",
+      "handshakeStatus": 101,
+      "extensionHeader": "permessage-deflate; server_no_context_takeover; client_no_context_takeover",
+      "negotiatedExtension": "permessage-deflate",
+      "applicationMessages": 32,
+      "decodedBytes": 313388,
+      "actualSocketReadBytes": 84243
+    },
+    {
+      "path": "same host through current public Quick Tunnel to active gateway 8799",
+      "handshakeStatus": 101,
+      "responseServer": "cloudflare",
+      "extensionHeader": null,
+      "negotiatedExtension": "",
+      "applicationMessages": 26,
+      "decodedBytes": 259971,
+      "actualSocketReadBytes": 260377
+    }
+  ],
+  "conclusion": "The deployed gateway compresses a direct client, but the actual public tunnel currently negotiates no WebSocket extension and delivers uncompressed payloads. The earlier 72.9 percent saving is a localhost relay result only; it is not a public-route saving.",
+  "limits": [
+    "Probes use independent short-lived private QA rooms with slightly different durations and messages; this is a negotiation and on-wire compression diagnosis, not a normalized load benchmark.",
+    "This demonstrates the difference across the Cloudflare public path but does not identify which internal Cloudflare component removes or declines the extension.",
+    "All QA sockets closed. No processes restarted or gateway/game source changed during diagnosis."
+  ]
+}

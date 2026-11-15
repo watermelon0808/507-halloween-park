@@ -67,8 +67,15 @@ test('four actual Blender ride tables drive full walk, sit, native cycle, stand 
     time=exit.exitAt+.2;app.tick();p=room.players.get(p.id);assert.ok(worldDistance(p.position,exit.exitPath[0])<=.601);time=exit.exitEndAt+.001;app.tick();p=room.players.get(p.id);assert.equal(p.ride,null);assert.equal(room.rides[id].phase,'idle');assert.equal(p.action,null);assert.ok(worldDistance(p.position,exit.exitPath.at(-1))<.00001);t.diagnostic(`${id}: ${def.duration}s native cycle; ${ride.sitAt-ride.boardAt}s actual boarding path; initial seat ${ride.seatIndex}`);time+=1;
   }c.ws.close();
 });
-test('finished queue endpoints match both phase supports and preserve every frozen seat and walking route',async t=>{
+test('authored ride solids and supports join shared physics while queue endpoints and frozen routes remain clear',async t=>{
   const frozen=JSON.parse(fs.readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url))).rides,app=await createWorldV1Server({port:0,host:'127.0.0.1'});t.after(()=>app.close());const catalog=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json()),environment={colliders:catalog.worldColliders,walkSurfaces:catalog.walkSurfaces,dayColliders:catalog.dayColliders,nightColliders:catalog.nightColliders,dayWalkSurfaces:catalog.dayWalkSurfaces,nightWalkSurfaces:catalog.nightWalkSurfaces};
+  const solidIds=new Set(catalog.worldColliders.map(c=>c.id)),surfaceIds=new Set(catalog.walkSurfaces.map(s=>s.id));
+  const rideSolids=Object.values(frozen).flatMap(r=>r.staticColliders??[]),rideFloors=Object.values(frozen).flatMap(r=>r.walkSurfaces??[]);
+  assert.equal(rideSolids.length,188);assert.equal(rideFloors.length,58);
+  for(const c of rideSolids)assert.ok(solidIds.has(c.id),'registered ride solid '+c.id);
+  for(const s of rideFloors)assert.ok(surfaceIds.has(s.id),'registered ride floor '+s.id);
+  const guardId='ride:pirate:Pirate_loading_platform_guard_picket',from={x:266.72198486328125,y:6.980000305175781,z:-221.4499969482422},to={x:267.77801513671875,y:from.y,z:from.z};
+  for(const phase of ['day','night'])assert.equal(resolveWorldStep(from,to,{...getWorldEnvironment(environment,phase),mode:'fly'}).reason,guardId,phase+' physical pirate guard blocks crossing');
   const point=(actual,raw,label)=>{assert.equal(actual.x,raw.x,label+' x');assert.equal(actual.z,raw.z,label+' z');assert.ok(actual.y>=raw.y&&actual.y-raw.y<=.16,label+' only shallow paving projection');};
   const route=(actual,raw,label)=>{assert.equal(actual.length,raw.length,label+' waypoint count');actual.forEach((p,i)=>point(p,raw[i],label+' '+i));};
   for(const[id,raw]of Object.entries(frozen)){
@@ -78,7 +85,7 @@ test('finished queue endpoints match both phase supports and preserve every froz
     const {entrance,exit,path,exitPath,paths,exitPaths,...details}=b,{entrance:re,exit:rx,path:rp,exitPath:rxp,paths:rps,exitPaths:rxps,...rawDetails}=rb;assert.deepEqual(details,rawDetails,id+' seating targets and boarding rules');point(entrance,re,id+' entrance');point(exit,rx,id+' exit');route(path,rp,id+' path');route(exitPath,rxp,id+' exit path');
     for(const [name,actual,original]of [['seat paths',paths,rps],['seat exit paths',exitPaths,rxps]]){assert.deepEqual(Object.keys(actual??{}),Object.keys(original??{}),id+' '+name);for(const key of Object.keys(original??{}))route(actual[key],original[key],id+' '+name+' '+key);}
     assert.deepEqual(entrance,path[0],id+' entrance and boarding path share finished floor');
-    for(const phase of ['day','night']){const env=getWorldEnvironment(environment,phase);assert.equal(getWorldSurface(entrance,env).height,entrance.y,id+' '+phase+' support');assert.equal(resolveWorldStep(entrance,entrance,env).blocked,false,id+' '+phase+' clear entrance');}
+    for(const phase of ['day','night']){const env=getWorldEnvironment(environment,phase);assert.equal(getWorldSurface(entrance,env).height,entrance.y,id+' '+phase+' support');for(const [name,p]of [['entrance',entrance],['exit',exit],['exit route end',exitPath.at(-1)]])assert.equal(resolveWorldStep(p,p,env).blocked,false,id+' '+phase+' clear '+name);}
   }
 });
 test('multiple carousel seats share departure only after full sitting and exit by their own authored route',async t=>{

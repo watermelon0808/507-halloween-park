@@ -26,7 +26,8 @@ if ($Stop) {
     return
 }
 $pointer = Get-Content -LiteralPath (Join-Path $PSScriptRoot '.runtime/world-v1-local-current.json') -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($pointer.build -cne '20261115K') { throw 'The verified local pointer is not K; this launcher will not publish another build.' }
+if ($pointer.build -cnotin @('20261115K','20261115K1')) { throw 'The verified local pointer is not K or its K1 bug-fix derivative; this launcher will not publish another build.' }
+$publicBuild = $pointer.build
 & (Join-Path $PSScriptRoot 'Start-World-Local.ps1') -NoOpen
 if ((Get-FileHash -LiteralPath $tunnelExe -Algorithm SHA256).Hash.ToLowerInvariant() -cne '2493dbc168923bb3e59e5e7716f71deced92992eea9acd6e9d74f84ac7751343' -or (Get-AuthenticodeSignature -LiteralPath $tunnelExe).Status -ne 'Valid') { throw 'Pinned tunnel executable verification failed.' }
 $gatewayFile = Join-Path $PSScriptRoot 'tools/k-public-gateway.mjs'
@@ -45,17 +46,19 @@ if ($gatewayListeners.Count) {
 }
 $gatewayResponse = $null
 for ($attempt=0; $attempt -lt 30; $attempt++) { try { $gatewayResponse = Invoke-WebRequest -UseBasicParsing -Uri ($localOrigin + '/public/world-v1.html') -TimeoutSec 2; break } catch { Start-Sleep -Milliseconds 200 } }
-if (-not $gatewayResponse -or $gatewayResponse.StatusCode -ne 200 -or -not $gatewayResponse.Content.Contains('20261115K')) { throw 'Gateway did not serve K; public tunnel not started.' }
+if (-not $gatewayResponse -or $gatewayResponse.StatusCode -ne 200 -or -not $gatewayResponse.Content.Contains($publicBuild)) { throw 'Gateway did not serve the selected K build; public tunnel not started.' }
 $owned = Get-OwnedKTunnel $previous
 if ($owned) {
     if (-not $previous.publicOrigin) {
         $recovered = [regex]::Match((Read-KTunnelLog $previous.logFile),'https://[a-z0-9-]+\.trycloudflare\.com')
         if (-not $recovered.Success) { throw ('Existing K tunnel is still starting; no duplicate process started. Log: ' + $previous.logFile) }
         $previous.publicOrigin = $recovered.Value
-        $previous.gameUrl = $recovered.Value + '/public/world-v1.html?room=CLASS507&v=20261115K'
+        $previous.gameUrl = $recovered.Value + '/public/world-v1.html?room=CLASS507&v=' + $publicBuild
         $previous.ready = $true
     }
     $previous.gatewayPid = $gatewayPid
+    $previous.build = $publicBuild
+    $previous.gameUrl = $previous.publicOrigin + '/public/world-v1.html?room=CLASS507&v=' + $publicBuild
     [IO.File]::WriteAllText($stateFile,($previous | ConvertTo-Json),(New-Object Text.UTF8Encoding($false)))
     Write-Host '复用当前K版免费公网通道。'; Write-Host $previous.gameUrl
     if ($Open) { Start-Process -FilePath $previous.gameUrl }
@@ -67,7 +70,7 @@ $stdout = Join-Path $PSScriptRoot ('output/' + $tag + '.stdout.log')
 $stderr = Join-Path $PSScriptRoot ('output/' + $tag + '.stderr.log')
 $arguments = @('tunnel','--no-autoupdate','--protocol','http2','--edge-ip-version','4','--url',$localOrigin,'--logfile',('"' + $logFile + '"'))
 $started = Start-Process -FilePath $tunnelExe -ArgumentList $arguments -WorkingDirectory $PSScriptRoot -WindowStyle Hidden -RedirectStandardOutput $stdout -RedirectStandardError $stderr -PassThru
-$record = [ordered]@{ build='20261115K'; ready=$false; pid=$started.Id; localOrigin=$localOrigin; gameOrigin=$gameOrigin; gatewayPid=$gatewayPid; publicOrigin=$null; gameUrl=$null; logFile=$logFile; stdout=$stdout; stderr=$stderr; startedAt=[DateTime]::UtcNow.ToString('o'); temporary=$true; accountRequired=$false; regionsVerified=@() }
+$record = [ordered]@{ build=$publicBuild; ready=$false; pid=$started.Id; localOrigin=$localOrigin; gameOrigin=$gameOrigin; gatewayPid=$gatewayPid; publicOrigin=$null; gameUrl=$null; logFile=$logFile; stdout=$stdout; stderr=$stderr; startedAt=[DateTime]::UtcNow.ToString('o'); temporary=$true; accountRequired=$false; regionsVerified=@() }
 $utf8 = New-Object Text.UTF8Encoding($false)
 [IO.File]::WriteAllText($stateFile,($record | ConvertTo-Json),$utf8)
 $timer = [Diagnostics.Stopwatch]::StartNew()
@@ -77,7 +80,7 @@ while ($timer.Elapsed.TotalSeconds -lt 45) {
     $match = [regex]::Match($content,'https://[a-z0-9-]+\.trycloudflare\.com')
     if ($match.Success) {
         $record.publicOrigin = $match.Value
-        $record.gameUrl = $match.Value + '/public/world-v1.html?room=CLASS507&v=20261115K'
+        $record.gameUrl = $match.Value + '/public/world-v1.html?room=CLASS507&v=' + $publicBuild
         $record.ready = $true
         [IO.File]::WriteAllText($stateFile,($record | ConvertTo-Json),$utf8)
         Write-Host 'K版免费公网通道已开启；电脑、游戏和通道需持续运行。'

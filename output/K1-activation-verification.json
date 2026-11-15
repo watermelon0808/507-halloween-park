@@ -1,0 +1,111 @@
+{
+  "checkedAt": "2026-11-15T01:42:18.281Z",
+  "build": "20261115K1",
+  "activationChecksPassed": true,
+  "fullMovementStabilityAccepted": false,
+  "allNetworkLagResolved": false,
+  "formalRelease": false,
+  "userVisualApproval": false,
+  "codeRegression": {
+    "file": "output/K1-full-tests-with-transport.log",
+    "tests": 995,
+    "pass": 995,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0
+  },
+  "publicProtocolChecks": 26,
+  "originalKFilesVerified": 767,
+  "candidateFilesVerified": 774,
+  "sourcePatches": [
+    {
+      "file": "world-v1-server.mjs",
+      "sha256": "990cf3271d29d33f5a3934f10619e4371d72e8a572d7bb5f8fe7eed8be1a2113"
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "17329720ca3095a599810b65f3cc58fb68fd8f98febf7e2c4e56aeb1d82b81f0"
+    },
+    {
+      "file": "src/world-v1/aim-control.js",
+      "sha256": "e2731bf8bf4886a587f53fc368488af2ccfc6b066cc8f5bf419bccfed569ac63"
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "7fe60629c19d95e8449954e5e6341334553e4d3f476cea42ded39b920dabb8be"
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "9249af6ca1d2ca15c03d6503347e2fea2a270c45323b3d9609dbcae636f2c698"
+    },
+    {
+      "file": "src/world-v1/player-wire.js",
+      "sha256": "66b948897abfafa2f0caba75b5f78c2ffe26a691e5f0b72c220aee7bb69c1e28"
+    },
+    {
+      "file": "src/world-v1/network-transport.js",
+      "sha256": "bb5a3c06a0753365502a1f4dadae8324884f079213c8cd41d781933a6c2399fb"
+    }
+  ],
+  "native": {
+    "file": "output/K1-native-application-gzip-browser.txt",
+    "summary": {
+      "samples": 1435,
+      "maxReticleCentreError": 0.16670751571655273,
+      "maxSprintBackwardStep": 0,
+      "maxSprintSideStep": 0,
+      "stopDrift": 0.06406062939457959
+    },
+    "jumpCompleted": true,
+    "landingCompleted": true,
+    "castCompleted": true,
+    "qaLeft": true,
+    "errors": [],
+    "scope": "Native UI/keyboard and public HTML origin, loopback model/code/API downloads, actual public WSS from host PC, isolated QA room. Not independent mainland/HK devices or cold loading."
+  },
+  "allPublicStopObservationsMetres": [
+    0.1354549355828048,
+    1.5052120979027883,
+    0.06406062939457959
+  ],
+  "compression": {
+    "file": "output/K1-public-application-gzip-verification.json",
+    "decodedJsonBytes": 816767,
+    "socketBytes": 223373,
+    "savedPercent": 72.7
+  },
+  "evidence": [
+    {
+      "file": "output/K1-full-tests-with-transport.log",
+      "sha256": "e42b11b8c543971540086923bfd7a94e38a79d7b32c0999f6d20aa0b4e05cfe2"
+    },
+    {
+      "file": "output/K1-native-application-gzip-browser.txt",
+      "sha256": "8ad7817e91332a0dd5277dedb520abd5dc5eb445fd310772a5c2c86073f89aea"
+    },
+    {
+      "file": "output/K1-public-protocol-verification.json",
+      "sha256": "e6662e761b7728f5ef1e3286c978b58e9b081e9cc1111ef668d45f3453232a45"
+    },
+    {
+      "file": "output/K1-public-application-gzip-verification.json",
+      "sha256": "6a7a45c203b6376e79eca5045eee6d0b5a246a8deb2513ecd2a9aa1601b8fea3"
+    },
+    {
+      "file": "output/K1-network-motion-verification.json",
+      "sha256": "621ab93495527329b88bbf19439d14894d7d34e759d854ff977a0deba02b6164"
+    },
+    {
+      "file": "output/K-gateway-ws-verification.json",
+      "sha256": "74a60311011f6e106e31ab8fdd1a7a9d030701977a5f629b5cbce6077ada6a4f"
+    }
+  ],
+  "limits": [
+    "Public tests originate from the hosting computer, not independent mainland/Hong Kong devices.",
+    "Native operation tests use real public HTML/WSS but loopback scenery/code/API; not a cold-load benchmark.",
+    "A public stop observation exceeded1.5m under jitter; stable movement at all network conditions is not accepted.",
+    "No20-device capacity, uptime, final art or complete-world collision approval."
+  ],
+  "publicationSha256": "018d7c51fc86d843aaa0a2b7a743cc8bad4041d950dfc78984f19d9f4727c5f5",
+  "localPointerUpdated": true
+}

@@ -36,7 +36,7 @@ export function createWorldClock(epochSeconds,monotonicMs){
 // the displayed body or the camera that follows it.
 export function createWorldPrediction(){
  let state=null,history=[],lastAuthority=-Infinity,authorityPosition=null,authorityVelocity=null,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0,boundedCorrections=0,presentationClamps=0;
- let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0;
+ let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0,inputMarks=new Map(),timelineRebases=0;
  let lastMotion={x:0,z:0},lastPresented=null,idleStopHolds=0;
  function integrate(player,input,to,environment){
   let p=player;
@@ -67,14 +67,23 @@ export function createWorldPrediction(){
   // consumed, while still accepting inventory/quest/server action fields.
   const pending=!hard&&authority.lastSeq<pendingEdgeSeq&&authority.updatedAt-pendingEdgeAt<5&&!authority.blocked&&old.mode===authority.mode&&old.action?.id===authority.action?.id;
   if(pending){const kept=aligned??old;state={...copy(authority),position:{...kept.position},velocity:{...kept.velocity},yaw:kept.yaw,pitch:kept.pitch,grounded:kept.grounded,updatedAt:kept.updatedAt,action:kept.action?copy(kept.action):null};deferredSnapshots++;constrainPresentation(environment);history=history.filter(frame=>frame.to>state.updatedAt-2);return state;}
-  let next=copy(authority);
+  let next=copy(authority),replayFrom=authority.updatedAt;
+  // Server snapshots use the server clock, while each movement command took
+  // one uplink to reach that clock. Replay from the acknowledged command's
+  // client time plus its real consumed duration. Otherwise a turn or release
+  // gets replayed from a different point in the input history and drifts.
+  const mark=inputMarks.get(authority.lastSeq),free=p=>!p.blocked&&!p.ride&&(!p.action||p.action.element)&&(p.mode!=='walk'||p.grounded);
+  if(!hard&&pendingEdgeSeq>=0&&old.mode===authority.mode&&free(old)&&free(authority)&&Number.isFinite(mark)&&Number.isFinite(authority.lastInputAt)&&authority.lastInputAt<=authority.updatedAt){
+   const at=mark+authority.updatedAt-authority.lastInputAt;
+   if(at<=target&&authority.updatedAt-at>=-.000001&&authority.updatedAt-at<=2){replayFrom=at;next.updatedAt=at;timelineRebases++;}
+  }
   for(const frame of history){if(frame.to<=next.updatedAt||frame.from>=target)continue;const end=Math.min(frame.to,target);if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);next=integrate(next,frame.input,end,environment);}
   if(target>next.updatedAt)next=integrate(next,lastInput??zero(next),target,environment);
   state=next;lastCorrection=shown?distance(shown,next.position):0;
   if(hard){offset={x:0,y:0,z:0};lastPresented=null;if(old)snaps++;}
   else offset={x:shown.x-next.position.x,y:shown.y-next.position.y,z:shown.z-next.position.z};
   constrainPresentation(environment);
-  history=history.filter(frame=>frame.to>authority.updatedAt-.05);
+  history=history.filter(frame=>frame.to>replayFrom-.05);
   replaySteps=steps-startSteps;
   return state;
  }
@@ -82,6 +91,7 @@ export function createWorldPrediction(){
   if(!state)return null;
   const startSteps=steps;requestedTime=time;
   const from=state.updatedAt,to=Math.max(from,Math.min(time,from+.25)),before=state.position;lastInput={...input};
+  if(Number.isSafeInteger(input.seq))inputMarks.set(input.seq,time);
   if(to>from){history.push({from,to,input:lastInput});state=integrate(state,lastInput,to,environment);}
   // Fast exponential error removal can exceed this frame's real movement and
   // visibly walk backwards on WAN. Bound its speed and opposite-travel part.
@@ -113,11 +123,11 @@ export function createWorldPrediction(){
   if(pendingEdgeSeq>=0&&input.forward===0&&input.strafe===0&&!state.blocked&&state.grounded&&state.mode==='walk'&&lastPresented&&Math.hypot(lastPresented.x-state.position.x,lastPresented.z-state.position.z)<=.18){const shown=presentation(),back=(shown.x-lastPresented.x)*lastMotion.x+(shown.z-lastPresented.z)*lastMotion.z;if(back<0){offset.x-=back*lastMotion.x;offset.z-=back*lastMotion.z;idleStopHolds++;}}
   constrainPresentation(environment);
   lastPresented=presentation();
-  history=history.filter(frame=>frame.to>state.updatedAt-2);
+  history=history.filter(frame=>frame.to>state.updatedAt-2);for(const[seq,at]of inputMarks)if(at<state.updatedAt-2)inputMarks.delete(seq);
   advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
+ return {receive,advance,presentation,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){

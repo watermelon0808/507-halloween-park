@@ -489,7 +489,14 @@ function verifyArchitectureFiveShopChain(world,iLayouts,sourceWorld){
 export async function checkArchitectureCatalog(f){
  const {world}=f.catalog,park=world.park,lake=world.lakeLife?world['lake-life-g']:null,lakeLayout=lake?read(path.posix.join(path.posix.dirname(lake.source),'layout.json')):null;
  const k=world.localAcceptanceK?await verifyArchitectureKChain(read('assets/world-v1/world.json'),{verifyCompressed:verifyArchitectureCompressedBytes}):null;
- if(k)for(const layer of PHYSICS_LAYERS)assert.ok(isDeepStrictEqual(f.environment[layer]??[],k.expectedEnvironment[layer]),'K exact actual API physics layer '+layer);
+ if(k){
+  // The K art replay preserves its historical catalog. Current servers also
+  // register the unchanged authored ride solids and decks for free movement.
+  const rides=Object.values(read('assets/world-v1/rides/layout.json').rides??{}),expected={...k.expectedEnvironment,
+   colliders:[...k.expectedEnvironment.colliders,...JSON.parse(JSON.stringify(rides.flatMap(r=>r.staticColliders??[]).map(({nativeBounds,...wire})=>wire)))],
+   walkSurfaces:[...k.expectedEnvironment.walkSurfaces,...JSON.parse(JSON.stringify(rides.flatMap(r=>r.walkSurfaces??[]).map(({nativeVertices,...wire})=>wire)))]};
+  for(const layer of PHYSICS_LAYERS)assert.ok(isDeepStrictEqual(f.environment[layer]??[],expected[layer]),'K art plus authored rides exact actual API physics layer '+layer);
+ }
  const sky=world.skyWorld,skyLayout=sky?read('assets/production/world-v1/sky-world-H-08/layout.json'):null,activeComponent=id=>id==='landmark-sky'&&sky?'sky-landmark-H-08':id;
  const lakeIds=['lake-dock','lake-theatre','lake-fishing','lake-fireworks','lake-waterstage','lake-cafe-room'];
  if(lakeLayout)assert.deepEqual(lakeLayout.destinations.map(d=>d.id),lakeIds);

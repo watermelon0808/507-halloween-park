@@ -88,6 +88,9 @@ function loadWorld(){
   const architecture=[...new Set(componentIds.filter(Boolean))].map(id=>world[id]??(id===manifest?.academyAdventure?.assetId?manifest.academyAdventure.art:id===manifest?.forestAdventure?.assetId?manifest.forestAdventure.art:null)).filter(Boolean);
   for(const layout of architecture){worldColliders.push(...(layout.colliders??[]));walkSurfaces.push(...(layout.walkSurfaces??[]));}
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
+  // Ride support and guard geometry must join the same physics catalog as
+  // scenery; loading the visible GLB alone does not block free movement.
+  for(const ride of Object.values(rideDefs)){worldColliders.push(...(ride.staticColliders??[]));walkSurfaces.push(...(ride.walkSurfaces??[]));}
   const phaseLayers=[manifest?.seasonal,...architecture].filter(Boolean);
   const environment={colliders:worldColliders,walkSurfaces,rides:rideDefs,dayColliders:phaseLayers.flatMap(l=>l.dayColliders??[]),nightColliders:phaseLayers.flatMap(l=>l.nightColliders??[]),dayWalkSurfaces:phaseLayers.flatMap(l=>l.dayWalkSurfaces??[]),nightWalkSurfaces:phaseLayers.flatMap(l=>l.nightWalkSurfaces??[])};
   // Shallow final paving is an authored support. Reproject walking endpoints
