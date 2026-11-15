@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "provenance": {
+    "scope": "Real authored source triangle and a deterministic forecast-query input derived from native sample3; this four-point query was a CPU planning diagnostic, not a rendered native camera position.",
+    "rawFile": "output/K3-native-seasonal96-camera-safety-overlay-20261115T200450571Z.txt",
+    "rawSha256": "57fb72650bfe155e98f0d3c0a80a5b92bd46862f8223b3529919bd13f5ab17a2",
+    "sourceAssetId": "common",
+    "sourceURL": "/assets/world-v1/shops-j-01/common.glb",
+    "sourceAssetSha256": "2d06e9ca39f26f8fd2c738cda6b1db0262085aaa51e5c57d00d69a0a07e8271d",
+    "sourceMesh": "G_SHELL_common_SHARED_E2_iron_0_-1",
+    "sourceFaceIndex": 968,
+    "diagnosticFile": "output/K3-camera-safety-native-overlay-20261115T200450571Z/far-goal-witness-and-volume-06.json",
+    "diagnosticSha256": "bf68362a79eaa3239adbdb95700c0bb1778015c5390cd38f589255b1608f1ff7",
+    "oldHelperSha256": "f96a82b0cb33eea980e27ebd01017febe85664f0d59aff434a965355e12d9f80",
+    "matrix": "Original triangle was read from actual source POSITION/index data and transformed by the captured mesh matrix. Fixture vertices are those exact world-space numbers."
+  },
+  "hull": [
+    [
+      9.190884274228582,
+      6.5587499904630935,
+      1.4438885580441496
+    ],
+    [
+      12.560264978025238,
+      6.450332850374037,
+      -1.1277978765674517
+    ],
+    [
+      9.3336139936253,
+      6.5587499904630935,
+      2.2310532340814664
+    ],
+    [
+      12.702994697421957,
+      6.450332850374037,
+      -0.3406332005301347
+    ]
+  ],
+  "triangle": [
+    [
+      10.144914627075195,
+      6.412623882293701,
+      0.9240000247955322
+    ],
+    [
+      10.131684303283691,
+      6.405882358551025,
+      0.9301507472991943
+    ],
+    [
+      10.097481727600098,
+      6.461694717407227,
+      0.9301507472991943
+    ]
+  ],
+  "side": 2,
+  "observedOld": {
+    "intersects": true,
+    "volume": 2.42861286636753e-17,
+    "unitNormal": [
+      -0.0282537573657938,
+      -0.999587654978133,
+      0.005123007908616523
+    ],
+    "trianglePlaneDistances": [
+      0.11644751861976127,
+      0.12359157908698797,
+      0.06876858545376928
+    ],
+    "unknowns": 0,
+    "budgetLimited": 0
+  },
+  "expected": {
+    "intersects": false,
+    "reason": "Every triangle vertex lies strictly on the same side of the mathematically planar forecast quad, at least0.068m away. A tiny rounded nonzero determinant must not make this face contained."
+  },
+  "input": {
+    "from": [
+      9.190884274228582,
+      6.5587499904630935,
+      1.4438885580441496
+    ],
+    "to": [
+      12.560264978025238,
+      6.450332850374037,
+      -1.1277978765674517
+    ],
+    "translation": [
+      0.14272971939671852,
+      0,
+      0.787164676037317
+    ],
+    "cameraMotion": null
+  }
+}

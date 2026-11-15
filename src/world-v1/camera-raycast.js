@@ -40,6 +40,15 @@ export function createCameraSightSweep({maxTriangleTests=32768,maxBvhNodes=4096,
   if(degenerate){const hit=lineRay.intersectTriangle(t.a,t.b,t.c,false,point);return !!hit&&point.distanceToSquared(lineRay.origin)<=lineLength*lineLength+1e-10;}
   if(first.intersectsTriangle(t,null,true)||second.intersectsTriangle(t,null,true)||third.intersectsTriangle(t,null,true)||fourth.intersectsTriangle(t,null,true))return true;
   if(!volume)return false;
+  // A nearly coplanar hull can have a rounded nonzero determinant. Any real
+  // convex-hull intersection must overlap its projection on every finite axis;
+  // reject a separated interval before the ill-conditioned inside-face tests.
+  normal.subVectors(local[1],local[0]).cross(edge.subVectors(local[2],local[0]));const planeLength=normal.length();
+  if(Number.isFinite(planeLength)&&planeLength>0){
+   normal.multiplyScalar(1/planeLength);let low=Infinity,high=-Infinity,magnitude=1;for(const p of local){const value=normal.dot(p);low=Math.min(low,value);high=Math.max(high,value);magnitude=Math.max(magnitude,Math.abs(p.x),Math.abs(p.y),Math.abs(p.z));}
+   const pa=normal.dot(t.a),pb=normal.dot(t.b),pc=normal.dot(t.c);magnitude=Math.max(magnitude,Math.abs(t.a.x),Math.abs(t.a.y),Math.abs(t.a.z),Math.abs(t.b.x),Math.abs(t.b.y),Math.abs(t.b.z),Math.abs(t.c.x),Math.abs(t.c.y),Math.abs(t.c.z));const padding=1e-10*(1+magnitude);
+   if(Math.min(pa,pb,pc)>high+padding||Math.max(pa,pb,pc)<low-padding)return false;
+  }
   // A small source triangle can be wholly inside the forecast tetrahedron.
   for(let j=0;j<3;j++){const p=j===0?t.a:j===1?t.b:t.c;let inside=true;for(let i=0;i<4;i++){const f=faces[i],opposite=local[opposites[i]];normal.subVectors(f.b,f.a).cross(edge.subVectors(f.c,f.a));if(normal.dot(edge.subVectors(p,f.a))*normal.dot(point.subVectors(opposite,f.a))<0){inside=false;break;}}if(inside)return true;}return false;
  }

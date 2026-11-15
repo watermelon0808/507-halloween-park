@@ -1,0 +1,109 @@
+{
+  "checkedAt": "2026-11-15T20:58:36.591Z",
+  "scope": "Independent real-geometry false-positive fix only. The full camera discontinuity remains unresolved. No route, long-arm gate, quality, small-mesh indexing or movement-budget changes are included.",
+  "files": [
+    {
+      "path": "src/world-v1/camera-raycast.js",
+      "bytes": 15616,
+      "sha256": "4e80ed8beeb5b232125796519652cd101383a7757787ab748f5d4bbf34c09c3c"
+    },
+    {
+      "path": "tests/world-v1-camera-sweep-projection.test.mjs",
+      "bytes": 8065,
+      "sha256": "b4e588789ce4095f4417b30b842828544ef4c42cabc3276294fce50057bfd984"
+    },
+    {
+      "path": "tests/fixtures/world-v1-camera-sweep-coplanar-iron.json",
+      "bytes": 2782,
+      "sha256": "21e59a5fd011a39b08a83dac5567003f3f6b74e87417bd018d99418ddc989231"
+    }
+  ],
+  "baseline": {
+    "sourceSha256": "f96a82b0cb33eea980e27ebd01017febe85664f0d59aff434a965355e12d9f80",
+    "privateFrozenRoot": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\.runtime\\world-v1-published\\20261116K3S",
+    "publicationSha256": "2860124e52b6f309f91e3722c507435918abdc8650e731e55feeed0d6c32530c",
+    "removingOnlyNewBlockRestoresExactBaselineBytes": true,
+    "frozenUnchanged": true
+  },
+  "change": {
+    "addedBlock": "  // A nearly coplanar hull can have a rounded nonzero determinant. Any real\n  // convex-hull intersection must overlap its projection on every finite axis;\n  // reject a separated interval before the ill-conditioned inside-face tests.\n  normal.subVectors(local[1],local[0]).cross(edge.subVectors(local[2],local[0]));const planeLength=normal.length();\n  if(Number.isFinite(planeLength)&&planeLength>0){\n   normal.multiplyScalar(1/planeLength);let low=Infinity,high=-Infinity,magnitude=1;for(const p of local){const value=normal.dot(p);low=Math.min(low,value);high=Math.max(high,value);magnitude=Math.max(magnitude,Math.abs(p.x),Math.abs(p.y),Math.abs(p.z));}\n   const pa=normal.dot(t.a),pb=normal.dot(t.b),pc=normal.dot(t.c);magnitude=Math.max(magnitude,Math.abs(t.a.x),Math.abs(t.a.y),Math.abs(t.a.z),Math.abs(t.b.x),Math.abs(t.b.y),Math.abs(t.b.z),Math.abs(t.c.x),Math.abs(t.c.y),Math.abs(t.c.z));const padding=1e-10*(1+magnitude);\n   if(Math.min(pa,pb,pc)>high+padding||Math.max(pa,pb,pc)<low-padding)return false;\n  }\n",
+    "mathematicalCondition": "For any finite axis n, the projection of conv(p0,p1,p2,p3) lies in[min(n·pi),max(n·pi)], and a triangle projection lies in[min(n·a,n·b,n·c),max(...)]. A common point must project into both. Disjoint intervals therefore exclude intersection regardless of the rounded tetrahedron volume. The axis need not be an exact face normal for this implication.",
+    "placement": "Only after all four original hull-face triangle tests have failed and before the original wholly-inside-volume test.",
+    "tolerance": "Positive local-coordinate padding1e−10*(1+maximum absolute hull/triangle coordinate); it enlarges accepted overlap, rather than treating thin nonzero volumes as empty. A nonfinite/zero axis skips the new exclusion. For the actual witness, the minimum separating distance is about0.069m versus padding≈1.4e−9m.",
+    "unchanged": [
+      "Material sidedness, drawRange/groups, source geometry/index/UV bytes",
+      "Morph/instance transforms and existing exact triangle intersections",
+      "Original32768triangle/4096node/2048instance/4096mesh work limits and conservative exhausted/unknown returns",
+      "All original raycasts, camera movement and safety-recovery behavior"
+    ]
+  },
+  "provenance": {
+    "fixture": "tests/fixtures/world-v1-camera-sweep-coplanar-iron.json",
+    "clarification": "The triangle is the actual authored common iron face968. The four-point forecast query was a deterministic CPU candidate derived from native sample3; it was not the rendered native camera position. This bug is not claimed as the cause of either full native safety event."
+  },
+  "redGreen": {
+    "firstOldAttempt": {
+      "path": "output/K3-camera-sweep-projection-before.log",
+      "bytes": 2521,
+      "sha256": "c469e6f1e2d1a3cff49e9de28f5484ec6791f1d87437f0158df9129741ef8fdf",
+      "exitCode": 1,
+      "pass": 4,
+      "fail": 2,
+      "note": "One failure is the intended direct/BVH false-positive witness. The other was a new test assuming a single BVH leaf visits child bounds; the test was corrected with32spatially separated copies of the actual face. Original log retained."
+    },
+    "oldAfterFixtureCorrection": {
+      "path": "output/K3-camera-sweep-projection-before-02.log",
+      "bytes": 1810,
+      "sha256": "81c338c57a956d67607df9bb0bfd304a2834ddd488ce56a356dbceb5564d4a00",
+      "sourceSha256": "f96a82b0cb33eea980e27ebd01017febe85664f0d59aff434a965355e12d9f80",
+      "exitCode": 1,
+      "pass": 5,
+      "fail": 1,
+      "observed": "Both direct and indexed real-face queries returntrue rather than expectedfalse."
+    },
+    "newFocused": {
+      "path": "output/K3-camera-sweep-projection-after.log",
+      "bytes": 851,
+      "sha256": "5edd44c62fff3f221ab1b9f7b9ab5e025476b78dd2cb1d40e5574ada2d8e2e99",
+      "exitCode": 0,
+      "pass": 6,
+      "fail": 0,
+      "durationMs": 109.015
+    },
+    "related": {
+      "path": "output/K3-camera-sweep-projection-related-regression.log",
+      "bytes": 8983,
+      "sha256": "7e6fee4ed05bb9b897be4d54cc63e3c08f1c052d0f54cf38096b0abb1d813108",
+      "exitCode": 0,
+      "pass": 63,
+      "fail": 0,
+      "skipped": 0,
+      "cancelled": 0,
+      "durationMs": 4991.9266,
+      "files": [
+        "world-v1-camera-sweep-projection.test.mjs",
+        "world-v1-camera-raycast.test.mjs",
+        "world-v1-chase-camera.test.mjs",
+        "world-v1-chase-camera-iron.test.mjs",
+        "world-v1-chase-camera-corner.test.mjs",
+        "world-v1-camera-comfort.test.mjs"
+      ]
+    }
+  },
+  "coverage": [
+    "Actual off-plane iron witness in direct and exact indexed geometry",
+    "True crossing,10micrometre half-thickness crossing and nearly parallel crossing",
+    "A face wholly inside a nondegenerate tetrahedral volume",
+    "Degenerate line and coincident paired endpoints",
+    "Baked/object-space translations, rotations and mirrored nonuniform transforms",
+    "Actual exhaustion of triangle/mesh/BVH-node/instance budgets remainsconservative"
+  ],
+  "knownOpen": {
+    "wholeCameraRetractionFixed": false,
+    "oldUninstrumentedFrame1236ReproducedExactly": false,
+    "newNativeRetestPerformed": false,
+    "fullScenePerformanceAccepted": false,
+    "routeExperiments": "All failed and incomplete output-only route trials remain under output/K3-camera-safety-native-overlay-20261115T200450571Z. None is included in production."
+  },
+  "sourceStable": true
+}
