@@ -1,0 +1,2470 @@
+{
+  "completed": true,
+  "createdAt": "2026-11-15T12:54:53.093Z",
+  "scope": "Independent read-only analysis of the completed controlled old5927 private rendering diagnostic. No browser, services, GPU, runtime edits or replay were performed.",
+  "input": {
+    "file": "output/K3-night-fireworks-mwhu000h_mqlhsh4n-observations.json",
+    "sha256": "69ececcd1e68e0e1c46f2fafabc9598ec097fc6f1f9f3314999827a465dd0f70",
+    "rawTranscript": "output/K3-native-night-fireworks-profile-round2.txt",
+    "rawSha256": "cb05497018c2eedf2c14f14b69e419f73acf1971e96d6fb67867493f898d3524",
+    "contextPublicationSha256": "5927ab486285c774ff102ece946f255ca9c3fe2fd6e1f3d2335eb29762f85b93",
+    "sourceMetadata": {
+      "build": "20261115K3",
+      "performanceFixesK3": {
+        "baseBuild": "20261115K2",
+        "scope": [
+          "movement input timing and collision reconciliation",
+          "continuous chase-camera obstruction handling",
+          "prepared parser lifetime and static authored transforms"
+        ],
+        "sourceSha256": {
+          "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+          "src/world-v1/client.js": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+          "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+          "src/world-v1/game-rules.js": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+          "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+          "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+          "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+          "src/world-v1/chase-camera.js": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+          "src/world-v1/scene.js": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
+          "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+          "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+          "src/world-v1/camera-raycast.js": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+        },
+        "artChanged": false,
+        "formalRelease": false
+      },
+      "serverTime": 1794743715.279
+    }
+  },
+  "controlledScene": {
+    "fixedView": {
+      "position": [
+        7.06142036851611,
+        5.55658272639654,
+        47.35422758562131
+      ],
+      "target": [
+        7.06142036851611,
+        6.350625898284797,
+        7.362109669197103
+      ],
+      "body": {
+        "x": 6.241420555114746,
+        "y": 4.014999866485596,
+        "z": 41.89378008842468
+      },
+      "renderOnly": true,
+      "source": "Frozen from actual third-person camera after real WASD travel; body is not relocated."
+    },
+    "bodyStationaryAcrossPhases": true,
+    "lightweightRealHost": {
+      "url": "http://127.0.0.1:8797/__k3_qa_host?run=mwhu000h_mqlhsh4n",
+      "status": 404,
+      "serverAddress": {
+        "ipAddress": "127.0.0.1",
+        "port": 8797
+      },
+      "contentType": null,
+      "contentSecurityPolicy": null,
+      "actualNetworkDocument": true,
+      "syntheticRouteFulfilled": false
+    },
+    "gameNavigation": {
+      "url": "http://127.0.0.1:8797/public/world-v1.html?room=K3NF_mwhu000h_mqlhsh4n&review=1",
+      "status": 200,
+      "serverAddress": {
+        "ipAddress": "127.0.0.1",
+        "port": 8797
+      },
+      "contentType": "text/html; charset=utf-8",
+      "contentSecurityPolicy": null
+    },
+    "viewportNotEncodedInObservations": true,
+    "qualitySettingNotCaptured": true,
+    "gpu": {
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+    },
+    "warmCache": {
+      "scope": "Controlled rendering diagnostic, not FPS acceptance or a complete fireworks show.",
+      "ownedContext": "Caller must use K3-CANVAS-QA; CDP attaches only to its passed page.",
+      "driverAndBrowserCachesForciblyCleared": false,
+      "nightShadersPreviouslySeenByThisChrome": true,
+      "firstNightMeans": "First transition in this run, not a cold GPU/driver-cache claim.",
+      "profilingObserverOverhead": true,
+      "glLinkStatusQueriedOnlyAfterAllMeasurement": true,
+      "playerPositionInjected": false,
+      "gameClockChanged": false,
+      "runtimeModified": false,
+      "fireworksWindow": "12seconds from host command includes its real3second lead-in and about9seconds of launch/burst activity, covering the nominal first6.25second burst and some trails. Full65second show/finale cost is not established.",
+      "profileStorage": "CPU profiles are returned as JSON for a subsequent trusted Node/fs wx extraction. No VM filesystem escape or added local service."
+    }
+  },
+  "phases": [
+    {
+      "name": "day-baseline",
+      "requestedDurationMs": 5000,
+      "actualMarkerToObservationMs": 5017.899999976158,
+      "frameCount": 195,
+      "observedFrameIntervals": {
+        "samples": 194,
+        "meanMs": 25.741752577811173,
+        "p95Ms": 31.399999976158142,
+        "maxMs": 34.60000002384186
+      },
+      "rafIntervals": {
+        "samples": 194,
+        "meanMs": 25.72989690721649,
+        "p95Ms": 33.30000000000109,
+        "maxMs": 33.400000000001455
+      },
+      "framesAbove50ms": 0,
+      "framesAbove100ms": 0,
+      "firstObservedDelayMs": 22.09999990463257,
+      "programTransitions": [
+        {
+          "rafAt": 9585.7,
+          "sampleAt": 9611.799999952316,
+          "count": 123
+        }
+      ],
+      "newProgramIds": [],
+      "loadedCountRange": [
+        31,
+        31
+      ],
+      "distinctLoadedSets": 1,
+      "anyLoading": false,
+      "calls": {
+        "min": 4462,
+        "max": 4462,
+        "mean": 4462
+      },
+      "triangles": {
+        "min": 23707750,
+        "max": 23707750
+      },
+      "nightBlendRange": [
+        0,
+        0
+      ],
+      "heapUsed": {
+        "first": 585435495,
+        "last": 609352622,
+        "maximumObservedDropBytes": 22951052,
+        "isNotProcessRssOrGpuMemory": true
+      },
+      "rollingCpuAtPhaseEnd": {
+        "frameInterval": {
+          "samples": 180,
+          "meanMs": 25.878888888888884,
+          "p95Ms": 33.30000000000109,
+          "maxMs": 33.400000000001455
+        },
+        "replay": {
+          "samples": 82,
+          "meanMs": 0.2609756210955178,
+          "p95Ms": 0.40000009536743164,
+          "maxMs": 0.6000000238418579
+        },
+        "prediction": {
+          "samples": 180,
+          "meanMs": 0.4655555539660984,
+          "p95Ms": 0.7999999523162842,
+          "maxMs": 1.100000023841858
+        },
+        "rides": {
+          "samples": 180,
+          "meanMs": 0.12555555635028415,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.40000009536743164
+        },
+        "actors": {
+          "samples": 180,
+          "meanMs": 0.22888888782925076,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.5
+        },
+        "camera": {
+          "samples": 180,
+          "meanMs": 0.016111109654108682,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.19999992847442627
+        },
+        "npcs": {
+          "samples": 180,
+          "meanMs": 0.10222222407658894,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.2999999523162842
+        },
+        "hudAudio": {
+          "samples": 180,
+          "meanMs": 0.5066666709052192,
+          "p95Ms": 0.7000000476837158,
+          "maxMs": 0.8999999761581421
+        },
+        "stage": {
+          "samples": 180,
+          "meanMs": 0.1549999972184499,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.5
+        },
+        "effects": {
+          "samples": 180,
+          "meanMs": 0.0066666682561238606,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "fishing": {
+          "samples": 180,
+          "meanMs": 0.01000000172191196,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "renderSubmit": {
+          "samples": 180,
+          "meanMs": 23.42500000132455,
+          "p95Ms": 28.799999952316284,
+          "maxMs": 32
+        },
+        "frameCpu": {
+          "samples": 180,
+          "meanMs": 25.07444444762336,
+          "p95Ms": 30.5,
+          "maxMs": 33.800000071525574
+        }
+      },
+      "cpuRollingCapacity": 180,
+      "longAnimationFrames": [],
+      "longTasks": [],
+      "host": {
+        "dayMode": "day",
+        "timeMode": "day",
+        "fireworks": null,
+        "lakeShow": null,
+        "parade": null
+      },
+      "fireworksSchedule": null
+    },
+    {
+      "name": "night-first-no-fireworks",
+      "requestedDurationMs": 5500,
+      "actualMarkerToObservationMs": 5516.600000023842,
+      "frameCount": 173,
+      "observedFrameIntervals": {
+        "samples": 172,
+        "meanMs": 31.902906976466955,
+        "p95Ms": 37.60000002384186,
+        "maxMs": 114.20000004768372
+      },
+      "rafIntervals": {
+        "samples": 172,
+        "meanMs": 31.90406976744186,
+        "p95Ms": 37.5,
+        "maxMs": 116.70000000000073
+      },
+      "framesAbove50ms": 1,
+      "framesAbove100ms": 1,
+      "firstObservedDelayMs": 28.100000023841858,
+      "programTransitions": [
+        {
+          "rafAt": 14873.2,
+          "sampleAt": 14904.600000023842,
+          "count": 123
+        },
+        {
+          "rafAt": 14927.3,
+          "sampleAt": 15044.5,
+          "count": 130
+        }
+      ],
+      "newProgramIds": [
+        129,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135
+      ],
+      "loadedCountRange": [
+        31,
+        31
+      ],
+      "distinctLoadedSets": 1,
+      "anyLoading": false,
+      "calls": {
+        "min": 4706,
+        "max": 5551,
+        "mean": 5356
+      },
+      "triangles": {
+        "min": 22686236,
+        "max": 28346990
+      },
+      "nightBlendRange": [
+        0.2028560486486095,
+        0.9998388927071953
+      ],
+      "heapUsed": {
+        "first": 593647501,
+        "last": 618462483,
+        "maximumObservedDropBytes": 21876629,
+        "isNotProcessRssOrGpuMemory": true
+      },
+      "rollingCpuAtPhaseEnd": {
+        "frameInterval": {
+          "samples": 173,
+          "meanMs": 33.11676300578035,
+          "p95Ms": 37.5,
+          "maxMs": 241.70000000000073
+        },
+        "replay": {
+          "samples": 89,
+          "meanMs": 0.30224718136733836,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 9.199999928474426
+        },
+        "prediction": {
+          "samples": 173,
+          "meanMs": 0.5028901720322625,
+          "p95Ms": 0.7000000476837158,
+          "maxMs": 9.399999976158142
+        },
+        "rides": {
+          "samples": 173,
+          "meanMs": 0.13352601032036576,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.3999999761581421
+        },
+        "actors": {
+          "samples": 173,
+          "meanMs": 0.19884393394337913,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.40000009536743164
+        },
+        "camera": {
+          "samples": 173,
+          "meanMs": 0.009826588492862063,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "npcs": {
+          "samples": 173,
+          "meanMs": 0.12658959799419248,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.5
+        },
+        "hudAudio": {
+          "samples": 173,
+          "meanMs": 0.513872832232128,
+          "p95Ms": 0.7000000476837158,
+          "maxMs": 0.7999999523162842
+        },
+        "stage": {
+          "samples": 173,
+          "meanMs": 0.3173410375683294,
+          "p95Ms": 0.5,
+          "maxMs": 1.4000000953674316
+        },
+        "effects": {
+          "samples": 173,
+          "meanMs": 0.004046243739265927,
+          "p95Ms": 0,
+          "maxMs": 0.10000002384185791
+        },
+        "fishing": {
+          "samples": 173,
+          "meanMs": 0.01560693531367131,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "renderSubmit": {
+          "samples": 173,
+          "meanMs": 29.080346821360504,
+          "p95Ms": 34,
+          "maxMs": 100.79999995231628
+        },
+        "frameCpu": {
+          "samples": 173,
+          "meanMs": 30.93410404638059,
+          "p95Ms": 36.299999952316284,
+          "maxMs": 112.89999997615814
+        }
+      },
+      "cpuRollingCapacity": 180,
+      "longAnimationFrames": [
+        {
+          "name": "long-animation-frame",
+          "startTime": 14930.799999952316,
+          "duration": 114.30000007152557,
+          "phaseAtStart": "night-first-no-fireworks",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 15142,
+          "blockingDuration": 63.9,
+          "renderStart": 14931.5,
+          "styleAndLayoutStart": 15044.600000023842,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 14931.600000023842,
+              "duration": 112.89999997615814,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 14931.200000047684,
+          "duration": 114,
+          "phaseAtStart": "night-first-no-fireworks",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 15047.100000023842
+        }
+      ],
+      "host": {
+        "dayMode": "night",
+        "timeMode": "night",
+        "fireworks": null,
+        "lakeShow": null,
+        "parade": null
+      },
+      "fireworksSchedule": null
+    },
+    {
+      "name": "day-return",
+      "requestedDurationMs": 4500,
+      "actualMarkerToObservationMs": 4529.699999928474,
+      "frameCount": 149,
+      "observedFrameIntervals": {
+        "samples": 148,
+        "meanMs": 30.389864864381583,
+        "p95Ms": 36.10000002384186,
+        "maxMs": 38.799999952316284
+      },
+      "rafIntervals": {
+        "samples": 148,
+        "meanMs": 30.40472972972974,
+        "p95Ms": 37.5,
+        "maxMs": 41.60000000000218
+      },
+      "framesAbove50ms": 0,
+      "framesAbove100ms": 0,
+      "firstObservedDelayMs": 30.5,
+      "programTransitions": [
+        {
+          "rafAt": 20464.8,
+          "sampleAt": 20499.200000047684,
+          "count": 130
+        }
+      ],
+      "newProgramIds": [],
+      "loadedCountRange": [
+        31,
+        31
+      ],
+      "distinctLoadedSets": 1,
+      "anyLoading": false,
+      "calls": {
+        "min": 5551,
+        "max": 5551,
+        "mean": 5551
+      },
+      "triangles": {
+        "min": 28231470,
+        "max": 28277678
+      },
+      "nightBlendRange": [
+        0.0010212894119307574,
+        0.9047204114108613
+      ],
+      "heapUsed": {
+        "first": 630733899,
+        "last": 621752553,
+        "maximumObservedDropBytes": 22451493,
+        "isNotProcessRssOrGpuMemory": true
+      },
+      "rollingCpuAtPhaseEnd": {
+        "frameInterval": {
+          "samples": 149,
+          "meanMs": 30.480536912751692,
+          "p95Ms": 37.5,
+          "maxMs": 41.70000000000073
+        },
+        "prediction": {
+          "samples": 149,
+          "meanMs": 0.4275167756432655,
+          "p95Ms": 0.6000000238418579,
+          "maxMs": 0.8999999761581421
+        },
+        "rides": {
+          "samples": 149,
+          "meanMs": 0.12348993912639233,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.3999999761581421
+        },
+        "actors": {
+          "samples": 149,
+          "meanMs": 0.21073825247335753,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.40000009536743164
+        },
+        "camera": {
+          "samples": 149,
+          "meanMs": 0.00939597459447464,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "npcs": {
+          "samples": 149,
+          "meanMs": 0.09664429754218799,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.30000007152557373
+        },
+        "hudAudio": {
+          "samples": 149,
+          "meanMs": 0.4993288549000785,
+          "p95Ms": 0.7000000476837158,
+          "maxMs": 0.8000000715255737
+        },
+        "stage": {
+          "samples": 149,
+          "meanMs": 0.2570469803458092,
+          "p95Ms": 0.3999999761581421,
+          "maxMs": 0.5
+        },
+        "effects": {
+          "samples": 149,
+          "meanMs": 0.004026846597658708,
+          "p95Ms": 0,
+          "maxMs": 0.10000002384185791
+        },
+        "fishing": {
+          "samples": 149,
+          "meanMs": 0.007382551295645285,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "renderSubmit": {
+          "samples": 149,
+          "meanMs": 27.863087246081975,
+          "p95Ms": 32.89999997615814,
+          "maxMs": 35.699999928474426
+        },
+        "frameCpu": {
+          "samples": 149,
+          "meanMs": 29.52348993128578,
+          "p95Ms": 34.700000047683716,
+          "maxMs": 37.699999928474426
+        },
+        "replay": {
+          "samples": 75,
+          "meanMs": 0.20266666889190674,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.3999999761581421
+        }
+      },
+      "cpuRollingCapacity": 180,
+      "longAnimationFrames": [],
+      "longTasks": [],
+      "host": {
+        "dayMode": "day",
+        "timeMode": "day",
+        "fireworks": null,
+        "lakeShow": null,
+        "parade": null
+      },
+      "fireworksSchedule": null
+    },
+    {
+      "name": "night-repeat-no-fireworks",
+      "requestedDurationMs": 5500,
+      "actualMarkerToObservationMs": 5528.600000023842,
+      "frameCount": 181,
+      "observedFrameIntervals": {
+        "samples": 180,
+        "meanMs": 30.53777777751287,
+        "p95Ms": 36.39999997615814,
+        "maxMs": 38.300000071525574
+      },
+      "rafIntervals": {
+        "samples": 180,
+        "meanMs": 30.53166666666667,
+        "p95Ms": 37.5,
+        "maxMs": 41.70000000000073
+      },
+      "framesAbove50ms": 0,
+      "framesAbove100ms": 0,
+      "firstObservedDelayMs": 30.5,
+      "programTransitions": [
+        {
+          "rafAt": 25023.1,
+          "sampleAt": 25056.5,
+          "count": 130
+        }
+      ],
+      "newProgramIds": [],
+      "loadedCountRange": [
+        31,
+        31
+      ],
+      "distinctLoadedSets": 1,
+      "anyLoading": false,
+      "calls": {
+        "min": 4462,
+        "max": 5551,
+        "mean": 5346.615384615385
+      },
+      "triangles": {
+        "min": 22709340,
+        "max": 28300782
+      },
+      "nightBlendRange": [
+        0.000717219002861965,
+        0.9997980318095395
+      ],
+      "heapUsed": {
+        "first": 632567390,
+        "last": 647368422,
+        "maximumObservedDropBytes": 22700506,
+        "isNotProcessRssOrGpuMemory": true
+      },
+      "rollingCpuAtPhaseEnd": {
+        "frameInterval": {
+          "samples": 180,
+          "meanMs": 30.53166666666667,
+          "p95Ms": 37.5,
+          "maxMs": 41.70000000000073
+        },
+        "prediction": {
+          "samples": 180,
+          "meanMs": 0.4438888947168986,
+          "p95Ms": 0.6000000238418579,
+          "maxMs": 1.1999999284744263
+        },
+        "rides": {
+          "samples": 180,
+          "meanMs": 0.12333333028687371,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.30000007152557373
+        },
+        "actors": {
+          "samples": 180,
+          "meanMs": 0.20333333280351426,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.5
+        },
+        "camera": {
+          "samples": 180,
+          "meanMs": 0.0072222226195865205,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "npcs": {
+          "samples": 180,
+          "meanMs": 0.10388889114061992,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.20000004768371582
+        },
+        "hudAudio": {
+          "samples": 180,
+          "meanMs": 0.484444444709354,
+          "p95Ms": 0.7000000476837158,
+          "maxMs": 1.100000023841858
+        },
+        "stage": {
+          "samples": 180,
+          "meanMs": 0.2616666681236691,
+          "p95Ms": 0.3999999761581421,
+          "maxMs": 0.5
+        },
+        "effects": {
+          "samples": 180,
+          "meanMs": 0.0038888878292507594,
+          "p95Ms": 0,
+          "maxMs": 0.10000002384185791
+        },
+        "fishing": {
+          "samples": 180,
+          "meanMs": 0.010555554098553127,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.20000004768371582
+        },
+        "renderSubmit": {
+          "samples": 180,
+          "meanMs": 27.93055555621783,
+          "p95Ms": 33.5,
+          "maxMs": 35
+        },
+        "frameCpu": {
+          "samples": 180,
+          "meanMs": 29.59500000609292,
+          "p95Ms": 35.40000009536743,
+          "maxMs": 36.800000071525574
+        },
+        "replay": {
+          "samples": 91,
+          "meanMs": 0.19230769754766108,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.5
+        }
+      },
+      "cpuRollingCapacity": 180,
+      "longAnimationFrames": [],
+      "longTasks": [],
+      "host": {
+        "dayMode": "night",
+        "timeMode": "night",
+        "fireworks": null,
+        "lakeShow": null,
+        "parade": null
+      },
+      "fireworksSchedule": null
+    },
+    {
+      "name": "fireworks-alone",
+      "requestedDurationMs": 12000,
+      "actualMarkerToObservationMs": 12061.5,
+      "frameCount": 421,
+      "observedFrameIntervals": {
+        "samples": 420,
+        "meanMs": 28.639523809580577,
+        "p95Ms": 33.60000002384186,
+        "maxMs": 41
+      },
+      "rafIntervals": {
+        "samples": 420,
+        "meanMs": 28.660714285714285,
+        "p95Ms": 33.400000000001455,
+        "maxMs": 41.70000000000073
+      },
+      "framesAbove50ms": 0,
+      "framesAbove100ms": 0,
+      "firstObservedDelayMs": 31.399999976158142,
+      "programTransitions": [
+        {
+          "rafAt": 30752.1,
+          "sampleAt": 30787.899999976158,
+          "count": 130
+        },
+        {
+          "rafAt": 35064.6,
+          "sampleAt": 35097.299999952316,
+          "count": 132
+        }
+      ],
+      "newProgramIds": [
+        136,
+        137
+      ],
+      "loadedCountRange": [
+        31,
+        31
+      ],
+      "distinctLoadedSets": 1,
+      "anyLoading": false,
+      "calls": {
+        "min": 4748,
+        "max": 4752,
+        "mean": 4750.571428571428
+      },
+      "triangles": {
+        "min": 22744212,
+        "max": 22819156
+      },
+      "nightBlendRange": [
+        0.9999162270458937,
+        0.9999999999995243
+      ],
+      "heapUsed": {
+        "first": 631961892,
+        "last": 656310644,
+        "maximumObservedDropBytes": 21952524,
+        "isNotProcessRssOrGpuMemory": true
+      },
+      "rollingCpuAtPhaseEnd": {
+        "frameInterval": {
+          "samples": 180,
+          "meanMs": 28.72666666666664,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 37.599999999998545
+        },
+        "prediction": {
+          "samples": 180,
+          "meanMs": 0.42222222023540074,
+          "p95Ms": 0.6000000238418579,
+          "maxMs": 1
+        },
+        "rides": {
+          "samples": 180,
+          "meanMs": 0.055555554893281726,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.30000007152557373
+        },
+        "actors": {
+          "samples": 180,
+          "meanMs": 0.20777777764532301,
+          "p95Ms": 0.30000007152557373,
+          "maxMs": 0.3999999761581421
+        },
+        "camera": {
+          "samples": 180,
+          "meanMs": 0.005555555555555556,
+          "p95Ms": 0.09999990463256836,
+          "maxMs": 0.10000002384185791
+        },
+        "npcs": {
+          "samples": 180,
+          "meanMs": 0.10666666428248088,
+          "p95Ms": 0.20000004768371582,
+          "maxMs": 0.30000007152557373
+        },
+        "hudAudio": {
+          "samples": 180,
+          "meanMs": 0.5011111133628421,
+          "p95Ms": 0.7000000476837158,
+          "maxMs": 1.2999999523162842
+        },
+        "stage": {
+          "samples": 180,
+          "meanMs": 0.25388889047834606,
+          "p95Ms": 0.3999999761581421,
+          "maxMs": 0.7999999523162842
+        },
+        "effects": {
+          "samples": 180,
+          "meanMs": 0.013888888226615059,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "fishing": {
+          "samples": 180,
+          "meanMs": 0.00777777698304918,
+          "p95Ms": 0.10000002384185791,
+          "maxMs": 0.10000002384185791
+        },
+        "renderSubmit": {
+          "samples": 180,
+          "meanMs": 26.25555556151602,
+          "p95Ms": 31.299999952316284,
+          "maxMs": 33.10000002384186
+        },
+        "frameCpu": {
+          "samples": 180,
+          "meanMs": 27.851666665739483,
+          "p95Ms": 32.700000047683716,
+          "maxMs": 35
+        },
+        "replay": {
+          "samples": 180,
+          "meanMs": 0.22555554774072434,
+          "p95Ms": 0.3999999761581421,
+          "maxMs": 0.7000000476837158
+        }
+      },
+      "cpuRollingCapacity": 180,
+      "longAnimationFrames": [],
+      "longTasks": [],
+      "host": {
+        "dayMode": "night",
+        "timeMode": "night",
+        "fireworks": {
+          "id": "host:5ba10d84-4e88-44de-92f9-fb5a27500e48",
+          "startAt": 1794746992.363,
+          "seed": 3322904789,
+          "position": {
+            "x": 0,
+            "y": 0.2,
+            "z": -365
+          },
+          "span": 240,
+          "duration": 65
+        },
+        "lakeShow": null,
+        "parade": null
+      },
+      "fireworksSchedule": {
+        "startAt": 1794746992.363,
+        "commandPacketTime": 1794746989.363,
+        "leadInSeconds": 3,
+        "showAgeAtPhaseEnd": 9.038000106811523,
+        "nominalFirstBurstAt": 1794746998.613,
+        "nominalFirstBurstTimeCovered": true
+      }
+    }
+  ],
+  "profiles": [
+    {
+      "phase": "night-first-no-fireworks",
+      "file": "output/K3-night-fireworks-mwhu000h_mqlhsh4n-night-first-no-fireworks.cpuprofile",
+      "sha256": "fdb73bdb778adc9ded79a7dd30a3e1447862d3162701ad2c5be91ea06d7156d7",
+      "nodes": 843,
+      "samples": 3687,
+      "requestedIntervalMicroseconds": 1000,
+      "durationMs": 5794.391,
+      "totalWeightedSampleMs": 5794.204,
+      "meanObservedTimeDeltaMicroseconds": 1571.5226471385952,
+      "topSelf": [
+        {
+          "functionName": "getParameters",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 7356,
+          "columnNumber": 23,
+          "weightedSelfMs": 441.623,
+          "samples": 287,
+          "profileDurationPercent": 7.621560229539222
+        },
+        {
+          "functionName": "getProgram",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18223,
+          "columnNumber": 21,
+          "weightedSelfMs": 425.978,
+          "samples": 277,
+          "profileDurationPercent": 7.351557739199858
+        },
+        {
+          "functionName": "bindVertexArray",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "weightedSelfMs": 372.448,
+          "samples": 242,
+          "profileDurationPercent": 6.427733302775046
+        },
+        {
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "weightedSelfMs": 326.77,
+          "samples": 78,
+          "profileDurationPercent": 5.63941922455699
+        },
+        {
+          "functionName": "setProgram",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18406,
+          "columnNumber": 21,
+          "weightedSelfMs": 313.849,
+          "samples": 206,
+          "profileDurationPercent": 5.416427714318899
+        },
+        {
+          "functionName": "projectObject",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 17896,
+          "columnNumber": 24,
+          "weightedSelfMs": 218.501,
+          "samples": 148,
+          "profileDurationPercent": 3.7709053462218893
+        },
+        {
+          "functionName": "intersectsObject",
+          "scriptId": "92",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "lineNumber": 25924,
+          "columnNumber": 17,
+          "weightedSelfMs": 211.969,
+          "samples": 138,
+          "profileDurationPercent": 3.658175639165531
+        },
+        {
+          "functionName": "updateMatrixWorld",
+          "scriptId": "92",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "lineNumber": 13066,
+          "columnNumber": 18,
+          "weightedSelfMs": 175.977,
+          "samples": 115,
+          "profileDurationPercent": 3.0370232177980396
+        },
+        {
+          "functionName": "getBindingState",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 1679,
+          "columnNumber": 25,
+          "weightedSelfMs": 169.546,
+          "samples": 111,
+          "profileDurationPercent": 2.9260365757160676
+        },
+        {
+          "functionName": "needsUpdate",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 1758,
+          "columnNumber": 21,
+          "weightedSelfMs": 162.13,
+          "samples": 106,
+          "profileDurationPercent": 2.7980507356165645
+        },
+        {
+          "functionName": "WebGLRenderer.renderBufferDirect",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 17232,
+          "columnNumber": 37,
+          "weightedSelfMs": 160.475,
+          "samples": 105,
+          "profileDurationPercent": 2.7694886313333016
+        },
+        {
+          "functionName": "update",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 241,
+          "columnNumber": 16,
+          "weightedSelfMs": 152.234,
+          "samples": 102,
+          "profileDurationPercent": 2.6272648842648008
+        },
+        {
+          "functionName": "renderObjects",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18164,
+          "columnNumber": 24,
+          "weightedSelfMs": 147.195,
+          "samples": 113,
+          "profileDurationPercent": 2.540301474305065
+        },
+        {
+          "functionName": "test",
+          "scriptId": "92",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "lineNumber": 11881,
+          "columnNumber": 5,
+          "weightedSelfMs": 144.272,
+          "samples": 94,
+          "profileDurationPercent": 2.4898561384621782
+        },
+        {
+          "functionName": "setValue",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 5971,
+          "columnNumber": 9,
+          "weightedSelfMs": 119.961,
+          "samples": 79,
+          "profileDurationPercent": 2.0702952217066475
+        },
+        {
+          "functionName": "multiplyMatrices",
+          "scriptId": "92",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "lineNumber": 10569,
+          "columnNumber": 17,
+          "weightedSelfMs": 118.877,
+          "samples": 77,
+          "profileDurationPercent": 2.051587474852836
+        }
+      ],
+      "topInclusive": [
+        {
+          "functionName": "frame",
+          "scriptId": "199",
+          "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+          "lineNumber": 389,
+          "columnNumber": 14,
+          "weightedInclusiveMs": 5386.36,
+          "profileDurationPercent": 92.95817282610027
+        },
+        {
+          "functionName": "render",
+          "scriptId": "200",
+          "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+          "lineNumber": 270,
+          "columnNumber": 16,
+          "weightedInclusiveMs": 5060.029,
+          "profileDurationPercent": 87.32632989385772
+        },
+        {
+          "functionName": "render",
+          "scriptId": "71",
+          "url": "http://127.0.0.1:8797/src/park-rendering.js",
+          "lineNumber": 61,
+          "columnNumber": 10,
+          "weightedInclusiveMs": 4921.102,
+          "profileDurationPercent": 84.92871813448558
+        },
+        {
+          "functionName": "render",
+          "scriptId": "104",
+          "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+          "lineNumber": 213,
+          "columnNumber": 7,
+          "weightedInclusiveMs": 4919.431,
+          "profileDurationPercent": 84.89987990109745
+        },
+        {
+          "functionName": "WebGLRenderer.render",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 17673,
+          "columnNumber": 25,
+          "weightedInclusiveMs": 4914,
+          "profileDurationPercent": 84.80615132806882
+        },
+        {
+          "functionName": "render",
+          "scriptId": "105",
+          "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+          "lineNumber": 120,
+          "columnNumber": 7,
+          "weightedInclusiveMs": 4897.749,
+          "profileDurationPercent": 84.52569044788314
+        },
+        {
+          "functionName": "renderScene",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18014,
+          "columnNumber": 22,
+          "weightedInclusiveMs": 4065.679,
+          "profileDurationPercent": 70.16576893067796
+        },
+        {
+          "functionName": "renderObjects",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18164,
+          "columnNumber": 24,
+          "weightedInclusiveMs": 4063.667,
+          "profileDurationPercent": 70.13104569574267
+        },
+        {
+          "functionName": "renderObject",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18191,
+          "columnNumber": 23,
+          "weightedInclusiveMs": 3966.695,
+          "profileDurationPercent": 68.45749622350304
+        },
+        {
+          "functionName": "WebGLRenderer.renderBufferDirect",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 17232,
+          "columnNumber": 37,
+          "weightedInclusiveMs": 3466.696,
+          "profileDurationPercent": 59.82847895490656
+        },
+        {
+          "functionName": "setProgram",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18406,
+          "columnNumber": 21,
+          "weightedInclusiveMs": 2336.025,
+          "profileDurationPercent": 40.31528076030769
+        },
+        {
+          "functionName": "render",
+          "scriptId": "77",
+          "url": "http://127.0.0.1:8797/src/world-v1/render-work.js",
+          "lineNumber": 7,
+          "columnNumber": 8,
+          "weightedInclusiveMs": 2200.796,
+          "profileDurationPercent": 37.98148934029478
+        }
+      ],
+      "gc": {
+        "samples": 13,
+        "weightedMs": 19.527,
+        "profileDurationPercent": 0.3369983144043956,
+        "maximumConsecutiveWeightedMs": 1.566,
+        "stacks": [
+          {
+            "stack": [
+              {
+                "functionName": "(garbage collector)",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              },
+              {
+                "functionName": "(root)",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            ],
+            "weightedMs": 19.527
+          }
+        ]
+      },
+      "maximumSampleGap": {
+        "us": 209075,
+        "index": 0,
+        "stack": [
+          {
+            "functionName": "(program)",
+            "url": "",
+            "lineNumber": -1,
+            "columnNumber": -1
+          },
+          {
+            "functionName": "(root)",
+            "url": "",
+            "lineNumber": -1,
+            "columnNumber": -1
+          }
+        ]
+      },
+      "weighting": "Sample i is charged its preceding timeDelta[i]. This is sampled CPU attribution, not instrumented function time; native waits and large sampling gaps remain ambiguous. Inclusive function groups are counted once per stack and are not additive across different functions."
+    },
+    {
+      "phase": "fireworks-alone",
+      "file": "output/K3-night-fireworks-mwhu000h_mqlhsh4n-fireworks-alone.cpuprofile",
+      "sha256": "21641d09a1257a98e75caaf394e333ce4c15d377c787b7356a5e4a4b50169619",
+      "nodes": 1026,
+      "samples": 7885,
+      "requestedIntervalMicroseconds": 1000,
+      "durationMs": 12262.735,
+      "totalWeightedSampleMs": 12262.555,
+      "meanObservedTimeDeltaMicroseconds": 1555.1750158528853,
+      "topSelf": [
+        {
+          "functionName": "getParameters",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 7356,
+          "columnNumber": 23,
+          "weightedSelfMs": 1095.924,
+          "samples": 708,
+          "profileDurationPercent": 8.937027506506501
+        },
+        {
+          "functionName": "getProgram",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18223,
+          "columnNumber": 21,
+          "weightedSelfMs": 948.68,
+          "samples": 611,
+          "profileDurationPercent": 7.736283952968077
+        },
+        {
+          "functionName": "setProgram",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18406,
+          "columnNumber": 21,
+          "weightedSelfMs": 744.24,
+          "samples": 482,
+          "profileDurationPercent": 6.069119164688791
+        },
+        {
+          "functionName": "bindVertexArray",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "weightedSelfMs": 677.153,
+          "samples": 444,
+          "profileDurationPercent": 5.522038925247916
+        },
+        {
+          "functionName": "WebGLRenderer.renderBufferDirect",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 17232,
+          "columnNumber": 37,
+          "weightedSelfMs": 520.934,
+          "samples": 338,
+          "profileDurationPercent": 4.248106152501868
+        },
+        {
+          "functionName": "projectObject",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 17896,
+          "columnNumber": 24,
+          "weightedSelfMs": 510.474,
+          "samples": 335,
+          "profileDurationPercent": 4.162807073625908
+        },
+        {
+          "functionName": "intersectsObject",
+          "scriptId": "92",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "lineNumber": 25924,
+          "columnNumber": 17,
+          "weightedSelfMs": 478.276,
+          "samples": 312,
+          "profileDurationPercent": 3.9002392206958723
+        },
+        {
+          "functionName": "(program)",
+          "scriptId": "0",
+          "url": "",
+          "lineNumber": -1,
+          "columnNumber": -1,
+          "weightedSelfMs": 420.982,
+          "samples": 182,
+          "profileDurationPercent": 3.4330188167647755
+        },
+        {
+          "functionName": "getBindingState",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 1679,
+          "columnNumber": 25,
+          "weightedSelfMs": 414.169,
+          "samples": 269,
+          "profileDurationPercent": 3.377460248468225
+        },
+        {
+          "functionName": "updateMatrixWorld",
+          "scriptId": "92",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "lineNumber": 13066,
+          "columnNumber": 18,
+          "weightedSelfMs": 379.166,
+          "samples": 244,
+          "profileDurationPercent": 3.0920182161646643
+        },
+        {
+          "functionName": "test",
+          "scriptId": "92",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "lineNumber": 11881,
+          "columnNumber": 5,
+          "weightedSelfMs": 357.523,
+          "samples": 233,
+          "profileDurationPercent": 2.915524146937857
+        },
+        {
+          "functionName": "needsUpdate",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 1758,
+          "columnNumber": 21,
+          "weightedSelfMs": 343.75,
+          "samples": 224,
+          "profileDurationPercent": 2.8032082565594054
+        },
+        {
+          "functionName": "update",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 241,
+          "columnNumber": 16,
+          "weightedSelfMs": 306.128,
+          "samples": 199,
+          "profileDurationPercent": 2.4964088353862333
+        },
+        {
+          "functionName": "setValue",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 5971,
+          "columnNumber": 9,
+          "weightedSelfMs": 257.106,
+          "samples": 165,
+          "profileDurationPercent": 2.0966448349409816
+        },
+        {
+          "functionName": "renderObjects",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18164,
+          "columnNumber": 24,
+          "weightedSelfMs": 252.475,
+          "samples": 164,
+          "profileDurationPercent": 2.058880013308613
+        },
+        {
+          "functionName": "multiplyMatrices",
+          "scriptId": "92",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "lineNumber": 10569,
+          "columnNumber": 17,
+          "weightedSelfMs": 234.152,
+          "samples": 151,
+          "profileDurationPercent": 1.9094598390978847
+        }
+      ],
+      "topInclusive": [
+        {
+          "functionName": "frame",
+          "scriptId": "199",
+          "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+          "lineNumber": 389,
+          "columnNumber": 14,
+          "weightedInclusiveMs": 11698.072,
+          "profileDurationPercent": 95.39529313811315
+        },
+        {
+          "functionName": "render",
+          "scriptId": "200",
+          "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+          "lineNumber": 270,
+          "columnNumber": 16,
+          "weightedInclusiveMs": 10996.807,
+          "profileDurationPercent": 89.67662597291714
+        },
+        {
+          "functionName": "render",
+          "scriptId": "71",
+          "url": "http://127.0.0.1:8797/src/park-rendering.js",
+          "lineNumber": 61,
+          "columnNumber": 10,
+          "weightedInclusiveMs": 10656.424,
+          "profileDurationPercent": 86.90087488639362
+        },
+        {
+          "functionName": "render",
+          "scriptId": "104",
+          "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+          "lineNumber": 213,
+          "columnNumber": 7,
+          "weightedInclusiveMs": 10654.87,
+          "profileDurationPercent": 86.88820234637706
+        },
+        {
+          "functionName": "WebGLRenderer.render",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 17673,
+          "columnNumber": 25,
+          "weightedInclusiveMs": 10643.954,
+          "profileDurationPercent": 86.7991846843302
+        },
+        {
+          "functionName": "render",
+          "scriptId": "105",
+          "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+          "lineNumber": 120,
+          "columnNumber": 7,
+          "weightedInclusiveMs": 10607.237,
+          "profileDurationPercent": 86.4997653459852
+        },
+        {
+          "functionName": "renderScene",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18014,
+          "columnNumber": 22,
+          "weightedInclusiveMs": 8895.064,
+          "profileDurationPercent": 72.53735810159804
+        },
+        {
+          "functionName": "renderObjects",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18164,
+          "columnNumber": 24,
+          "weightedInclusiveMs": 8881.51,
+          "profileDurationPercent": 72.42682810971614
+        },
+        {
+          "functionName": "renderObject",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18191,
+          "columnNumber": 23,
+          "weightedInclusiveMs": 8675.6,
+          "profileDurationPercent": 70.74767578358335
+        },
+        {
+          "functionName": "WebGLRenderer.renderBufferDirect",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 17232,
+          "columnNumber": 37,
+          "weightedInclusiveMs": 7681.764,
+          "profileDurationPercent": 62.643154239245966
+        },
+        {
+          "functionName": "setProgram",
+          "scriptId": "22",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "lineNumber": 18406,
+          "columnNumber": 21,
+          "weightedInclusiveMs": 5207.564,
+          "profileDurationPercent": 42.46657862214261
+        },
+        {
+          "functionName": "render",
+          "scriptId": "77",
+          "url": "http://127.0.0.1:8797/src/world-v1/render-work.js",
+          "lineNumber": 7,
+          "columnNumber": 8,
+          "weightedInclusiveMs": 4820.982,
+          "profileDurationPercent": 39.31408450072516
+        }
+      ],
+      "gc": {
+        "samples": 23,
+        "weightedMs": 34.992,
+        "profileDurationPercent": 0.2853523296393504,
+        "maximumConsecutiveWeightedMs": 2.22,
+        "stacks": [
+          {
+            "stack": [
+              {
+                "functionName": "(garbage collector)",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              },
+              {
+                "functionName": "(root)",
+                "url": "",
+                "lineNumber": -1,
+                "columnNumber": -1
+              }
+            ],
+            "weightedMs": 34.992
+          }
+        ]
+      },
+      "maximumSampleGap": {
+        "us": 141517,
+        "index": 0,
+        "stack": [
+          {
+            "functionName": "(program)",
+            "url": "",
+            "lineNumber": -1,
+            "columnNumber": -1
+          },
+          {
+            "functionName": "(root)",
+            "url": "",
+            "lineNumber": -1,
+            "columnNumber": -1
+          }
+        ]
+      },
+      "weighting": "Sample i is charged its preceding timeDelta[i]. This is sampled CPU attribution, not instrumented function time; native waits and large sampling gaps remain ambiguous. Inclusive function groups are counted once per stack and are not additive across different functions."
+    }
+  ],
+  "outsideMeasuredPhaseLongAnimationFrames": [
+    {
+      "name": "long-animation-frame",
+      "startTime": 14633.299999952316,
+      "duration": 242.40000009536743,
+      "phaseAtStart": "day-baseline",
+      "phaseAtObservation": "night-first-no-fireworks",
+      "observedAt": 15046.299999952316,
+      "blockingDuration": 0,
+      "renderStart": 14844.200000047684,
+      "styleAndLayoutStart": 14875.5,
+      "scripts": [
+        {
+          "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+          "sourceFunctionName": "frame",
+          "sourceCharPosition": 53901,
+          "invoker": "FrameRequestCallback",
+          "invokerType": "user-callback",
+          "executionStart": 14844.299999952316,
+          "duration": 30.5,
+          "pauseDuration": 0,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    },
+    {
+      "name": "long-animation-frame",
+      "startTime": 30587.299999952316,
+      "duration": 168.30000007152557,
+      "phaseAtStart": "night-repeat-no-fireworks",
+      "phaseAtObservation": "fireworks-alone",
+      "observedAt": 30861.399999976158,
+      "blockingDuration": 0,
+      "renderStart": 30729.100000023842,
+      "styleAndLayoutStart": 30755.399999976158,
+      "scripts": [
+        {
+          "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+          "sourceFunctionName": "frame",
+          "sourceCharPosition": 53901,
+          "invoker": "FrameRequestCallback",
+          "invokerType": "user-callback",
+          "executionStart": 30729.100000023842,
+          "duration": 25.799999952316284,
+          "pauseDuration": 0,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    }
+  ],
+  "programLinkAudit": {
+    "outsideMeasurement": true,
+    "profilerDisabled": true,
+    "allPhaseProfilersStopped": true,
+    "observersAndRafSamplingStopped": true,
+    "startedAt": 42955.700000047684,
+    "finishedAt": 42955.89999997616,
+    "checks": [
+      {
+        "id": 6,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 7,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 8,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 9,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 10,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 11,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 12,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 13,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 14,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 15,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 16,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 17,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 18,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 19,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 20,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 21,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 22,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 23,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 24,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 25,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 26,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 27,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 28,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 29,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 30,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 31,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 32,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 33,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 34,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 35,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 36,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 37,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 38,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 39,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 40,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 41,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 42,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 43,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 44,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 45,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 46,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 47,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 48,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 49,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 50,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 51,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 52,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 53,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 54,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 55,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 56,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 57,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 58,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 59,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 60,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 61,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 62,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 63,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 64,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 65,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 66,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 67,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 68,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 69,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 70,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 71,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 72,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 73,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 74,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 75,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 76,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 77,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 78,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 79,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 80,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 81,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 82,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 83,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 84,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 85,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 86,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 87,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 88,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 89,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 90,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 91,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 92,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 93,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 94,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 95,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 96,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 97,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 98,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 99,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 100,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 101,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 102,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 103,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 104,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 105,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 106,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 107,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 108,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 109,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 110,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 111,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 112,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 113,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 114,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 115,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 116,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 117,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 118,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 119,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 120,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 121,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 122,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 123,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 124,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 125,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 126,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 127,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 128,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 129,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 130,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 131,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 132,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 133,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 134,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 135,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 136,
+        "linked": true,
+        "log": null,
+        "error": null
+      },
+      {
+        "id": 137,
+        "linked": true,
+        "log": null,
+        "error": null
+      }
+    ],
+    "skippedReason": null,
+    "failed": []
+  },
+  "errors": {
+    "page": [],
+    "console": [
+      {
+        "phase": "setup",
+        "source": "lightweight-host",
+        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:8797/favicon.ico"
+      }
+    ],
+    "notes": [
+      {
+        "phase": "setup",
+        "source": "lightweight-host",
+        "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+        "url": "http://127.0.0.1:8797/__k3_qa_host?run=mwhu000h_mqlhsh4n",
+        "type": "expected-real-404-host-document"
+      }
+    ],
+    "favicon404RetainedAndOutsideMeasurement": true
+  },
+  "original20BoundaryComparison": {
+    "file": "output/K3-native-prewarm-flight1-independent-motion-audit.json",
+    "observedPauseSeconds": 0.7632000000476837,
+    "postPauseCatchup": {
+      "displayDistanceMeters": 5.999991077389457,
+      "observedDtSeconds": 0.03389999997615814,
+      "requestedDtSeconds": 0.7572999000549316,
+      "stateUpdatedAtDtSeconds": 0.7499992847442627,
+      "displayedMetresPerObservedSecond": 176.9908873631047
+    },
+    "causalBoundary": "The real753ms-class render stall aligns with20:00, when automatic night mode and hourly fireworks are both eligible. Programs increase126 to135 across nearby coarse snapshots while loaded IDs stay the same. This supports a multi-event rendering-boundary association, not a unique shader, fireworks, resource or GC cause. No frame-level nightBlend/fireworks/GL-program/GC markers exist.",
+    "notEquivalent": "This controlled run has a stationary body and fixed render-only camera, two room players, previously exercised GPU/driver caches, explicit host modes and separate fireworks. It does not reproduce the original simultaneous20:00 transition while running/jumping, and cannot establish that the0.76s/6m incident is fixed."
+  },
+  "findings": [
+    "First controlled night without fireworks/lake/parade still has a114.3ms long-animation-frame,112.9ms client.frame and100.8ms renderSubmit; the same observed frame gains seven active programs123 to130 without asset-loading changes.",
+    "Repeated night in this warm process has no new programs and no phase long task; observed intervals max38.3ms. First-night/repeat differences are a controlled within-run association, not a cold-driver or deployment acceptance claim.",
+    "Manual fireworks has a real3second lead-in and covers the nominal first burst within12seconds. It gains two programs130 to132, observed interval max41ms, and no phase LoAF/longtask above50ms in this run.",
+    "Profiles show ordinary Three program-parameter/cache lookup, binding and per-object render work. getProgram does not itself prove shader compilation. Sampled GC totals19.527ms and34.992ms with short contiguous samples; these profiles do not show a0.76second GC pause.",
+    "Two242ms/168ms LoAF records fall between the declared phase observation windows near profiler setup boundaries, with script execution only30.5/25.8ms and blockingDuration0. They are preserved but are not classified as measured night/fireworks render stalls.",
+    "All132 final active program links are valid. LINK queries were performed after sampling/profiling stopped; cumulative first-seen program IDs include disposed earlier variants and are not the active-program count."
+  ],
+  "limitations": [
+    "CPU profiling at requested1000microseconds actually samples less frequently on average; self weights approximate preceding sample intervals and include unclassified native/program gaps.",
+    "CPU render submission is not GPU execution time. A native waiting stack cannot separate driver wait, GPU saturation and shader work on its own.",
+    "Only night-first and fireworks phases have CPU profiles. FiveHz cpu.timing is a rolling180-sample buffer, not a full phase mean for long phases.",
+    "No per-asset GPU counters, GC trace events or controlled fresh-driver baseline were captured; no cross-device/20-player acceptance is established.",
+    "Warm-cache, fixed-camera observations cannot be used to claim the original mixed20:00 incident has disappeared."
+  ],
+  "finalGameAccepted": false,
+  "originalStallClaimedFixed": false
+}

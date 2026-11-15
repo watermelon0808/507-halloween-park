@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:19:47.075Z",
+  "status": "source-prepared-only",
+  "helper": {
+    "file": "dev/k3-native-full-lake-show.cjs",
+    "sha256": "dec460d3aa02715921f779a56b0f6d3a3084a1231715eb7781eb5f0323bac9fd",
+    "bytes": 13375,
+    "nodeSyntaxCheckPassed": true,
+    "compiledToAsyncFunctionWithoutInvocation": true
+  },
+  "execution": {
+    "run": false,
+    "browserStarted": false,
+    "gpuStarted": false,
+    "fullSuiteRun": false,
+    "runtimeModified": false,
+    "serviceModified": false,
+    "artVisualApproval": false
+  },
+  "procedure": [
+    "Use only owned K3-CANVAS-QA loopback page. Open a unique real room and join via existing entry UI; confirm its actual welcome identifies this visitor as host.",
+    "Choose night through actual settings UI. Use the real common map destination lake:lake-waterstage; press E only when its genuine water-control prompt is present. Await actual received water event start and action recovery. Failed/absent water preparation remains explicitly unverified.",
+    "Use real map travel to lake:lake-dock (fallbacks theatre/fireworks); V enters first person, real arrow keys aim at the lake show area. No position/camera/time or custom command injection.",
+    "Click actual host fireworks UI. Observe the real new host event including its3second lead-in and65second duration; schedule five PNGs at authoritative event ages6.5/20/45/57/64seconds. Before/after screenshot receipt times and camera/quality/program/load data are recorded.",
+    "Wait through age74 and real server removal/replacement of target show, take sixth cleanup PNG, release real keys, detach all observers, navigate only owned QA page to blank, and report actual cleanup success."
+  ],
+  "sourceFacts": {
+    "fireworkHost": {
+      "leadSeconds": 3,
+      "durationSeconds": 65,
+      "retentionAfterDurationSeconds": 8,
+      "waterLinkedByHostCommand": false
+    },
+    "water": {
+      "manualLeadSeconds": 2,
+      "durationSeconds": 72,
+      "control": {
+        "x": 150,
+        "y": 8.025,
+        "z": -331.8
+      },
+      "interactionRadiusMeters": 3,
+      "automatic": "Independent600second slots, first start at slot+20; allowed only at night.",
+      "note": "This recording can miss early water during real map travel and can outlast water during the fireworks finale. No complete72second water-show acceptance is claimed."
+    },
+    "fireworksFirstNominalBurstAgeSeconds": 6.25,
+    "primaryLookout": "lake:lake-dock",
+    "mapNodes": [
+      {
+        "id": "lake:lake-dock",
+        "name": "月灯码头",
+        "position": [
+          62,
+          4,
+          -235
+        ],
+        "yaw": 0.5782229642385369
+      },
+      {
+        "id": "lake:lake-theatre",
+        "name": "湖心月幕剧场",
+        "position": [
+          0,
+          8,
+          -330
+        ],
+        "yaw": 0
+      },
+      {
+        "id": "lake:lake-fishing",
+        "name": "西岸垂钓台",
+        "position": [
+          -128,
+          8.025,
+          -355
+        ],
+        "yaw": -1.7636806390528714
+      },
+      {
+        "id": "lake:lake-fireworks",
+        "name": "北岸烟花看台",
+        "position": [
+          0,
+          8,
+          -455
+        ],
+        "yaw": 3.141592653589793
+      },
+      {
+        "id": "lake:lake-waterstage",
+        "name": "东岸水幕看台",
+        "position": [
+          150,
+          8,
+          -330
+        ],
+        "yaw": 1.5707963267948966
+      },
+      {
+        "id": "lake:lake-cafe-room",
+        "name": "湖岸暖灯餐厅",
+        "position": [
+          -172,
+          8.08,
+          -293
+        ],
+        "yaw": 0
+      }
+    ],
+    "references": [
+      {
+        "file": "src/world-v1/lake-show.js",
+        "sha256": "651dfe0db8705757a9d896e4f55e4fd70472fa7dbabac8267a8550bbce831263"
+      },
+      {
+        "file": "src/world-v1/lake-show-view.js",
+        "sha256": "ee0c290f07c113b967944a4e19235ca9f968e9b47dd5615548bdb4d294e2a284"
+      },
+      {
+        "file": "src/world-v1/fireworks.js",
+        "sha256": "32eb77261e7dc999d2a80e4a633bec522e8308935f81392a9db54c28866f059a"
+      },
+      {
+        "file": "src/world-v1/visitor-map.js",
+        "sha256": "1e735378b4c191d08eedeb04d3bd82de7609f5a21258ccaaea8c5950967ddc48"
+      },
+      {
+        "file": "src/world-v1/client.js",
+        "sha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e"
+      },
+      {
+        "file": "world-v1-server.mjs",
+        "sha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a"
+      }
+    ]
+  },
+  "capture": {
+    "viewport": {
+      "width": 1600,
+      "height": 900
+    },
+    "quality": "Keep actual persisted game quality; record selector/DPR/canvas dimensions rather than forcing quality.",
+    "targetFireworkAgesSeconds": [
+      6.5,
+      20,
+      45,
+      57,
+      64
+    ],
+    "cleanupTargetAgeSeconds": 74,
+    "maximumPngsPerCompletedRun": 6,
+    "outputDirectory": "output/playwright",
+    "namePrefix": "K3-full-lake-<uniqueRunId>",
+    "screenshotsAndObserversInvalidateControlledPerformanceClaim": true,
+    "sourcePreparedDoesNotMeanCapturedOrVisuallyReviewed": true
+  },
+  "observer": {
+    "basis": "Existing Playwright websocket event style, exact endpoint and actual joined room; no new socket or protocol override.",
+    "sampleIntervalMs": 250,
+    "maxRecords": 768,
+    "maxRetainedBytes": 1048576,
+    "maxFrameBytes": 2097152,
+    "noticeErrorsAndDropsRetained": true,
+    "clock": "Actual state.time defines show age; Node receipt epoch, browser sample epoch/performance time and before/after screenshot bounds remain distinct.",
+    "applicationGzip": "Explicit unsupported-gzip error; never infer an event from undecodable data."
+  },
+  "currentCandidate": {
+    "publicationFile": ".runtime/world-v1-published/20261115K3/publication.json",
+    "publicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+    "files": 808,
+    "frozenRulesSha256": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+    "workingRulesSha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+    "note": "Current6dbd is still old de3e physics; next contact-skin freeze/native acceptance is owned by parent. Helper dynamically records the publication actually served at execution."
+  },
+  "unchangedRuntimePins": [
+    {
+      "file": "world-v1-server.mjs",
+      "sha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a"
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e"
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7"
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd"
+    },
+    {
+      "file": "src/world-v1/input-edges.js",
+      "sha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357"
+    },
+    {
+      "file": "src/world-v1/terrain-rules.js",
+      "sha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a"
+    },
+    {
+      "file": "src/world-v1/camera-comfort.js",
+      "sha256": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25"
+    },
+    {
+      "file": "src/world-v1/chase-camera.js",
+      "sha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c"
+    },
+    {
+      "file": "src/world-v1/scene.js",
+      "sha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d"
+    },
+    {
+      "file": "src/world-v1/model-lifetime.js",
+      "sha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc"
+    },
+    {
+      "file": "src/world-v1/authored-transforms.js",
+      "sha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1"
+    },
+    {
+      "file": "src/world-v1/camera-raycast.js",
+      "sha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1"
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js",
+      "sha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f"
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json",
+      "sha256": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3"
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json",
+      "sha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+    },
+    {
+      "file": "src/park-rendering.js",
+      "sha256": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a"
+    },
+    {
+      "file": "src/world-v1/quidditch-view-f.js",
+      "sha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+    }
+  ],
+  "runCommand": {
+    "workingDirectory": "C:/Users/ROG/Desktop/507/halloween-park",
+    "powershell": "& 'C:/Users/ROG/Desktop/GPT SKILL LIST/Playwright.cmd' -s=K3-CANVAS-QA run-code --filename dev/k3-native-full-lake-show.cjs",
+    "executed": false,
+    "prerequisite": "Parent must allocate the existing owned QA browser/GPU window after current full suite and any authorized freeze; do not overlap controlled FPS measurements.",
+    "existingPortableCli": {
+      "file": "C:/Users/ROG/Desktop/GPT SKILL LIST/Playwright.cmd",
+      "sha256": "686d65d50157399e9d62c0e2336dcda689e0a27af4152ebd157adcf4aa4b597f",
+      "version": "0.1.23",
+      "globalNpxUsed": false,
+      "newPackageInstalled": false
+    }
+  },
+  "acceptance": {
+    "visualReviewPending": true,
+    "completeFireworksObserved": false,
+    "completeWaterShowObserved": false,
+    "allWorldPerformancePassed": false,
+    "formalRelease": false
+  }
+}

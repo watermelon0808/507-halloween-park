@@ -1,0 +1,74 @@
+{
+  "completed": true,
+  "checkedAt": "2026-11-15T13:30:19.272Z",
+  "scope": "Shared movement candidate-height correction. Only game-rules runtime source changed in this step; display offsets, collision dimensions, step budgets, character speed, client and camera were not changed.",
+  "causeEvidence": {
+    "rawFile": "output/K3-native-generic-local-wall-day-wire-round1.txt",
+    "rawSha256": "b2eef5b65d547b69cb8815f33e77f71aa92d255945bcf71e70e326819978a0e1",
+    "embeddedArchiveSourceMatch": true,
+    "archivePublicationSha256": "d524a9f3565ca4f2b02882f8c5eb18f9bd217140dde7d0b43eb8ba2d4639de86",
+    "receivedSelfRows": 580,
+    "captureDrops": {
+      "records": 0,
+      "bytes": 0,
+      "frames": 0
+    },
+    "exactOldPhysicsReplay": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    }
+  },
+  "fix": "Every walking complete/X/Z/vertical candidate derives height, grounded and vertical speed from the original state and the actual candidate support. A failed complete path cannot lend its lower support height to an outside slide.",
+  "minimalReplay": {
+    "actualInputSeqs": [
+      895,
+      898
+    ],
+    "knownSubstepsSeconds": [
+      0.021000146865844727,
+      0.0409998893737793
+    ],
+    "oldDropMeters": 0.8600001335144043,
+    "newDropMeters": 0.03025783671591853,
+    "newGrounded": false,
+    "newVelocityY": -0.7379980087280273,
+    "projectionHorizontalMatchesOld": true
+  },
+  "verification": {
+    "newFocusedTestCount": 4,
+    "regressionModules": 10,
+    "totalTests": 49,
+    "passed": 49,
+    "failed": 0,
+    "durationMs": 9962.0178,
+    "log": "output/K3-slide-height-focused-tests-initial.log",
+    "included": [
+      "Exact actual-authority receipt split and continuous ledge fall",
+      "Reachable lower-floor and thin wall/head collision",
+      "J rails and full stair routes",
+      "Real circular support and actual column smoothing",
+      "Shift flight/dive/giant thin ceilings",
+      "WAN jump prediction and jump request contract",
+      "Prediction edges, clock and ride recall"
+    ]
+  },
+  "sha256": {
+    "src/world-v1/game-rules.js": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+    "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+    "src/world-v1/client.js": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+    "tests/world-v1-slide-height-k3.test.mjs": "01d922b8ae582b3312ea148221518b97778ab8947426c3cbf94a6395227174cc",
+    "tests/fixtures/k3-native-ticket-slide-height.json": "f384c088120b3187a2a479fc437f9b95e0eabcc49de4cf9ac630224afbf4d009",
+    "output/K3-slide-height-focused-tests-initial.log": "c9eabe3b8b346dd4e364232a85e13a2c07e606b6dc32dd496c30927a1824c4e4",
+    "output/K3-native-generic-wall-wire1-independent-causality-audit.json": "f156b3b4bd496fb0932445ed9d8fedeae107d8b48a974583961d45bd4994cd78"
+  },
+  "sourceStable": true,
+  "nativeAfterFix": false,
+  "frozenAfterFix": false,
+  "finalGameAccepted": false,
+  "remaining": [
+    "The new source still requires a new frozen native wall run; old raw d524 failures remain preserved.",
+    "The real clamp-related16.6cm contact landing and the new first-night warmup/camera changes are separate observations; this fix does not claim all presentation or render stalls solved.",
+    "Initial observer clock calibration had a103ms bracket; causality proof uses actual authority.updatedAt and lastInputAt rather than the uncertain midpoint estimate."
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T15:01:21.135Z",
+  "scope": "Actual complete regression plus current246-file source/helper/test snapshot verification before authorized archive. Tests were not rerun.",
+  "fullRegression": {
+    "file": "output/K3-full-tests-pose-presentation-first-use.log",
+    "sha256": "fea719d0cec8765ef4831276d3bff878337cd7c8787c90e00d8bac73cc129446",
+    "tests": 1158,
+    "passed": 1158,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 109301.3187,
+    "rootActualSession": 22577,
+    "exitCode": 0,
+    "testFiles": 221,
+    "testConcurrency": 4,
+    "tapTopLevelPlan": 1121,
+    "note": "1158 includes nested tests; do not confuse total tests with top-level plan1121."
+  },
+  "snapshot": {
+    "before": {
+      "file": "output/K3-pose-presentation-first-use-regression-before.json",
+      "sha256": "ee52037dbb66273cee572e063e8a82c9815b22165cf6c5bb553808ea6efc3cdf"
+    },
+    "after": {
+      "file": "output/K3-pose-presentation-first-use-regression-after.json",
+      "sha256": "fca9f6aa10f74645e635cf2c7a8e68a87d2fea2ab34c01da5614c52a542c22ff"
+    },
+    "rootBeforeAfterStable": true,
+    "independentlyRehashedCurrentFiles": 246,
+    "currentAllMatchBefore": true
+  },
+  "sourcePatches": [
+    {
+      "file": "world-v1-server.mjs",
+      "sha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+      "frozenSha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+      "frozenSha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858",
+      "frozenSha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+      "changedSinceA4d": true
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+      "frozenSha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/input-edges.js",
+      "sha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+      "frozenSha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/terrain-rules.js",
+      "sha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+      "frozenSha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/camera-comfort.js",
+      "sha256": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "frozenSha256": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/chase-camera.js",
+      "sha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+      "frozenSha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/scene.js",
+      "sha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+      "frozenSha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/model-lifetime.js",
+      "sha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+      "frozenSha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/authored-transforms.js",
+      "sha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+      "frozenSha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/camera-raycast.js",
+      "sha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+      "frozenSha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js",
+      "sha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+      "frozenSha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json",
+      "sha256": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+      "frozenSha256": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json",
+      "sha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+      "frozenSha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/park-rendering.js",
+      "sha256": "fbc93b80319036a3813d104517dd7606220859079d674d9d0aad26c5e6127eea",
+      "frozenSha256": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+      "changedSinceA4d": true
+    },
+    {
+      "file": "src/world-v1/quidditch-view-f.js",
+      "sha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+      "frozenSha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+      "changedSinceA4d": false
+    },
+    {
+      "file": "src/avatar.js",
+      "sha256": "257b7bb4a47fad06969a26a94704f1db8554d11755a92cc579d9077995020340",
+      "frozenSha256": "5b7f2e41bf7a22a558034133c479da26e0541c5eba4aa3e91da38e930db78e46",
+      "changedSinceA4d": true
+    }
+  ],
+  "currentFrozen": {
+    "publicationSha256": "a4d67f479d843f66a6e0a7d2d4341b28d8af5bfeb5029d84669ee71c87c16294",
+    "files": 808,
+    "sourcePins": 17,
+    "processMetadata": {
+      "pid": 114912,
+      "port": 8797,
+      "root": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\.runtime\\world-v1-published\\20261115K3",
+      "sessionId": 87357,
+      "launchMode": "foreground exec session, loopback only",
+      "observedAt": "2026-11-15T14:28:06.6597389Z",
+      "publicationSha256": "a4d67f479d843f66a6e0a7d2d4341b28d8af5bfeb5029d84669ee71c87c16294"
+    }
+  },
+  "nextCandidate": {
+    "explicitSources": 18,
+    "payloadFiles": 810,
+    "compressionSidecars": 36,
+    "independentExpectedChecks": 21,
+    "independentExpectedPayloadFiles": 3128
+  },
+  "preserveSentinels": [
+    {
+      "file": ".runtime/world-v1-current.json",
+      "sha256": "89fca4720f88381a03666729fda66c850d6c60ec447e01e5b29b5d123dbff66d"
+    },
+    {
+      "file": ".runtime/world-v1-local-current.json",
+      "sha256": "d33e08e8488f73c8cf25044ffdfd5f4d3b54833917ce42b14e16e11a95750ea3"
+    },
+    {
+      "file": ".runtime/world-v1-k-tunnel.json",
+      "sha256": "275054e888cbb173e23f81580d9db8c57b46445ee2b34054d1747d33749d7879"
+    },
+    {
+      "file": ".runtime/world-v1-published/20261115K/publication.json",
+      "sha256": "0ce1a9cae8c267589b473358b4f2db8c5eed45359fbc32c8fecd19bc3cfbdfce"
+    },
+    {
+      "file": ".runtime/world-v1-published/20261115K1/publication.json",
+      "sha256": "018d7c51fc86d843aaa0a2b7a743cc8bad4041d950dfc78984f19d9f4727c5f5"
+    },
+    {
+      "file": ".runtime/world-v1-published/20261115K2/publication.json",
+      "sha256": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac"
+    }
+  ],
+  "nativeAfterNewSourcesPending": true,
+  "runtimeSourcesEdited": false,
+  "publicSwitch": false,
+  "formalRelease": false,
+  "userVisualApproval": false
+}

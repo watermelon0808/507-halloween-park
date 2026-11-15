@@ -1,0 +1,25 @@
+In the four actual reticle look-only casts, there are no W/A/S/D or F key-downs, the body position remains unchanged, and server projectile world headings change with the camera turns. Post-recovery body headings retain the new aim instead of returning to one fixed world direction.
+
+Reticle and avatar baseline runs first walk about one meter at each new heading. They support changing direction and moving/flying casts, but do not alone isolate stationary look-only behavior.
+
+No overall animation acceptance. The first action can already be 80-100% through the 120ms IK entry envelope when first observed. All four arm pivots can jump sharply on that first displayed update; exact source and dt=0 reproduction are saved separately.
+
+output/K3-native-reticle-action-onset-IK-cause-verification.json
+
+Camera freelook and avatar-facing aim are different setting semantics. An avatar not following camera yaw by itself is not classified as a defect.
+
+All ten screenshots were visually inspected. They show a genuine rigid articulated Blender character and solid projectile geometry, which does not establish final art quality or continuous animation quality.
+
+No first-person native capture; the shared first-person source has the same reset-and-absolute-weight structure, which remains a source-level risk only.
+
+Screenshots have no exact image-formation timestamp. Their recorded at is the prior afterWindup read; apparent screen overlap does not prove 3D penetration.
+
+Palm positions and exact authored hand-to-emitter distances were not sampled. Render roots lack actionId, so no exact mesh-to-server-projectile attribution is claimed.
+
+No network receive timestamps were captured, so first-observation delay cannot be assigned to network, server cadence, or main-thread scheduling.
+
+No full-world performance or camera collision acceptance follows from these entrance-area casting runs.
+
+Source publication is frozen 6dbd; later working motion changes are outside these observations.
+
+The -0.033 to -0.627 started snapshot is spread over four observed body-turn updates, not one instantaneous update. The shortest-arc exponential turn matches actual RAF timing. It turns rapidly toward the selected aim when casting starts; these data do not establish a new body-direction defect or camera-collision issue.

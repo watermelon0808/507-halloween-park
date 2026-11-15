@@ -28,6 +28,7 @@ export function createChaseCameraProbe(){
  const softOccluders=[],softSeen=new Set(),softContacts=new Map(),best={angle:0,allowed:0,direction:new Vector3()},result={angle:0,allowed:0,direction:new Vector3(),target:origin,position:new Vector3(),softOccluders},counts={sourceCandidates:0,visibleCandidates:0,raycasts:0,floorSamples:0,shoulderChecks:0,shoulderClamped:false,trajectoryChecks:0,trajectorySlides:0,trajectoryEscapes:0,softOcclusions:0,softContactRays:0,boundsCacheHits:0,boundsRefreshed:0,broadPhaseTests:0,broadPhaseRejected:0,triangleCandidates:0,trajectoryLimited:false,safetyClamped:false};
  const previousPosition=new Vector3(),previousAnchor=new Vector3(),previousShoulder=new Vector3(),shoulderGoal=new Vector3(),translated=new Vector3(),candidate=new Vector3(),ideal=new Vector3(),toward=new Vector3(),fallback=new Vector3(),terrainEnd=new Vector3();let following=false,visibilityFloor=null,visibilityScale=1;
  const slideStart=new Vector3(),slideGoal=new Vector3(),slideRemaining=new Vector3(),slideNormal=new Vector3(),normalMatrix=new Matrix3(),instanceMatrix=new Matrix4();let lastHit=null,softAnchor=null,softScale=1;
+ const edgeVertices=[new Vector3(),new Vector3(),new Vector3()],edgeNormal=new Vector3(),edgeDelta=new Vector3(),edgeBase=new Vector3(),edgeInstanceMatrix=new Matrix4();
  const escapeDirections=[new Vector3(0,1,0),new Vector3(0,-1,0),new Vector3(1,0,0),new Vector3(-1,0,0),new Vector3(0,0,1),new Vector3(0,0,-1)];
  markCameraRaycaster(ray);
  ray.layers.enable(STATIC_CAMERA_PROXY_LAYER);
@@ -107,10 +108,31 @@ export function createChaseCameraProbe(){
     else if(visible(anchor,previousPosition))result.position.copy(previousPosition);
     else{
      let escaped=false;
-     // A thin ledge or door edge may invalidate a sight line after only a
-     // millimetre of body movement. A nearby raised/lateral view often remains
-     // clear; search locally before collapsing a five-metre arm to the head.
-     for(const axis of escapeDirections){candidate.copy(translated).addScaledVector(axis,step);slide(previousPosition,candidate);if(visible(anchor,candidate)){result.position.copy(candidate);counts.trajectoryEscapes++;escaped=true;break;}}
+     // Axis-only points can miss a continuous path just outside a wall edge.
+     // Project onto the actual obstructing triangle's visibility boundaries,
+     // allowing the existing body translation as well as the follow step.
+     const obstruction=lastHit,budget=step+anchor.distanceTo(previousAnchor),face=obstruction?.face,mesh=obstruction?.object;
+     if(face&&mesh?.isMesh&&mesh.geometry?.attributes.position){
+      instanceMatrix.copy(mesh.matrixWorld);if(obstruction.instanceId!==undefined&&mesh.isInstancedMesh){mesh.getMatrixAt(obstruction.instanceId,edgeInstanceMatrix);instanceMatrix.multiply(edgeInstanceMatrix);}
+      for(let i=0;i<3;i++)mesh.getVertexPosition(face[i===0?'a':i===1?'b':'c'],edgeVertices[i]).applyMatrix4(instanceMatrix);
+      for(let i=0;i<3;i++){
+       edgeNormal.copy(edgeVertices[i]).sub(anchor).cross(edgeDelta.copy(edgeVertices[(i+1)%3]).sub(anchor));if(edgeNormal.lengthSq()<1e-12)continue;edgeNormal.normalize();
+       const sign=Math.sign(edgeNormal.dot(edgeDelta.copy(edgeVertices[(i+2)%3]).sub(anchor))),penetration=sign*edgeNormal.dot(edgeDelta.copy(translated).sub(anchor));if(!sign||penetration<0)continue;
+       candidate.copy(translated).addScaledVector(edgeNormal,-sign*(penetration+.04*scale));if(candidate.distanceTo(translated)>budget+1e-7||candidate.distanceTo(previousPosition)>budget+1e-7)continue;
+       edgeBase.copy(candidate);toward.copy(ideal).sub(candidate);toward.addScaledVector(edgeNormal,-toward.dot(edgeNormal));const tangentLength=toward.length();
+       if(tangentLength>1e-9){
+        toward.divideScalar(tangentLength);let advance=Math.min(step,tangentLength);
+        // Continue toward the desired view along this visible boundary, rather
+        // than leaving the camera parked behind a corner as the player runs.
+        for(let j=0;j<2;j++){edgeDelta.copy(candidate).sub(j?previousPosition:translated);const along=edgeDelta.dot(toward),remaining=budget*budget-edgeDelta.lengthSq();advance=Math.min(advance,Math.max(0,-along+Math.sqrt(Math.max(0,along*along+remaining))));}
+        candidate.addScaledVector(toward,advance);
+       }
+       for(let attempt=0;attempt<2;attempt++){if(attempt)candidate.copy(edgeBase);slide(previousPosition,candidate);if(visible(anchor,candidate)){result.position.copy(candidate);counts.trajectoryEscapes++;escaped=true;break;}}
+       if(escaped)break;
+      }
+     }
+     // Check nearby raised/lateral views before exceptional radial recovery.
+     if(!escaped)for(const axis of escapeDirections){candidate.copy(translated).addScaledVector(axis,step);slide(previousPosition,candidate);if(visible(anchor,candidate)){result.position.copy(candidate);counts.trajectoryEscapes++;escaped=true;break;}}
      // Teleports, a newly loaded wall, or a body rounding a very close corner
      // can invalidate even the old view. Never retain an occluded camera in
      // order to satisfy a motion cap; expose this exceptional safety recovery.

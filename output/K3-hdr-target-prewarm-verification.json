@@ -1,0 +1,106 @@
+{
+  "completed": true,
+  "checkedAt": "2026-11-15T13:44:53.442Z",
+  "scope": "Current continuous-world program prewarm target context. No browser, GPU, frozen publication mutation, server restart, render or world-time injection by this child.",
+  "rootCause": "Three compileAsync synchronously gathers programs under renderer.getRenderTarget(). Default framebuffer uses renderer sRGB/tone mapping; the actual world RenderPass writes the composers HDR readBuffer, which derives working-linear output and NoToneMapping. Default-buffer warmup therefore prepares different program variants.",
+  "implementation": {
+    "owner": "src/park-rendering.js",
+    "helper": "compileAsync(root=scene,view=camera,targetScene=scene)",
+    "target": "The real EffectComposer.readBuffer chosen by the actual RenderPass, not hard-coded colorSpace/toneMapping values",
+    "prepare": "Prepare composer resources separately from PMREM/environment rendering; no new renderer.render call",
+    "restoration": "Save getRenderTarget/getActiveCubeFace/getActiveMipmapLevel. Call renderer.compileAsync synchronously, restore all three in finally before returning its promise.",
+    "lowQuality": "Compile with the default framebuffer and restore the callers original target/face/mip",
+    "settingsPreserved": [
+      "toneMapping",
+      "toneMappingExposure",
+      "outputColorSpace",
+      "world time",
+      "day/night",
+      "scene/environment visibility"
+    ]
+  },
+  "routed": {
+    "scene": "All three asset/template/physical-refraction and fallback warmups call post.compileAsync; existing stage API exposes that same function",
+    "client": "Lake and effects prewarm receive stage as their existing compileAsync provider; actor/hands/global boot gate call stage.compileAsync",
+    "quidditch": "Guard and actual match prewarm call stage.compileAsync, with no raw-renderer fallback"
+  },
+  "excludedLegacy": {
+    "entry": "Frozen0.17 is outside the current world-v1 entry and remains untouched",
+    "callers": [
+      "src/main.js",
+      "src/adventure-effects.js",
+      "src/adventure-client.js"
+    ]
+  },
+  "verification": {
+    "syntaxChecks": [
+      "src/park-rendering.js",
+      "src/world-v1/scene.js",
+      "src/world-v1/client.js",
+      "src/world-v1/quidditch-view-f.js"
+    ],
+    "groups": [
+      {
+        "files": [
+          "tests/world-v1-render-target-prewarm-k3.test.mjs",
+          "tests/world-v1-global-prewarm-k3.test.mjs",
+          "tests/park-rendering.test.mjs"
+        ],
+        "passed": 11,
+        "failed": 0,
+        "durationMs": 1418.1371
+      },
+      {
+        "files": [
+          "tests/world-v1-quidditch-hand-world.test.mjs",
+          "tests/world-v1-template-textures-g1.test.mjs"
+        ],
+        "passed": 9,
+        "failed": 0,
+        "durationMs": 1075.4867
+      }
+    ],
+    "totalPassed": 20,
+    "totalFailed": 0,
+    "meaningfulChecks": [
+      "Real Three WebGLPrograms parameter/cache keys match a real RenderPass target selection and differ from the default-framebuffer variants",
+      "Actual half-float composer buffer is used; no renderer render or PMREM draw introduced by the compiler",
+      "Original cube render target/face/mip restore before pending promise resolution or rejection; later loading-frame target is not overwritten",
+      "Synchronous compile error restores state",
+      "Low-quality/default and medium/HDR quality switches reuse correct targets",
+      "Actual client boot gate remains closed until final compile and propagates rejection",
+      "Actual authored Quidditch GLB prewarm restores group/rider/ball visibility and light intensities before awaiting compilation; failure/disposed paths covered",
+      "Existing real GLB template preparation uses the stage target compiler after texture sharing/upload"
+    ]
+  },
+  "runtimeSha256": {
+    "src/park-rendering.js": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+    "src/world-v1/scene.js": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+    "src/world-v1/client.js": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+    "src/world-v1/quidditch-view-f.js": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+  },
+  "testSha256": {
+    "tests/world-v1-render-target-prewarm-k3.test.mjs": "f6995a46ffc89830dae1800fde8569c873afdfbff27e4d0c8b946424a1a6589a",
+    "tests/world-v1-global-prewarm-k3.test.mjs": "fba39e3423142dfda16cd84c748df4811ee55f4c1021a49c5b43683afab791df",
+    "tests/park-rendering.test.mjs": "f351d098fdf0761cb2316879ef52f0fcc66d89656ffa012372143ec374ae522d",
+    "tests/world-v1-quidditch-hand-world.test.mjs": "a9ec27c06e97640b0334eb79ce0e8b9ace92fda7706a8fa2e438e6be6c17293a",
+    "tests/world-v1-template-textures-g1.test.mjs": "5e97957ef5f6d9da2269100600a5a166eb2531561b5b461e73d6df5d971c6ec7"
+  },
+  "primarySourceSha256": {
+    "node_modules/three/src/renderers/WebGLRenderer.js": "9e8740aad691246b31b3704014e8f3bbd38a8e7bf4b1b4d23868541b023cc63a",
+    "node_modules/three/src/renderers/webgl/WebGLPrograms.js": "a682663382b1437ab261f74a52f62686b0160605108f1db05639e68f062a945d",
+    "node_modules/three/examples/jsm/postprocessing/RenderPass.js": "817f6c3cdcd0fd41515d112359ea0532568eefb5aabd3b33903957ebca1b8a6a",
+    "node_modules/three/examples/jsm/postprocessing/EffectComposer.js": "4e079a5886152d7e529a59aef644e968ab4d32c6a33ce016b36bf29b2eac26f7"
+  },
+  "stableMovement": {
+    "gameRules": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+    "motion": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7"
+  },
+  "nativeValidationPending": true,
+  "formalAcceptance": false,
+  "limits": [
+    "CPU target-routing and shader-key tests do not establish successful WebGL linking or improved native frame time.",
+    "First shadow depth builds, texture/VAO/morph uploads, driver cache and other first-draw work are not guaranteed by compileAsync.",
+    "The original moving20:00 mixed-event740ms stall remains unresolved until a controlled new native run confirms behavior."
+  ]
+}

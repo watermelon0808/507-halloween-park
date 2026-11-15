@@ -1,0 +1,1351 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:06:12.397Z",
+  "scope": "Read-only analysis of every retained actual native camera sample; no browser, GPU, replay, runtime edit or source-geometry query. Motion agent independently owns body/vertical causality.",
+  "raw": {
+    "file": "output/K3-native-HDR-height-wall-day-wire-round1.txt",
+    "sha256": "eccf5b409f30ba907fbfa9328bc553eb4bb3a27067f82573f0661e04ffa888ae",
+    "frames": 1618,
+    "states": 123,
+    "qaLeft": true,
+    "test": "ticket-wall-and-escape",
+    "sourcePublicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+    "all17SourcePinsMatch": true,
+    "sourceSha256": {
+      "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+      "src/world-v1/client.js": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+      "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+      "src/world-v1/game-rules.js": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+      "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+      "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+      "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "src/world-v1/chase-camera.js": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+      "src/world-v1/scene.js": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+      "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+      "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+      "src/world-v1/camera-raycast.js": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+      "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+      "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+      "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+      "src/park-rendering.js": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+      "src/world-v1/quidditch-view-f.js": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+    }
+  },
+  "conditions": {
+    "origin": "Actual localhost HTTP/native WS",
+    "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "qualitySnapshots": {
+      "before": "medium",
+      "near": "medium",
+      "after": "medium"
+    },
+    "dayComparison": {
+      "type": "day-comparison",
+      "method": "Real room-host settings UI before measurement; no clock, position or render-state injection.",
+      "driverCachesCleared": false
+    },
+    "loadedAtBefore": [
+      "terrain-water",
+      "ambient-spirits-f",
+      "element-projectiles",
+      "spirits",
+      "practicals",
+      "corrections",
+      "ride-carousel",
+      "landscape",
+      "life-common",
+      "street-common",
+      "terrain-base",
+      "sky-district-lod-H-08",
+      "seasonal",
+      "parade-cast-second-05",
+      "arrival-landmarks",
+      "terrain-structures",
+      "common",
+      "shop-lanterns-h2",
+      "shop-apothecary-h2",
+      "shop-clockwork-h2",
+      "shop-curios-h2",
+      "shop-tailor-h2",
+      "shop-books-h2",
+      "parade-cast-first-06",
+      "parade-cast-ghibli-three-03",
+      "parade-cast-academy-cast",
+      "interiors-g-common",
+      "parade-cast-h-sally-04",
+      "lake-life-g"
+    ],
+    "loadedAtContact": [
+      "terrain-water",
+      "ambient-spirits-f",
+      "element-projectiles",
+      "spirits",
+      "practicals",
+      "corrections",
+      "ride-carousel",
+      "landscape",
+      "life-common",
+      "street-common",
+      "terrain-base",
+      "sky-district-lod-H-08",
+      "seasonal",
+      "parade-cast-second-05",
+      "arrival-landmarks",
+      "terrain-structures",
+      "common",
+      "shop-lanterns-h2",
+      "shop-apothecary-h2",
+      "shop-clockwork-h2",
+      "shop-curios-h2",
+      "shop-tailor-h2",
+      "shop-books-h2",
+      "parade-cast-first-06",
+      "parade-cast-ghibli-three-03",
+      "parade-cast-academy-cast",
+      "interiors-g-common",
+      "parade-cast-h-sally-04",
+      "lake-life-g",
+      "parade-cast-coco-coraline",
+      "ride-ferris"
+    ],
+    "noBrowserOrDriverCachesCleared": true
+  },
+  "finding": {
+    "noObservedEmergencySafetyRecovery": true,
+    "safetyClampedFrames": 0,
+    "actualNearClothHits": 6,
+    "actualLocalFadeFrames": 46,
+    "allFadeIntervalsRecovered": true,
+    "shaderCompileCounts": [
+      3
+    ],
+    "lateRegistrations": [
+      0
+    ],
+    "maximumCameraRelativeStepMeters": 0.44999999999999973,
+    "maximumQuaternionStepRadians": 0.11599999999999751,
+    "minimumBodyToCameraDistanceMeters": 1.5021568081071546,
+    "maximumBodyToCameraDistanceMeters": 6.374421990485409,
+    "finalBodyToCameraDistanceMeters": 6.374421990485408,
+    "residualRenderBottleneck": true
+  },
+  "fadeIntervals": [
+    {
+      "firstIndex": 525,
+      "firstRafAt": 26363.7,
+      "phase": "wall-contact",
+      "frames": 46,
+      "softHitFrames": 6,
+      "lastActiveIndex": 570,
+      "lastActiveRafAt": 27713.6,
+      "recoveredToZero": true,
+      "recoveryRafAt": 27738.6
+    }
+  ],
+  "phases": [
+    {
+      "phase": "idle",
+      "frameSamples": 1,
+      "stateSamples": 1,
+      "maxUnfilteredCameraRelativeStepMeters": null,
+      "maxUnfilteredQuaternionStepRadians": null,
+      "bodyToCameraRangeMeters": null,
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 180,
+          "meanMs": 0.7311111099190182,
+          "p95Ms": 0.8999999761581421,
+          "maxMs": 1.5999999046325684
+        },
+        "renderSubmit": {
+          "samples": 180,
+          "meanMs": 16.083333326048322,
+          "p95Ms": 19.199999928474426,
+          "maxMs": 20.300000071525574
+        },
+        "frameCpu": {
+          "samples": 180,
+          "meanMs": 17.922222217586306,
+          "p95Ms": 21,
+          "maxMs": 22.300000071525574
+        },
+        "frameInterval": {
+          "samples": 180,
+          "meanMs": 18.935000000000006,
+          "p95Ms": 25,
+          "maxMs": 29.19999999999891
+        }
+      },
+      "phaseEndDrawCalls": 4209,
+      "phaseEndSubmittedTriangles": 23528961
+    },
+    {
+      "phase": "sprint-entry",
+      "frameSamples": 395,
+      "stateSamples": 40,
+      "maxUnfilteredCameraRelativeStepMeters": 7.105427357601002e-15,
+      "maxUnfilteredQuaternionStepRadians": 0,
+      "bodyToCameraRangeMeters": [
+        5.732832160774301,
+        5.732832160774308
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 180,
+          "meanMs": 0.9694444444444444,
+          "p95Ms": 1.100000023841858,
+          "maxMs": 1.5
+        },
+        "renderSubmit": {
+          "samples": 180,
+          "meanMs": 20.703333330816694,
+          "p95Ms": 26.600000023841858,
+          "maxMs": 39.60000002384186
+        },
+        "frameCpu": {
+          "samples": 180,
+          "meanMs": 23.26777777671814,
+          "p95Ms": 29.5,
+          "maxMs": 41.89999997615814
+        },
+        "frameInterval": {
+          "samples": 180,
+          "meanMs": 24.63000000000001,
+          "p95Ms": 33.29999999999927,
+          "maxMs": 45.79999999999927
+        }
+      },
+      "phaseEndDrawCalls": 6334,
+      "phaseEndSubmittedTriangles": 31327005
+    },
+    {
+      "phase": "approach-ticket-house",
+      "frameSamples": 76,
+      "stateSamples": 9,
+      "maxUnfilteredCameraRelativeStepMeters": 0.35719141433711926,
+      "maxUnfilteredQuaternionStepRadians": 0.09999999999999855,
+      "bodyToCameraRangeMeters": [
+        2.9009893297100877,
+        5.732832160774303
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 74,
+          "meanMs": 1.0527027039914518,
+          "p95Ms": 1.6999999284744263,
+          "maxMs": 1.899999976158142
+        },
+        "renderSubmit": {
+          "samples": 74,
+          "meanMs": 20.06756756756757,
+          "p95Ms": 22.200000047683716,
+          "maxMs": 24.899999976158142
+        },
+        "frameCpu": {
+          "samples": 74,
+          "meanMs": 22.833783786039096,
+          "p95Ms": 25.800000071525574,
+          "maxMs": 28.299999952316284
+        },
+        "frameInterval": {
+          "samples": 74,
+          "meanMs": 23.98783783783782,
+          "p95Ms": 29.200000000000728,
+          "maxMs": 33.400000000001455
+        }
+      },
+      "phaseEndDrawCalls": 6126,
+      "phaseEndSubmittedTriangles": 30760463
+    },
+    {
+      "phase": "wall-contact",
+      "frameSamples": 109,
+      "stateSamples": 15,
+      "maxUnfilteredCameraRelativeStepMeters": 0.44999999999999973,
+      "maxUnfilteredQuaternionStepRadians": 0.08238495579762765,
+      "bodyToCameraRangeMeters": [
+        3.6158002286792015,
+        5.939171681971179
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 6,
+      "activeFadeFrames": 46,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 109,
+          "meanMs": 1.7486238512424155,
+          "p95Ms": 2.3000000715255737,
+          "maxMs": 8.200000047683716
+        },
+        "renderSubmit": {
+          "samples": 109,
+          "meanMs": 23.77064220730318,
+          "p95Ms": 27.399999976158142,
+          "maxMs": 29.399999976158142
+        },
+        "frameCpu": {
+          "samples": 109,
+          "meanMs": 27.78348624268803,
+          "p95Ms": 31.5,
+          "maxMs": 34.5
+        },
+        "frameInterval": {
+          "samples": 109,
+          "meanMs": 29.280733944954115,
+          "p95Ms": 33.400000000001455,
+          "maxMs": 37.5
+        }
+      },
+      "phaseEndDrawCalls": 7961,
+      "phaseEndSubmittedTriangles": 37575693
+    },
+    {
+      "phase": "wall-look-around",
+      "frameSamples": 156,
+      "stateSamples": 13,
+      "maxUnfilteredCameraRelativeStepMeters": 0.2987999999999734,
+      "maxUnfilteredQuaternionStepRadians": 0.08400000000000529,
+      "bodyToCameraRangeMeters": [
+        1.5021568081071546,
+        5.796791341653296
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 149,
+          "meanMs": 5.967785232819167,
+          "p95Ms": 11.5,
+          "maxMs": 13.699999928474426
+        },
+        "renderSubmit": {
+          "samples": 149,
+          "meanMs": 9.044966442472983,
+          "p95Ms": 24.200000047683716,
+          "maxMs": 26.200000047683716
+        },
+        "frameCpu": {
+          "samples": 149,
+          "meanMs": 17.06845638015926,
+          "p95Ms": 28,
+          "maxMs": 29.899999976158142
+        },
+        "frameInterval": {
+          "samples": 149,
+          "meanMs": 18.093288590604036,
+          "p95Ms": 29.200000000000728,
+          "maxMs": 37.5
+        }
+      },
+      "phaseEndDrawCalls": 929,
+      "phaseEndSubmittedTriangles": 6893430
+    },
+    {
+      "phase": "wall-backpedal",
+      "frameSamples": 214,
+      "stateSamples": 13,
+      "maxUnfilteredCameraRelativeStepMeters": 0.34800000000000025,
+      "maxUnfilteredQuaternionStepRadians": 0.11599999999999751,
+      "bodyToCameraRangeMeters": [
+        1.8898381237004864,
+        6.374421990485409
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 180,
+          "meanMs": 2.314444452524185,
+          "p95Ms": 2.799999952316284,
+          "maxMs": 16.100000023841858
+        },
+        "renderSubmit": {
+          "samples": 180,
+          "meanMs": 6.218888887431887,
+          "p95Ms": 7,
+          "maxMs": 7.400000095367432
+        },
+        "frameCpu": {
+          "samples": 180,
+          "meanMs": 10.588333333863153,
+          "p95Ms": 11.5,
+          "maxMs": 25.5
+        },
+        "frameInterval": {
+          "samples": 180,
+          "meanMs": 11.434999999999995,
+          "p95Ms": 12.599999999998545,
+          "maxMs": 25.10000000000582
+        }
+      },
+      "phaseEndDrawCalls": 1283,
+      "phaseEndSubmittedTriangles": 9062662
+    },
+    {
+      "phase": "wall-slide",
+      "frameSamples": 161,
+      "stateSamples": 9,
+      "maxUnfilteredCameraRelativeStepMeters": 8.881784197001252e-16,
+      "maxUnfilteredQuaternionStepRadians": 4.2146848510894035e-8,
+      "bodyToCameraRangeMeters": [
+        6.374421990485408,
+        6.374421990485409
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 161,
+          "meanMs": 1.9931677031961288,
+          "p95Ms": 2.1999999284744263,
+          "maxMs": 2.5
+        },
+        "renderSubmit": {
+          "samples": 161,
+          "meanMs": 6.218012425470056,
+          "p95Ms": 6.900000095367432,
+          "maxMs": 7.699999928474426
+        },
+        "frameCpu": {
+          "samples": 161,
+          "meanMs": 10.277639749627676,
+          "p95Ms": 11.100000023841858,
+          "maxMs": 11.600000023841858
+        },
+        "frameInterval": {
+          "samples": 161,
+          "meanMs": 11.154037267080763,
+          "p95Ms": 12.599999999998545,
+          "maxMs": 12.700000000004366
+        }
+      },
+      "phaseEndDrawCalls": 1283,
+      "phaseEndSubmittedTriangles": 9062662
+    },
+    {
+      "phase": "stop-wall-slide",
+      "frameSamples": 131,
+      "stateSamples": 6,
+      "maxUnfilteredCameraRelativeStepMeters": 8.881784197001252e-16,
+      "maxUnfilteredQuaternionStepRadians": 4.2146848510894035e-8,
+      "bodyToCameraRangeMeters": [
+        6.374421990485408,
+        6.374421990485409
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 113,
+          "meanMs": 1.9858407077536118,
+          "p95Ms": 2.1999999284744263,
+          "maxMs": 2.700000047683716
+        },
+        "renderSubmit": {
+          "samples": 113,
+          "meanMs": 6.208849554568266,
+          "p95Ms": 6.900000095367432,
+          "maxMs": 7.399999976158142
+        },
+        "frameCpu": {
+          "samples": 113,
+          "meanMs": 10.099115036230172,
+          "p95Ms": 11.199999928474426,
+          "maxMs": 11.299999952316284
+        },
+        "frameInterval": {
+          "samples": 113,
+          "meanMs": 10.914159292035423,
+          "p95Ms": 12.599999999998545,
+          "maxMs": 12.69999999999709
+        }
+      },
+      "phaseEndDrawCalls": 1283,
+      "phaseEndSubmittedTriangles": 9062662
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "frameSamples": 204,
+      "stateSamples": 10,
+      "maxUnfilteredCameraRelativeStepMeters": 1.9860273225978185e-15,
+      "maxUnfilteredQuaternionStepRadians": 4.2146848510894035e-8,
+      "bodyToCameraRangeMeters": [
+        6.374421990485408,
+        6.374421990485409
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 180,
+          "meanMs": 1.1744444390137991,
+          "p95Ms": 1.600000023841858,
+          "maxMs": 1.7999999523162842
+        },
+        "renderSubmit": {
+          "samples": 180,
+          "meanMs": 5.293333333730698,
+          "p95Ms": 6.200000047683716,
+          "maxMs": 7.299999952316284
+        },
+        "frameCpu": {
+          "samples": 180,
+          "meanMs": 8.147777772612042,
+          "p95Ms": 9.300000071525574,
+          "maxMs": 10.5
+        },
+        "frameInterval": {
+          "samples": 180,
+          "meanMs": 8.911666666666658,
+          "p95Ms": 12.5,
+          "maxMs": 12.599999999998545
+        }
+      },
+      "phaseEndDrawCalls": 1115,
+      "phaseEndSubmittedTriangles": 7284147
+    },
+    {
+      "phase": "stop-after-wall-exit",
+      "frameSamples": 171,
+      "stateSamples": 7,
+      "maxUnfilteredCameraRelativeStepMeters": 1.9860273225978185e-15,
+      "maxUnfilteredQuaternionStepRadians": 0,
+      "bodyToCameraRangeMeters": [
+        6.374421990485408,
+        6.374421990485409
+      ],
+      "safetyClampedFrames": 0,
+      "softOcclusionFrames": 0,
+      "activeFadeFrames": 0,
+      "phaseEndRollingCpu": {
+        "camera": {
+          "samples": 169,
+          "meanMs": 1.0390532552843263,
+          "p95Ms": 1.2000000476837158,
+          "maxMs": 1.8000000715255737
+        },
+        "renderSubmit": {
+          "samples": 169,
+          "meanMs": 4.978698227532517,
+          "p95Ms": 5.600000023841858,
+          "maxMs": 6.199999928474426
+        },
+        "frameCpu": {
+          "samples": 169,
+          "meanMs": 7.505325442235145,
+          "p95Ms": 8.5,
+          "maxMs": 8.899999976158142
+        },
+        "frameInterval": {
+          "samples": 169,
+          "meanMs": 8.284023668639053,
+          "p95Ms": 12.400000000001455,
+          "maxMs": 16.69999999999709
+        }
+      },
+      "phaseEndDrawCalls": 1127,
+      "phaseEndSubmittedTriangles": 7314571
+    }
+  ],
+  "worstUnfilteredRelativeSteps": [
+    {
+      "frameIndex": 527,
+      "phase": "wall-contact",
+      "previousPhase": "wall-contact",
+      "rafAt": 26430.4,
+      "sampleAt": 26464,
+      "rafDtMs": 37.5,
+      "motionSampleDtMs": 32.39999997615814,
+      "requestedTimeDtMs": 38.00010681152344,
+      "bodyDistanceMeters": 0.16331122469305137,
+      "cameraDistanceMeters": 0.3392329955663851,
+      "relativeDistanceMeters": 0.44999999999999973,
+      "quaternionAngleRadians": 0.08238495579762765,
+      "bodyToCameraMeters": 5.79760541245807,
+      "previousPosition": [
+        8.276099443434278,
+        5.39841571027977,
+        1.4527314011977646
+      ],
+      "position": [
+        8.276099443434278,
+        5.561489641962526,
+        1.4439308946059677
+      ],
+      "previousCamera": [
+        9.831022770321221,
+        7.290398570190722,
+        6.863496095142085
+      ],
+      "camera": [
+        9.547584250101679,
+        7.1053267264684425,
+        6.885633014483658
+      ],
+      "previousQuaternion": [
+        -0.022091067127333962,
+        0.06743221861126907,
+        0.0014934158456527818,
+        0.9974781453021664
+      ],
+      "quaternion": [
+        0.009711466081851493,
+        0.041375220041688594,
+        -0.00040217745353989486,
+        0.9990964001768491
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 5,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 2,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 1,
+        "softContactRays": 1,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 5796,
+        "broadPhaseRejected": 5201,
+        "triangleCandidates": 595,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 1,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    {
+      "frameIndex": 543,
+      "phase": "wall-contact",
+      "previousPhase": "wall-contact",
+      "rafAt": 26913.7,
+      "sampleAt": 26946.700000047684,
+      "rafDtMs": 33.400000000001455,
+      "motionSampleDtMs": 31.299999952316284,
+      "requestedTimeDtMs": 33.40005874633789,
+      "bodyDistanceMeters": 0.11802762525629973,
+      "cameraDistanceMeters": 0.4178171374221643,
+      "relativeDistanceMeters": 0.40080000000001803,
+      "quaternionAngleRadians": 0.0758831265147753,
+      "bodyToCameraMeters": 5.722384067240143,
+      "previousPosition": [
+        8.276099443435653,
+        5.711342881955706,
+        1.4407806011695776
+      ],
+      "position": [
+        8.276099443435658,
+        5.593315256699406,
+        1.4407806011695776
+      ],
+      "previousCamera": [
+        9.545749001398116,
+        7.252925741866649,
+        6.8826830391650535
+      ],
+      "camera": [
+        9.144949001398103,
+        7.13489811661035,
+        6.8826830391650535
+      ],
+      "previousQuaternion": [
+        0.009917597240663517,
+        0.041206298157500494,
+        -0.0004090350467397343,
+        0.9991013536911347
+      ],
+      "quaternion": [
+        0.009804513648524197,
+        0.07907497786522143,
+        -0.0007777648741919714,
+        0.9968201515165768
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 5,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": true,
+        "trajectoryChecks": 3,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 1,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 7245,
+        "broadPhaseRejected": 6500,
+        "triangleCandidates": 745,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 1,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    {
+      "frameIndex": 431,
+      "phase": "approach-ticket-house",
+      "previousPhase": "approach-ticket-house",
+      "rafAt": 23872,
+      "sampleAt": 23897.700000047684,
+      "rafDtMs": 25,
+      "motionSampleDtMs": 25.100000023841858,
+      "requestedTimeDtMs": 24.500131607055664,
+      "bodyDistanceMeters": 0.1960004907823789,
+      "cameraDistanceMeters": 0.2986126489714037,
+      "relativeDistanceMeters": 0.35719141433711926,
+      "quaternionAngleRadians": 0.04230677029786839,
+      "bodyToCameraMeters": 5.123445132188163,
+      "previousPosition": [
+        6.260103144134635,
+        4.059999942779541,
+        7.4460194590471005
+      ],
+      "position": [
+        6.456103634917014,
+        4.059999942779541,
+        7.446019458985972
+      ],
+      "previousCamera": [
+        6.9009051888375135,
+        5.607538126479647,
+        12.606526071870181
+      ],
+      "camera": [
+        6.9009051888375135,
+        5.613465909852314,
+        12.307972265145153
+      ],
+      "previousQuaternion": [
+        0.009918557349276338,
+        -0.017353739502907452,
+        0.0001721584577105383,
+        0.9998002001934387
+      ],
+      "quaternion": [
+        0.009889275544892594,
+        -0.0384974345010935,
+        0.0003810128558218351,
+        0.9992096900026715
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 5,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 3,
+        "trajectorySlides": 1,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 7245,
+        "broadPhaseRejected": 6531,
+        "triangleCandidates": 714,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    {
+      "frameIndex": 432,
+      "phase": "approach-ticket-house",
+      "previousPhase": "approach-ticket-house",
+      "rafAt": 23897,
+      "sampleAt": 23922.300000071526,
+      "rafDtMs": 25,
+      "motionSampleDtMs": 24.600000023841858,
+      "requestedTimeDtMs": 24.60002899169922,
+      "bodyDistanceMeters": 0.19679979418986981,
+      "cameraDistanceMeters": 0.2916641525449158,
+      "relativeDistanceMeters": 0.3518495940670585,
+      "quaternionAngleRadians": 0.047489289149772226,
+      "bodyToCameraMeters": 4.835374575782641,
+      "previousPosition": [
+        6.456103634917014,
+        4.059999942779541,
+        7.446019458985972
+      ],
+      "position": [
+        6.652903429106884,
+        4.059999942779541,
+        7.446019458938364
+      ],
+      "previousCamera": [
+        6.9009051888375135,
+        5.613465909852314,
+        12.307972265145153
+      ],
+      "camera": [
+        6.9009051888375135,
+        5.619255758071691,
+        12.01636558563088
+      ],
+      "previousQuaternion": [
+        0.009889275544892594,
+        -0.0384974345010935,
+        0.0003810128558218351,
+        0.9992096900026715
+      ],
+      "quaternion": [
+        0.009830134877984866,
+        -0.062210213866065234,
+        0.0006127514294542146,
+        0.9980144699726076
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 5,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 3,
+        "trajectorySlides": 1,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 7245,
+        "broadPhaseRejected": 6532,
+        "triangleCandidates": 713,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    {
+      "frameIndex": 437,
+      "phase": "approach-ticket-house",
+      "previousPhase": "approach-ticket-house",
+      "rafAt": 24030.3,
+      "sampleAt": 24052.700000047684,
+      "rafDtMs": 29.200000000000728,
+      "motionSampleDtMs": 22.799999952316284,
+      "requestedTimeDtMs": 26.49998664855957,
+      "bodyDistanceMeters": 0.21199991292817533,
+      "cameraDistanceMeters": 0.5329960393832903,
+      "relativeDistanceMeters": 0.3504000000000101,
+      "quaternionAngleRadians": 0.04940334792793019,
+      "bodyToCameraMeters": 3.7099202638852633,
+      "previousPosition": [
+        7.498501938116298,
+        4.059999942779541,
+        7.446019458829935
+      ],
+      "position": [
+        7.710501851044473,
+        4.059999942779541,
+        7.446019458814947
+      ],
+      "previousCamera": [
+        6.9009051888375135,
+        5.6393656710800855,
+        11.003170015451321
+      ],
+      "camera": [
+        7.387340721344471,
+        5.643655991617137,
+        10.785347050953462
+      ],
+      "previousQuaternion": [
+        0.009056608665908857,
+        -0.18847286018349502,
+        0.0017381506412693637,
+        0.9820351000071604
+      ],
+      "quaternion": [
+        0.009269542324885265,
+        -0.1641602633043366,
+        0.0015426881590290744,
+        0.9863889210905514
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 7,
+        "floorSamples": 60,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 2,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 10143,
+        "broadPhaseRejected": 9145,
+        "triangleCandidates": 998,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    {
+      "frameIndex": 526,
+      "phase": "wall-contact",
+      "previousPhase": "wall-contact",
+      "rafAt": 26392.9,
+      "sampleAt": 26431.600000023842,
+      "rafDtMs": 29.200000000000728,
+      "motionSampleDtMs": 36.299999952316284,
+      "requestedTimeDtMs": 30.699968338012695,
+      "bodyDistanceMeters": 0.14947837305666223,
+      "cameraDistanceMeters": 0.4998783730566698,
+      "relativeDistanceMeters": 0.3504000000000076,
+      "quaternionAngleRadians": 0.06413898046904487,
+      "bodyToCameraMeters": 5.939171681971179,
+      "previousPosition": [
+        8.276099443433807,
+        5.248937337223108,
+        1.4527314011977646
+      ],
+      "position": [
+        8.276099443434278,
+        5.39841571027977,
+        1.4527314011977646
+      ],
+      "previousCamera": [
+        9.83102277032075,
+        6.790520197134052,
+        6.863496095142085
+      ],
+      "camera": [
+        9.831022770321221,
+        7.290398570190722,
+        6.863496095142085
+      ],
+      "previousQuaternion": [
+        0.009903424497276884,
+        0.06744543105208696,
+        -0.0006694982630404124,
+        0.9976735877958786
+      ],
+      "quaternion": [
+        -0.022091067127333962,
+        0.06743221861126907,
+        0.0014934158456527818,
+        0.9974781453021664
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 22,
+        "floorSamples": 120,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 11,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 1,
+        "softOcclusions": 1,
+        "softContactRays": 1,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 30429,
+        "broadPhaseRejected": 27298,
+        "triangleCandidates": 3131,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 1,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    }
+  ],
+  "worstUnfilteredRotationSteps": [
+    {
+      "frameIndex": 753,
+      "phase": "wall-backpedal",
+      "previousPhase": "wall-backpedal",
+      "rafAt": 31167.7,
+      "sampleAt": 31191.100000023842,
+      "rafDtMs": 29,
+      "motionSampleDtMs": 20.600000023841858,
+      "requestedTimeDtMs": 29.29997444152832,
+      "bodyDistanceMeters": 0.10785113731795258,
+      "cameraDistanceMeters": 0.42106483775174575,
+      "relativeDistanceMeters": 0.34800000000000025,
+      "quaternionAngleRadians": 0.11599999999999751,
+      "bodyToCameraMeters": 2.2195246083105444,
+      "previousPosition": [
+        7.916975297898541,
+        4.684087475991041,
+        1.41247558999357
+      ],
+      "position": [
+        7.875644352932908,
+        4.585017188278552,
+        1.402049713455438
+      ],
+      "previousCamera": [
+        6.912888339699769,
+        6.51065200901693,
+        1.1706626438783896
+      ],
+      "camera": [
+        6.554107516063752,
+        6.331546518138226,
+        1.042237018246028
+      ],
+      "previousQuaternion": [
+        -0.01803186453445868,
+        -0.9623423282656882,
+        0.009720683765186016,
+        0.27106752552956764
+      ],
+      "quaternion": [
+        -0.017682396217039507,
+        -0.9451708209231111,
+        0.003270672248282316,
+        0.32608090229665426
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 12,
+        "floorSamples": 108,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 3,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 17388,
+        "broadPhaseRejected": 15581,
+        "triangleCandidates": 1807,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    {
+      "frameIndex": 459,
+      "phase": "approach-ticket-house",
+      "previousPhase": "approach-ticket-house",
+      "rafAt": 24538.7,
+      "sampleAt": 24560.300000071526,
+      "rafDtMs": 25,
+      "motionSampleDtMs": 22.100000023841858,
+      "requestedTimeDtMs": 22.20010757446289,
+      "bodyDistanceMeters": 0.00004456700298760552,
+      "cameraDistanceMeters": 0.2722218628662428,
+      "relativeDistanceMeters": 0.27217784519574006,
+      "quaternionAngleRadians": 0.09999999999999855,
+      "bodyToCameraMeters": 2.9768231787112276,
+      "previousPosition": [
+        8.27589796440873,
+        4.059999942779541,
+        7.446019458771101
+      ],
+      "position": [
+        8.275942531411717,
+        4.059999942779541,
+        7.446019458771023
+      ],
+      "previousCamera": [
+        8.598064745925877,
+        5.660290188460206,
+        9.84414764249231
+      ],
+      "camera": [
+        8.866931750538,
+        5.658501634669608,
+        9.886716146443113
+      ],
+      "previousQuaternion": [
+        0.010093270700245665,
+        -0.1021587709602951,
+        0.00103659311453705,
+        0.9947163600128271
+      ],
+      "quaternion": [
+        0.01045220321119324,
+        -0.05231686958948446,
+        0.00054582242403127,
+        0.998575685004532
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 5,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 3,
+        "trajectorySlides": 1,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 7245,
+        "broadPhaseRejected": 6534,
+        "triangleCandidates": 711,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    {
+      "frameIndex": 752,
+      "phase": "wall-backpedal",
+      "previousPhase": "wall-backpedal",
+      "rafAt": 31138.7,
+      "sampleAt": 31170.5,
+      "rafDtMs": 25.100000000002183,
+      "motionSampleDtMs": 27.799999952316284,
+      "requestedTimeDtMs": 29.50000762939453,
+      "bodyDistanceMeters": 0.09098594608448919,
+      "cameraDistanceMeters": 0.1660907498465571,
+      "relativeDistanceMeters": 0.09145422732859311,
+      "quaternionAngleRadians": 0.09303596791009071,
+      "bodyToCameraMeters": 2.098333175127784,
+      "previousPosition": [
+        7.958534722567128,
+        4.765013679885188,
+        1.4139608944703084
+      ],
+      "position": [
+        7.916975297898541,
+        4.684087475991041,
+        1.41247558999357
+      ],
+      "previousCamera": [
+        6.983890740871391,
+        6.645319905112056,
+        1.1042596772747204
+      ],
+      "camera": [
+        6.912888339699769,
+        6.51065200901693,
+        1.1706626438783896
+      ],
+      "previousQuaternion": [
+        -0.006223105152545889,
+        -0.9496265854164787,
+        0.021504315180051414,
+        0.3125830860125626
+      ],
+      "quaternion": [
+        -0.01803186453445868,
+        -0.9623423282656882,
+        0.009720683765186016,
+        0.27106752552956764
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 24,
+        "floorSamples": 108,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 15,
+        "trajectorySlides": 1,
+        "trajectoryEscapes": 1,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 34776,
+        "broadPhaseRejected": 31169,
+        "triangleCandidates": 3607,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    },
+    {
+      "frameIndex": 461,
+      "phase": "approach-ticket-house",
+      "previousPhase": "approach-ticket-house",
+      "rafAt": 24584.5,
+      "sampleAt": 24609.400000095367,
+      "rafDtMs": 25,
+      "motionSampleDtMs": 24.600000023841858,
+      "requestedTimeDtMs": 23.90003204345703,
+      "bodyDistanceMeters": 0.000028190745259948358,
+      "cameraDistanceMeters": 0.3000210846417732,
+      "relativeDistanceMeters": 0.30000000000000127,
+      "quaternionAngleRadians": 0.08628459173170445,
+      "bodyToCameraMeters": 3.3781675669581053,
+      "previousPosition": [
+        8.275971998385671,
+        4.059999942779541,
+        7.446019458770971
+      ],
+      "position": [
+        8.276000189130931,
+        4.059999942779541,
+        7.446019458770922
+      ],
+      "previousCamera": [
+        9.053638826810698,
+        5.655941724840181,
+        10.052381704264134
+      ],
+      "camera": [
+        9.278039144116944,
+        5.65286491014135,
+        10.251498961260586
+      ],
+      "previousQuaternion": [
+        0.010372671724225404,
+        -0.010742934127368254,
+        0.00011158419561428795,
+        0.9998884860806249
+      ],
+      "quaternion": [
+        0.010154483292646297,
+        0.032390708577925975,
+        -0.00032910058819450637,
+        0.999423643986714
+      ],
+      "collision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 4,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 2,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 5796,
+        "broadPhaseRejected": 5227,
+        "triangleCandidates": 569,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "occlusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    }
+  ],
+  "checks": {
+    "realPrograms": 86,
+    "failedLinks": [],
+    "errors": [],
+    "consoleErrors": [],
+    "bvh": {
+      "builtGeometries": 41,
+      "acceleratedMeshes": 41,
+      "packedBytes": 9933508,
+      "buildMs": 177.69999980926514,
+      "maxBuildMs": 29.200000047683716,
+      "longBuilds": 0,
+      "failedBuilds": 0,
+      "cameraQueries": 321015,
+      "queuedGeometries": 0,
+      "scope": "Camera-only exact triangle BVH. Build occurs before this asset reports ready, one synchronous build per yielded task; >50ms builds are counted. Packed bytes exclude existing source vertex/index buffers and are not process RSS."
+    }
+  },
+  "measurementLimits": [
+    "No samples filtered by duration or phase. Each retained adjacent pair has independent RAF, actual motion.sampleAt and requestedTime deltas. Frame.p is the displayed body position used for camera-relative displacement.",
+    "The maximum0.450m relative step occurs over37.5ms RAF while body moves0.163m during a jump; it is not the former3.49m emergency radial recovery. Max0.116rad occurs over29ms RAF.",
+    "safetyClamped0 and bounded native positions are evidence of this tested route, not an independent per-triangle swept camera path audit or proof of every possible wall/region.",
+    "Actual cloth hit6frames and fade46frames prove this path exercised the shader/material mechanism. Counter observations do not replace rendered visual acceptance of the local fade.",
+    "CPU summaries are phase-end bounded rolling windows, not phase-wide independent samples or GPU timings. RenderSubmit and draw/triangle workload remain substantial.",
+    "Different real route/body heights and clocks prevent attributing all phase timing changes to one code change. First-night/finale/WAN/20-device and complete-world acceptance remain separate."
+  ],
+  "priorCornerSourceEvidence": {
+    "file": "output/K3-camera-corner-visibility-tangent-verification.json",
+    "sha256": "9565c81849fc3fad5adac5a65d4787d53a780901a328ad4048e999461bbb6a70"
+  },
+  "runtimeSourcesChanged": false,
+  "formalRelease": false,
+  "fullGameAccepted": false
+}

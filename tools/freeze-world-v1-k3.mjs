@@ -7,13 +7,13 @@ import {gzipSync,brotliCompressSync,gunzipSync,brotliDecompressSync} from 'node:
 
 const root=path.resolve(import.meta.dirname,'..'),build='20261115K3',baseBuild='20261115K2';
 const base=path.join(root,'.runtime/world-v1-published',baseBuild),relativeRoot='.runtime/world-v1-published/'+build,target=path.join(root,relativeRoot);
-export const K3_SOURCE_PATCHES=['world-v1-server.mjs','src/world-v1/client.js','src/world-v1/motion.js','src/world-v1/game-rules.js','src/world-v1/input-edges.js','src/world-v1/terrain-rules.js','src/world-v1/camera-comfort.js','src/world-v1/chase-camera.js','src/world-v1/scene.js','src/world-v1/model-lifetime.js','src/world-v1/authored-transforms.js','src/world-v1/camera-raycast.js','src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js','src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json','src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json'];
+export const K3_SOURCE_PATCHES=['world-v1-server.mjs','src/world-v1/client.js','src/world-v1/motion.js','src/world-v1/game-rules.js','src/world-v1/input-edges.js','src/world-v1/terrain-rules.js','src/world-v1/camera-comfort.js','src/world-v1/chase-camera.js','src/world-v1/scene.js','src/world-v1/model-lifetime.js','src/world-v1/authored-transforms.js','src/world-v1/camera-raycast.js','src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js','src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json','src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json','src/park-rendering.js','src/world-v1/quidditch-view-f.js','src/avatar.js'];
 const sha=b=>createHash('sha256').update(b).digest('hex');
 async function digest(file){const h=createHash('sha256');for await(const block of createReadStream(file))h.update(block);return h.digest('hex');}
 function safe(file){assert.ok(typeof file==='string'&&!path.isAbsolute(file)&&!file.includes('\\')&&!file.includes(':')&&!file.split('/').some(p=>!p||p==='.'||p==='..'),'Invalid publication path');}
 async function unlinked(file){const relative=path.relative(root,file);safe(relative.split(path.sep).join('/'));let current=root;for(const part of relative.split(path.sep)){current=path.join(current,part);assert.equal((await fs.lstat(current)).isSymbolicLink(),false,'Linked runtime input '+relative);}}
 
-// The K2 payload is immutable. Only fifteen reviewed runtime files, their
+// The K2 payload is immutable. Only eighteen reviewed runtime files, their
 // compression sidecars and the HTML/world build metadata may differ.
 export async function freezeK3({apply=false}={}){
  for(const file of['.runtime','.runtime/world-v1-published','.runtime/world-v1-published/'+baseBuild])await unlinked(path.join(root,file));
@@ -38,8 +38,8 @@ export async function freezeK3({apply=false}={}){
   const bytes=patches.get(file);planned.push(bytes?{file,bytes:bytes.length,sha256:sha(bytes),source:'K3-motion-camera-memory-fix'}:{...original,source:baseBuild});
  }
  // Seven new runtime/library/attribution files add twenty-one payloads.
- // Three inherited modules also receive their previously absent gzip/br files.
- assert.equal(planned.length,804,'Only seven explicit runtime/library/attribution files and six missing compression sidecars may add files');
+ // Six inherited modules, including avatar.js, receive missing gzip/br files.
+ assert.equal(planned.length,810,'Only seven explicit runtime/library/attribution files and twelve missing compression sidecars may add files');
  const sourceSnapshotStable=(await Promise.all(sourcePatches.map(async row=>await digest(path.join(root,row.file))===row.sha256))).every(Boolean);
  const report={schemaVersion:1,completed:apply,build,baseBuild,basePublicationSha256:sha(baseBytes),relativeRoot,entry:'world-v1-server.mjs',createdAt:new Date().toISOString(),files:planned,bytes:planned.reduce((n,r)=>n+r.bytes,0),allSourceAndTargetHashesMatch:apply,sourceSnapshotStable,allCompressionSidecarsRoundTripByteEquivalent:true,dependencyReuse:baseline.dependencyReuse,formalRelease:false,userVisualApproval:false,localOnly:true,sourcePatches,acceptance:{codePending:true,nativePending:true,fullMovementStabilityAccepted:false,fullFrameRateAccepted:false},scope:{artChanged:false,allWorldCollisionsComplete:false,fullWorldAcceptance:false,independentNetworksPending:true,twentyDeviceCapacityAccepted:false}};
  if(!apply){console.log(JSON.stringify({checked:true,build,files:planned.length,changed:planned.filter(r=>r.source!==baseBuild).length,sourceSnapshotStable,pointerSwitched:false}));return report;}

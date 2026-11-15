@@ -1,0 +1,109 @@
+{
+  "completed": true,
+  "checkedAt": "2026-11-15T14:07:03.262Z",
+  "scope": "Minimal shared actual-support contact criterion. No display-offset patch, collider/radius/step/geometry/renderer/camera change.",
+  "baseline": {
+    "publicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+    "gameRulesSha256": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+    "preservedFrozenRoot": ".runtime/world-v1-published/20261115K3",
+    "oldHeightLeakFixtureUnchangedSha256": "f384c088120b3187a2a479fc437f9b95e0eabcc49de4cf9ac630224afbf4d009"
+  },
+  "change": {
+    "oldFinalGroundingToleranceMeters": 0.08,
+    "newFinalGroundingToleranceMeters": 0.012,
+    "newCriterion": "Existing CONTACT_SKIN already used for physical collision/support",
+    "newSourceSha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+    "sourceWithSingleLineRevertedSha256": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+    "exactlyOneContactLineChanged": true,
+    "other16RuntimeSourcesUnchanged": true
+  },
+  "realEvidence": {
+    "rawFile": "output/K3-native-HDR-height-wall-day-wire-round1.txt",
+    "rawSha256": "eccf5b409f30ba907fbfa9328bc553eb4bb3a27067f82573f0661e04ffa888ae",
+    "actualIncoming": {
+      "x": 7.800377976519316,
+      "y": 4.343279871673076,
+      "z": 1.3710597470905537
+    },
+    "oldFirstFootAboveRealSupportMeters": 0.0787889864218414,
+    "oldIntermediateGrounded": true,
+    "oldExactFinalPositionDelta": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "newIntermediate": {
+      "position": {
+        "x": 7.792254779115103,
+        "y": 4.3187887575400055,
+        "z": 1.3710597470905537
+      },
+      "velocity": {
+        "x": -1.425094502479566,
+        "y": -4.296602725982666,
+        "z": 0
+      },
+      "grounded": false,
+      "blocked": null,
+      "updatedAt": 1794751084.9877002,
+      "action": null,
+      "lastSeq": 1160,
+      "lastInputAt": 1794751084.979,
+      "lastMotionEdgeSeq": 1142,
+      "lastMotionEdgeAt": 1794751084.6583002
+    },
+    "newFinal": {
+      "position": {
+        "x": 7.775153525486657,
+        "y": 4.264637127987953,
+        "z": 1.3710597470905537
+      },
+      "velocity": {
+        "x": -1.4250945024796142,
+        "y": -4.512604236602783,
+        "z": 0
+      },
+      "grounded": false,
+      "blocked": null,
+      "updatedAt": 1794751084.9997003,
+      "action": null,
+      "lastSeq": 1160,
+      "lastInputAt": 1794751084.979,
+      "lastMotionEdgeSeq": 1142,
+      "lastMotionEdgeAt": 1794751084.6583002
+    },
+    "newSecondStepDropMeters": 0.05415162955205233
+  },
+  "verification": {
+    "modules": 11,
+    "totalTests": 53,
+    "passed": 53,
+    "failed": 0,
+    "durationMs": 10771.8262,
+    "log": "output/K3-contact-skin-focused-tests-initial.log",
+    "included": [
+      "Actual old895/89821+41ms authority height-leak sequence remains fixed",
+      "Actual new84.982/84.9877002/84.9997003 phantom-contact replay",
+      "Falling and rising bodies in the old80mm band stay airborne with correct velocity",
+      "Actual contact within12mm settles",
+      "J rails/full stair routes, real circular edge/column, walking/flying/giant thin walls/ceiling, jump/WAN/clock/recall"
+    ]
+  },
+  "sha256": {
+    "src/world-v1/game-rules.js": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+    "tests/world-v1-contact-skin-k3.test.mjs": "76aff982cc1318126608882a27c0ca4c684bb24df060716dc0bd023cbe88a4c8",
+    "tests/fixtures/k3-native-ticket-phantom-contact.json": "068be2465ab7e3999b6b184f5575c1afec1d67ff0676e8835b4e984055f7244e",
+    "tests/fixtures/k3-native-ticket-slide-height.json": "f384c088120b3187a2a479fc437f9b95e0eabcc49de4cf9ac630224afbf4d009",
+    "output/K3-contact-skin-focused-tests-initial.log": "1e51ce771b9d6332132a6cb923cfb16d56faba11d51bf13c4440b651502d9637",
+    "output/K3-native-HDR-height-wall-wire1-independent-causality-audit.json": "2e781ba9cb7bf6b0568eca8363a5cb1dd76ca21ed5cda9bc3295929e2c18971c",
+    "output/K3-native-HDR-height-wall-wire1-direction-stop-audit.json": "a359498905a2e2a67e0ea1b0dd69202480c124b3796daa75a002156551c09c2a"
+  },
+  "nativeAfterContactFix": false,
+  "frozenAfterContactFix": false,
+  "finalGameAccepted": false,
+  "remaining": [
+    "New native wall verification is still required for this exact12mm source.",
+    "The captured6dbd trace still contains small held-input direction corrections, stop residuals and a284mm display drop; those failures remain in the raw and independent reports.",
+    "This shared physics repair does not claim first-night render latency, visual quality or all seven regions accepted."
+  ]
+}

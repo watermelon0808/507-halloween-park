@@ -25,7 +25,7 @@ export function createParkRendering({ renderer, scene, camera,profile=PARK_RENDE
     environmentActive = false;
   }
 
-  function prepare() {
+  function prepareComposer() {
     if (!composer) {
       const samples=Math.min(renderer.capabilities?.maxSamples??0,Math.max(0,profile.antialiasSamples??0));
       const target=samples?new THREE.WebGLRenderTarget(width,height,{type:THREE.HalfFloatType,samples}):undefined;
@@ -39,6 +39,10 @@ export function createParkRendering({ renderer, scene, camera,profile=PARK_RENDE
       composer.setPixelRatio(Math.min(renderer.getPixelRatio(), PARK_RENDERING.maxPixelRatio));
       composer.setSize(width, height);
     }
+  }
+
+  function prepare() {
+    prepareComposer();
     if (!environmentTarget) {
       const room = new RoomEnvironment();
       const pmrem = new THREE.PMREMGenerator(renderer);
@@ -59,6 +63,32 @@ export function createParkRendering({ renderer, scene, camera,profile=PARK_RENDE
   }
 
   return {
+    compileAsync(root = scene, view = camera, targetScene = scene) {
+      if (disposed) throw new Error('Park rendering disposed during shader warmup');
+      const previous = renderer.getRenderTarget(), face = renderer.getActiveCubeFace(), mip = renderer.getActiveMipmapLevel();
+      if (!low && !disposed) prepareComposer();
+      try {
+        // Match the actual RenderPass HDR target. Three gathers shader programs
+        // synchronously; loading RAFs must see the original target before await.
+        renderer.setRenderTarget(!low && !disposed ? composer.readBuffer : null);
+        const compiling = renderer.compileAsync(root, view, targetScene);
+        const programs = renderer.info.programs, compiledPrograms = programs.slice();
+        return compiling.then(value => {
+          if (disposed) throw new Error('Park rendering disposed during shader warmup');
+          if (renderer.info.programs !== programs) throw new Error('WebGL context changed during shader warmup');
+          // Three 0.186.1 waits for linking but leaves both location caches lazy.
+          // getUniforms initializes those caches and preserves shader diagnostics.
+          for (const program of compiledPrograms) {
+            if (!programs.includes(program) || !program.program || !program.isReady()) continue;
+            program.getUniforms();
+            if (program.diagnostics?.runnable === false) throw new Error(`Shader warmup failed: ${program.name || program.id}`);
+          }
+          return value;
+        });
+      } finally {
+        renderer.setRenderTarget(previous, face, mip);
+      }
+    },
     render(dt, enabled = true) {
       const effects = enabled && !low && !disposed;
       if (effects) prepare();

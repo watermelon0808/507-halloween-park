@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-15T14:13:14.0260965Z",
+  "completed": true,
+  "scope": "QA helper extension only. No runtime source, browser, service, GPU or clock was modified by this task.",
+  "helper": "dev/k3-native-moving-cast.cjs",
+  "helperSha256": "995466eb2b269da9d8a44fac1cf656df74ba0b71b4538d6b1aa87681b7fc112b",
+  "originalHelper": "output/K3-native-moving-cast-c99-before-look-only.cjs.txt",
+  "originalHelperSha256": "c99d4c41e7f2c6e7b18f3650c900fea4e59137e74ad3f2926af78e94ac8a54c7",
+  "activation": "about:blank#aim-reticle-look-only",
+  "lookOnlyRoute": "Four real camera turns/casts, no W/A/S/D key-down or broom mounting. The common cleanup may still issue key-up events for already released keys.",
+  "defaultRoute": "The previous four walk-then-stop cases and moving fire/flying water cases are unchanged.",
+  "bodyEvidence": "Existing case before/started/afterWindup/finished snapshots remain. Summary now exposes pre-cast, windup and recovered body yaw plus its wrapped difference from controls.",
+  "syntaxPassed": true,
+  "focusedTests": {
+    "files": [
+      "tests/world-v1-native-cast-look-only.test.mjs",
+      "tests/world-v1-native-cast-observer.test.mjs"
+    ],
+    "failed": 0,
+    "logSha256": "12226337cb4b9b18c3f06494ec15d87bac348b550e9e0232d236658d7b6697a7",
+    "log": "output/K3-native-cast-look-only-focused-tests.log",
+    "passed": 6,
+    "scope": "The actual route block executes with modeled keyboard conditions; this verifies branch commands and preserves the default route, not native aiming or GPU behavior.",
+    "durationMs": 69.7857
+  },
+  "browserRun": false,
+  "nativeAcceptancePending": true
+}

@@ -1,0 +1,362 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual owned-QA authority pose, input1160 and actual per-RAF predictor time boundaries. The intermediate replay pose is computed separately, not presented as a wire packet.",
+  "raw": {
+    "file": "output/K3-native-HDR-height-wall-day-wire-round1.txt",
+    "sha256": "eccf5b409f30ba907fbfa9328bc553eb4bb3a27067f82573f0661e04ffa888ae",
+    "room": "K3_WIRE_mwhwfs1k_p7yycb",
+    "selfId": "4fa09a27-2db8-4362-8846-60b09a02b99a"
+  },
+  "sourceSha256": {
+    "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+    "src/world-v1/client.js": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+    "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+    "src/world-v1/game-rules.js": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+    "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+    "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+    "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+    "src/world-v1/chase-camera.js": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+    "src/world-v1/scene.js": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+    "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+    "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+    "src/world-v1/camera-raycast.js": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+    "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+    "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+    "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+    "src/park-rendering.js": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+    "src/world-v1/quidditch-view-f.js": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+  },
+  "beforePlayer": {
+    "id": "4fa09a27-2db8-4362-8846-60b09a02b99a",
+    "name": "跑跳碰撞内存实测",
+    "position": {
+      "x": 7.800377976519316,
+      "y": 4.343279871673076,
+      "z": 1.3710597470905537
+    },
+    "yaw": -2.9625000000000017,
+    "pitch": 0.12,
+    "mode": "walk",
+    "action": null,
+    "velocity": {
+      "x": -1.4250945024796882,
+      "y": -4.194000720977783,
+      "z": 0
+    },
+    "giantUntil": 0,
+    "ride": null,
+    "quest": {
+      "completed": [],
+      "active": null,
+      "fish": 0
+    },
+    "cooldowns": {
+      "jump": 1794751080.993
+    },
+    "grounded": false,
+    "lastSeq": 1160,
+    "updatedAt": 1794751084.982,
+    "aimYaw": -2.383290400952169,
+    "aimPitch": 0.0030514929837275667,
+    "blocked": null,
+    "lastInputAt": 1794751084.979,
+    "lastMotionEdgeSeq": 1142,
+    "lastMotionEdgeAt": 1794751084.6583002,
+    "visitedRegions": [
+      "common"
+    ],
+    "npcHeldProp": null,
+    "indoorGames": {
+      "time": 1794751084.982,
+      "games": [],
+      "interactions": [],
+      "targets": []
+    },
+    "indoorGamesG": {
+      "time": 1794751084.982,
+      "games": [],
+      "interactions": [
+        {
+          "id": "indoor-g:entrance-ticket-west:start",
+          "name": "体验：西侧游客服务门房",
+          "position": {
+            "x": -11.600000381469727,
+            "y": 4.239999771118164,
+            "z": -2.000000238418579
+          },
+          "radius": 2.4,
+          "interactionRadius": 2.4,
+          "roomId": "entrance-ticket-west",
+          "role": "indoor-game-g"
+        },
+        {
+          "id": "indoor-g:entrance-ticket-east:start",
+          "name": "体验：东侧入园护照门房",
+          "position": {
+            "x": 11.600000381469727,
+            "y": 4.239999771118164,
+            "z": -1.9999998807907104
+          },
+          "radius": 2.4,
+          "interactionRadius": 2.4,
+          "roomId": "entrance-ticket-east",
+          "role": "indoor-game-g"
+        }
+      ],
+      "targets": [],
+      "heldProp": null
+    },
+    "indoorGHeld": null
+  },
+  "input": {
+    "type": "input",
+    "seq": 1160,
+    "edgeSeq": 1142,
+    "forward": -1,
+    "strafe": 0,
+    "lift": 0,
+    "sprint": true,
+    "yaw": -2.9625000000000017,
+    "pitch": 0.12,
+    "aimYaw": -2.383290400952169,
+    "aimPitch": 0.0030514929837275667
+  },
+  "firstReplayAt": 1794751084.9877002,
+  "secondReplayAt": 1794751084.9997003,
+  "previousObservedFrame": {
+    "at": 31230.2,
+    "sampleAt": 31242.900000095367,
+    "phase": "wall-backpedal",
+    "p": [
+      7.791579730970947,
+      4.344238522345193,
+      1.3876474807567771
+    ],
+    "camera": [
+      5.796505051266541,
+      6.056743271159178,
+      0.893447292842492
+    ],
+    "q": [
+      -0.01561590493829936,
+      -0.8974188698459734,
+      -0.008838227611605673,
+      0.4408144749098191
+    ],
+    "motion": {
+      "sampleAt": 31242.900000095367,
+      "position": {
+        "x": 7.792254779115103,
+        "y": 4.331809125359314,
+        "z": 1.3710597470905537
+      },
+      "velocity": {
+        "x": -1.4250945024796289,
+        "y": -4.296602725982666,
+        "z": 0
+      },
+      "updatedAt": 1794751084.9877002,
+      "grounded": false,
+      "blocked": null,
+      "action": null,
+      "prediction": {
+        "pendingEdgeSeq": 1142,
+        "deferredSnapshots": 10,
+        "idleStopHolds": 199,
+        "timelineRebases": 387,
+        "edgeTimelineRebases": 387,
+        "pendingJumpRequestId": null,
+        "jumpPredictions": 2,
+        "jumpRejections": 0,
+        "jumpConfirmations": 2,
+        "jumpTimeouts": 0,
+        "latestAuthorityUpdatedAt": 1794751084.932,
+        "latestAuthorityLastSeq": 1155,
+        "latestAuthorityMotionEdgeSeq": 1142,
+        "latestAuthorityMotionEdgeAt": 1794751084.6583002,
+        "acknowledgedEdgeMark": 1794751084.6562002,
+        "latestAuthorityLastInputAt": 1794751084.872,
+        "acknowledgedMark": 1794751084.8695002,
+        "inputMarks": 125,
+        "oldestInputMark": 1794751082.9896002,
+        "requestedTime": 1794751084.9877002,
+        "stateUpdatedAt": 1794751084.9877002,
+        "historyFrames": 6,
+        "correctionDistance": 0.03143767878869604,
+        "remainingDisplayError": 0.020738816446727894,
+        "hardSnaps": 0,
+        "boundedCorrections": 18,
+        "presentationClamps": 6,
+        "integrationSteps": 1703,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "clock": {
+        "anchored": true,
+        "bestRttMs": 3.1999999284744263,
+        "clockCorrectionSeconds": 0
+      },
+      "presentation": {
+        "x": 7.791579730970947,
+        "y": 4.344238522345193,
+        "z": 1.3876474807567771
+      },
+      "cameraCollision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 6,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 4,
+        "trajectorySlides": 1,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 8694,
+        "broadPhaseRejected": 7801,
+        "triangleCandidates": 893,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "cameraOcclusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    }
+  },
+  "afterObservedFrame": {
+    "at": 31242.7,
+    "sampleAt": 31254.900000095367,
+    "phase": "wall-backpedal",
+    "p": [
+      7.774557797590345,
+      4.059999942779541,
+      1.3856983706718942
+    ],
+    "camera": [
+      5.637017134127286,
+      5.766021902142777,
+      0.8450071415494724
+    ],
+    "q": [
+      -0.0143985257458447,
+      -0.8861486308260198,
+      -0.009866329348012093,
+      0.46307228602747696
+    ],
+    "motion": {
+      "sampleAt": 31254.900000095367,
+      "position": {
+        "x": 7.775153525486657,
+        "y": 4.059999942779541,
+        "z": 1.3710597470905537
+      },
+      "velocity": {
+        "x": -1.4250945024796142,
+        "y": 0,
+        "z": 0
+      },
+      "updatedAt": 1794751084.9997003,
+      "grounded": true,
+      "blocked": null,
+      "action": null,
+      "prediction": {
+        "pendingEdgeSeq": 1142,
+        "deferredSnapshots": 10,
+        "idleStopHolds": 199,
+        "timelineRebases": 387,
+        "edgeTimelineRebases": 387,
+        "pendingJumpRequestId": null,
+        "jumpPredictions": 2,
+        "jumpRejections": 0,
+        "jumpConfirmations": 2,
+        "jumpTimeouts": 0,
+        "latestAuthorityUpdatedAt": 1794751084.982,
+        "latestAuthorityLastSeq": 1160,
+        "latestAuthorityMotionEdgeSeq": 1142,
+        "latestAuthorityMotionEdgeAt": 1794751084.6583002,
+        "acknowledgedEdgeMark": 1794751084.6562002,
+        "latestAuthorityLastInputAt": 1794751084.979,
+        "acknowledgedMark": 1794751084.9762,
+        "inputMarks": 125,
+        "oldestInputMark": 1794751083.0015001,
+        "requestedTime": 1794751084.9997003,
+        "stateUpdatedAt": 1794751084.9997003,
+        "historyFrames": 5,
+        "correctionDistance": 0.030385837602702973,
+        "remainingDisplayError": 0.014650740325410968,
+        "hardSnaps": 0,
+        "boundedCorrections": 18,
+        "presentationClamps": 8,
+        "integrationSteps": 1705,
+        "lastReplaySteps": 1,
+        "lastAdvanceSteps": 1,
+        "simulationLagMs": 0
+      },
+      "clock": {
+        "anchored": true,
+        "bestRttMs": 3.1999999284744263,
+        "clockCorrectionSeconds": 0
+      },
+      "presentation": {
+        "x": 7.774557797590345,
+        "y": 4.059999942779541,
+        "z": 1.3856983706718942
+      },
+      "cameraCollision": {
+        "sourceCandidates": 1607,
+        "visibleCandidates": 1449,
+        "raycasts": 5,
+        "floorSamples": 24,
+        "shoulderChecks": 1,
+        "shoulderClamped": false,
+        "trajectoryChecks": 3,
+        "trajectorySlides": 0,
+        "trajectoryEscapes": 0,
+        "softOcclusions": 0,
+        "softContactRays": 0,
+        "boundsCacheHits": 855,
+        "boundsRefreshed": 460,
+        "broadPhaseTests": 7245,
+        "broadPhaseRejected": 6505,
+        "triangleCandidates": 740,
+        "trajectoryLimited": true,
+        "safetyClamped": false
+      },
+      "cameraOcclusion": {
+        "registeredMaterials": 3,
+        "activeMaterials": 0,
+        "shaderCompiles": 3,
+        "preparationRegistrations": 3,
+        "lateRegistrations": 0,
+        "localRadius": 0.65
+      }
+    }
+  },
+  "oldTwoStepExactPositionDelta": {
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "oldReplayedIntermediate": {
+    "position": {
+      "x": 7.792254779115103,
+      "y": 4.3187887575400055,
+      "z": 1.3710597470905537
+    },
+    "grounded": true,
+    "velocityY": 0,
+    "supportId": "w1:common:authored structural piece E2_ticket_house_east raised stone footing:2098",
+    "supportHeight": 4.239999771118164,
+    "footAboveSupportMeters": 0.0787889864218414
+  },
+  "cause": "The old80mm final near-floor test grounds the still-airborne foot78.789mm above a real slab. The next12ms leaves its circular footprint and applies ordinary grounded step-down to the lower promenade."
+}

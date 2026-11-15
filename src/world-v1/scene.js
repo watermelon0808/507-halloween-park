@@ -28,7 +28,7 @@ import {removeLegacySkyVisualsH,updateSkyVisibilityH} from './sky-world-view-h.j
 import {shareWorldMaterial} from './material-cache.js';
 import {releasePreparedModelParser} from './model-lifetime.js';
 import {freezeAuthoredMatrices} from './authored-transforms.js';
-import {createCameraRaycastAcceleration,CAMERA_RAYCAST_TARGETS} from './camera-raycast.js';
+import {createCameraRaycastAcceleration} from './camera-raycast.js';
 
 const lerp=THREE.MathUtils.lerp;
 const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
@@ -95,7 +95,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  async function prepare(gltf,id){
   removeLegacySkyVisualsH(gltf,id,world?.skyWorld,{sanitize:THREE.PropertyBinding.sanitizeNodeName});
   gltf.scene.traverse(n=>{for(const m of[n.material].flat())if(m)for(const t of Object.values(m))if(t?.isTexture)t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);});await templateTextures.share(gltf);
-  if(id.startsWith('npc-')||['forest-adventure','adventure-academy','element-projectiles','quidditch-f'].includes(id)||id.startsWith('parade-cast-')||world?.templateAssetIds?.includes(id)){gltf.scene.visible=false;await prewarmTextures(gltf.scene);await renderer.compileAsync(gltf.scene,camera,scene);packs.set(id,gltf);return gltf;}
+  if(id.startsWith('npc-')||['forest-adventure','adventure-academy','element-projectiles','quidditch-f'].includes(id)||id.startsWith('parade-cast-')||world?.templateAssetIds?.includes(id)){gltf.scene.visible=false;await prewarmTextures(gltf.scene);await post.compileAsync(gltf.scene,camera,scene);packs.set(id,gltf);return gltf;}
   if(id==='spirits'){
    gltf.scene.traverse(n=>{if(n.isMesh)n.material=shareMaterial(n.material,id);});
    spirits.install(gltf,world.spirits);packs.set(id,gltf);mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
@@ -152,11 +152,11 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   // Register only camera-relevant canvas before the existing awaited shader
   // warmup. Uniform-only fades must not compile a new program on a jump.
   await prepareCameraMaterials(cameraMaterialMeshes,{assetId:id});
-  gltf.scene.visible=false;await prewarmTextures(gltf.scene);refractions.setPhysical(true,gltf.scene);await renderer.compileAsync(gltf.scene,camera,scene);refractions.setPhysical(false,gltf.scene);await renderer.compileAsync(gltf.scene,camera,scene);gltf.scene.visible=sourceVisibility;if(PHOTO_PROP_IDS.has(id))syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);attachPracticals();
+  gltf.scene.visible=false;await prewarmTextures(gltf.scene);refractions.setPhysical(true,gltf.scene);await post.compileAsync(gltf.scene,camera,scene);refractions.setPhysical(false,gltf.scene);await post.compileAsync(gltf.scene,camera,scene);gltf.scene.visible=sourceVisibility;if(PHOTO_PROP_IDS.has(id))syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);attachPracticals();
   if(!gltf.animations.length&&id!==world.indoorGames?.assetId&&id!=='indoor-games-f')staticTransforms.set(id,freezeAuthoredMatrices(gltf.scene,{excludedNodes:dynamicRoots}));
-  // Captured camera rays spent milliseconds inside these sparse authored
-  // bounds. Index only the five measured meshes, keeping all source triangles.
-  const cameraTargets=CAMERA_RAYCAST_TARGETS[id];if(cameraTargets)await cameraRaycasts.prepare(cameraMaterialMeshes.filter(n=>cameraTargets.includes(n.name)),{assetId:id});
+  // Index eligible static camera meshes per asset before reporting ready.
+  // The helper retains exact source triangles and yields between local trees.
+  await cameraRaycasts.prepare(cameraMaterialMeshes,{assetId:id});
   mapEvents.dispatchEvent(new CustomEvent('loaded',{detail:id}));return gltf;
  }
  async function load(id){
@@ -283,5 +283,5 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  function stats(){return {postprocessing:post.stats(),refraction:refractions.stats(),streetLighting:streetLight.stats(),activeWashLights:washLights.filter(l=>l.visible&&l.intensity>0).length,spirits:spirits.stats(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],resourceMemory:{...modelMemory,textureSharing:templateTextures.stats(),scope:'Source BIN references detached after preparation; not measured process RSS or GPU memory freed.'},practicalsBound:boundFixtures.size,lightCandidates:lights.length,ordinaryLampLightCandidates:lights.filter(l=>l.ordinaryLamp).length,nightBlend,visibleLightSlots:lightPoolStats.slots,activePointLights:lightPoolStats.active,activeLandmarkLights:lightPoolStats.landmarks,ordinaryLampMaterials:ordinaryLampMaterials.size,shadowAnchorGame:sun.target.position.toArray(),shadowTexelMetres:[shadowGrid.texelX,shadowGrid.texelY],renderWork:{cameraRaycast:cameraRaycasts.stats(),reflection:reflectionUpdate?.stats(),ridePoseSamples,ridePoseSkips,spatialInstances:Object.fromEntries(spatialInstances),staticBatches:Object.fromEntries([...staticBatches].map(([id,b])=>[id,b.stats])),staticTransforms:Object.fromEntries(staticTransforms)},photoProps:{...photoVisibility,cameraProxies:Object.fromEntries([...photoCameraProxies].map(([id,p])=>[id,p.stats]))},atmosphere:Object.fromEntries([...atmospheres].map(([id,c])=>[id,c.stats()]))};}
  function lerpColor(a,b,t){return new THREE.Color(a).lerp(new THREE.Color(b),t);}
  function dispose(){if(disposed)return;disposed=true;cameraRaycasts.dispose();spirits.dispose();streetLight.dispose();refractions.dispose();for(const c of atmospheres.values())c.dispose();for(const b of staticBatches.values())b.dispose();for(const p of photoCameraProxies.values())p.dispose();post.dispose();sky.dispose();renderer.dispose();}
- return{sharedLightPool:true,renderer,scene,camera,init,load,loadArrival,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks,registerParadeLeader:spirits.registerLeader,setGuideTarget:spirits.setGuideTarget};
+ return{sharedLightPool:true,renderer,compileAsync:post.compileAsync,scene,camera,init,load,loadArrival,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks,registerParadeLeader:spirits.registerLeader,setGuideTarget:spirits.setGuideTarget};
 }

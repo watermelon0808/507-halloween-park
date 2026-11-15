@@ -1,0 +1,44 @@
+{
+  "name": "three-mesh-bvh",
+  "version": "0.9.18",
+  "license": "MIT",
+  "peerDependencies": {
+    "three": ">= 0.159.0"
+  },
+  "dist": {
+    "shasum": "a72087f7a6b5f5b965d365981de8799858978f81",
+    "tarball": "https://registry.npmjs.org/three-mesh-bvh/-/three-mesh-bvh-0.9.18.tgz",
+    "fileCount": 104,
+    "integrity": "sha512-S76hOBnsSG4jsuEyCu98K63klONG4NwJANabPY1LUD5l7oUgu2xtKC0IwnX/XyPzo4YZ1D7ZU+gHVA479UdQmA==",
+    "signatures": [
+      {
+        "sig": "MEUCIDqmKKwr4CG0/0YnHe03dUWJ4qmdYKfvEMmgiSc7guLlAiEAjoAhVJLvWKHKeYL4UAIz7PWdcR2TTzsI5+cwvJw1DqE=",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      },
+      {
+        "sig": "MEQCIHh6Gk0PwSuuf5MNSqR4FN+khGkMFM9xADVDdBS9HsGZAiAFRU2CMod6M6TKFzSMGNbAgCW9iH0RnPYMAGccWsPisg==",
+        "keyid": "SHA256:DhQ8wR5APBvFHLF/+Tc+AYvPOdTpcIDqOhxsBHRwC7U"
+      }
+    ],
+    "unpackedSize": 2339482
+  },
+  "exports": {
+    ".": {
+      "import": "./src/index.js",
+      "require": "./build/index.umd.cjs"
+    },
+    "./src/*": "./src/*",
+    "./webgpu": "./src/webgpu/index.js",
+    "./worker": "./src/workers/index.js"
+  },
+  "scripts": {
+    "lint": "eslint . && tsc --noEmit",
+    "test": "npm run build-silent && vitest run",
+    "build": "rollup -c rollup-templating.config.js && rollup -c",
+    "start": "concurrently \"rollup -w -c rollup-templating.config.js\" \"vite --config ./vite.config.js\"",
+    "benchmark": "npm run build-silent && node benchmark/run-benchmark.js",
+    "build-silent": "rollup -c rollup-templating.config.js --silent && rollup -c --silent",
+    "build-examples": "npm run build && vite build --config ./vite.config.js && cp ./example/coi-serviceworker.js ./example/bundle/",
+    "prepublishOnly": "npm run build"
+  }
+}

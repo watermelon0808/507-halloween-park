@@ -1,0 +1,1391 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:25:08.512Z",
+  "scope": "Existing native CDP profile/LoAF read-only diagnosis only. No new CPU profiler, browser, GPU, runtime edit or heavy replay.",
+  "sources": {
+    "observations": {
+      "file": "output/K3-night-fireworks-mwhwbi6b_44oqljcy-observations.json",
+      "sha256": "e973e051fd9ac71b925c08fc372f2774598a9867e27cfc090077459f88135802"
+    },
+    "profile": {
+      "phase": "night-first-no-fireworks",
+      "file": "output/K3-night-fireworks-mwhwbi6b_44oqljcy-night-first-no-fireworks.cpuprofile",
+      "bytes": 231243,
+      "sha256": "bdf206985f08ad3715965326a9c7d7a35867cb4ed092b290ac8057f068933933",
+      "nodes": 845,
+      "samples": 3656,
+      "durationSeconds": 5.704047,
+      "samplingIntervalMicroseconds": 1000
+    },
+    "raw": {
+      "rawTranscript": "output/K3-native-night-fireworks-profile-round5.txt",
+      "rawSha256": "9142c262841953d5ce7d4663f58226ec676211c584b0102c2b71490f1860fefb",
+      "profilesReturned": 2,
+      "profilesSaved": 2,
+      "originalRetained": true,
+      "profileContentModified": false,
+      "browserStarted": false
+    },
+    "primarySource": [
+      {
+        "file": "node_modules/three/src/renderers/webgl/WebGLProgram.js",
+        "sha256": "3d4e761022105815464c8fce852639ba0f3e307fec0559409b4698db392801b1"
+      },
+      {
+        "file": "node_modules/three/src/renderers/WebGLRenderer.js",
+        "sha256": "9e8740aad691246b31b3704014e8f3bbd38a8e7bf4b1b4d23868541b023cc63a"
+      },
+      {
+        "file": "dev/k3-night-fireworks-profile.cjs",
+        "sha256": "74bb70807676b1f61d2844ddfa61c72dd54e3173813c46ffec29ce481621c0ec"
+      }
+    ]
+  },
+  "actual": {
+    "loaf": {
+      "name": "long-animation-frame",
+      "startTime": 17892.300000071526,
+      "duration": 69.10000002384186,
+      "phaseAtStart": "night-first-no-fireworks",
+      "phaseAtObservation": "night-first-no-fireworks",
+      "observedAt": 18039.300000071526,
+      "blockingDuration": 18.8,
+      "renderStart": 17892.800000071526,
+      "styleAndLayoutStart": 17961.100000023842,
+      "scripts": [
+        {
+          "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+          "sourceFunctionName": "frame",
+          "sourceCharPosition": 53901,
+          "invoker": "FrameRequestCallback",
+          "invokerType": "user-callback",
+          "executionStart": 17892.900000095367,
+          "duration": 68.19999992847443,
+          "pauseDuration": 0,
+          "forcedStyleAndLayoutDuration": 0
+        }
+      ]
+    },
+    "programCountsByPhase": [
+      {
+        "phase": "day-baseline",
+        "programs": 85
+      },
+      {
+        "phase": "night-first-no-fireworks",
+        "programs": 85
+      },
+      {
+        "phase": "day-return",
+        "programs": 85
+      },
+      {
+        "phase": "night-repeat-no-fireworks",
+        "programs": 85
+      },
+      {
+        "phase": "fireworks-alone",
+        "programs": 85
+      }
+    ],
+    "newProgramIds": [],
+    "allSavedFirstNightRenderPeakMs": 58.799999952316284,
+    "allSavedFirstNightFramePeakMs": 68.09999990463257,
+    "phaseEnd180SampleRenderPeakMs": 25.59999990463257,
+    "phaseEnd180SampleFramePeakMs": 27.5
+  },
+  "alignment": {
+    "explicitCDPPerformanceClockCalibrationRecorded": false,
+    "profileStartMicroseconds": 1040069750190,
+    "profileEndMicroseconds": 1040075454237,
+    "profileDurationMs": 5704.047,
+    "markerToEndObservationMs": 5514.5,
+    "unallocatedProfileHeadPlusTailMs": 189.54699999999957,
+    "profileStartInBrowserClockPossibleRangeMs": [
+      17661.653000047685,
+      17851.200000047684
+    ],
+    "possibleLoafScriptProfileOffsetUnionMs": [
+      41.700000047683716,
+      299.4469999761568
+    ],
+    "basis": "Profiler.start completes before phase marker; Profiler.stop begins after phase-end observation/host-state request. These ordering constraints provide a conservative union, not an exact sample-to-LoAF clock offset.",
+    "firstTimeDeltaMs": 144.796,
+    "firstSampleName": "(program)",
+    "warning": "The144.796ms firstdelta is charged to(program) by sample-delta weighting and is not145ms of attributed JS/native execution. Do not treat it as one application frame or delete it."
+  },
+  "windows": {
+    "first200ProfileMilliseconds": {
+      "profileOffsetFromMs": 0,
+      "profileOffsetToMs": 200,
+      "inclusiveNonAdditiveSampleWeightedMs": {
+        "boundsAndCull": 5.494999999999976,
+        "reflection": 19.722000000000122,
+        "shadow": 1.6759999999999877,
+        "nativeVAOBinding": 1.6200000000000045
+      },
+      "topLeafs": [
+        {
+          "function": "(program)",
+          "url": "",
+          "line": 0,
+          "sampleWeightedMs": 146.25799999999998,
+          "samples": 2
+        },
+        {
+          "function": "WebGLRenderer.renderBufferDirect",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 17233,
+          "sampleWeightedMs": 8.286999999999978,
+          "samples": 5
+        },
+        {
+          "function": "intersectsObject",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "line": 25925,
+          "sampleWeightedMs": 4.46599999999998,
+          "samples": 3
+        },
+        {
+          "function": "multiplyMatrices",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "line": 10570,
+          "sampleWeightedMs": 3.245999999999981,
+          "samples": 2
+        },
+        {
+          "function": "setProgram",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 18407,
+          "sampleWeightedMs": 3.0689999999999884,
+          "samples": 2
+        },
+        {
+          "function": "painterSortStable",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 8048,
+          "sampleWeightedMs": 3.068000000000012,
+          "samples": 2
+        },
+        {
+          "function": "seqWithValue",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 6141,
+          "sampleWeightedMs": 3.032999999999987,
+          "samples": 2
+        },
+        {
+          "function": "getProgram",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 18224,
+          "sampleWeightedMs": 2.7310000000001367,
+          "samples": 2
+        }
+      ],
+      "topStacks": [
+        {
+          "sampleWeightedMs": 146.25799999999998,
+          "samples": 2,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "(program)",
+              "url": "",
+              "line": 0
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 4.788999999999987,
+          "samples": 3,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 3.4979999999999905,
+          "samples": 2,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/render-work.js",
+              "line": 8
+            },
+            {
+              "function": "Water.scope.onBeforeRender",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/objects/Water.js",
+              "line": 238
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 3.068000000000012,
+          "samples": 2,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "sort",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 8213
+            },
+            {
+              "function": "painterSortStable",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 8048
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 3.032999999999987,
+          "samples": 2,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            },
+            {
+              "function": "setProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18407
+            },
+            {
+              "function": "getUniformList",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18347
+            },
+            {
+              "function": "seqWithValue",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 6141
+            }
+          ]
+        }
+      ]
+    },
+    "possibleLoafScriptUnion": {
+      "profileOffsetFromMs": 41.700000047683716,
+      "profileOffsetToMs": 299.4469999761568,
+      "inclusiveNonAdditiveSampleWeightedMs": {
+        "boundsAndCull": 15.77099999999993,
+        "reflection": 56.55199999999999,
+        "shadow": 6.128999999999991,
+        "nativeVAOBinding": 4.662000000000006,
+        "nativeBufferUpload": 3.056999999999988,
+        "firstUseProgramInfoLog": 17.119000000000057,
+        "uniformFirstUse": 18.66700000000006,
+        "nativeTextureUpload": 1.3500000000000227,
+        "nativeDraw": 1.7559999999999718
+      },
+      "topLeafs": [
+        {
+          "function": "(program)",
+          "url": "",
+          "line": 0,
+          "sampleWeightedMs": 104.55799995231627,
+          "samples": 2
+        },
+        {
+          "function": "getProgramInfoLog",
+          "url": "",
+          "line": 0,
+          "sampleWeightedMs": 17.119000000000057,
+          "samples": 12
+        },
+        {
+          "function": "WebGLRenderer.renderBufferDirect",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 17233,
+          "sampleWeightedMs": 11.33699999999996,
+          "samples": 7
+        },
+        {
+          "function": "seqWithValue",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 6141,
+          "sampleWeightedMs": 6.851999999999975,
+          "samples": 5
+        },
+        {
+          "function": "update",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 4452,
+          "sampleWeightedMs": 5.161999999999978,
+          "samples": 11
+        },
+        {
+          "function": "intersectsObject",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "line": 25925,
+          "sampleWeightedMs": 5.079999999999956,
+          "samples": 4
+        },
+        {
+          "function": "update",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 242,
+          "sampleWeightedMs": 4.789999999999964,
+          "samples": 4
+        },
+        {
+          "function": "multiplyMatrices",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "line": 10570,
+          "sampleWeightedMs": 4.7409999999999854,
+          "samples": 3
+        }
+      ],
+      "topStacks": [
+        {
+          "sampleWeightedMs": 104.55799995231627,
+          "samples": 2,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "(program)",
+              "url": "",
+              "line": 0
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 14.884000000000043,
+          "samples": 10,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            },
+            {
+              "function": "setProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18407
+            },
+            {
+              "function": "WebGLProgram.getUniforms",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 7121
+            },
+            {
+              "function": "onFirstUse",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 7022
+            },
+            {
+              "function": "getProgramInfoLog",
+              "url": "",
+              "line": 0
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 6.315999999999974,
+          "samples": 4,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 5.161999999999978,
+          "samples": 11,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/render-work.js",
+              "line": 8
+            },
+            {
+              "function": "Water.scope.onBeforeRender",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/objects/Water.js",
+              "line": 238
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            },
+            {
+              "function": "setProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18407
+            },
+            {
+              "function": "update",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 4452
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 4.662000000000006,
+          "samples": 3,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/render-work.js",
+              "line": 8
+            },
+            {
+              "function": "Water.scope.onBeforeRender",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/objects/Water.js",
+              "line": 238
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            },
+            {
+              "function": "setup",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 1623
+            },
+            {
+              "function": "bindVertexArrayObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 1668
+            },
+            {
+              "function": "bindVertexArray",
+              "url": "",
+              "line": 0
+            }
+          ]
+        }
+      ]
+    },
+    "completeFirstNightProfile": {
+      "profileOffsetFromMs": 0,
+      "profileOffsetToMs": 5704.047,
+      "inclusiveNonAdditiveSampleWeightedMs": {
+        "boundsAndCull": 783.3520000000009,
+        "reflection": 2199.744999999997,
+        "shadow": 359.7190000000021,
+        "nativeVAOBinding": 304.3469999999969,
+        "nativeBufferUpload": 9.238000000000369,
+        "firstUseProgramInfoLog": 17.119000000000057,
+        "uniformFirstUse": 18.66700000000006,
+        "nativeTextureUpload": 13.585999999999899,
+        "nativeDraw": 59.26299999999958,
+        "gc": 20.133000000000663
+      },
+      "topLeafs": [
+        {
+          "function": "getParameters",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 7357,
+          "sampleWeightedMs": 425.76600000000036,
+          "samples": 274
+        },
+        {
+          "function": "getProgram",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 18224,
+          "sampleWeightedMs": 331.6090000000003,
+          "samples": 218
+        },
+        {
+          "function": "setProgram",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 18407,
+          "sampleWeightedMs": 323.68100000000334,
+          "samples": 206
+        },
+        {
+          "function": "bindVertexArray",
+          "url": "",
+          "line": 0,
+          "sampleWeightedMs": 304.3469999999969,
+          "samples": 199
+        },
+        {
+          "function": "(program)",
+          "url": "",
+          "line": 0,
+          "sampleWeightedMs": 272.58900000000335,
+          "samples": 85
+        },
+        {
+          "function": "WebGLRenderer.renderBufferDirect",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 17233,
+          "sampleWeightedMs": 251.70899999999986,
+          "samples": 163
+        },
+        {
+          "function": "intersectsObject",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.core.js",
+          "line": 25925,
+          "sampleWeightedMs": 217.34700000000024,
+          "samples": 141
+        },
+        {
+          "function": "projectObject",
+          "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+          "line": 17897,
+          "sampleWeightedMs": 205.96000000000095,
+          "samples": 138
+        }
+      ],
+      "topStacks": [
+        {
+          "sampleWeightedMs": 272.58900000000335,
+          "samples": 85,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "(program)",
+              "url": "",
+              "line": 0
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 212.2369999999986,
+          "samples": 137,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            },
+            {
+              "function": "setProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18407
+            },
+            {
+              "function": "getProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18224
+            },
+            {
+              "function": "getParameters",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 7357
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 197.73200000000105,
+          "samples": 127,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/render-work.js",
+              "line": 8
+            },
+            {
+              "function": "Water.scope.onBeforeRender",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/objects/Water.js",
+              "line": 238
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            },
+            {
+              "function": "setProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18407
+            },
+            {
+              "function": "getProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18224
+            },
+            {
+              "function": "getParameters",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 7357
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 172.98799999999966,
+          "samples": 115,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            },
+            {
+              "function": "setProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18407
+            },
+            {
+              "function": "getProgram",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18224
+            }
+          ]
+        },
+        {
+          "sampleWeightedMs": 163.92900000000023,
+          "samples": 106,
+          "stack": [
+            {
+              "function": "(root)",
+              "url": "",
+              "line": 0
+            },
+            {
+              "function": "frame",
+              "url": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "line": 390
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/scene.js",
+              "line": 271
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/park-rendering.js",
+              "line": 78
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/EffectComposer.js",
+              "line": 214
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/postprocessing/RenderPass.js",
+              "line": 121
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "render",
+              "url": "http://127.0.0.1:8797/src/world-v1/render-work.js",
+              "line": 8
+            },
+            {
+              "function": "Water.scope.onBeforeRender",
+              "url": "http://127.0.0.1:8797/vendor/three/examples/jsm/objects/Water.js",
+              "line": 238
+            },
+            {
+              "function": "WebGLRenderer.render",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17674
+            },
+            {
+              "function": "renderScene",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18015
+            },
+            {
+              "function": "renderObjects",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18165
+            },
+            {
+              "function": "renderObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 18192
+            },
+            {
+              "function": "WebGLRenderer.renderBufferDirect",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 17233
+            },
+            {
+              "function": "setup",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 1623
+            },
+            {
+              "function": "bindVertexArrayObject",
+              "url": "http://127.0.0.1:8797/vendor/three/build/three.module.js",
+              "line": 1668
+            },
+            {
+              "function": "bindVertexArray",
+              "url": "",
+              "line": 0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "supportedFindings": [
+    "Zero newly observed program IDs does not mean zero first-use initialization. Candidate early-window stacks actually contain setProgram→WebGLProgram.getUniforms→onFirstUse→native getProgramInfoLog, approximately17.119ms sample-weighted across12samples in the conservative LoAF union.",
+    "Actual installed Three WebGLProgram.js863–868 enters onFirstUse, checks renderer.debug.checkShaderErrors and calls gl.getProgramInfoLog;953–967 create uniform/attribute caches on first getUniforms. WebGLRenderer.compileAsync1515–1531 waits program.isReady; this is not a complete first-draw resource initialization.",
+    "Native bufferData, texture-upload and VAO calls are observed, alongside reflection rendering, shadow rendering and object culling. These are real sampled work categories; they are not a quantified driver/GPU critical-path decomposition.",
+    "No garbage-collector or shader-construction/compile sample is present in the conservative early LoAF union; garbage-collector samples do occur later in the complete5.704second profile. Sampling absence does not prove zero underlying work."
+  ],
+  "limits": [
+    "Sample weights use clipped consecutive timeDeltas; they are approximate occupied-time attribution, not instrumented function durations. Inclusive categories overlap and must not be summed.",
+    "CDP profile time and window.performance time were not explicitly calibrated. The possible LoAF union is broader than69.1ms; its17.119ms info-log samples cannot all be conclusively assigned to that individual frame.",
+    "Native getProgramInfoLog/draw/upload calls can include driver work or synchronization. Existing JavaScript profile cannot separate queued GPU execution, driver shader finalization, buffer allocation and wait time, nor identify the exact material/program/mesh responsible.",
+    "Do not disable shader diagnostics or change rendering on this evidence alone. Any later warmup change still requires controlled native and visual verification.",
+    "The original740ms mixed moving/night/event stall remains unresolved as a separate observation. This69.1ms profile does not establish that it was fixed."
+  ],
+  "runtimeSourcesChanged": false,
+  "newProfilerOrProbeStarted": false,
+  "formalPerformanceAcceptance": false
+}

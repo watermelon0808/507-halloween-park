@@ -1,0 +1,970 @@
+{
+  "schemaVersion": 1,
+  "status": "known-failing-native-fixture-not-fixed",
+  "source": {
+    "rawFile": "output/K3-native-pose-first-use-wall-day-wire-round1.txt",
+    "rawSha256": "5f8e429503c5d954d89fab58dae1a608854ce76d3e909161c17f3f7d6458a9bf",
+    "build": "20261115K3",
+    "publicationSha256": "3736bb591a5dbda6a13e6f5aa67abba4e902afeadc776bdea6e734c024a7aba2",
+    "chaseCameraSha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c"
+  },
+  "configuration": {
+    "seedIndex": 738,
+    "seedCamera": [
+      5.605383852779632,
+      6.468056915508944,
+      0.8214679756798176
+    ],
+    "seedHead": [
+      8.028341456783645,
+      6.513645994852816,
+      1.3772273204839305
+    ],
+    "seedShoulder": [
+      -0.808640716263259,
+      0,
+      0.13601541089613167
+    ],
+    "seedSide": 1.05,
+    "yaw": -2.9749500000000038,
+    "pitch": 0.12,
+    "scale": 1,
+    "distance": 5.5,
+    "lift": 0.55,
+    "continuous": true,
+    "floorPolicy": "Actual getGroundSurface(queryXZ, queryY=each frame motion.position.y+6, layer=getGroundSurface(motion.position).layer, maxStep0)"
+  },
+  "frames": [
+    {
+      "at": 31327.4,
+      "sampleAt": 31340,
+      "phase": "wall-backpedal",
+      "p": [
+        8.028341456783645,
+        4.863645994852816,
+        1.3772273204839305
+      ],
+      "camera": [
+        5.605383852779632,
+        6.468056915508944,
+        0.8214679756798176
+      ],
+      "q": [
+        0.007143103305369316,
+        -0.8347599593001567,
+        0.010832330175650263,
+        0.5504611221942339
+      ],
+      "motion": {
+        "sampleAt": 31340,
+        "position": {
+          "x": 8.031254317069138,
+          "y": 4.859400526596687,
+          "z": 1.3699074070375732
+        },
+        "velocity": {
+          "x": -1.3269796184989133,
+          "y": -1.2437982559204102,
+          "z": 0
+        },
+        "updatedAt": 1794755112.6680999,
+        "grounded": false,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 1124,
+          "deferredSnapshots": 6,
+          "idleStopHolds": 186,
+          "timelineRebases": 390,
+          "edgeTimelineRebases": 390,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 2,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794755112.639,
+          "latestAuthorityLastSeq": 1128,
+          "latestAuthorityMotionEdgeSeq": 1124,
+          "latestAuthorityMotionEdgeAt": 1794755112.5312002,
+          "acknowledgedEdgeMark": 1794755112.5288,
+          "latestAuthorityLastInputAt": 1794755112.599,
+          "acknowledgedMark": 1794755112.5962,
+          "inputMarks": 124,
+          "oldestInputMark": 1794755110.6759,
+          "requestedTime": 1794755112.6680999,
+          "stateUpdatedAt": 1794755112.6680999,
+          "historyFrames": 6,
+          "correctionDistance": 0.011984028510473576,
+          "remainingDisplayError": 0.008949295425829258,
+          "hardSnaps": 0,
+          "boundedCorrections": 13,
+          "presentationClamps": 2,
+          "integrationSteps": 1807,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 23.00000004768299,
+          "clockCorrectionSeconds": 0
+        },
+        "presentation": {
+          "x": 8.028341456783645,
+          "y": 4.863645994852816,
+          "z": 1.3772273204839305
+        },
+        "cameraCollision": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 5,
+          "floorSamples": 24,
+          "shoulderChecks": 1,
+          "shoulderClamped": false,
+          "trajectoryChecks": 3,
+          "trajectorySlides": 1,
+          "trajectoryEscapes": 0,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 7245,
+          "broadPhaseRejected": 6500,
+          "triangleCandidates": 745,
+          "trajectoryLimited": true,
+          "safetyClamped": false
+        },
+        "cameraOcclusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    },
+    {
+      "at": 31340,
+      "sampleAt": 31359.600000023842,
+      "phase": "wall-backpedal",
+      "p": [
+        8.011833547724965,
+        4.8444437990301115,
+        1.3763607514090515
+      ],
+      "camera": [
+        5.736895937760917,
+        6.451585701329336,
+        0.8513270165039837
+      ],
+      "q": [
+        0.006743938375736802,
+        -0.8206483353425953,
+        0.009807336618243673,
+        0.5713095878270104
+      ],
+      "motion": {
+        "sampleAt": 31359.600000023842,
+        "position": {
+          "x": 8.014401568599261,
+          "y": 4.84070093118396,
+          "z": 1.3699074070375732
+        },
+        "velocity": {
+          "x": -1.3269796184988438,
+          "y": -1.4723997116088867,
+          "z": 0
+        },
+        "updatedAt": 1794755112.6808,
+        "grounded": false,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 1124,
+          "deferredSnapshots": 6,
+          "idleStopHolds": 186,
+          "timelineRebases": 390,
+          "edgeTimelineRebases": 390,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 2,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794755112.639,
+          "latestAuthorityLastSeq": 1128,
+          "latestAuthorityMotionEdgeSeq": 1124,
+          "latestAuthorityMotionEdgeAt": 1794755112.5312002,
+          "acknowledgedEdgeMark": 1794755112.5288,
+          "latestAuthorityLastInputAt": 1794755112.599,
+          "acknowledgedMark": 1794755112.5962,
+          "inputMarks": 124,
+          "oldestInputMark": 1794755110.6901999,
+          "requestedTime": 1794755112.6808,
+          "stateUpdatedAt": 1794755112.6808,
+          "historyFrames": 7,
+          "correctionDistance": 0.011984028510473576,
+          "remainingDisplayError": 0.007889831715662102,
+          "hardSnaps": 0,
+          "boundedCorrections": 13,
+          "presentationClamps": 2,
+          "integrationSteps": 1808,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 23.00000004768299,
+          "clockCorrectionSeconds": 0
+        },
+        "presentation": {
+          "x": 8.011833547724965,
+          "y": 4.8444437990301115,
+          "z": 1.3763607514090515
+        },
+        "cameraCollision": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 96,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 3,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14284,
+          "triangleCandidates": 1655,
+          "trajectoryLimited": true,
+          "safetyClamped": false
+        },
+        "cameraOcclusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    },
+    {
+      "at": 31356.6,
+      "sampleAt": 31379.600000023842,
+      "phase": "wall-backpedal",
+      "p": [
+        7.986350210848526,
+        4.808314981595688,
+        1.3753736880853613
+      ],
+      "camera": [
+        5.906286257285638,
+        6.419087965146576,
+        0.8914703955530635
+      ],
+      "q": [
+        0.006206002283483408,
+        -0.801263371964519,
+        0.008431851359924376,
+        0.5982201920416517
+      ],
+      "motion": {
+        "sampleAt": 31379.600000023842,
+        "position": {
+          "x": 7.988525443259419,
+          "y": 4.805144599481537,
+          "z": 1.3699074070375732
+        },
+        "velocity": {
+          "x": -1.326979618498866,
+          "y": -1.8234000205993652,
+          "z": 0
+        },
+        "updatedAt": 1794755112.7003,
+        "grounded": false,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 1124,
+          "deferredSnapshots": 6,
+          "idleStopHolds": 186,
+          "timelineRebases": 390,
+          "edgeTimelineRebases": 390,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 2,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794755112.639,
+          "latestAuthorityLastSeq": 1128,
+          "latestAuthorityMotionEdgeSeq": 1124,
+          "latestAuthorityMotionEdgeAt": 1794755112.5312002,
+          "acknowledgedEdgeMark": 1794755112.5288,
+          "latestAuthorityLastInputAt": 1794755112.599,
+          "acknowledgedMark": 1794755112.5962,
+          "inputMarks": 124,
+          "oldestInputMark": 1794755110.7048,
+          "requestedTime": 1794755112.7003,
+          "stateUpdatedAt": 1794755112.7003,
+          "historyFrames": 8,
+          "correctionDistance": 0.011984028510473576,
+          "remainingDisplayError": 0.006683052243139771,
+          "hardSnaps": 0,
+          "boundedCorrections": 13,
+          "presentationClamps": 2,
+          "integrationSteps": 1809,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 23.00000004768299,
+          "clockCorrectionSeconds": 0
+        },
+        "presentation": {
+          "x": 7.986350210848526,
+          "y": 4.808314981595688,
+          "z": 1.3753736880853613
+        },
+        "cameraCollision": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 10,
+          "floorSamples": 96,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 2,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 14490,
+          "broadPhaseRejected": 12984,
+          "triangleCandidates": 1506,
+          "trajectoryLimited": true,
+          "safetyClamped": false
+        },
+        "cameraOcclusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    },
+    {
+      "at": 31377.4,
+      "sampleAt": 31402.200000047684,
+      "phase": "wall-backpedal",
+      "p": [
+        7.959555695408952,
+        4.762775547400376,
+        1.3743471589692315
+      ],
+      "camera": [
+        5.906286257285638,
+        6.419087965146576,
+        0.8914703955530635
+      ],
+      "q": [
+        -0.0009290970414233329,
+        -0.7838770041983575,
+        -0.001172944111731146,
+        0.6209143284462089
+      ],
+      "motion": {
+        "sampleAt": 31402.200000047684,
+        "position": {
+          "x": 7.961322434479563,
+          "y": 4.760200540738197,
+          "z": 1.3699074070375732
+        },
+        "velocity": {
+          "x": -1.3269796184988347,
+          "y": -2.192399024963379,
+          "z": 0
+        },
+        "updatedAt": 1794755112.7208,
+        "grounded": false,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 1124,
+          "deferredSnapshots": 6,
+          "idleStopHolds": 186,
+          "timelineRebases": 390,
+          "edgeTimelineRebases": 390,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 2,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794755112.639,
+          "latestAuthorityLastSeq": 1128,
+          "latestAuthorityMotionEdgeSeq": 1124,
+          "latestAuthorityMotionEdgeAt": 1794755112.5312002,
+          "acknowledgedEdgeMark": 1794755112.5288,
+          "latestAuthorityLastInputAt": 1794755112.599,
+          "acknowledgedMark": 1794755112.5962,
+          "inputMarks": 123,
+          "oldestInputMark": 1794755110.7316,
+          "requestedTime": 1794755112.7208,
+          "stateUpdatedAt": 1794755112.7208,
+          "historyFrames": 9,
+          "correctionDistance": 0.011984028510473576,
+          "remainingDisplayError": 0.005428022058591472,
+          "hardSnaps": 0,
+          "boundedCorrections": 13,
+          "presentationClamps": 2,
+          "integrationSteps": 1810,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 23.00000004768299,
+          "clockCorrectionSeconds": 0
+        },
+        "presentation": {
+          "x": 7.959555695408952,
+          "y": 4.762775547400376,
+          "z": 1.3743471589692315
+        },
+        "cameraCollision": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 13,
+          "floorSamples": 96,
+          "shoulderChecks": 1,
+          "shoulderClamped": true,
+          "trajectoryChecks": 5,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 18837,
+          "broadPhaseRejected": 16883,
+          "triangleCandidates": 1954,
+          "trajectoryLimited": true,
+          "safetyClamped": false
+        },
+        "cameraOcclusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    },
+    {
+      "at": 31402.4,
+      "sampleAt": 31440.100000023842,
+      "phase": "wall-backpedal",
+      "p": [
+        7.929731700926792,
+        4.7008118051118,
+        1.3768302871868427
+      ],
+      "camera": [
+        7.929731700926792,
+        6.3508118051118,
+        1.3768302871868427
+      ],
+      "q": [
+        -0.00040980445180954935,
+        -0.8137481419254147,
+        0.00428880473790521,
+        0.581201685929391
+      ],
+      "motion": {
+        "sampleAt": 31440.100000023842,
+        "position": {
+          "x": 7.931199902479762,
+          "y": 4.690528043304084,
+          "z": 1.3880527053901444
+        },
+        "velocity": {
+          "x": -1.3269796184988465,
+          "y": -2.6010003089904785,
+          "z": 0
+        },
+        "updatedAt": 1794755112.7435,
+        "grounded": false,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 1124,
+          "deferredSnapshots": 6,
+          "idleStopHolds": 186,
+          "timelineRebases": 390,
+          "edgeTimelineRebases": 390,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 2,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794755112.7,
+          "latestAuthorityLastSeq": 1132,
+          "latestAuthorityMotionEdgeSeq": 1124,
+          "latestAuthorityMotionEdgeAt": 1794755112.5312002,
+          "acknowledgedEdgeMark": 1794755112.5288,
+          "latestAuthorityLastInputAt": 1794755112.659,
+          "acknowledgedMark": 1794755112.6554,
+          "inputMarks": 123,
+          "oldestInputMark": 1794755110.745,
+          "requestedTime": 1794755112.7435,
+          "stateUpdatedAt": 1794755112.7435,
+          "historyFrames": 6,
+          "correctionDistance": 0.01911348046716906,
+          "remainingDisplayError": 0.015292287044382234,
+          "hardSnaps": 0,
+          "boundedCorrections": 14,
+          "presentationClamps": 2,
+          "integrationSteps": 1813,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 23.00000004768299,
+          "clockCorrectionSeconds": 0
+        },
+        "presentation": {
+          "x": 7.929731700926792,
+          "y": 4.7008118051118,
+          "z": 1.3768302871868427
+        },
+        "cameraCollision": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 32,
+          "floorSamples": 96,
+          "shoulderChecks": 1,
+          "shoulderClamped": false,
+          "trajectoryChecks": 24,
+          "trajectorySlides": 1,
+          "trajectoryEscapes": 0,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 46368,
+          "broadPhaseRejected": 41582,
+          "triangleCandidates": 4786,
+          "trajectoryLimited": true,
+          "safetyClamped": true
+        },
+        "cameraOcclusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    },
+    {
+      "at": 31439.9,
+      "sampleAt": 31458.700000047684,
+      "phase": "wall-backpedal",
+      "p": [
+        7.880561775943597,
+        4.575140842373462,
+        1.3803396576769065
+      ],
+      "camera": [
+        7.449312328667076,
+        6.21723759885582,
+        1.2520374637533576
+      ],
+      "q": [
+        0.0003706485890563685,
+        -0.8547192520048577,
+        0.012457068720111701,
+        0.5189409256464386
+      ],
+      "motion": {
+        "sampleAt": 31458.700000047684,
+        "position": {
+          "x": 7.881570855130057,
+          "y": 4.568072923137379,
+          "z": 1.3880527053901444
+        },
+        "velocity": {
+          "x": -1.3269796184988363,
+          "y": -3.274200439453125,
+          "z": 0
+        },
+        "updatedAt": 1794755112.7809,
+        "grounded": false,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 1124,
+          "deferredSnapshots": 6,
+          "idleStopHolds": 186,
+          "timelineRebases": 390,
+          "edgeTimelineRebases": 390,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 2,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794755112.7,
+          "latestAuthorityLastSeq": 1132,
+          "latestAuthorityMotionEdgeSeq": 1124,
+          "latestAuthorityMotionEdgeAt": 1794755112.5312002,
+          "acknowledgedEdgeMark": 1794755112.5288,
+          "latestAuthorityLastInputAt": 1794755112.659,
+          "acknowledgedMark": 1794755112.6554,
+          "inputMarks": 121,
+          "oldestInputMark": 1794755110.7831,
+          "requestedTime": 1794755112.7809,
+          "stateUpdatedAt": 1794755112.7809,
+          "historyFrames": 7,
+          "correctionDistance": 0.01911348046716906,
+          "remainingDisplayError": 0.010510224933797994,
+          "hardSnaps": 0,
+          "boundedCorrections": 14,
+          "presentationClamps": 2,
+          "integrationSteps": 1814,
+          "lastReplaySteps": 2,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 23.00000004768299,
+          "clockCorrectionSeconds": 0
+        },
+        "presentation": {
+          "x": 7.880561775943597,
+          "y": 4.575140842373462,
+          "z": 1.3803396576769065
+        },
+        "cameraCollision": {
+          "sourceCandidates": 1607,
+          "visibleCandidates": 1449,
+          "raycasts": 11,
+          "floorSamples": 96,
+          "shoulderChecks": 1,
+          "shoulderClamped": false,
+          "trajectoryChecks": 3,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 855,
+          "boundsRefreshed": 460,
+          "broadPhaseTests": 15939,
+          "broadPhaseRejected": 14282,
+          "triangleCandidates": 1657,
+          "trajectoryLimited": true,
+          "safetyClamped": false
+        },
+        "cameraOcclusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    }
+  ],
+  "actualNearbyYawStates": [
+    {
+      "at": 30506.6,
+      "yaw": -2.9749500000000038
+    },
+    {
+      "at": 30715,
+      "yaw": -2.9749500000000038
+    },
+    {
+      "at": 30931.6,
+      "yaw": -2.9749500000000038
+    },
+    {
+      "at": 31144,
+      "yaw": -2.9749500000000038
+    },
+    {
+      "at": 31356.6,
+      "yaw": -2.9749500000000038
+    },
+    {
+      "at": 31573.2,
+      "yaw": -2.9749500000000038
+    },
+    {
+      "at": 31777.5,
+      "yaw": -2.9749500000000038
+    },
+    {
+      "at": 31989.9,
+      "yaw": -2.9749500000000038
+    },
+    {
+      "at": 32198.2,
+      "yaw": -2.9749500000000038
+    }
+  ],
+  "relevantKeys": [
+    {
+      "at": 28366.200000047684,
+      "type": "keydown",
+      "code": "ArrowRight"
+    },
+    {
+      "at": 30336.399999976158,
+      "type": "keyup",
+      "code": "ArrowRight"
+    },
+    {
+      "at": 31168,
+      "type": "keydown",
+      "code": "KeyS"
+    },
+    {
+      "at": 31187.100000023842,
+      "type": "keydown",
+      "code": "ShiftLeft"
+    }
+  ],
+  "expectedCurrentFailure": {
+    "index": 742,
+    "worldCameraStepMeters": 2.0819623728175283,
+    "relativeCameraStepMeters": 2.109294953484767,
+    "safetyClamped": true,
+    "raycasts": 32,
+    "floorSamples": 96,
+    "trajectoryChecks": 24,
+    "trajectorySlides": 1,
+    "trajectoryEscapes": 0
+  },
+  "geometryEvidence": {
+    "sourceAssets": [
+      {
+        "id": "practicals",
+        "url": "/assets/world-v1/stream-h-02/practicals.glb",
+        "kind": "practicals",
+        "bytes": 203632,
+        "sha256": "343f1722f79584a07404aadfe33113919258db98130e6168ea6d8a9425f80703",
+        "deliverySource": "assets/world-v1/practicals.glb",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+      },
+      {
+        "id": "ride-carousel",
+        "url": "/assets/world-v1/stream-h-02/ride-carousel.glb",
+        "kind": "ride",
+        "bytes": 2253056,
+        "sha256": "163eba5c3c19182157c5de357516d23261fa77436b59235c4ddd498d3d06d2e3",
+        "deliverySource": "assets/world-v1/rides/carousel.glb",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+      },
+      {
+        "id": "corrections",
+        "url": "/assets/world-v1/stream-h-02/corrections.glb",
+        "kind": "corrections",
+        "bytes": 201384,
+        "sha256": "1b789d24e44d79f857f4a2e7eda9f7ba6f17e2d3630afa811bc73ae66b222945",
+        "deliverySource": "assets/world-v1/corrections.glb",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+      },
+      {
+        "id": "street-common",
+        "url": "/assets/world-v1/stream-h-02/street-common.glb",
+        "kind": "authored-themed-street",
+        "bytes": 2862616,
+        "sha256": "216453fe25ae7075bba616bb184b7754eaa856d2a38182c3f0965a9c948e4468",
+        "deliverySource": "assets/world-v1/street-common.glb",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+      },
+      {
+        "id": "life-common",
+        "url": "/assets/world-v1/stream-h-02/life-common.glb",
+        "kind": "lived-in-park",
+        "bytes": 1664312,
+        "sha256": "3a297d37adb4e9c70cc5306d5f776dd7ccce9ad412f7eb4515ff293e7e36173d",
+        "deliverySource": "assets/world-v1/life-common.glb",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+      },
+      {
+        "id": "terrain-base",
+        "url": "/assets/world-v1/stream-h-02/terrain-base.glb",
+        "kind": "terrain",
+        "bytes": 1481616,
+        "sha256": "04993138bcc2986fdd7d7ea719a029e3f110e26decfc441a1da03d58b927d9df",
+        "deliverySource": "assets/world-v1/terrain-base.glb",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+      },
+      {
+        "id": "sky-district-lod-H-08",
+        "url": "/assets/world-v1/sky-stream-h-01/sky-district-lod-H-08.glb",
+        "bytes": 1712860,
+        "sha256": "6a631471baf91a642044ebaa2f39817dbc54c7c2befd0459274c4f677d660e8b",
+        "kind": "distant-district",
+        "authoringSource": "assets/production/world-v1/sky-world-H-08/editable-ramp01.blend",
+        "authoringSourceSha256": "45fd3e049a32ad2b703c5533f00f058e6889b0973e2aef30a222b41c90f15107",
+        "uncompressedRuntime": "assets/production/world-v1/sky-world-H-08/staging/sky-district-lod-H-08-phase-safe.glb",
+        "uncompressedRuntimeSha256": "f32dba355f0d8b1100fc80ad4abc631da0026099c750fe1527b63d08fb7a530e",
+        "compression": "EXT_meshopt_compression; NONE filters; no quantization",
+        "sourceImageBytesPreserved": true,
+        "visualApproval": false
+      },
+      {
+        "id": "seasonal",
+        "url": "/assets/world-v1/shops-j-01/seasonal.glb",
+        "kind": "seasonal",
+        "bytes": 10929364,
+        "sha256": "e4d096a83cddbe86a8183b7625c46c37f32ba7383af0b8f5dfef64b8314ba02e",
+        "deliverySource": "assets/production/world-v1/shops-h2/five-03/legacy-seasonal/legacy-seasonal-preserved.glb",
+        "deliverySourceSha256": "2112c8215ebec03485bc823eedb260fbd271ff9840bf94dd44b346a609913d1c",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+        "deliveryState": "byte-verified-pending-browser",
+        "deliveryVerification": "output/J-five-shop-lossless-strict-verification.json"
+      },
+      {
+        "id": "arrival-landmarks",
+        "url": "/assets/world-v1/stream-h-02/arrival-landmarks.glb",
+        "kind": "park-architecture",
+        "bytes": 22720560,
+        "sha256": "5bc5432969646b96c2f35419890b980e12d2ff11940492f7cd10b3184c8d7de7",
+        "deliverySource": "assets/world-v1/arrival-landmarks.glb",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+      },
+      {
+        "id": "terrain-structures",
+        "url": "/assets/world-v1/terrain-structures.glb",
+        "kind": "terrain",
+        "bytes": 30333968,
+        "sha256": "13bdfbd85e64dc99bb76f6ce69fd59c698521a97144e7f5f14f101c36cbb835e"
+      },
+      {
+        "id": "common",
+        "url": "/assets/world-v1/shops-j-01/common.glb",
+        "kind": "region",
+        "bytes": 38094244,
+        "sha256": "2d06e9ca39f26f8fd2c738cda6b1db0262085aaa51e5c57d00d69a0a07e8271d",
+        "sourceAssetId": "common-interiors-g",
+        "deliverySource": "assets/production/world-v1/shops-h2/five-03/legacy-common/legacy-common-preserved.glb",
+        "deliverySourceSha256": "e9ee30ad4c7b9e47db0bf38138d644c0ed621fd8607cb7983505d7b12e17b56d",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+        "deliveryState": "byte-verified-pending-browser",
+        "deliveryVerification": "output/J-five-shop-lossless-strict-verification.json"
+      },
+      {
+        "id": "shop-lanterns-h2",
+        "url": "/assets/world-v1/shops-j-01/shop-lanterns-h2.glb",
+        "kind": "authored-walk-in-shop",
+        "bytes": 2713004,
+        "sha256": "2c0379d983329020d01ee2f9ff2985365bf006532c94a880f81ba57ee73c8cff",
+        "deliverySource": "assets/production/world-v1/shops-h2/five-05/lanterns/shop-lanterns-h2.glb",
+        "deliverySourceSha256": "497c86551360cb7c0662904b1cb01a0d42c031f638ce320e2e03d1760ebd7bc0",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+        "deliveryState": "local-native-walk-and-game-verified",
+        "deliveryVerification": "output/J-five-shop-lossless-strict-verification.json"
+      },
+      {
+        "id": "shop-clockwork-h2",
+        "url": "/assets/world-v1/shops-j-01/shop-clockwork-h2.glb",
+        "kind": "authored-walk-in-shop",
+        "bytes": 3866756,
+        "sha256": "2f5c0a145cd8e1eafd978c55afb2b93318d7ce45dde52dc700b2b73b97f3a210",
+        "deliverySource": "assets/production/world-v1/shops-h2/five-05/clockwork/shop-clockwork-h2.glb",
+        "deliverySourceSha256": "e023099da50cee7c9bae9e54e1b457be3607234434c2c7e03c6381364d7ea41c",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+        "deliveryState": "local-native-walk-and-game-verified",
+        "deliveryVerification": "output/J-five-shop-lossless-strict-verification.json"
+      },
+      {
+        "id": "shop-curios-h2",
+        "url": "/assets/world-v1/shops-j-01/shop-curios-h2.glb",
+        "kind": "authored-walk-in-shop",
+        "bytes": 2533060,
+        "sha256": "58a56f9741e95da2775790eaee240902b12faad506dca2ed2110cb2bc6e9ac05",
+        "deliverySource": "assets/production/world-v1/shops-h2/five-05/curios/shop-curios-h2-uv-conserved.glb",
+        "deliverySourceSha256": "b904355b84b11749efddc0f40109aad4aecc81d48b874ccc1feff98a0cfb3443",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+        "deliveryState": "local-native-walk-and-game-verified",
+        "deliveryVerification": "output/J-five-shop-lossless-strict-verification.json"
+      },
+      {
+        "id": "shop-apothecary-h2",
+        "url": "/assets/world-v1/shops-j-01/shop-apothecary-h2.glb",
+        "kind": "authored-walk-in-shop",
+        "bytes": 2645876,
+        "sha256": "ad2ec6740625e3231d4b4d1d4dcb40c88b1be85d3bc88d4ceb5b2f1d56f44634",
+        "deliverySource": "assets/production/world-v1/shops-h2/five-05/apothecary/shop-apothecary-h2.glb",
+        "deliverySourceSha256": "2c29107d4e3e69ee4448c7bfac0d0a72cb22d5793d6b94be310f8613bda76873",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+        "deliveryState": "local-native-walk-and-game-verified",
+        "deliveryVerification": "output/J-five-shop-lossless-strict-verification.json"
+      },
+      {
+        "id": "shop-tailor-h2",
+        "url": "/assets/world-v1/shops-j-01/shop-tailor-h2.glb",
+        "kind": "authored-walk-in-shop",
+        "bytes": 2499388,
+        "sha256": "dcda75035ad84bef0e75ebf3cc125608646a0a04938a59c557e504e3ca57c055",
+        "deliverySource": "assets/production/world-v1/shops-h2/five-05/tailor/shop-tailor-h2.glb",
+        "deliverySourceSha256": "af651a732726e9ac3720cdd7721b4563b37178933fba633b7e38176cf18a294b",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+        "deliveryState": "local-native-walk-and-game-verified",
+        "deliveryVerification": "output/J-five-shop-lossless-strict-verification.json"
+      },
+      {
+        "id": "shop-books-h2",
+        "url": "/assets/world-v1/interior-space-i-03/shop-books-h2.glb",
+        "kind": "authored-walk-in-shop",
+        "bytes": 6368848,
+        "sha256": "a2060404397afa7f35ec6ccc6ac4bff8133c5fde2402c4f05127e5b814a09db5",
+        "deliverySource": "assets/production/world-v1/shops-h2/books-06/bookshop-h2.glb",
+        "deliverySourceSha256": "aedc74e8e4933d62f18e18e506f957d6f39033c8beb3843067a9cc46554d4518",
+        "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+        "deliveryVerification": "output/I-books06-lossless-strict-verification.json"
+      },
+      {
+        "id": "lake-life-g",
+        "url": "/assets/world-v1/lake-life-g.glb",
+        "kind": "authored-lake-life",
+        "bytes": 22137524,
+        "sha256": "d798215038a94904a002d0ba2834313f26119bd2482793704bcdbd07417644be"
+      },
+      {
+        "id": "ride-ferris",
+        "url": "/assets/world-v1/rides/ferris.glb",
+        "kind": "ride",
+        "bytes": 7944484,
+        "sha256": "2579e35a10238d167f30f7da9dd975581c3a1093110eab21be400842f5ebfe89"
+      }
+    ],
+    "candidates": 1607,
+    "visibleCandidates": 1449,
+    "actualAll32RayEvidence": "output/K3-camera3736-safety-exact-decision-diagnostic.json"
+  },
+  "limits": [
+    "Seed side/shoulder are validated by exact reproduction of all5following cameras and actual query/trajectory counts, not directly recorded internal state.",
+    "Pitch0.12 derives actual client initialization plus no vertical-look input in this run; sparse yaw values are constant throughout this exact segment.",
+    "This fixture intentionally captures a failure and is not a new passing regression or native performance test."
+  ]
+}

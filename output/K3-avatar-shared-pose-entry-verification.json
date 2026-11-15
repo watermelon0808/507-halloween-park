@@ -1,0 +1,947 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:39:00.093Z",
+  "scope": "Shared arm and authored hand-grip transitions for the existing rigid skeleton and camera-local skeleton hands only. CPU verification; native rerun and visual acceptance remain pending.",
+  "runtimeFile": "src/avatar.js",
+  "runtimeSha256": "8c7b14513f17742469654769d261e796ce19f4028f57dcadfdb736381b6b9832",
+  "reference": {
+    "avatarSha256": "5b7f2e41bf7a22a558034133c479da26e0541c5eba4aa3e91da38e930db78e46",
+    "nativePublicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+    "nativeRawSha256": "eb9131b06bb303c5b921ad6120f274315d69a104395a174ba461fe5dec11646b",
+    "referenceAvatarFile": ".runtime/world-v1-published/20261115K3/src/avatar.js",
+    "referenceAvatarMatches": true,
+    "currentPrivatePublicationFile": ".runtime/world-v1-published/20261115K3/publication.json",
+    "currentPrivatePublicationSha256": "a4d67f479d843f66a6e0a7d2d4341b28d8af5bfeb5029d84669ee71c87c16294"
+  },
+  "behavior": {
+    "transitionSeconds": 0.12,
+    "transitionTriggers": [
+      "timed action identity/kind/startAt",
+      "semantic mode, broom, seat or left/right IK entry",
+      "wave/conversation entry or exit",
+      "first-person visibility reentry",
+      "absolute time moving backward"
+    ],
+    "targetVectorObjectIdentityIgnored": true,
+    "quaternionBuffersAllocatedOnce": true,
+    "temporalProgressUsesFiniteNonNegativeClampedDt": true,
+    "firstEverExternalPoseMayInitializeImmediately": true,
+    "ordinaryGaitFilteredAfterTransition": false,
+    "explicitFirstPersonInactiveHidesImmediately": true,
+    "activeFirstPersonCancellationHasFiniteVisibleExit": true,
+    "absoluteActionAndEffectTimesChanged": false,
+    "newRuntimeModules": 0
+  },
+  "otherRuntimePins": {
+    "count": 17,
+    "allMatchPrivateCandidate": false,
+    "independentWorkingChanges": [
+      {
+        "file": "src/world-v1/motion.js",
+        "expected": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "actual": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858"
+      }
+    ],
+    "pins": [
+      {
+        "file": "world-v1-server.mjs",
+        "expected": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "actual": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a"
+      },
+      {
+        "file": "src/world-v1/client.js",
+        "expected": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+        "actual": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e"
+      },
+      {
+        "file": "src/world-v1/motion.js",
+        "expected": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "actual": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858"
+      },
+      {
+        "file": "src/world-v1/game-rules.js",
+        "expected": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+        "actual": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd"
+      },
+      {
+        "file": "src/world-v1/input-edges.js",
+        "expected": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "actual": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357"
+      },
+      {
+        "file": "src/world-v1/terrain-rules.js",
+        "expected": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "actual": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a"
+      },
+      {
+        "file": "src/world-v1/camera-comfort.js",
+        "expected": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "actual": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25"
+      },
+      {
+        "file": "src/world-v1/chase-camera.js",
+        "expected": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+        "actual": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c"
+      },
+      {
+        "file": "src/world-v1/scene.js",
+        "expected": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+        "actual": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d"
+      },
+      {
+        "file": "src/world-v1/model-lifetime.js",
+        "expected": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "actual": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc"
+      },
+      {
+        "file": "src/world-v1/authored-transforms.js",
+        "expected": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "actual": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1"
+      },
+      {
+        "file": "src/world-v1/camera-raycast.js",
+        "expected": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+        "actual": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1"
+      },
+      {
+        "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js",
+        "expected": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "actual": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f"
+      },
+      {
+        "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json",
+        "expected": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "actual": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3"
+      },
+      {
+        "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json",
+        "expected": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+        "actual": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+      },
+      {
+        "file": "src/park-rendering.js",
+        "expected": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+        "actual": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a"
+      },
+      {
+        "file": "src/world-v1/quidditch-view-f.js",
+        "expected": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+        "actual": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+      }
+    ],
+    "note": "This agent edited only src/avatar.js. The independently changed motion.js belongs to the concurrent motion task and is retained as a source mismatch, not silently accepted as the frozen version."
+  },
+  "seededComparison": [
+    {
+      "name": "old-third-person",
+      "dt": 0,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.0843181089491576,
+          0,
+          0.46556707206115505,
+          0.880986809160978
+        ],
+        [
+          0.24453946773262447,
+          0,
+          -0.6970364140471295,
+          0.674047985097028
+        ],
+        [
+          0.1718954003812361,
+          0,
+          -0.421804778736068,
+          0.8902430566778893
+        ],
+        [
+          0.34486401162706476,
+          0,
+          0.6671113846029005,
+          0.6603265964791121
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.9307262835067702
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 1.7095930110642898
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.8970778468651687
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 1.7628913430643034
+        }
+      ],
+      "maxJointStepRadians": 1.7628913430643034,
+      "residualToOldNativeAfterRadians": 0.0015963081812910664
+    },
+    {
+      "name": "old-third-person",
+      "dt": 0.001,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.0843181089491576,
+          0,
+          0.46556707206115505,
+          0.880986809160978
+        ],
+        [
+          0.24453946773262447,
+          0,
+          -0.6970364140471295,
+          0.674047985097028
+        ],
+        [
+          0.1718954003812361,
+          0,
+          -0.421804778736068,
+          0.8902430566778893
+        ],
+        [
+          0.34486401162706476,
+          0,
+          0.6671113846029005,
+          0.6603265964791121
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.9307262835067702
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 1.7095930110642898
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.8970778468651687
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 1.7628913430643034
+        }
+      ],
+      "maxJointStepRadians": 1.7628913430643034,
+      "residualToOldNativeAfterRadians": 0.0015963081812910664
+    },
+    {
+      "name": "old-third-person",
+      "dt": 0.025200000047683715,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.0843181089491576,
+          0,
+          0.46556707206115505,
+          0.880986809160978
+        ],
+        [
+          0.24453946773262447,
+          0,
+          -0.6970364140471295,
+          0.674047985097028
+        ],
+        [
+          0.1718954003812361,
+          0,
+          -0.421804778736068,
+          0.8902430566778893
+        ],
+        [
+          0.34486401162706476,
+          0,
+          0.6671113846029005,
+          0.6603265964791121
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.9307262835067702
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 1.7095930110642898
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.8970778468651687
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 1.7628913430643034
+        }
+      ],
+      "maxJointStepRadians": 1.7628913430643034,
+      "residualToOldNativeAfterRadians": 0.0015963081812910664
+    },
+    {
+      "name": "new-third-person",
+      "dt": 0,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 2.9802322387695312e-8
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 2.9802322387695312e-8
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0
+        }
+      ],
+      "maxJointStepRadians": 2.9802322387695312e-8,
+      "residualToOldNativeAfterRadians": 1.7628804874862194
+    },
+    {
+      "name": "new-third-person",
+      "dt": 0.001,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.002462555885623247,
+          -0.00006723906142009869,
+          0.027591198003111925,
+          0.9996162549149407
+        ],
+        [
+          -0.0661628691759861,
+          0,
+          -0.00016361921408738494,
+          0.997808823358039
+        ],
+        [
+          -0.0024076023631004755,
+          -0.0000672389879826885,
+          -0.02758153055177525,
+          0.9996166555746263
+        ],
+        [
+          -0.06613889406094865,
+          0,
+          0.00015787292595794984,
+          0.9978104137402726
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.0001928240775277606
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.00035418651430169003
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.00018585293603829936
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.0003652286456777463
+        }
+      ],
+      "maxJointStepRadians": 0.0003652286456777463,
+      "residualToOldNativeAfterRadians": 1.7625152588728803
+    },
+    {
+      "name": "new-third-person",
+      "dt": 0.025200000047683715,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.012127922445336,
+          -0.00006006975124270668,
+          0.07946694530799958,
+          0.9967637204935783
+        ],
+        [
+          -0.028847496162093804,
+          0,
+          -0.08971569724911642,
+          0.9955495545839408
+        ],
+        [
+          0.018038088874722143,
+          -0.00006003588069278998,
+          -0.07416448215721184,
+          0.9970828718475677
+        ],
+        [
+          -0.015686708712596698,
+          0,
+          0.08655624529452238,
+          0.9961234579961866
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.105896175452968
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.19451407428907702
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.10206772361545477
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.20057825192845835
+        }
+      ],
+      "maxJointStepRadians": 0.20057825192845835,
+      "residualToOldNativeAfterRadians": 1.5623022553636383
+    },
+    {
+      "name": "new-first-person-CPU",
+      "dt": 0,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 2.9802322387695312e-8
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 2.9802322387695312e-8
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0
+        }
+      ],
+      "maxJointStepRadians": 2.9802322387695312e-8,
+      "residualToOldNativeAfterRadians": 1.7628804874862194
+    },
+    {
+      "name": "new-first-person-CPU",
+      "dt": 0.001,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.002462555885623247,
+          -0.00006723906142009869,
+          0.027591198003111925,
+          0.9996162549149407
+        ],
+        [
+          -0.0661628691759861,
+          0,
+          -0.00016361921408738494,
+          0.997808823358039
+        ],
+        [
+          -0.0024076023631004755,
+          -0.0000672389879826885,
+          -0.02758153055177525,
+          0.9996166555746263
+        ],
+        [
+          -0.06613889406094865,
+          0,
+          0.00015787292595794984,
+          0.9978104137402726
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.0001928240775277606
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.00035418651430169003
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.00018585293603829936
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.0003652286456777463
+        }
+      ],
+      "maxJointStepRadians": 0.0003652286456777463,
+      "residualToOldNativeAfterRadians": 1.7625152588728803
+    },
+    {
+      "name": "new-first-person-CPU",
+      "dt": 0.025200000047683715,
+      "seededFromActualNativeFrame": true,
+      "actionUnchanged": true,
+      "before": [
+        [
+          0.002444909823616922,
+          -0.0000672519741060517,
+          0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ],
+        [
+          -0.002444909823616922,
+          -0.0000672519741060517,
+          -0.027496451741502472,
+          0.9996189089021643
+        ],
+        [
+          -0.06623047670083484,
+          0,
+          0,
+          0.9978043515419144
+        ]
+      ],
+      "after": [
+        [
+          0.012127922445336,
+          -0.00006006975124270668,
+          0.07946694530799958,
+          0.9967637204935783
+        ],
+        [
+          -0.028847496162093804,
+          0,
+          -0.08971569724911642,
+          0.9955495545839408
+        ],
+        [
+          0.018038088874722143,
+          -0.00006003588069278998,
+          -0.07416448215721184,
+          0.9970828718475677
+        ],
+        [
+          -0.015686708712596698,
+          0,
+          0.08655624529452238,
+          0.9961234579961866
+        ]
+      ],
+      "deltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.105896175452968
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.19451407428907702
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.10206772361545477
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.20057825192845835
+        }
+      ],
+      "maxJointStepRadians": 0.20057825192845835,
+      "residualToOldNativeAfterRadians": 1.5623022553636383
+    }
+  ],
+  "nativeOldLargestArmStepRadians": 1.7628804874862194,
+  "settling": {
+    "frames": [
+      {
+        "time": 1794751223.1356,
+        "localElapsedSeconds": 0.02,
+        "largestStepRadians": 0.13058454393068764,
+        "beforeActualEffect": true
+      },
+      {
+        "time": 1794751223.1556,
+        "localElapsedSeconds": 0.04,
+        "largestStepRadians": 0.42711038661649714,
+        "beforeActualEffect": true
+      },
+      {
+        "time": 1794751223.1756,
+        "localElapsedSeconds": 0.06,
+        "largestStepRadians": 0.5658932903337098,
+        "beforeActualEffect": true
+      },
+      {
+        "time": 1794751223.1956,
+        "localElapsedSeconds": 0.08,
+        "largestStepRadians": 0.5491192037531669,
+        "beforeActualEffect": true
+      },
+      {
+        "time": 1794751223.2156,
+        "localElapsedSeconds": 0.1,
+        "largestStepRadians": 0.43440437181664454,
+        "beforeActualEffect": true
+      },
+      {
+        "time": 1794751223.2356,
+        "localElapsedSeconds": 0.12,
+        "largestStepRadians": 0.19097647943560556,
+        "beforeActualEffect": true
+      },
+      {
+        "time": 1794751223.2556,
+        "localElapsedSeconds": 0.14,
+        "largestStepRadians": 0.03663332125317267,
+        "beforeActualEffect": true
+      },
+      {
+        "time": 1794751223.2756002,
+        "localElapsedSeconds": 0.16,
+        "largestStepRadians": 0.03868334029339162,
+        "beforeActualEffect": true
+      }
+    ],
+    "residualToUnfilteredAbsoluteTargetRadians": 2.9802322387695312e-8,
+    "effectAt": 1794751223.599,
+    "settledBeforeActualEffect": true
+  },
+  "originalGait": {
+    "frames": 80,
+    "largestNormalizedQuaternionDifferenceRadians": 6.664001874625056e-8
+  },
+  "focusedTests": {
+    "passed": 53,
+    "failed": 0,
+    "log": "output/K3-avatar-shared-pose-entry-focused-tests.log",
+    "syntaxCheckPassed": true
+  },
+  "files": [
+    {
+      "file": "src/avatar.js",
+      "sha256": "8c7b14513f17742469654769d261e796ce19f4028f57dcadfdb736381b6b9832"
+    },
+    {
+      "file": "tests/avatar-pose-entry.test.mjs",
+      "sha256": "6a183d36b147cee5aa196cf9e34bdb793dcf09fdef2a958514ff998ec59082ff"
+    },
+    {
+      "file": "tests/ride-transfer-avatar.test.mjs",
+      "sha256": "e22bf51d521362dba9699e0ef929e2bd2f0c0a285da8e1999adb8ee5d1ac4b76"
+    },
+    {
+      "file": "tests/broom-model.test.mjs",
+      "sha256": "9f40979523864864c2970a9da0fd2b85f0201851f77737b01f1d75b885a8d274"
+    },
+    {
+      "file": "tests/world-v1-indoor-games-g-client-poses.test.mjs",
+      "sha256": "c2b3db5f80417847a74eecc0139e56f8e7c8380047e724694831c2ed2e82837e"
+    },
+    {
+      "file": "tests/fixtures/k3-avatar-observed-action-entry-6dbd.json",
+      "sha256": "94d246a4a03d221b8090a0731cc778d03d0fb5aa06983768b4b4ef0ef822957d"
+    },
+    {
+      "file": "output/K3-avatar-shared-pose-entry-focused-tests.log",
+      "sha256": "39c5d97775aa18ebe2ed6d607f20aa70d0a33ce17431ff9a93e09ed4cbddee52"
+    }
+  ],
+  "testContractChanges": [
+    "Ride authored target and boundary assertions retain their original values and tolerances. Fresh rigs sample stateless absolute poses; chronological frames test entry and exit.",
+    "A new physical hand grip asserts the old displayed grip at zero dt, then the original closed-grip target after elapsed frames.",
+    "Broom-to-seat still hides the broom immediately, adds a bounded first arm step, and retains the original final matrix equality.",
+    "Indoor ownership and prop removal stay immediate. The 16ms client fixture observes elapsed exit frames before asserting that the palm has settled."
+  ],
+  "limitations": [
+    "No browser or GPU was started for this fix. The native records and screenshots remain the pre-fix baseline.",
+    "The first-person seeded comparison is a CPU test of the same four native joint values in the camera rig, not a native first-person recording.",
+    "Only arms and authored hand Grip morph outputs are blended. Torso, legs, physics, camera and custom named-NPC rigs are outside this fix.",
+    "The transition does not delay projectiles or replay a missed windup. Very late observations can blend past the original release time.",
+    "No overall art, performance or complete 1.0 acceptance follows from these focused checks."
+  ]
+}

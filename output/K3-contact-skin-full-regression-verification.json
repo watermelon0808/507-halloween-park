@@ -1,0 +1,1149 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:26:10.352Z",
+  "scope": "Factual independent full-suite/source/test-snapshot record before authorized contact-skin archive and freeze. No tests rerun or runtime edits in this step.",
+  "fullRegression": {
+    "file": "output/K3-full-tests-contact-skin.log",
+    "sha256": "5564181b020022e2e23c187119ce4cb122f23b8fae25fc9ce157334ee0ea581a",
+    "tests": 1131,
+    "passed": 1131,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 196541.0004,
+    "process": {
+      "rootReportedSessionId": 59550,
+      "closed": true,
+      "exitCode": 0,
+      "basis": "Parent actual exec completion, independently checked final log."
+    },
+    "sourcePinTimingBasis": "Parent reports17runtime sources stable through the run. Current source hashes and literal fixture test names were independently matched; the full log does not itself embed launch-time source hashes."
+  },
+  "fixtureCoverage": {
+    "allLatestContactLookMovingObserverWireMapHeightAndHDRIncluded": true,
+    "changedSincePrevious1121": [
+      "tests/world-v1-contact-skin-k3.test.mjs",
+      "tests/world-v1-native-cast-look-only.test.mjs",
+      "tests/world-v1-native-cast-observer.test.mjs"
+    ],
+    "newFixtureTests": 10,
+    "explicitLiteralTestsChecked": 29,
+    "fixtures": [
+      {
+        "file": "tests/world-v1-contact-skin-k3.test.mjs",
+        "sha256": "76aff982cc1318126608882a27c0ca4c684bb24df060716dc0bd023cbe88a4c8",
+        "testNames": [
+          "actual84.982 authority and84.9877002/84.9997003 replay cannot ground a foot78.789mm above the real slab",
+          "an unsupported foot inside the old80mm range keeps gravity and is not a virtual landing",
+          "a genuine contact within the existing12mm collision skin can settle normally",
+          "a rising airborne body above contact skin keeps its upward velocity near the floor"
+        ],
+        "includedInActual1131Log": true
+      },
+      {
+        "file": "tests/world-v1-native-cast-look-only.test.mjs",
+        "sha256": "6bd807f4704f69246b603fc4bac0b54d963b775844bfbf19fe51b17bb3f4c817",
+        "testNames": [
+          "the actual camera-only QA route has four casts and no movement or mounting key-down",
+          "the original QA route retains four walk-then-stop casts and its moving and flying cases"
+        ],
+        "includedInActual1131Log": true
+      },
+      {
+        "file": "tests/world-v1-native-cast-observer.test.mjs",
+        "sha256": "750435c8c96c1bb1070e2500d220fe2e7f0b8e5f530d522743fa821cfec3f66a",
+        "testNames": [
+          "the actual native helper compares aim across the angular wrap without manufacturing a full revolution",
+          "windup motion and turn use only preparation samples; authoritative projectile IDs remain separate from anonymous render roots",
+          "missing action/aim/direction evidence remains unobserved instead of becoming a successful zero-error claim",
+          "the diagnostic uses actual loopback UI and keyboard controls without replacing game input, time, actor or camera state"
+        ],
+        "includedInActual1131Log": true
+      },
+      {
+        "file": "tests/world-v1-native-wire-observer.test.mjs",
+        "sha256": "db69be42fd89c03d4b605e9c14bfcc7550c557798573ac0f05935d1b5de9bc8a",
+        "testNames": [
+          "actual helper observes only an exact joined room and its welcome self, then removes listeners",
+          "raw receipt and approximate browser alignment retain independent clocks and end calibration",
+          "record, retained-byte and frame caps are explicit; malformed or gzip buffers are not silently accepted",
+          "wire is opt-in, preserves the original room by default, attaches before goto, and does not patch native sockets"
+        ],
+        "includedInActual1131Log": true
+      },
+      {
+        "file": "tests/world-v1-night-program-mapping.test.mjs",
+        "sha256": "1a261c48e5df7c9f1673cf38772ab3519fe0fdd396eb99650a7b7049e7903571",
+        "testNames": [
+          "actual WebGLProperties Maps map night programs to shared materials and final mesh features without GL work",
+          "mapping rejects active sampling/profiling and any phase other than the final collection",
+          "actual helper calls mapping only after profiler disable and sampler stop; mapping errors preserve original measurements"
+        ],
+        "includedInActual1131Log": true
+      },
+      {
+        "file": "tests/world-v1-slide-height-k3.test.mjs",
+        "sha256": "01d922b8ae582b3312ea148221518b97778ab8947426c3cbf94a6395227174cc",
+        "testNames": [
+          "real seq895/898 and21+41ms authority split cannot carry an interior floor height onto the outside slide",
+          "the real outside slide continues falling to the promenade without banking gravity or snapping at the failed interior floor",
+          "a genuinely reachable lower floor still supports the original full movement path",
+          "replanning a slide does not pass through a thin wall or clear a genuine head collision"
+        ],
+        "includedInActual1131Log": true
+      },
+      {
+        "file": "tests/world-v1-render-target-prewarm-k3.test.mjs",
+        "sha256": "f6995a46ffc89830dae1800fde8569c873afdfbff27e4d0c8b946424a1a6589a",
+        "testNames": [
+          "warmup uses the actual HDR RenderPass target and Three produces its real linear/no-tone-mapping variants",
+          "target, cube face and mip restore before a pending promise yields and do not overwrite a later loading frame",
+          "a synchronous compilation error also restores all render-target state",
+          "low-quality direct rendering compiles the default framebuffer, and medium reuses the actual composer buffer",
+          "all current world scene, refraction, boot and Quidditch warmups route through the stage target compiler"
+        ],
+        "includedInActual1131Log": true
+      },
+      {
+        "file": "tests/world-v1-global-prewarm-k3.test.mjs",
+        "sha256": "fba39e3423142dfda16cd84c748df4811ee55f4c1021a49c5b43683afab791df",
+        "testNames": [
+          "actual boot waits for fishing attachment and global shader preparation before opening entry",
+          "a rejected global compile keeps entry closed and does not proceed to the map",
+          "the final scene compile still runs when optional lake/character systems are absent"
+        ],
+        "includedInActual1131Log": true
+      }
+    ],
+    "separateCountsNotAdded": true
+  },
+  "testSourceSnapshot": {
+    "files": 218,
+    "sha256": "264ae6f2b8a583783733fb5285ef3183edd1bef9f8a0aa18aa28be70380c6d02",
+    "rows": [
+      {
+        "file": "tests/action-continuity.test.mjs",
+        "sha256": "4c47f347be1cdf8865af11165f6d4ff30eb23130cfbb4434d2a1d63702067e73"
+      },
+      {
+        "file": "tests/action-rules.test.mjs",
+        "sha256": "084d9b2d451c9a1201f6fd7ade3266ebd57886865f12bbbb7e9da2eb1d293316"
+      },
+      {
+        "file": "tests/action-server.test.mjs",
+        "sha256": "2e9b855f8866e6f5a8840e7ca0ccd8e669a1adb4b95c3aefb73b1abd77044a11"
+      },
+      {
+        "file": "tests/adventure-effects.test.mjs",
+        "sha256": "e613a7a764ebcd85e7c595125f03e50e10bf44e07fa0de1907705ae213fa82f1"
+      },
+      {
+        "file": "tests/arcade-booths.test.mjs",
+        "sha256": "a4e4233cd68cbf6492dbe307e8e7508987de7620c9a73d6e4250d92977da21a1"
+      },
+      {
+        "file": "tests/arcade.test.mjs",
+        "sha256": "fc878b80f1c44b2e8701b388007c959582a4456a57d3e5676a3cdcaa43699532"
+      },
+      {
+        "file": "tests/avatar-space.test.mjs",
+        "sha256": "090be8039021d7a702ab94c4ba632b7b22be2b127897dd372b5e21cf56c81f51"
+      },
+      {
+        "file": "tests/broom-model.test.mjs",
+        "sha256": "f67c4f97df95357aba7f6ba3a155808573aef46f6179375eb097cdf341b24048"
+      },
+      {
+        "file": "tests/broom-transition-server.test.mjs",
+        "sha256": "70f9ffa19dce9d590f83cd893a64a90cea67f64c3cc580c41b5563223fd6ecef"
+      },
+      {
+        "file": "tests/broom-view.test.mjs",
+        "sha256": "212f781a8d14a2c7552f107cc65e69eb2a7189c0bebdb510aa74e1824a27c775"
+      },
+      {
+        "file": "tests/coaster-art.test.mjs",
+        "sha256": "625c9850c182d1587ab76331b355f78cc5b3835010f2a23f93567f746d1287a2"
+      },
+      {
+        "file": "tests/effect-carriers.test.mjs",
+        "sha256": "97d2f8ad73b15d28b0855e467433ff10645fb59348fe79c4f34bede4322b9ac1"
+      },
+      {
+        "file": "tests/element-aim-client.test.mjs",
+        "sha256": "2a5f9dd08d7c288d7ff38f8154bd838f943d275a00911fd9eecc137d0262c63a"
+      },
+      {
+        "file": "tests/element-aim-server.test.mjs",
+        "sha256": "99c31d0db76f135bbc2a112821540b83ea5e80f3f5d9d59917f4bb22eba2081a"
+      },
+      {
+        "file": "tests/element-aim.test.mjs",
+        "sha256": "17e17a9071308f0c35902a25ad70237ea8b0bca2cf5cca6d3a41a8f371507414"
+      },
+      {
+        "file": "tests/element-feedback.test.mjs",
+        "sha256": "1d11a50a9022e027370db2543cd920fcde67177501b3d59992ebaadccb4a509d"
+      },
+      {
+        "file": "tests/entry-garden.test.mjs",
+        "sha256": "0c439195f051046d4992b517093c13897a51fb63faa0ea4a4a943baec9a621fa"
+      },
+      {
+        "file": "tests/expanded-ride-art.test.mjs",
+        "sha256": "c73c73d72ae1b91fe929e135e81d5828fe4fead6f0c35e6226bd830aab0dac31"
+      },
+      {
+        "file": "tests/ferris-art.test.mjs",
+        "sha256": "a3ae87e836607388136bdea03c027910dcbf2884a38141b5138c158285c3d0e9"
+      },
+      {
+        "file": "tests/festival-rides.test.mjs",
+        "sha256": "3fce33d160f96a033ccac8ac191f822a87417ffd7efb540eed5e8dbad3bbc41b"
+      },
+      {
+        "file": "tests/fishing-cast-transition.test.mjs",
+        "sha256": "63240381e33de3fdd2a2508c07d9d6d04ccf3fca7a6c6c9080c6021419be3cab"
+      },
+      {
+        "file": "tests/fishing-view.test.mjs",
+        "sha256": "84dfea025c4baeaff666334d9dfb006dd333430ca011b4a6cb4bbbd1a04414a7"
+      },
+      {
+        "file": "tests/flight-motion.test.mjs",
+        "sha256": "ec5811bada97d74b28bead8220398cdefd23937ba27ff1e0c1560919ab805574"
+      },
+      {
+        "file": "tests/g-backup-curl-http.test.mjs",
+        "sha256": "d0bb9ce0f7c153a11728c1af75e37a6921901662750820cad281bd1ca9d0cc66"
+      },
+      {
+        "file": "tests/hand-grip-frame.test.mjs",
+        "sha256": "b6f3950d3c4d5afd2b4eb088e3d760361ba1a3c488cb95c213f7a7dec45b8a51"
+      },
+      {
+        "file": "tests/jump-motion.test.mjs",
+        "sha256": "81a3c5593da1bf506d7d6c4fa97c70379287f2873b2e12dfd4a5c0bcb4d04ed5"
+      },
+      {
+        "file": "tests/jump-water-server.test.mjs",
+        "sha256": "342f38181422ff2ee98eb10beb4fefef4194b2d2271563fb1190443951ba2a0a"
+      },
+      {
+        "file": "tests/lake-basin-art.test.mjs",
+        "sha256": "b96876b313eab9beeffe0673af94f1d47b37067fd086428a6514b5af1de940c8"
+      },
+      {
+        "file": "tests/lake-life.test.mjs",
+        "sha256": "32131d7b62cb28a85017963d07236dce32d269715361431569dd676214e5bedc"
+      },
+      {
+        "file": "tests/legacy-adventure-art.test.mjs",
+        "sha256": "16824c4bebcfef7522eea82ef99184fa33eddea3ab18a32d391f7a16ff4c5b78"
+      },
+      {
+        "file": "tests/mobile-casting.test.mjs",
+        "sha256": "1193fad1c8e73b8b37470d7a0ed6ebf46ce4ee468944f570df09f81da2dca770"
+      },
+      {
+        "file": "tests/ocean-rules.test.mjs",
+        "sha256": "27e723a8dfa40ddefa9fac47798b599aa734ef358a67c5f5db5560335ce93189"
+      },
+      {
+        "file": "tests/ocean-submarine.test.mjs",
+        "sha256": "0ae99d4e8d2074e82961e267bc3350f30a281a25e301018acf1aa5d0cce0cbcb"
+      },
+      {
+        "file": "tests/outer-park-art.test.mjs",
+        "sha256": "0aa0f897ea285ef1e70f18babe7872e58f70ef8c247244228154416e1ac01aa2"
+      },
+      {
+        "file": "tests/park-architecture.test.mjs",
+        "sha256": "3eb443ddb950222c666f9c2d20d39542a7f80fedf2d405930e0e65123e28b489"
+      },
+      {
+        "file": "tests/park-art-assets.test.mjs",
+        "sha256": "582c9ff2825e32bf4c6508f9f26827d0848c2848248f49e2c7087febcf2b43d0"
+      },
+      {
+        "file": "tests/park-guide-travel.test.mjs",
+        "sha256": "cf22d280c9ecbb739fce40278647cf4c0ca48e35c777b89e3978d2411c2b12ca"
+      },
+      {
+        "file": "tests/park-landscape.test.mjs",
+        "sha256": "cba86171b6e10ab5b4dd07128a0ccc5d2c606cbc6465521ce4f2bbbd22a6b6b7"
+      },
+      {
+        "file": "tests/park-rendering.test.mjs",
+        "sha256": "f351d098fdf0761cb2316879ef52f0fcc66d89656ffa012372143ec374ae522d"
+      },
+      {
+        "file": "tests/park-surfaces.test.mjs",
+        "sha256": "87c3e462092bcf35d1224de9dcd28e368b71a8a9c0c7bac5122ef24c82adc0fa"
+      },
+      {
+        "file": "tests/pirate-art.test.mjs",
+        "sha256": "b728cf16842ee8c465ef1e58d77de0669dd81e5e191cc57e26725bac89edbc52"
+      },
+      {
+        "file": "tests/pool-content-collision.test.mjs",
+        "sha256": "c03e96ce2b6f65d6c52c3c001d853d41908a2b6e4700e5946eea527198d21b8c"
+      },
+      {
+        "file": "tests/production-lighting.test.mjs",
+        "sha256": "7f708b41e2be69f9c5b78c2bf01feb3bf34d31ccd7ecdfcd0082456f24ebc9ed"
+      },
+      {
+        "file": "tests/production-rides.test.mjs",
+        "sha256": "abd5095fcab985534c52acae6d25bf75522e983d7a8f014cdd7f1f8ceba858bc"
+      },
+      {
+        "file": "tests/production-scenery.test.mjs",
+        "sha256": "d09b7259eb3680f0c8cad2ce1ffe3cb1f422c195a486911af17737da3f75e06b"
+      },
+      {
+        "file": "tests/quests.test.mjs",
+        "sha256": "9a05a97690d20e769b4ff16958fb99aeb9f3d2aa7754f582d84d2ebeaafba555"
+      },
+      {
+        "file": "tests/realm-discoveries-server.test.mjs",
+        "sha256": "5f1a1847caf8a95835ad353f3296abf1a548be4b6c6200b8cf301d40a493b941"
+      },
+      {
+        "file": "tests/realm-discoveries.test.mjs",
+        "sha256": "f62d8cb91f4bab3478ddcbfbb792669e4154a0c5067a4cebb92708b1f14ac5f9"
+      },
+      {
+        "file": "tests/realm-weather.test.mjs",
+        "sha256": "77eab82274573e5b73957c26225940cf2286dca6ce5b5a3c097405cb6139d1a7"
+      },
+      {
+        "file": "tests/relic-client.test.mjs",
+        "sha256": "114a0961a44cf901a18722ab6fcc71740b175065ea5327d6dd5f0e44be1f2a61"
+      },
+      {
+        "file": "tests/relic-jump.test.mjs",
+        "sha256": "35afc9e7d612c65eb82e65b066c54a121e882db0e41f1b3fade960e3f21bb6ff"
+      },
+      {
+        "file": "tests/relic-rules.test.mjs",
+        "sha256": "4397b8fb42fdd1ca60151dffe95a0ac44734196f33b200f870536854cae87964"
+      },
+      {
+        "file": "tests/relic-server.test.mjs",
+        "sha256": "59341de9086148ebdf60bcc94c744da7106ec13d814f3122ab8cc40a74ae0183"
+      },
+      {
+        "file": "tests/relic-world.test.mjs",
+        "sha256": "2a8799e580bd0aaff3def5d035613559e23fba0fd8cd58672088213009ff9f61"
+      },
+      {
+        "file": "tests/ride-motion.test.mjs",
+        "sha256": "7a0533dedfb7c9195e21ea7181432526b3f1afdcfab05334040f32bfa6b23548"
+      },
+      {
+        "file": "tests/ride-passenger-view.test.mjs",
+        "sha256": "0a1112297e1a4af31d2e16f1615df2d985e16079904a0e8bd0cad9d02409abb0"
+      },
+      {
+        "file": "tests/ride-transfer-avatar.test.mjs",
+        "sha256": "223f1f602e9321d69ce0485dd6c4e780844e00cb051b2bdcdee9612021b38583"
+      },
+      {
+        "file": "tests/ride-transfer-server.test.mjs",
+        "sha256": "db0091a71483cdd2d21600a507f2b0314418aec6351222e1424e39e30142e576"
+      },
+      {
+        "file": "tests/scene.test.mjs",
+        "sha256": "9a4111f1a19f8ae4e83721deb2c5b905cec940691a63f1a9dd349a757df5bf4a"
+      },
+      {
+        "file": "tests/server.test.mjs",
+        "sha256": "1e42aaeed416a421535d9c32bcf0bb7b81c5d085ffea2b7ba255a491cdf9accd"
+      },
+      {
+        "file": "tests/seven-zone-world.test.mjs",
+        "sha256": "26c34636868c54730cf80faf2ef90f6047ad76c28e9739e94a543a1571302adf"
+      },
+      {
+        "file": "tests/skeleton-art.test.mjs",
+        "sha256": "33c3f87db2d5c325569aa35d6b76f6d2f275743b1bb1679619ea803864417eec"
+      },
+      {
+        "file": "tests/static-batch.test.mjs",
+        "sha256": "d65cce23394b23e4ebd8774e7c0deb6637d7596b2834fef2bea37ed1dec4311f"
+      },
+      {
+        "file": "tests/static-gzip.test.mjs",
+        "sha256": "917cfafbd89726bdf2d68762c4b2060d0ee690598c48a6f8944f7c7951cf550c"
+      },
+      {
+        "file": "tests/submarine-art.test.mjs",
+        "sha256": "64074cfd951aa6f57369229734fab1464c5cd8ce7ec22e95797c104889445dca"
+      },
+      {
+        "file": "tests/travel-safety.test.mjs",
+        "sha256": "03eab3c3ad9bed039b003d6254031fa1f3d04916fcb5c9d2c2260d7e89811940"
+      },
+      {
+        "file": "tests/travel-server.test.mjs",
+        "sha256": "10db1116cad32670d34c934b7cbaac570e0b2fb3085dcce25ead588d0cfd92ab"
+      },
+      {
+        "file": "tests/world-details-art.test.mjs",
+        "sha256": "bcac7754a8aa24fba80c18b013ddf10d69430f5bd0eedf51b336407f99ff521b"
+      },
+      {
+        "file": "tests/world-details-flight.test.mjs",
+        "sha256": "ec250beeb9dba3c53d95c401f64d46e9bfc6285216046504deb65c210faf545e"
+      },
+      {
+        "file": "tests/world-target-bearing.test.mjs",
+        "sha256": "48efdb8aaeb957c4876b383351d1526fb18938d31f9c4abc3f49f995e25b9b14"
+      },
+      {
+        "file": "tests/world-v1-academy-adventure.test.mjs",
+        "sha256": "b5e957c0ccffdc10709a6d226fe39955619ef523f8d6481fc67d810517b6cdec"
+      },
+      {
+        "file": "tests/world-v1-academy-art.test.mjs",
+        "sha256": "11935794930ff4cd33a8339dafec500dd8082c77133e731ead68c9f05e6aea23"
+      },
+      {
+        "file": "tests/world-v1-academy-casts.test.mjs",
+        "sha256": "a965ca36ccd1e53ed2b423bd3b2fccd13a3940da6fcdc2d32e32cfae9e4915e2"
+      },
+      {
+        "file": "tests/world-v1-actor-culling.test.mjs",
+        "sha256": "1f2a7b81922025c892ac6144ccacf55b393af266e263505f5c225ae4129cb10f"
+      },
+      {
+        "file": "tests/world-v1-actor-work.test.mjs",
+        "sha256": "9928d539dc9a37b7497532ec9f9902d3e8301622dc935955b0dd53ad26909070"
+      },
+      {
+        "file": "tests/world-v1-adventure-server.test.mjs",
+        "sha256": "68bfa4964c9973cef2ce703e4c55f5f2ba8ae3f7b610fcad27a399e47a7d13ea"
+      },
+      {
+        "file": "tests/world-v1-aim-control.test.mjs",
+        "sha256": "6e4ce125d38056cc87e2e72e2f0fb8a35aaf394d64eaa18f956f47fc1a7e7ba8"
+      },
+      {
+        "file": "tests/world-v1-api-fixture.test.mjs",
+        "sha256": "bdd2a40fc0cefc646aaf7f9bd815968f2aea9313425efcba136f488585ea05a6"
+      },
+      {
+        "file": "tests/world-v1-asset-retry.test.mjs",
+        "sha256": "a24bfe56e9d527250396035518a0458b7c9445135f253971ffe3a34f680499d0"
+      },
+      {
+        "file": "tests/world-v1-atmosphere.test.mjs",
+        "sha256": "b059e66391e1769eb901990a38025b216a9fff516b77d8dfd1781f444b799dac"
+      },
+      {
+        "file": "tests/world-v1-authored-lighting.test.mjs",
+        "sha256": "5239e6143d7d32dce219ae3babb6dcedc52f8bafa801c59e95144a0a13ad8299"
+      },
+      {
+        "file": "tests/world-v1-authored-transforms.test.mjs",
+        "sha256": "a75fbcd1e7d9029ee47fb20b3bcd1eb3c7e4f3a9fe233079e9b35d143ceb0eb2"
+      },
+      {
+        "file": "tests/world-v1-authoritative-clock.test.mjs",
+        "sha256": "da2b43ae533b4fb6ab2ed7bdf13fde15a88fbb534170d00add7951c3ac26d7a8"
+      },
+      {
+        "file": "tests/world-v1-camera-comfort.test.mjs",
+        "sha256": "73f105f9f7e9142e009d14fd1ec2b50f760e1933980e1c11489ffb453be72638"
+      },
+      {
+        "file": "tests/world-v1-camera-raycast.test.mjs",
+        "sha256": "8fd5fbbecfbedd163673b0ce03eeaa92de82fbc638c6970959acf3256cd3d0b5"
+      },
+      {
+        "file": "tests/world-v1-cast-direction.test.mjs",
+        "sha256": "f6bd01a3ed158f19e415a2296d278ddb3d9ba3abec3d767c3852879bf4119e00"
+      },
+      {
+        "file": "tests/world-v1-cast-personality-f.test.mjs",
+        "sha256": "9c31257dbfba00ef10fe9ea727c72a28e9ac2ebe4dca52a082a51aac96b80a0e"
+      },
+      {
+        "file": "tests/world-v1-cast-review.test.mjs",
+        "sha256": "5ad5c468c0e19e7379dc709d032bef199d0888200538f1fdb2946b05a6f1b19f"
+      },
+      {
+        "file": "tests/world-v1-chase-camera-corner.test.mjs",
+        "sha256": "7596f9ccb2b3610bad07db154925c0c9c3254490ec72ab1faf1c85e5e178ad00"
+      },
+      {
+        "file": "tests/world-v1-chase-camera.test.mjs",
+        "sha256": "96f749d0e0fc36e66c4ac408feae43fc8085071ddb6a46180156d92d7e73b2af"
+      },
+      {
+        "file": "tests/world-v1-client-performance.test.mjs",
+        "sha256": "153ae3228f941025445c3a38c4f31b7f69c42088103c05a361f89ef64c3a7e7f"
+      },
+      {
+        "file": "tests/world-v1-clock-floor.test.mjs",
+        "sha256": "ab825814cd45b03b21c9545c8d38972bb29df0c982d3127d3a61e5f2461ae12d"
+      },
+      {
+        "file": "tests/world-v1-cloud-package.test.mjs",
+        "sha256": "bac379657ec52af5a6fe338ef230a6169d0f36e8bd00cc3e786f97e510c0a67b"
+      },
+      {
+        "file": "tests/world-v1-coaster-motion.test.mjs",
+        "sha256": "0c30a9dce6c5c27410641ab03ac45cbf4ebe86244835ba34aafb96214b3d7312"
+      },
+      {
+        "file": "tests/world-v1-contact-skin-k3.test.mjs",
+        "sha256": "76aff982cc1318126608882a27c0ca4c684bb24df060716dc0bd023cbe88a4c8"
+      },
+      {
+        "file": "tests/world-v1-control-intent.test.mjs",
+        "sha256": "6daaebd41046f01e6206016bc6bc091c1175f92fc5766fd58c4143f66bf3c7fa"
+      },
+      {
+        "file": "tests/world-v1-distinct-region-challenges.test.mjs",
+        "sha256": "5a419f9276b46c540dc19835090c85b6b76d557f9cfa51bf6c071060344f6f45"
+      },
+      {
+        "file": "tests/world-v1-edge-contact-k3.test.mjs",
+        "sha256": "8b64ea716caa9562971f34c722d7329f8518766c8a632f28c279771d9629e592"
+      },
+      {
+        "file": "tests/world-v1-effects-performance.test.mjs",
+        "sha256": "bd7a17ebfbdf5d777d08e2315e3b025515136286b6b62d892d4af506eab1322e"
+      },
+      {
+        "file": "tests/world-v1-effects.test.mjs",
+        "sha256": "e931b77d68134fb7c807a73c8cf2456e16ada45537556f489d70936a4aad8be3"
+      },
+      {
+        "file": "tests/world-v1-element-combat.test.mjs",
+        "sha256": "56c3215efd8ee1c0a0ae2e79e6a693d6577936fa6542d2668bd772064be7dc60"
+      },
+      {
+        "file": "tests/world-v1-environment.test.mjs",
+        "sha256": "e53eb8a2dc6107f1070bc39c69cbf2215a19cef3d75d51989300e42976848f76"
+      },
+      {
+        "file": "tests/world-v1-fireworks-audio.test.mjs",
+        "sha256": "a9bbc79f4f4ab1d386198dafeb1c0efc008493b85e3f1c2bf7119fd222684fda"
+      },
+      {
+        "file": "tests/world-v1-fireworks-silken.test.mjs",
+        "sha256": "d2bb20544db25a3bc5bab929837ae12003bca20a4c3807a6ae1090b5ef66d056"
+      },
+      {
+        "file": "tests/world-v1-floor-transitions-j.test.mjs",
+        "sha256": "40e69e63a1b00c1117435b49c5d18a9919b7b495a116050ddfb660a1ffadb3f0"
+      },
+      {
+        "file": "tests/world-v1-forest-adventure.test.mjs",
+        "sha256": "d06201814ba90c9807b824e769ed0a2fb2b9c5986433264e5ecaa9c00dc7190f"
+      },
+      {
+        "file": "tests/world-v1-forest-art.test.mjs",
+        "sha256": "e5e8a8677e9d692f13d291a1b158f9a156d96adae7d917633f179fa19ba45b87"
+      },
+      {
+        "file": "tests/world-v1-frame-matrices.test.mjs",
+        "sha256": "6c383941570e67a207e18374328c1d71018e0e0bd502d72bb61e50735f4b0216"
+      },
+      {
+        "file": "tests/world-v1-game-rules.test.mjs",
+        "sha256": "e4d6340361f2cee0e1d38e63a00d1c86183dba54d59b3f3df0929b23954f26ff"
+      },
+      {
+        "file": "tests/world-v1-global-prewarm-k3.test.mjs",
+        "sha256": "fba39e3423142dfda16cd84c748df4811ee55f4c1021a49c5b43683afab791df"
+      },
+      {
+        "file": "tests/world-v1-h-external-textures.test.mjs",
+        "sha256": "bd556fdc0d1bbe7652486d46fe272779a77449b51041056bee1399f0f3170767"
+      },
+      {
+        "file": "tests/world-v1-indoor-art.test.mjs",
+        "sha256": "156779095ebd652d0758c6c9665189367617bee9edeb9784ecca5b81c4408928"
+      },
+      {
+        "file": "tests/world-v1-indoor-dynamic-ownership-j.test.mjs",
+        "sha256": "0da7b5e2d239fbc78f8c66c6208c2c0a8f55e3c2d1aed9bd71ce34387eaf2fb3"
+      },
+      {
+        "file": "tests/world-v1-indoor-games-g-client-poses.test.mjs",
+        "sha256": "e62a610966d5039cfd7d79019bad9ba87b28b92c60ef66c9d9e4a0854ddc9331"
+      },
+      {
+        "file": "tests/world-v1-indoor-games-g-deferred.test.mjs",
+        "sha256": "8b2bcceac74e4779728628593844047f97cce30cb90bf81c4a83684d6759cda1"
+      },
+      {
+        "file": "tests/world-v1-indoor-games-g-server.test.mjs",
+        "sha256": "0d616883f420e5f271bf07012cc8226551117671637fdd01792d1a660d4ee093"
+      },
+      {
+        "file": "tests/world-v1-indoor-games-g-view.test.mjs",
+        "sha256": "f81c17ec1990d1d99440026de3e2568e7cf68a473ac641b5c093e58fe4759113"
+      },
+      {
+        "file": "tests/world-v1-indoor-games-g-visibility.test.mjs",
+        "sha256": "cf0ae05445a53be1cfd2e78e187d30ec03b6e7530c933f9568d9c4eb58edc257"
+      },
+      {
+        "file": "tests/world-v1-indoor-games-g.test.mjs",
+        "sha256": "9e09ee1919457ece22410ef8041bcbd31aa9655ef4be384d50e77ec07dd61219"
+      },
+      {
+        "file": "tests/world-v1-indoor-games.test.mjs",
+        "sha256": "b29d63d19959a4c2b69d32c4c955e29a1178ebf2ccebd4306341e33446ac9b08"
+      },
+      {
+        "file": "tests/world-v1-indoor-interaction-choice.test.mjs",
+        "sha256": "572c72fb9bad8c87dcb4bd76921875c5ecb3a24d5fd8228ff5af92b51b711746"
+      },
+      {
+        "file": "tests/world-v1-indoor-separate-assets.test.mjs",
+        "sha256": "4583b6671e82b474df033445d4ac81b9f6293df019eddb3ee9a41068357ce67b"
+      },
+      {
+        "file": "tests/world-v1-input-edge-server.test.mjs",
+        "sha256": "5ec95daaa1d637ea4b74444e908cdb487d1ce6f49017751e8b321cbcc93a4280"
+      },
+      {
+        "file": "tests/world-v1-input-edges.test.mjs",
+        "sha256": "a36311af6c6c0bcd8f008ca4073cf94941d1dfa214ac88d35422d213ceb6ec49"
+      },
+      {
+        "file": "tests/world-v1-instance-cells-f.test.mjs",
+        "sha256": "a08ad210786e41642dbc062b59b16c11f853660ad4591e459697f098b9038c79"
+      },
+      {
+        "file": "tests/world-v1-instanced-lod.test.mjs",
+        "sha256": "6ba70c377fb0014d4f5d4758fd39b71a55fbb20d94ba0e7060d85498b1565668"
+      },
+      {
+        "file": "tests/world-v1-invite.test.mjs",
+        "sha256": "cf5e5e0ac091927df4f44f9195ca0cfdf2b0586463c4d7f7e5c4d8690957e305"
+      },
+      {
+        "file": "tests/world-v1-jump-protocol.test.mjs",
+        "sha256": "8279de83bd04c4aad5ecf9c4891f97b326e2bd061d4cd6dfa5f2f924718d05c3"
+      },
+      {
+        "file": "tests/world-v1-k-freeze-guards.test.mjs",
+        "sha256": "4872a04d2ebba70fb739ba048e8e37794f1f5f8523f98b8d647fc364a10640b8"
+      },
+      {
+        "file": "tests/world-v1-k-lossless-delivery.test.mjs",
+        "sha256": "782ccea7b6a763964bf69033f62a1963903fef669b2d6337150dc46fb33556f9"
+      },
+      {
+        "file": "tests/world-v1-k-provenance.test.mjs",
+        "sha256": "6e0e1a3c9c40b4787cbd16bbabaffd42087df8a9fe862f5408ec3d9642d54536"
+      },
+      {
+        "file": "tests/world-v1-lake-show.test.mjs",
+        "sha256": "8bc53812923e98cc872a68eb25e6e5bb166e6d3d76dd27332d6478baec50e461"
+      },
+      {
+        "file": "tests/world-v1-lighting-k.test.mjs",
+        "sha256": "15c51a52152adf29a73183105073f2951eb7e161278568506056c2fd5a9d61b3"
+      },
+      {
+        "file": "tests/world-v1-lighting-k02.test.mjs",
+        "sha256": "1a7647df32818f622434b12b1649dfb8395618f8ff11b48338d0cb1b712df809"
+      },
+      {
+        "file": "tests/world-v1-load-plan-h.test.mjs",
+        "sha256": "401336dc2c5f18e20652f8131b23aec1bcb61bfbbc6580467857db7bf7a02ed0"
+      },
+      {
+        "file": "tests/world-v1-local-launcher.test.mjs",
+        "sha256": "6cb011348e5d73f0db42f7c87aba0264fe72c32c37da64954f4ea73f6396037d"
+      },
+      {
+        "file": "tests/world-v1-locomotion-k3.test.mjs",
+        "sha256": "66cd89cffb03fe39bb962cf16bb5089a100b7d541de6c01f3f03980055d3ec44"
+      },
+      {
+        "file": "tests/world-v1-locomotion-tuning.test.mjs",
+        "sha256": "d93f86ccc8bdb9fb2e30f3b745ae54f194ae67e6ea0e859a02e8186b8d45aeeb"
+      },
+      {
+        "file": "tests/world-v1-lod-authoring-plan.test.mjs",
+        "sha256": "09eb4b22dae12d20c0fc2fe6a6bebcadef887b0c28d7d65c9e56949fb7c1f2a7"
+      },
+      {
+        "file": "tests/world-v1-material-contracts-j.test.mjs",
+        "sha256": "7243762d6df4cbc0b0920c88cf99ac7376083cab38b0ef954780af115cd621c2"
+      },
+      {
+        "file": "tests/world-v1-model-lifetime.test.mjs",
+        "sha256": "2d98a4fe615bcb8bd26c65f0b4d64df9b96b1d25acf766f00a96ec270cc2e199"
+      },
+      {
+        "file": "tests/world-v1-motion.test.mjs",
+        "sha256": "38b7df3dcd513b554135fe63191e0f6037bbd3f4261bc6635f1476724fd20d17"
+      },
+      {
+        "file": "tests/world-v1-named-npc-art.test.mjs",
+        "sha256": "21f579b348e2049eaed5e4cd6cbe164d91579dce0e54ad4783f96a3af5533ccf"
+      },
+      {
+        "file": "tests/world-v1-named-npcs.test.mjs",
+        "sha256": "3ce4ca3ba2e064473a41d530bb8a2815f832dc870c9b87741b402857286a5fe9"
+      },
+      {
+        "file": "tests/world-v1-native-cast-look-only.test.mjs",
+        "sha256": "6bd807f4704f69246b603fc4bac0b54d963b775844bfbf19fe51b17bb3f4c817"
+      },
+      {
+        "file": "tests/world-v1-native-cast-observer.test.mjs",
+        "sha256": "750435c8c96c1bb1070e2500d220fe2e7f0b8e5f530d522743fa821cfec3f66a"
+      },
+      {
+        "file": "tests/world-v1-native-motion-extractor.test.mjs",
+        "sha256": "74a2ea52176ac089e0412910e6062c0d610dbd215119c5c79f5704334f8e72ef"
+      },
+      {
+        "file": "tests/world-v1-native-wire-observer.test.mjs",
+        "sha256": "db69be42fd89c03d4b605e9c14bfcc7550c557798573ac0f05935d1b5de9bc8a"
+      },
+      {
+        "file": "tests/world-v1-network-transport.test.mjs",
+        "sha256": "7ed7ea052d9fd44b4158c71078366a5c75c674d5a2611e2f0a1517f2d6afcd44"
+      },
+      {
+        "file": "tests/world-v1-night-lighting.test.mjs",
+        "sha256": "f143fb1ee24bfb6b895b340828e8c94be9bbd294c5b32b095639da19caa286b6"
+      },
+      {
+        "file": "tests/world-v1-night-program-mapping.test.mjs",
+        "sha256": "1a261c48e5df7c9f1673cf38772ab3519fe0fdd396eb99650a7b7049e7903571"
+      },
+      {
+        "file": "tests/world-v1-npc-focus-h.test.mjs",
+        "sha256": "a5ced9f06ef87f3727255f94232016cc7e4058a5bffad4b0f40a9d8e3e73d946"
+      },
+      {
+        "file": "tests/world-v1-npc-residents-g.test.mjs",
+        "sha256": "b42617ebba0dc8add035735fb71ec6b5d162d9d7e529d913e4d269d67d6b76b3"
+      },
+      {
+        "file": "tests/world-v1-parade-cast-contract.test.mjs",
+        "sha256": "48469eddc31b61181581480681ffd632adc9a340738757bc8da620aeb758c49e"
+      },
+      {
+        "file": "tests/world-v1-parade-interaction-indices.test.mjs",
+        "sha256": "c40f7d3b89480e02ddd6cbcd77887b89e1683cfc55f9ba654d940b14e7897eee"
+      },
+      {
+        "file": "tests/world-v1-parade-rules.test.mjs",
+        "sha256": "c33b3e9355d283bd9847bc8ce865e568b56b842962d04ef1322b9d77d452bac5"
+      },
+      {
+        "file": "tests/world-v1-parade-server.test.mjs",
+        "sha256": "49293dbe9985c8658187bf2ae6e40ef834cd2fc6f9500577d19dee103128024f"
+      },
+      {
+        "file": "tests/world-v1-park-activities.test.mjs",
+        "sha256": "6549c71040c979851b756e16fa76c9af35ba1666a65f03d2af137168bbdc8ca9"
+      },
+      {
+        "file": "tests/world-v1-park-architecture.test.mjs",
+        "sha256": "e2356b11e2aea219266383b707cd4e1a66bc74a1fe8d0da8350272d37134ccc1"
+      },
+      {
+        "file": "tests/world-v1-park-cast-routes-f.test.mjs",
+        "sha256": "a5274db328b0be6ea5b71457cb6e0103b08b49cb661714fbd24f9e7c45bdf2e4"
+      },
+      {
+        "file": "tests/world-v1-park-cast.test.mjs",
+        "sha256": "3dd3656fd6b2146e6f382d9baa3741c382ac00a522e82e1af09303b1ef0a1ef9"
+      },
+      {
+        "file": "tests/world-v1-passport.test.mjs",
+        "sha256": "55675bd75148845adb19892264182b78404d8a4edbfc7221a9d7d44d434f6878"
+      },
+      {
+        "file": "tests/world-v1-photo-camera-proxy.test.mjs",
+        "sha256": "650c71ef362635565ac4f61a37a0960f5b8ef9b1e3d1884f7005db7e50fbb0e5"
+      },
+      {
+        "file": "tests/world-v1-photo-props.test.mjs",
+        "sha256": "4f6c52750cbe07524f880ed3a9524f0521026709ebaf28ec77d8773b58126909"
+      },
+      {
+        "file": "tests/world-v1-physics-wire.test.mjs",
+        "sha256": "bc8b6d1bb68e9f06bf450dc78c69687675cfa0913536ae68f52a5b64ac82c52c"
+      },
+      {
+        "file": "tests/world-v1-player-wire.test.mjs",
+        "sha256": "013d4c10c6c9714dfb9a068fb0f0481755ff4046b2bcc063db77c85553f33517"
+      },
+      {
+        "file": "tests/world-v1-pose.test.mjs",
+        "sha256": "10e7d67b37114fe3a503672a9b389a7f5a2c45333dd8166fb9100dc6a5cb831a"
+      },
+      {
+        "file": "tests/world-v1-prediction-edges.test.mjs",
+        "sha256": "0eb4e2825a95d80cbaa766715d8578a98fefee428ff54537eea4694adef4a401"
+      },
+      {
+        "file": "tests/world-v1-preview-publish.test.mjs",
+        "sha256": "195df240413a6a61024f0a3191c64c8a00ba926c6ef410ba3fdf57a2ab356af5"
+      },
+      {
+        "file": "tests/world-v1-quidditch-f.test.mjs",
+        "sha256": "fe2c034e495216930900404755a73302aacae7613aca036f40724b136b7bb53a"
+      },
+      {
+        "file": "tests/world-v1-quidditch-hand-world.test.mjs",
+        "sha256": "a9ec27c06e97640b0334eb79ce0e8b9ace92fda7706a8fa2e438e6be6c17293a"
+      },
+      {
+        "file": "tests/world-v1-quidditch-server.test.mjs",
+        "sha256": "b7cd93daddf2a417c973baccc0f840dda0a472ac1bfc650d0daa5ae3fb74d265"
+      },
+      {
+        "file": "tests/world-v1-refined-ghosts-k.test.mjs",
+        "sha256": "54e03903341f60a7c1f0a2881bea7c97a6c23557188ce0e3bd868128a45f84d5"
+      },
+      {
+        "file": "tests/world-v1-refraction-lod.test.mjs",
+        "sha256": "5945ca7ee005df8ddc8b3698130ae33796e9c07b589382821036c1d6fb63748a"
+      },
+      {
+        "file": "tests/world-v1-render-stability.test.mjs",
+        "sha256": "c33613def501bd79705d2ae3254db0a4a76aa23cd852042477575775ea58fd92"
+      },
+      {
+        "file": "tests/world-v1-render-target-prewarm-k3.test.mjs",
+        "sha256": "f6995a46ffc89830dae1800fde8569c873afdfbff27e4d0c8b946424a1a6589a"
+      },
+      {
+        "file": "tests/world-v1-render-work.test.mjs",
+        "sha256": "cd7715a8043f4dfc0c6abb9e3c5afb5f4ea9a8e1821d7b8d686c06a0a6aa7797"
+      },
+      {
+        "file": "tests/world-v1-ride-camera.test.mjs",
+        "sha256": "edbe1e8cb64490f61b2bde90f9ee289984695a016a5504b66148f86575dd2efe"
+      },
+      {
+        "file": "tests/world-v1-ride-display.test.mjs",
+        "sha256": "be55f00fe7d2854e2012e91e47e2213e1af3725c9914aca371bdebe2a93a780b"
+      },
+      {
+        "file": "tests/world-v1-ride-recall-server.test.mjs",
+        "sha256": "70da52ae54ae8a7f0d87010781b660dc2af528252a45d8c755aec90fef28f8d6"
+      },
+      {
+        "file": "tests/world-v1-seasonal-instance-cells.test.mjs",
+        "sha256": "19aae7a5af34620f3412a6f3b807d64d95750644eb6226d54b8ac9fb84b2fdfb"
+      },
+      {
+        "file": "tests/world-v1-server.test.mjs",
+        "sha256": "7dd610caf01c41e77e97cd13dce33627f26418f1df8a08a3aebed4f97d3f85e9"
+      },
+      {
+        "file": "tests/world-v1-skill-hud.test.mjs",
+        "sha256": "e8a6433a7ea7a65dd8f069084e9f64bded9afe6f14666e9dd31d1f5046c957b8"
+      },
+      {
+        "file": "tests/world-v1-sky-flight.test.mjs",
+        "sha256": "410e7ed8be860527990a388e9bb5601f6c68493515d87071360cd0aa2a81b2a7"
+      },
+      {
+        "file": "tests/world-v1-sky-view-h.test.mjs",
+        "sha256": "8acdee81c8457203597269f56b049640dfa8e08a328c5bf9a19f7eae5a3f722e"
+      },
+      {
+        "file": "tests/world-v1-sky-world-collision-h.test.mjs",
+        "sha256": "40b2f67d84213153eed95539980a0655d7885bef4011ec12ef152e3dc0329810"
+      },
+      {
+        "file": "tests/world-v1-slide-height-k3.test.mjs",
+        "sha256": "01d922b8ae582b3312ea148221518b97778ab8947426c3cbf94a6395227174cc"
+      },
+      {
+        "file": "tests/world-v1-solid-landing-k3.test.mjs",
+        "sha256": "1e0c33cb83bba3d42c53e7a9748129b5d03f7ca7d51b2dcbce249dc5871af43d"
+      },
+      {
+        "file": "tests/world-v1-speed-recall.test.mjs",
+        "sha256": "06b76c831b8ae9d1b9c653e38c5ee2c9e7669d41fda63fe02a1cd0618159223a"
+      },
+      {
+        "file": "tests/world-v1-spirit-motion.test.mjs",
+        "sha256": "0370a0e3646ed2fcba9ee886ea258437d084de45f8f5f00bc9cdd0cf3f842bb0"
+      },
+      {
+        "file": "tests/world-v1-spirit-system.test.mjs",
+        "sha256": "dd42d65c6186afe13874274438d2ab06c10072f443a9bd026b7c1edc4a580188"
+      },
+      {
+        "file": "tests/world-v1-sprint-stall.test.mjs",
+        "sha256": "2eb28e12494f0ba6e7e60cff3be8c12afbcece112aa53a9e6ffcf3521d59ba7d"
+      },
+      {
+        "file": "tests/world-v1-static-batches.test.mjs",
+        "sha256": "8b3f52cbc18c56460866f4725f666d5c81e24b78dd4453e1e2d178a6f5f174c5"
+      },
+      {
+        "file": "tests/world-v1-static-h-compression.test.mjs",
+        "sha256": "4aee123e1bdaf6e8cd46a89deb0f130328dbcdd553679c73f96a957637d1ae42"
+      },
+      {
+        "file": "tests/world-v1-stop-settle-f.test.mjs",
+        "sha256": "59748f50ae91ecc272b1a6d6ad0cabf29ad7b9e4e2e385f3d19e2e3aad7bf239"
+      },
+      {
+        "file": "tests/world-v1-surface-index.test.mjs",
+        "sha256": "916923fecc5edd7fab2e879b053781a134d46b1389766110a7d7754a766f99d8"
+      },
+      {
+        "file": "tests/world-v1-template-textures-g1.test.mjs",
+        "sha256": "5e97957ef5f6d9da2269100600a5a166eb2531561b5b461e73d6df5d971c6ec7"
+      },
+      {
+        "file": "tests/world-v1-terrain-cache-k3.test.mjs",
+        "sha256": "dad897ed3c72b2d39e6d4d09777873228168ede50466785b2be5627a91f4ded4"
+      },
+      {
+        "file": "tests/world-v1-terrain.test.mjs",
+        "sha256": "a8cd4a74b59f223b93ad5a1af6a3d8a0b2a70782c755f801947f3279870bc925"
+      },
+      {
+        "file": "tests/world-v1-visitor-coop-server.test.mjs",
+        "sha256": "bbfd6eabe1edf1c6b29d84b821f32535f4d827d638f9bd56dd744fbe8e471356"
+      },
+      {
+        "file": "tests/world-v1-visitor-entry-regressions.test.mjs",
+        "sha256": "47de722450876358f55a97eafccbcf125082ae78e7cda42e6c3a4390e73bf70c"
+      },
+      {
+        "file": "tests/world-v1-visitor-map-clusters.test.mjs",
+        "sha256": "e306303f8e1c8db6f70f4ac73856a96125568edb7cdb33e70fd75b5d81d4394d"
+      },
+      {
+        "file": "tests/world-v1-wan-input-grace.test.mjs",
+        "sha256": "dbbea34998b0afad6005b05737dbd102b7b6f8318a6dac42d1cf3762fd6ffd5a"
+      },
+      {
+        "file": "tests/world-v1-wan-jump-prediction.test.mjs",
+        "sha256": "8cd66c917dae03b8e2d9c6ac54396a1cbb45a1b5b4ea86c5410caa0fed2f5554"
+      },
+      {
+        "file": "tests/world-v1-wan-prediction.test.mjs",
+        "sha256": "58346d6d9738d029fe427b559be3b970f590890e4a3f3f4d68dce71adc6da89a"
+      },
+      {
+        "file": "tests/world-zone-feedback.test.mjs",
+        "sha256": "82b298625f85a71401c05acdbf8b781340d550de61b2b8564e1a93bbe522a142"
+      },
+      {
+        "file": "tests/world-zone-lifecycle.test.mjs",
+        "sha256": "77f8d54aee7ea82c9256b21844e98055b2af8c12dbc666a60457971e725a1d10"
+      },
+      {
+        "file": "tests/world-zone-missions.test.mjs",
+        "sha256": "cb5a52766eea094adbd1a2779c47a22c0c93cb7572efbdec0dbb3a4776e0ccfa"
+      },
+      {
+        "file": "tests/world-zone-pools-server.test.mjs",
+        "sha256": "5fc636c46494a0578c7d8bc7a230806156365dd1b83f5a9e4e74028a019eafec"
+      },
+      {
+        "file": "tests/world-zone-server.test.mjs",
+        "sha256": "98dad7eaf1cb9d28111ad80979044f7478a4fd0871fe5ed8462c875c10e55bc7"
+      },
+      {
+        "file": "tests/world-zone-visibility.test.mjs",
+        "sha256": "18c781009257420751084f2ee51bf7b7c382214560322d84b8d6869497c2f902"
+      },
+      {
+        "file": "tests/world-zone.test.mjs",
+        "sha256": "bb0aa2d1575e6a4308409d276e562cd950aaf8fc724683c5353cfc94ddbb13a9"
+      },
+      {
+        "file": "tests/zone-npc-dialogue.test.mjs",
+        "sha256": "e2072c6f740608b8baa46b3ebae27e0ff4c29a921cd63064eb9b40c854529f6d"
+      },
+      {
+        "file": "tests/zone-polish-collision.test.mjs",
+        "sha256": "cae07113056b1c1fcca56ab1f80543b299be372b38b9b8f88ddda1390b031665"
+      },
+      {
+        "file": "tests/zone-train-clearance.test.mjs",
+        "sha256": "c147c9bf8d399dfb0bdc35aa3a5094fbec06ef58c85c5972a3c22d3e73529ab9"
+      },
+      {
+        "file": "tests/zone-variant-authority.test.mjs",
+        "sha256": "486fc53b23c0359e499fee6210cc7f72bc8e1d666959958b6cf56fe932b5b7d1"
+      },
+      {
+        "file": "tests/zone-variants-server.test.mjs",
+        "sha256": "953b43a39bb2914e2761ce5e5a9ec3bc0df88c1492b520599ab7dea9d0039bc2"
+      },
+      {
+        "file": "tests/zone-variants.test.mjs",
+        "sha256": "764d9f9d4223fc9fe35f9a1f30e6d7aafe423803843d4036417e99f5feb4017e"
+      }
+    ]
+  },
+  "sourcePatches": [
+    {
+      "file": "world-v1-server.mjs",
+      "sha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+      "frozenSha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+      "frozenSha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+      "frozenSha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+      "frozenSha256": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+      "changedSince6dbd": true
+    },
+    {
+      "file": "src/world-v1/input-edges.js",
+      "sha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+      "frozenSha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/terrain-rules.js",
+      "sha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+      "frozenSha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/camera-comfort.js",
+      "sha256": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "frozenSha256": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/chase-camera.js",
+      "sha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+      "frozenSha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/scene.js",
+      "sha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+      "frozenSha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/model-lifetime.js",
+      "sha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+      "frozenSha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/authored-transforms.js",
+      "sha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+      "frozenSha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/camera-raycast.js",
+      "sha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+      "frozenSha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js",
+      "sha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+      "frozenSha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json",
+      "sha256": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+      "frozenSha256": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json",
+      "sha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+      "frozenSha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/park-rendering.js",
+      "sha256": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+      "frozenSha256": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+      "changedSince6dbd": false
+    },
+    {
+      "file": "src/world-v1/quidditch-view-f.js",
+      "sha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+      "frozenSha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+      "changedSince6dbd": false
+    }
+  ],
+  "sourceConstraints": {
+    "explicitRuntimeSources": 17,
+    "other16RuntimeSourcesMatchCurrent6dbd": true,
+    "runtimeSourcesEditedByThisStep": false,
+    "artIntegration": false,
+    "dependenciesChanged": false
+  },
+  "currentFrozen": {
+    "build": "20261115K3",
+    "publicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+    "files": 808,
+    "rulesSha256": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+    "processMetadata": {
+      "pid": 109072,
+      "port": 8797,
+      "root": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\.runtime\\world-v1-published\\20261115K3",
+      "sessionId": 59923,
+      "launchMode": "foreground exec session, loopback only",
+      "observedAt": "2026-11-15T13:54:04.6865230Z",
+      "publicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd"
+    }
+  },
+  "reviewer": {
+    "file": "dev/k3-review-freeze.mjs",
+    "sha256": "0fd03ebf6af51071059926d11448a263a529e6954761fc04e822d2b0669777a2",
+    "gateMatchesNewD068": true
+  },
+  "priorEvidence": [
+    {
+      "file": "output/K3-contact-skin-fix-verification.json",
+      "sha256": "17b4277c3aaff8b4909cf0dc49990b1b9c99a01d73756a77fe17f8ac02ded66b"
+    },
+    {
+      "file": "output/K3-contact-skin-freeze-plan-verification.json",
+      "sha256": "25e2518567cdcd4e34036d782cfda0fd7b4ac344934a2344a3cd4835d35fa187"
+    }
+  ],
+  "nextArchive": ".runtime/world-v1-k3-attempts/before-contact-skin",
+  "pending": {
+    "nativeAfterContactFix": true,
+    "newFreeze": true,
+    "formalRelease": false,
+    "userVisualApproval": false,
+    "fullGameAccepted": false
+  },
+  "priorProofsAndFailureLogsOverwritten": false
+}

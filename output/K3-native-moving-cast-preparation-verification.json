@@ -1,0 +1,53 @@
+{
+  "completed": true,
+  "at": "2026-11-15T13:56:57.076Z",
+  "scope": "Source-only preparation of a real native cast regression. No browser or GPU run, runtime edit, freeze, service or Blender action.",
+  "helper": {
+    "path": "dev/k3-native-moving-cast.cjs",
+    "sha256": "c99d4c41e7f2c6e7b18f3650c900fea4e59137e74ad3f2926af78e94ac8a54c7",
+    "syntaxPassed": true
+  },
+  "fixture": {
+    "path": "tests/world-v1-native-cast-observer.test.mjs",
+    "sha256": "750435c8c96c1bb1070e2500d220fe2e7f0b8e5f530d522743fa821cfec3f66a",
+    "passed": 4,
+    "failed": 0,
+    "durationMs": 59.783
+  },
+  "plannedRun": {
+    "origin": "http://127.0.0.1:8797",
+    "roomPrefix": "K3_AIM_",
+    "suggestedRawFile": "output/K3-native-moving-cast-round1.txt",
+    "controls": "Only real settings UI and keyboard. Four actual walk-then-stop heading casts, moving/turning fire, real broom takeoff then simultaneous horizontal/rise/turn water.",
+    "night": "Unique owned room-host settings button, not injected world clock",
+    "aimMode": "Default is the current QA browser selection. An initial page marker aim-reticle or aim-avatar selects it through the real UI and restores it afterward.",
+    "waiting": "Real action acceptance, effectAt, completion and shared cooldown; no fixed sleep",
+    "captures": "Every RAF: actual player-root body pose, four arm quaternion poses, existing motionSample. At10Hz: predicted self/action/control yaw, authoritative network combat projectiles, solid rendered projectile-root pose/mesh counts, effects pose and countdown. Four actual viewport screenshots.",
+    "bounded": {
+      "frames": 6000,
+      "states": 1200,
+      "keyEvents": 600,
+      "notices": 100
+    },
+    "cleanup": "Release held keys, stop observers, restore any optional aim-mode change, navigate owned page to aboutblank, detach listeners"
+  },
+  "observability": [
+    "Action has direction but no action.aimYaw field; self.aimYaw and action.direction are captured separately.",
+    "Existing review combat projectiles are authoritative network state; self/action are local prediction, explicitly distinguished.",
+    "Render projectile model roots do not expose actionId. Positions/quaternions/mesh counts and screenshots are retained without asserting an exact model-to-network-projectile association.",
+    "After release, a projectile correctly keeps its launch direction; later camera turns should affect new casts, not steer an already-flying orb.",
+    "Missing projectile/direction/windup samples remain empty/null and do not manufacture a successful zero-error pass.",
+    "This is diagnostics in a warm QA browser, not independent-device, GPU-quality, FPS or full-game acceptance."
+  ],
+  "stableRuntimeSha256": {
+    "src/park-rendering.js": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+    "src/world-v1/scene.js": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+    "src/world-v1/client.js": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+    "src/world-v1/quidditch-view-f.js": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+    "src/world-v1/game-rules.js": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+    "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7"
+  },
+  "runtimeSourcesEdited": [],
+  "nativeExecuted": false,
+  "finalAcceptance": false
+}

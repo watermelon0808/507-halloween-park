@@ -1,0 +1,22 @@
+{
+  "checkedAt": "2026-11-15T12:38:01.446Z",
+  "scope": "Same-input CPU behavior equivalence, not native rendering/FPS/WAN validation. Both modes use the same actual frozen triangles, terrain callbacks, camera helper and sparse-yaw interpolation. Current and frozen indexing function source strings are asserted identical. Only asset registration changes. Brief process overlap near the end of the baseline run means recorded CPU timings are diagnostic, not a controlled performance comparison.",
+  "baselinePath": "output/K3-camera-generic-baseline-same-input.json",
+  "candidatePath": "output/K3-camera-generic-candidate-same-input.json",
+  "frames": 674,
+  "maxPositionErrorMetres": 0,
+  "maxAllowedErrorMetres": 0,
+  "maxAngleErrorRadians": 0,
+  "softOccludersSafetyRayAndFloorCountsEqual": true,
+  "originalTrees": 5,
+  "candidateTrees": 41,
+  "originalPackedBytes": 2157984,
+  "candidatePackedBytes": 9933508,
+  "nativeSparseYawDifferencesAreNotIndexPolicyDifferences": true,
+  "sha256": {
+    "src/world-v1/scene.js": "dcf8e6f0468c16e5a515a3110bf8b8302a348368a4c81b7c10e8dddc36471757",
+    "src/world-v1/camera-raycast.js": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+    "output/K3-camera-generic-baseline-same-input.json": "d6ae790234bbd473b1f0536dbc9b8b71914c34b48ac9a37970d11b8836e90785",
+    "output/K3-camera-generic-candidate-same-input.json": "4868dfbd8625ecaed83ca862718b97eecb24bc3996e72c4d3771d259d9d7acb8"
+  }
+}

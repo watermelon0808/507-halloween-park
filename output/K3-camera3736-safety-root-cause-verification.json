@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T15:26:30.542Z",
+  "status": "root-cause-confirmed-runtime-unmodified",
+  "exactReproduction": {
+    "file": "output/K3-camera3736-safety-exact-decision-diagnostic.json",
+    "sha256": "6472fca7ae4d56dbd4635226eb14bcb933f2821a11073600019420741adfb5c1",
+    "nativeNeighborFrames": 5,
+    "positionErrorMeters": 0,
+    "raycasts": 32,
+    "floorSamples": 96,
+    "trajectoryChecks": 24,
+    "slides": 1,
+    "safety": true,
+    "actualSourceCandidates": 1607,
+    "actualVisibleCandidates": 1449
+  },
+  "fixture": {
+    "file": "output/K3-camera3736-safety-native-fixture.json",
+    "sha256": "0dcd65386b505aab2decd7d34ee880b2e58b75cff0fba2add6e9d3bf1386809f"
+  },
+  "cause": {
+    "firstObstacle": "G_SHELL_common_SHARED_E2_iron_0_-1",
+    "firstFace": 342,
+    "headToObstacleMeters": 0.10462910098906467,
+    "bodyDescendingNormally": true,
+    "terrainWasNotTheRejectReason": true,
+    "boundaryBudgetMeters": 0.3688123675731483,
+    "edge0": "Projected candidate0.40948m from previous camera exceeds0.36881m budget.",
+    "edge1": "Projected candidate0.38752m from translated camera exceeds0.36881m budget.",
+    "edge2": "Budget-feasible route around face342 is still occluded by adjacent face340 of the same authored iron detail.",
+    "axisFallback": "All6axis candidates remain blocked by real faces340/342.",
+    "finalFallback": "Hit distance about0.105m minus existing0.25m gap clamps allowance to0, so emergency recovery places camera at true head, producing2.08m world/2.11m relative jump."
+  },
+  "additionalActualGeometryEvidence": [
+    {
+      "file": "output/K3-camera3736-safety-candidate-feasibility-diagnostic.json",
+      "sha256": "4def0980d14b1991d4a0a2dfedbd0ad9f9925babc3806ba63f13f2573a8c9c6f",
+      "queries": 18,
+      "result": "Reducing proposal offset alone does not solve it. Budget-fitting edge1 points hit faces344/350 or their physical sweep crosses other real geometry; edge2 still hits340/336."
+    },
+    {
+      "file": "output/K3-camera3736-safety-bounded-feasibility-diagnostic.json",
+      "sha256": "e41b6dfa60105303ea49a9d17b8bd57eada59a3a857b91c2abb86d29f40da109",
+      "proposals": 768,
+      "actualQueries": 664,
+      "safe": 0,
+      "budgetRejectedWithoutQuery": 104,
+      "result": "664queried candidates within both allowed movement balls are all head-occluded. This finite search is not a mathematical proof of no continuous solution."
+    }
+  ],
+  "minimalNextChangeRecommendation": {
+    "primary": "Begin obstruction planning before current visibility is lost: use measured head displacement/dt to test a short bounded future head path on descent, derive candidate routes from actual hit faces, and move camera early within existing Cartesian/rotation budgets. Every accepted output still needs present-head LOS, physical camera sweep and real terrain checks.",
+    "whyNotOnlyMoreCurrentFrameAxes": "At this late frame even768bounded candidate proposals found no valid view; merely adding axes or reducing a plane padding has no demonstrated solution.",
+    "adjacentFaceHandling": "If a boundary candidate hits another face, retain/reconsider that actual blocking silhouette rather than treating only the first triangle as the complete obstacle.",
+    "alternativeOnlyIfNeeded": "If no safe continuous route exists for actual head contact, a strictly local fade for explicitly authored small decorative occluders may preserve view. It must not infer all iron meshes are decorative or exempt structural walls/rails generically.",
+    "notAuthorizedYet": true,
+    "noRuntimeFixClaim": true
+  },
+  "preserved": {
+    "physicsRadiusWallGapTerrainAndSafetyThresholds": true,
+    "oldMasterFrozenSourceAndRawUnchanged": true,
+    "runtimeHelpersAndTestsUnmodified": true,
+    "noBrowserGpuFullSuiteOrLargePhysicsReplay": true
+  },
+  "remaining": "Parent checkpoint first; any proposed repair still needs actual-source regression using this failure, nearby thin-wall/terrain tests and a new frozen native route."
+}

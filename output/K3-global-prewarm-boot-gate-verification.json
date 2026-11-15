@@ -1,0 +1,51 @@
+{
+  "completed": true,
+  "at": "2026-11-15T13:01:49.862Z",
+  "mutationScope": [
+    "src/world-v1/client.js",
+    "tests/world-v1-global-prewarm-k3.test.mjs"
+  ],
+  "client": {
+    "beforeSha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+    "afterSha256": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+    "modifiedUtc": "2026-11-15T13:01:12.394Z",
+    "priorReconstructionSha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+    "exactlyOneAwaitAndExplanatoryCommentAdded": true
+  },
+  "sourceFlow": [
+    "Existing lake/effects/character/first-hand prewarm remains unchanged",
+    "Await loadFishingView and attach its real scene objects",
+    "Await stage.renderer.compileAsync(stage.scene,stage.camera) using the same renderer and live scene",
+    "Only after the await, set entry disabled=false/ready=true and build map"
+  ],
+  "tests": {
+    "file": "tests/world-v1-global-prewarm-k3.test.mjs",
+    "sha256": "f7b13b4a10451cc6df4d61ac4eb725965bb8a534ce92b98aec97ade31a86e91a",
+    "pass": 3,
+    "fail": 0,
+    "durationMs": 105.2778,
+    "log": "output/K3-global-prewarm-boot-gate-tests.log",
+    "logSha256": "f785a66880c209bd273d8b267d83ac9a8f0a175d64de9a80ff893b8d43822130",
+    "scope": "Actual boot-tail execution with controlled async renderer boundaries and real Three Scene/hidden InstancedMesh CPU fixtures. No WebGL context, no GPU compilation acceptance or FPS measurement."
+  },
+  "preserved": {
+    "worldClock": true,
+    "serverAuthority": true,
+    "playerPositionAndPhysics": true,
+    "nightVisibility": true,
+    "existingWarmups": true,
+    "oldNativeReports": true,
+    "noNewRuntimeModuleOrDependency": true
+  },
+  "notPerformed": [
+    "browser/native run",
+    "Blender",
+    "service restart",
+    "freeze/publication",
+    "full suite",
+    "GPU validation"
+  ],
+  "requiresFreshNativeNightAndCameraChecks": true,
+  "originalMixed740msIncidentClaimedFixed": false,
+  "finalGameAccepted": false
+}

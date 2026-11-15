@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T13:21:26.917Z",
+  "scope": "Factual full-suite log and current source-pin record only. No new test execution, payload copy, freeze, server stop/start, HTTP/browser/GPU/native probe or runtime edit in this step.",
+  "fullRegression": {
+    "file": "output/K3-full-tests-generic-corner-prewarm.log",
+    "sha256": "2b0d2726f729646a28b57ee3794286fa2fdec0cdc14d718d3e0781b40eadfb63",
+    "tests": 1103,
+    "passed": 1103,
+    "failed": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "durationMs": 205040.7767,
+    "process": {
+      "rootReportedSessionId": 4358,
+      "closed": true,
+      "exitCode": 0,
+      "basis": "Parent-owned actual full-suite execution; final log summary independently checked here."
+    },
+    "sourcePinTimingBasis": "Parent reports these client/camera sources stable through the complete run. This step hashes current files; the log does not itself embed a source snapshot at process launch."
+  },
+  "separateWireFixture": {
+    "includedIn1103FullRun": false,
+    "doNotReportAs1107FullRun": true,
+    "evidenceFile": "output/K3-native-wire-observer-preparation-verification.json",
+    "evidenceSha256": "a72a4cb07b06fe99db3678310e7a8c54e52e633a1faf10e526ee9c0219ac46fd",
+    "fixtureFile": "tests/world-v1-native-wire-observer.test.mjs",
+    "fixtureSha256": "db69be42fd89c03d4b605e9c14bfcc7550c557798573ac0f05935d1b5de9bc8a",
+    "testNames": [
+      "actual helper observes only an exact joined room and its welcome self, then removes listeners",
+      "raw receipt and approximate browser alignment retain independent clocks and end calibration",
+      "record, retained-byte and frame caps are explicit; malformed or gzip buffers are not silently accepted",
+      "wire is opt-in, preserves the original room by default, attaches before goto, and does not patch native sockets"
+    ],
+    "passed": 4,
+    "failed": 0,
+    "durationMs": 87.7732,
+    "executedAgainDuringThisStep": false
+  },
+  "sourcePatches": [
+    {
+      "file": "world-v1-server.mjs",
+      "sha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+      "frozenSha256": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+      "frozenSha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+      "changedSinceCurrentFrozen": true
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+      "frozenSha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+      "frozenSha256": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/input-edges.js",
+      "sha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+      "frozenSha256": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/terrain-rules.js",
+      "sha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+      "frozenSha256": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/camera-comfort.js",
+      "sha256": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "frozenSha256": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/chase-camera.js",
+      "sha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+      "frozenSha256": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+      "changedSinceCurrentFrozen": true
+    },
+    {
+      "file": "src/world-v1/scene.js",
+      "sha256": "dcf8e6f0468c16e5a515a3110bf8b8302a348368a4c81b7c10e8dddc36471757",
+      "frozenSha256": "dcf8e6f0468c16e5a515a3110bf8b8302a348368a4c81b7c10e8dddc36471757",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/model-lifetime.js",
+      "sha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+      "frozenSha256": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/authored-transforms.js",
+      "sha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+      "frozenSha256": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/camera-raycast.js",
+      "sha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+      "frozenSha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js",
+      "sha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+      "frozenSha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json",
+      "sha256": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+      "frozenSha256": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+      "changedSinceCurrentFrozen": false
+    },
+    {
+      "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json",
+      "sha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+      "frozenSha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+      "changedSinceCurrentFrozen": false
+    }
+  ],
+  "sourceConstraints": {
+    "reviewedRuntimeAndAttributionFiles": 15,
+    "changedSinceD524": [
+      "src/world-v1/chase-camera.js",
+      "src/world-v1/client.js"
+    ],
+    "changedSince5927": [
+      "src/world-v1/camera-raycast.js",
+      "src/world-v1/chase-camera.js",
+      "src/world-v1/client.js",
+      "src/world-v1/scene.js"
+    ],
+    "remaining13RuntimeFilesMatchCurrentFrozenExactly": true,
+    "currentAndFrozenPackageLockUnchanged": true,
+    "newRuntimeLibraryOrDependencyAdded": false,
+    "artRebuildOrNewAssetIntegrationByThisStep": false
+  },
+  "currentFrozen": {
+    "build": "20261115K3",
+    "publicationSha256": "d524a9f3565ca4f2b02882f8c5eb18f9bd217140dde7d0b43eb8ba2d4639de86",
+    "files": 804,
+    "oldCodeStillServed": true,
+    "sourceDifferencesNotYetFrozen": [
+      "src/world-v1/chase-camera.js",
+      "src/world-v1/client.js"
+    ],
+    "processMetadata": {
+      "pid": 102656,
+      "port": 8797,
+      "root": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\.runtime\\world-v1-published\\20261115K3",
+      "sessionId": 12855,
+      "launchMode": "foreground exec session, loopback only",
+      "observedAt": "2026-11-15T12:54:28.9748262Z",
+      "publicationSha256": "d524a9f3565ca4f2b02882f8c5eb18f9bd217140dde7d0b43eb8ba2d4639de86"
+    },
+    "allPayloadHashesRerunThisStep": false
+  },
+  "pendingAcceptance": {
+    "newCandidateNativePending": true,
+    "fullGameAccepted": false,
+    "fullFrameRateAccepted": false,
+    "fullMovementStabilityAccepted": false,
+    "formalRelease": false,
+    "userVisualApproval": false,
+    "oldD524WireCaptureInProgressReportedByParent": true,
+    "freezeAndRestartWaitForParentWireCompletion": true
+  },
+  "nextPlan": [
+    "Wait for parent to confirm the old d524 wire capture has finished.",
+    "Before any stop, verify the exact owned loopback8797 listener/process, absolute frozen/archive paths, d524 manifest and API build; preserve the current freeze/review/process evidence under new unique filenames.",
+    "Archive d524 without overwrite, freeze the four approved runtime changes relative to5927, independently review the new publication, and launch only its owned loopback8797 foreground session.",
+    "Update candidate metadata and report QA-ready; parent owns native testing and any later public switch."
+  ],
+  "priorProofsAndLogsOverwritten": false
+}

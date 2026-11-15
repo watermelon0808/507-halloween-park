@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:43:43.829Z",
+  "status": "source-prepared-not-run",
+  "helper": {
+    "file": "dev/k3-native-full-lake-show.cjs",
+    "sha256": "acffdbd99815e5e1515f189c070e887d300edbb8b4b16478a1f2033cf12b4316",
+    "bytes": 15676,
+    "nodeSyntaxCheckPassed": true,
+    "originalSource": {
+      "file": "output/K3-native-full-lake-show-before-clear-lookout.cjs",
+      "sha256": "dec460d3aa02715921f779a56b0f6d3a3084a1231715eb7781eb5f0323bac9fd"
+    },
+    "originalDefaultFireworkCommandScheduleAndCleanupBodyByteUnchanged": true,
+    "flags": {
+      "clearLookout": "Initial owned page URL marker contains clear-lookout: after real map/V/aim, hold only normal D until actual signed right-axis progress reaches6.5m; record trace, stop at8second/8m/non-grounded/non-walk/action safety limits, release D, re-aim with real arrow keys.",
+      "previewOnly": "Initial marker contains preview-only: one PNG after real water/map/first-person/look setup; do not issue host fireworks command, then release keys and leave owned QA page.",
+      "default": "Neither marker: original dock-entry route,5firework captures+cleanup and65second full show unchanged."
+    }
+  },
+  "checks": {
+    "pureActualStrafeFunctionMock": [
+      {
+        "name": "6.5m signed normal strafe releases D and records actual final position",
+        "completed": true,
+        "signedProgressMeters": 6.6,
+        "error": null,
+        "traceRows": 3,
+        "keysReleased": true
+      },
+      {
+        "name": "blocked position times out without teleport or held D",
+        "completed": false,
+        "signedProgressMeters": 0,
+        "error": "Normal D could not reach6.5m; keep the actual blocked view.",
+        "traceRows": 101,
+        "keysReleased": true
+      },
+      {
+        "name": "loss of floor support stops normal D safely",
+        "completed": false,
+        "signedProgressMeters": 0.20000000000000498,
+        "error": "Normal D left safe standing/walking state; stop without relocating.",
+        "traceRows": 1,
+        "keysReleased": true
+      }
+    ],
+    "noBrowserOrGameExecuted": true,
+    "noNewGlobalTestFiles": true
+  },
+  "visualEvidenceRound1": {
+    "observations": {
+      "file": "output/K3-native-full-lake-show-round1-observations.json",
+      "sha256": "146f92ce755372f9177e3849223676b4ae5d2123fe84293d3f3d96449b1f253d"
+    },
+    "completed": true,
+    "wireDrops": 0,
+    "errors": [],
+    "consoleErrors": [],
+    "images": [
+      {
+        "file": "output/playwright/K3-full-lake-mwhxozdo_3jl655-fireworks-age06.png",
+        "sha256": "baf783aa048a17d3245955e679d9c4d9014d5d7e2d20dbda75d4a379734e8d5b",
+        "width": 1600,
+        "height": 900,
+        "ageBefore": 6.569000005722046,
+        "ageAfter": 6.790999889373779,
+        "quality": "medium",
+        "position": {
+          "x": 62,
+          "y": 4.025000095367432,
+          "z": -235
+        },
+        "actuallyViewedByThisAgent": true
+      },
+      {
+        "file": "output/playwright/K3-full-lake-mwhxozdo_3jl655-fireworks-age57.png",
+        "sha256": "ccf1c96358803d4994ff34cd67eaf2537242c37ac69721e3157e38dbce80e5a5",
+        "width": 1600,
+        "height": 900,
+        "ageBefore": 57.07800006866455,
+        "ageAfter": 57.30999994277954,
+        "quality": "medium",
+        "position": {
+          "x": 62,
+          "y": 4.025000095367432,
+          "z": -235
+        },
+        "actuallyViewedByThisAgent": true
+      },
+      {
+        "file": "output/playwright/K3-full-lake-mwhxozdo_3jl655-fireworks-age64.png",
+        "sha256": "49efacc8adc5954686671b8ebf307824dbeeda50d6ee80434a27b251611587de",
+        "width": 1600,
+        "height": 900,
+        "ageBefore": 64.1029999256134,
+        "ageAfter": 64.32100009918213,
+        "quality": "medium",
+        "position": {
+          "x": 62,
+          "y": 4.025000095367432,
+          "z": -235
+        },
+        "actuallyViewedByThisAgent": true
+      }
+    ],
+    "findings": [
+      {
+        "kind": "foreground-occlusion",
+        "observation": "The close moon-dock wooden sign covers much of left/centre and hides the lake-stage/water view in all3images.",
+        "limit": "This proves the entry viewpoint is poor; perspective alone does not prove incorrect world model dimensions. Test short real movement before editing geometry."
+      },
+      {
+        "kind": "regular-patterns",
+        "observation": "The bright round sky object has fine stripe/moire-like structure; age57white firework has strongly regular radial/rosette structure.",
+        "limit": "Screenshots establish visible patterns, not whether aliasing, placement, source material or geometry is the cause."
+      },
+      {
+        "kind": "composition-clipping",
+        "observation": "Some age57/64firework trails extend beyond the top/right image edges.",
+        "limit": "Reframe and preview before deciding to change show span or camera defaults."
+      },
+      {
+        "kind": "far-shore",
+        "observation": "Opposite-shore silhouettes/facades remain low contrast; floating lights/reflections are visible near the bottom.",
+        "limit": "The sign blocks enough water and stage that the overall water-curtain composition cannot be accepted from these3views."
+      },
+      {
+        "kind": "ghost-review",
+        "observation": "These3images do not present a clear inspectable ghost close view.",
+        "limit": "No ghost visual acceptance or claim that ghosts are absent."
+      }
+    ],
+    "noArtAcceptance": true
+  },
+  "runCommands": {
+    "previewMarker": "& 'C:/Users/ROG/Desktop/GPT SKILL LIST/Playwright.cmd' -s=K3-CANVAS-QA goto 'about:blank#clear-lookout-preview-only'",
+    "run": "& 'C:/Users/ROG/Desktop/GPT SKILL LIST/Playwright.cmd' -s=K3-CANVAS-QA run-code --filename dev/k3-native-full-lake-show.cjs",
+    "fullClearMarker": "& 'C:/Users/ROG/Desktop/GPT SKILL LIST/Playwright.cmd' -s=K3-CANVAS-QA goto 'about:blank#clear-lookout'",
+    "workingDirectory": "C:/Users/ROG/Desktop/507/halloween-park",
+    "executed": false
+  },
+  "scope": {
+    "helperSourceOnly": true,
+    "runtimeWorldLayoutOrArtEdited": false,
+    "workingMotionAvatarFilesOwnedByOtherAgentsNotHashedOrModified": true,
+    "frozenManifest": {
+      "file": ".runtime/world-v1-published/20261115K3/publication.json",
+      "sha256": "a4d67f479d843f66a6e0a7d2d4341b28d8af5bfeb5029d84669ee71c87c16294"
+    },
+    "browserGpuOrFullSuiteStarted": false,
+    "notControlledFpsAcceptance": true,
+    "round1Viewport": "1600x900 medium; distinct from older1280x720 performance probes."
+  }
+}

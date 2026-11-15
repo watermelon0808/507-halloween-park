@@ -1,0 +1,517 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T13:47:04.056Z",
+  "scope": "Independent read-only verification of final material/program cache mappings from actualrun4. The run occurred during light incident file inspection, so this record is material identity/cache-key evidence only, not a controlled timing-improvement or FPS acceptance claim.",
+  "observations": {
+    "file": "output/K3-night-fireworks-mwhvm2t1_yx9cnec8-observations.json",
+    "bytes": 1702100,
+    "sha256": "aaee2144c0ba2b1c289807dff7477d868909839ad214eb7e6f7394dd5bccec13"
+  },
+  "raw": {
+    "file": "output/K3-native-night-fireworks-profile-round4.txt",
+    "bytes": 1633812,
+    "sha256": "3416734c0ec018a2fc2cec8bde0df55f12fe8ce2950aba7c85c1a32c119f6225"
+  },
+  "rawExtractionHashMatches": true,
+  "runId": "mwhvm2t1_yx9cnec8",
+  "completed": true,
+  "qaLeft": true,
+  "sourceMetadata": {
+    "build": "20261115K3",
+    "performanceFixesK3": {
+      "baseBuild": "20261115K2",
+      "scope": [
+        "movement input timing and collision reconciliation",
+        "continuous chase-camera obstruction handling",
+        "prepared parser lifetime and static authored transforms"
+      ],
+      "sourceSha256": {
+        "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "src/world-v1/client.js": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+        "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "src/world-v1/game-rules.js": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+        "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "src/world-v1/chase-camera.js": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+        "src/world-v1/scene.js": "dcf8e6f0468c16e5a515a3110bf8b8302a348368a4c81b7c10e8dddc36471757",
+        "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "src/world-v1/camera-raycast.js": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+      },
+      "artChanged": false,
+      "formalRelease": false
+    },
+    "serverTime": 1794749011.455
+  },
+  "mappingGuard": {
+    "outsideMeasurement": true,
+    "profilerDisabled": true,
+    "observersAndRafSamplingStopped": true,
+    "glCallsAddedByMapping": 0,
+    "runtimeMutationsPerformed": false
+  },
+  "mappedCounts": {
+    "visitedObjects": 5088,
+    "renderables": 3800,
+    "uniqueMaterials": 701,
+    "cachedMaterials": 495,
+    "targetMaterials": 40,
+    "targetMeshes": 360
+  },
+  "unmappedTargetProgramIds": [],
+  "programPairs": [
+    {
+      "oldProgramId": 42,
+      "newProgramId": 140,
+      "firstObservedPhase": "night-first-no-fireworks",
+      "materialExample": {
+        "name": "LIFE_common_restrained_lantern",
+        "type": "MeshStandardMaterial",
+        "uuid": "598b6af8-608a-444a-a101-7aa04255f464",
+        "toneMapped": true,
+        "defines": {
+          "STANDARD": ""
+        }
+      },
+      "linkedMaterialCount": 12,
+      "oldFullCacheKey": "physical,STANDARD,,highp,srgb,306,512,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,4,0,0,0,8519696,8522755,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "newFullCacheKey": "physical,STANDARD,,highp,srgb-linear,306,512,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8519696,8522755,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "oldFullKeySha256": "3e7db7ac54ce62d87f73a88d1a03cb40c4ef3df573af118ca0838cd416425df6",
+      "newFullKeySha256": "b3f7fc1ec1b14070a5f53dde23e2c272b6ed09f40d89a68a19ecdcc489653f16",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 4,
+          "old": "srgb",
+          "new": "srgb-linear"
+        },
+        {
+          "parameter": "toneMapping",
+          "tokenIndex": 49,
+          "old": "4",
+          "new": "0"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "0",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    },
+    {
+      "oldProgramId": 36,
+      "newProgramId": 141,
+      "firstObservedPhase": "night-first-no-fireworks",
+      "materialExample": {
+        "name": "STREET_F_common_glass_diffusers",
+        "type": "MeshStandardMaterial",
+        "uuid": "b42399bc-7efe-417f-bf71-d4e9485f5828",
+        "toneMapped": true,
+        "defines": {
+          "STANDARD": ""
+        }
+      },
+      "linkedMaterialCount": 1,
+      "oldFullCacheKey": "physical,STANDARD,,highp,srgb,306,512,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,4,0,0,0,8522768,8522755,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "newFullCacheKey": "physical,STANDARD,,highp,srgb-linear,306,512,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8522768,8522755,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "oldFullKeySha256": "ae9aaf1b006e5e8db387bdba9e8a54f59cff1d5e158e6d19e607af4e1e0092f1",
+      "newFullKeySha256": "746e0d08b821b353d197e4e04e19f9454bb0cca37252a2d03aa2bcc3460aafc5",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 4,
+          "old": "srgb",
+          "new": "srgb-linear"
+        },
+        {
+          "parameter": "toneMapping",
+          "tokenIndex": 49,
+          "old": "4",
+          "new": "0"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "0",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    },
+    {
+      "oldProgramId": 56,
+      "newProgramId": 142,
+      "firstObservedPhase": "night-first-no-fireworks",
+      "materialExample": {
+        "name": "FESTIVAL_real_unlit_cavity",
+        "type": "MeshStandardMaterial",
+        "uuid": "4de6085b-7b68-4452-a003-149083a00a80",
+        "toneMapped": true,
+        "defines": {
+          "STANDARD": ""
+        }
+      },
+      "linkedMaterialCount": 5,
+      "oldFullCacheKey": "physical,STANDARD,,highp,srgb,306,512,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,4,0,0,0,8519697,8522755,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "newFullCacheKey": "physical,STANDARD,,highp,srgb-linear,306,512,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8519697,8522755,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "oldFullKeySha256": "1939f188d08baa34e87da89da0132e806ea9307637830404fc456b300cfa3e90",
+      "newFullKeySha256": "8893098d3d63620871839ee2e3345c4659426d79fcd0f0bd5967ffdd769eec03",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 4,
+          "old": "srgb",
+          "new": "srgb-linear"
+        },
+        {
+          "parameter": "toneMapping",
+          "tokenIndex": 49,
+          "old": "4",
+          "new": "0"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "0",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    },
+    {
+      "oldProgramId": 68,
+      "newProgramId": 143,
+      "firstObservedPhase": "night-first-no-fireworks",
+      "materialExample": {
+        "name": "ARRIVAL_lunar_night",
+        "type": "MeshStandardMaterial",
+        "uuid": "c0cfdba5-eaa9-458d-8e1d-11c4b7d83849",
+        "toneMapped": true,
+        "defines": {
+          "STANDARD": ""
+        }
+      },
+      "linkedMaterialCount": 1,
+      "oldFullCacheKey": "physical,STANDARD,,highp,srgb,306,512,uv,false,false,false,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,4,0,0,0,8519696,8522755,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "newFullCacheKey": "physical,STANDARD,,highp,srgb-linear,306,512,uv,false,false,false,false,false,false,uv,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8519696,8522755,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "oldFullKeySha256": "cb521343cf80338bce01f4945ccd0e6ab357123a543bb64366b6cd94e310519b",
+      "newFullKeySha256": "2c19cb030acac078ef69751f16d1259b29a69e79831f05c91c0fd66bbaf32233",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 4,
+          "old": "srgb",
+          "new": "srgb-linear"
+        },
+        {
+          "parameter": "toneMapping",
+          "tokenIndex": 49,
+          "old": "4",
+          "new": "0"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "0",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    },
+    {
+      "oldProgramId": 106,
+      "newProgramId": 144,
+      "firstObservedPhase": "night-first-no-fireworks",
+      "materialExample": {
+        "name": "GHOST_K_soft_milk_white_unlit",
+        "type": "MeshBasicMaterial",
+        "uuid": "ba140903-1303-432e-8ff9-77798828a9d6",
+        "toneMapped": false,
+        "defines": {}
+      },
+      "linkedMaterialCount": 9,
+      "oldFullCacheKey": "basic,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,true,false,5,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8391685,8389827,srgb,ghost-k-native-unlit-soft-volume-v2",
+      "newFullCacheKey": "basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,true,false,5,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8391685,8389827,srgb,ghost-k-native-unlit-soft-volume-v2",
+      "oldFullKeySha256": "eb1105e1cee244771a60760aac9877358d1562110cf2071d0010d95655bb6d56",
+      "newFullKeySha256": "c3ea35b05124d7cfb853e19f9246d17aaefaf9c8f4d6808f49815922bf57979c",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 2,
+          "old": "srgb",
+          "new": "srgb-linear"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "5",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    },
+    {
+      "oldProgramId": 107,
+      "newProgramId": 145,
+      "firstObservedPhase": "night-first-no-fireworks",
+      "materialExample": {
+        "name": "GHOST_K_dark_matte_features_unlit",
+        "type": "MeshBasicMaterial",
+        "uuid": "2c6e70aa-da4d-4162-a277-654eee0473e0",
+        "toneMapped": false,
+        "defines": {}
+      },
+      "linkedMaterialCount": 9,
+      "oldFullCacheKey": "basic,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8388609,8389635,srgb,ghost-k-native-unlit-soft-volume-v2",
+      "newFullCacheKey": "basic,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,0,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8388609,8389635,srgb,ghost-k-native-unlit-soft-volume-v2",
+      "oldFullKeySha256": "cd5a015eae73df0f79247ce6b47227f5ace11e999ebbbb2c6482bf160a252c41",
+      "newFullKeySha256": "5eabb5cdd0a7c9bee99fafb035f5b1eb044cb7f30f88a8cab603b6da2f212df8",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 2,
+          "old": "srgb",
+          "new": "srgb-linear"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "0",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    },
+    {
+      "oldProgramId": 112,
+      "newProgramId": 146,
+      "firstObservedPhase": "night-first-no-fireworks",
+      "materialExample": {
+        "name": "",
+        "type": "ShaderMaterial",
+        "uuid": "5700dec2-e4a1-4369-bca2-b9b23ae71677",
+        "toneMapped": true,
+        "defines": {}
+      },
+      "linkedMaterialCount": 1,
+      "oldFullCacheKey": "31,32,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,4,0,0,0,8388609,8389635,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "newFullCacheKey": "31,32,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,8388609,8389635,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "oldFullKeySha256": "85e4104a2f2c35201b05ba031c5d2eb0c8a99e1a303657d8f86641c9edd8b714",
+      "newFullKeySha256": "a73c0c7d387f2552d9253aafb5de12ec05ca7ff84a9ef35016ec664ee47b3957",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 3,
+          "old": "srgb",
+          "new": "srgb-linear"
+        },
+        {
+          "parameter": "toneMapping",
+          "tokenIndex": 48,
+          "old": "4",
+          "new": "0"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "0",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    },
+    {
+      "oldProgramId": 96,
+      "newProgramId": 147,
+      "firstObservedPhase": "fireworks-alone",
+      "materialExample": {
+        "name": "",
+        "type": "ShaderMaterial",
+        "uuid": "86987ce6-ce77-4c5e-a02c-49b56138593e",
+        "toneMapped": true,
+        "defines": {}
+      },
+      "linkedMaterialCount": 1,
+      "oldFullCacheKey": "20,21,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,4,0,0,0,1024,8389633,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "newFullCacheKey": "20,21,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,1024,8389633,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "oldFullKeySha256": "1f51d986dcc200e22c896a49892c5f979673c38ddf9bed33d31ea0b22580c1ed",
+      "newFullKeySha256": "0a123d61488cbeb6f9307458076918c1ce3eee2b7469c69fdf148224998d8e34",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 3,
+          "old": "srgb",
+          "new": "srgb-linear"
+        },
+        {
+          "parameter": "toneMapping",
+          "tokenIndex": 48,
+          "old": "4",
+          "new": "0"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "0",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    },
+    {
+      "oldProgramId": 97,
+      "newProgramId": 148,
+      "firstObservedPhase": "fireworks-alone",
+      "materialExample": {
+        "name": "",
+        "type": "ShaderMaterial",
+        "uuid": "20d59090-28cb-4a4e-8d81-5c4e6a82f3e3",
+        "toneMapped": true,
+        "defines": {}
+      },
+      "linkedMaterialCount": 1,
+      "oldFullCacheKey": "22,23,highp,srgb,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,4,0,0,0,1024,8391681,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "newFullCacheKey": "22,23,highp,srgb-linear,false,,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,,true,false,0,,0,1,6,3,0,1,0,0,1,0,0,0,0,1,0,0,0,0,1024,8391681,srgb,onBeforeCompile( /* shaderobject, renderer */ ) {}",
+      "oldFullKeySha256": "f1e5fa7ad02a9eabb741bc38be121091d805785fad179136ac09b7b1afd29a59",
+      "newFullKeySha256": "ff98ccedfc1c8622fd02160632fadc39309b560f9247eb2f786b405d1d382984",
+      "differences": [
+        {
+          "parameter": "outputColorSpace",
+          "tokenIndex": 3,
+          "old": "srgb",
+          "new": "srgb-linear"
+        },
+        {
+          "parameter": "toneMapping",
+          "tokenIndex": 48,
+          "old": "4",
+          "new": "0"
+        }
+      ],
+      "lightParameters": {
+        "numDirLights": "1",
+        "numPointLights": "6",
+        "numSpotLights": "3",
+        "numHemiLights": "1",
+        "numSunLights": "0"
+      },
+      "morphTargetCount": "0",
+      "allRemainingFullKeyTokensExactlyEqual": true,
+      "encodedLightCountsAndInstancingMorphSkinningBooleanMasksEqual": true,
+      "instanceColorOrMorphTextureVariantChangeObserved": false
+    }
+  ],
+  "allNinePairsHaveOnlyColorSpaceAndApplicableToneMappingDifferences": true,
+  "ghostMaterialPairsAlreadyHadToneMappingDisabled": [
+    {
+      "old": 106,
+      "new": 144
+    },
+    {
+      "old": 107,
+      "new": 145
+    }
+  ],
+  "finalRendererContext": {
+    "visibleLights": {
+      "HemisphereLight": 1,
+      "DirectionalLight": 1,
+      "PointLight": 6,
+      "SpotLight": 3
+    },
+    "nonzeroVisibleLights": {
+      "HemisphereLight": 1,
+      "DirectionalLight": 1,
+      "PointLight": 6,
+      "SpotLight": 3
+    },
+    "toneMapping": 4,
+    "outputColorSpace": "srgb",
+    "shadowMapEnabled": true
+  },
+  "primaryImplementationEvidence": [
+    {
+      "file": "node_modules/three/src/renderers/webgl/WebGLPrograms.js",
+      "bytes": 22948,
+      "sha256": "a682663382b1437ab261f74a52f62686b0160605108f1db05639e68f062a945d"
+    },
+    {
+      "file": "node_modules/three/src/renderers/WebGLRenderer.js",
+      "bytes": 111481,
+      "sha256": "9e8740aad691246b31b3704014e8f3bbd38a8e7bf4b1b4d23868541b023cc63a"
+    },
+    {
+      "file": "node_modules/three/src/constants.js",
+      "bytes": 33518,
+      "sha256": "ac25a024c0111a38e1cb49835da36c720722fbbde440fde065871698b39d41e4"
+    },
+    {
+      "file": ".runtime/world-v1-published/20261115K3/src/park-rendering.js",
+      "bytes": 4472,
+      "sha256": "69e302aac5fca2c028ab92ed3b9d8d78671a37aefbbce27c4bc4105f0c2bc285"
+    },
+    {
+      "file": "node_modules/three/examples/jsm/postprocessing/EffectComposer.js",
+      "bytes": 8501,
+      "sha256": "4e079a5886152d7e529a59aef644e968ab4d32c6a33ce016b36bf29b2eac26f7"
+    }
+  ],
+  "parameterInterpretation": {
+    "srgb": "SRGBColorSpace/default output framebuffer variant",
+    "srgbLinear": "LinearSRGBColorSpace/working-space offscreen render variant",
+    "toneMapping4": "ACESFilmicToneMapping",
+    "toneMapping0": "NoToneMapping",
+    "installedThreeVersion": "0.186.1"
+  },
+  "confirmedFinding": "All seven newly observed night programs and both fireworks programs have a previously cached same-material predecessor whose full key differs only in outputColorSpace, plus toneMapping for toneMapped materials. Encoded geometry/instancing/morph/skinning/defines/light counts remain equal. The frozen renderer pipeline uses a HalfFloat EffectComposer target; its linear offscreen variants differ from the direct-framebuffer compile variants.",
+  "causalBoundary": "The missing program-variant parameters and material identities are directly established by the cached keys and installed renderer implementation. This does not prove that all measured stall time was exclusively shader compilation.",
+  "controlledTimingComparison": false,
+  "actualNewRenderTargetPrewarmFixGpuTested": false,
+  "runtimeFixAcceptance": false,
+  "sourceOrMaterialModifiedByThisAudit": false,
+  "browserOrProfilerStartedByThisAudit": false,
+  "limits": [
+    "Material-program cache membership identifies shared-material users, not one exact draw/pass binding.",
+    "FirstObservedAt is the existing CPU-side sampling observation, not a GPU compiler timestamp.",
+    "Final cached parameters and mesh features are final-state values; equality here is established from the full old/new program keys, not inferred from final flags.",
+    "The captured game physics is still the frozena97 source; later source-only physics/render-target changes are not validated by this capture."
+  ]
+}

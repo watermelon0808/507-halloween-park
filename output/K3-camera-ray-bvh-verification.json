@@ -1,0 +1,1900 @@
+{
+  "checkedAt": "2026-11-15T10:34:17.622Z",
+  "passed": true,
+  "scope": "Actual frozen K3 gate geometry, CPU-only isolated official module; no browser/GPU/service/source modification or package installation. Camera rays plus door probes, all three sides and near/far clips. Scene visibility is a reconstruction, not browser-captured per-object flags.",
+  "moduleSha256": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+  "candidateCounts": {
+    "source": 1607,
+    "visible": 1607
+  },
+  "expectedCandidates": {
+    "sourceCandidates": 1607,
+    "visibleCandidates": 1449,
+    "raycasts": 2,
+    "floorSamples": 12,
+    "shoulderChecks": 1,
+    "shoulderClamped": false
+  },
+  "nativeFullSceneTwoRayMs": [
+    13.06049999999982,
+    5.257000000000062,
+    4.937599999999975,
+    4.802499999999782,
+    4.788099999999986,
+    4.648899999999912
+  ],
+  "acceleratedFullSceneTwoRayMs": [
+    1.320799999999963,
+    0.36980000000016844,
+    0.38049999999998363,
+    0.3079000000000178,
+    0.27939999999989595,
+    0.31239999999979773,
+    0.32569999999986976
+  ],
+  "bvhTests": [
+    {
+      "name": "ARRIVAL_arrival-gate_shared_1",
+      "version": "0.9.18",
+      "threeVersion": "186",
+      "options": {
+        "indirect": true,
+        "targetLeafSize": 16,
+        "strategy": "CENTER (default)"
+      },
+      "buildMs": 33.0136,
+      "memoryBefore": {
+        "rss": 506687488,
+        "heapTotal": 239144960,
+        "heapUsed": 97191032,
+        "external": 246595193,
+        "arrayBuffers": 206938380
+      },
+      "memoryAfter": {
+        "rss": 500449280,
+        "heapTotal": 238358528,
+        "heapUsed": 97168600,
+        "external": 228758179,
+        "arrayBuffers": 199287331
+      },
+      "heapDeltaBytes": -22432,
+      "arrayBufferDeltaBytes": -7651049,
+      "packedNewBufferBytes": 1527408,
+      "packedBufferCount": 2,
+      "originalIndexObjectUnchanged": true,
+      "originalByteHashes": [
+        {
+          "name": "index",
+          "itemSize": 1,
+          "count": 447612,
+          "normalized": false,
+          "type": "Uint32Array",
+          "sha256": "220ec94b48f0d3da7b11633aac1465dd04909265f477bfd4605e93e6c6d9f16d"
+        },
+        {
+          "name": "position",
+          "itemSize": 3,
+          "count": 295260,
+          "normalized": false,
+          "type": "Float32Array",
+          "sha256": "e7834bd9356fbdc88beefc1695db10a468302d35862132f2a8a1512f341c9814"
+        },
+        {
+          "name": "normal",
+          "itemSize": 3,
+          "count": 295260,
+          "normalized": false,
+          "type": "Float32Array",
+          "sha256": "5024f0234cd7a44eb438a5ead590b14206a2401b55537d5a542b1176ee279215"
+        },
+        {
+          "name": "uv",
+          "itemSize": 2,
+          "count": 295260,
+          "normalized": false,
+          "type": "Float32Array",
+          "sha256": "124d631bb5187477cefe52ba30207c6573b7bed39fb1028efaa33c306fe07067"
+        }
+      ],
+      "originalByteHashesStillMatch": true,
+      "nativeTwoRayMs": [
+        4.491800000000012,
+        4.47440000000006,
+        4.435500000000047,
+        4.593900000000076,
+        4.460900000000038,
+        4.441000000000031,
+        4.406400000000076,
+        4.505800000000136,
+        4.358200000000124
+      ],
+      "bvhTwoRayMs": [
+        0.012000000000170985,
+        0.008400000000165164,
+        0.007600000000138607,
+        0.0181999999999789,
+        0.01439999999979591,
+        0.005800000000135697,
+        0.005499999999983629,
+        0.0158000000001266,
+        0.007399999999961437
+      ],
+      "agreements": [
+        {
+          "id": "shoulder",
+          "side": 0,
+          "near": 0,
+          "far": 0.8200000000000013,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "boom",
+          "side": 0,
+          "near": 0,
+          "far": 5.461523701853,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": 24.700000762939453,
+          "bvh": 24.700000762939453
+        },
+        {
+          "id": "door-12-22-near-clipped",
+          "side": 0,
+          "near": 24.700100762939453,
+          "far": 100,
+          "native": 38.69999980926514,
+          "bvh": 38.69999980926514
+        },
+        {
+          "id": "door-12-22-far-clipped",
+          "side": 0,
+          "near": 0,
+          "far": 24.699900762939453,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": 26.821754730138228,
+          "bvh": 26.821754730138228
+        },
+        {
+          "id": "door-18-22-near-clipped",
+          "side": 0,
+          "near": 26.821854730138227,
+          "far": 100,
+          "native": 36.3580011289776,
+          "bvh": 36.3580011289776
+        },
+        {
+          "id": "door-18-22-far-clipped",
+          "side": 0,
+          "near": 0,
+          "far": 26.821654730138228,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": 26.3074630168622,
+          "bvh": 26.3074630168622
+        },
+        {
+          "id": "door-24-5.6-near-clipped",
+          "side": 0,
+          "near": 26.3075630168622,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-5.6-far-clipped",
+          "side": 0,
+          "near": 0,
+          "far": 26.3073630168622,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": 26.307463016862204,
+          "bvh": 26.307463016862204
+        },
+        {
+          "id": "door-24-12-near-clipped",
+          "side": 0,
+          "near": 26.307563016862204,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-12-far-clipped",
+          "side": 0,
+          "near": 0,
+          "far": 26.307363016862205,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": 26.307463016862204,
+          "bvh": 26.307463016862204
+        },
+        {
+          "id": "door-24-22-near-clipped",
+          "side": 0,
+          "near": 26.307563016862204,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-22-far-clipped",
+          "side": 0,
+          "near": 0,
+          "far": 26.307363016862205,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "shoulder",
+          "side": 1,
+          "near": 0,
+          "far": 0.8200000000000013,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "boom",
+          "side": 1,
+          "near": 0,
+          "far": 5.461523701853,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": 25.299999237060547,
+          "bvh": 25.299999237060547
+        },
+        {
+          "id": "door-12-22-near-clipped",
+          "side": 1,
+          "near": 25.300099237060547,
+          "far": 100,
+          "native": 39.30000019073487,
+          "bvh": 39.30000019073487
+        },
+        {
+          "id": "door-12-22-far-clipped",
+          "side": 1,
+          "near": 0,
+          "far": 25.299899237060547,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": 27.641999038349375,
+          "bvh": 27.641999038349375
+        },
+        {
+          "id": "door-18-22-near-clipped",
+          "side": 1,
+          "near": 27.642099038349375,
+          "far": 100,
+          "native": 37.17824472804613,
+          "bvh": 37.17824472804613
+        },
+        {
+          "id": "door-18-22-far-clipped",
+          "side": 1,
+          "near": 0,
+          "far": 27.641899038349376,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": 26.610734939575195,
+          "bvh": 26.610734939575195
+        },
+        {
+          "id": "door-24-5.6-near-clipped",
+          "side": 1,
+          "near": 26.610834939575195,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-5.6-far-clipped",
+          "side": 1,
+          "near": 0,
+          "far": 26.610634939575196,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": 26.610734939575195,
+          "bvh": 26.610734939575195
+        },
+        {
+          "id": "door-24-12-near-clipped",
+          "side": 1,
+          "near": 26.610834939575195,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-12-far-clipped",
+          "side": 1,
+          "near": 0,
+          "far": 26.610634939575196,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": 26.610734939575195,
+          "bvh": 26.610734939575195
+        },
+        {
+          "id": "door-24-22-near-clipped",
+          "side": 1,
+          "near": 26.610834939575195,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-22-far-clipped",
+          "side": 1,
+          "near": 0,
+          "far": 26.610634939575196,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "shoulder",
+          "side": 2,
+          "near": 0,
+          "far": 0.8200000000000013,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "boom",
+          "side": 2,
+          "near": 0,
+          "far": 5.461523701853,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": 24.700000762939453,
+          "bvh": 24.700000762939453
+        },
+        {
+          "id": "door-12-22-near-clipped",
+          "side": 2,
+          "near": 24.700100762939453,
+          "far": 100,
+          "native": 25.299999237060547,
+          "bvh": 25.299999237060547
+        },
+        {
+          "id": "door-12-22-far-clipped",
+          "side": 2,
+          "near": 0,
+          "far": 24.699900762939453,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": 26.821754730138228,
+          "bvh": 26.821754730138228
+        },
+        {
+          "id": "door-18-22-near-clipped",
+          "side": 2,
+          "near": 26.821854730138227,
+          "far": 100,
+          "native": 27.641999038349375,
+          "bvh": 27.641999038349375
+        },
+        {
+          "id": "door-18-22-far-clipped",
+          "side": 2,
+          "near": 0,
+          "far": 26.821654730138228,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": 26.3074630168622,
+          "bvh": 26.3074630168622
+        },
+        {
+          "id": "door-24-5.6-near-clipped",
+          "side": 2,
+          "near": 26.3075630168622,
+          "far": 100,
+          "native": 26.610734939575195,
+          "bvh": 26.610734939575195
+        },
+        {
+          "id": "door-24-5.6-far-clipped",
+          "side": 2,
+          "near": 0,
+          "far": 26.3073630168622,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": 26.307463016862204,
+          "bvh": 26.307463016862204
+        },
+        {
+          "id": "door-24-12-near-clipped",
+          "side": 2,
+          "near": 26.307563016862204,
+          "far": 100,
+          "native": 26.610734939575195,
+          "bvh": 26.610734939575195
+        },
+        {
+          "id": "door-24-12-far-clipped",
+          "side": 2,
+          "near": 0,
+          "far": 26.307363016862205,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": 26.307463016862204,
+          "bvh": 26.307463016862204
+        },
+        {
+          "id": "door-24-22-near-clipped",
+          "side": 2,
+          "near": 26.307563016862204,
+          "far": 100,
+          "native": 26.610734939575195,
+          "bvh": 26.610734939575195
+        },
+        {
+          "id": "door-24-22-far-clipped",
+          "side": 2,
+          "near": 0,
+          "far": 26.307363016862205,
+          "native": null,
+          "bvh": null
+        }
+      ]
+    },
+    {
+      "name": "ARRIVAL_arrival-gate_shared_11",
+      "version": "0.9.18",
+      "threeVersion": "186",
+      "options": {
+        "indirect": true,
+        "targetLeafSize": 16,
+        "strategy": "CENTER (default)"
+      },
+      "buildMs": 9.866200000000163,
+      "memoryBefore": {
+        "rss": 501202944,
+        "heapTotal": 238620672,
+        "heapUsed": 97415424,
+        "external": 215660816,
+        "arrayBuffers": 199287331
+      },
+      "memoryAfter": {
+        "rss": 501706752,
+        "heapTotal": 238620672,
+        "heapUsed": 97444000,
+        "external": 217668744,
+        "arrayBuffers": 199458203
+      },
+      "heapDeltaBytes": 28576,
+      "arrayBufferDeltaBytes": 170872,
+      "packedNewBufferBytes": 170872,
+      "packedBufferCount": 2,
+      "originalIndexObjectUnchanged": true,
+      "originalByteHashes": [
+        {
+          "name": "index",
+          "itemSize": 1,
+          "count": 62628,
+          "normalized": false,
+          "type": "Uint16Array",
+          "sha256": "d60330f5e18d82c28e96e210c2860a0f26b2bbfc219947e2685e6ccd26ae2979"
+        },
+        {
+          "name": "position",
+          "itemSize": 3,
+          "count": 22136,
+          "normalized": false,
+          "type": "Float32Array",
+          "sha256": "2e104fce1b03b2f45c535a8a08a4d32bdeef443e8306a2d05060035dba7e3dff"
+        },
+        {
+          "name": "normal",
+          "itemSize": 3,
+          "count": 22136,
+          "normalized": false,
+          "type": "Float32Array",
+          "sha256": "3f51c5242632741a5633c273397cc75b9e24de0656c84bdb84d788036360cce5"
+        },
+        {
+          "name": "uv",
+          "itemSize": 2,
+          "count": 22136,
+          "normalized": false,
+          "type": "Float32Array",
+          "sha256": "b12fb49086d9f28835bf6a23c5df37241b6a3dee9d864c25391a2896cea5ff18"
+        }
+      ],
+      "originalByteHashesStillMatch": true,
+      "nativeTwoRayMs": [
+        0.5818000000001575,
+        0.5915999999999713,
+        0.6135999999999058,
+        0.5796000000000276,
+        0.5748000000000957,
+        0.7375999999999294,
+        0.5946999999998752,
+        0.5868000000000393,
+        0.5931000000000495
+      ],
+      "bvhTwoRayMs": [
+        0.0027999999999792635,
+        0.003500000000030923,
+        0.003400000000056025,
+        0.0020999999999276042,
+        0.0020999999999276042,
+        0.012899999999945067,
+        0.003400000000056025,
+        0.002900000000181535,
+        0.0040999999998803105
+      ],
+      "agreements": [
+        {
+          "id": "shoulder",
+          "side": 0,
+          "near": 0,
+          "far": 0.8200000000000013,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "boom",
+          "side": 0,
+          "near": 0,
+          "far": 5.461523701853,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": 27.36051751635811,
+          "bvh": 27.36051751635811
+        },
+        {
+          "id": "door-18-5.6-near-clipped",
+          "side": 0,
+          "near": 27.36061751635811,
+          "far": 100,
+          "native": 36.58383581797282,
+          "bvh": 36.58383581797282
+        },
+        {
+          "id": "door-18-5.6-far-clipped",
+          "side": 0,
+          "near": 0,
+          "far": 27.360417516358112,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-5.6",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-12",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-22",
+          "side": 0,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "shoulder",
+          "side": 1,
+          "near": 0,
+          "far": 0.8200000000000013,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "boom",
+          "side": 1,
+          "near": 0,
+          "far": 5.461523701853,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": 27.416162923290756,
+          "bvh": 27.416162923290756
+        },
+        {
+          "id": "door-18-5.6-near-clipped",
+          "side": 1,
+          "near": 27.416262923290756,
+          "far": 100,
+          "native": 36.6394834373162,
+          "bvh": 36.6394834373162
+        },
+        {
+          "id": "door-18-5.6-far-clipped",
+          "side": 1,
+          "near": 0,
+          "far": 27.416062923290756,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-5.6",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-12",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-22",
+          "side": 1,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "shoulder",
+          "side": 2,
+          "near": 0,
+          "far": 0.8200000000000013,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "boom",
+          "side": 2,
+          "near": 0,
+          "far": 5.461523701853,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--24-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--18-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--12-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door--6-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-0-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-6-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-12-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": 27.36051751635811,
+          "bvh": 27.36051751635811
+        },
+        {
+          "id": "door-18-5.6-near-clipped",
+          "side": 2,
+          "near": 27.36061751635811,
+          "far": 100,
+          "native": 27.416162923290756,
+          "bvh": 27.416162923290756
+        },
+        {
+          "id": "door-18-5.6-far-clipped",
+          "side": 2,
+          "near": 0,
+          "far": 27.360417516358112,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-18-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-5.6",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-12",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        },
+        {
+          "id": "door-24-22",
+          "side": 2,
+          "near": 0,
+          "far": 100,
+          "native": null,
+          "bvh": null
+        }
+      ]
+    }
+  ],
+  "globalMeshPrototypeModified": false,
+  "explicitGc": true,
+  "originalAttributesAndIndicesUnchanged": true,
+  "runtimeSourcesModified": false,
+  "packageInstalled": false
+}

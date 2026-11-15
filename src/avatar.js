@@ -149,6 +149,53 @@ function heldHandSolver(solve){
   };
 }
 
+// Network actions may first arrive partway through their absolute pose. Blend
+// only semantic transitions from the joints actually shown, never the action
+// clock: projectiles, contact and cooldowns keep their existing release times.
+function armPoseTransition(left, right) {
+  const nodes = [left.upper, left.lower, right.upper, right.lower];
+  const shown = nodes.map(node => node.quaternion.clone());
+  const from = shown.map(q => q.clone()), targets = shown.map(q => q.clone());
+  const duration = .12, result = { visible: false, left: 0, right: 0 };
+  let seen = false, displayed = false, requested = false, previousKey = '', previousTime = null, elapsed = duration;
+  let fromLeft = 0, fromRight = 0;
+  return {
+    capture() { if (displayed) nodes.forEach((node, i) => shown[i].copy(node.quaternion)); },
+    hide() { displayed = requested = result.visible = false; },
+    apply(dt, time, key, visible, leftGrip, rightGrip) {
+      if (!visible && !displayed && seen) { result.visible = false; return result; }
+      const delta = Number.isFinite(dt) ? Math.max(0, Math.min(dt, .1)) : 0;
+      if (!seen) {
+        seen = true; previousKey = key; requested = visible;
+      } else if (key !== previousKey || visible !== requested || Number.isFinite(time) && time < previousTime) {
+        shown.forEach((q, i) => from[i].copy(q));
+        fromLeft = result.left; fromRight = result.right; elapsed = 0;
+        previousKey = key; requested = visible;
+      }
+      previousTime = Number.isFinite(time) ? time : previousTime;
+      elapsed = Math.min(duration, elapsed + delta);
+      const progress = elapsed / duration, weight = progress * progress * (3 - 2 * progress);
+      nodes.forEach((node, i) => {
+        if (elapsed < duration) {
+          targets[i].copy(node.quaternion);
+          node.quaternion.slerpQuaternions(from[i], targets[i], weight);
+        }
+        shown[i].copy(node.quaternion);
+      });
+      result.left = elapsed < duration ? THREE.MathUtils.lerp(fromLeft, leftGrip, weight) : leftGrip;
+      result.right = elapsed < duration ? THREE.MathUtils.lerp(fromRight, rightGrip, weight) : rightGrip;
+      displayed = result.visible = visible || elapsed < duration;
+      return result;
+    },
+  };
+}
+
+function armPoseKey(action, time, mode, broom, seated, handTargets, wave, conversing = false) {
+  const active = isActionBusy(action, time) ? `${action.kind}:${action.id ?? action.startAt}` : 'idle';
+  // Mark entry into an IK role; animated/new target vectors do not restart it.
+  return `${active}|${mode}|${!!broom}|${!!seated}|${!!handTargets?.left}|${!!handTargets?.right}|${!!wave}|${!!conversing}`;
+}
+
 export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
   const group = new THREE.Group();
   group.name = npc ? 'skeleton-npc' : 'skeleton-player';
@@ -244,6 +291,7 @@ export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
   const solveHeld=heldHandSolver(solveArm),shaftDirection=new THREE.Vector3();
   const leftGrip = broomModel.getObjectByName('broom-grip-left');
   const rightGrip = broomModel.getObjectByName('broom-grip-right');
+  let armTransition;
 
   function grip(arm, marker, side) {
     marker.getWorldPosition(target);
@@ -252,6 +300,7 @@ export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
   }
 
   function update(dt, { moving = false, running = false, seated = false, wave = false, conversing = false, time = 0, broom = false, flightMoving = false, flightBank = 0, action = null, handTargets = null, handGrip = null, gripAxis = null, mode = 'walk' } = {}) {
+    armTransition?.capture();
     const delta = Number.isFinite(dt) ? Math.max(0, dt) : 0;
     const blend = 1 - Math.exp(-Math.min(delta, 0.1) * 12);
     conversation = THREE.MathUtils.lerp(conversation, conversing && !seated ? 1 : 0, blend);
@@ -353,10 +402,12 @@ export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
       return casting?THREE.MathUtils.lerp(value,castGrip,pose.weight):value;
     };
     gripLeft=transfer?wanted('left'):THREE.MathUtils.lerp(gripLeft,wanted('left'),blend);gripRight=transfer?wanted('right'):THREE.MathUtils.lerp(gripRight,wanted('right'),blend);
-    updateSkeletonHands(group,{grip:{left:gripLeft,right:gripRight}});
+    const displayed = armTransition?.apply(delta, time, armPoseKey(action, time, mode, broom, seated, handTargets, wave, conversing), true, gripLeft, gripRight);
+    updateSkeletonHands(group,{grip:{left:displayed?.left??gripLeft,right:displayed?.right??gripRight}});
   }
 
   update(0);
+  armTransition = armPoseTransition(leftArm, rightArm);
   const unregisterArt=registerSkeletonArt({group,body,head,eyes,leftArm,rightArm,leftLeg,rightLeg},{accent,npc});
   // Geometry and materials are shared; removing an avatar must not dispose them.
   return { group, update, getHandPosition(side = 'right', target = new THREE.Vector3()) {
@@ -371,9 +422,13 @@ export function createSkeleton({ accent = 0xf39c55, npc = false } = {}) {
 export function createFirstPersonHands(camera) {
   const group = new THREE.Group(); group.name = 'skeleton-first-person-hands'; group.position.set(0, -1.745, -.18); group.visible = false; camera.add(group);
   const arms = { left: limb(group, -1), right: limb(group, 1) }, solve = armSolver(), target = new THREE.Vector3();
+  for (const [name, side] of [['left', -1], ['right', 1]]) {
+    arms[name].upper.rotation.z = side * .055; arms[name].lower.rotation.x = -.13;
+  }
   let greeting = 0;
   let gripLeft=0,gripRight=0;
   const solveHeld=heldHandSolver(solve);
+  const armTransition = armPoseTransition(arms.left, arms.right);
   // Shared skeleton geometry is reused; the camera rig adds no prop or body mesh.
   group.traverse(object => { if (object.isMesh) object.castShadow = false; });
   const unregisterArt=registerSkeletonArt({group,leftArm:arms.left,rightArm:arms.right},{firstPerson:true});
@@ -382,12 +437,18 @@ export function createFirstPersonHands(camera) {
     getHandPosition(side = 'right', target = new THREE.Vector3()) { return arms[side]?.hand.getWorldPosition(target) ?? null; },
     getHandQuaternion(side = 'right', target = new THREE.Quaternion()) { return arms[side]?.hand.getWorldQuaternion(target) ?? null; },
     update(dt, { active = false, seated = false, action = null, time = 0, handTargets = null, handGrip = null, gripAxis = null, handWeight = 1, broom = false, mode = 'walk', wave = false } = {}) {
+      armTransition.capture();
+      const delta = Number.isFinite(dt) ? Math.max(0, dt) : 0;
       const pose = getActionPose(action, time), transfer = pose.ride, busy = isActionBusy(action, time);
       const seatBlend = transfer?.seatBlend ?? Number(Boolean(seated));
       const swimming = ['swim', 'dive'].includes(mode);
       greeting = THREE.MathUtils.lerp(greeting, wave && !busy && !handTargets && !broom && !swimming ? 1 : 0, 1 - Math.exp(-Math.max(0, Math.min(Number.isFinite(dt) ? dt : 0, .1)) * 12));
-      group.visible = !!active && (busy || seated || transfer?.handWeight > .001 || !!handTargets || broom || swimming || greeting > .01);
-      if (!group.visible) return;
+      if (!active) {
+        armTransition.hide();
+        armTransition.apply(0, time, armPoseKey(null, time, 'walk', false, false, null, false), false, gripLeft, gripRight);
+        group.visible = false; return;
+      }
+      const requestedVisible = !!active && (busy || seated || transfer?.handWeight > .001 || !!handTargets || broom || swimming || greeting > .01);
       for (const [name, side] of [['left', -1], ['right', 1]]) {
         const arm = arms[name]; arm.upper.rotation.set(.55 * seatBlend, 0, side * .055); arm.lower.rotation.set(-.13, 0, 0);
         const grip = handTargets?.[name];
@@ -402,7 +463,7 @@ export function createFirstPersonHands(camera) {
         else if (swimming) { arm.upper.rotation.set(.65 + Math.sin(time * 3.2 + side) * .65, 0, side * .48); arm.lower.rotation.x = -.65; }
         else if (name === 'right' && greeting > .01) { target.set(.4 + Math.sin(time * 8) * .045, 1.67, -.35); solve(arm, target, side, greeting); }
       }
-      const blend=1-Math.exp(-Math.min(Math.max(dt,0),.1)*12),goal=handGrip??(transfer||seated ? .12 :broom?1:handTargets ? .35 :action?.kind==='element-fire' ? .85*pose.weight :action?.kind==='giant' ? .9*pose.weight :action?.kind==='element-lightning' ? .3*pose.weight :0);
+      const blend=1-Math.exp(-Math.min(delta,.1)*12),goal=handGrip??(transfer||seated ? .12 :broom?1:handTargets ? .35 :action?.kind==='element-fire' ? .85*pose.weight :action?.kind==='giant' ? .9*pose.weight :action?.kind==='element-lightning' ? .3*pose.weight :0);
       const casting=broom&&action?.kind?.startsWith('element-'),castGrip=action?.kind==='element-fire'?.85:action?.kind==='element-lightning'?.3:0;
       const wanted=side=>{
         let value=typeof goal==='number'?goal:goal[side]??0;
@@ -411,7 +472,9 @@ export function createFirstPersonHands(camera) {
         return casting?THREE.MathUtils.lerp(value,castGrip,pose.weight):value;
       };
       gripLeft=transfer?wanted('left'):THREE.MathUtils.lerp(gripLeft,wanted('left'),blend);gripRight=transfer?wanted('right'):THREE.MathUtils.lerp(gripRight,wanted('right'),blend);
-      updateSkeletonHands(group,{grip:{left:gripLeft,right:gripRight}});
+      const displayed = armTransition.apply(delta, time, armPoseKey(action, time, mode, broom, seated, handTargets, wave), requestedVisible, gripLeft, gripRight);
+      group.visible = displayed.visible;
+      updateSkeletonHands(group,{grip:{left:displayed.left,right:displayed.right}});
     },
     dispose() { unregisterArt();group.removeFromParent(); },
   };

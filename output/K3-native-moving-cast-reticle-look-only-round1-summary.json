@@ -1,0 +1,208 @@
+{
+  "file": "output/K3-native-moving-cast-reticle-look-only-round1.txt",
+  "rawSha256": "b402472b7b43d11a3ee58950bb27668cde33fdba83900b50af919016d9da988f",
+  "completed": true,
+  "sourceMetadata": {
+    "build": "20261115K3",
+    "performanceFixesK3": {
+      "baseBuild": "20261115K2",
+      "scope": [
+        "movement input timing and collision reconciliation",
+        "continuous chase-camera obstruction handling",
+        "prepared parser lifetime and static authored transforms"
+      ],
+      "sourceSha256": {
+        "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "src/world-v1/client.js": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+        "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "src/world-v1/game-rules.js": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+        "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "src/world-v1/chase-camera.js": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+        "src/world-v1/scene.js": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+        "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "src/world-v1/camera-raycast.js": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+        "src/park-rendering.js": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+        "src/world-v1/quidditch-view-f.js": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+      },
+      "artChanged": false,
+      "formalRelease": false
+    },
+    "elementProjectiles": {
+      "source": "assets/production/world-v1/element-projectiles-f/editable.blend",
+      "runtime": "assets/production/world-v1/element-projectiles-f/element-projectiles.glb",
+      "runtimeSha256": "bcd427c03e68bb2e00684a7f235e0d3f71010a5f2e4471364dcccedde88cd7d3",
+      "templates": {
+        "fire": "ELEMENT_FIREBALL_ROOT",
+        "water": "ELEMENT_WATER_ROOT",
+        "ice": "ELEMENT_ICE_ROOT",
+        "shadow": "ELEMENT_SHADOW_ROOT",
+        "reaction": "ELEMENT_REACTION_SEED_ROOT"
+      }
+    }
+  },
+  "summary": [
+    {
+      "label": "stationary-0",
+      "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752059.868",
+      "mode": "walk",
+      "observedActionSamples": 23,
+      "windupSamples": 5,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 0,
+      "controlYawAtStart": 0,
+      "selfAimYawAtStart": -0.03341105617601862,
+      "bodyYawBeforeCast": 0,
+      "bodyYawAtStart": -0.021719266382356123,
+      "bodyYawAfterWindup": -0.03340354312121839,
+      "bodyYawAfterRecovery": -0.03341105617601751,
+      "bodyRecoveryVsControlRadians": -0.03341105617601751,
+      "windupDisplayedTravelMeters": 0,
+      "windupControlTurnRadians": 0,
+      "authoritativeProjectiles": [
+        {
+          "id": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752059.868:orb",
+          "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752059.868",
+          "element": "fire",
+          "startAt": 1794752060.418,
+          "direction": {
+            "x": 0.03338543322471667,
+            "y": 0.034082262082019615,
+            "z": -0.9988612577629441
+          },
+          "releaseYaw": -0.03341105617601862
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 12,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    },
+    {
+      "label": "stationary-1",
+      "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752063.7",
+      "mode": "walk",
+      "observedActionSamples": 25,
+      "windupSamples": 5,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 0,
+      "controlYawAtStart": -1.5937500000000016,
+      "selfAimYawAtStart": -1.62716105617602,
+      "bodyYawBeforeCast": -0.03341105617601751,
+      "bodyYawAtStart": -0.6272713201718877,
+      "bodyYawAfterWindup": -1.6265552256494156,
+      "bodyYawAfterRecovery": -1.6271610561760101,
+      "bodyRecoveryVsControlRadians": -0.033411056176008584,
+      "windupDisplayedTravelMeters": 0,
+      "windupControlTurnRadians": 0,
+      "authoritativeProjectiles": [
+        {
+          "id": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752063.7:orb",
+          "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752063.7",
+          "element": "fire",
+          "startAt": 1794752064.25,
+          "direction": {
+            "x": 0.9978318827103518,
+            "y": 0.03408226208201964,
+            "z": 0.05630216033232895
+          },
+          "releaseYaw": -1.62716105617602
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 13,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    },
+    {
+      "label": "stationary-2",
+      "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752067.502",
+      "mode": "walk",
+      "observedActionSamples": 25,
+      "windupSamples": 6,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 0,
+      "controlYawAtStart": 3.0206853071795803,
+      "selfAimYawAtStart": 2.9872742510035617,
+      "bodyYawBeforeCast": -1.6271610561760101,
+      "bodyYawAtStart": -2.0504885395013988,
+      "bodyYawAfterWindup": -3.2947753778435733,
+      "bodyYawAfterRecovery": -3.2959110561760045,
+      "bodyRecoveryVsControlRadians": -0.03341105617599791,
+      "windupDisplayedTravelMeters": 0,
+      "windupControlTurnRadians": 0,
+      "authoritativeProjectiles": [
+        {
+          "id": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752067.502:orb",
+          "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752067.502",
+          "element": "fire",
+          "startAt": 1794752068.052,
+          "direction": {
+            "x": -0.15361733857842122,
+            "y": 0.034082262082019685,
+            "z": 0.987542461213418
+          },
+          "releaseYaw": 2.9872742510035617
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 13,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    },
+    {
+      "label": "stationary-3",
+      "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752071.242",
+      "mode": "walk",
+      "observedActionSamples": 25,
+      "windupSamples": 5,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 0,
+      "controlYawAtStart": 1.4642853071795652,
+      "selfAimYawAtStart": 1.4308742510035473,
+      "bodyYawBeforeCast": -3.2959110561760045,
+      "bodyYawAtStart": -3.9316142870755075,
+      "bodyYawAfterWindup": -4.851420642623931,
+      "bodyYawAfterRecovery": -4.852311056176024,
+      "bodyRecoveryVsControlRadians": -0.03341105617600324,
+      "windupDisplayedTravelMeters": 0,
+      "windupControlTurnRadians": 0,
+      "authoritativeProjectiles": [
+        {
+          "id": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752071.242:orb",
+          "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752071.242",
+          "element": "fire",
+          "startAt": 1794752071.792,
+          "direction": {
+            "x": -0.9896515758240506,
+            "y": 0.03408226208201964,
+            "z": -0.1393849270199111
+          },
+          "releaseYaw": 1.4308742510035473
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 12,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "screenshots": [
+    {
+      "path": "output/K3-moving-cast-mwhx14np_2wc4jx-stationary-0.png",
+      "label": "stationary-0",
+      "at": 10653.600000023842,
+      "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752059.868",
+      "actualMode": "walk",
+      "actualFirstPerson": false
+    },
+    {
+      "path": "output/K3-moving-cast-mwhx14np_2wc4jx-stationary-2.png",
+      "label": "stationary-2",
+      "at": 18211.5,
+      "actionId": "863d27ec-aa85-4b7a-a147-ab5db8b77c4b:cast:1794752067.502",
+      "actualMode": "walk",
+      "actualFirstPerson": false
+    }
+  ],
+  "scope": "Actual owned loopback QA game and keyboard/UI: four stationary camera-only headings and fire casts, with body observations before casting, during windup and after recovery. No walking, mounting or input/position/yaw/clock/camera/renderer-state injection. Existing browser/driver caches retained; diagnostics and screenshots are not FPS or visual-quality acceptance."
+}

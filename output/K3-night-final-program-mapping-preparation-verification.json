@@ -1,0 +1,181 @@
+{
+  "checkedAt": "2026-11-15T13:32:25.133Z",
+  "scope": "Dev-only final post-measurement program/material cache mapping preparation. No browser, profiler start, runtime edit, service operation or native rerun was performed in this step.",
+  "helper": {
+    "file": "dev/k3-night-fireworks-profile.cjs",
+    "sha256": "74bb70807676b1f61d2844ddfa61c72dd54e3173813c46ffec29ce481621c0ec",
+    "syntaxChecked": true
+  },
+  "focusedTests": {
+    "file": "tests/world-v1-night-program-mapping.test.mjs",
+    "sha256": "1a261c48e5df7c9f1673cf38772ab3519fe0fdd396eb99650a7b7049e7903571",
+    "log": "output/K3-night-program-mapping-focused-tests.log",
+    "logSha256": "c945cc1517c5d2897bffb18d4fdedf3069022f8ec8bfb15651a338b9ab0f57e0",
+    "passed": 3,
+    "failed": 0,
+    "fixtureUsesActualInstalledWebGLProperties": true,
+    "actualGPUProgramCreationTested": false
+  },
+  "installedThreeVersion": "0.186.1",
+  "installedPrimarySources": [
+    {
+      "file": "node_modules/three/src/renderers/webgl/WebGLProperties.js",
+      "sha256": "fefb713d30e2df865b867e725592e8949c5735805a7d8963b98eb471c06c1589"
+    },
+    {
+      "file": "node_modules/three/src/renderers/WebGLRenderer.js",
+      "sha256": "9e8740aad691246b31b3704014e8f3bbd38a8e7bf4b1b4d23868541b023cc63a"
+    },
+    {
+      "file": "node_modules/three/src/renderers/webgl/WebGLPrograms.js",
+      "sha256": "a682663382b1437ab261f74a52f62686b0160605108f1db05639e68f062a945d"
+    },
+    {
+      "file": "node_modules/three/src/renderers/webgl/WebGLProgram.js",
+      "sha256": "3d4e761022105815464c8fce852639ba0f3e307fec0559409b4698db392801b1"
+    }
+  ],
+  "verifiedSourceContract": [
+    "WebGLProperties.has does not allocate; get allocates if missing, so only call get after has.",
+    "WebGLRenderer stores materialProperties.programs as Map(cacheKey, WebGLProgram), currentProgram and the last selected material parameter flags.",
+    "WebGLProgram exposes CPU-side id/cacheKey/type/name/usedTimes. No GL handles or status queries are needed for this new mapping.",
+    "compile traverses scene renderables, including hidden objects; program parameters include object instancing/instanceColor/morphTexture/skinning and light counts.",
+    "The white-ghost installation path already seeds morphTexture with setMorphAt(0) when morph targets exist. This does not establish a first-night lazy-initialization cause.",
+    "The ordinary lamp pool deliberately keeps visible slots fixed even at zero intensity; changing shader light cardinality is not assumed."
+  ],
+  "mapping": {
+    "execution": "Inside existing final browserSamples collection, after endProfile, Profiler.disable, observer/RAF stop and post-measurement marker; guarded again in the mapping function.",
+    "glCallsAdded": 0,
+    "newProgramCompilationOrRenderingCalls": 0,
+    "uncachedMaterialPropertiesNotAllocated": true,
+    "fields": [
+      "All current renderer program ids/full cacheKeys and existing first-observed phase",
+      "Cached program Maps for materials linked to newly observed night/fireworks programs",
+      "Shared material users, including visibility, instancing, instanceColor, morphTexture, morph attributes, skinning, geometry color/tangent and material defines/transparent state",
+      "Unmapped/disposed program diagnostics and final visible/nonzero light context"
+    ],
+    "attributionLimit": "Material-program cache membership and final mesh features are possible user associations, not proof of a specific mesh draw or initial compile-time state.",
+    "captureErrorsDoNotDiscardExistingPhaseSamples": true,
+    "nextActualBrowserMappingPending": true
+  },
+  "nativeRunFacts": [
+    {
+      "file": "output/K3-night-fireworks-mwhu000h_mqlhsh4n-observations.json",
+      "sha256": "69ececcd1e68e0e1c46f2fafabc9598ec097fc6f1f9f3314999827a465dd0f70",
+      "completed": true,
+      "clientSha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+      "phases": [
+        {
+          "name": "day-baseline",
+          "programs": 123,
+          "renderSubmitMeanMs": 23.42500000132455,
+          "renderSubmitMaxMs": 32,
+          "frameCpuMaxMs": 33.800000071525574,
+          "frameIntervalMaxMs": 33.400000000001455
+        },
+        {
+          "name": "night-first-no-fireworks",
+          "programs": 130,
+          "renderSubmitMeanMs": 29.080346821360504,
+          "renderSubmitMaxMs": 100.79999995231628,
+          "frameCpuMaxMs": 112.89999997615814,
+          "frameIntervalMaxMs": 241.70000000000073
+        },
+        {
+          "name": "day-return",
+          "programs": 130,
+          "renderSubmitMeanMs": 27.863087246081975,
+          "renderSubmitMaxMs": 35.699999928474426,
+          "frameCpuMaxMs": 37.699999928474426,
+          "frameIntervalMaxMs": 41.70000000000073
+        },
+        {
+          "name": "night-repeat-no-fireworks",
+          "programs": 130,
+          "renderSubmitMeanMs": 27.93055555621783,
+          "renderSubmitMaxMs": 35,
+          "frameCpuMaxMs": 36.800000071525574,
+          "frameIntervalMaxMs": 41.70000000000073
+        },
+        {
+          "name": "fireworks-alone",
+          "programs": 132,
+          "renderSubmitMeanMs": 26.25555556151602,
+          "renderSubmitMaxMs": 33.10000002384186,
+          "frameCpuMaxMs": 35,
+          "frameIntervalMaxMs": 37.599999999998545
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [
+        {
+          "phase": "setup",
+          "source": "lightweight-host",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://127.0.0.1:8797/favicon.ico"
+        }
+      ],
+      "failedFinalLinks": 0
+    },
+    {
+      "file": "output/K3-night-fireworks-mwhv8n9w_67tnxbu5-observations.json",
+      "sha256": "fa3e63afee7408f42e95a46895c359beb92dc5fbdd56af4c8aee716099da6d09",
+      "completed": true,
+      "clientSha256": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+      "phases": [
+        {
+          "name": "day-baseline",
+          "programs": 134,
+          "renderSubmitMeanMs": 22.963888888226617,
+          "renderSubmitMaxMs": 31.100000023841858,
+          "frameCpuMaxMs": 33.200000047683716,
+          "frameIntervalMaxMs": 33.5
+        },
+        {
+          "name": "night-first-no-fireworks",
+          "programs": 141,
+          "renderSubmitMeanMs": 29.56549706654242,
+          "renderSubmitMaxMs": 112.5,
+          "frameCpuMaxMs": 126,
+          "frameIntervalMaxMs": 183.29999999999927
+        },
+        {
+          "name": "day-return",
+          "programs": 141,
+          "renderSubmitMeanMs": 25.249693256945697,
+          "renderSubmitMaxMs": 34.60000002384186,
+          "frameCpuMaxMs": 37.10000002384186,
+          "frameIntervalMaxMs": 37.60000000000218
+        },
+        {
+          "name": "night-repeat-no-fireworks",
+          "programs": 141,
+          "renderSubmitMeanMs": 24.3627777742015,
+          "renderSubmitMaxMs": 37.39999997615814,
+          "frameCpuMaxMs": 39.39999997615814,
+          "frameIntervalMaxMs": 41.79999999999927
+        },
+        {
+          "name": "fireworks-alone",
+          "programs": 143,
+          "renderSubmitMeanMs": 20.72111110885938,
+          "renderSubmitMaxMs": 24,
+          "frameCpuMaxMs": 25.59999990463257,
+          "frameIntervalMaxMs": 25.200000000004366
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "failedFinalLinks": 0
+    }
+  ],
+  "globalSceneWarmupEliminatedSevenProgramNightBump": false,
+  "unresolvedCause": "Seven additional program IDs still appear on first night. Their actual material/mesh identities require the next parent-owned run with this final mapping; instanceColor/morphTexture are possibilities, not established causes.",
+  "stableRuntimePins": {
+    "src/world-v1/client.js": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+    "src/world-v1/chase-camera.js": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c"
+  },
+  "currentFrozenPublicationSha256": "a97fe72f112e9086f665a77759be16fac72d026f47bd2e86f9aed23c530df512",
+  "runtimeChangedByThisStep": false,
+  "fullSuiteRunByThisStep": false
+}

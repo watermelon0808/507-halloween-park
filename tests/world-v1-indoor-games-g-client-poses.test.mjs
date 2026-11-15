@@ -84,7 +84,11 @@ test('actual client/view: authoritative interruption clears old contact grips; r
   f.frame(10.321,{...base,phase:'carry',heldProp:prop});assert.ok(f.view.getHandWorldTargets('classmate'));assert.ok(f.view.root.getObjectByName('G_REMOTE_HELD_classmate'));
   f.p.action={id:'travel-interrupt',kind:'zone-transit',startAt:10.4,effectAt:14.4,recoverAt:18,endAt:18.7};f.p.indoorGHeld=null;remote.player.indoorGHeld=null;
   f.frame(10.4,{...base,phase:'rest',heldProp:null});assert.equal(f.view.getHandWorldTargets('me'),null);assert.equal(f.view.getHandWorldTargets('classmate'),null);assert.equal(f.view.root.getObjectByName('G_REMOTE_HELD_classmate'),undefined);assert.equal(f.firstHands.group.userData.indoorRelease,undefined);
-  remote.player.action=null;f.p.action=null;f.frame(11.1,{...base,phase:'rest',heldProp:null});const restDistance=remote.avatar.getHandPosition('right').distanceTo(new THREE.Vector3(action.target.x,action.target.y,action.target.z));assert.ok(restDistance>.15,'Remote palm is not permanently pinned to the old worktop');
+  remote.player.action=null;f.p.action=null;
+  // The fixture's frame supplies 16ms, regardless of its absolute time jump.
+  // Observe real elapsed exit frames while ownership/targets remain cleared.
+  for(let i=0;i<10;i++){f.frame(10.94+i*.016,{...base,phase:'rest',heldProp:null});assert.equal(f.view.getHandWorldTargets('classmate'),null);assert.equal(f.view.root.getObjectByName('G_REMOTE_HELD_classmate'),undefined);}
+  f.frame(11.1,{...base,phase:'rest',heldProp:null});const restDistance=remote.avatar.getHandPosition('right').distanceTo(new THREE.Vector3(action.target.x,action.target.y,action.target.z));assert.ok(restDistance>.15,'Remote palm is not permanently pinned to the old worktop');
   const fresh={...prop,pickedAt:11.2,index:1};f.p.indoorGHeld=fresh;f.frame(11.2,{...base,phase:'carry',heldProp:fresh});const newPoint=f.view.getHandWorldTargets('me').right;assert.ok(newPoint.distanceTo(new THREE.Vector3(action.target.x,action.target.y,action.target.z))>.3,'A new acquisition cannot inherit a prior contact latch');
   measurements.cases.push({name:'interrupt-and-remote-release',passed:true,oldLocalTargetsCleared:true,oldFpContactCacheCleared:true,remotePropRemoved:true,remoteTargetsCleared:true,remoteRestDistanceFromOldTargetMetres:restDistance,newPickupDidNotInheritContact:true});
  }finally{f.close();}

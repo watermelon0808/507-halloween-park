@@ -1,0 +1,1758 @@
+{
+  "checkedAt": "2026-11-15T11:00:48.110085+00:00",
+  "scope": "Read-only inspection of actual native browser logs. No source, browser, Blender or GLB processing. Camera-relative displacement subtracts the rendered actor position; all clocks retained separately.",
+  "logs": [
+    {
+      "path": "output/K3-native-K3-bvh-local-wall-round1.txt",
+      "frames": 883,
+      "cameraStatsCapturedEveryFrame": false,
+      "sourceSha256": {
+        "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "src/world-v1/client.js": "0a7509a314567b09b018ccf57459a78bf76155d31723e0da48b46ad89f2c30fe",
+        "src/world-v1/motion.js": "ae95c23846f244fe5a90e1a99e4e55e473a72db6b49ce2fea57b4c3a534a5dc9",
+        "src/world-v1/game-rules.js": "24599f0d48ca631e2196e67cd9fe53d57dc394404dbd57f2e121a21bd08e52c4",
+        "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "src/world-v1/camera-comfort.js": "cb8214b582b36704e37deaafe68e8d9724a8608c9fbda6b844cdffd4edb7c38a",
+        "src/world-v1/chase-camera.js": "fece5e9bdba0be21a4f2a8b6cbb93add4cd56e1c5e970b33c31c5363c05deb08",
+        "src/world-v1/scene.js": "7057e7a1a21d7bcf41712db96fcb01ca420dcb897bf4a2307f4c39d7b3d3ed2d",
+        "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "src/world-v1/camera-raycast.js": "a0424b927808eff85cc3a71eac650be3f1fab99ae0622db27114deb05d533172",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+      },
+      "filters": {
+        "allConsecutiveFrames": {
+          "count": 882,
+          "worst": {
+            "phase": "wall-contact",
+            "beforeAt": 17372.4,
+            "afterAt": 17414,
+            "beforeSampleAt": 17414.5,
+            "afterSampleAt": 17485.700000047684,
+            "rafDeltaSeconds": 0.04159999999999855,
+            "actualSampleDeltaSeconds": 0.07120000004768372,
+            "simulationRequestedDeltaSeconds": 0.03990006446838379,
+            "relativeStepMetres": 5.176691194875117,
+            "bodyStepMetres": 0.19053070736254085,
+            "cameraWorldStepMetres": 5.183926788396874,
+            "rotationRadians": 1.5711478161861077,
+            "beforeActor": [
+              8.733298826216885,
+              5.233972074360281,
+              1.5174764058293246
+            ],
+            "afterActor": [
+              8.733298826217146,
+              5.424502781722822,
+              1.5174764058293246
+            ],
+            "beforeCamera": [
+              9.554591619716533,
+              6.782510030659485,
+              6.627595321092565
+            ],
+            "afterCamera": [
+              8.733298826217146,
+              7.074502781722822,
+              1.5174764058293246
+            ],
+            "beforeQuaternion": [
+              0.00992609423871893,
+              0.00012648725017270316,
+              -1.2555862315699632e-06,
+              0.9999507271123728
+            ],
+            "afterQuaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ],
+            "beforeUpdatedAt": 1794740278.48145,
+            "afterUpdatedAt": 1794740278.5213501,
+            "beforePresentationMismatchMetres": 0.0,
+            "afterPresentationMismatchMetres": 0.0,
+            "beforePredictionMismatchMetres": 0.015086517602072025,
+            "afterPredictionMismatchMetres": 0.015086517602072025,
+            "beforeRemainingDisplayError": 0.015086517602072025,
+            "afterRemainingDisplayError": 0.015086517602072025,
+            "afterMotionAction": {
+              "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+              "kind": "jump",
+              "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+              "startAt": 1794740278.30485,
+              "effectAt": 1794740278.42485,
+              "endAt": 1794740279.31485
+            },
+            "afterGrounded": false
+          }
+        },
+        "rafDeltaAtMost70ms": {
+          "count": 801,
+          "worst": {
+            "phase": "wall-contact",
+            "beforeAt": 17372.4,
+            "afterAt": 17414,
+            "beforeSampleAt": 17414.5,
+            "afterSampleAt": 17485.700000047684,
+            "rafDeltaSeconds": 0.04159999999999855,
+            "actualSampleDeltaSeconds": 0.07120000004768372,
+            "simulationRequestedDeltaSeconds": 0.03990006446838379,
+            "relativeStepMetres": 5.176691194875117,
+            "bodyStepMetres": 0.19053070736254085,
+            "cameraWorldStepMetres": 5.183926788396874,
+            "rotationRadians": 1.5711478161861077,
+            "beforeActor": [
+              8.733298826216885,
+              5.233972074360281,
+              1.5174764058293246
+            ],
+            "afterActor": [
+              8.733298826217146,
+              5.424502781722822,
+              1.5174764058293246
+            ],
+            "beforeCamera": [
+              9.554591619716533,
+              6.782510030659485,
+              6.627595321092565
+            ],
+            "afterCamera": [
+              8.733298826217146,
+              7.074502781722822,
+              1.5174764058293246
+            ],
+            "beforeQuaternion": [
+              0.00992609423871893,
+              0.00012648725017270316,
+              -1.2555862315699632e-06,
+              0.9999507271123728
+            ],
+            "afterQuaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ],
+            "beforeUpdatedAt": 1794740278.48145,
+            "afterUpdatedAt": 1794740278.5213501,
+            "beforePresentationMismatchMetres": 0.0,
+            "afterPresentationMismatchMetres": 0.0,
+            "beforePredictionMismatchMetres": 0.015086517602072025,
+            "afterPredictionMismatchMetres": 0.015086517602072025,
+            "beforeRemainingDisplayError": 0.015086517602072025,
+            "afterRemainingDisplayError": 0.015086517602072025,
+            "afterMotionAction": {
+              "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+              "kind": "jump",
+              "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+              "startAt": 1794740278.30485,
+              "effectAt": 1794740278.42485,
+              "endAt": 1794740279.31485
+            },
+            "afterGrounded": false
+          }
+        },
+        "sampleDeltaAtMost70ms": {
+          "count": 801,
+          "worst": {
+            "phase": "wall-contact",
+            "beforeAt": 17484.9,
+            "afterAt": 17605.8,
+            "beforeSampleAt": 17606.300000071526,
+            "afterSampleAt": 17633.200000047684,
+            "rafDeltaSeconds": 0.12089999999999781,
+            "actualSampleDeltaSeconds": 0.02689999997615814,
+            "simulationRequestedDeltaSeconds": 0.1194000244140625,
+            "relativeStepMetres": 0.6000000000000003,
+            "bodyStepMetres": 0.27739016368286684,
+            "cameraWorldStepMetres": 0.6561473639781307,
+            "rotationRadians": 0.7202786360287885,
+            "beforeActor": [
+              8.733298826217652,
+              5.7091279100018255,
+              1.5165640830993654
+            ],
+            "afterActor": [
+              8.733298826217652,
+              5.986518073684692,
+              1.5165640830993654
+            ],
+            "beforeCamera": [
+              8.733298826217652,
+              7.359127910001826,
+              1.5165640830993654
+            ],
+            "afterCamera": [
+              8.894796540971791,
+              7.62495324462339,
+              2.094305152141522
+            ],
+            "beforeQuaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ],
+            "afterQuaternion": [
+              0.006012314362461876,
+              -0.4126002965936902,
+              0.0027233666142719073,
+              0.9108882646082833
+            ],
+            "beforeUpdatedAt": 1794740278.59495,
+            "afterUpdatedAt": 1794740278.71435,
+            "beforePresentationMismatchMetres": 0.0,
+            "afterPresentationMismatchMetres": 0.0,
+            "beforePredictionMismatchMetres": 0.0,
+            "afterPredictionMismatchMetres": 0.0,
+            "beforeRemainingDisplayError": 0,
+            "afterRemainingDisplayError": 0,
+            "afterMotionAction": {
+              "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+              "kind": "jump",
+              "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+              "startAt": 1794740278.30485,
+              "effectAt": 1794740278.42485,
+              "endAt": 1794740279.31485
+            },
+            "afterGrounded": false
+          }
+        },
+        "simulationDeltaAtMost70ms": {
+          "count": 801,
+          "worst": {
+            "phase": "wall-contact",
+            "beforeAt": 17372.4,
+            "afterAt": 17414,
+            "beforeSampleAt": 17414.5,
+            "afterSampleAt": 17485.700000047684,
+            "rafDeltaSeconds": 0.04159999999999855,
+            "actualSampleDeltaSeconds": 0.07120000004768372,
+            "simulationRequestedDeltaSeconds": 0.03990006446838379,
+            "relativeStepMetres": 5.176691194875117,
+            "bodyStepMetres": 0.19053070736254085,
+            "cameraWorldStepMetres": 5.183926788396874,
+            "rotationRadians": 1.5711478161861077,
+            "beforeActor": [
+              8.733298826216885,
+              5.233972074360281,
+              1.5174764058293246
+            ],
+            "afterActor": [
+              8.733298826217146,
+              5.424502781722822,
+              1.5174764058293246
+            ],
+            "beforeCamera": [
+              9.554591619716533,
+              6.782510030659485,
+              6.627595321092565
+            ],
+            "afterCamera": [
+              8.733298826217146,
+              7.074502781722822,
+              1.5174764058293246
+            ],
+            "beforeQuaternion": [
+              0.00992609423871893,
+              0.00012648725017270316,
+              -1.2555862315699632e-06,
+              0.9999507271123728
+            ],
+            "afterQuaternion": [
+              0,
+              -0.7071067811865475,
+              0,
+              0.7071067811865476
+            ],
+            "beforeUpdatedAt": 1794740278.48145,
+            "afterUpdatedAt": 1794740278.5213501,
+            "beforePresentationMismatchMetres": 0.0,
+            "afterPresentationMismatchMetres": 0.0,
+            "beforePredictionMismatchMetres": 0.015086517602072025,
+            "afterPredictionMismatchMetres": 0.015086517602072025,
+            "beforeRemainingDisplayError": 0.015086517602072025,
+            "afterRemainingDisplayError": 0.015086517602072025,
+            "afterMotionAction": {
+              "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+              "kind": "jump",
+              "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+              "startAt": 1794740278.30485,
+              "effectAt": 1794740278.42485,
+              "endAt": 1794740279.31485
+            },
+            "afterGrounded": false
+          }
+        }
+      },
+      "phases": {
+        "idle": {
+          "maxRelativeStepMetres": 0,
+          "maxRotationRadians": 0,
+          "maxBodyStepMetres": 0
+        },
+        "sprint-entry": {
+          "maxRelativeStepMetres": 7.105427357601002e-15,
+          "maxRotationRadians": 0.0,
+          "maxBodyStepMetres": 0.5944001129925311
+        },
+        "approach-ticket-house": {
+          "maxRelativeStepMetres": 0.4182867559760092,
+          "maxRotationRadians": 0.07945159087118299,
+          "maxBodyStepMetres": 0.37343690767315124
+        },
+        "wall-contact": {
+          "maxRelativeStepMetres": 5.176691194875117,
+          "maxRotationRadians": 1.5711478161861077,
+          "maxBodyStepMetres": 0.2785474816067417
+        },
+        "wall-look-around": {
+          "maxRelativeStepMetres": 0.6000000000000001,
+          "maxRotationRadians": 0.7667409868549887,
+          "maxBodyStepMetres": 2.096808615625889e-08
+        },
+        "wall-backpedal": {
+          "maxRelativeStepMetres": 0,
+          "maxRotationRadians": 0,
+          "maxBodyStepMetres": 0
+        },
+        "wall-slide": {
+          "maxRelativeStepMetres": 0,
+          "maxRotationRadians": 0,
+          "maxBodyStepMetres": 0
+        },
+        "stop-wall-slide": {
+          "maxRelativeStepMetres": 1.5885818459221072e-09,
+          "maxRotationRadians": 2.9802322387695312e-08,
+          "maxBodyStepMetres": 1.5885818459221072e-09
+        },
+        "walk-away-from-wall": {
+          "maxRelativeStepMetres": 0.39959999999999146,
+          "maxRotationRadians": 0.3058033249431284,
+          "maxBodyStepMetres": 0.2679996688701062
+        },
+        "stop-after-wall-exit": {
+          "maxRelativeStepMetres": 0.0,
+          "maxRotationRadians": 0.0,
+          "maxBodyStepMetres": 1.2640989517365142e-05
+        }
+      },
+      "worstRafShortFrames": [
+        {
+          "phase": "wall-contact",
+          "beforeAt": 17372.4,
+          "afterAt": 17414,
+          "beforeSampleAt": 17414.5,
+          "afterSampleAt": 17485.700000047684,
+          "rafDeltaSeconds": 0.04159999999999855,
+          "actualSampleDeltaSeconds": 0.07120000004768372,
+          "simulationRequestedDeltaSeconds": 0.03990006446838379,
+          "relativeStepMetres": 5.176691194875117,
+          "bodyStepMetres": 0.19053070736254085,
+          "cameraWorldStepMetres": 5.183926788396874,
+          "rotationRadians": 1.5711478161861077,
+          "beforeActor": [
+            8.733298826216885,
+            5.233972074360281,
+            1.5174764058293246
+          ],
+          "afterActor": [
+            8.733298826217146,
+            5.424502781722822,
+            1.5174764058293246
+          ],
+          "beforeCamera": [
+            9.554591619716533,
+            6.782510030659485,
+            6.627595321092565
+          ],
+          "afterCamera": [
+            8.733298826217146,
+            7.074502781722822,
+            1.5174764058293246
+          ],
+          "beforeQuaternion": [
+            0.00992609423871893,
+            0.00012648725017270316,
+            -1.2555862315699632e-06,
+            0.9999507271123728
+          ],
+          "afterQuaternion": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ],
+          "beforeUpdatedAt": 1794740278.48145,
+          "afterUpdatedAt": 1794740278.5213501,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 0.015086517602072025,
+          "afterPredictionMismatchMetres": 0.015086517602072025,
+          "beforeRemainingDisplayError": 0.015086517602072025,
+          "afterRemainingDisplayError": 0.015086517602072025,
+          "afterMotionAction": {
+            "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+            "kind": "jump",
+            "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+            "startAt": 1794740278.30485,
+            "effectAt": 1794740278.42485,
+            "endAt": 1794740279.31485
+          },
+          "afterGrounded": false
+        },
+        {
+          "phase": "wall-contact",
+          "beforeAt": 17905.7,
+          "afterAt": 17943.2,
+          "beforeSampleAt": 17942.700000047684,
+          "afterSampleAt": 18029.399999976158,
+          "rafDeltaSeconds": 0.0375,
+          "actualSampleDeltaSeconds": 0.08669999992847442,
+          "simulationRequestedDeltaSeconds": 0.03490018844604492,
+          "relativeStepMetres": 4.198800000000017,
+          "bodyStepMetres": 0.12991248469006678,
+          "cameraWorldStepMetres": 4.198305715862535,
+          "rotationRadians": 0.05087511775319556,
+          "beforeActor": [
+            8.733298826217652,
+            5.674511937553689,
+            1.5141627311706545
+          ],
+          "afterActor": [
+            8.733298826217652,
+            5.544599452863622,
+            1.5141627311706545
+          ],
+          "beforeCamera": [
+            9.863459834067124,
+            7.243581263782689,
+            5.55719473232768
+          ],
+          "afterCamera": [
+            8.733298826217652,
+            7.194599452863622,
+            1.5141627311706545
+          ],
+          "beforeQuaternion": [
+            0.009970538038127814,
+            0.03827123853500836,
+            -0.00038188363628854563,
+            0.999217571321239
+          ],
+          "afterQuaternion": [
+            0.009905884442723407,
+            0.06367375202788675,
+            -0.0006320586245644073,
+            0.9979214033469738
+          ],
+          "beforeUpdatedAt": 1794740279.01505,
+          "afterUpdatedAt": 1794740279.0499501,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 0.0,
+          "afterPredictionMismatchMetres": 0.010799407958984375,
+          "beforeRemainingDisplayError": 0,
+          "afterRemainingDisplayError": 0.010799407958984375,
+          "afterMotionAction": {
+            "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+            "kind": "jump",
+            "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+            "startAt": 1794740278.30485,
+            "effectAt": 1794740278.42485,
+            "endAt": 1794740279.31485
+          },
+          "afterGrounded": false
+        },
+        {
+          "phase": "wall-look-around",
+          "beforeAt": 20780.6,
+          "afterAt": 20834.9,
+          "beforeSampleAt": 20836.800000071526,
+          "afterSampleAt": 20890.5,
+          "rafDeltaSeconds": 0.05430000000000291,
+          "actualSampleDeltaSeconds": 0.05369999992847443,
+          "simulationRequestedDeltaSeconds": 0.05460000038146973,
+          "relativeStepMetres": 0.6000000000000001,
+          "bodyStepMetres": 4.440892098500626e-15,
+          "cameraWorldStepMetres": 0.6000000000000012,
+          "rotationRadians": 0.22968976246489184,
+          "beforeActor": [
+            8.733298826217652,
+            4.920000076293945,
+            1.5125605583191024
+          ],
+          "afterActor": [
+            8.733298826217652,
+            4.920000076293945,
+            1.512560558319098
+          ],
+          "beforeCamera": [
+            7.53252791587969,
+            6.520189637679411,
+            1.3176281788427
+          ],
+          "afterCamera": [
+            6.95186846402382,
+            6.520740714976672,
+            1.1665179631580724
+          ],
+          "beforeQuaternion": [
+            -0.00789373333936155,
+            0.941646857331074,
+            -0.022136780356519524,
+            -0.3357809524197676
+          ],
+          "afterQuaternion": [
+            -0.007164408329229772,
+            0.8971967312788541,
+            -0.014564711629373022,
+            -0.441332715545749
+          ],
+          "beforeUpdatedAt": 1794740281.88895,
+          "afterUpdatedAt": 1794740281.94355,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 1.0436096431476471e-14,
+          "afterPredictionMismatchMetres": 5.995204332975845e-15,
+          "beforeRemainingDisplayError": 1.0535750277032009e-14,
+          "afterRemainingDisplayError": 6.063399446107562e-15,
+          "afterMotionAction": null,
+          "afterGrounded": true
+        },
+        {
+          "phase": "wall-look-around",
+          "beforeAt": 20955.7,
+          "afterAt": 21022.3,
+          "beforeSampleAt": 21024,
+          "afterSampleAt": 21108.800000071526,
+          "rafDeltaSeconds": 0.06659999999999855,
+          "actualSampleDeltaSeconds": 0.08480000007152558,
+          "simulationRequestedDeltaSeconds": 0.06620001792907715,
+          "relativeStepMetres": 0.5999999999999999,
+          "bodyStepMetres": 8.881784197001252e-16,
+          "cameraWorldStepMetres": 0.5999999999999998,
+          "rotationRadians": 0.27089136098770494,
+          "beforeActor": [
+            8.733298826217652,
+            4.920000076293945,
+            1.5125605583190938
+          ],
+          "afterActor": [
+            8.733298826217652,
+            4.920000076293945,
+            1.5125605583190929
+          ],
+          "beforeCamera": [
+            6.891817391545416,
+            6.537068044848866,
+            1.313097378952433
+          ],
+          "afterCamera": [
+            7.488234052798391,
+            6.547734029242158,
+            1.3776992593954684
+          ],
+          "beforeQuaternion": [
+            0.006157809749059144,
+            -0.8646151151535488,
+            0.010599825211364827,
+            0.50228520556811
+          ],
+          "afterQuaternion": [
+            -0.005667402282476079,
+            0.9244784531791319,
+            -0.013753705936425335,
+            -0.38094396665638713
+          ],
+          "beforeUpdatedAt": 1794740282.06475,
+          "afterUpdatedAt": 1794740282.13095,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 1.7763568394002505e-15,
+          "afterPredictionMismatchMetres": 8.881784197001252e-16,
+          "beforeRemainingDisplayError": 1.791332706855229e-15,
+          "afterRemainingDisplayError": 9.126202215803507e-16,
+          "afterMotionAction": null,
+          "afterGrounded": true
+        },
+        {
+          "phase": "wall-look-around",
+          "beforeAt": 20722.3,
+          "afterAt": 20780.6,
+          "beforeSampleAt": 20782.200000047684,
+          "afterSampleAt": 20836.800000071526,
+          "rafDeltaSeconds": 0.05829999999999927,
+          "actualSampleDeltaSeconds": 0.054600000023841855,
+          "simulationRequestedDeltaSeconds": 0.059600114822387695,
+          "relativeStepMetres": 0.5999999999999998,
+          "bodyStepMetres": 8.43769498715119e-15,
+          "cameraWorldStepMetres": 0.6000000000000019,
+          "rotationRadians": 0.48260632543547927,
+          "beforeActor": [
+            8.733298826217652,
+            4.920000076293945,
+            1.5125605583191108
+          ],
+          "afterActor": [
+            8.733298826217652,
+            4.920000076293945,
+            1.5125605583191024
+          ],
+          "beforeCamera": [
+            8.112756578596207,
+            6.520112113150243,
+            1.4703851523403209
+          ],
+          "afterCamera": [
+            7.53252791587969,
+            6.520189637679411,
+            1.3176281788427
+          ],
+          "beforeQuaternion": [
+            -0.0034738599816644543,
+            0.9942714540431172,
+            -0.03411893538661939,
+            -0.10123293051125713
+          ],
+          "afterQuaternion": [
+            -0.00789373333936155,
+            0.941646857331074,
+            -0.022136780356519524,
+            -0.3357809524197676
+          ],
+          "beforeUpdatedAt": 1794740281.82935,
+          "afterUpdatedAt": 1794740281.88895,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 1.887379141862766e-14,
+          "afterPredictionMismatchMetres": 1.0436096431476471e-14,
+          "beforeRemainingDisplayError": 1.881430495967427e-14,
+          "afterRemainingDisplayError": 1.0535750277032009e-14,
+          "afterMotionAction": null,
+          "afterGrounded": true
+        }
+      ],
+      "framesAtTrueHead": [
+        {
+          "at": 17414,
+          "sampleAt": 17485.700000047684,
+          "phase": "wall-contact",
+          "actor": [
+            8.733298826217146,
+            5.424502781722822,
+            1.5174764058293246
+          ],
+          "camera": [
+            8.733298826217146,
+            7.074502781722822,
+            1.5174764058293246
+          ],
+          "q": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ],
+          "action": {
+            "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+            "kind": "jump",
+            "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+            "startAt": 1794740278.30485,
+            "effectAt": 1794740278.42485,
+            "endAt": 1794740279.31485
+          }
+        },
+        {
+          "at": 17484.9,
+          "sampleAt": 17606.300000071526,
+          "phase": "wall-contact",
+          "actor": [
+            8.733298826217652,
+            5.7091279100018255,
+            1.5165640830993654
+          ],
+          "camera": [
+            8.733298826217652,
+            7.359127910001826,
+            1.5165640830993654
+          ],
+          "q": [
+            0,
+            -0.7071067811865475,
+            0,
+            0.7071067811865476
+          ],
+          "action": {
+            "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+            "kind": "jump",
+            "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+            "startAt": 1794740278.30485,
+            "effectAt": 1794740278.42485,
+            "endAt": 1794740279.31485
+          }
+        },
+        {
+          "at": 17943.2,
+          "sampleAt": 18029.399999976158,
+          "phase": "wall-contact",
+          "actor": [
+            8.733298826217652,
+            5.544599452863622,
+            1.5141627311706545
+          ],
+          "camera": [
+            8.733298826217652,
+            7.194599452863622,
+            1.5141627311706545
+          ],
+          "q": [
+            0.009905884442723407,
+            0.06367375202788675,
+            -0.0006320586245644073,
+            0.9979214033469738
+          ],
+          "action": {
+            "id": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1794740278.314",
+            "kind": "jump",
+            "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6",
+            "startAt": 1794740278.30485,
+            "effectAt": 1794740278.42485,
+            "endAt": 1794740279.31485
+          }
+        }
+      ],
+      "collisionSnapshots": [
+        {
+          "name": "before",
+          "at": 5070.100000023842,
+          "collision": {
+            "sourceCandidates": 1511,
+            "visibleCandidates": 1353,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "name": "nearModel",
+          "at": 19230.300000071526,
+          "collision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "name": "afterFlight",
+          "at": 31897.100000023842,
+          "collision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "name": "afterWallBeforeAway",
+          "at": 28700.899999976158,
+          "collision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 6,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 4,
+            "trajectorySlides": 2,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        }
+      ],
+      "observability": "safetyClamped is available only on four/five snapshots, all false. Exact camera-at-head jumps match the emergency fallback shape, but no every-frame collision flag exists to prove branch execution directly.",
+      "reproductionKeys": [
+        {
+          "at": 15844,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "KeyW",
+          "p": [
+            8.733294515931997,
+            4.059999942779541,
+            6.602579593658451
+          ],
+          "motionTime": 1794740276.92485,
+          "requestId": null
+        },
+        {
+          "at": 15868.100000023842,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "ShiftLeft",
+          "p": [
+            8.733295472718984,
+            4.059999942779541,
+            6.599539089202883
+          ],
+          "motionTime": 1794740276.95075,
+          "requestId": null
+        },
+        {
+          "at": 15891.200000047684,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "Space",
+          "p": [
+            8.73329609975734,
+            4.059999942779541,
+            6.506999635696412
+          ],
+          "motionTime": 1794740276.97455,
+          "requestId": null
+        },
+        {
+          "at": 15916,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "Space",
+          "p": [
+            8.733296704970533,
+            4.059999942779541,
+            6.315799379348756
+          ],
+          "motionTime": 1794740276.99845,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1"
+        },
+        {
+          "at": 16134.700000047684,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "Space",
+          "p": [
+            8.733298583047976,
+            4.562703652144086,
+            4.584611324696867
+          ],
+          "motionTime": 1794740277.21525,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1"
+        },
+        {
+          "at": 16159.800000071526,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "Space",
+          "p": [
+            8.733298636836917,
+            4.675781950592733,
+            4.373576270271243
+          ],
+          "motionTime": 1794740277.24165,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1"
+        },
+        {
+          "at": 16383.800000071526,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "Space",
+          "p": [
+            8.733298805421677,
+            5.175449822983038,
+            2.634094640188074
+          ],
+          "motionTime": 1794740277.45915,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1"
+        },
+        {
+          "at": 16413.399999976158,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "Space",
+          "p": [
+            8.733298810672336,
+            5.184546334949164,
+            2.3805114323899232
+          ],
+          "motionTime": 1794740277.49085,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1"
+        },
+        {
+          "at": 16654,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "Space",
+          "p": [
+            8.733298824711197,
+            4.920000076293945,
+            1.5824928664255022
+          ],
+          "motionTime": 1794740277.72445,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1"
+        },
+        {
+          "at": 16690.5,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "Space",
+          "p": [
+            8.733298825181246,
+            4.920000076293945,
+            1.556462302356174
+          ],
+          "motionTime": 1794740277.7611501,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1"
+        },
+        {
+          "at": 16923.5,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "Space",
+          "p": [
+            8.733298826121347,
+            4.920000076293945,
+            1.5320431014661395
+          ],
+          "motionTime": 1794740277.99635,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:1"
+        },
+        {
+          "at": 16958.700000047684,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "Space",
+          "p": [
+            8.733298826148625,
+            4.920000076293945,
+            1.523389823948636
+          ],
+          "motionTime": 1794740278.03055,
+          "requestId": null
+        },
+        {
+          "at": 17198.200000047684,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "Space",
+          "p": [
+            8.733298826211225,
+            4.920000076293945,
+            1.5298065185965593
+          ],
+          "motionTime": 1794740278.26875,
+          "requestId": null
+        },
+        {
+          "at": 17235.899999976158,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "Space",
+          "p": [
+            8.73329882621324,
+            4.920000076293945,
+            1.5194704182691132
+          ],
+          "motionTime": 1794740278.30555,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6"
+        },
+        {
+          "at": 17486.700000047684,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "Space",
+          "p": [
+            8.733298826217146,
+            5.424502781722822,
+            1.5174764058293246
+          ],
+          "motionTime": 1794740278.5213501,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6"
+        },
+        {
+          "at": 17607.100000023842,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "Space",
+          "p": [
+            8.733298826217652,
+            5.7091279100018255,
+            1.5165640830993654
+          ],
+          "motionTime": 1794740278.59495,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6"
+        },
+        {
+          "at": 17837.899999976158,
+          "phase": "wall-contact",
+          "type": "keydown",
+          "code": "Space",
+          "p": [
+            8.733298826217652,
+            5.949427917466892,
+            1.5165640830993654
+          ],
+          "motionTime": 1794740278.9091501,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6"
+        },
+        {
+          "at": 17874.399999976158,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "Space",
+          "p": [
+            8.733298826217652,
+            5.873067577503662,
+            1.5141627311706545
+          ],
+          "motionTime": 1794740278.94645,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6"
+        },
+        {
+          "at": 18140,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "KeyW",
+          "p": [
+            8.733298826217652,
+            5.142906038090587,
+            1.5141627311706545
+          ],
+          "motionTime": 1794740279.1356502,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6"
+        },
+        {
+          "at": 18174,
+          "phase": "wall-contact",
+          "type": "keyup",
+          "code": "ShiftLeft",
+          "p": [
+            8.733298826217652,
+            4.920000076293945,
+            1.5141627311706545
+          ],
+          "motionTime": 1794740279.24755,
+          "requestId": "f31a5621-58a3-48a3-bfe9-5b84190a59dc:jump:6"
+        }
+      ],
+      "errors": [],
+      "notes": []
+    },
+    {
+      "path": "output/K3-native-K3-bvh-local-round1.txt",
+      "frames": 1456,
+      "cameraStatsCapturedEveryFrame": false,
+      "sourceSha256": {
+        "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "src/world-v1/client.js": "0a7509a314567b09b018ccf57459a78bf76155d31723e0da48b46ad89f2c30fe",
+        "src/world-v1/motion.js": "ae95c23846f244fe5a90e1a99e4e55e473a72db6b49ce2fea57b4c3a534a5dc9",
+        "src/world-v1/game-rules.js": "24599f0d48ca631e2196e67cd9fe53d57dc394404dbd57f2e121a21bd08e52c4",
+        "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "src/world-v1/camera-comfort.js": "cb8214b582b36704e37deaafe68e8d9724a8608c9fbda6b844cdffd4edb7c38a",
+        "src/world-v1/chase-camera.js": "fece5e9bdba0be21a4f2a8b6cbb93add4cd56e1c5e970b33c31c5363c05deb08",
+        "src/world-v1/scene.js": "7057e7a1a21d7bcf41712db96fcb01ca420dcb897bf4a2307f4c39d7b3d3ed2d",
+        "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "src/world-v1/camera-raycast.js": "a0424b927808eff85cc3a71eac650be3f1fab99ae0622db27114deb05d533172",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+      },
+      "filters": {
+        "allConsecutiveFrames": {
+          "count": 1455,
+          "worst": {
+            "phase": "run-turn",
+            "beforeAt": 15024.7,
+            "afterAt": 15045.7,
+            "beforeSampleAt": 15047.799999952316,
+            "afterSampleAt": 15067.299999952316,
+            "rafDeltaSeconds": 0.021,
+            "actualSampleDeltaSeconds": 0.0195,
+            "simulationRequestedDeltaSeconds": 0.019299983978271484,
+            "relativeStepMetres": 0.17392554892089704,
+            "bodyStepMetres": 0.15439987182624795,
+            "cameraWorldStepMetres": 0.21278615877389673,
+            "rotationRadians": 0.0314999999999789,
+            "beforeActor": [
+              15.506301164614028,
+              4.014999866485596,
+              38.08709931373596
+            ],
+            "afterActor": [
+              15.511163956301743,
+              4.014999866485596,
+              37.93277603721241
+            ],
+            "beforeCamera": [
+              16.326301164614026,
+              5.55658272639654,
+              43.547546810932225
+            ],
+            "afterCamera": [
+              16.158781515044286,
+              5.556582726396539,
+              43.41634042246817
+            ],
+            "beforeQuaternion": [
+              0.009926028646819334,
+              0,
+              0,
+              0.9999507357641688
+            ],
+            "afterQuaternion": [
+              0.009924797534528518,
+              -0.015748572964378156,
+              0.000156328487794433,
+              0.9998267131882846
+            ],
+            "beforeUpdatedAt": 1794740189.6409502,
+            "afterUpdatedAt": 1794740189.6602502,
+            "beforePresentationMismatchMetres": 0.0,
+            "afterPresentationMismatchMetres": 0.0,
+            "beforePredictionMismatchMetres": 1.304734098539484e-11,
+            "afterPredictionMismatchMetres": 1.0576428621789091e-11,
+            "beforeRemainingDisplayError": 1.3047087538598104e-11,
+            "afterRemainingDisplayError": 1.0575763614581568e-11,
+            "afterMotionAction": null,
+            "afterGrounded": true
+          }
+        },
+        "rafDeltaAtMost70ms": {
+          "count": 1455,
+          "worst": {
+            "phase": "run-turn",
+            "beforeAt": 15024.7,
+            "afterAt": 15045.7,
+            "beforeSampleAt": 15047.799999952316,
+            "afterSampleAt": 15067.299999952316,
+            "rafDeltaSeconds": 0.021,
+            "actualSampleDeltaSeconds": 0.0195,
+            "simulationRequestedDeltaSeconds": 0.019299983978271484,
+            "relativeStepMetres": 0.17392554892089704,
+            "bodyStepMetres": 0.15439987182624795,
+            "cameraWorldStepMetres": 0.21278615877389673,
+            "rotationRadians": 0.0314999999999789,
+            "beforeActor": [
+              15.506301164614028,
+              4.014999866485596,
+              38.08709931373596
+            ],
+            "afterActor": [
+              15.511163956301743,
+              4.014999866485596,
+              37.93277603721241
+            ],
+            "beforeCamera": [
+              16.326301164614026,
+              5.55658272639654,
+              43.547546810932225
+            ],
+            "afterCamera": [
+              16.158781515044286,
+              5.556582726396539,
+              43.41634042246817
+            ],
+            "beforeQuaternion": [
+              0.009926028646819334,
+              0,
+              0,
+              0.9999507357641688
+            ],
+            "afterQuaternion": [
+              0.009924797534528518,
+              -0.015748572964378156,
+              0.000156328487794433,
+              0.9998267131882846
+            ],
+            "beforeUpdatedAt": 1794740189.6409502,
+            "afterUpdatedAt": 1794740189.6602502,
+            "beforePresentationMismatchMetres": 0.0,
+            "afterPresentationMismatchMetres": 0.0,
+            "beforePredictionMismatchMetres": 1.304734098539484e-11,
+            "afterPredictionMismatchMetres": 1.0576428621789091e-11,
+            "beforeRemainingDisplayError": 1.3047087538598104e-11,
+            "afterRemainingDisplayError": 1.0575763614581568e-11,
+            "afterMotionAction": null,
+            "afterGrounded": true
+          }
+        },
+        "sampleDeltaAtMost70ms": {
+          "count": 1455,
+          "worst": {
+            "phase": "run-turn",
+            "beforeAt": 15024.7,
+            "afterAt": 15045.7,
+            "beforeSampleAt": 15047.799999952316,
+            "afterSampleAt": 15067.299999952316,
+            "rafDeltaSeconds": 0.021,
+            "actualSampleDeltaSeconds": 0.0195,
+            "simulationRequestedDeltaSeconds": 0.019299983978271484,
+            "relativeStepMetres": 0.17392554892089704,
+            "bodyStepMetres": 0.15439987182624795,
+            "cameraWorldStepMetres": 0.21278615877389673,
+            "rotationRadians": 0.0314999999999789,
+            "beforeActor": [
+              15.506301164614028,
+              4.014999866485596,
+              38.08709931373596
+            ],
+            "afterActor": [
+              15.511163956301743,
+              4.014999866485596,
+              37.93277603721241
+            ],
+            "beforeCamera": [
+              16.326301164614026,
+              5.55658272639654,
+              43.547546810932225
+            ],
+            "afterCamera": [
+              16.158781515044286,
+              5.556582726396539,
+              43.41634042246817
+            ],
+            "beforeQuaternion": [
+              0.009926028646819334,
+              0,
+              0,
+              0.9999507357641688
+            ],
+            "afterQuaternion": [
+              0.009924797534528518,
+              -0.015748572964378156,
+              0.000156328487794433,
+              0.9998267131882846
+            ],
+            "beforeUpdatedAt": 1794740189.6409502,
+            "afterUpdatedAt": 1794740189.6602502,
+            "beforePresentationMismatchMetres": 0.0,
+            "afterPresentationMismatchMetres": 0.0,
+            "beforePredictionMismatchMetres": 1.304734098539484e-11,
+            "afterPredictionMismatchMetres": 1.0576428621789091e-11,
+            "beforeRemainingDisplayError": 1.3047087538598104e-11,
+            "afterRemainingDisplayError": 1.0575763614581568e-11,
+            "afterMotionAction": null,
+            "afterGrounded": true
+          }
+        },
+        "simulationDeltaAtMost70ms": {
+          "count": 1455,
+          "worst": {
+            "phase": "run-turn",
+            "beforeAt": 15024.7,
+            "afterAt": 15045.7,
+            "beforeSampleAt": 15047.799999952316,
+            "afterSampleAt": 15067.299999952316,
+            "rafDeltaSeconds": 0.021,
+            "actualSampleDeltaSeconds": 0.0195,
+            "simulationRequestedDeltaSeconds": 0.019299983978271484,
+            "relativeStepMetres": 0.17392554892089704,
+            "bodyStepMetres": 0.15439987182624795,
+            "cameraWorldStepMetres": 0.21278615877389673,
+            "rotationRadians": 0.0314999999999789,
+            "beforeActor": [
+              15.506301164614028,
+              4.014999866485596,
+              38.08709931373596
+            ],
+            "afterActor": [
+              15.511163956301743,
+              4.014999866485596,
+              37.93277603721241
+            ],
+            "beforeCamera": [
+              16.326301164614026,
+              5.55658272639654,
+              43.547546810932225
+            ],
+            "afterCamera": [
+              16.158781515044286,
+              5.556582726396539,
+              43.41634042246817
+            ],
+            "beforeQuaternion": [
+              0.009926028646819334,
+              0,
+              0,
+              0.9999507357641688
+            ],
+            "afterQuaternion": [
+              0.009924797534528518,
+              -0.015748572964378156,
+              0.000156328487794433,
+              0.9998267131882846
+            ],
+            "beforeUpdatedAt": 1794740189.6409502,
+            "afterUpdatedAt": 1794740189.6602502,
+            "beforePresentationMismatchMetres": 0.0,
+            "afterPresentationMismatchMetres": 0.0,
+            "beforePredictionMismatchMetres": 1.304734098539484e-11,
+            "afterPredictionMismatchMetres": 1.0576428621789091e-11,
+            "beforeRemainingDisplayError": 1.3047087538598104e-11,
+            "afterRemainingDisplayError": 1.0575763614581568e-11,
+            "afterMotionAction": null,
+            "afterGrounded": true
+          }
+        }
+      },
+      "phases": {
+        "idle": {
+          "maxRelativeStepMetres": 0,
+          "maxRotationRadians": 0,
+          "maxBodyStepMetres": 0
+        },
+        "sprint-jump": {
+          "maxRelativeStepMetres": 7.105427357601002e-15,
+          "maxRotationRadians": 0.0,
+          "maxBodyStepMetres": 0.5516875578344306
+        },
+        "stop-after-jump": {
+          "maxRelativeStepMetres": 8.881784197001252e-16,
+          "maxRotationRadians": 0.0,
+          "maxBodyStepMetres": 0.10499378118140437
+        },
+        "strafe-model": {
+          "maxRelativeStepMetres": 1.9860273225978185e-15,
+          "maxRotationRadians": 0.0,
+          "maxBodyStepMetres": 0.2592007303345112
+        },
+        "stop-near-model": {
+          "maxRelativeStepMetres": 1.9860273225978185e-15,
+          "maxRotationRadians": 0.0,
+          "maxBodyStepMetres": 0.104983854753124
+        },
+        "run-turn": {
+          "maxRelativeStepMetres": 0.17392554892089704,
+          "maxRotationRadians": 0.0314999999999789,
+          "maxBodyStepMetres": 0.22880045881466615
+        },
+        "stop-after-turn": {
+          "maxRelativeStepMetres": 0.1511999999999814,
+          "maxRotationRadians": 0.0026937055098458177,
+          "maxBodyStepMetres": 0.02720022201538086
+        },
+        "flight": {
+          "maxRelativeStepMetres": 7.160723346098895e-15,
+          "maxRotationRadians": 2.9802322387695312e-08,
+          "maxBodyStepMetres": 0.8319208130802089
+        },
+        "stop-flight": {
+          "maxRelativeStepMetres": 0.0,
+          "maxRotationRadians": 2.9802322387695312e-08,
+          "maxBodyStepMetres": 0.0010684894210406986
+        }
+      },
+      "worstRafShortFrames": [
+        {
+          "phase": "run-turn",
+          "beforeAt": 15024.7,
+          "afterAt": 15045.7,
+          "beforeSampleAt": 15047.799999952316,
+          "afterSampleAt": 15067.299999952316,
+          "rafDeltaSeconds": 0.021,
+          "actualSampleDeltaSeconds": 0.0195,
+          "simulationRequestedDeltaSeconds": 0.019299983978271484,
+          "relativeStepMetres": 0.17392554892089704,
+          "bodyStepMetres": 0.15439987182624795,
+          "cameraWorldStepMetres": 0.21278615877389673,
+          "rotationRadians": 0.0314999999999789,
+          "beforeActor": [
+            15.506301164614028,
+            4.014999866485596,
+            38.08709931373596
+          ],
+          "afterActor": [
+            15.511163956301743,
+            4.014999866485596,
+            37.93277603721241
+          ],
+          "beforeCamera": [
+            16.326301164614026,
+            5.55658272639654,
+            43.547546810932225
+          ],
+          "afterCamera": [
+            16.158781515044286,
+            5.556582726396539,
+            43.41634042246817
+          ],
+          "beforeQuaternion": [
+            0.009926028646819334,
+            0,
+            0,
+            0.9999507357641688
+          ],
+          "afterQuaternion": [
+            0.009924797534528518,
+            -0.015748572964378156,
+            0.000156328487794433,
+            0.9998267131882846
+          ],
+          "beforeUpdatedAt": 1794740189.6409502,
+          "afterUpdatedAt": 1794740189.6602502,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 1.304734098539484e-11,
+          "afterPredictionMismatchMetres": 1.0576428621789091e-11,
+          "beforeRemainingDisplayError": 1.3047087538598104e-11,
+          "afterRemainingDisplayError": 1.0575763614581568e-11,
+          "afterMotionAction": null,
+          "afterGrounded": true
+        },
+        {
+          "phase": "run-turn",
+          "beforeAt": 15478.9,
+          "afterAt": 15499.8,
+          "beforeSampleAt": 15499.799999952316,
+          "afterSampleAt": 15515.899999976158,
+          "rafDeltaSeconds": 0.020899999999999638,
+          "actualSampleDeltaSeconds": 0.01610000002384186,
+          "simulationRequestedDeltaSeconds": 0.017199993133544922,
+          "relativeStepMetres": 0.17309740001720667,
+          "bodyStepMetres": 0.1359283866783626,
+          "cameraWorldStepMetres": 0.20715931417595743,
+          "rotationRadians": 0.03135000000000579,
+          "beforeActor": [
+            16.60728958906204,
+            4.014999866485596,
+            34.71611003903679
+          ],
+          "afterActor": [
+            16.69122773502731,
+            4.014999866485596,
+            34.60919458666018
+          ],
+          "beforeCamera": [
+            13.805220331573476,
+            5.55658272639654,
+            39.47397665611156
+          ],
+          "afterCamera": [
+            13.74140064629959,
+            5.55658272639654,
+            39.27689284342925
+          ],
+          "beforeQuaternion": [
+            0.009355656208691736,
+            -0.33408335300917213,
+            0.00331628430660666,
+            0.9424912663772813
+          ],
+          "afterQuaternion": [
+            0.0093025262357578,
+            -0.34881525638716415,
+            0.0034625208057881694,
+            0.9371389389342752
+          ],
+          "beforeUpdatedAt": 1794740190.0949502,
+          "afterUpdatedAt": 1794740190.1121502,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 0.035258623269371805,
+          "afterPredictionMismatchMetres": 0.02860867893611301,
+          "beforeRemainingDisplayError": 0.03525862326936943,
+          "afterRemainingDisplayError": 0.02860867893611238,
+          "afterMotionAction": null,
+          "afterGrounded": true
+        },
+        {
+          "phase": "run-turn",
+          "beforeAt": 15103.9,
+          "afterAt": 15124.8,
+          "beforeSampleAt": 15128.100000023842,
+          "afterSampleAt": 15146.5,
+          "rafDeltaSeconds": 0.020899999999999638,
+          "actualSampleDeltaSeconds": 0.01839999997615814,
+          "simulationRequestedDeltaSeconds": 0.020999908447265625,
+          "relativeStepMetres": 0.1730974000172037,
+          "bodyStepMetres": 0.16699194821253863,
+          "cameraWorldStepMetres": 0.2228842124939934,
+          "rotationRadians": 0.03135000000000579,
+          "beforeActor": [
+            15.547809931329963,
+            4.014999866485596,
+            37.46328611196493
+          ],
+          "afterActor": [
+            15.569001066862201,
+            4.014999866485596,
+            37.297644189304414
+          ],
+          "beforeCamera": [
+            15.71485388509193,
+            5.55658272639654,
+            42.98243307387386
+          ],
+          "afterCamera": [
+            15.562966023606332,
+            5.55658272639654,
+            42.819315172611
+          ],
+          "beforeQuaternion": [
+            0.009908522493843558,
+            -0.0593621508228225,
+            0.0005892594390201157,
+            0.9981871613104383
+          ],
+          "afterQuaternion": [
+            0.009898068965449685,
+            -0.07500080118409942,
+            0.0007444967781526262,
+            0.9971340701114599
+          ],
+          "beforeUpdatedAt": 1794740189.7192502,
+          "afterUpdatedAt": 1794740189.74025,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 0.02103275378791485,
+          "afterPredictionMismatchMetres": 0.0170658762159759,
+          "beforeRemainingDisplayError": 0.0210327537879148,
+          "afterRemainingDisplayError": 0.017065876215975048,
+          "afterMotionAction": null,
+          "afterGrounded": true
+        },
+        {
+          "phase": "run-turn",
+          "beforeAt": 15220.6,
+          "afterAt": 15241.5,
+          "beforeSampleAt": 15243.899999976158,
+          "afterSampleAt": 15263.600000023842,
+          "rafDeltaSeconds": 0.020899999999999638,
+          "actualSampleDeltaSeconds": 0.019700000047683717,
+          "simulationRequestedDeltaSeconds": 0.020100116729736328,
+          "relativeStepMetres": 0.173097400017201,
+          "bodyStepMetres": 0.15927752412130752,
+          "cameraWorldStepMetres": 0.2227534246105035,
+          "rotationRadians": 0.03134999999997745,
+          "beforeActor": [
+            15.726850084128179,
+            4.014999866485596,
+            36.55014403059302
+          ],
+          "afterActor": [
+            15.768452638411537,
+            4.014999866485596,
+            36.39639567396013
+          ],
+          "beforeCamera": [
+            14.930141104203672,
+            5.55658272639654,
+            42.01403839916792
+          ],
+          "afterCamera": [
+            14.800870106794871,
+            5.55658272639654,
+            41.832632507850576
+          ],
+          "beforeQuaternion": [
+            0.009819084867231369,
+            -0.14638974755127487,
+            0.0014531404156467368,
+            0.9891771912893952
+          ],
+          "afterQuaternion": [
+            0.0097951015464914,
+            -0.16187648104984434,
+            0.0016068697493573435,
+            0.9867611052520372
+          ],
+          "beforeUpdatedAt": 1794740189.83645,
+          "afterUpdatedAt": 1794740189.8565502,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 0.023763039485929224,
+          "afterPredictionMismatchMetres": 0.04245905578542586,
+          "beforeRemainingDisplayError": 0.023763039485928596,
+          "afterRemainingDisplayError": 0.04245905578542647,
+          "afterMotionAction": null,
+          "afterGrounded": true
+        },
+        {
+          "phase": "run-turn",
+          "beforeAt": 15278.9,
+          "afterAt": 15299.8,
+          "beforeSampleAt": 15301.399999976158,
+          "afterSampleAt": 15319.299999952316,
+          "rafDeltaSeconds": 0.020899999999999638,
+          "actualSampleDeltaSeconds": 0.017899999976158144,
+          "simulationRequestedDeltaSeconds": 0.018599987030029297,
+          "relativeStepMetres": 0.17309740001720073,
+          "bodyStepMetres": 0.14719698922099086,
+          "cameraWorldStepMetres": 0.21496183432393073,
+          "rotationRadians": 0.03134999999999162,
+          "beforeActor": [
+            15.863610237411866,
+            4.014999866485596,
+            36.10559413514898
+          ],
+          "afterActor": [
+            15.914705626405544,
+            4.014999866485596,
+            35.96754988550667
+          ],
+          "beforeCamera": [
+            14.592736956620971,
+            5.55658272639654,
+            41.47902581088552
+          ],
+          "afterCamera": [
+            14.476027325405969,
+            5.55658272639654,
+            41.29850586130219
+          ],
+          "beforeQuaternion": [
+            0.009746181607797963,
+            -0.18948782235526812,
+            0.0018809542166939224,
+            0.9818328977653791
+          ],
+          "afterQuaternion": [
+            0.009715501536526517,
+            -0.20485414415584444,
+            0.0020334882815568316,
+            0.9787421793186798
+          ],
+          "beforeUpdatedAt": 1794740189.8951502,
+          "afterUpdatedAt": 1794740189.9137502,
+          "beforePresentationMismatchMetres": 0.0,
+          "afterPresentationMismatchMetres": 0.0,
+          "beforePredictionMismatchMetres": 0.04640728909988429,
+          "afterPredictionMismatchMetres": 0.037654653274772354,
+          "beforeRemainingDisplayError": 0.046407289099884196,
+          "afterRemainingDisplayError": 0.03765465327477259,
+          "afterMotionAction": null,
+          "afterGrounded": true
+        }
+      ],
+      "framesAtTrueHead": [],
+      "collisionSnapshots": [
+        {
+          "name": "before",
+          "at": 5356.5,
+          "collision": {
+            "sourceCandidates": 1552,
+            "visibleCandidates": 1394,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "name": "afterJumps",
+          "at": 11128.399999976158,
+          "collision": {
+            "sourceCandidates": 1552,
+            "visibleCandidates": 1394,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "name": "nearModel",
+          "at": 14972.5,
+          "collision": {
+            "sourceCandidates": 1552,
+            "visibleCandidates": 1394,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "name": "afterTurn",
+          "at": 19377.299999952316,
+          "collision": {
+            "sourceCandidates": 1607,
+            "visibleCandidates": 1449,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "name": "afterFlight",
+          "at": 25911.399999976158,
+          "collision": {
+            "sourceCandidates": 1638,
+            "visibleCandidates": 1480,
+            "raycasts": 3,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 1,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        }
+      ],
+      "observability": "safetyClamped is available only on four/five snapshots, all false. Exact camera-at-head jumps match the emergency fallback shape, but no every-frame collision flag exists to prove branch execution directly.",
+      "reproductionKeys": [],
+      "errors": [],
+      "notes": []
+    }
+  ],
+  "passed": false,
+  "nativeWallJumpIssueStillPresent": true,
+  "findings": [
+    "Ordinary run/turn/flight trace has maximum short-frame camera-relative step 0.1739255489m.",
+    "Stationary wall-look-around is bounded at 0.6m; original 4.56m rotation-induced radial collapse is absent in that phase.",
+    "Wall-contact jumping still has real camera-to-head collapses of 5.176691m and 4.1988m. Body moves only 0.190531m upward / 0.129912m downward.",
+    "Both bad frames fall outside a 70ms actual-sample filter (71.2/86.7ms), but within RAF 41.6/37.5ms and simulation 39.9/34.9ms. Do not hide them by selecting the sample filter.",
+    "Actor-vs-prediction mismatch at these events is zero or about 0.0108m, far below the camera collapse; position reconciliation cannot account for it.",
+    "First collapse quaternion rotates about 90 degrees because a camera at the true head still looks toward the shoulder-offset target; confirm this source branch before the next camera patch.",
+    "Reproduce: from entry run to z~6.60, strafe right to x~8.7333, hold W+Shift toward the ticket-building window at z~1.52 while pressing Space every~200ms. Second accepted jump request :jump:6 around17235.9ms rises from window support y4.92 through body y5.4245 and lands through y5.5446."
+  ]
+}

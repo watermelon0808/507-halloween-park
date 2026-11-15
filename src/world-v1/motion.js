@@ -68,10 +68,18 @@ export function createWorldPrediction(){
   // the whole smoothing offset, and throw an already legal runner backward.
   let origin=lastPresented??state.position;
   if(lastPresented&&resolveWorldStep(origin,origin,{...options,airborne:true}).blocked)origin=state.position;
-  let safe=resolveWorldStep(origin,intended,options);
+  const sweep=point=>{
+   const resolved=resolveWorldStep(origin,point,options);
+   // Interpolation is not a new grounded walking command. In particular, an
+   // X/Z offset can put a valid displayed foot over a lower support. Keep its
+   // intended height when that same physical sweep is clear without adhesion.
+   if(options.mode==='walk'&&!options.airborne&&!resolved.blocked&&resolved.position.y<point.y-.001){const free=resolveWorldStep(origin,point,{...options,airborne:true});if(!free.blocked)return free;}
+   return resolved;
+  };
+  let safe=sweep(intended);
   if(safe.blocked){
    const move={x:intended.x-origin.x,y:intended.y-origin.y,z:intended.z-origin.z};let progress=0;
-   for(const axis of['x','z','y']){if(Math.abs(move[axis])<1e-9)continue;const alternative=resolveWorldStep(origin,{...origin,[axis]:intended[axis]},options),p=(alternative.position.x-origin.x)*move.x+(alternative.position.y-origin.y)*move.y+(alternative.position.z-origin.z)*move.z;if(!alternative.blocked&&p>progress){safe=alternative;progress=p;}}
+   for(const axis of['x','z','y']){if(Math.abs(move[axis])<1e-9)continue;const alternative=sweep({...origin,[axis]:intended[axis]}),p=(alternative.position.x-origin.x)*move.x+(alternative.position.y-origin.y)*move.y+(alternative.position.z-origin.z)*move.z;if(!alternative.blocked&&p>progress){safe=alternative;progress=p;}}
   }
   if(safe.blocked||distance(safe.position,intended)>.001){offset={x:safe.position.x-state.position.x,y:safe.position.y-state.position.y,z:safe.position.z-state.position.z};presentationClamps++;}
  }

@@ -65,6 +65,27 @@ test('builds yield one at a time and disposal cancels queued work without leavin
  const pending=manager.prepare([a,b]);await Promise.resolve();assert.equal(gates.length,1);assert.equal(manager.stats().builtGeometries,0);gates.shift()();await new Promise(resolve=>setImmediate(resolve));assert.equal(manager.stats().builtGeometries,1);assert.equal(gates.length,1);assert.equal(a.raycast===THREE.Mesh.prototype.raycast,false);manager.dispose();gates.shift()();await pending;assert.equal(a.raycast,THREE.Mesh.prototype.raycast);assert.equal(b.raycast,THREE.Mesh.prototype.raycast);assert.equal(manager.stats().builtGeometries,1);
 });
 
+test('real asset preparation awaits yielded indexes for unlisted static meshes at the default threshold',async()=>{
+ // Execute the production preparation tail with its real static-freezing and
+ // indexing helpers. No WebGL renderer is needed to verify the ready boundary.
+ const source=(await fs.readFile('src/world-v1/scene.js','utf8')).replace(/\r\n/g,'\n'),start=source.indexOf('  if(!gltf.animations.length&&id!==world.indoorGames?.assetId'),end=source.indexOf('\n }\n async function load',start);
+ assert.ok(start>0&&end>start);const AsyncFunction=Object.getPrototypeOf(async function(){}).constructor;
+ const root=new THREE.Group(),shared=new THREE.Mesh(new THREE.PlaneGeometry(12,16,64,64),new THREE.MeshBasicMaterial()),hidden=shared.clone(),small=new THREE.Mesh(new THREE.PlaneGeometry(12,16,64,63),shared.material),dynamicRoot=new THREE.Group(),dynamic=shared.clone();
+ hidden.geometry=shared.geometry.clone();hidden.visible=false;dynamicRoot.name='moving-door';dynamicRoot.userData.runtime_dynamic=true;dynamicRoot.add(dynamic);root.add(shared,hidden,small,dynamicRoot);
+ const gltf={scene:root,animations:[]},cameraMaterialMeshes=[shared,hidden,small,dynamic],gates=[],loaded=[],manager=createCameraRaycastAcceleration({yieldTask:()=>new Promise(resolve=>gates.push(resolve))}),transforms=new Map(),id='new-region-outside-historical-targets';
+ // cameraMaterialMeshes is lexical in production, so retain it in this
+ // extracted tail's closure rather than substituting an indexing stub.
+ const boundTail=new AsyncFunction('cameraMaterialMeshes','gltf','id','world','staticTransforms','freezeAuthoredMatrices','dynamicRoots','cameraRaycasts','mapEvents','CustomEvent',source.slice(start,end));
+ let settled=false;
+ try{
+  const pending=boundTail(cameraMaterialMeshes,gltf,id,{},transforms,freezeAuthoredMatrices,new Set([dynamicRoot.name]),manager,{dispatchEvent:event=>loaded.push(event.detail)},CustomEvent).then(value=>{settled=true;return value;});
+  await Promise.resolve();assert.equal(gates.length,1);assert.equal(settled,false);assert.deepEqual(loaded,[]);assert.equal(manager.stats().builtGeometries,0);
+  gates.shift()();await new Promise(resolve=>setImmediate(resolve));assert.equal(manager.stats().builtGeometries,1);assert.equal(gates.length,1);assert.equal(settled,false);assert.deepEqual(loaded,[]);
+  gates.shift()();assert.equal(await pending,gltf);assert.equal(settled,true);assert.deepEqual(loaded,[id]);assert.equal(manager.stats().builtGeometries,2);assert.equal(manager.stats().acceleratedMeshes,2);assert.ok(manager.stats().entries.every(entry=>entry.assetId===id));
+  assert.notEqual(shared.raycast,THREE.Mesh.prototype.raycast);assert.notEqual(hidden.raycast,THREE.Mesh.prototype.raycast);assert.equal(small.raycast,THREE.Mesh.prototype.raycast);assert.equal(dynamic.raycast,THREE.Mesh.prototype.raycast);assert.equal(transforms.has(id),true);
+ }finally{manager.dispose();}
+});
+
 test('vendored upstream bytes and complete runtime MIT notice match the reviewed official distribution',async()=>{
  const base='src/world-v1/vendor/three-mesh-bvh-0.9.18/';assert.equal(hash(await fs.readFile(base+'index.module.js')),'bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f');
  const license=await fs.readFile(base+'LICENSE','utf8');assert.equal(hash(license),'b106ef6198a9862ed2b5b873e944ecf3583c631a84a7462d400ecc1910ce7fee');assert.equal(JSON.parse(await fs.readFile(base+'license.json','utf8')).text,license);assert.match(license,/Copyright \(c\) 2018 Garrett Johnson/);assert.match(license,/THE SOFTWARE IS PROVIDED "AS IS"/);

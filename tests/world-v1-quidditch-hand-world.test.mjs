@@ -78,3 +78,27 @@ test('moving throw windup stays attached, released ball follows its own trajecto
  state.quaffle.ownerId=null;state.quaffle.position={x:-77,y:36,z:-591};const flying=update();close(flying,vector(state.quaffle.position),'actual authored ball uses the release trajectory');assert.ok(view.getHandWorldTargets(id,clock).right.distanceTo(flying)>1,'recovery hand does not drag a released ball back');
  clock=slot.action.endAt+.02;update();assert.equal(view.getHandWorldTargets(id,clock),null);assert.equal(view.getHandWorldTargets('another-student',clock),null);
 });
+
+test('actual authored match prewarm uses the stage compiler and restores visibility/lights before its promise yields',async()=>{
+ const originalRenderer=stage.renderer,originalCompile=stage.compileAsync,visibility=[],intensities=[];stage.scene.traverse(n=>{visibility.push([n,n.visible]);if(n.isLight)intensities.push([n,n.intensity]);});
+ let release,entered,uploads=0;const pending=new Promise(resolve=>{release=resolve;}),called=new Promise(resolve=>{entered=resolve;});
+ stage.renderer={initTexture(){uploads++;},compileAsync(){assert.fail('Match prewarm must not compile against the raw default framebuffer');}};
+ stage.compileAsync=(group,camera,scene)=>{assert.equal(group,view.group);assert.equal(camera,stage.camera);assert.equal(scene,stage.scene);assert.equal(group.visible,true);entered();return pending;};
+ try{
+  const warming=view.prewarm();await called;
+  assert.ok(uploads>0,'Use the actual authored texture set');
+  for(const[n,visible]of visibility)assert.equal(n.visible,visible,'No pooled rider/ball may remain exposed during the async wait');
+  for(const[n,intensity]of intensities)assert.equal(n.intensity,intensity);
+  release();assert.equal(await warming,true);
+ }finally{release();stage.renderer=originalRenderer;stage.compileAsync=originalCompile;}
+});
+
+test('match prewarm restores its actual group on compile failure and does not compile after disposal',async()=>{
+ const originalRenderer=stage.renderer,originalCompile=stage.compileAsync,visibility=[],intensities=[];stage.scene.traverse(n=>{visibility.push([n,n.visible]);if(n.isLight)intensities.push([n,n.intensity]);});
+ stage.renderer={initTexture(){}};stage.compileAsync=()=>{throw Error('controlled match compile failure');};
+ try{
+  await assert.rejects(view.prewarm(),/controlled match compile failure/);
+  for(const[n,visible]of visibility)assert.equal(n.visible,visible);for(const[n,intensity]of intensities)assert.equal(n.intensity,intensity);
+  view.dispose();stage.compileAsync=()=>assert.fail('Disposed match cannot compile');assert.equal(await view.prewarm(),false);
+ }finally{stage.renderer=originalRenderer;stage.compileAsync=originalCompile;}
+});

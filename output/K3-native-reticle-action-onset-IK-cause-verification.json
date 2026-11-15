@@ -1,0 +1,691 @@
+{
+  "checkedAt": "2026-11-15T14:18:02.475Z",
+  "sourceFile": "output/K3-native-moving-cast-reticle-round1.txt",
+  "rawSha256": "eb9131b06bb303c5b921ad6120f274315d69a104395a174ba461fe5dec11646b",
+  "sourceSnapshot": ".runtime/world-v1-published/20261115K3",
+  "publicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+  "sourcePins": [
+    {
+      "file": "src/avatar.js",
+      "sha256": "5b7f2e41bf7a22a558034133c479da26e0541c5eba4aa3e91da38e930db78e46",
+      "manifestSha256": "5b7f2e41bf7a22a558034133c479da26e0541c5eba4aa3e91da38e930db78e46"
+    },
+    {
+      "file": "src/action-rules.js",
+      "sha256": "a3098f087242955d3018f6abfdfd3a81600d64926ed57a3f2569964bb58c9c8e",
+      "manifestSha256": "a3098f087242955d3018f6abfdfd3a81600d64926ed57a3f2569964bb58c9c8e"
+    },
+    {
+      "file": "src/skeleton-art.js",
+      "sha256": "8bfe149d5f6b8852028e26d15e3ee53d79ea8ec0f5d1c77d5b2441f69c980a38",
+      "manifestSha256": "8bfe149d5f6b8852028e26d15e3ee53d79ea8ec0f5d1c77d5b2441f69c980a38"
+    }
+  ],
+  "sourceFacts": [
+    {
+      "file": "src/avatar.js",
+      "location": "createSkeleton.update base limb rotations and armSolver",
+      "fact": "Every update overwrites all four arm pivots with the base locomotion pose before IK. armSolver.slerp receives the absolute action pose weight; it is not a previous-frame temporal blend."
+    },
+    {
+      "file": "src/action-rules.js",
+      "location": "getActionState",
+      "fact": "Action weight is smooth((time-startAt)/0.12) times recovery envelope, with no first-observed-action time."
+    },
+    {
+      "file": "src/avatar.js",
+      "location": "createFirstPersonHands.update",
+      "fact": "The visible camera-local arms also reset base rotations then solve with the same absolute pose weight. This source similarity is not first-person native verification."
+    }
+  ],
+  "firstObservedAction": {
+    "label": "stationary-0",
+    "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751223.049",
+    "startAt": 1794751223.049,
+    "firstObservedSimulationTime": 1794751223.1356,
+    "absoluteAgeSeconds": 0.08660006523132324,
+    "absolutePoseWeight": 0.8107169792045443,
+    "observationDeltaMs": 25.200000047683716,
+    "rafDeltaMs": 25.100000000000364,
+    "simulationDeltaMs": 22.700071334838867,
+    "armDeltas": [
+      {
+        "name": "skeleton-right-upper-arm",
+        "radians": 0.9308512858266376
+      },
+      {
+        "name": "skeleton-right-forearm",
+        "radians": 1.7092970458564285
+      },
+      {
+        "name": "skeleton-left-upper-arm",
+        "radians": 0.8968033552546437
+      },
+      {
+        "name": "skeleton-left-forearm",
+        "radians": 1.7628804874862194
+      }
+    ],
+    "before": {
+      "at": 10515.6,
+      "sampleAt": 10541.600000023842,
+      "label": "stationary-0",
+      "bodyPosition": [
+        0,
+        4.014999866485596,
+        66.79393957753807
+      ],
+      "bodyQuaternion": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "visible": true,
+      "arms": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "quaternion": [
+            0.002444909823616922,
+            -0.0000672519741060517,
+            0.027496451741502472,
+            0.9996189089021643
+          ]
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "quaternion": [
+            -0.06623047670083484,
+            0,
+            0,
+            0.9978043515419144
+          ]
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "quaternion": [
+            -0.002444909823616922,
+            -0.0000672519741060517,
+            -0.027496451741502472,
+            0.9996189089021643
+          ]
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "quaternion": [
+            -0.06623047670083484,
+            0,
+            0,
+            0.9978043515419144
+          ]
+        }
+      ],
+      "motion": {
+        "sampleAt": 10541.600000023842,
+        "position": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 66.79388008117675
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794751223.1129,
+        "grounded": true,
+        "blocked": null,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 107,
+          "deferredSnapshots": 3,
+          "idleStopHolds": 4,
+          "timelineRebases": 45,
+          "edgeTimelineRebases": 45,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 0,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794751223.039,
+          "latestAuthorityLastSeq": 117,
+          "latestAuthorityMotionEdgeSeq": 107,
+          "latestAuthorityMotionEdgeAt": 1794751222.7984,
+          "acknowledgedEdgeMark": 1794751222.7971,
+          "latestAuthorityLastInputAt": 1794751223.005,
+          "acknowledgedMark": 1794751223.0039,
+          "inputMarks": 87,
+          "oldestInputMark": 1794751221.1295,
+          "requestedTime": 1794751223.1129,
+          "stateUpdatedAt": 1794751223.1129,
+          "historyFrames": 6,
+          "correctionDistance": 0.0000732527035864905,
+          "remainingDisplayError": 0.00005949636131112083,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 235,
+          "lastReplaySteps": 3,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 38.800000071525574,
+          "clockCorrectionSeconds": 0
+        },
+        "presentation": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 66.79393957753807
+        },
+        "cameraCollision": {
+          "sourceCandidates": 1599,
+          "visibleCandidates": 1441,
+          "raycasts": 4,
+          "floorSamples": 24,
+          "shoulderChecks": 1,
+          "shoulderClamped": false,
+          "trajectoryChecks": 2,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 852,
+          "boundsRefreshed": 405,
+          "broadPhaseTests": 5764,
+          "broadPhaseRejected": 4984,
+          "triangleCandidates": 780,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "cameraOcclusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    },
+    "after": {
+      "at": 10540.7,
+      "sampleAt": 10566.800000071526,
+      "label": "stationary-0",
+      "bodyPosition": [
+        0,
+        4.014999866485596,
+        66.79392637067689
+      ],
+      "bodyQuaternion": [
+        0,
+        -0.00494980272439459,
+        0,
+        0.9999877496514593
+      ],
+      "visible": true,
+      "arms": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "quaternion": [
+            0.08467676298905664,
+            -0.000009918636526494828,
+            0.4655561681430029,
+            0.8809581715469355
+          ]
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "quaternion": [
+            0.24377183084198528,
+            0,
+            -0.6972463453464202,
+            0.6741089143372954
+          ]
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "quaternion": [
+            0.17154432170207204,
+            -0.000009879294143425498,
+            -0.42182504823493194,
+            0.8903011705461096
+          ]
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "quaternion": [
+            0.3451447687432429,
+            0,
+            0.6669435653222373,
+            0.6603494296843422
+          ]
+        }
+      ],
+      "motion": {
+        "sampleAt": 10566.800000071526,
+        "position": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 66.79388008117675
+        },
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "updatedAt": 1794751223.1356,
+        "grounded": true,
+        "blocked": null,
+        "action": {
+          "id": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751223.049",
+          "kind": "element-fire",
+          "startAt": 1794751223.049,
+          "effectAt": 1794751223.599,
+          "endAt": 1794751225.399
+        },
+        "prediction": {
+          "pendingEdgeSeq": 107,
+          "deferredSnapshots": 3,
+          "idleStopHolds": 4,
+          "timelineRebases": 46,
+          "edgeTimelineRebases": 46,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 0,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794751223.1,
+          "latestAuthorityLastSeq": 121,
+          "latestAuthorityMotionEdgeSeq": 107,
+          "latestAuthorityMotionEdgeAt": 1794751222.7984,
+          "acknowledgedEdgeMark": 1794751222.7971,
+          "latestAuthorityLastInputAt": 1794751223.07,
+          "acknowledgedMark": 1794751223.0688999,
+          "inputMarks": 87,
+          "oldestInputMark": 1794751221.1546,
+          "requestedTime": 1794751223.1356,
+          "stateUpdatedAt": 1794751223.1356,
+          "historyFrames": 4,
+          "correctionDistance": 0.000059496361316746516,
+          "remainingDisplayError": 0.000046289500130783565,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 237,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 38.800000071525574,
+          "clockCorrectionSeconds": 0
+        },
+        "presentation": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 66.79392637067689
+        },
+        "cameraCollision": {
+          "sourceCandidates": 1599,
+          "visibleCandidates": 1441,
+          "raycasts": 4,
+          "floorSamples": 24,
+          "shoulderChecks": 1,
+          "shoulderClamped": false,
+          "trajectoryChecks": 2,
+          "trajectorySlides": 0,
+          "trajectoryEscapes": 0,
+          "softOcclusions": 0,
+          "softContactRays": 0,
+          "boundsCacheHits": 852,
+          "boundsRefreshed": 405,
+          "broadPhaseTests": 5764,
+          "broadPhaseRejected": 4984,
+          "triangleCandidates": 780,
+          "trajectoryLimited": false,
+          "safetyClamped": false
+        },
+        "cameraOcclusion": {
+          "registeredMaterials": 3,
+          "activeMaterials": 0,
+          "shaderCompiles": 3,
+          "preparationRegistrations": 3,
+          "lateRegistrations": 0,
+          "localRadius": 0.65
+        }
+      }
+    }
+  },
+  "allCastOnsets": [
+    {
+      "label": "stationary-0",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751223.049",
+      "absoluteAgeSeconds": 0.08660006523132324,
+      "deltaMs": 25.200000047683716,
+      "rafDeltaMs": 25.100000000000364,
+      "simulationDeltaMs": 22.700071334838867,
+      "armDeltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.9308512858266376
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 1.7092970458564285
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.8968033552546437
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 1.7628804874862194
+        }
+      ]
+    },
+    {
+      "label": "stationary-1",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751227.154",
+      "absoluteAgeSeconds": 0.0400998592376709,
+      "deltaMs": 9.5,
+      "rafDeltaMs": 8.199999999998909,
+      "simulationDeltaMs": 7.899999618530273,
+      "armDeltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.29380824742813083
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.5143165838248759
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.2755825104502769
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.5411262041801995
+        }
+      ]
+    },
+    {
+      "label": "stationary-2",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751231.223",
+      "absoluteAgeSeconds": 0.030750036239624023,
+      "deltaMs": 6.799999952316284,
+      "rafDeltaMs": 8.299999999999272,
+      "simulationDeltaMs": 6.500005722045898,
+      "armDeltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.18019811029861502
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.32056609230230054
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.1768391298269047
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.3451077278612419
+        }
+      ]
+    },
+    {
+      "label": "stationary-3",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751235.272",
+      "absoluteAgeSeconds": 0.030950069427490234,
+      "deltaMs": 9.100000023841858,
+      "rafDeltaMs": 8.299999999999272,
+      "simulationDeltaMs": 8.39996337890625,
+      "armDeltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.17905959678429842
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.31817859368475604
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.1874106291021131
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.35210004627059865
+        }
+      ]
+    },
+    {
+      "label": "moving-turn-fire",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751237.96",
+      "absoluteAgeSeconds": 0.04865002632141113,
+      "deltaMs": 8.600000023841858,
+      "rafDeltaMs": 4.099999999998545,
+      "simulationDeltaMs": 7.999897003173828,
+      "armDeltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.39247197876153794
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.6929335878677491
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.42802841011038034
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.7940169778447187
+        }
+      ]
+    },
+    {
+      "label": "flying-rise-turn-water",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751242.917",
+      "absoluteAgeSeconds": 0.07235002517700195,
+      "deltaMs": 18.899999976158142,
+      "rafDeltaMs": 16.69999999999709,
+      "simulationDeltaMs": 17.400026321411133,
+      "armDeltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "radians": 0.6771020761751103
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "radians": 0.8699018649988538
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "radians": 0.5385943746016159
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "radians": 0.894843509825556
+        }
+      ]
+    }
+  ],
+  "cpuIsolationProbe": {
+    "source": "Actual immutable native snapshot createSkeleton/getActionState modules. No GL context or Blender and no game process connection.",
+    "capturedPriorArmTransformsSeededInIndependentCPUObjects": true,
+    "nativeStateInjected": false,
+    "probe": [
+      {
+        "dt": 0,
+        "arms": [
+          {
+            "name": "skeleton-right-upper-arm",
+            "quaternion": [
+              0.0843181089491576,
+              0,
+              0.46556707206115505,
+              0.880986809160978
+            ],
+            "angleFromSeedRadians": 0.9307262835067702,
+            "angleFromNativeAfterRadians": 0.0007201947225791654
+          },
+          {
+            "name": "skeleton-right-forearm",
+            "quaternion": [
+              0.24453946773262447,
+              0,
+              -0.6970364140471295,
+              0.674047985097028
+            ],
+            "angleFromSeedRadians": 1.7095930110642898,
+            "angleFromNativeAfterRadians": 0.0015963081812910664
+          },
+          {
+            "name": "skeleton-left-upper-arm",
+            "quaternion": [
+              0.1718954003812361,
+              0,
+              -0.421804778736068,
+              0.8902430566778893
+            ],
+            "angleFromSeedRadians": 0.8970778468651687,
+            "angleFromNativeAfterRadians": 0.0007131392979409261
+          },
+          {
+            "name": "skeleton-left-forearm",
+            "quaternion": [
+              0.34486401162706476,
+              0,
+              0.6671113846029005,
+              0.6603265964791121
+            ],
+            "angleFromSeedRadians": 1.7628913430643034,
+            "angleFromNativeAfterRadians": 0.0006557719889565708
+          }
+        ]
+      },
+      {
+        "dt": 0.001,
+        "arms": [
+          {
+            "name": "skeleton-right-upper-arm",
+            "quaternion": [
+              0.0843181089491576,
+              0,
+              0.46556707206115505,
+              0.880986809160978
+            ],
+            "angleFromSeedRadians": 0.9307262835067702,
+            "angleFromNativeAfterRadians": 0.0007201947225791654
+          },
+          {
+            "name": "skeleton-right-forearm",
+            "quaternion": [
+              0.24453946773262447,
+              0,
+              -0.6970364140471295,
+              0.674047985097028
+            ],
+            "angleFromSeedRadians": 1.7095930110642898,
+            "angleFromNativeAfterRadians": 0.0015963081812910664
+          },
+          {
+            "name": "skeleton-left-upper-arm",
+            "quaternion": [
+              0.1718954003812361,
+              0,
+              -0.421804778736068,
+              0.8902430566778893
+            ],
+            "angleFromSeedRadians": 0.8970778468651687,
+            "angleFromNativeAfterRadians": 0.0007131392979409261
+          },
+          {
+            "name": "skeleton-left-forearm",
+            "quaternion": [
+              0.34486401162706476,
+              0,
+              0.6671113846029005,
+              0.6603265964791121
+            ],
+            "angleFromSeedRadians": 1.7628913430643034,
+            "angleFromNativeAfterRadians": 0.0006557719889565708
+          }
+        ]
+      },
+      {
+        "dt": 0.025200000047683715,
+        "arms": [
+          {
+            "name": "skeleton-right-upper-arm",
+            "quaternion": [
+              0.0843181089491576,
+              0,
+              0.46556707206115505,
+              0.880986809160978
+            ],
+            "angleFromSeedRadians": 0.9307262835067702,
+            "angleFromNativeAfterRadians": 0.0007201947225791654
+          },
+          {
+            "name": "skeleton-right-forearm",
+            "quaternion": [
+              0.24453946773262447,
+              0,
+              -0.6970364140471295,
+              0.674047985097028
+            ],
+            "angleFromSeedRadians": 1.7095930110642898,
+            "angleFromNativeAfterRadians": 0.0015963081812910664
+          },
+          {
+            "name": "skeleton-left-upper-arm",
+            "quaternion": [
+              0.1718954003812361,
+              0,
+              -0.421804778736068,
+              0.8902430566778893
+            ],
+            "angleFromSeedRadians": 0.8970778468651687,
+            "angleFromNativeAfterRadians": 0.0007131392979409261
+          },
+          {
+            "name": "skeleton-left-forearm",
+            "quaternion": [
+              0.34486401162706476,
+              0,
+              0.6671113846029005,
+              0.6603265964791121
+            ],
+            "angleFromSeedRadians": 1.7628913430643034,
+            "angleFromNativeAfterRadians": 0.0006557719889565708
+          }
+        ]
+      }
+    ],
+    "interpretation": "The same large IK change occurs with dt=0 or1ms at the fixed observed absolute age. This confirms pose onset is driven by the already-advanced absolute action weight after resetting base joints, rather than a frame-to-frame action entry blend.",
+    "limits": [
+      "CPU objects do not install Blender geometry; those authored meshes attach underneath the same arm pivots according to the independently pinned skeleton-art.js.",
+      "This is not a complete exact native rig replay: preceding locomotion filter state, within-frame avatar sampling time and real network receipt time are not reconstructed. Native-after angular residuals are retained."
+    ]
+  },
+  "causeConclusion": "A late first observation jumps directly into an already-weighted absolute IK pose; no first-seen presentation entry blend preserves the prior arm pose. The test does not identify whether network delivery, server cadence or main-thread scheduling caused that first-observation delay.",
+  "minimalProposal": {
+    "files": [
+      "src/avatar.js"
+    ],
+    "principle": "Add a shared presentation entry/exit crossfade from the last actually displayed articulation into the existing absolute-time target, covering third-person and first-person action consumers. Keep authoritative effectAt/endAt and existing action targets unchanged.",
+    "notImplemented": true,
+    "remainingDesign": "Scope first-seen transitions and cancellations across skill, fishing, broom, jump and ride/hand-target overrides before changing shared output."
+  },
+  "runtimeModified": false,
+  "browserStarted": false,
+  "finalAnimationAccepted": false
+}

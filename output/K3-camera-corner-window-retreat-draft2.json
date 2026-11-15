@@ -1,0 +1,4267 @@
+{
+  "scope": "Focused CPU real frozen source triangles and actual getGroundSurface, exact captured local corner neighbors only. Scene reduced to four source packs and bounds-intersecting original meshes, not a full-scene/native performance replay. Test-only closure seeding copies actual captured prior camera/head/shoulder into the otherwise unchanged production factory; no game state or runtime source is injected.",
+  "captureFile": "output/K3-native-generic-local-wall-day-round1.txt",
+  "seedAt": 38791.9,
+  "untilAt": 39708.6,
+  "yaw": -2.987550000000001,
+  "pitch": 0.12,
+  "side": 1.05,
+  "candidates": 56,
+  "sourceAssets": [
+    {
+      "id": "arrival-landmarks",
+      "url": "/assets/world-v1/stream-h-02/arrival-landmarks.glb",
+      "kind": "park-architecture",
+      "bytes": 22720560,
+      "sha256": "5bc5432969646b96c2f35419890b980e12d2ff11940492f7cd10b3184c8d7de7",
+      "deliverySource": "assets/world-v1/arrival-landmarks.glb",
+      "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+    },
+    {
+      "id": "common",
+      "url": "/assets/world-v1/shops-j-01/common.glb",
+      "kind": "region",
+      "bytes": 38094244,
+      "sha256": "2d06e9ca39f26f8fd2c738cda6b1db0262085aaa51e5c57d00d69a0a07e8271d",
+      "sourceAssetId": "common-interiors-g",
+      "deliverySource": "assets/production/world-v1/shops-h2/five-03/legacy-common/legacy-common-preserved.glb",
+      "deliverySourceSha256": "e9ee30ad4c7b9e47db0bf38138d644c0ed621fd8607cb7983505d7b12e17b56d",
+      "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files",
+      "deliveryState": "byte-verified-pending-browser",
+      "deliveryVerification": "output/J-five-shop-lossless-strict-verification.json"
+    },
+    {
+      "id": "street-common",
+      "url": "/assets/world-v1/stream-h-02/street-common.glb",
+      "kind": "authored-themed-street",
+      "bytes": 2862616,
+      "sha256": "216453fe25ae7075bba616bb184b7754eaa856d2a38182c3f0965a9c948e4468",
+      "deliverySource": "assets/world-v1/street-common.glb",
+      "deliveryTransform": "byte-verified-lossless-meshopt-and-shared-original-image-files"
+    },
+    {
+      "id": "terrain-structures",
+      "url": "/assets/world-v1/terrain-structures.glb",
+      "kind": "terrain",
+      "bytes": 30333968,
+      "sha256": "13bdfbd85e64dc99bb76f6ce69fd59c698521a97144e7f5f14f101c36cbb835e"
+    }
+  ],
+  "runs": [
+    {
+      "label": "captured-frozen",
+      "sourceSha256": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+      "maxNativePositionErrorMetres": 3.552713678800501e-15,
+      "maxRelativeStep": {
+        "at": 39275.3,
+        "relative": 3.486518236496257
+      },
+      "safetyFrames": 1,
+      "rows": [
+        {
+          "at": 38812.8,
+          "p": [
+            -4.667196620379793,
+            4.059999942779541,
+            -5.885578652736033
+          ],
+          "camera": [
+            -10.574794719081481,
+            5.601582802690485,
+            -7.717807542102461
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.574794719081483,
+            5.601582802690485,
+            -7.717807542102461
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 0,
+            "boundsRefreshed": 38,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38833.6,
+          "p": [
+            -4.667196630824736,
+            4.059999942779541,
+            -5.885578660371782
+          ],
+          "camera": [
+            -10.574794729526424,
+            5.601582802690485,
+            -7.71780754973821
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.574794729526426,
+            5.601582802690485,
+            -7.71780754973821
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38850.3,
+          "p": [
+            -4.667196637772594,
+            4.059999942779541,
+            -5.885578665450995
+          ],
+          "camera": [
+            -10.574794736474281,
+            5.601582802690485,
+            -7.717807554817424
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.574794736474285,
+            5.601582802690485,
+            -7.717807554817424
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38867,
+          "p": [
+            -4.667196643651869,
+            4.059999942779541,
+            -5.885578669749025
+          ],
+          "camera": [
+            -10.574794742353557,
+            5.601582802690485,
+            -7.717807559115453
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.574794742353559,
+            5.601582802690485,
+            -7.717807559115453
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38887.8,
+          "p": [
+            -4.66719664972648,
+            4.059999942779541,
+            -5.885578674189853
+          ],
+          "camera": [
+            -10.574794748428168,
+            5.601582802690485,
+            -7.717807563556281
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.57479474842817,
+            5.601582802690485,
+            -7.717807563556281
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38904.5,
+          "p": [
+            -4.667196653767243,
+            4.059999942779541,
+            -5.885578677143843
+          ],
+          "camera": [
+            -10.574794752468929,
+            5.601582802690485,
+            -7.717807566510271
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852991,
+          "nativeCamera": [
+            -10.574794752468932,
+            5.601582802690485,
+            -7.717807566510271
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38925.4,
+          "p": [
+            -4.6671966579603055,
+            4.059999942779541,
+            -5.8855786802091705
+          ],
+          "camera": [
+            -10.574794756661992,
+            5.601582802690485,
+            -7.717807569575599
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.574794756661994,
+            5.601582802690485,
+            -7.717807569575599
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38941.9,
+          "p": [
+            -4.667196660704143,
+            4.059999942779541,
+            -5.885578682215046
+          ],
+          "camera": [
+            -10.57479475940583,
+            5.601582802690485,
+            -7.717807571581474
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.574794759405833,
+            5.601582802690485,
+            -7.717807571581474
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38966.9,
+          "p": [
+            -4.667196664087409,
+            4.059999942779541,
+            -5.885578684688374
+          ],
+          "camera": [
+            -10.574794762789097,
+            5.601582802690485,
+            -7.7178075740548024
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.574794762789098,
+            5.601582802690485,
+            -7.7178075740548024
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39000.3,
+          "p": [
+            -4.667196667469732,
+            4.059999942779541,
+            -5.885578687161012
+          ],
+          "camera": [
+            -10.574794766171419,
+            5.601582802690485,
+            -7.7178075765274405
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.574794766171422,
+            5.601582802690485,
+            -7.7178075765274405
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39029.5,
+          "p": [
+            -4.666030654536274,
+            4.059999942779541,
+            -5.8780692256232285
+          ],
+          "camera": [
+            -10.573628753237962,
+            5.601582802690485,
+            -7.710298114989657
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.573628753237964,
+            5.601582802690485,
+            -7.710298114989657
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39054.5,
+          "p": [
+            -4.648008153296978,
+            4.059999942779541,
+            -5.761999272091293
+          ],
+          "camera": [
+            -10.555606251998665,
+            5.601582802690485,
+            -7.594228161457721
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.555606251998668,
+            5.601582802690485,
+            -7.594228161457721
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39083.6,
+          "p": [
+            -4.617444119631274,
+            4.059999942779541,
+            -5.565158345116726
+          ],
+          "camera": [
+            -10.52504221833296,
+            5.601582802690485,
+            -7.397387234483154
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852991,
+          "nativeCamera": [
+            -10.525042218332963,
+            5.601582802690485,
+            -7.397387234483154
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39112.8,
+          "p": [
+            -4.584670559774245,
+            4.059999942779541,
+            -5.35408745367038
+          ],
+          "camera": [
+            -10.492268658475933,
+            5.601582802690485,
+            -7.186316343036808
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.492268658475934,
+            5.601582802690485,
+            -7.186316343036808
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39133.6,
+          "p": [
+            -4.555824980469435,
+            4.059999942779541,
+            -5.1683138572905065
+          ],
+          "camera": [
+            -10.463423079171122,
+            5.601582802690485,
+            -7.000542746656935
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.463423079171125,
+            5.601582802690485,
+            -7.000542746656935
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39158.7,
+          "p": [
+            -4.524142682626187,
+            4.059999942779541,
+            -4.964271000744574
+          ],
+          "camera": [
+            -10.431740781327875,
+            5.601582802690485,
+            -6.7964998901110025
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.431740781327877,
+            5.601582802690485,
+            -6.7964998901110025
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 85,
+            "triangleCandidates": 139,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39179.4,
+          "p": [
+            -4.503097595346161,
+            4.059999942779541,
+            -4.828734754437021
+          ],
+          "camera": [
+            -10.410695694047849,
+            5.601582802690485,
+            -6.660963643803449
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.41069569404785,
+            5.601582802690485,
+            -6.660963643803449
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 85,
+            "triangleCandidates": 139,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39196.1,
+          "p": [
+            -4.482194278186794,
+            4.059999942779541,
+            -4.694111547951751
+          ],
+          "camera": [
+            -10.389792376888481,
+            5.601582802690485,
+            -6.526340437318179
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.389792376888483,
+            5.601582802690485,
+            -6.526340437318179
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 85,
+            "triangleCandidates": 139,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39221.1,
+          "p": [
+            -4.453235160867019,
+            4.059999942779541,
+            -4.507606736468856
+          ],
+          "camera": [
+            -10.360833259568706,
+            5.601582802690485,
+            -6.339835625835284
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.360833259568707,
+            5.601582802690485,
+            -6.339835625835284
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 85,
+            "triangleCandidates": 139,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39246.1,
+          "p": [
+            -4.420905433147923,
+            4.059999942779541,
+            -4.299394252224301
+          ],
+          "camera": [
+            -10.046620770498519,
+            5.607534754531405,
+            -6.029121028820465
+          ],
+          "angle": 1.0050000000000001,
+          "allowed": 1.5604471157972912,
+          "nativeCamera": [
+            -10.046620770498523,
+            5.607534754531405,
+            -6.029121028820465
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 127,
+            "triangleCandidates": 209,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39275.3,
+          "p": [
+            -4.384380837905949,
+            4.059999942779541,
+            -4.064165648744621
+          ],
+          "camera": [
+            -6.653851279978909,
+            5.668931086842857,
+            -4.85173526927685
+          ],
+          "angle": 0.9524399999999923,
+          "allowed": 1.646440256118135,
+          "nativeCamera": [
+            -6.65385127997891,
+            5.668931086842857,
+            -4.85173526927685
+          ],
+          "nativeErrorMetres": 8.881784197001252e-16,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 23,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 19,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 1288,
+            "broadPhaseRejected": 492,
+            "triangleCandidates": 796,
+            "trajectoryLimited": true,
+            "safetyClamped": true
+          },
+          "rayLog": [
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9881588732232766,
+                0,
+                0.15343415939778365
+              ],
+              "near": 0,
+              "far": 0.8199999999999996,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -5.194671113949036,
+                5.709999942779541,
+                -3.938349638038438
+              ],
+              "direction": [
+                -0.9162397998835493,
+                -0.01985107929720642,
+                -0.40013818083268377
+              ],
+              "near": 0,
+              "far": 5.461523701852993,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 1.8503107452522072,
+                  "point": [
+                    -6.889999460901299,
+                    5.673269277451067,
+                    -4.678729613618824
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.2432210932762877,
+                  "point": [
+                    -7.249999559547058,
+                    5.6654695829757475,
+                    -4.835948045507516
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -5.194671113949036,
+                5.709999942779541,
+                -3.938349638038438
+              ],
+              "direction": [
+                -0.15340392487608948,
+                -0.019851079297206423,
+                -0.9879641544526538
+              ],
+              "near": 0,
+              "far": 5.461523701852992,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -5.194671113949036,
+                5.709999942779541,
+                -3.938349638038438
+              ],
+              "direction": [
+                -0.893952929640569,
+                -0.019851079297206423,
+                -0.44772100044311075
+              ],
+              "near": 0,
+              "far": 5.461523701852992,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 1.896440256118135,
+                  "point": [
+                    -6.889999436794153,
+                    5.672353556872926,
+                    -4.787425766788239
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.299146127523907,
+                  "point": [
+                    -7.249999530320801,
+                    5.664359410686199,
+                    -4.967725642418346
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.7288332381456826,
+                0.01370436765070305,
+                0.684554089375977
+              ],
+              "near": 0,
+              "far": 0.5059629697901232,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9561513648492553,
+                -0.017255645764263826,
+                -0.2923641739101503
+              ],
+              "near": 0,
+              "far": 5.536233589723722,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.6205250355642566,
+                  "point": [
+                    -6.889999427282357,
+                    5.66478109104946,
+                    -4.830313285978232
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.997034574048852,
+                  "point": [
+                    -7.249999536383165,
+                    5.658284175826503,
+                    -4.940391186166573
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.739334667611574,
+                0.012141742108486705,
+                0.6732286590499948
+              ],
+              "near": 0,
+              "far": 0.5023434618059829,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9556944666642417,
+                -0.01740674875322995,
+                -0.293845353009355
+              ],
+              "near": 0,
+              "far": 5.536120780000492,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.6217778545684456,
+                  "point": [
+                    -6.88999942633986,
+                    5.664363314378286,
+                    -4.834562887932395
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.998467394502624,
+                  "point": [
+                    -7.249999535305253,
+                    5.657806374198683,
+                    -4.945251358769285
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9445924975084918,
+                -0.01709356177541366,
+                -0.3277999752844711
+              ],
+              "near": 0,
+              "far": 5.994373179469029,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.652592068070663,
+                  "point": [
+                    -6.889999404356033,
+                    5.664657696399003,
+                    -4.933685263097968
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.8548945143856232,
+                  "point": [
+                    -7.081092777372758,
+                    5.661199627035601,
+                    -5
+                  ],
+                  "face": 5610,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.08622191640611573,
+                0.8271730133778037,
+                0.555293244214929
+              ],
+              "near": 0,
+              "far": 0.423611498843725,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9549923176255918,
+                0.04208813036148659,
+                -0.2936294647319566
+              ],
+              "near": 0,
+              "far": 5.8908487885409135,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.6237054918553264,
+                  "point": [
+                    -6.889999426339861,
+                    5.820426801550896,
+                    -4.834562887932395
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 3.0006719891989544,
+                  "point": [
+                    -7.249999535305253,
+                    5.836292616633008,
+                    -4.945251358769285
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.08622191640611573,
+                -0.8271730133778037,
+                0.555293244214929
+              ],
+              "near": 0,
+              "far": 0.423611498843725,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9530223045333326,
+                -0.07671746604058814,
+                -0.29302374897998784
+              ],
+              "near": 0,
+              "far": 5.903025889940054,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.629129010428397,
+                  "point": [
+                    -6.889999426339861,
+                    5.508299827205676,
+                    -4.834562887932395
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 3.00687474340122,
+                  "point": [
+                    -7.249999535305253,
+                    5.479320131764356,
+                    -4.945251358769285
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.8544835705008211,
+                0,
+                0.5194784189397746
+              ],
+              "near": 0,
+              "far": 0.45281689268202635,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9500615931539962,
+                -0.01845353950703176,
+                -0.31151634964051766
+              ],
+              "near": 0,
+              "far": 5.552603510513097,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.637322248515165,
+                  "point": [
+                    -6.889999414990746,
+                    5.661332012473793,
+                    -4.885734648427787
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 3.0041259546579484,
+                  "point": [
+                    -7.238485528423549,
+                    5.654563185791162,
+                    -5
+                  ],
+                  "face": 5610,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                -0.800217713432908,
+                0,
+                0.5997096056494412
+              ],
+              "near": 0,
+              "far": 0.3922375117286065,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9604426551386891,
+                -0.016467543195703163,
+                -0.2779905146066006
+              ],
+              "near": 0,
+              "far": 6.222251068688417,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.608816450462975,
+                  "point": [
+                    -6.889999436358099,
+                    5.667039145191882,
+                    -4.789391876322989
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.983643732944303,
+                  "point": [
+                    -7.2499995467628855,
+                    5.660866660726692,
+                    -4.8935903054685665
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.06224724180752578,
+                0,
+                0.9980607601180178
+              ],
+              "near": 0,
+              "far": 0.5867664844477843,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9710815066447277,
+                -0.017687003948105236,
+                -0.23809216145002637
+              ],
+              "near": 0,
+              "far": 5.793247321523524,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.5802351356723876,
+                  "point": [
+                    -6.889999460952355,
+                    5.664363313747864,
+                    -4.678499409246162
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.950955936629958,
+                  "point": [
+                    -7.249999574890772,
+                    5.6578063734776824,
+                    -4.766765126040634
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.30229526512411437,
+                0,
+                -0.9532143372209324
+              ],
+              "near": 0,
+              "far": 0.12082423860319817,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9378002934200858,
+                -0.01708082934208699,
+                -0.3467547475236458
+              ],
+              "near": 0,
+              "far": 5.998841519695034,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.6718039772451108,
+                  "point": [
+                    -6.8899993917273665,
+                    5.664363315008709,
+                    -4.990626362306922
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.698836448350468,
+                  "point": [
+                    -6.91535045106184,
+                    5.663901577983063,
+                    -5
+                  ],
+                  "face": 5611,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9445924975084918,
+                -0.01709356177541366,
+                -0.3277999752844711
+              ],
+              "near": 0,
+              "far": 5.994373179469029,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.652592068070663,
+                  "point": [
+                    -6.889999404356033,
+                    5.664657696399003,
+                    -4.933685263097968
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.8548945143856232,
+                  "point": [
+                    -7.081092777372758,
+                    5.661199627035601,
+                    -5
+                  ],
+                  "face": 5610,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9445924975084921,
+                -0.017093561775413484,
+                -0.3277999752844712
+              ],
+              "near": 0,
+              "far": 2.4025920680706623,
+              "nearest": []
+            }
+          ]
+        },
+        {
+          "at": 39329.5,
+          "p": [
+            -4.321507051735668,
+            4.059999942779541,
+            -3.659240890522472
+          ],
+          "camera": [
+            -6.677475886142586,
+            5.673905846108595,
+            -4.490286717751418
+          ],
+          "angle": 0.8624399999999923,
+          "allowed": 1.8182435388299276,
+          "nativeCamera": [
+            -6.677475886142586,
+            5.673905846108595,
+            -4.4902867177514185
+          ],
+          "nativeErrorMetres": 8.881784197001252e-16,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 130,
+            "triangleCandidates": 206,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39354.5,
+          "p": [
+            -4.2865910416841055,
+            4.059999942779541,
+            -3.4343720259432096
+          ],
+          "camera": [
+            -6.6836094332833715,
+            5.671846136255473,
+            -4.392497154381996
+          ],
+          "angle": 0.8174399999999923,
+          "allowed": 1.9220016177879855,
+          "nativeCamera": [
+            -6.6836094332833715,
+            5.671846136255473,
+            -4.392497154381996
+          ],
+          "nativeErrorMetres": 0,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 133,
+            "triangleCandidates": 203,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39383.6,
+          "p": [
+            -4.253877182524598,
+            4.059999942779541,
+            -3.223685628681045
+          ],
+          "camera": [
+            -6.691274252222314,
+            5.669366170868172,
+            -4.339157356623382
+          ],
+          "angle": 0.7650599999999949,
+          "allowed": 2.046930109089206,
+          "nativeCamera": [
+            -6.691274252222314,
+            5.669366170868172,
+            -4.339157356623382
+          ],
+          "nativeErrorMetres": 0,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 134,
+            "triangleCandidates": 202,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39408.6,
+          "p": [
+            -4.220651941701721,
+            4.059999942779541,
+            -3.0097057906922857
+          ],
+          "camera": [
+            -6.698295297905782,
+            5.666836105692998,
+            -4.278884164269199
+          ],
+          "angle": 0.7200599999999948,
+          "allowed": 2.1743823819502626,
+          "nativeCamera": [
+            -6.698295297905782,
+            5.666836105692998,
+            -4.278884164269198
+          ],
+          "nativeErrorMetres": 8.881784197001252e-16,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 135,
+            "triangleCandidates": 201,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39437.8,
+          "p": [
+            -4.188035861375688,
+            4.059999942779541,
+            -2.799649116596197
+          ],
+          "camera": [
+            -6.706986237971394,
+            5.66366621819405,
+            -4.263234515852995
+          ],
+          "angle": 0.667499999999987,
+          "allowed": 2.3340657649789476,
+          "nativeCamera": [
+            -6.706986237971394,
+            5.66366621819405,
+            -4.263234515852995
+          ],
+          "nativeErrorMetres": 0,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 136,
+            "triangleCandidates": 200,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39458.6,
+          "p": [
+            -4.159086909957326,
+            4.059999942779541,
+            -2.6132097777651038
+          ],
+          "camera": [
+            -6.7134867778241825,
+            5.660963174363221,
+            -4.2360282456129585
+          ],
+          "angle": 0.6300599999999948,
+          "allowed": 2.4702318540040613,
+          "nativeCamera": [
+            -6.713486777824182,
+            5.660963174363221,
+            -4.236028245612957
+          ],
+          "nativeErrorMetres": 1.9860273225978185e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 136,
+            "triangleCandidates": 200,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39483.6,
+          "p": [
+            -4.128172841683928,
+            4.059999942779541,
+            -2.414114537118658
+          ],
+          "camera": [
+            -6.721626456459515,
+            5.657441479902709,
+            -4.244711236097254
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.647637546046617,
+          "nativeCamera": [
+            -6.721626456459516,
+            5.657441479902709,
+            -4.244711236097254
+          ],
+          "nativeErrorMetres": 8.881784197001252e-16,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 136,
+            "triangleCandidates": 200,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39513.1,
+          "p": [
+            -4.094679606565181,
+            4.059999942779541,
+            -2.198408741090948
+          ],
+          "camera": [
+            -6.721626496149746,
+            5.656454270821839,
+            -4.065752869260088
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.697368297009307,
+          "nativeCamera": [
+            -6.721626496149746,
+            5.656454270821839,
+            -4.065752869260089
+          ],
+          "nativeErrorMetres": 8.881784197001252e-16,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39533.6,
+          "p": [
+            -4.066579328558927,
+            4.059999942779541,
+            -2.0174350963099124
+          ],
+          "camera": [
+            -6.7216265294492015,
+            5.655626018503889,
+            -3.9156097182372243
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.7390915859826457,
+          "nativeCamera": [
+            -6.7216265294492015,
+            5.655626018503889,
+            -3.9156097182372243
+          ],
+          "nativeErrorMetres": 0,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39554.4,
+          "p": [
+            -4.041546234375108,
+            4.059999942779541,
+            -1.856214972669642
+          ],
+          "camera": [
+            -6.721626559113976,
+            5.65488817106058,
+            -3.781854897744849
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.7762607208323344,
+          "nativeCamera": [
+            -6.721626559113976,
+            5.65488817106058,
+            -3.781854897744849
+          ],
+          "nativeErrorMetres": 0,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39579.4,
+          "p": [
+            -4.013198757985345,
+            4.059999942779541,
+            -1.673649301215128
+          ],
+          "camera": [
+            -6.721626592706368,
+            5.654052632599977,
+            -3.630390936163096
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.8183510499319855,
+          "nativeCamera": [
+            -6.721626592706368,
+            5.654052632599977,
+            -3.630390936163097
+          ],
+          "nativeErrorMetres": 8.881784197001252e-16,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39600.3,
+          "p": [
+            -3.98497154028925,
+            4.059999942779541,
+            -1.4918581293757973
+          ],
+          "camera": [
+            -6.72162662615625,
+            5.653220638749921,
+            -3.4795695311992487
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.8602628189395842,
+          "nativeCamera": [
+            -6.721626626156251,
+            5.653220638749921,
+            -3.4795695311992496
+          ],
+          "nativeErrorMetres": 1.2560739669470201e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39625.2,
+          "p": [
+            -3.9580943148282177,
+            4.059999942779541,
+            -1.3187612848708579
+          ],
+          "camera": [
+            -6.721626658006361,
+            5.6524284357587895,
+            -3.335961296437916
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.9001701196596197,
+          "nativeCamera": [
+            -6.721626658006361,
+            5.6524284357587895,
+            -3.335961296437916
+          ],
+          "nativeErrorMetres": 0,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39642,
+          "p": [
+            -3.9350201792673754,
+            4.059999942779541,
+            -1.1701574023447752
+          ],
+          "camera": [
+            -6.721626685349726,
+            5.651748328385521,
+            -3.2126734265230037
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.934430593011545,
+          "nativeCamera": [
+            -6.721626685349726,
+            5.651748328385521,
+            -3.2126734265230037
+          ],
+          "nativeErrorMetres": 0,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39667,
+          "p": [
+            -3.9076504051969936,
+            4.059999942779541,
+            -0.9938884071313483
+          ],
+          "camera": [
+            -6.7216267177835185,
+            5.650941607583309,
+            -3.066433445558177
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.9750692298399546,
+          "nativeCamera": [
+            -6.72162671778352,
+            5.650941607583309,
+            -3.066433445558178
+          ],
+          "nativeErrorMetres": 1.9860273225978185e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39687.9,
+          "p": [
+            -3.8790519845722025,
+            4.059999942779541,
+            -0.8097065846918776
+          ],
+          "camera": [
+            -6.721626751673286,
+            5.650098672571531,
+            -2.913628658903545
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 3.0175321609057484,
+          "nativeCamera": [
+            -6.721626751673285,
+            5.650098672571531,
+            -2.913628658903544
+          ],
+          "nativeErrorMetres": 1.6011864169946884e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 95,
+            "triangleCandidates": 129,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39708.6,
+          "p": [
+            -3.8522948508690593,
+            4.059999942779541,
+            -0.6373831646920505
+          ],
+          "camera": [
+            -6.721626783381085,
+            5.649310009270534,
+            -2.7706620888052624
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 3.0572611493999533,
+          "nativeCamera": [
+            -6.721626783381085,
+            5.649310009270534,
+            -2.7706620888052624
+          ],
+          "nativeErrorMetres": 0,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 96,
+            "triangleCandidates": 128,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        }
+      ]
+    },
+    {
+      "label": "working-candidate",
+      "sourceSha256": "2e2385df9592c30b4d22987ae45e7f5ed05c96bfadb5c7650c87ed59579af3e0",
+      "maxNativePositionErrorMetres": 8.881131852527682,
+      "maxRelativeStep": {
+        "at": 39329.5,
+        "relative": 1.0097769793541993
+      },
+      "safetyFrames": 0,
+      "rows": [
+        {
+          "at": 38812.8,
+          "p": [
+            -4.667196620379793,
+            4.059999942779541,
+            -5.885578652736033
+          ],
+          "camera": [
+            -10.574794719081481,
+            5.601582802690485,
+            -7.717807542102461
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.574794719081483,
+            5.601582802690485,
+            -7.717807542102461
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 0,
+            "boundsRefreshed": 38,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38833.6,
+          "p": [
+            -4.667196630824736,
+            4.059999942779541,
+            -5.885578660371782
+          ],
+          "camera": [
+            -10.574794729526424,
+            5.601582802690485,
+            -7.71780754973821
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.574794729526426,
+            5.601582802690485,
+            -7.71780754973821
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38850.3,
+          "p": [
+            -4.667196637772594,
+            4.059999942779541,
+            -5.885578665450995
+          ],
+          "camera": [
+            -10.574794736474281,
+            5.601582802690485,
+            -7.717807554817424
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.574794736474285,
+            5.601582802690485,
+            -7.717807554817424
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38867,
+          "p": [
+            -4.667196643651869,
+            4.059999942779541,
+            -5.885578669749025
+          ],
+          "camera": [
+            -10.574794742353557,
+            5.601582802690485,
+            -7.717807559115453
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.574794742353559,
+            5.601582802690485,
+            -7.717807559115453
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38887.8,
+          "p": [
+            -4.66719664972648,
+            4.059999942779541,
+            -5.885578674189853
+          ],
+          "camera": [
+            -10.574794748428168,
+            5.601582802690485,
+            -7.717807563556281
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.57479474842817,
+            5.601582802690485,
+            -7.717807563556281
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38904.5,
+          "p": [
+            -4.667196653767243,
+            4.059999942779541,
+            -5.885578677143843
+          ],
+          "camera": [
+            -10.574794752468929,
+            5.601582802690485,
+            -7.717807566510271
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852991,
+          "nativeCamera": [
+            -10.574794752468932,
+            5.601582802690485,
+            -7.717807566510271
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38925.4,
+          "p": [
+            -4.6671966579603055,
+            4.059999942779541,
+            -5.8855786802091705
+          ],
+          "camera": [
+            -10.574794756661992,
+            5.601582802690485,
+            -7.717807569575599
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.574794756661994,
+            5.601582802690485,
+            -7.717807569575599
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38941.9,
+          "p": [
+            -4.667196660704143,
+            4.059999942779541,
+            -5.885578682215046
+          ],
+          "camera": [
+            -10.57479475940583,
+            5.601582802690485,
+            -7.717807571581474
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.574794759405833,
+            5.601582802690485,
+            -7.717807571581474
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 38966.9,
+          "p": [
+            -4.667196664087409,
+            4.059999942779541,
+            -5.885578684688374
+          ],
+          "camera": [
+            -10.574794762789097,
+            5.601582802690485,
+            -7.7178075740548024
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.574794762789098,
+            5.601582802690485,
+            -7.7178075740548024
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39000.3,
+          "p": [
+            -4.667196667469732,
+            4.059999942779541,
+            -5.885578687161012
+          ],
+          "camera": [
+            -10.574794766171419,
+            5.601582802690485,
+            -7.7178075765274405
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.574794766171422,
+            5.601582802690485,
+            -7.7178075765274405
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39029.5,
+          "p": [
+            -4.666030654536274,
+            4.059999942779541,
+            -5.8780692256232285
+          ],
+          "camera": [
+            -10.573628753237962,
+            5.601582802690485,
+            -7.710298114989657
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.573628753237964,
+            5.601582802690485,
+            -7.710298114989657
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39054.5,
+          "p": [
+            -4.648008153296978,
+            4.059999942779541,
+            -5.761999272091293
+          ],
+          "camera": [
+            -10.555606251998665,
+            5.601582802690485,
+            -7.594228161457721
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.555606251998668,
+            5.601582802690485,
+            -7.594228161457721
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39083.6,
+          "p": [
+            -4.617444119631274,
+            4.059999942779541,
+            -5.565158345116726
+          ],
+          "camera": [
+            -10.52504221833296,
+            5.601582802690485,
+            -7.397387234483154
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852991,
+          "nativeCamera": [
+            -10.525042218332963,
+            5.601582802690485,
+            -7.397387234483154
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39112.8,
+          "p": [
+            -4.584670559774245,
+            4.059999942779541,
+            -5.35408745367038
+          ],
+          "camera": [
+            -10.492268658475933,
+            5.601582802690485,
+            -7.186316343036808
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.492268658475934,
+            5.601582802690485,
+            -7.186316343036808
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39133.6,
+          "p": [
+            -4.555824980469435,
+            4.059999942779541,
+            -5.1683138572905065
+          ],
+          "camera": [
+            -10.463423079171122,
+            5.601582802690485,
+            -7.000542746656935
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.463423079171125,
+            5.601582802690485,
+            -7.000542746656935
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 83,
+            "triangleCandidates": 141,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39158.7,
+          "p": [
+            -4.524142682626187,
+            4.059999942779541,
+            -4.964271000744574
+          ],
+          "camera": [
+            -10.431740781327875,
+            5.601582802690485,
+            -6.7964998901110025
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.431740781327877,
+            5.601582802690485,
+            -6.7964998901110025
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 85,
+            "triangleCandidates": 139,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39179.4,
+          "p": [
+            -4.503097595346161,
+            4.059999942779541,
+            -4.828734754437021
+          ],
+          "camera": [
+            -10.410695694047849,
+            5.601582802690485,
+            -6.660963643803449
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852993,
+          "nativeCamera": [
+            -10.41069569404785,
+            5.601582802690485,
+            -6.660963643803449
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 85,
+            "triangleCandidates": 139,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39196.1,
+          "p": [
+            -4.482194278186794,
+            4.059999942779541,
+            -4.694111547951751
+          ],
+          "camera": [
+            -10.389792376888481,
+            5.601582802690485,
+            -6.526340437318179
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.389792376888483,
+            5.601582802690485,
+            -6.526340437318179
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 85,
+            "triangleCandidates": 139,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39221.1,
+          "p": [
+            -4.453235160867019,
+            4.059999942779541,
+            -4.507606736468856
+          ],
+          "camera": [
+            -10.360833259568706,
+            5.601582802690485,
+            -6.339835625835284
+          ],
+          "angle": 1.05,
+          "allowed": 5.461523701852992,
+          "nativeCamera": [
+            -10.360833259568707,
+            5.601582802690485,
+            -6.339835625835284
+          ],
+          "nativeErrorMetres": 1.7763568394002505e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 4,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 224,
+            "broadPhaseRejected": 85,
+            "triangleCandidates": 139,
+            "trajectoryLimited": false,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39246.1,
+          "p": [
+            -4.420905433147923,
+            4.059999942779541,
+            -4.299394252224301
+          ],
+          "camera": [
+            -10.046620770498519,
+            5.607534754531405,
+            -6.029121028820465
+          ],
+          "angle": 1.0050000000000001,
+          "allowed": 1.5604471157972912,
+          "nativeCamera": [
+            -10.046620770498523,
+            5.607534754531405,
+            -6.029121028820465
+          ],
+          "nativeErrorMetres": 3.552713678800501e-15,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 6,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 2,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 336,
+            "broadPhaseRejected": 127,
+            "triangleCandidates": 209,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39275.3,
+          "p": [
+            -4.384380837905949,
+            4.059999942779541,
+            -4.064165648744621
+          ],
+          "camera": [
+            -10.100384099715912,
+            5.607534754531405,
+            -6.375371898034535
+          ],
+          "angle": 0.9524399999999923,
+          "allowed": 1.646440256118135,
+          "nativeCamera": [
+            -6.65385127997891,
+            5.668931086842857,
+            -4.85173526927685
+          ],
+          "nativeErrorMetres": 3.7687964343590745,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 11,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 616,
+            "broadPhaseRejected": 235,
+            "triangleCandidates": 381,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          },
+          "rayLog": [
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9881588732232766,
+                0,
+                0.15343415939778365
+              ],
+              "near": 0,
+              "far": 0.8199999999999996,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -5.194671113949036,
+                5.709999942779541,
+                -3.938349638038438
+              ],
+              "direction": [
+                -0.9162397998835493,
+                -0.01985107929720642,
+                -0.40013818083268377
+              ],
+              "near": 0,
+              "far": 5.461523701852993,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 1.8503107452522072,
+                  "point": [
+                    -6.889999460901299,
+                    5.673269277451067,
+                    -4.678729613618824
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.2432210932762877,
+                  "point": [
+                    -7.249999559547058,
+                    5.6654695829757475,
+                    -4.835948045507516
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -5.194671113949036,
+                5.709999942779541,
+                -3.938349638038438
+              ],
+              "direction": [
+                -0.15340392487608948,
+                -0.019851079297206423,
+                -0.9879641544526538
+              ],
+              "near": 0,
+              "far": 5.461523701852992,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -5.194671113949036,
+                5.709999942779541,
+                -3.938349638038438
+              ],
+              "direction": [
+                -0.893952929640569,
+                -0.019851079297206423,
+                -0.44772100044311075
+              ],
+              "near": 0,
+              "far": 5.461523701852992,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 1.896440256118135,
+                  "point": [
+                    -6.889999436794153,
+                    5.672353556872926,
+                    -4.787425766788239
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.299146127523907,
+                  "point": [
+                    -7.249999530320801,
+                    5.664359410686199,
+                    -4.967725642418346
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.7288332381456826,
+                0.01370436765070305,
+                0.684554089375977
+              ],
+              "near": 0,
+              "far": 0.5059629697901232,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9561513648492553,
+                -0.017255645764263826,
+                -0.2923641739101503
+              ],
+              "near": 0,
+              "far": 5.536233589723722,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.6205250355642566,
+                  "point": [
+                    -6.889999427282357,
+                    5.66478109104946,
+                    -4.830313285978232
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.997034574048852,
+                  "point": [
+                    -7.249999536383165,
+                    5.658284175826503,
+                    -4.940391186166573
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                0.739334667611574,
+                0.012141742108486705,
+                0.6732286590499948
+              ],
+              "near": 0,
+              "far": 0.5023434618059829,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9556944666642417,
+                -0.01740674875322995,
+                -0.293845353009355
+              ],
+              "near": 0,
+              "far": 5.536120780000492,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.6217778545684456,
+                  "point": [
+                    -6.88999942633986,
+                    5.664363314378286,
+                    -4.834562887932395
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.998467394502624,
+                  "point": [
+                    -7.249999535305253,
+                    5.657806374198683,
+                    -4.945251358769285
+                  ],
+                  "face": 5594,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.9445924975084918,
+                -0.01709356177541366,
+                -0.3277999752844711
+              ],
+              "near": 0,
+              "far": 5.994373179469029,
+              "nearest": [
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.652592068070663,
+                  "point": [
+                    -6.889999404356033,
+                    5.664657696399003,
+                    -4.933685263097968
+                  ],
+                  "face": 5603,
+                  "normal": [
+                    -0.9999999999999754,
+                    0,
+                    -2.2178471490794168e-7
+                  ]
+                },
+                {
+                  "asset": "common",
+                  "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+                  "distance": 2.8548945143856232,
+                  "point": [
+                    -7.081092777372758,
+                    5.661199627035601,
+                    -5
+                  ],
+                  "face": 5610,
+                  "normal": [
+                    0,
+                    0,
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "origin": [
+                -10.046620770498519,
+                5.607534754531405,
+                -6.029121028820465
+              ],
+              "direction": [
+                -0.15343415872541338,
+                0,
+                -0.9881588733276773
+              ],
+              "near": 0,
+              "far": 0.3504000000000525,
+              "nearest": []
+            },
+            {
+              "origin": [
+                -4.384380837905949,
+                5.709999942779541,
+                -4.064165648744621
+              ],
+              "direction": [
+                -0.926954927993559,
+                -0.01661661249023195,
+                -0.37480454860874485
+              ],
+              "near": 0,
+              "far": 6.166430631295678,
+              "nearest": []
+            }
+          ]
+        },
+        {
+          "at": 39329.5,
+          "p": [
+            -4.321507051735668,
+            4.059999942779541,
+            -3.659240890522472
+          ],
+          "camera": [
+            -10.19244459506541,
+            5.607534754531405,
+            -6.968267222013401
+          ],
+          "angle": 0.8624399999999923,
+          "allowed": 1.8182435388299276,
+          "nativeCamera": [
+            -6.677475886142586,
+            5.673905846108595,
+            -4.4902867177514185
+          ],
+          "nativeErrorMetres": 4.301139096333227,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 11,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 616,
+            "broadPhaseRejected": 237,
+            "triangleCandidates": 379,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39354.5,
+          "p": [
+            -4.2865910416841055,
+            4.059999942779541,
+            -3.4343720259432096
+          ],
+          "camera": [
+            -10.238474842804695,
+            5.607534754531405,
+            -7.264714883992814
+          ],
+          "angle": 0.8174399999999923,
+          "allowed": 1.9220016177879855,
+          "nativeCamera": [
+            -6.6836094332833715,
+            5.671846136255473,
+            -4.392497154381996
+          ],
+          "nativeErrorMetres": 4.570649704355081,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 11,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 616,
+            "broadPhaseRejected": 242,
+            "triangleCandidates": 374,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39383.6,
+          "p": [
+            -4.253877182524598,
+            4.059999942779541,
+            -3.223685628681045
+          ],
+          "camera": [
+            -10.238474842804695,
+            5.607534754531405,
+            -7.264714883992814
+          ],
+          "angle": 0.7650599999999949,
+          "allowed": 2.046930109089206,
+          "nativeCamera": [
+            -6.691274252222314,
+            5.669366170868172,
+            -4.339157356623382
+          ],
+          "nativeErrorMetres": 4.598406463093726,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 5,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 198,
+            "triangleCandidates": 306,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39408.6,
+          "p": [
+            -4.220651941701721,
+            4.059999942779541,
+            -3.0097057906922857
+          ],
+          "camera": [
+            -10.284505090575058,
+            5.607534754531405,
+            -7.561162545967401
+          ],
+          "angle": 0.7200599999999948,
+          "allowed": 2.1743823819502626,
+          "nativeCamera": [
+            -6.698295297905782,
+            5.666836105692998,
+            -4.278884164269198
+          ],
+          "nativeErrorMetres": 4.861868848729877,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 11,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 616,
+            "broadPhaseRejected": 242,
+            "triangleCandidates": 374,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39437.8,
+          "p": [
+            -4.188035861375688,
+            4.059999942779541,
+            -2.799649116596197
+          ],
+          "camera": [
+            -10.338268419976098,
+            5.607534754531405,
+            -7.907413415152956
+          ],
+          "angle": 0.667499999999987,
+          "allowed": 2.3340657649789476,
+          "nativeCamera": [
+            -6.706986237971394,
+            5.66366621819405,
+            -4.263234515852995
+          ],
+          "nativeErrorMetres": 5.144842162463376,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 11,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 616,
+            "broadPhaseRejected": 242,
+            "triangleCandidates": 374,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39458.6,
+          "p": [
+            -4.159086909957326,
+            4.059999942779541,
+            -2.6132097777651038
+          ],
+          "camera": [
+            -10.376565586138687,
+            5.607534754531405,
+            -8.15405786991302
+          ],
+          "angle": 0.6300599999999948,
+          "allowed": 2.4702318540040613,
+          "nativeCamera": [
+            -6.713486777824182,
+            5.660963174363221,
+            -4.236028245612957
+          ],
+          "nativeErrorMetres": 5.363949765691457,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 11,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 616,
+            "broadPhaseRejected": 242,
+            "triangleCandidates": 374,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39483.6,
+          "p": [
+            -4.128172841683928,
+            4.059999942779541,
+            -2.414114537118658
+          ],
+          "camera": [
+            -10.422595833933158,
+            5.607534754531405,
+            -8.450505531883863
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.647637546046617,
+          "nativeCamera": [
+            -6.721626456459516,
+            5.657441479902709,
+            -4.244711236097254
+          ],
+          "nativeErrorMetres": 5.602532523127921,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 11,
+            "floorSamples": 48,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 616,
+            "broadPhaseRejected": 242,
+            "triangleCandidates": 374,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39513.1,
+          "p": [
+            -4.094679606565181,
+            4.059999942779541,
+            -2.198408741090948
+          ],
+          "camera": [
+            -10.476911526335618,
+            5.607534754531405,
+            -8.800313773008684
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.697368297009307,
+          "nativeCamera": [
+            -6.721626496149746,
+            5.656454270821839,
+            -4.065752869260089
+          ],
+          "nativeErrorMetres": 6.043229743135447,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 202,
+            "triangleCandidates": 302,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39533.6,
+          "p": [
+            -4.066579328558927,
+            4.059999942779541,
+            -2.0174350963099124
+          ],
+          "camera": [
+            -10.476911526335618,
+            5.607534754531405,
+            -8.800313773008684
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.7390915859826457,
+          "nativeCamera": [
+            -6.7216265294492015,
+            5.655626018503889,
+            -3.9156097182372243
+          ],
+          "nativeErrorMetres": 6.161559208529236,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 7,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 5,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 392,
+            "broadPhaseRejected": 159,
+            "triangleCandidates": 233,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39554.4,
+          "p": [
+            -4.041546234375108,
+            4.059999942779541,
+            -1.856214972669642
+          ],
+          "camera": [
+            -10.515208692511065,
+            5.607534754531405,
+            -9.046958227766838
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.7762607208323344,
+          "nativeCamera": [
+            -6.721626559113976,
+            5.65488817106058,
+            -3.781854897744849
+          ],
+          "nativeErrorMetres": 6.489593271129958,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 204,
+            "triangleCandidates": 300,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39579.4,
+          "p": [
+            -4.013198757985345,
+            4.059999942779541,
+            -1.673649301215128
+          ],
+          "camera": [
+            -10.561238940319997,
+            5.607534754531405,
+            -9.343405889735436
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.8183510499319855,
+          "nativeCamera": [
+            -6.721626592706368,
+            5.654052632599977,
+            -3.630390936163097
+          ],
+          "nativeErrorMetres": 6.883554804944041,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 204,
+            "triangleCandidates": 300,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39600.3,
+          "p": [
+            -3.98497154028925,
+            4.059999942779541,
+            -1.4918581293757973
+          ],
+          "camera": [
+            -10.599720227491165,
+            5.607534754531405,
+            -9.591236135140752
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.8602628189395842,
+          "nativeCamera": [
+            -6.721626626156251,
+            5.653220638749921,
+            -3.4795695311992496
+          ],
+          "nativeErrorMetres": 7.238381439138552,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 204,
+            "triangleCandidates": 300,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39625.2,
+          "p": [
+            -3.9580943148282177,
+            4.059999942779541,
+            -1.3187612848708579
+          ],
+          "camera": [
+            -10.645566354312331,
+            5.607534754531405,
+            -9.886498006460867
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.9001701196596197,
+          "nativeCamera": [
+            -6.721626658006361,
+            5.6524284357587895,
+            -3.335961296437916
+          ],
+          "nativeErrorMetres": 7.63602313853345,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 202,
+            "triangleCandidates": 302,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39642,
+          "p": [
+            -3.9350201792673754,
+            4.059999942779541,
+            -1.1701574023447752
+          ],
+          "camera": [
+            -10.645566354312331,
+            5.607534754531405,
+            -9.886498006460867
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.934430593011545,
+          "nativeCamera": [
+            -6.721626685349726,
+            5.651748328385521,
+            -3.2126734265230037
+          ],
+          "nativeErrorMetres": 7.742040550756248,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 7,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 5,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 0,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 392,
+            "broadPhaseRejected": 156,
+            "triangleCandidates": 236,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39667,
+          "p": [
+            -3.9076504051969936,
+            4.059999942779541,
+            -0.9938884071313483
+          ],
+          "camera": [
+            -10.691596602127179,
+            5.607534754531405,
+            -10.182945668428546
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 2.9750692298399546,
+          "nativeCamera": [
+            -6.72162671778352,
+            5.650941607583309,
+            -3.066433445558178
+          ],
+          "nativeErrorMetres": 8.149066894789295,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 197,
+            "triangleCandidates": 307,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39687.9,
+          "p": [
+            -3.8790519845722025,
+            4.059999942779541,
+            -0.8097065846918776
+          ],
+          "camera": [
+            -10.73007788930176,
+            5.607534754531405,
+            -10.430775913833331
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 3.0175321609057484,
+          "nativeCamera": [
+            -6.721626751673285,
+            5.650098672571531,
+            -2.913628658903544
+          ],
+          "nativeErrorMetres": 8.519213288923595,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 192,
+            "triangleCandidates": 312,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        },
+        {
+          "at": 39708.6,
+          "p": [
+            -3.8522948508690593,
+            4.059999942779541,
+            -0.6373831646920505
+          ],
+          "camera": [
+            -10.768190934494134,
+            5.607534754531405,
+            -10.676234577942274
+          ],
+          "angle": 0.5850599999999948,
+          "allowed": 3.0572611493999533,
+          "nativeCamera": [
+            -6.721626783381085,
+            5.649310009270534,
+            -2.7706620888052624
+          ],
+          "nativeErrorMetres": 8.881131852527682,
+          "stats": {
+            "sourceCandidates": 56,
+            "visibleCandidates": 56,
+            "raycasts": 9,
+            "floorSamples": 24,
+            "shoulderChecks": 1,
+            "shoulderClamped": false,
+            "trajectoryChecks": 7,
+            "trajectorySlides": 0,
+            "trajectoryEscapes": 1,
+            "softOcclusions": 0,
+            "softContactRays": 0,
+            "boundsCacheHits": 38,
+            "boundsRefreshed": 0,
+            "broadPhaseTests": 504,
+            "broadPhaseRejected": 191,
+            "triangleCandidates": 313,
+            "trajectoryLimited": true,
+            "safetyClamped": false
+          }
+        }
+      ]
+    }
+  ]
+}

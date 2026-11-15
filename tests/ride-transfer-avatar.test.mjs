@@ -40,6 +40,14 @@ test('boarding prepares then bends actual hips and knees; relaxed FP/TP palms re
     const marker = new THREE.Vector3(...RIDE_HAND_TARGETS.right), axis = new THREE.Vector3(1, 0, 0);
     actor.update(0, { action, time: action.endAt, handTargets: { right: marker }, gripAxis: axis });
     hands.update(0, { active: true, action, time: action.endAt, handTargets: { right: marker.clone().add(hands.group.position) }, gripAxis: axis });
+    for (const mesh of gripMeshes) near(mesh.morphTargetInfluences[mesh.morphTargetDictionary.Grip], .12, 1e-9);
+    // A newly supplied physical grip is a semantic IK entry. Its fingers now
+    // close from the displayed relaxed hand, rather than snapping at dt=0.
+    for (let i = 1; i <= 8; i++) {
+      const time = action.endAt + i * .02;
+      actor.update(.02, { action, time, handTargets: { right: marker }, gripAxis: axis });
+      hands.update(.02, { active: true, action, time, handTargets: { right: marker.clone().add(hands.group.position) }, gripAxis: axis });
+    }
     for (const group of [actor.group, hands.group]) for (const side of ['left', 'right']) {
       named({group}, side + '-forearm').traverse(mesh => { if (mesh.morphTargetDictionary?.Grip !== undefined) near(mesh.morphTargetInfluences[mesh.morphTargetDictionary.Grip], side === 'right' ? .9 : .12); });
     }
@@ -79,10 +87,18 @@ test('transfer boundaries are continuous, late frames reproduce the same pose, a
     actor.group.traverse(node => { if (node.isMesh) geometry.add(node.geometry); });
     const sample = (model, time) => { model.update(0, { action, time }); model.group.updateMatrixWorld(true); model.group.traverse(node => assert.ok(node.matrixWorld.elements.every(Number.isFinite), node.name)); return joints(model).map(joint => joint.quaternion.clone()); };
     for (const boundary of [action.startAt, action.effectAt, action.recoverAt, action.endAt]) {
-      const before = sample(actor, boundary - .0001), after = sample(actor, boundary + .0001);
-      after.forEach((q, index) => assert.ok(q.angleTo(before[index]) < .004, `${kind} at ${boundary}`));
+      // Fresh rigs inspect the unchanged authored absolute pose at each seek;
+      // live first-seen transitions are covered separately with elapsed dt.
+      const beforeRig = createSkeleton(), afterRig = createSkeleton();
+      try {
+        const before = sample(beforeRig, boundary - .0001), after = sample(afterRig, boundary + .0001);
+        after.forEach((q, index) => assert.ok(q.angleTo(before[index]) < .004, `${kind} at ${boundary}`));
+      } finally { beforeRig.dispose(); afterRig.dispose(); }
     }
-    const time = action.effectAt + .31, a = sample(actor, time), b = sample(late, time);
+    const time = action.effectAt + .31;
+    sample(actor, action.startAt);
+    for (let t = action.startAt + 1 / 120; t < time; t += 1 / 120) actor.update(1 / 120, { action, time: t });
+    const a = sample(actor, time), b = sample(late, time);
     a.forEach((q, index) => assert.ok(q.angleTo(b[index]) < 1e-7));
     actor.group.traverse(node => { if (node.isMesh) assert.ok(geometry.has(node.geometry)); }); actor.dispose(); late.dispose();
   }

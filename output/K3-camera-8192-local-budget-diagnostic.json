@@ -1,0 +1,1042 @@
+{
+  "checkedAt": "2026-11-15T12:32:16.646Z",
+  "scope": "Offline budget and hit/byte equivalence only. Per-source-mesh indirect trees use the existing frozen helper, grouped by asset with triangle threshold8192. No global scene tree/Octree, no runtime/frozen edits, no measured native or GPU gain. All day/night camera source candidates are considered; dynamic/skinned/instanced/morph/custom pickers are rejected by the actual helper. Existing five indexed meshes are retained, not re-indexed by the additional manager.",
+  "capturePath": "output/K3-native-prewarm-local-wall-round1.txt",
+  "raysPath": "output/K3-native-camera-real-floor-complete-visibility-diagnostic.json",
+  "allModeSourceCandidates": 1765,
+  "thresholdTriangles": 8192,
+  "originalIndexStats": {
+    "builtGeometries": 5,
+    "acceleratedMeshes": 5,
+    "packedBytes": 2157984,
+    "buildMs": 47.95909999999992,
+    "maxBuildMs": 34.440599999999904,
+    "longBuilds": 0,
+    "failedBuilds": 0,
+    "cameraQueries": 0,
+    "queuedGeometries": 0,
+    "entries": [
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_1",
+        "state": "ready",
+        "buildMs": 34.440599999999904,
+        "packedBytes": 1527408
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_9",
+        "state": "ready",
+        "buildMs": 6.032600000000002,
+        "packedBytes": 212256
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_11",
+        "state": "ready",
+        "buildMs": 2.9144000000000005,
+        "packedBytes": 170872
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_bronze_0_-1",
+        "state": "ready",
+        "buildMs": 3.139499999999998,
+        "packedBytes": 178752
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_wood_dark_0_-1",
+        "state": "ready",
+        "buildMs": 1.4320000000000164,
+        "packedBytes": 68696
+      }
+    ],
+    "scope": "Camera-only exact triangle BVH. Build occurs before this asset reports ready, one synchronous build per yielded task; >50ms builds are counted. Packed bytes exclude existing source vertex/index buffers and are not process RSS."
+  },
+  "additionalIndexStats": {
+    "builtGeometries": 36,
+    "acceleratedMeshes": 36,
+    "packedBytes": 7775524,
+    "buildMs": 135.1674999999991,
+    "maxBuildMs": 24.58199999999988,
+    "longBuilds": 0,
+    "failedBuilds": 0,
+    "cameraQueries": 0,
+    "queuedGeometries": 0,
+    "entries": [
+      {
+        "assetId": "street-common",
+        "name": "STREET_BATCH_common_0",
+        "state": "ready",
+        "buildMs": 3.0299999999999727,
+        "packedBytes": 105648
+      },
+      {
+        "assetId": "street-common",
+        "name": "STREET_BATCH_common_1",
+        "state": "ready",
+        "buildMs": 1.4089999999998781,
+        "packedBytes": 70784
+      },
+      {
+        "assetId": "street-common",
+        "name": "STREET_BATCH_common_2",
+        "state": "ready",
+        "buildMs": 2.0141000000000986,
+        "packedBytes": 101760
+      },
+      {
+        "assetId": "street-common",
+        "name": "STREET_BATCH_common_3",
+        "state": "ready",
+        "buildMs": 1.284599999999955,
+        "packedBytes": 70768
+      },
+      {
+        "assetId": "seasonal",
+        "name": "SEASONAL_BATCH_shared_54",
+        "state": "ready",
+        "buildMs": 2.225599999999986,
+        "packedBytes": 114976
+      },
+      {
+        "assetId": "seasonal",
+        "name": "SEASONAL_BATCH_shared_82",
+        "state": "ready",
+        "buildMs": 1.5937000000001262,
+        "packedBytes": 85540
+      },
+      {
+        "assetId": "seasonal",
+        "name": "SEASONAL_BATCH_shared_91",
+        "state": "ready",
+        "buildMs": 2.1468999999999596,
+        "packedBytes": 112228
+      },
+      {
+        "assetId": "seasonal",
+        "name": "SEASONAL_BATCH_shared_92",
+        "state": "ready",
+        "buildMs": 2.0746999999998934,
+        "packedBytes": 107936
+      },
+      {
+        "assetId": "seasonal",
+        "name": "SEASONAL_BATCH_shared_115",
+        "state": "ready",
+        "buildMs": 1.6959000000001652,
+        "packedBytes": 87632
+      },
+      {
+        "assetId": "seasonal",
+        "name": "SEASONAL_BATCH_night_235",
+        "state": "ready",
+        "buildMs": 8.049099999999953,
+        "packedBytes": 445048
+      },
+      {
+        "assetId": "seasonal",
+        "name": "SEASONAL_BATCH_night_238",
+        "state": "ready",
+        "buildMs": 2.7598999999997886,
+        "packedBytes": 169804
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_0",
+        "state": "ready",
+        "buildMs": 24.58199999999988,
+        "packedBytes": 1529360
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_4",
+        "state": "ready",
+        "buildMs": 3.7346999999999753,
+        "packedBytes": 212512
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-gate_shared_6",
+        "state": "ready",
+        "buildMs": 2.8723999999999705,
+        "packedBytes": 170928
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-lake_shared_112",
+        "state": "ready",
+        "buildMs": 2.486900000000105,
+        "packedBytes": 148056
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-lake_shared_120",
+        "state": "ready",
+        "buildMs": 2.5967000000000553,
+        "packedBytes": 146088
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-lake_shared_121",
+        "state": "ready",
+        "buildMs": 1.584100000000035,
+        "packedBytes": 86160
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-wardrobe_shared_87",
+        "state": "ready",
+        "buildMs": 1.295699999999897,
+        "packedBytes": 69168
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-wardrobe_shared_88",
+        "state": "ready",
+        "buildMs": 2.3851999999999407,
+        "packedBytes": 121528
+      },
+      {
+        "assetId": "arrival-landmarks",
+        "name": "ARRIVAL_arrival-wardrobe_shared_94",
+        "state": "ready",
+        "buildMs": 1.599100000000135,
+        "packedBytes": 90688
+      },
+      {
+        "assetId": "terrain-structures",
+        "name": "cave-actual-ceiling",
+        "state": "ready",
+        "buildMs": 1.1153999999999087,
+        "packedBytes": 67724
+      },
+      {
+        "assetId": "terrain-structures",
+        "name": "cave-walkable-floor",
+        "state": "ready",
+        "buildMs": 4.162299999999959,
+        "packedBytes": 285720
+      },
+      {
+        "assetId": "terrain-structures",
+        "name": "W1-visual-v2-batched-(0,_0,_('W1_E2_trim',),_'bridge')",
+        "state": "ready",
+        "buildMs": 11.464099999999917,
+        "packedBytes": 714592
+      },
+      {
+        "assetId": "terrain-structures",
+        "name": "W1-visual-v2-batched-(-1,_0,_('W1_E2_trim',),_'bridge')",
+        "state": "ready",
+        "buildMs": 6.354400000000169,
+        "packedBytes": 371392
+      },
+      {
+        "assetId": "terrain-structures",
+        "name": "W1-visual-v2-batched-(-1,_0,_('W1_E2_wood_dark',),_'bridge')",
+        "state": "ready",
+        "buildMs": 5.4370000000001255,
+        "packedBytes": 318288
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_bronze_0_0",
+        "state": "ready",
+        "buildMs": 3.4133999999999105,
+        "packedBytes": 213280
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_bronze_-1_-1",
+        "state": "ready",
+        "buildMs": 1.9251999999999043,
+        "packedBytes": 107672
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_cloth_0_0",
+        "state": "ready",
+        "buildMs": 1.1213999999999942,
+        "packedBytes": 67712
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_iron_0_0",
+        "state": "ready",
+        "buildMs": 7.214499999999816,
+        "packedBytes": 393832
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_slate_0_0",
+        "state": "ready",
+        "buildMs": 4.443599999999833,
+        "packedBytes": 244728
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_slate_-1_0",
+        "state": "ready",
+        "buildMs": 4.211099999999988,
+        "packedBytes": 239224
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_stone_dark_0_0",
+        "state": "ready",
+        "buildMs": 3.8125,
+        "packedBytes": 191656
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_stone_dark_-1_0",
+        "state": "ready",
+        "buildMs": 3.663000000000011,
+        "packedBytes": 191928
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_trim_0_0",
+        "state": "ready",
+        "buildMs": 2.1177999999999884,
+        "packedBytes": 141840
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_wood_0_0",
+        "state": "ready",
+        "buildMs": 1.9606999999998607,
+        "packedBytes": 110052
+      },
+      {
+        "assetId": "common",
+        "name": "G_SHELL_common_SHARED_E2_wood_dark_-1_-1",
+        "state": "ready",
+        "buildMs": 1.3307999999999538,
+        "packedBytes": 69272
+      }
+    ],
+    "scope": "Camera-only exact triangle BVH. Build occurs before this asset reports ready, one synchronous build per yielded task; >50ms builds are counted. Packed bytes exclude existing source vertex/index buffers and are not process RSS."
+  },
+  "preparationWallMs": 136.91100000000006,
+  "byAsset": {
+    "street-common": {
+      "geometries": 4,
+      "triangles": 43568,
+      "packedBytes": 348960,
+      "buildMs": 7.737699999999904,
+      "maxBuildMs": 3.0299999999999727,
+      "names": [
+        "STREET_BATCH_common_0",
+        "STREET_BATCH_common_1",
+        "STREET_BATCH_common_2",
+        "STREET_BATCH_common_3"
+      ]
+    },
+    "seasonal": {
+      "geometries": 7,
+      "triangles": 142494,
+      "packedBytes": 1123164,
+      "buildMs": 20.545799999999872,
+      "maxBuildMs": 8.049099999999953,
+      "names": [
+        "SEASONAL_BATCH_shared_54",
+        "SEASONAL_BATCH_shared_82",
+        "SEASONAL_BATCH_shared_91",
+        "SEASONAL_BATCH_shared_92",
+        "SEASONAL_BATCH_shared_115",
+        "SEASONAL_BATCH_night_235",
+        "SEASONAL_BATCH_night_238"
+      ]
+    },
+    "arrival-landmarks": {
+      "geometries": 9,
+      "triangles": 277056,
+      "packedBytes": 2574488,
+      "buildMs": 43.136799999999994,
+      "maxBuildMs": 24.58199999999988,
+      "names": [
+        "ARRIVAL_arrival-gate_shared_0",
+        "ARRIVAL_arrival-gate_shared_4",
+        "ARRIVAL_arrival-gate_shared_6",
+        "ARRIVAL_arrival-lake_shared_112",
+        "ARRIVAL_arrival-lake_shared_120",
+        "ARRIVAL_arrival-lake_shared_121",
+        "ARRIVAL_arrival-wardrobe_shared_87",
+        "ARRIVAL_arrival-wardrobe_shared_88",
+        "ARRIVAL_arrival-wardrobe_shared_94"
+      ]
+    },
+    "terrain-structures": {
+      "geometries": 5,
+      "triangles": 210602,
+      "packedBytes": 1757716,
+      "buildMs": 28.53320000000008,
+      "maxBuildMs": 11.464099999999917,
+      "names": [
+        "cave-actual-ceiling",
+        "cave-walkable-floor",
+        "W1-visual-v2-batched-(0,_0,_('W1_E2_trim',),_'bridge')",
+        "W1-visual-v2-batched-(-1,_0,_('W1_E2_trim',),_'bridge')",
+        "W1-visual-v2-batched-(-1,_0,_('W1_E2_wood_dark',),_'bridge')"
+      ]
+    },
+    "common": {
+      "geometries": 11,
+      "triangles": 247118,
+      "packedBytes": 1971196,
+      "buildMs": 35.21399999999926,
+      "maxBuildMs": 7.214499999999816,
+      "names": [
+        "G_SHELL_common_SHARED_E2_bronze_0_0",
+        "G_SHELL_common_SHARED_E2_bronze_-1_-1",
+        "G_SHELL_common_SHARED_E2_cloth_0_0",
+        "G_SHELL_common_SHARED_E2_iron_0_0",
+        "G_SHELL_common_SHARED_E2_slate_0_0",
+        "G_SHELL_common_SHARED_E2_slate_-1_0",
+        "G_SHELL_common_SHARED_E2_stone_dark_0_0",
+        "G_SHELL_common_SHARED_E2_stone_dark_-1_0",
+        "G_SHELL_common_SHARED_E2_trim_0_0",
+        "G_SHELL_common_SHARED_E2_wood_0_0",
+        "G_SHELL_common_SHARED_E2_wood_dark_-1_-1"
+      ]
+    }
+  },
+  "sourceGeometryIndexAndAttributeBytesUnchanged": true,
+  "rayComparisons": 1188,
+  "positiveHitComparisons": 76,
+  "newMeshes": [
+    {
+      "assetId": "street-common",
+      "name": "STREET_BATCH_common_0",
+      "triangles": 13032
+    },
+    {
+      "assetId": "street-common",
+      "name": "STREET_BATCH_common_1",
+      "triangles": 8784
+    },
+    {
+      "assetId": "street-common",
+      "name": "STREET_BATCH_common_2",
+      "triangles": 12816
+    },
+    {
+      "assetId": "street-common",
+      "name": "STREET_BATCH_common_3",
+      "triangles": 8936
+    },
+    {
+      "assetId": "seasonal",
+      "name": "SEASONAL_BATCH_shared_54",
+      "triangles": 14624
+    },
+    {
+      "assetId": "seasonal",
+      "name": "SEASONAL_BATCH_shared_82",
+      "triangles": 10658
+    },
+    {
+      "assetId": "seasonal",
+      "name": "SEASONAL_BATCH_shared_91",
+      "triangles": 13890
+    },
+    {
+      "assetId": "seasonal",
+      "name": "SEASONAL_BATCH_shared_92",
+      "triangles": 13376
+    },
+    {
+      "assetId": "seasonal",
+      "name": "SEASONAL_BATCH_shared_115",
+      "triangles": 11672
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-gate_shared_0",
+      "triangles": 149628
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-gate_shared_4",
+      "triangles": 26144
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-gate_shared_6",
+      "triangles": 20712
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-lake_shared_112",
+      "triangles": 18972
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-lake_shared_120",
+      "triangles": 17124
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-lake_shared_121",
+      "triangles": 9912
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-wardrobe_shared_87",
+      "triangles": 8776
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-wardrobe_shared_88",
+      "triangles": 14892
+    },
+    {
+      "assetId": "arrival-landmarks",
+      "name": "ARRIVAL_arrival-wardrobe_shared_94",
+      "triangles": 10896
+    },
+    {
+      "assetId": "terrain-structures",
+      "name": "cave-actual-ceiling",
+      "triangles": 8918
+    },
+    {
+      "assetId": "terrain-structures",
+      "name": "cave-walkable-floor",
+      "triangles": 38172
+    },
+    {
+      "assetId": "terrain-structures",
+      "name": "W1-visual-v2-batched-(0,_0,_('W1_E2_trim',),_'bridge')",
+      "triangles": 73872
+    },
+    {
+      "assetId": "terrain-structures",
+      "name": "W1-visual-v2-batched-(-1,_0,_('W1_E2_trim',),_'bridge')",
+      "triangles": 48816
+    },
+    {
+      "assetId": "terrain-structures",
+      "name": "W1-visual-v2-batched-(-1,_0,_('W1_E2_wood_dark',),_'bridge')",
+      "triangles": 40824
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_bronze_0_0",
+      "triangles": 27680
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_bronze_-1_-1",
+      "triangles": 14108
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_cloth_0_0",
+      "triangles": 8592
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_iron_0_0",
+      "triangles": 50372
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_slate_0_0",
+      "triangles": 31148
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_slate_-1_0",
+      "triangles": 31148
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_stone_dark_0_0",
+      "triangles": 21732
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_stone_dark_-1_0",
+      "triangles": 21516
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_trim_0_0",
+      "triangles": 17944
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_wood_0_0",
+      "triangles": 13954
+    },
+    {
+      "assetId": "common",
+      "name": "G_SHELL_common_SHARED_E2_wood_dark_-1_-1",
+      "triangles": 8924
+    },
+    {
+      "assetId": "seasonal",
+      "name": "SEASONAL_BATCH_night_235",
+      "triangles": 56524
+    },
+    {
+      "assetId": "seasonal",
+      "name": "SEASONAL_BATCH_night_238",
+      "triangles": 21750
+    }
+  ],
+  "packedIndexBytesTotal": 9933508,
+  "baselineCoverage": [
+    {
+      "at": 22801.9,
+      "phase": "wall-look-around",
+      "helperMs": 59.195700000000215,
+      "floorMs": 0.9476999999969848,
+      "meshMs": 56.136599999993905,
+      "diagnosticMillisecondsInProposedMeshes": 46.64339999999811,
+      "top": [
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_iron_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 50372,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 16.92089999999962
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_bronze_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 27680,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 9.274400000000696
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_dark_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 21732,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 8.008199999999306
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_trim_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 17944,
+          "calls": 12,
+          "hits": 4,
+          "milliseconds": 5.773499999998421
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_wood_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 13954,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 4.769599999999173
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 7232,
+          "calls": 12,
+          "hits": 8,
+          "milliseconds": 2.175000000000182
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_cloth_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 8592,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 1.88970000000063
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_cloth_0_-1",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 4564,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 1.887099999999009
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_wood_dark_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 3650,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 1.2653999999993175
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_iron_0_-1",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 1632,
+          "calls": 12,
+          "hits": 4,
+          "milliseconds": 0.6846999999988839
+        }
+      ]
+    },
+    {
+      "at": 23081.1,
+      "phase": "wall-backpedal",
+      "helperMs": 58.56490000000031,
+      "floorMs": 0.4833999999991647,
+      "meshMs": 56.380999999980304,
+      "diagnosticMillisecondsInProposedMeshes": 47.329899999999725,
+      "top": [
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_iron_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 50372,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 17.0666999999994
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_bronze_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 27680,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 9.471199999999953
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_dark_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 21732,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 7.723500000000968
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_trim_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 17944,
+          "calls": 12,
+          "hits": 4,
+          "milliseconds": 6.141000000001441
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_wood_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 13954,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 4.947599999999511
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 7232,
+          "calls": 12,
+          "hits": 8,
+          "milliseconds": 2.3654999999998836
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_cloth_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 8592,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 1.9740999999976339
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_cloth_0_-1",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 4564,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 1.590400000000045
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_wood_dark_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 3650,
+          "calls": 12,
+          "hits": 0,
+          "milliseconds": 1.2741000000005442
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_iron_0_-1",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 1632,
+          "calls": 12,
+          "hits": 4,
+          "milliseconds": 0.6603000000013708
+        }
+      ]
+    },
+    {
+      "at": 28689.4,
+      "phase": "stop-wall-slide",
+      "helperMs": 22.698100000000522,
+      "floorMs": 0.11810000000150467,
+      "meshMs": 21.74759999998787,
+      "diagnosticMillisecondsInProposedMeshes": 18.27470000000085,
+      "top": [
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_iron_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 50372,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 5.658499999999549
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_bronze_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 27680,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 3.1206999999994878
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_dark_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 21732,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 2.5473000000001775
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_dark_-1_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 21516,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 2.505299999998897
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_trim_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 17944,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 2.044400000000678
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_wood_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 13954,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 1.712100000000646
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 7232,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 0.8556999999991604
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_trim_-1_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 5732,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 0.7142000000003463
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_cloth_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 8592,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 0.6843000000008033
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_wood_dark_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 3650,
+          "calls": 4,
+          "hits": 0,
+          "milliseconds": 0.4484999999995125
+        }
+      ]
+    },
+    {
+      "at": 32843.5,
+      "phase": "stop-after-wall-exit",
+      "helperMs": 19.96860000000015,
+      "floorMs": 0.12189999999645806,
+      "meshMs": 18.722300000010364,
+      "diagnosticMillisecondsInProposedMeshes": 16.376499999998487,
+      "top": [
+        {
+          "assetId": "arrival-landmarks",
+          "name": "ARRIVAL_arrival-gate_shared_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 149628,
+          "calls": 3,
+          "hits": 0,
+          "milliseconds": 5.010400000001027
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_iron_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 50372,
+          "calls": 2,
+          "hits": 0,
+          "milliseconds": 3.518499999998312
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_bronze_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 27680,
+          "calls": 3,
+          "hits": 0,
+          "milliseconds": 1.993799999998373
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_dark_-1_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 21516,
+          "calls": 2,
+          "hits": 0,
+          "milliseconds": 1.705500000001848
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_dark_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 21732,
+          "calls": 3,
+          "hits": 0,
+          "milliseconds": 1.5610000000015134
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_trim_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 17944,
+          "calls": 2,
+          "hits": 0,
+          "milliseconds": 1.332700000000841
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_wood_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 13954,
+          "calls": 3,
+          "hits": 0,
+          "milliseconds": 1.2439999999987776
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_stone_-1_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 7232,
+          "calls": 2,
+          "hits": 0,
+          "milliseconds": 0.6211000000002969
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_trim_-1_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 5732,
+          "calls": 2,
+          "hits": 0,
+          "milliseconds": 0.44320000000334403
+        },
+        {
+          "assetId": "common",
+          "name": "G_SHELL_common_SHARED_E2_wood_dark_0_0",
+          "type": "Mesh",
+          "instances": 1,
+          "trianglesPerInstance": 3650,
+          "calls": 3,
+          "hits": 0,
+          "milliseconds": 0.3026000000008935
+        }
+      ]
+    }
+  ],
+  "remainingCaveats": [
+    "No GPU/material pixels. Source camera triangles retained; static draw batches omitted because picking proxies are geometrically unchanged.",
+    "Ride clip and live interactive door phases are not recorded by this native capture; their exported pose is retained. Inspect ray relevance before interpreting their timings.",
+    "Real G controller registers only already-loaded regional packs and evaluates idle/no-owned-game visibility. Native raw does not carry full private indoor snapshots.",
+    "Night blend is not per-frame recorded; this capture is reconstructed as settled day."
+  ],
+  "runtimeSourceEdited": false
+}

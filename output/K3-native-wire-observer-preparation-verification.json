@@ -1,0 +1,48 @@
+{
+  "completed": true,
+  "at": "2026-11-15T13:18:05.223Z",
+  "scope": "Optional owned-loopback QA WebSocket observer only. No runtime source mutation, browser, server, GPU or full regression run by this child.",
+  "helper": {
+    "path": "dev/k3-native-performance.cjs",
+    "beforeSha256": "3342cc816a46a21023ab324badeacb431b8765b91c7928729fa5de3515682806",
+    "afterSha256": "7c002821233f56c9c88d442e3642a9ee769379b5e10c3a81b52ece07c481d333"
+  },
+  "activation": {
+    "initialPageMarker": "candidate-local-wall-day-wire",
+    "actualServer": "http://127.0.0.1:8797",
+    "uniqueRoomPrefix": "K3_WIRE_",
+    "defaultRoomWithoutFlag": "K3_NATIVE_QA",
+    "suggestedOutput": "output/K3-native-generic-local-wall-day-wire-round1.txt"
+  },
+  "checks": {
+    "nodeSyntax": true,
+    "fixtureFile": "tests/world-v1-native-wire-observer.test.mjs",
+    "fixtureSha256": "db69be42fd89c03d4b605e9c14bfcc7550c557798573ac0f05935d1b5de9bc8a",
+    "passed": 4,
+    "failed": 0,
+    "durationMs": 87.7732,
+    "browserRun": false
+  },
+  "capture": {
+    "source": "page.on(websocket), native Playwright framesent/framereceived, attached before goto",
+    "roomAndSelf": "Exact loopback socket endpoint, actual outgoing unique-room join, actual welcome id; other players removed before retention",
+    "receipts": "receivedEpochMs is observer Date.now; browser performance.timeOrigin and independent initial/end calibration brackets retained; not browser onmessage timestamp",
+    "outgoing": "Actual input, action, host, ping messages; join nickname not retained",
+    "incoming": "Exact raw self player object from welcome/state; own action, jump-result, pong",
+    "caps": {
+      "combinedRecords": 4096,
+      "retainedUtf16Bytes": 2097152,
+      "oneFrameUtf16OrByteBytes": 2097152
+    },
+    "drops": "Explicit record/byte/frame counters; parse errors and unsupported custom gzip are explicit",
+    "cleanup": "Stop and socket/page listeners detached before GL query and in finally"
+  },
+  "supportEvidence": {
+    "existingMotionSample": "Per-frame predicted position/grounded/action/correction and displayed position are available; exact selected support identity/height is not recorded.",
+    "nextStep": "Read incoming raw self positions/grounded and existing frame positions against the same frozen day getWorldSurface/resolveWorldStep offline; no new per-RAF world query is needed yet.",
+    "limit": "Outgoing observer times are not server input-consumption times. Do not claim a byte-perfect authoritative replay when hidden receipt substeps are unknown."
+  },
+  "stableClientSha256": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+  "gameRulesSha256": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+  "motionSha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7"
+}

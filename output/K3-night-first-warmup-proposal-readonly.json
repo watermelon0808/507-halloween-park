@@ -1,0 +1,139 @@
+{
+  "completed": true,
+  "at": "2026-11-15T12:58:09.810Z",
+  "scope": "Read-only source inspection and an unimplemented minimal warmup proposal. No runtime edited, browser/GPU/server started, large assets loaded or tests rerun.",
+  "evidence": "output/K3-night-fireworks-mwhu000h_mqlhsh4n-independent-audit.json",
+  "currentSourcePins": {
+    "src/world-v1/client.js": {
+      "sha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+      "bytes": 70493,
+      "measured5927Pin": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+      "matchesMeasuredPin": true
+    },
+    "src/world-v1/scene.js": {
+      "sha256": "dcf8e6f0468c16e5a515a3110bf8b8302a348368a4c81b7c10e8dddc36471757",
+      "bytes": 31936,
+      "measured5927Pin": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
+      "matchesMeasuredPin": false
+    },
+    "src/world-v1/spirit-system.js": {
+      "sha256": "c4291de2556aab025a305a35ad6279bc75033b3efa61a52c94668332bb65f5cf",
+      "bytes": 18160,
+      "measured5927Pin": null,
+      "matchesMeasuredPin": null
+    },
+    "src/world-v1/night-lighting.js": {
+      "sha256": "dbd8a5c901c24ea16fdc6f81ccf56efd2b275197ed661d89786eca90d0918d0b",
+      "bytes": 6529,
+      "measured5927Pin": null,
+      "matchesMeasuredPin": null
+    },
+    "src/world-v1/atmosphere.js": {
+      "sha256": "c887260042af417d78a67bcb47d97481ea3ed5278b176f22bcbfd66e32398456",
+      "bytes": 5456,
+      "measured5927Pin": null,
+      "matchesMeasuredPin": null
+    },
+    "src/world-v1/render-stability.js": {
+      "sha256": "c3182ec2553698bcab7469617d9c0a77f32db4c828d42f74cb6f416f4d37ab2f",
+      "bytes": 4869,
+      "measured5927Pin": null,
+      "matchesMeasuredPin": null
+    },
+    "src/world-v1/camera-comfort.js": {
+      "sha256": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "bytes": 6261,
+      "measured5927Pin": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+      "matchesMeasuredPin": true
+    },
+    "src/world-v1/effects.js": {
+      "sha256": "ac8d15b44bf1baa06216192211ae53d1ef589ffe813f5984a6a99ce4c7d7327c",
+      "bytes": 26986,
+      "measured5927Pin": null,
+      "matchesMeasuredPin": null
+    },
+    "src/world-v1/refraction-lod.js": {
+      "sha256": "93b477f2fa876104450124b3392013263c3b3c2b3e3d045fa20049e5f4d1d026",
+      "bytes": 3014,
+      "measured5927Pin": null,
+      "matchesMeasuredPin": null
+    },
+    "node_modules/three/build/three.module.js": {
+      "sha256": "9052042d676cb0fdc1ddfefe193053f34b7ac0513a616fdac4535d49987812ea",
+      "bytes": 662772,
+      "measured5927Pin": null,
+      "matchesMeasuredPin": null
+    }
+  },
+  "confirmedSourceGaps": [
+    {
+      "file": "src/world-v1/scene.js",
+      "location": "prepare branches id===spirits and id===ambient-spirits-f",
+      "fact": "Both install derived live instanced ghost meshes into spirit-system group and return early, bypassing per-asset prewarmTextures/compileAsync below. Warming their original glTF root would not cover the derived live custom shader/morph meshes."
+    },
+    {
+      "file": "src/world-v1/spirit-system.js",
+      "location": "install/installAmbient/update",
+      "fact": "Derived InstancedMesh materials have spiritWind/spiritAlpha/customProgramCacheKey and optional native morphTexture. Parent group starts hidden and only becomes visible above nightBlend.001; template mesh counts start0. These are actual shader/geometry variants absent from ordinary glTF template warmup."
+    },
+    {
+      "file": "src/world-v1/night-lighting.js",
+      "location": "createNightLighting/update",
+      "fact": "A live custom ShaderMaterial InstancedMesh for indirect light pools is added directly to the global scene and only becomes visible above nightBlend.001. It is outside each glTF asset prepare scope."
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "location": "boot await lakeView.prewarm/effects.prewarm/character/hands and loadFishingView",
+      "fact": "Boot warms several subsystems and selected actors but has no final whole-current-scene compile, so the global hidden ghost/spill systems are not necessarily included."
+    }
+  ],
+  "alreadyPreparedOrStable": [
+    {
+      "file": "src/world-v1/atmosphere.js",
+      "fact": "Day/night authored roots clone alphaHash/transparent material modes before ordinary per-asset compilation. Their visibility and opacity change on transition, but main shader flags are established at preparation time."
+    },
+    {
+      "file": "src/world-v1/scene.js",
+      "fact": "The ordinary asset path already prepares camera canvas materials then warms both registered physical/refraction-fallback glass variants."
+    },
+    {
+      "file": "src/world-v1/render-stability.js",
+      "fact": "Visible PointLight slots remain constant at the selected quality budget; day/night changes their intensity. Wash spots remain visible with zero intensity when unused. Current source does not support blaming a varying point-light-count define for the measured first-night event."
+    }
+  ],
+  "threeCompileContract": {
+    "file": "node_modules/three/build/three.module.js",
+    "lights": "compile collects lights with targetScene.traverseVisible, so active light-slot configuration must already be established.",
+    "materials": "compile visits objects using scene.traverse, not traverseVisible. Hidden groups/count0 instanced meshes still contribute their actual mesh/material shader parameters; forcing night visibility is unnecessary.",
+    "asynchronous": "compileAsync calls compile then waits for program.isReady using KHR_parallel_shader_compile where available. It does not guarantee all vertex/VAO/morph-texture GPU uploads or shadow passes have been exercised."
+  },
+  "recommendedMinimalChange": {
+    "implemented": false,
+    "file": "src/world-v1/client.js",
+    "position": "After all boot-created scene systems including fishing are attached, before enabling enter/setting ready=true.",
+    "code": "await stage.renderer.compileAsync(stage.scene,stage.camera);",
+    "reason": "Warm the actual current global scene once, including hidden derived ghost instancing/morph/custom shaders and night spill shader, with its existing fixed lighting. Most ordinary scene variants are already cached, so this fills the confirmed scope hole rather than adding a new framework.",
+    "reuse": "Existing compileAsync and the already completed cameraSoftFade.prepare are retained. Do not call stage.update with artificial time/dayMode or reveal all pooled objects.",
+    "preserves": [
+      "game clock and server day/night authority",
+      "real player body position and physics",
+      "current source art/material/light output",
+      "existing physical and fallback refraction variants",
+      "streaming regional asset boundaries"
+    ]
+  },
+  "followUpOnlyIfMeasuredResidualRemains": {
+    "notProposedAsImmediateExtraWork": true,
+    "fact": "prewarmTextures currently scans material texture values, not mesh.morphTexture; derived ghost native morph textures and VAO uploads may still initialize on first actual draw.",
+    "nextEvidence": "If program count no longer grows yet a first-night hitch remains, separately observe GPU upload/VAO/shadow work before adding targeted initTexture(mesh.morphTexture) or a carefully saved/restored offscreen draw. Do not claim compileAsync alone proves all driver costs removed."
+  },
+  "verificationNeeded": [
+    "Controlled first-night/second-night repeats with same actual static camera, assets, quality and explicit no-fireworks host state; record program IDs and LoAF before/after.",
+    "No GL LINK_STATUS queries inside measurements; keep the confirmed outside-window audit.",
+    "Real moving/jumping20:00-style combined event test remains separately necessary. The original740.8ms mixed render stall and6m catch-up remain unresolved by this proposal.",
+    "Keep warm-driver/cache constraints explicit; do not equate lower rerun times with cold-cache success."
+  ],
+  "exactSevenVariantsNotYetIdentified": "No material-to-program-ID diagnostic was captured. Ghost/spill scope holes are confirmed by source; assigning all seven measured new program IDs to exact meshes would be an inference.",
+  "originalMixedIncidentClaimedFixed": false,
+  "finalGameAccepted": false
+}

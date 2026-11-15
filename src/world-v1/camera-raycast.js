@@ -12,7 +12,7 @@ export function withCameraRaycastAllHits(ray,query){
  const already=allHitCameraRays.has(ray);allHitCameraRays.add(ray);
  try{return query();}finally{if(!already)allHitCameraRays.delete(ray);}
 }
-// Captured camera CPU profiles justify these five exact source meshes only.
+// Historical five-mesh diagnostic baseline; scene registration is generic.
 export const CAMERA_RAYCAST_TARGETS=Object.freeze({
  'arrival-landmarks':Object.freeze(['ARRIVAL_arrival-gate_shared_1','ARRIVAL_arrival-gate_shared_11','ARRIVAL_arrival-gate_shared_9']),
  common:Object.freeze(['G_SHELL_common_SHARED_E2_bronze_0_-1','G_SHELL_common_SHARED_E2_wood_dark_0_-1'])
@@ -38,8 +38,8 @@ function yieldBeforeBuild(){
  });
 }
 
-// Only the measured gate/common blockers are registered by scene.js. Each
-// exact local-space tree is shared by its source geometry; no render geometry,
+// Each eligible static camera mesh receives an exact local-space tree, shared
+// by source geometry within this manager; no render geometry,
 // geometry.boundsTree, global prototype or non-camera picking path is changed.
 export function createCameraRaycastAcceleration({minTriangles=8192,yieldTask=yieldBeforeBuild}={}){
  const entries=new Map(),bindings=new Map(),counts={builtGeometries:0,acceleratedMeshes:0,packedBytes:0,buildMs:0,maxBuildMs:0,longBuilds:0,failedBuilds:0,cameraQueries:0};

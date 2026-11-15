@@ -1,0 +1,61 @@
+{
+  "checkedAt": "2026-11-15T10:51:00.216605+00:00",
+  "sourceStableForRootFreeze": true,
+  "nativeRetestPending": true,
+  "focusedTests": {
+    "passed": 30,
+    "failed": 0,
+    "log": "output/K3-camera-trajectory-focused-tests.log"
+  },
+  "replay": "output/K3-camera-wall-replay-verification.json",
+  "replayScope": "CPU-only real frozen gate/common/street/terrain geometry with real captured player positions and interpolated captured control yaw. Images decoded for dimensions only. Reconstructs near-entrance blockers, not the full browser scene, frame timing or GPU work. All offline blocker meshes are indexed solely to speed this fixture; production remains limited to the two measured gate meshes. Native K3 retest still required.",
+  "rounds": [
+    {
+      "capture": "K3-native-K3-local-wall-round1.txt",
+      "nativeOldWallJumpMetres": 4.561421929778983,
+      "historicalReproducedWallJumpMetres": 4.561421929778982,
+      "newWallMaxShortFrameRelativeStepMetres": 0.35039999999996474,
+      "newAllMaxShortFrameRelativeStepMetres": 0.46468709912916145,
+      "newMaxShortFrameRotationRadians": 0.14798459134786188,
+      "safetyClamps": 0,
+      "visibilityFailures": 0,
+      "localEscapes": 1,
+      "wallSlides": 35
+    },
+    {
+      "capture": "K3-native-K3-local-wall-round2.txt",
+      "nativeOldWallJumpMetres": 4.290167369502785,
+      "historicalReproducedWallJumpMetres": 4.290167369502785,
+      "newWallMaxShortFrameRelativeStepMetres": 0.6000000000000004,
+      "newAllMaxShortFrameRelativeStepMetres": 0.6000000000000004,
+      "newMaxShortFrameRotationRadians": 0.3239747499659534,
+      "safetyClamps": 0,
+      "visibilityFailures": 0,
+      "localEscapes": 6,
+      "wallSlides": 8
+    }
+  ],
+  "fixes": [
+    "Continuous real camera position, not just discrete side angle or arm scalar smoothing",
+    "Exact world-triangle swept motion with projected triangle-normal sliding",
+    "True head-to-camera visibility, gradual shoulder offsets and terrain-layer checks",
+    "Local legal views around thin ledges before exceptional instant safety recovery",
+    "Marked private camera ray uses camera-only exact BVH without changing ordinary picking",
+    "Review-only motionSample copies state without stage.stats traversal"
+  ],
+  "limitations": [
+    "Browser/native game and same-view CPU/FPS measurements are owned by root and still pending",
+    "Third-person orbit can temporarily trail a requested heading while navigating a real obstacle; first-person/ride seat branches retained",
+    "A teleport, newly appeared solid wall, or replaced terrain can still require an immediate safety recovery; no such recovery occurred in either ordinary captured replay",
+    "Offline fixture indexes all its static blockers only to keep diagnostic work short; production indexing remains two measured gate meshes"
+  ],
+  "sourceSha256": {
+    "src/world-v1/client.js": "0a7509a314567b09b018ccf57459a78bf76155d31723e0da48b46ad89f2c30fe",
+    "src/world-v1/chase-camera.js": "fece5e9bdba0be21a4f2a8b6cbb93add4cd56e1c5e970b33c31c5363c05deb08",
+    "src/world-v1/camera-comfort.js": "cb8214b582b36704e37deaafe68e8d9724a8608c9fbda6b844cdffd4edb7c38a",
+    "tests/world-v1-chase-camera.test.mjs": "2b2f5827db550c064a09b1655b8884f1b8759caad0ccbc8e4781a355046158b8",
+    "dev/k3-camera-wall-replay.mjs": "eb4daa541724e617dd02d932ac48f2211533e1546b312aab13dbe13b1f45af28"
+  },
+  "blenderHelpersRunning": false,
+  "characterAuthoringPaused": true
+}

@@ -1,0 +1,848 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:09:11.887Z",
+  "readOnly": true,
+  "sourceFile": "output/K3-native-moving-cast-reticle-round1.txt",
+  "rawSha256": "eb9131b06bb303c5b921ad6120f274315d69a104395a174ba461fe5dec11646b",
+  "helperSha256": "c99d4c41e7f2c6e7b18f3650c900fea4e59137e74ad3f2926af78e94ac8a54c7",
+  "completed": true,
+  "errors": [],
+  "consoleErrors": [],
+  "dropped": {
+    "frames": 0,
+    "states": 0,
+    "keys": 0,
+    "notices": 0
+  },
+  "aimMode": {
+    "original": "reticle",
+    "selected": "reticle",
+    "restored": false
+  },
+  "sourceValidation": {
+    "publicationFile": ".runtime/world-v1-published/20261115K3/publication.json",
+    "publicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+    "expectedPublicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+    "allSourcePinsMatch": true,
+    "sourcePins": [
+      {
+        "file": "world-v1-server.mjs",
+        "expected": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "manifest": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "actual": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a"
+      },
+      {
+        "file": "src/world-v1/client.js",
+        "expected": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+        "manifest": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+        "actual": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e"
+      },
+      {
+        "file": "src/world-v1/motion.js",
+        "expected": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "manifest": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "actual": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7"
+      },
+      {
+        "file": "src/world-v1/game-rules.js",
+        "expected": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+        "manifest": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+        "actual": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7"
+      },
+      {
+        "file": "src/world-v1/input-edges.js",
+        "expected": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "manifest": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "actual": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357"
+      },
+      {
+        "file": "src/world-v1/terrain-rules.js",
+        "expected": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "manifest": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "actual": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a"
+      },
+      {
+        "file": "src/world-v1/camera-comfort.js",
+        "expected": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "manifest": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "actual": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25"
+      },
+      {
+        "file": "src/world-v1/chase-camera.js",
+        "expected": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+        "manifest": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+        "actual": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c"
+      },
+      {
+        "file": "src/world-v1/scene.js",
+        "expected": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+        "manifest": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+        "actual": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d"
+      },
+      {
+        "file": "src/world-v1/model-lifetime.js",
+        "expected": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "manifest": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "actual": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc"
+      },
+      {
+        "file": "src/world-v1/authored-transforms.js",
+        "expected": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "manifest": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "actual": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1"
+      },
+      {
+        "file": "src/world-v1/camera-raycast.js",
+        "expected": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+        "manifest": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+        "actual": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1"
+      },
+      {
+        "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js",
+        "expected": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "manifest": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "actual": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f"
+      },
+      {
+        "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json",
+        "expected": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "manifest": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "actual": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3"
+      },
+      {
+        "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json",
+        "expected": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+        "manifest": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+        "actual": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+      },
+      {
+        "file": "src/park-rendering.js",
+        "expected": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+        "manifest": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+        "actual": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a"
+      },
+      {
+        "file": "src/world-v1/quidditch-view-f.js",
+        "expected": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+        "manifest": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+        "actual": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+      }
+    ]
+  },
+  "actorModel": {
+    "name": "skeleton-player",
+    "authoring": "Blender",
+    "meshes": 42,
+    "visibleMeshes": 21,
+    "skinnedMeshes": 0,
+    "sprites": 0,
+    "vertices": 46939,
+    "authoredNodes": [
+      "authored-skeleton-head",
+      "authored-skeleton-forearm",
+      "authored-skeleton-upper-arm",
+      "authored-skeleton-forearm",
+      "authored-skeleton-upper-arm",
+      "authored-skeleton-shin",
+      "authored-skeleton-thigh",
+      "authored-skeleton-shin",
+      "authored-skeleton-thigh",
+      "authored-skeleton-body"
+    ],
+    "projectileRootPresent": true,
+    "castEffectsRootPresent": true
+  },
+  "frames": 2165,
+  "states": 244,
+  "quaternionAudit": {
+    "formula": "2*acos(abs(dot)/(normA*normB)), clamped to[0,1]; shortest orientation arc avoids false2pi/sign-flip errors.",
+    "nonPositiveObservedIntervals": [],
+    "bodyNormErrorMax": 2.220446049250313e-16,
+    "maxAdjacentBody": {
+      "fromAt": 22303.300000071526,
+      "toAt": 22311.600000023842,
+      "dtMs": 8.299999952316284,
+      "fromLabel": "face-3",
+      "toLabel": "face-3",
+      "bodyAngleRadians": 0.2493017508940593,
+      "bodyTravelMeters": 0.002279472351074595,
+      "armDeltas": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "angleRadians": 0.008482824656449
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "angleRadians": 0.02104863805266946
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "angleRadians": 0.008482824656449
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "angleRadians": 0.02104863805266946
+        }
+      ]
+    },
+    "arms": [
+      {
+        "name": "skeleton-right-upper-arm",
+        "frames": 2165,
+        "normErrorMax": 4.440892098500626e-16,
+        "maxAdjacent": {
+          "fromAt": 10541.600000023842,
+          "toAt": 10566.800000071526,
+          "dtMs": 25.200000047683716,
+          "fromLabel": "stationary-0",
+          "toLabel": "stationary-0",
+          "bodyAngleRadians": 0.009899645873508544,
+          "bodyTravelMeters": 0.000013206861183334695,
+          "armDeltas": [
+            {
+              "name": "skeleton-right-upper-arm",
+              "angleRadians": 0.9308512858266376
+            },
+            {
+              "name": "skeleton-right-forearm",
+              "angleRadians": 1.7092970458564285
+            },
+            {
+              "name": "skeleton-left-upper-arm",
+              "angleRadians": 0.8968033552546437
+            },
+            {
+              "name": "skeleton-left-forearm",
+              "angleRadians": 1.7628804874862194
+            }
+          ],
+          "angleRadians": 0.9308512858266376
+        },
+        "maxObservedRateRadiansPerSecond": 45.63627647366097
+      },
+      {
+        "name": "skeleton-right-forearm",
+        "frames": 2165,
+        "normErrorMax": 4.440892098500626e-16,
+        "maxAdjacent": {
+          "fromAt": 10541.600000023842,
+          "toAt": 10566.800000071526,
+          "dtMs": 25.200000047683716,
+          "fromLabel": "stationary-0",
+          "toLabel": "stationary-0",
+          "bodyAngleRadians": 0.009899645873508544,
+          "bodyTravelMeters": 0.000013206861183334695,
+          "armDeltas": [
+            {
+              "name": "skeleton-right-upper-arm",
+              "angleRadians": 0.9308512858266376
+            },
+            {
+              "name": "skeleton-right-forearm",
+              "angleRadians": 1.7092970458564285
+            },
+            {
+              "name": "skeleton-left-upper-arm",
+              "angleRadians": 0.8968033552546437
+            },
+            {
+              "name": "skeleton-left-forearm",
+              "angleRadians": 1.7628804874862194
+            }
+          ],
+          "angleRadians": 1.7092970458564285
+        },
+        "maxObservedRateRadiansPerSecond": 80.57367278450268
+      },
+      {
+        "name": "skeleton-left-upper-arm",
+        "frames": 2165,
+        "normErrorMax": 3.3306690738754696e-16,
+        "maxAdjacent": {
+          "fromAt": 10541.600000023842,
+          "toAt": 10566.800000071526,
+          "dtMs": 25.200000047683716,
+          "fromLabel": "stationary-0",
+          "toLabel": "stationary-0",
+          "bodyAngleRadians": 0.009899645873508544,
+          "bodyTravelMeters": 0.000013206861183334695,
+          "armDeltas": [
+            {
+              "name": "skeleton-right-upper-arm",
+              "angleRadians": 0.9308512858266376
+            },
+            {
+              "name": "skeleton-right-forearm",
+              "angleRadians": 1.7092970458564285
+            },
+            {
+              "name": "skeleton-left-upper-arm",
+              "angleRadians": 0.8968033552546437
+            },
+            {
+              "name": "skeleton-left-forearm",
+              "angleRadians": 1.7628804874862194
+            }
+          ],
+          "angleRadians": 0.8968033552546437
+        },
+        "maxObservedRateRadiansPerSecond": 49.770745223692245
+      },
+      {
+        "name": "skeleton-left-forearm",
+        "frames": 2165,
+        "normErrorMax": 4.440892098500626e-16,
+        "maxAdjacent": {
+          "fromAt": 10541.600000023842,
+          "toAt": 10566.800000071526,
+          "dtMs": 25.200000047683716,
+          "fromLabel": "stationary-0",
+          "toLabel": "stationary-0",
+          "bodyAngleRadians": 0.009899645873508544,
+          "bodyTravelMeters": 0.000013206861183334695,
+          "armDeltas": [
+            {
+              "name": "skeleton-right-upper-arm",
+              "angleRadians": 0.9308512858266376
+            },
+            {
+              "name": "skeleton-right-forearm",
+              "angleRadians": 1.7092970458564285
+            },
+            {
+              "name": "skeleton-left-upper-arm",
+              "angleRadians": 0.8968033552546437
+            },
+            {
+              "name": "skeleton-left-forearm",
+              "angleRadians": 1.7628804874862194
+            }
+          ],
+          "angleRadians": 1.7628804874862194
+        },
+        "maxObservedRateRadiansPerSecond": 92.32755530737886
+      }
+    ]
+  },
+  "cases": [
+    {
+      "label": "stationary-0",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751223.049",
+      "preparationSeconds": 0.5499999523162842,
+      "observedActionFrames": 106,
+      "windupFrames": 21,
+      "keyDownAt": 10454.800000071526,
+      "firstRecordedActionAt": 10566.800000071526,
+      "firstActionObservationAfterKeyMs": 112,
+      "limbChanges": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "windupSamples": 21,
+          "distinctRoundedPoses": 21,
+          "maxAngleFromPreKeyRadians": 1.3843968919858296
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "windupSamples": 21,
+          "distinctRoundedPoses": 21,
+          "maxAngleFromPreKeyRadians": 2.5741543169195333
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "windupSamples": 21,
+          "distinctRoundedPoses": 21,
+          "maxAngleFromPreKeyRadians": 1.1425348861285918
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "windupSamples": 21,
+          "distinctRoundedPoses": 21,
+          "maxAngleFromPreKeyRadians": 2.2839721824835766
+        }
+      ],
+      "windupDisplayedTravelMeters": 0.00004581622806654195,
+      "windupSimulatedSeconds": 0.4589998722076416,
+      "serverProjectiles": [
+        {
+          "id": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751223.049:orb",
+          "element": "fire",
+          "startAt": 1794751223.599,
+          "origin": {
+            "x": 0,
+            "y": 5.3149998664855955,
+            "z": 66.79388008117675
+          },
+          "direction": {
+            "x": 0.03338543386728043,
+            "y": 0.03408226273799512,
+            "z": -0.9988612577190847
+          },
+          "releaseYaw": -0.03341105682006305,
+          "nearestState": {
+            "at": 10981,
+            "time": 1794751223.5512,
+            "timeDifferenceMs": -47.80006408691406,
+            "controlYaw": 0,
+            "selfAimYaw": -0.03341105743086413,
+            "bodyYaw": -0.033342146560538945,
+            "position": {
+              "x": 0,
+              "y": 4.014999866485596,
+              "z": 66.79388008117675
+            }
+          },
+          "releaseYawVsStartControlRadians": -0.03341105682006305,
+          "originHeightAboveNearestFootMeters": 1.2999999999999998
+        }
+      ],
+      "blockedActionFrames": [],
+      "startAimVsControlRadians": -0.033411119168433735
+    },
+    {
+      "label": "stationary-1",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751227.154",
+      "preparationSeconds": 0.5499999523162842,
+      "observedActionFrames": 284,
+      "windupFrames": 63,
+      "keyDownAt": 14560.400000095367,
+      "firstRecordedActionAt": 14609.5,
+      "firstActionObservationAfterKeyMs": 49.09999990463257,
+      "limbChanges": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "windupSamples": 63,
+          "distinctRoundedPoses": 63,
+          "maxAngleFromPreKeyRadians": 1.4280562472428904
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "windupSamples": 63,
+          "distinctRoundedPoses": 63,
+          "maxAngleFromPreKeyRadians": 2.600513389251478
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "windupSamples": 63,
+          "distinctRoundedPoses": 63,
+          "maxAngleFromPreKeyRadians": 1.099450628870444
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "windupSamples": 63,
+          "distinctRoundedPoses": 63,
+          "maxAngleFromPreKeyRadians": 2.3038735204455323
+        }
+      ],
+      "windupDisplayedTravelMeters": 0.0004747820485179127,
+      "windupSimulatedSeconds": 0.5071001052856445,
+      "serverProjectiles": [
+        {
+          "id": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751227.154:orb",
+          "element": "fire",
+          "startAt": 1794751227.704,
+          "origin": {
+            "x": 1.0690381835808629,
+            "y": 5.3149998664855955,
+            "z": 66.81842274471134
+          },
+          "direction": {
+            "x": 0.9978318824585062,
+            "y": 0.0340822649014174,
+            "z": 0.056302163089028634
+          },
+          "releaseYaw": -1.6271610589441377,
+          "nearestState": {
+            "at": 15132,
+            "time": 1794751227.717,
+            "timeDifferenceMs": 13.000011444091797,
+            "controlYaw": -1.593750000000002,
+            "selfAimYaw": -1.6271610598828137,
+            "bodyYaw": -1.6271239647763331,
+            "position": {
+              "x": 1.0690381835808629,
+              "y": 4.014999866485596,
+              "z": 66.81842274471134
+            }
+          },
+          "releaseYawVsStartControlRadians": -0.03341105894413565,
+          "originHeightAboveNearestFootMeters": 1.2999999999999998
+        }
+      ],
+      "blockedActionFrames": [],
+      "startAimVsControlRadians": -0.03341165393364753
+    },
+    {
+      "label": "stationary-2",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751231.223",
+      "preparationSeconds": 0.5499999523162842,
+      "observedActionFrames": 358,
+      "windupFrames": 81,
+      "keyDownAt": 18629.5,
+      "firstRecordedActionAt": 18672.700000047684,
+      "firstActionObservationAfterKeyMs": 43.200000047683716,
+      "limbChanges": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "windupSamples": 81,
+          "distinctRoundedPoses": 81,
+          "maxAngleFromPreKeyRadians": 1.387299418437595
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "windupSamples": 81,
+          "distinctRoundedPoses": 81,
+          "maxAngleFromPreKeyRadians": 2.6075070379598584
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "windupSamples": 81,
+          "distinctRoundedPoses": 81,
+          "maxAngleFromPreKeyRadians": 1.1313950518308578
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "windupSamples": 81,
+          "distinctRoundedPoses": 81,
+          "maxAngleFromPreKeyRadians": 2.309274606611427
+        }
+      ],
+      "windupDisplayedTravelMeters": 0.0005163872227516883,
+      "windupSimulatedSeconds": 0.5160999298095703,
+      "serverProjectiles": [
+        {
+          "id": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751231.223:orb",
+          "element": "fire",
+          "startAt": 1794751231.773,
+          "origin": {
+            "x": 1.0173325479738893,
+            "y": 5.3149998664855955,
+            "z": 67.94393557875385
+          },
+          "direction": {
+            "x": -0.07918923012160037,
+            "y": 0.03408226757809243,
+            "z": 0.9962768013305757
+          },
+          "releaseYaw": 3.0622742456074534,
+          "nearestState": {
+            "at": 19182.700000047684,
+            "time": 1794751231.7631502,
+            "timeDifferenceMs": -9.849786758422852,
+            "controlYaw": 3.0956853071795805,
+            "selfAimYaw": 3.062274246241513,
+            "bodyYaw": -3.2208690101043906,
+            "position": {
+              "x": 1.0173325479738893,
+              "y": 4.014999866485596,
+              "z": 67.94393557875385
+            }
+          },
+          "releaseYawVsStartControlRadians": -0.03341106157212704,
+          "originHeightAboveNearestFootMeters": 1.2999999999999998
+        }
+      ],
+      "blockedActionFrames": [],
+      "startAimVsControlRadians": -0.03341173454963764
+    },
+    {
+      "label": "stationary-3",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751235.272",
+      "preparationSeconds": 0.5499999523162842,
+      "observedActionFrames": 269,
+      "windupFrames": 63,
+      "keyDownAt": 22676.900000095367,
+      "firstRecordedActionAt": 22717.700000047684,
+      "firstActionObservationAfterKeyMs": 40.799999952316284,
+      "limbChanges": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "windupSamples": 63,
+          "distinctRoundedPoses": 63,
+          "maxAngleFromPreKeyRadians": 1.3778472373263948
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "windupSamples": 63,
+          "distinctRoundedPoses": 63,
+          "maxAngleFromPreKeyRadians": 2.6007007121631722
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "windupSamples": 63,
+          "distinctRoundedPoses": 63,
+          "maxAngleFromPreKeyRadians": 1.1862178579899827
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "windupSamples": 63,
+          "distinctRoundedPoses": 63,
+          "maxAngleFromPreKeyRadians": 2.3039306831339723
+        }
+      ],
+      "windupDisplayedTravelMeters": 0.00031672341090895816,
+      "windupSimulatedSeconds": 0.5169999599456787,
+      "serverProjectiles": [
+        {
+          "id": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751235.272:orb",
+          "element": "fire",
+          "startAt": 1794751235.822,
+          "origin": {
+            "x": -0.06544659937869023,
+            "y": 5.3149998664855955,
+            "z": 67.88963094900657
+          },
+          "direction": {
+            "x": -0.995935114568669,
+            "y": 0.03408226388636872,
+            "z": -0.08337653661236029
+          },
+          "releaseYaw": 1.4872742492320266,
+          "nearestState": {
+            "at": 23278.800000071526,
+            "time": 1794751235.86385,
+            "timeDifferenceMs": 41.85009002685547,
+            "controlYaw": 1.5206853071795758,
+            "selfAimYaw": 1.4872742492320266,
+            "bodyYaw": -4.795890421394118,
+            "position": {
+              "x": -0.06544659937869023,
+              "y": 4.014999866485596,
+              "z": 67.88963094900657
+            }
+          },
+          "releaseYawVsStartControlRadians": -0.03341105794754928,
+          "originHeightAboveNearestFootMeters": 1.2999999999999998
+        }
+      ],
+      "blockedActionFrames": [],
+      "startAimVsControlRadians": -0.03341142299008682
+    },
+    {
+      "label": "moving-turn-fire",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751237.96",
+      "preparationSeconds": 0.5499999523162842,
+      "observedActionFrames": 140,
+      "windupFrames": 42,
+      "keyDownAt": 25364.900000095367,
+      "firstRecordedActionAt": 25423.200000047684,
+      "firstActionObservationAfterKeyMs": 58.299999952316284,
+      "limbChanges": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "windupSamples": 42,
+          "distinctRoundedPoses": 42,
+          "maxAngleFromPreKeyRadians": 1.3778764310589309
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "windupSamples": 42,
+          "distinctRoundedPoses": 42,
+          "maxAngleFromPreKeyRadians": 2.592973760612676
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "windupSamples": 42,
+          "distinctRoundedPoses": 42,
+          "maxAngleFromPreKeyRadians": 1.1857621422442073
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "windupSamples": 42,
+          "distinctRoundedPoses": 42,
+          "maxAngleFromPreKeyRadians": 2.2984344600638336
+        }
+      ],
+      "windupDisplayedTravelMeters": 3.7908535845943794,
+      "windupSimulatedSeconds": 0.48600006103515625,
+      "serverProjectiles": [
+        {
+          "id": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751237.96:orb",
+          "element": "fire",
+          "startAt": 1794751238.51,
+          "origin": {
+            "x": -4.3967296255214885,
+            "y": 5.3149998664855955,
+            "z": 66.39094270796306
+          },
+          "direction": {
+            "x": -0.73150702319626,
+            "y": 0.04731295314402689,
+            "z": -0.6801903847301413
+          },
+          "releaseYaw": 0.8217331831207979,
+          "nearestState": {
+            "at": 25935.200000047684,
+            "time": 1794751238.51125,
+            "timeDifferenceMs": 1.2500286102294922,
+            "controlYaw": 0.7894353071795748,
+            "selfAimYaw": 0.7379710550368691,
+            "bodyYaw": -5.432208124633794,
+            "position": {
+              "x": -4.305402222097625,
+              "y": 4.014999866485596,
+              "z": 66.44618764159861
+            }
+          },
+          "releaseYawVsStartControlRadians": -0.6989521240587779,
+          "originHeightAboveNearestFootMeters": 1.2999999999999998
+        }
+      ],
+      "blockedActionFrames": [],
+      "startAimVsControlRadians": -0.03340791990247127
+    },
+    {
+      "label": "flying-rise-turn-water",
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751242.917",
+      "preparationSeconds": 0.75,
+      "observedActionFrames": 123,
+      "windupFrames": 34,
+      "keyDownAt": 30321.900000095367,
+      "firstRecordedActionAt": 30414.100000023842,
+      "firstActionObservationAfterKeyMs": 92.19999992847443,
+      "limbChanges": [
+        {
+          "name": "skeleton-right-upper-arm",
+          "windupSamples": 34,
+          "distinctRoundedPoses": 34,
+          "maxAngleFromPreKeyRadians": 1.845903829470056
+        },
+        {
+          "name": "skeleton-right-forearm",
+          "windupSamples": 34,
+          "distinctRoundedPoses": 34,
+          "maxAngleFromPreKeyRadians": 1.6195193474363019
+        },
+        {
+          "name": "skeleton-left-upper-arm",
+          "windupSamples": 34,
+          "distinctRoundedPoses": 34,
+          "maxAngleFromPreKeyRadians": 1.6235371383207298
+        },
+        {
+          "name": "skeleton-left-forearm",
+          "windupSamples": 34,
+          "distinctRoundedPoses": 34,
+          "maxAngleFromPreKeyRadians": 1.3963565596426832
+        }
+      ],
+      "windupDisplayedTravelMeters": 15.011292791125959,
+      "windupSimulatedSeconds": 0.6647999286651611,
+      "serverProjectiles": [
+        {
+          "id": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751242.917:orb",
+          "element": "water",
+          "startAt": 1794751243.667,
+          "origin": {
+            "x": -11.472610927201808,
+            "y": 16.89059724807739,
+            "z": 49.0946009844076
+          },
+          "direction": {
+            "x": 0.24139546068981724,
+            "y": 0.050064612269717965,
+            "z": -0.9691345449196586
+          },
+          "releaseYaw": -0.24411592429005652,
+          "nearestState": {
+            "at": 31120.800000071526,
+            "time": 1794751243.69405,
+            "timeDifferenceMs": 27.050018310546875,
+            "controlYaw": -0.2917646928204246,
+            "selfAimYaw": -0.3011217022282901,
+            "bodyYaw": -6.492812108125172,
+            "position": {
+              "x": -11.490775103626197,
+              "y": 15.411800479888916,
+              "z": 49.39671417304841
+            }
+          },
+          "releaseYawVsStartControlRadians": -0.9522512314696301,
+          "originHeightAboveNearestFootMeters": 1.4787967681884755
+        }
+      ],
+      "blockedActionFrames": [],
+      "startAimVsControlRadians": -0.034829843112954444
+    }
+  ],
+  "directionEvidence": {
+    "stationaryServerHeadingsRadians": [
+      -0.03341105682006305,
+      -1.6271610589441377,
+      3.0622742456074534,
+      1.4872742492320266
+    ],
+    "wrappedSuccessiveDifferencesRadians": [
+      -1.5937500021240747,
+      -1.593750002627996,
+      -1.5749999963754269
+    ],
+    "allFourServerDirectionsPresent": true,
+    "fixedGlobalDirectionObserved": false,
+    "scope": "Four real camera turns each followed by an actual approximately1m walk then stop. This is not a pure stationary camera-only turn test."
+  },
+  "screenshots": [
+    {
+      "path": "output/K3-moving-cast-mwhwj6lp_9w55jh-stationary-0.png",
+      "label": "stationary-0",
+      "at": 11085.900000095367,
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751223.049",
+      "actualMode": "walk",
+      "actualFirstPerson": false,
+      "sha256": "a076262778dc9b3de1be1a8e19828ea4ea44a38c9715121111801ef4546be93a",
+      "viewedByAuditor": true
+    },
+    {
+      "path": "output/K3-moving-cast-mwhwj6lp_9w55jh-stationary-2.png",
+      "label": "stationary-2",
+      "at": 19226.5,
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751231.223",
+      "actualMode": "walk",
+      "actualFirstPerson": false,
+      "sha256": "f88b3ed6d073d8f9b74203c37ad6af79cab2f568718b065cdbb983c6e7ccfed2",
+      "viewedByAuditor": true
+    },
+    {
+      "path": "output/K3-moving-cast-mwhwj6lp_9w55jh-moving-turn-fire.png",
+      "label": "moving-turn-fire",
+      "at": 26008.400000095367,
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751237.96",
+      "actualMode": "walk",
+      "actualFirstPerson": false,
+      "sha256": "d8525dd987f82a8572ad68fe2fbd190b190e175fb93ccafd52338aeb6e2855b5",
+      "viewedByAuditor": true
+    },
+    {
+      "path": "output/K3-moving-cast-mwhwj6lp_9w55jh-flying-rise-turn-water.png",
+      "label": "flying-rise-turn-water",
+      "at": 31141,
+      "actionId": "15c8cc51-ea36-4bcf-a6e6-39fee10b7733:cast:1794751242.917",
+      "actualMode": "fly",
+      "actualFirstPerson": false,
+      "sha256": "6eafe96c40ea3cb86911ad19ffa22e89cd7ee05bbc6136c3364ddc9981981b98",
+      "viewedByAuditor": true
+    }
+  ],
+  "visualReview": {
+    "actor": "Four actual screenshots show a solid three-dimensional skeleton, front/back depth and changing scenery. Follow-camera back view is not evidence of a2D character.",
+    "stationaryFire": "The right-side preparation/release glow is visible. Its projection overlaps parts of the torso; no exact hand-to-emitter distance was recorded.",
+    "movingFire": "Glow projects over the left shoulder/torso in this screenshot. The sampled fire model is actually in front of the actor, so this single projection does not prove body penetration.",
+    "flyingWater": "The visible water ball projects below the flying actor. The actor keeps rising while a released ball travels mostly horizontally, and screenshot timestamps precede asynchronous pixel capture. This is not a confirmed spawn-position bug.",
+    "artAccepted": false,
+    "completeAnimationQualityAccepted": false
+  },
+  "limits": [
+    "Only one local computer, existing GPU/browser caches and third-person view were observed. No independent users/WAN or cold-load acceptance.",
+    "The actor uses42 mesh objects,0sprites and rigid articulated Blender parts;0SkinnedMesh does not imply2D.",
+    "Recorded upper-arm/forearm pivots parent the authored Blender geometry according to src/skeleton-art.js. Quaternion changes prove sampled articulation, not polished posing or a full cinematic motion review.",
+    "Action.direction versus self.aimYaw equality is correlated shared-state evidence. The separately observed authoritative projectile directions and real key events provide independent directional evidence.",
+    "A released projectile keeps its launch direction. Later camera turning is not expected to steer it.",
+    "Renderer model roots have no actionId. No exact model-to-server-projectile association is claimed.",
+    "UI截图的at来自截图调用前的状态读取，不能作为PNG精确成像时间。",
+    "No exact world palm/emitter socket positions or continuous video were captured. Do not accept hand contact, body intersection or zero-frame animation quality solely from these samples.",
+    "The four stationary tests walk after turning and before stopping. Pure camera-only stationary aiming and first-person casting remain outside this run.",
+    "Every retained frame and key event was audited without dropping worst angular or motion steps. Long frame intervals remain explicit; this is not FPS acceptance."
+  ],
+  "browserStarted": false,
+  "runtimeModified": false,
+  "finalGameAccepted": false
+}

@@ -1,0 +1,355 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:50:21.675Z",
+  "status": "source-prepared-not-native-run",
+  "helper": {
+    "file": "dev/k3-native-full-lake-show.cjs",
+    "sha256": "4eee9c0dec2ffe331a8d6279d3605dbd5e7c21058a0c9874f17be513d4778163",
+    "nodeSyntaxCheckPassed": true,
+    "pureMarkerChecks": [
+      {
+        "marker": "about:blank",
+        "clearLookout": false,
+        "previewOnly": false,
+        "requestedLookout": null,
+        "effectiveClearLookout": false
+      },
+      {
+        "marker": "about:blank#lake-fireworks-preview-only",
+        "clearLookout": false,
+        "previewOnly": true,
+        "requestedLookout": "lake:lake-fireworks",
+        "effectiveClearLookout": false
+      },
+      {
+        "marker": "about:blank#clear-lookout-lake-fireworks-preview-only",
+        "clearLookout": true,
+        "previewOnly": true,
+        "requestedLookout": "lake:lake-fireworks",
+        "effectiveClearLookout": false
+      },
+      {
+        "marker": "about:blank#lake-theatre-preview-only",
+        "clearLookout": false,
+        "previewOnly": true,
+        "requestedLookout": "lake:lake-theatre",
+        "effectiveClearLookout": false
+      },
+      {
+        "marker": "about:blank#clear-lookout-preview-only",
+        "clearLookout": true,
+        "previewOnly": true,
+        "requestedLookout": null,
+        "effectiveClearLookout": true
+      }
+    ],
+    "preservedOriginal": {
+      "file": "output/K3-native-full-lake-show-before-clear-lookout.cjs",
+      "sha256": "dec460d3aa02715921f779a56b0f6d3a3084a1231715eb7781eb5f0323bac9fd"
+    },
+    "preservedFailedDVariant": {
+      "file": "output/K3-native-full-lake-show-before-safe-node.cjs",
+      "sha256": "acffdbd99815e5e1515f189c070e887d300edbb8b4b16478a1f2033cf12b4316"
+    },
+    "originalDefaultFullShowBodyByteUnchanged": true
+  },
+  "recommendedPreview": {
+    "destination": "lake:lake-fireworks",
+    "marker": "about:blank#lake-fireworks-preview-only",
+    "reason": "Existing northern8x6m walkable platform, map spawn at centre with4m/3m edge margins. It faces south across90m to the show; recipe signs are northwest of every spawn and therefore behind this south-facing visitor.",
+    "notNativeSafetyAcceptance": true,
+    "limits": "Declared support/source placement does not prove native clearance, visibility or full firework framing. Parent must inspect the actual single preview before another show."
+  },
+  "alternatives": {
+    "theatre": {
+      "marker": "about:blank#lake-theatre-preview-only",
+      "reason": "Existing platform centre, but only35m from show and faces the same northwest-side sign; likely less suitable for a full-width distant view.",
+      "notTested": true
+    }
+  },
+  "behavior": {
+    "explicitNodeRequiresActualCatalogEntry": true,
+    "mapAndFirstPersonAndArrowControlsOnly": true,
+    "noNormalDWhenAnyExplicitLookoutSelected": true,
+    "previewChecksGroundedStationaryOver250ms": true,
+    "previewTakesOnePngEvenIfStandingCheckFails": true,
+    "previewDoesNotIssueHostFireworks": true,
+    "defaultNoMarkerRoutePreserved": true,
+    "noWorldLayoutOrRuntimeMutation": true
+  },
+  "sourceAudit": {
+    "frozenPublication": {
+      "file": ".runtime/world-v1-published/20261115K3/publication.json",
+      "sha256": "a4d67f479d843f66a6e0a7d2d4341b28d8af5bfeb5029d84669ee71c87c16294"
+    },
+    "frozenWorld": {
+      "file": ".runtime/world-v1-published/20261115K3/assets/world-v1/world.json",
+      "sha256": "14631d7d8457111e88af9e9a8c16d78531a3b1ba1fb1929a7cd2365116439f0d"
+    },
+    "builder": {
+      "file": "tools/world-v1-build-lake-life-g.py",
+      "sha256": "0f0088bbdf4805c1004328b0886eb7e637ea56ea6ff024da18bfd33fcf784fde",
+      "lines": {
+        "signDimensions": "19-22:3.8m plaque and2.7m posts",
+        "deckAndSignOffset": "96-100:8x6m deck, sign(x-2.2,n+1.8), game z=-n"
+      },
+      "scope": "Recipe/source evidence only; did not execute/import Blender or trace the full GLB."
+    },
+    "spatial": [
+      {
+        "destination": {
+          "id": "lake:lake-dock",
+          "name": "月灯码头",
+          "position": [
+            62,
+            4,
+            -235
+          ],
+          "brief": "码头观景，近看浮灯和湖上节目",
+          "regionId": "common",
+          "assetId": "lake-life-g",
+          "yaw": 0.5782229642385369
+        },
+        "declaredSupport": {
+          "id": "lake-dock-view-platform",
+          "kind": "walkable-polygon",
+          "nativeVertices": [
+            [
+              58,
+              232,
+              4.025000095367432
+            ],
+            [
+              66,
+              232,
+              4.025000095367432
+            ],
+            [
+              66,
+              238,
+              4.025000095367432
+            ],
+            [
+              58,
+              238,
+              4.025000095367432
+            ]
+          ],
+          "gameVertices": [
+            [
+              58,
+              4.025000095367432,
+              -232
+            ],
+            [
+              66,
+              4.025000095367432,
+              -232
+            ],
+            [
+              66,
+              4.025000095367432,
+              -238
+            ],
+            [
+              58,
+              4.025000095367432,
+              -238
+            ]
+          ]
+        },
+        "centerInsideDeclaredPolygon": true,
+        "edgeMarginsMeters": {
+          "x": 4,
+          "z": 3
+        },
+        "horizontalShowDistanceMeters": 144.02777509911064,
+        "recipeSignGameXZ": [
+          59.8,
+          -236.8
+        ],
+        "recipeSignForwardDotMeters": 2.7097639624128904
+      },
+      {
+        "destination": {
+          "id": "lake:lake-theatre",
+          "name": "湖心月幕剧场",
+          "position": [
+            0,
+            8,
+            -330
+          ],
+          "brief": "湖心剧场与光幕节目",
+          "regionId": "common",
+          "assetId": "lake-life-g",
+          "yaw": 0
+        },
+        "declaredSupport": {
+          "id": "lake-theatre-view-platform",
+          "kind": "walkable-polygon",
+          "nativeVertices": [
+            [
+              -4,
+              327,
+              8.024999618530273
+            ],
+            [
+              4,
+              327,
+              8.024999618530273
+            ],
+            [
+              4,
+              333,
+              8.024999618530273
+            ],
+            [
+              -4,
+              333,
+              8.024999618530273
+            ]
+          ],
+          "gameVertices": [
+            [
+              -4,
+              8.024999618530273,
+              -327
+            ],
+            [
+              4,
+              8.024999618530273,
+              -327
+            ],
+            [
+              4,
+              8.024999618530273,
+              -333
+            ],
+            [
+              -4,
+              8.024999618530273,
+              -333
+            ]
+          ]
+        },
+        "centerInsideDeclaredPolygon": true,
+        "edgeMarginsMeters": {
+          "x": 4,
+          "z": 3
+        },
+        "horizontalShowDistanceMeters": 35,
+        "recipeSignGameXZ": [
+          -2.2,
+          -331.8
+        ],
+        "recipeSignForwardDotMeters": 1.8
+      },
+      {
+        "destination": {
+          "id": "lake:lake-fireworks",
+          "name": "北岸烟花看台",
+          "position": [
+            0,
+            8,
+            -455
+          ],
+          "brief": "整点湖上烟花与同学合影",
+          "regionId": "common",
+          "assetId": "lake-life-g",
+          "yaw": 3.141592653589793
+        },
+        "declaredSupport": {
+          "id": "lake-fireworks-view-platform",
+          "kind": "walkable-polygon",
+          "nativeVertices": [
+            [
+              -4,
+              452,
+              8.024999618530273
+            ],
+            [
+              4,
+              452,
+              8.024999618530273
+            ],
+            [
+              4,
+              458,
+              8.024999618530273
+            ],
+            [
+              -4,
+              458,
+              8.024999618530273
+            ]
+          ],
+          "gameVertices": [
+            [
+              -4,
+              8.024999618530273,
+              -452
+            ],
+            [
+              4,
+              8.024999618530273,
+              -452
+            ],
+            [
+              4,
+              8.024999618530273,
+              -458
+            ],
+            [
+              -4,
+              8.024999618530273,
+              -458
+            ]
+          ]
+        },
+        "centerInsideDeclaredPolygon": true,
+        "edgeMarginsMeters": {
+          "x": 4,
+          "z": 3
+        },
+        "horizontalShowDistanceMeters": 90,
+        "recipeSignGameXZ": [
+          -2.2,
+          -456.8
+        ],
+        "recipeSignForwardDotMeters": -1.7999999999999998
+      }
+    ]
+  },
+  "failedNativeDRecord": {
+    "file": "output/K3-native-clear-lake-preview-round1.txt",
+    "sha256": "143baf51a41f7605c66f73c3ffdada33fee3762fabac955a198977b306f174ff",
+    "completed": false,
+    "signedProgressMeters": 6.152959966659483,
+    "before": {
+      "x": 62,
+      "y": 4.025000095367432,
+      "z": -235
+    },
+    "after": {
+      "x": 67.59776230758595,
+      "y": 3.514776269448842,
+      "z": -237.5542070196216
+    },
+    "verticalChangeMeters": -0.5102238259185898,
+    "finalGrounded": true,
+    "lastTraceGrounded": true,
+    "stoppedBy": "Normal D left safe standing/walking state; stop without relocating.",
+    "interpretation": "Moved beyond dock x58..66 platform to lower terrain; final samples remain grounded=true. This is a failed lookout choice, not evidence of grounded=false or a new unsupported-body physics regression.",
+    "png": "output/playwright/K3-full-lake-mwhy5n1h_lmfmgj-preview-clear-lookout.png",
+    "qaLeft": true
+  },
+  "runCommand": "& 'C:/Users/ROG/Desktop/GPT SKILL LIST/Playwright.cmd' -s=K3-CANVAS-QA run-code --filename dev/k3-native-full-lake-show.cjs",
+  "execution": {
+    "browserStartedByThisAgent": false,
+    "largeTestsOrReplay": false,
+    "runtimeAndArtEdited": false,
+    "otherAgentsWorkingMotionAvatarSourcesNotTouched": true,
+    "visualOrFullGameApproval": false,
+    "notFpsAcceptance": true
+  }
+}

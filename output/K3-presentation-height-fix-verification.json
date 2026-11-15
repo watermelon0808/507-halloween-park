@@ -1,0 +1,275 @@
+{
+  "completed": true,
+  "checkedAt": "2026-11-15T14:43:07.371Z",
+  "scope": "Presentation-only down-adhesion repair after both independent authoritative-physics causes were measured and fixed. No gameplay solver, physics contact/radius/step, camera, renderer, input or avatar edit.",
+  "baseline": {
+    "publicationSha256": "a4d67f479d843f66a6e0a7d2d4341b28d8af5bfeb5029d84669ee71c87c16294",
+    "rawFile": "output/K3-native-contact-skin-wall-day-wire-round1.txt",
+    "rawSha256": "8914e896f0bbab85d6b861a9eed89841d01786c68cd52532ff64856d52e58d73",
+    "oldMotionSha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+    "unchangedGameRulesSha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+    "all17CapturedPinsMatchFrozen": true
+  },
+  "actualFinding": {
+    "previousDisplayedY": 4.32334210467907,
+    "simulatedContactY": 4.239999771118164,
+    "displayedY": 4.059999942779541,
+    "displayedDropMeters": 0.2633421618995291,
+    "clampsBefore": 1,
+    "clampsAfter": 2,
+    "validPhysicalSupport": {
+      "id": "w1:common:authored structural piece E2_ticket_house_east raised stone footing:2098",
+      "height": 4.239999771118164,
+      "layer": "solid",
+      "walkable": true
+    },
+    "skinFixActuallyObserved": true
+  },
+  "implementation": "Run the original displayed collision sweep. Only if a legal grounded walking sweep additionally lowers the intended displayed foot by more than the existing1mm presentation epsilon, verify the same target with airborne support rules. Use that height-preserving result only when the full physical sweep is legal; retain normal collision/step-up handling otherwise. Apply the same rule to legal axis slides.",
+  "constructiveEvidence": {
+    "limit": "Actual simulator point plus the immediately preceding observed display-minus-simulation offset. Raw does not expose its hidden pre-clamp intended target exactly; no exact reconstruction is claimed.",
+    "normalY": 4.059999942779541,
+    "physicalAirborneY": 4.253056885017557,
+    "fixtures": {
+      "scope": "Isolated correction semantics using valid actual geometry/foot positions. These are not whole-native wire replay or a replacement for new native verification.",
+      "verticalOld": {
+        "initialDisplay": {
+          "x": 7.820890816491183,
+          "y": 4.32334210467907,
+          "z": 1.370370906856569
+        },
+        "authority": {
+          "x": 7.80597658513272,
+          "y": 4.239999771118164,
+          "z": 1.35562232704371
+        },
+        "afterCorrection": {
+          "x": 7.820890816491183,
+          "y": 4.059999942779541,
+          "z": 1.370370906856569
+        },
+        "stats": {
+          "pendingEdgeSeq": -1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "timelineRebases": 0,
+          "edgeTimelineRebases": 0,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 0,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1790000000.001,
+          "latestAuthorityLastSeq": 2,
+          "latestAuthorityMotionEdgeSeq": null,
+          "latestAuthorityMotionEdgeAt": null,
+          "acknowledgedEdgeMark": null,
+          "latestAuthorityLastInputAt": null,
+          "acknowledgedMark": null,
+          "inputMarks": 1,
+          "oldestInputMark": 1790000000,
+          "requestedTime": 1790000000,
+          "stateUpdatedAt": 1790000000.001,
+          "historyFrames": 0,
+          "correctionDistance": 0.08592380288192508,
+          "remainingDisplayError": 0.18121780570750706,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 1,
+          "integrationSteps": 1,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      },
+      "verticalNew": {
+        "initialDisplay": {
+          "x": 7.820890816491183,
+          "y": 4.32334210467907,
+          "z": 1.370370906856569
+        },
+        "authority": {
+          "x": 7.80597658513272,
+          "y": 4.239999771118164,
+          "z": 1.35562232704371
+        },
+        "afterCorrection": {
+          "x": 7.820890816491183,
+          "y": 4.3233241072882285,
+          "z": 1.370370906856569
+        },
+        "stats": {
+          "pendingEdgeSeq": -1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "timelineRebases": 0,
+          "edgeTimelineRebases": 0,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 0,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1790000000.001,
+          "latestAuthorityLastSeq": 2,
+          "latestAuthorityMotionEdgeSeq": null,
+          "latestAuthorityMotionEdgeAt": null,
+          "acknowledgedEdgeMark": null,
+          "latestAuthorityLastInputAt": null,
+          "acknowledgedMark": null,
+          "inputMarks": 1,
+          "oldestInputMark": 1790000000,
+          "requestedTime": 1790000000,
+          "stateUpdatedAt": 1790000000.001,
+          "historyFrames": 0,
+          "correctionDistance": 0.08592380288192508,
+          "remainingDisplayError": 0.08592380288192508,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 1,
+          "lastReplaySteps": 1,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      },
+      "pureXZOld": {
+        "initialDisplay": {
+          "x": 7.820890816491183,
+          "y": 4.239999771118164,
+          "z": 1.370370906856569
+        },
+        "authority": {
+          "x": 7.80597658513272,
+          "y": 4.239999771118164,
+          "z": 1.35562232704371
+        },
+        "afterCorrection": {
+          "x": 7.820890816491183,
+          "y": 4.059999942779541,
+          "z": 1.370370906856569
+        },
+        "stats": {
+          "pendingEdgeSeq": -1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "timelineRebases": 0,
+          "edgeTimelineRebases": 0,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 0,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1790000000,
+          "latestAuthorityLastSeq": 2,
+          "latestAuthorityMotionEdgeSeq": null,
+          "latestAuthorityMotionEdgeAt": null,
+          "acknowledgedEdgeMark": null,
+          "latestAuthorityLastInputAt": null,
+          "acknowledgedMark": null,
+          "inputMarks": 1,
+          "oldestInputMark": 1790000000,
+          "requestedTime": 1790000000,
+          "stateUpdatedAt": 1790000000,
+          "historyFrames": 0,
+          "correctionDistance": 0.020975101990455547,
+          "remainingDisplayError": 0.18121780570750706,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 1,
+          "integrationSteps": 0,
+          "lastReplaySteps": 0,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      },
+      "pureXZNew": {
+        "initialDisplay": {
+          "x": 7.820890816491183,
+          "y": 4.239999771118164,
+          "z": 1.370370906856569
+        },
+        "authority": {
+          "x": 7.80597658513272,
+          "y": 4.239999771118164,
+          "z": 1.35562232704371
+        },
+        "afterCorrection": {
+          "x": 7.820890816491183,
+          "y": 4.239999771118164,
+          "z": 1.370370906856569
+        },
+        "stats": {
+          "pendingEdgeSeq": -1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "timelineRebases": 0,
+          "edgeTimelineRebases": 0,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 0,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1790000000,
+          "latestAuthorityLastSeq": 2,
+          "latestAuthorityMotionEdgeSeq": null,
+          "latestAuthorityMotionEdgeAt": null,
+          "acknowledgedEdgeMark": null,
+          "latestAuthorityLastInputAt": null,
+          "acknowledgedMark": null,
+          "inputMarks": 1,
+          "oldestInputMark": 1790000000,
+          "requestedTime": 1790000000,
+          "stateUpdatedAt": 1790000000,
+          "historyFrames": 0,
+          "correctionDistance": 0.020975101990455547,
+          "remainingDisplayError": 0.020975101990455547,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 0,
+          "lastReplaySteps": 0,
+          "lastAdvanceSteps": 0,
+          "simulationLagMs": 0
+        }
+      }
+    }
+  },
+  "verification": {
+    "newTargetedTests": 4,
+    "modules": 12,
+    "totalPassed": 57,
+    "totalFailed": 0,
+    "durationMs": 10171.3937,
+    "log": "output/K3-presentation-height-focused-tests-initial.log",
+    "checks": [
+      "Actual slab foot positions with a vertical correction retain a collision-legal Y during convergence",
+      "A pure X/Z correction with zero vertical offset cannot invent a lower visual floor",
+      "Ordinary low step-up retains grounded walking behavior",
+      "An unsafe height-preserving sweep still obeys real head clearance",
+      "Both earlier real authoritative input/contact fixtures, real column/edge, J stairs, flying/ceiling, running/jumping/WAN/recall checks remain passing"
+    ]
+  },
+  "source": {
+    "newMotionSha256": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858",
+    "gameRulesSha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+    "other16PublishedRuntimePinsStillMatchWorking": true,
+    "avatarWipExcluded": true
+  },
+  "sha256": {
+    "src/world-v1/motion.js": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858",
+    "src/world-v1/game-rules.js": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+    "tests/world-v1-presentation-height-k3.test.mjs": "aaf7beb1e9f29307c92e59d41ef3b6f4316ad48709f864699f928f16c65cd6e4",
+    "tests/fixtures/k3-native-ticket-presentation-adhesion.json": "9c57703329739c43c5898add2831d22bb7e3c8a357f212111a52ccede2b87abf",
+    "output/K3-presentation-height-focused-tests-initial.log": "3ddff91b5fdb104b203236609e754f3e0ecebca5657becf57fc436f30dfcbc12",
+    "output/K3-native-contact-skin-wall-wire1-independent-causality-audit.json": "be8fbc7ca658d4c2bfdb75e1c3c3bef184d1cb1b4234c4914802d9fa0027b665",
+    "output/K3-native-contact-skin-wall-wire1-direction-stop-audit.json": "2cb94e6d2bf00f81b588c435b173f2e769407a4e811bd0fd870b3b76c8843748"
+  },
+  "nativeAfterDraft": false,
+  "frozenAfterDraft": false,
+  "finalGameAccepted": false,
+  "limits": [
+    "The raw does not expose the exact hidden pre-clamp intended point. The constructed target uses actual measured foot positions and the previous valid offset; it is not mislabeled exact wire replay.",
+    "The correction fixtures isolate display semantics and do not replace the next native wall run.",
+    "All small held-direction reversals, key-up residuals and the actual263mm failed frame remain preserved in independent raw/audit files."
+  ]
+}

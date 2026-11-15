@@ -1,0 +1,93 @@
+{
+  "checkedAt": "2026-11-15T11:18:36.699596+00:00",
+  "scope": "Camera source candidate and exact-geometry CPU replay only. Actual GPU shader compilation, appearance and next native game run remain pending.",
+  "sourceStableForRootFreeze": true,
+  "nativeRetestPending": true,
+  "frozenPriorSourceUnmodified": true,
+  "frozenPriorHelperSha256": "fece5e9bdba0be21a4f2a8b6cbb93add4cd56e1c5e970b33c31c5363c05deb08",
+  "nativeLogAudited": "output/K3-native-K3-bvh-local-wall-round1.txt",
+  "diagnosticGeometry": "output/K3-camera-jump-window-diagnostic.json",
+  "replayVerification": "output/K3-camera-canvas-window-verification.json",
+  "oldTwoCapturedPaths": "output/K3-camera-canvas-oldpaths-verification.json",
+  "focusedTests": {
+    "passed": 37,
+    "failed": 0,
+    "log": "output/K3-camera-canvas-focused-tests.log"
+  },
+  "previousReproducedMaxShortFrameRelativeMetres": 5.176691194875116,
+  "newMaxShortFrameRelativeMetres": 0.5840593246228973,
+  "previousMaxShortFrameRotationRadians": 1.5711478161861077,
+  "newMaxShortFrameRotationRadians": 0.14999999999999267,
+  "previousSafetyClamps": 4,
+  "newSafetyClamps": 0,
+  "newSolidOrDistantCanvasVisibilityFailures": 0,
+  "newLocallyFadedCanvasOccludedFrames": 2,
+  "events": [
+    {
+      "at": 17414,
+      "body": [
+        8.733298826217146,
+        5.424502781722822,
+        1.5174764058293246
+      ],
+      "newCamera": [
+        9.553298826217146,
+        6.966085641633766,
+        6.977923903025589
+      ],
+      "newQuaternion": [
+        0.00992602864681933,
+        0,
+        0,
+        0.9999507357641688
+      ],
+      "newDistanceFromHead": 5.522738554911145,
+      "safetyClamp": false,
+      "localSoftOcclusions": 1
+    },
+    {
+      "at": 17943.2,
+      "body": [
+        8.733298826217652,
+        5.544599452863622,
+        1.5141627311706545
+      ],
+      "newCamera": [
+        9.103298826217653,
+        7.086182312774566,
+        6.9746102283669185
+      ],
+      "newQuaternion": [
+        0.00989766031169317,
+        0.03382018689397243,
+        -0.0003349487694088389,
+        0.9993788666407416
+      ],
+      "newDistanceFromHead": 5.474042486673083,
+      "safetyClamp": false,
+      "localSoftOcclusions": 1
+    }
+  ],
+  "policy": {
+    "physicalCamera": "All solid and canvas geometry still participates in exact swept movement and sliding.",
+    "localCanvasVisibility": "Only semantically named cloth/fabric/awning/canopy. Direct contact or exact short local rays within the avatar head radius0.35m; view hit must fit the bounded local fade region. No general stone-wall exemption.",
+    "drawEffect": "Shared material world-space capsule from true head toward actual camera, length at most1.5m and radius0.65m at normal scale. Discard only inside feathered region; opacity, transparency, depth order, geometry, PBR textures and outside pixels unchanged.",
+    "recovery": "Uniform amount approaches1 at rate22/s and0 at9/s; clears below.001; restores material callbacks and releases references on disposal.",
+    "orientation": "At close head distances smoothly blend toward actual player look. Collision/near-view rotations settle at at most4rad/s, including the first newly unrestricted frame. Body opacity uses actual true-head distance.",
+    "instrumentation": "Review-only motionSample now includes cameraCollision and cameraOcclusion each invocation, without stage traversal."
+  },
+  "knownLimits": [
+    "First use introduces a shader variant compilation for selected cloth material; native console/visual review and cold first-contact cost are not yet measured.",
+    "Local canvas fade uses stable screen-space dither only in its feathered transition; verify actual appearance in browser.",
+    "A genuine teleport, newly appearing entire solid barrier or replaced terrain may still need emergency safety recovery; ordinary captured window jump has none.",
+    "No frame-rate or memory improvement is inferred from the CPU replay, which ran alongside another allowed worker."
+  ],
+  "sourceSha256": {
+    "src/world-v1/client.js": "48a2927362c8930945d4c58f2feab0367d6aba02f3a28953a9e84f84230e5ba0",
+    "src/world-v1/chase-camera.js": "4a496527cb2e1e095f0bed79e680e0bd5a54fb4a27c1b6329da8fbc6c1e87b90",
+    "src/world-v1/camera-comfort.js": "30ca2739c19bb6f2e554985b08b7b4b9ce5673c8d7af199b24e6e9ba3db6fc5c",
+    "tests/world-v1-chase-camera.test.mjs": "75216fe9e21521223adad095b2682e38ff5a742923d40916ac7e1bb109ac9c21",
+    "tests/world-v1-camera-comfort.test.mjs": "00ba04b334c63c3103a23efdae32abfec7e91e766ca99bce03a35df7ce3ee21a",
+    "dev/k3-camera-wall-replay.mjs": "4c4edc619b51a73cbd279fd339bdf599bd2f23d002e9b34f6e12cf472707beeb"
+  }
+}

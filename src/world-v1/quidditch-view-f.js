@@ -87,7 +87,7 @@ export async function loadQuidditchFView({stage,world,onNote=()=>{}}={}){
  }
  function getHandWorldTargets(playerId,time=lastAt){const q=match?.slots.find(r=>r.playerId===playerId);if(!q)return null;const held=match.quaffle.ownerId===q.id;if(!held&&(!q.action||time>=q.action.endAt))return null;const hand=getQuidditchFHand(q,time);return{right:new THREE.Vector3(hand.x,hand.y,hand.z)};}
  async function prewarm(){
-  await ready;if(disposed||!stage.renderer?.compileAsync)return false;
+  await ready;if(disposed||!stage.compileAsync)return false;
   const visibility=[group,quaffle,snitch,...[...riders.values()].map(r=>r.group)].map(n=>[n,n.visible]);
   const intensities=lights.map(light=>light.intensity);
   let restored=false;const restore=()=>{if(restored)return;restored=true;for(const[n,visible]of visibility)n.visible=visible;lights.forEach((light,i)=>light.intensity=intensities[i]);};
@@ -96,7 +96,7 @@ export async function loadQuidditchFView({stage,world,onNote=()=>{}}={}){
    for(const light of lights)light.intensity=light.userData.nightCandela;
    const textures=new Set();for(const material of ownedMaterials)for(const channel of['map','normalMap','roughnessMap','metalnessMap','aoMap','emissiveMap'])if(material[channel])textures.add(material[channel]);
    for(const texture of textures)stage.renderer.initTexture?.(texture);
-   const compiling=stage.renderer.compileAsync(group,stage.camera,stage.scene);
+   const compiling=stage.compileAsync(group,stage.camera,stage.scene);
    // compileAsync gathers programs synchronously; visibility need not remain
    // changed while the GPU compiles. Restore before yielding to the next RAF.
    restore();await compiling;return true;

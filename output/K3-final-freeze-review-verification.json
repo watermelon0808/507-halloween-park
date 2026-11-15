@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-15T11:54:52.718Z",
+  "checkedAt": "2026-11-15T15:02:47.712Z",
   "passed": true,
   "scope": "Independent read-only filesystem/source/compression review. Content hashes and sizes are exact; inherited numeric mtime is allowed at most 0.0011ms (1.1 microseconds).",
   "checks": [
@@ -80,33 +80,37 @@
       "name": "20261115K3-publication-baseline",
       "passed": true,
       "detail": {
-        "files": 804,
-        "sha256": "5927ab486285c774ff102ece946f255ca9c3fe2fd6e1f3d2335eb29762f85b93"
+        "files": 810,
+        "sha256": "3736bb591a5dbda6a13e6f5aa67abba4e902afeadc776bdea6e734c024a7aba2"
       }
     },
     {
       "name": "20261115K3-every-payload-byte-hash-and-size",
       "passed": true,
       "detail": {
-        "files": 804,
-        "bytes": 3289656825,
-        "worldSha256": "1d8aaf5c6cb490af1331755aa23693afd8752819cdc311e6912d1486c62407d0"
+        "files": 810,
+        "bytes": 3289697946,
+        "worldSha256": "6e1ac0bc026ca46370f04e440b5939ebb543139da739475c1eacabd4de326726"
       }
     },
     {
       "name": "20261115K3-no-unmanifested-payload-or-links",
       "passed": true,
       "detail": {
-        "actualFiles": 804
+        "actualFiles": 810
       }
     },
     {
       "name": "K3-bounded-change-and-precise-inherited-time-policy",
       "passed": true,
       "detail": {
-        "patchedFiles": 47,
-        "changedExisting": 20,
+        "patchedFiles": 56,
+        "changedExisting": 23,
         "newFiles": [
+          "src/avatar.js.br",
+          "src/avatar.js.gz",
+          "src/park-rendering.js.br",
+          "src/park-rendering.js.gz",
           "src/world-v1/authored-transforms.js",
           "src/world-v1/authored-transforms.js.br",
           "src/world-v1/authored-transforms.js.gz",
@@ -123,6 +127,8 @@
           "src/world-v1/model-lifetime.js",
           "src/world-v1/model-lifetime.js.br",
           "src/world-v1/model-lifetime.js.gz",
+          "src/world-v1/quidditch-view-f.js.br",
+          "src/world-v1/quidditch-view-f.js.gz",
           "src/world-v1/terrain-rules.js.br",
           "src/world-v1/terrain-rules.js.gz",
           "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js",
@@ -135,14 +141,14 @@
           "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json.br",
           "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json.gz"
         ],
-        "inheritedFiles": 757,
+        "inheritedFiles": 754,
         "maximumInheritedMtimeDeltaMs": 0.000732421875,
         "maximumAllowedMtimeDeltaMs": 0.0011,
         "contentHashAndSizeTolerance": 0
       }
     },
     {
-      "name": "K3-fifteen-runtime-and-attribution-sources-exactly-match-reviewed-working-source",
+      "name": "K3-eighteen-runtime-and-attribution-sources-exactly-match-reviewed-working-source",
       "passed": true,
       "detail": {
         "sources": [
@@ -152,15 +158,15 @@
           },
           {
             "file": "src/world-v1/client.js",
-            "sha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7"
+            "sha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e"
           },
           {
             "file": "src/world-v1/motion.js",
-            "sha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7"
+            "sha256": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858"
           },
           {
             "file": "src/world-v1/game-rules.js",
-            "sha256": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd"
+            "sha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd"
           },
           {
             "file": "src/world-v1/input-edges.js",
@@ -176,11 +182,11 @@
           },
           {
             "file": "src/world-v1/chase-camera.js",
-            "sha256": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577"
+            "sha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c"
           },
           {
             "file": "src/world-v1/scene.js",
-            "sha256": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62"
+            "sha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d"
           },
           {
             "file": "src/world-v1/model-lifetime.js",
@@ -192,7 +198,7 @@
           },
           {
             "file": "src/world-v1/camera-raycast.js",
-            "sha256": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194"
+            "sha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1"
           },
           {
             "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js",
@@ -205,12 +211,24 @@
           {
             "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json",
             "sha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+          },
+          {
+            "file": "src/park-rendering.js",
+            "sha256": "fbc93b80319036a3813d104517dd7606220859079d674d9d0aad26c5e6127eea"
+          },
+          {
+            "file": "src/world-v1/quidditch-view-f.js",
+            "sha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+          },
+          {
+            "file": "src/avatar.js",
+            "sha256": "257b7bb4a47fad06969a26a94704f1db8554d11755a92cc579d9077995020340"
           }
         ]
       }
     },
     {
-      "name": "K3-thirty-compression-sidecars-round-trip-without-byte-loss",
+      "name": "K3-thirty-six-compression-sidecars-round-trip-without-byte-loss",
       "passed": true,
       "detail": {
         "sidecars": [
@@ -226,33 +244,33 @@
           },
           {
             "file": "src/world-v1/client.js.gz",
-            "decodedSha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
-            "packedBytes": 23226
+            "decodedSha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+            "packedBytes": 23332
           },
           {
             "file": "src/world-v1/client.js.br",
-            "decodedSha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
-            "packedBytes": 19679
+            "decodedSha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+            "packedBytes": 19758
           },
           {
             "file": "src/world-v1/motion.js.gz",
-            "decodedSha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
-            "packedBytes": 6020
+            "decodedSha256": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858",
+            "packedBytes": 6212
           },
           {
             "file": "src/world-v1/motion.js.br",
-            "decodedSha256": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
-            "packedBytes": 5301
+            "decodedSha256": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858",
+            "packedBytes": 5449
           },
           {
             "file": "src/world-v1/game-rules.js.gz",
-            "decodedSha256": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
-            "packedBytes": 10212
+            "decodedSha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+            "packedBytes": 10500
           },
           {
             "file": "src/world-v1/game-rules.js.br",
-            "decodedSha256": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
-            "packedBytes": 9003
+            "decodedSha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd",
+            "packedBytes": 9248
           },
           {
             "file": "src/world-v1/input-edges.js.gz",
@@ -286,23 +304,23 @@
           },
           {
             "file": "src/world-v1/chase-camera.js.gz",
-            "decodedSha256": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
-            "packedBytes": 4778
+            "decodedSha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+            "packedBytes": 5402
           },
           {
             "file": "src/world-v1/chase-camera.js.br",
-            "decodedSha256": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
-            "packedBytes": 4234
+            "decodedSha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+            "packedBytes": 4782
           },
           {
             "file": "src/world-v1/scene.js.gz",
-            "decodedSha256": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
-            "packedBytes": 10971
+            "decodedSha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+            "packedBytes": 10928
           },
           {
             "file": "src/world-v1/scene.js.br",
-            "decodedSha256": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
-            "packedBytes": 9826
+            "decodedSha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+            "packedBytes": 9733
           },
           {
             "file": "src/world-v1/model-lifetime.js.gz",
@@ -326,13 +344,13 @@
           },
           {
             "file": "src/world-v1/camera-raycast.js.gz",
-            "decodedSha256": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194",
-            "packedBytes": 2305
+            "decodedSha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+            "packedBytes": 2294
           },
           {
             "file": "src/world-v1/camera-raycast.js.br",
-            "decodedSha256": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194",
-            "packedBytes": 2016
+            "decodedSha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+            "packedBytes": 2008
           },
           {
             "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js.gz",
@@ -363,6 +381,36 @@
             "file": "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json.br",
             "decodedSha256": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
             "packedBytes": 446
+          },
+          {
+            "file": "src/park-rendering.js.gz",
+            "decodedSha256": "fbc93b80319036a3813d104517dd7606220859079d674d9d0aad26c5e6127eea",
+            "packedBytes": 1953
+          },
+          {
+            "file": "src/park-rendering.js.br",
+            "decodedSha256": "fbc93b80319036a3813d104517dd7606220859079d674d9d0aad26c5e6127eea",
+            "packedBytes": 1713
+          },
+          {
+            "file": "src/world-v1/quidditch-view-f.js.gz",
+            "decodedSha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+            "packedBytes": 4417
+          },
+          {
+            "file": "src/world-v1/quidditch-view-f.js.br",
+            "decodedSha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617",
+            "packedBytes": 3904
+          },
+          {
+            "file": "src/avatar.js.gz",
+            "decodedSha256": "257b7bb4a47fad06969a26a94704f1db8554d11755a92cc579d9077995020340",
+            "packedBytes": 9474
+          },
+          {
+            "file": "src/avatar.js.br",
+            "decodedSha256": "257b7bb4a47fad06969a26a94704f1db8554d11755a92cc579d9077995020340",
+            "packedBytes": 8150
           }
         ]
       }
@@ -438,7 +486,7 @@
     "20261115K": "0ce1a9cae8c267589b473358b4f2db8c5eed45359fbc32c8fecd19bc3cfbdfce",
     "20261115K1": "018d7c51fc86d843aaa0a2b7a743cc8bad4041d950dfc78984f19d9f4727c5f5",
     "20261115K2": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac",
-    "20261115K3": "5927ab486285c774ff102ece946f255ca9c3fe2fd6e1f3d2335eb29762f85b93"
+    "20261115K3": "3736bb591a5dbda6a13e6f5aa67abba4e902afeadc776bdea6e734c024a7aba2"
   },
   "payloadResults": {
     "20261115K": {
@@ -457,12 +505,12 @@
       "worldSha256": "81e3d5131deebf3b9c542cb2f9cc403e080836c7e379add19c0de2e33752dcea"
     },
     "20261115K3": {
-      "files": 804,
-      "bytes": 3289656825,
-      "worldSha256": "1d8aaf5c6cb490af1331755aa23693afd8752819cdc311e6912d1486c62407d0"
+      "files": 810,
+      "bytes": 3289697946,
+      "worldSha256": "6e1ac0bc026ca46370f04e440b5939ebb543139da739475c1eacabd4de326726"
     }
   },
-  "filesChecked": 3122,
+  "filesChecked": 3128,
   "formalRelease": false,
   "userVisualApproval": false,
   "fullGameAcceptance": false,

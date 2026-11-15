@@ -1,0 +1,2762 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T14:04:04.982Z",
+  "scope": "Independent light read-only audit of actual native browser observations and raw transcript hashes. No browser/GPU/test/replay or runtime edit performed by this audit.",
+  "finding": {
+    "runtimeMatchesReviewed17SourceCandidate": true,
+    "zeroNewProgramIdsInFirstNightRepeatOrMeasuredFireworks": true,
+    "all85RealWebGLProgramsLinked": true,
+    "allSavedNewRunPhasesPrograms85": true,
+    "errors": 0,
+    "consoleErrors": 0,
+    "remainingFirstNightLoafMs": 69.10000002384186,
+    "remainingFirstNightClientFrameScriptMs": 68.19999992847443,
+    "remainingFirstNightAllSavedStateRenderPeakMs": 58.799999952316284,
+    "remainingFirstNightAllSavedStateFramePeakMs": 68.09999990463257,
+    "notStallFree": true,
+    "notUniversalFpsAcceptance": true
+  },
+  "runs": [
+    {
+      "round": 2,
+      "id": "mwhu000h_mqlhsh4n",
+      "pub": ".runtime/world-v1-k3-attempts/before-generic-static-bvh/publication.json",
+      "file": "output/K3-night-fireworks-mwhu000h_mqlhsh4n-observations.json",
+      "sha256": "69ececcd1e68e0e1c46f2fafabc9598ec097fc6f1f9f3314999827a465dd0f70",
+      "raw": "output/K3-native-night-fireworks-profile-round2.txt",
+      "rawSha256": "cb05497018c2eedf2c14f14b69e419f73acf1971e96d6fb67867493f898d3524",
+      "publicationSha256": "5927ab486285c774ff102ece946f255ca9c3fe2fd6e1f3d2335eb29762f85b93",
+      "sourcePins": {
+        "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "src/world-v1/client.js": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+        "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "src/world-v1/game-rules.js": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+        "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "src/world-v1/chase-camera.js": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+        "src/world-v1/scene.js": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
+        "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "src/world-v1/camera-raycast.js": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+      },
+      "completed": true,
+      "qaLeft": true,
+      "navigation": {
+        "url": "http://127.0.0.1:8797/public/world-v1.html?room=K3NF_mwhu000h_mqlhsh4n&review=1",
+        "status": 200,
+        "serverAddress": {
+          "ipAddress": "127.0.0.1",
+          "port": 8797
+        },
+        "contentType": "text/html; charset=utf-8",
+        "contentSecurityPolicy": null
+      },
+      "hostNavigation": {
+        "url": "http://127.0.0.1:8797/__k3_qa_host?run=mwhu000h_mqlhsh4n",
+        "status": 404,
+        "serverAddress": {
+          "ipAddress": "127.0.0.1",
+          "port": 8797
+        },
+        "contentType": null,
+        "contentSecurityPolicy": null,
+        "actualNetworkDocument": true,
+        "syntheticRouteFulfilled": false
+      },
+      "gpu": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "fixedView": {
+        "position": [
+          7.06142036851611,
+          5.55658272639654,
+          47.35422758562131
+        ],
+        "target": [
+          7.06142036851611,
+          6.350625898284797,
+          7.362109669197103
+        ],
+        "body": {
+          "x": 6.241420555114746,
+          "y": 4.014999866485596,
+          "z": 41.89378008842468
+        },
+        "renderOnly": true,
+        "source": "Frozen from actual third-person camera after real WASD travel; body is not relocated."
+      },
+      "phases": [
+        {
+          "name": "day-baseline",
+          "requestedMilliseconds": 5000,
+          "marker": {
+            "phase": "day-baseline",
+            "at": 9589.700000047684,
+            "epochMs": 1794746968194
+          },
+          "observedAtEnd": 14607.600000023842,
+          "nightBlendAtEnd": 0,
+          "programCountAtEnd": 123,
+          "programCountsAllFrames": [
+            123
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 23.42500000132455,
+              "p95Ms": 28.799999952316284,
+              "maxMs": 32
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 25.07444444762336,
+              "p95Ms": 30.5,
+              "maxMs": 33.800000071525574
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 25.878888888888884,
+              "p95Ms": 33.30000000000109,
+              "maxMs": 33.400000000001455
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 32,
+            "frameCpuMs": 33.800000071525574,
+            "frameIntervalMs": 33.400000000001455
+          },
+          "frameSamples": 197,
+          "stateSamples": 25,
+          "withinSameSamplePhaseRafGapMaxMs": 33.400000000001455,
+          "withinSameSamplePhaseCallbackGapMaxMs": 242,
+          "drawCallsRange": [
+            4462,
+            4462
+          ],
+          "submittedTrianglesRange": [
+            23707750,
+            23707750
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "ambient-spirits-f",
+            "spirits",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-lanterns-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.241420555114746,
+            "y": 4.014999866485596,
+            "z": 41.89378008842468
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "day",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "night-first-no-fireworks",
+          "requestedMilliseconds": 5500,
+          "marker": {
+            "phase": "night-first-no-fireworks",
+            "at": 14876.5,
+            "epochMs": 1794746973481
+          },
+          "observedAtEnd": 20393.100000023842,
+          "nightBlendAtEnd": 0.9998388927071953,
+          "programCountAtEnd": 130,
+          "programCountsAllFrames": [
+            123,
+            130
+          ],
+          "programsFirstObservedHere": [
+            {
+              "id": 129,
+              "firstObservedAt": 15082.600000023842,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 130,
+              "firstObservedAt": 15082.600000023842,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 131,
+              "firstObservedAt": 15082.600000023842,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 132,
+              "firstObservedAt": 15082.600000023842,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 133,
+              "firstObservedAt": 15082.600000023842,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 134,
+              "firstObservedAt": 15082.600000023842,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 135,
+              "firstObservedAt": 15082.700000047684,
+              "phase": "night-first-no-fireworks"
+            }
+          ],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 173,
+              "meanMs": 29.080346821360504,
+              "p95Ms": 34,
+              "maxMs": 100.79999995231628
+            },
+            "frameCpu": {
+              "samples": 173,
+              "meanMs": 30.93410404638059,
+              "p95Ms": 36.299999952316284,
+              "maxMs": 112.89999997615814
+            },
+            "frameInterval": {
+              "samples": 173,
+              "meanMs": 33.11676300578035,
+              "p95Ms": 37.5,
+              "maxMs": 241.70000000000073
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 100.79999995231628,
+            "frameCpuMs": 112.89999997615814,
+            "frameIntervalMs": 241.70000000000073
+          },
+          "frameSamples": 175,
+          "stateSamples": 26,
+          "withinSameSamplePhaseRafGapMaxMs": 116.70000000000073,
+          "withinSameSamplePhaseCallbackGapMaxMs": 114.20000004768372,
+          "drawCallsRange": [
+            4706,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            22686236,
+            28346990
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "ambient-spirits-f",
+            "spirits",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-lanterns-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.241420555114746,
+            "y": 4.014999866485596,
+            "z": 41.89378008842468
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "day-return",
+          "requestedMilliseconds": 4500,
+          "marker": {
+            "phase": "day-return",
+            "at": 20468.700000047684,
+            "epochMs": 1794746979073
+          },
+          "observedAtEnd": 24998.399999976158,
+          "nightBlendAtEnd": 0.0007874668206336021,
+          "programCountAtEnd": 130,
+          "programCountsAllFrames": [
+            130
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 149,
+              "meanMs": 27.863087246081975,
+              "p95Ms": 32.89999997615814,
+              "maxMs": 35.699999928474426
+            },
+            "frameCpu": {
+              "samples": 149,
+              "meanMs": 29.52348993128578,
+              "p95Ms": 34.700000047683716,
+              "maxMs": 37.699999928474426
+            },
+            "frameInterval": {
+              "samples": 149,
+              "meanMs": 30.480536912751692,
+              "p95Ms": 37.5,
+              "maxMs": 41.70000000000073
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 35.699999928474426,
+            "frameCpuMs": 37.699999928474426,
+            "frameIntervalMs": 41.70000000000073
+          },
+          "frameSamples": 150,
+          "stateSamples": 21,
+          "withinSameSamplePhaseRafGapMaxMs": 41.60000000000218,
+          "withinSameSamplePhaseCallbackGapMaxMs": 38.799999952316284,
+          "drawCallsRange": [
+            5551,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            28231470,
+            28277678
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "ambient-spirits-f",
+            "spirits",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-lanterns-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.241420555114746,
+            "y": 4.014999866485596,
+            "z": 41.89378008842468
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "day",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "night-repeat-no-fireworks",
+          "requestedMilliseconds": 5500,
+          "marker": {
+            "phase": "night-repeat-no-fireworks",
+            "at": 25026,
+            "epochMs": 1794746983630
+          },
+          "observedAtEnd": 30554.600000023842,
+          "nightBlendAtEnd": 0.9998400549670681,
+          "programCountAtEnd": 130,
+          "programCountsAllFrames": [
+            130
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 27.93055555621783,
+              "p95Ms": 33.5,
+              "maxMs": 35
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 29.59500000609292,
+              "p95Ms": 35.40000009536743,
+              "maxMs": 36.800000071525574
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 30.53166666666667,
+              "p95Ms": 37.5,
+              "maxMs": 41.70000000000073
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 35,
+            "frameCpuMs": 36.800000071525574,
+            "frameIntervalMs": 41.70000000000073
+          },
+          "frameSamples": 183,
+          "stateSamples": 27,
+          "withinSameSamplePhaseRafGapMaxMs": 41.70000000000073,
+          "withinSameSamplePhaseCallbackGapMaxMs": 167.89999997615814,
+          "drawCallsRange": [
+            4462,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            22709340,
+            28300782
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "ambient-spirits-f",
+            "spirits",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-lanterns-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.241420555114746,
+            "y": 4.014999866485596,
+            "z": 41.89378008842468
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "fireworks-alone",
+          "requestedMilliseconds": 12000,
+          "marker": {
+            "phase": "fireworks-alone",
+            "at": 30756.5,
+            "epochMs": 1794746989361
+          },
+          "observedAtEnd": 42818,
+          "nightBlendAtEnd": 0.9999999999995243,
+          "programCountAtEnd": 132,
+          "programCountsAllFrames": [
+            130,
+            132
+          ],
+          "programsFirstObservedHere": [
+            {
+              "id": 136,
+              "firstObservedAt": 35296.60000002384,
+              "phase": "fireworks-alone"
+            },
+            {
+              "id": 137,
+              "firstObservedAt": 35296.60000002384,
+              "phase": "fireworks-alone"
+            }
+          ],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 26.25555556151602,
+              "p95Ms": 31.299999952316284,
+              "maxMs": 33.10000002384186
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 27.851666665739483,
+              "p95Ms": 32.700000047683716,
+              "maxMs": 35
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 28.72666666666664,
+              "p95Ms": 33.400000000001455,
+              "maxMs": 37.599999999998545
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 33.10000002384186,
+            "frameCpuMs": 35.10000002384186,
+            "frameIntervalMs": 166.59999999999854
+          },
+          "frameSamples": 423,
+          "stateSamples": 56,
+          "withinSameSamplePhaseRafGapMaxMs": 41.70000000000073,
+          "withinSameSamplePhaseCallbackGapMaxMs": 41,
+          "drawCallsRange": [
+            4748,
+            4752
+          ],
+          "submittedTrianglesRange": [
+            22744212,
+            22819156
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "ambient-spirits-f",
+            "spirits",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-lanterns-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.241420555114746,
+            "y": 4.014999866485596,
+            "z": 41.89378008842468
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": {
+              "id": "host:5ba10d84-4e88-44de-92f9-fb5a27500e48",
+              "startAt": 1794746992.363,
+              "seed": 3322904789,
+              "position": {
+                "x": 0,
+                "y": 0.2,
+                "z": -365
+              },
+              "span": 240,
+              "duration": 65
+            },
+            "parade": null,
+            "lakeShow": null
+          }
+        }
+      ],
+      "bodyStationaryAtEveryPhaseEnd": true,
+      "loadedAssetSetConstantAcrossSavedStates": true,
+      "loadedAssetSet": [
+        "ambient-spirits-f",
+        "arrival-landmarks",
+        "common",
+        "corrections",
+        "element-projectiles",
+        "interiors-g-common",
+        "lake-life-g",
+        "landscape",
+        "life-common",
+        "parade-cast-academy-cast",
+        "parade-cast-coco-coraline",
+        "parade-cast-first-06",
+        "parade-cast-ghibli-three-03",
+        "parade-cast-h-sally-04",
+        "parade-cast-second-05",
+        "practicals",
+        "ride-carousel",
+        "ride-ferris",
+        "seasonal",
+        "shop-apothecary-h2",
+        "shop-books-h2",
+        "shop-clockwork-h2",
+        "shop-curios-h2",
+        "shop-lanterns-h2",
+        "shop-tailor-h2",
+        "sky-district-lod-H-08",
+        "spirits",
+        "street-common",
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water"
+      ],
+      "statesWithPendingLoads": 0,
+      "frames": 1131,
+      "states": 156,
+      "allSavedPrograms": 132,
+      "latePrograms": [
+        {
+          "id": 129,
+          "firstObservedAt": 15082.600000023842,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 130,
+          "firstObservedAt": 15082.600000023842,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 131,
+          "firstObservedAt": 15082.600000023842,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 132,
+          "firstObservedAt": 15082.600000023842,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 133,
+          "firstObservedAt": 15082.600000023842,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 134,
+          "firstObservedAt": 15082.600000023842,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 135,
+          "firstObservedAt": 15082.700000047684,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 136,
+          "firstObservedAt": 35296.60000002384,
+          "phase": "fireworks-alone"
+        },
+        {
+          "id": 137,
+          "firstObservedAt": 35296.60000002384,
+          "phase": "fireworks-alone"
+        }
+      ],
+      "finalLinkAudit": {
+        "outsideMeasurement": true,
+        "profilerDisabled": true,
+        "observersAndRafSamplingStopped": true,
+        "programsChecked": 132,
+        "failed": [],
+        "startedAt": 42955.700000047684,
+        "finishedAt": 42955.89999997616
+      },
+      "finalProgramMaterialMapping": null,
+      "longAnimationFrames": [
+        {
+          "name": "long-animation-frame",
+          "startTime": 14633.299999952316,
+          "duration": 242.40000009536743,
+          "phaseAtStart": "day-baseline",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 15046.299999952316,
+          "blockingDuration": 0,
+          "renderStart": 14844.200000047684,
+          "styleAndLayoutStart": 14875.5,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 14844.299999952316,
+              "duration": 30.5,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        },
+        {
+          "name": "long-animation-frame",
+          "startTime": 14930.799999952316,
+          "duration": 114.30000007152557,
+          "phaseAtStart": "night-first-no-fireworks",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 15142,
+          "blockingDuration": 63.9,
+          "renderStart": 14931.5,
+          "styleAndLayoutStart": 15044.600000023842,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 14931.600000023842,
+              "duration": 112.89999997615814,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        },
+        {
+          "name": "long-animation-frame",
+          "startTime": 30587.299999952316,
+          "duration": 168.30000007152557,
+          "phaseAtStart": "night-repeat-no-fireworks",
+          "phaseAtObservation": "fireworks-alone",
+          "observedAt": 30861.399999976158,
+          "blockingDuration": 0,
+          "renderStart": 30729.100000023842,
+          "styleAndLayoutStart": 30755.399999976158,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 30729.100000023842,
+              "duration": 25.799999952316284,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 14931.200000047684,
+          "duration": 114,
+          "phaseAtStart": "night-first-no-fireworks",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 15047.100000023842
+        }
+      ],
+      "observerErrors": [],
+      "errors": [],
+      "consoleErrors": [
+        {
+          "phase": "setup",
+          "source": "lightweight-host",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://127.0.0.1:8797/favicon.ico"
+        }
+      ],
+      "notes": [
+        {
+          "phase": "setup",
+          "source": "lightweight-host",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://127.0.0.1:8797/__k3_qa_host?run=mwhu000h_mqlhsh4n",
+          "type": "expected-real-404-host-document"
+        }
+      ],
+      "limits": {
+        "scope": "Controlled rendering diagnostic, not FPS acceptance or a complete fireworks show.",
+        "ownedContext": "Caller must use K3-CANVAS-QA; CDP attaches only to its passed page.",
+        "driverAndBrowserCachesForciblyCleared": false,
+        "nightShadersPreviouslySeenByThisChrome": true,
+        "firstNightMeans": "First transition in this run, not a cold GPU/driver-cache claim.",
+        "profilingObserverOverhead": true,
+        "glLinkStatusQueriedOnlyAfterAllMeasurement": true,
+        "playerPositionInjected": false,
+        "gameClockChanged": false,
+        "runtimeModified": false,
+        "fireworksWindow": "12seconds from host command includes its real3second lead-in and about9seconds of launch/burst activity, covering the nominal first6.25second burst and some trails. Full65second show/finale cost is not established.",
+        "profileStorage": "CPU profiles are returned as JSON for a subsequent trusted Node/fs wx extraction. No VM filesystem escape or added local service."
+      }
+    },
+    {
+      "round": 3,
+      "id": "mwhv8n9w_67tnxbu5",
+      "pub": ".runtime/world-v1-k3-attempts/before-height-HDR-target/publication.json",
+      "file": "output/K3-night-fireworks-mwhv8n9w_67tnxbu5-observations.json",
+      "sha256": "fa3e63afee7408f42e95a46895c359beb92dc5fbdd56af4c8aee716099da6d09",
+      "raw": "output/K3-native-night-fireworks-profile-round3.txt",
+      "rawSha256": "3280b5b73784d21424b3c6b373ff5d7e59532716207d45a3ea1c55390a8d7e6e",
+      "publicationSha256": "a97fe72f112e9086f665a77759be16fac72d026f47bd2e86f9aed23c530df512",
+      "sourcePins": {
+        "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "src/world-v1/client.js": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+        "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "src/world-v1/game-rules.js": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+        "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "src/world-v1/chase-camera.js": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+        "src/world-v1/scene.js": "dcf8e6f0468c16e5a515a3110bf8b8302a348368a4c81b7c10e8dddc36471757",
+        "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "src/world-v1/camera-raycast.js": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+      },
+      "completed": true,
+      "qaLeft": true,
+      "navigation": {
+        "url": "http://127.0.0.1:8797/public/world-v1.html?room=K3NF_mwhv8n9w_67tnxbu5&review=1",
+        "status": 200,
+        "serverAddress": {
+          "ipAddress": "127.0.0.1",
+          "port": 8797
+        },
+        "contentType": "text/html; charset=utf-8",
+        "contentSecurityPolicy": null
+      },
+      "hostNavigation": {
+        "url": "http://127.0.0.1:8797/__k3_qa_host?run=mwhv8n9w_67tnxbu5",
+        "status": 404,
+        "serverAddress": {
+          "ipAddress": "127.0.0.1",
+          "port": 8797
+        },
+        "contentType": null,
+        "contentSecurityPolicy": null,
+        "actualNetworkDocument": true,
+        "syntheticRouteFulfilled": false
+      },
+      "gpu": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "fixedView": {
+        "position": [
+          6.970100142406171,
+          5.55658272639654,
+          47.78352789384905
+        ],
+        "target": [
+          6.970100142406171,
+          6.350625898284797,
+          7.791409977424841
+        ],
+        "body": {
+          "x": 6.150100564956665,
+          "y": 4.014999866485596,
+          "z": 42.323080396652216
+        },
+        "renderOnly": true,
+        "source": "Frozen from actual third-person camera after real WASD travel; body is not relocated."
+      },
+      "phases": [
+        {
+          "name": "day-baseline",
+          "requestedMilliseconds": 5000,
+          "marker": {
+            "phase": "day-baseline",
+            "at": 13309.199999928474,
+            "epochMs": 1794749054912
+          },
+          "observedAtEnd": 18335.799999952316,
+          "nightBlendAtEnd": 0,
+          "programCountAtEnd": 134,
+          "programCountsAllFrames": [
+            134
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 22.963888888226617,
+              "p95Ms": 29.5,
+              "maxMs": 31.100000023841858
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 24.617777776055867,
+              "p95Ms": 31.5,
+              "maxMs": 33.200000047683716
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 25.369444444444433,
+              "p95Ms": 33.30000000000109,
+              "maxMs": 33.5
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 31.100000023841858,
+            "frameCpuMs": 33.200000047683716,
+            "frameIntervalMs": 33.5
+          },
+          "frameSamples": 202,
+          "stateSamples": 25,
+          "withinSameSamplePhaseRafGapMaxMs": 33.5,
+          "withinSameSamplePhaseCallbackGapMaxMs": 182.80000007152557,
+          "drawCallsRange": [
+            4462,
+            4462
+          ],
+          "submittedTrianglesRange": [
+            23707750,
+            23707750
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "street-common",
+            "ride-carousel",
+            "corrections",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-apothecary-h2",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-curios-h2",
+            "shop-books-h2",
+            "shop-tailor-h2",
+            "parade-cast-first-06",
+            "interiors-g-common",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.150100564956665,
+            "y": 4.014999866485596,
+            "z": 42.323080396652216
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "day",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "night-first-no-fireworks",
+          "requestedMilliseconds": 5500,
+          "marker": {
+            "phase": "night-first-no-fireworks",
+            "at": 18552.100000023842,
+            "epochMs": 1794749060155
+          },
+          "observedAtEnd": 24112.199999928474,
+          "nightBlendAtEnd": 0.9998492669249045,
+          "programCountAtEnd": 141,
+          "programCountsAllFrames": [
+            134,
+            141
+          ],
+          "programsFirstObservedHere": [
+            {
+              "id": 140,
+              "firstObservedAt": 18782,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 141,
+              "firstObservedAt": 18782,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 142,
+              "firstObservedAt": 18782,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 143,
+              "firstObservedAt": 18782,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 144,
+              "firstObservedAt": 18782,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 145,
+              "firstObservedAt": 18782,
+              "phase": "night-first-no-fireworks"
+            },
+            {
+              "id": 146,
+              "firstObservedAt": 18782,
+              "phase": "night-first-no-fireworks"
+            }
+          ],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 171,
+              "meanMs": 29.56549706654242,
+              "p95Ms": 35.10000002384186,
+              "maxMs": 112.5
+            },
+            "frameCpu": {
+              "samples": 171,
+              "meanMs": 31.519883037310596,
+              "p95Ms": 37.199999928474426,
+              "maxMs": 126
+            },
+            "frameInterval": {
+              "samples": 171,
+              "meanMs": 33.40643274853801,
+              "p95Ms": 37.60000000000218,
+              "maxMs": 183.29999999999927
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 112.5,
+            "frameCpuMs": 126,
+            "frameIntervalMs": 183.29999999999927
+          },
+          "frameSamples": 173,
+          "stateSamples": 26,
+          "withinSameSamplePhaseRafGapMaxMs": 125,
+          "withinSameSamplePhaseCallbackGapMaxMs": 127.70000004768372,
+          "drawCallsRange": [
+            4706,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            22686236,
+            28300782
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "street-common",
+            "ride-carousel",
+            "corrections",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-apothecary-h2",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-curios-h2",
+            "shop-books-h2",
+            "shop-tailor-h2",
+            "parade-cast-first-06",
+            "interiors-g-common",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.150100564956665,
+            "y": 4.014999866485596,
+            "z": 42.323080396652216
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "day-return",
+          "requestedMilliseconds": 4500,
+          "marker": {
+            "phase": "day-return",
+            "at": 24174.399999976158,
+            "epochMs": 1794749065777
+          },
+          "observedAtEnd": 28688.5,
+          "nightBlendAtEnd": 0.0007873441690230862,
+          "programCountAtEnd": 141,
+          "programCountsAllFrames": [
+            141
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 163,
+              "meanMs": 25.249693256945697,
+              "p95Ms": 32.60000002384186,
+              "maxMs": 34.60000002384186
+            },
+            "frameCpu": {
+              "samples": 163,
+              "meanMs": 26.88588956821184,
+              "p95Ms": 34.40000009536743,
+              "maxMs": 37.10000002384186
+            },
+            "frameInterval": {
+              "samples": 163,
+              "meanMs": 27.73496932515337,
+              "p95Ms": 37.5,
+              "maxMs": 37.60000000000218
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 34.60000002384186,
+            "frameCpuMs": 37.10000002384186,
+            "frameIntervalMs": 37.60000000000218
+          },
+          "frameSamples": 164,
+          "stateSamples": 21,
+          "withinSameSamplePhaseRafGapMaxMs": 37.60000000000218,
+          "withinSameSamplePhaseCallbackGapMaxMs": 38.5,
+          "drawCallsRange": [
+            4462,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            23707750,
+            28277678
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "street-common",
+            "ride-carousel",
+            "corrections",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-apothecary-h2",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-curios-h2",
+            "shop-books-h2",
+            "shop-tailor-h2",
+            "parade-cast-first-06",
+            "interiors-g-common",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.150100564956665,
+            "y": 4.014999866485596,
+            "z": 42.323080396652216
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "day",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "night-repeat-no-fireworks",
+          "requestedMilliseconds": 5500,
+          "marker": {
+            "phase": "night-repeat-no-fireworks",
+            "at": 28716.799999952316,
+            "epochMs": 1794749070320
+          },
+          "observedAtEnd": 34259.60000002384,
+          "nightBlendAtEnd": 0.9998493722004073,
+          "programCountAtEnd": 141,
+          "programCountsAllFrames": [
+            141
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 24.3627777742015,
+              "p95Ms": 33.59999990463257,
+              "maxMs": 37.39999997615814
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 25.966111109654108,
+              "p95Ms": 35.59999990463257,
+              "maxMs": 39.39999997615814
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 26.782222222222217,
+              "p95Ms": 37.5,
+              "maxMs": 41.79999999999927
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 37.39999997615814,
+            "frameCpuMs": 39.39999997615814,
+            "frameIntervalMs": 41.79999999999927
+          },
+          "frameSamples": 207,
+          "stateSamples": 27,
+          "withinSameSamplePhaseRafGapMaxMs": 41.79999999999927,
+          "withinSameSamplePhaseCallbackGapMaxMs": 159.29999995231628,
+          "drawCallsRange": [
+            4706,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            22709340,
+            28323886
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "street-common",
+            "ride-carousel",
+            "corrections",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-apothecary-h2",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-curios-h2",
+            "shop-books-h2",
+            "shop-tailor-h2",
+            "parade-cast-first-06",
+            "interiors-g-common",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.150100564956665,
+            "y": 4.014999866485596,
+            "z": 42.323080396652216
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "fireworks-alone",
+          "requestedMilliseconds": 12000,
+          "marker": {
+            "phase": "fireworks-alone",
+            "at": 34440.60000002384,
+            "epochMs": 1794749076043
+          },
+          "observedAtEnd": 46501.5,
+          "nightBlendAtEnd": 0.9999999999995274,
+          "programCountAtEnd": 143,
+          "programCountsAllFrames": [
+            141,
+            143
+          ],
+          "programsFirstObservedHere": [
+            {
+              "id": 147,
+              "firstObservedAt": 39362.39999997616,
+              "phase": "fireworks-alone"
+            },
+            {
+              "id": 148,
+              "firstObservedAt": 39362.39999997616,
+              "phase": "fireworks-alone"
+            }
+          ],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 20.72111110885938,
+              "p95Ms": 22.799999952316284,
+              "maxMs": 24
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 22.18888889087571,
+              "p95Ms": 24.299999952316284,
+              "maxMs": 25.59999990463257
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 22.86999999999999,
+              "p95Ms": 25.099999999998545,
+              "maxMs": 25.200000000004366
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 35.59999990463257,
+            "frameCpuMs": 37.39999997615814,
+            "frameIntervalMs": 158.3000000000029
+          },
+          "frameSamples": 530,
+          "stateSamples": 57,
+          "withinSameSamplePhaseRafGapMaxMs": 37.5,
+          "withinSameSamplePhaseCallbackGapMaxMs": 37.89999997615814,
+          "drawCallsRange": [
+            4748,
+            4752
+          ],
+          "submittedTrianglesRange": [
+            22737140,
+            22796052
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "terrain-base",
+            "landscape",
+            "practicals",
+            "street-common",
+            "ride-carousel",
+            "corrections",
+            "life-common",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-apothecary-h2",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-curios-h2",
+            "shop-books-h2",
+            "shop-tailor-h2",
+            "parade-cast-first-06",
+            "interiors-g-common",
+            "parade-cast-academy-cast",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 6.150100564956665,
+            "y": 4.014999866485596,
+            "z": 42.323080396652216
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": {
+              "id": "host:2b35b78f-4f12-45ec-b605-8f29f9bf8deb",
+              "startAt": 1794749079.044,
+              "seed": 2048449091,
+              "position": {
+                "x": 0,
+                "y": 0.2,
+                "z": -365
+              },
+              "span": 240,
+              "duration": 65
+            },
+            "parade": null,
+            "lakeShow": null
+          }
+        }
+      ],
+      "bodyStationaryAtEveryPhaseEnd": true,
+      "loadedAssetSetConstantAcrossSavedStates": true,
+      "loadedAssetSet": [
+        "ambient-spirits-f",
+        "arrival-landmarks",
+        "common",
+        "corrections",
+        "element-projectiles",
+        "interiors-g-common",
+        "lake-life-g",
+        "landscape",
+        "life-common",
+        "parade-cast-academy-cast",
+        "parade-cast-coco-coraline",
+        "parade-cast-first-06",
+        "parade-cast-ghibli-three-03",
+        "parade-cast-h-sally-04",
+        "parade-cast-second-05",
+        "practicals",
+        "ride-carousel",
+        "ride-ferris",
+        "seasonal",
+        "shop-apothecary-h2",
+        "shop-books-h2",
+        "shop-clockwork-h2",
+        "shop-curios-h2",
+        "shop-lanterns-h2",
+        "shop-tailor-h2",
+        "sky-district-lod-H-08",
+        "spirits",
+        "street-common",
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water"
+      ],
+      "statesWithPendingLoads": 0,
+      "frames": 1279,
+      "states": 157,
+      "allSavedPrograms": 143,
+      "latePrograms": [
+        {
+          "id": 140,
+          "firstObservedAt": 18782,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 141,
+          "firstObservedAt": 18782,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 142,
+          "firstObservedAt": 18782,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 143,
+          "firstObservedAt": 18782,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 144,
+          "firstObservedAt": 18782,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 145,
+          "firstObservedAt": 18782,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 146,
+          "firstObservedAt": 18782,
+          "phase": "night-first-no-fireworks"
+        },
+        {
+          "id": 147,
+          "firstObservedAt": 39362.39999997616,
+          "phase": "fireworks-alone"
+        },
+        {
+          "id": 148,
+          "firstObservedAt": 39362.39999997616,
+          "phase": "fireworks-alone"
+        }
+      ],
+      "finalLinkAudit": {
+        "outsideMeasurement": true,
+        "profilerDisabled": true,
+        "observersAndRafSamplingStopped": true,
+        "programsChecked": 143,
+        "failed": [],
+        "startedAt": 46594,
+        "finishedAt": 46594.199999928474
+      },
+      "finalProgramMaterialMapping": null,
+      "longAnimationFrames": [
+        {
+          "name": "long-animation-frame",
+          "startTime": 18367.899999976158,
+          "duration": 183.39999997615814,
+          "phaseAtStart": "day-baseline",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 18742.699999928474,
+          "blockingDuration": 0,
+          "renderStart": 18523.399999976158,
+          "styleAndLayoutStart": 18551,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 18523.5,
+              "duration": 26.899999976158142,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        },
+        {
+          "name": "long-animation-frame",
+          "startTime": 18613.100000023842,
+          "duration": 127.79999995231628,
+          "phaseAtStart": "night-first-no-fireworks",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 18855.899999976158,
+          "blockingDuration": 77,
+          "renderStart": 18614.199999928474,
+          "styleAndLayoutStart": 18740.5,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 18614.299999952316,
+              "duration": 126.10000002384186,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        },
+        {
+          "name": "long-animation-frame",
+          "startTime": 34280.39999997616,
+          "duration": 159.60000002384186,
+          "phaseAtStart": "night-repeat-no-fireworks",
+          "phaseAtObservation": "fireworks-alone",
+          "observedAt": 34520.10000002384,
+          "blockingDuration": 0,
+          "renderStart": 34417.10000002384,
+          "styleAndLayoutStart": 34439.89999997616,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 34417.199999928474,
+              "duration": 22.200000047683716,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 18613.799999952316,
+          "duration": 127,
+          "phaseAtStart": "night-first-no-fireworks",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 18742.699999928474
+        }
+      ],
+      "observerErrors": [],
+      "errors": [],
+      "consoleErrors": [],
+      "notes": [
+        {
+          "phase": "setup",
+          "source": "lightweight-host",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://127.0.0.1:8797/__k3_qa_host?run=mwhv8n9w_67tnxbu5",
+          "type": "expected-real-404-host-document"
+        }
+      ],
+      "limits": {
+        "scope": "Controlled rendering diagnostic, not FPS acceptance or a complete fireworks show.",
+        "ownedContext": "Caller must use K3-CANVAS-QA; CDP attaches only to its passed page.",
+        "driverAndBrowserCachesForciblyCleared": false,
+        "nightShadersPreviouslySeenByThisChrome": true,
+        "firstNightMeans": "First transition in this run, not a cold GPU/driver-cache claim.",
+        "profilingObserverOverhead": true,
+        "glLinkStatusQueriedOnlyAfterAllMeasurement": true,
+        "playerPositionInjected": false,
+        "gameClockChanged": false,
+        "runtimeModified": false,
+        "fireworksWindow": "12seconds from host command includes its real3second lead-in and about9seconds of launch/burst activity, covering the nominal first6.25second burst and some trails. Full65second show/finale cost is not established.",
+        "profileStorage": "CPU profiles are returned as JSON for a subsequent trusted Node/fs wx extraction. No VM filesystem escape or added local service."
+      }
+    },
+    {
+      "round": 5,
+      "id": "mwhwbi6b_44oqljcy",
+      "pub": ".runtime/world-v1-published/20261115K3/publication.json",
+      "file": "output/K3-night-fireworks-mwhwbi6b_44oqljcy-observations.json",
+      "sha256": "e973e051fd9ac71b925c08fc372f2774598a9867e27cfc090077459f88135802",
+      "raw": "output/K3-native-night-fireworks-profile-round5.txt",
+      "rawSha256": "9142c262841953d5ce7d4663f58226ec676211c584b0102c2b71490f1860fefb",
+      "publicationSha256": "6dbd6b34c30c5488363ea11c18dee255d64255398f54b69959e02ae4ddfa5ddd",
+      "sourcePins": {
+        "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "src/world-v1/client.js": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+        "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "src/world-v1/game-rules.js": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+        "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "src/world-v1/chase-camera.js": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+        "src/world-v1/scene.js": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+        "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "src/world-v1/camera-raycast.js": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+        "src/park-rendering.js": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+        "src/world-v1/quidditch-view-f.js": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+      },
+      "completed": true,
+      "qaLeft": true,
+      "navigation": {
+        "url": "http://127.0.0.1:8797/public/world-v1.html?room=K3NF_mwhwbi6b_44oqljcy&review=1",
+        "status": 200,
+        "serverAddress": {
+          "ipAddress": "127.0.0.1",
+          "port": 8797
+        },
+        "contentType": "text/html; charset=utf-8",
+        "contentSecurityPolicy": null
+      },
+      "hostNavigation": {
+        "url": "http://127.0.0.1:8797/__k3_qa_host?run=mwhwbi6b_44oqljcy",
+        "status": 404,
+        "serverAddress": {
+          "ipAddress": "127.0.0.1",
+          "port": 8797
+        },
+        "contentType": null,
+        "contentSecurityPolicy": null,
+        "actualNetworkDocument": true,
+        "syntheticRouteFulfilled": false
+      },
+      "gpu": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/157.0.0.0 Safari/537.36",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shadingLanguage": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+      },
+      "fixedView": {
+        "position": [
+          6.798639535911986,
+          5.55658272639654,
+          47.94710702402194
+        ],
+        "target": [
+          6.798639535911986,
+          6.350625898284797,
+          7.954989107597733
+        ],
+        "body": {
+          "x": 5.978639936447143,
+          "y": 4.014999866485596,
+          "z": 42.48665952682495
+        },
+        "renderOnly": true,
+        "source": "Frozen from actual third-person camera after real WASD travel; body is not relocated."
+      },
+      "phases": [
+        {
+          "name": "day-baseline",
+          "requestedMilliseconds": 5000,
+          "marker": {
+            "phase": "day-baseline",
+            "at": 12651.400000095367,
+            "epochMs": 1794750867223
+          },
+          "observedAtEnd": 17665.400000095367,
+          "nightBlendAtEnd": 0,
+          "programCountAtEnd": 85,
+          "programCountsAllFrames": [
+            85
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 16.865000000927182,
+              "p95Ms": 18.5,
+              "maxMs": 19.600000023841858
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 18.121666667858758,
+              "p95Ms": 19.800000071525574,
+              "maxMs": 20.799999952316284
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 18.75,
+              "p95Ms": 20.900000000001455,
+              "maxMs": 21.100000000000364
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 19.600000023841858,
+            "frameCpuMs": 20.799999952316284,
+            "frameIntervalMs": 25
+          },
+          "frameSamples": 270,
+          "stateSamples": 25,
+          "withinSameSamplePhaseRafGapMaxMs": 25,
+          "withinSameSamplePhaseCallbackGapMaxMs": 166.29999995231628,
+          "drawCallsRange": [
+            4462,
+            4462
+          ],
+          "submittedTrianglesRange": [
+            23707750,
+            23707750
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "landscape",
+            "life-common",
+            "terrain-base",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-academy-cast",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 5.978639936447143,
+            "y": 4.014999866485596,
+            "z": 42.48665952682495
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "day",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "night-first-no-fireworks",
+          "requestedMilliseconds": 5500,
+          "marker": {
+            "phase": "night-first-no-fireworks",
+            "at": 17851.200000047684,
+            "epochMs": 1794750872423
+          },
+          "observedAtEnd": 23365.700000047684,
+          "nightBlendAtEnd": 0.999842032303757,
+          "programCountAtEnd": 85,
+          "programCountsAllFrames": [
+            85
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 21.55722221665912,
+              "p95Ms": 24.799999952316284,
+              "maxMs": 25.59999990463257
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 22.989444445239172,
+              "p95Ms": 26.100000023841858,
+              "maxMs": 27.5
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 23.70277777777778,
+              "p95Ms": 29.19999999999709,
+              "maxMs": 29.299999999999272
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 58.799999952316284,
+            "frameCpuMs": 68.09999990463257,
+            "frameIntervalMs": 166.70000000000073
+          },
+          "frameSamples": 231,
+          "stateSamples": 25,
+          "withinSameSamplePhaseRafGapMaxMs": 70.79999999999927,
+          "withinSameSamplePhaseCallbackGapMaxMs": 69.10000002384186,
+          "drawCallsRange": [
+            4706,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            22709340,
+            28323886
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "landscape",
+            "life-common",
+            "terrain-base",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-academy-cast",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 5.978639936447143,
+            "y": 4.014999866485596,
+            "z": 42.48665952682495
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "day-return",
+          "requestedMilliseconds": 4500,
+          "marker": {
+            "phase": "day-return",
+            "at": 23415.700000047684,
+            "epochMs": 1794750877987
+          },
+          "observedAtEnd": 27934.200000047684,
+          "nightBlendAtEnd": 0.0007717456524156158,
+          "programCountAtEnd": 85,
+          "programCountsAllFrames": [
+            85
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 20.32555555436346,
+              "p95Ms": 23.09999990463257,
+              "maxMs": 24.800000071525574
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 21.661111111773383,
+              "p95Ms": 24.399999976158142,
+              "maxMs": 26.399999976158142
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 22.337777777777774,
+              "p95Ms": 25.099999999998545,
+              "maxMs": 29.19999999999709
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 24.800000071525574,
+            "frameCpuMs": 26.399999976158142,
+            "frameIntervalMs": 29.19999999999709
+          },
+          "frameSamples": 204,
+          "stateSamples": 22,
+          "withinSameSamplePhaseRafGapMaxMs": 29.19999999999709,
+          "withinSameSamplePhaseCallbackGapMaxMs": 27.700000047683716,
+          "drawCallsRange": [
+            4462,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            22709340,
+            28300782
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "landscape",
+            "life-common",
+            "terrain-base",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-academy-cast",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 5.978639936447143,
+            "y": 4.014999866485596,
+            "z": 42.48665952682495
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "day",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "night-repeat-no-fireworks",
+          "requestedMilliseconds": 5500,
+          "marker": {
+            "phase": "night-repeat-no-fireworks",
+            "at": 27953.600000023842,
+            "epochMs": 1794750882525
+          },
+          "observedAtEnd": 33489.10000002384,
+          "nightBlendAtEnd": 0.9998483822494396,
+          "programCountAtEnd": 85,
+          "programCountsAllFrames": [
+            85
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 19.64055555926429,
+              "p95Ms": 22.300000071525574,
+              "maxMs": 23.5
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 20.959999996423722,
+              "p95Ms": 23.800000071525574,
+              "maxMs": 25.299999952316284
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 21.597222222222204,
+              "p95Ms": 25,
+              "maxMs": 29.200000000000728
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 26.899999976158142,
+            "frameCpuMs": 28.299999952316284,
+            "frameIntervalMs": 29.200000000000728
+          },
+          "frameSamples": 254,
+          "stateSamples": 27,
+          "withinSameSamplePhaseRafGapMaxMs": 29.200000000000728,
+          "withinSameSamplePhaseCallbackGapMaxMs": 181.29999995231628,
+          "drawCallsRange": [
+            4706,
+            5551
+          ],
+          "submittedTrianglesRange": [
+            22686236,
+            28277678
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "landscape",
+            "life-common",
+            "terrain-base",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-academy-cast",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 5.978639936447143,
+            "y": 4.014999866485596,
+            "z": 42.48665952682495
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": null,
+            "parade": null,
+            "lakeShow": null
+          }
+        },
+        {
+          "name": "fireworks-alone",
+          "requestedMilliseconds": 12000,
+          "marker": {
+            "phase": "fireworks-alone",
+            "at": 33692.5,
+            "epochMs": 1794750888264
+          },
+          "observedAtEnd": 45756.700000047684,
+          "nightBlendAtEnd": 0.9999999999995457,
+          "programCountAtEnd": 85,
+          "programCountsAllFrames": [
+            85
+          ],
+          "programsFirstObservedHere": [],
+          "endRollingWindowCpu": {
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 19.56777777340677,
+              "p95Ms": 21.100000023841858,
+              "maxMs": 22.100000023841858
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 20.850555560323926,
+              "p95Ms": 22.200000047683716,
+              "maxMs": 23.799999952316284
+            },
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 21.48166666666665,
+              "p95Ms": 25,
+              "maxMs": 25.299999999995634
+            }
+          },
+          "allSaved200msStateRollingMax": {
+            "renderSubmitMs": 34.5,
+            "frameCpuMs": 35.699999928474426,
+            "frameIntervalMs": 183.39999999999418
+          },
+          "frameSamples": 557,
+          "stateSamples": 56,
+          "withinSameSamplePhaseRafGapMaxMs": 37.5,
+          "withinSameSamplePhaseCallbackGapMaxMs": 36.799999952316284,
+          "drawCallsRange": [
+            4748,
+            4752
+          ],
+          "submittedTrianglesRange": [
+            22760244,
+            22827668
+          ],
+          "loadedAtEnd": [
+            "terrain-water",
+            "spirits",
+            "ambient-spirits-f",
+            "element-projectiles",
+            "practicals",
+            "corrections",
+            "ride-carousel",
+            "street-common",
+            "landscape",
+            "life-common",
+            "terrain-base",
+            "sky-district-lod-H-08",
+            "seasonal",
+            "parade-cast-second-05",
+            "arrival-landmarks",
+            "terrain-structures",
+            "common",
+            "shop-clockwork-h2",
+            "shop-lanterns-h2",
+            "shop-apothecary-h2",
+            "shop-curios-h2",
+            "shop-tailor-h2",
+            "shop-books-h2",
+            "parade-cast-first-06",
+            "parade-cast-ghibli-three-03",
+            "parade-cast-academy-cast",
+            "interiors-g-common",
+            "parade-cast-h-sally-04",
+            "parade-cast-coco-coraline",
+            "lake-life-g",
+            "ride-ferris"
+          ],
+          "loadingAtEnd": [],
+          "bodyAtEnd": {
+            "x": 5.978639936447143,
+            "y": 4.014999866485596,
+            "z": 42.48665952682495
+          },
+          "hostAtEnd": {
+            "players": 2,
+            "dayMode": "night",
+            "fireworks": {
+              "id": "host:4add9a76-c1e6-4c36-bbd4-2983c0a3affc",
+              "startAt": 1794750891.267,
+              "seed": 1785285602,
+              "position": {
+                "x": 0,
+                "y": 0.2,
+                "z": -365
+              },
+              "span": 240,
+              "duration": 65
+            },
+            "parade": null,
+            "lakeShow": null
+          }
+        }
+      ],
+      "bodyStationaryAtEveryPhaseEnd": true,
+      "loadedAssetSetConstantAcrossSavedStates": true,
+      "loadedAssetSet": [
+        "ambient-spirits-f",
+        "arrival-landmarks",
+        "common",
+        "corrections",
+        "element-projectiles",
+        "interiors-g-common",
+        "lake-life-g",
+        "landscape",
+        "life-common",
+        "parade-cast-academy-cast",
+        "parade-cast-coco-coraline",
+        "parade-cast-first-06",
+        "parade-cast-ghibli-three-03",
+        "parade-cast-h-sally-04",
+        "parade-cast-second-05",
+        "practicals",
+        "ride-carousel",
+        "ride-ferris",
+        "seasonal",
+        "shop-apothecary-h2",
+        "shop-books-h2",
+        "shop-clockwork-h2",
+        "shop-curios-h2",
+        "shop-lanterns-h2",
+        "shop-tailor-h2",
+        "sky-district-lod-H-08",
+        "spirits",
+        "street-common",
+        "terrain-base",
+        "terrain-structures",
+        "terrain-water"
+      ],
+      "statesWithPendingLoads": 0,
+      "frames": 1519,
+      "states": 156,
+      "allSavedPrograms": 85,
+      "latePrograms": [],
+      "finalLinkAudit": {
+        "outsideMeasurement": true,
+        "profilerDisabled": true,
+        "observersAndRafSamplingStopped": true,
+        "programsChecked": 85,
+        "failed": [],
+        "startedAt": 45846.5,
+        "finishedAt": 45846.60000002384
+      },
+      "finalProgramMaterialMapping": {
+        "targetProgramIds": [],
+        "unmappedTargetProgramIds": [],
+        "finalContext": {
+          "visibleLights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1,
+            "PointLight": 6,
+            "SpotLight": 3
+          },
+          "nonzeroVisibleLights": {
+            "HemisphereLight": 1,
+            "DirectionalLight": 1,
+            "PointLight": 6,
+            "SpotLight": 3
+          },
+          "toneMapping": 4,
+          "outputColorSpace": "srgb",
+          "shadowMapEnabled": true
+        },
+        "glCallsPerformed": 0
+      },
+      "longAnimationFrames": [
+        {
+          "name": "long-animation-frame",
+          "startTime": 17684.300000071526,
+          "duration": 166.60000002384186,
+          "phaseAtStart": "day-baseline",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 17962.300000071526,
+          "blockingDuration": 0,
+          "renderStart": 17829.5,
+          "styleAndLayoutStart": 17850.700000047684,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 17829.600000023842,
+              "duration": 20.600000023841858,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        },
+        {
+          "name": "long-animation-frame",
+          "startTime": 17892.300000071526,
+          "duration": 69.10000002384186,
+          "phaseAtStart": "night-first-no-fireworks",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 18039.300000071526,
+          "blockingDuration": 18.8,
+          "renderStart": 17892.800000071526,
+          "styleAndLayoutStart": 17961.100000023842,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 17892.900000095367,
+              "duration": 68.19999992847443,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        },
+        {
+          "name": "long-animation-frame",
+          "startTime": 33510,
+          "duration": 181.80000007152557,
+          "phaseAtStart": "night-repeat-no-fireworks",
+          "phaseAtObservation": "fireworks-alone",
+          "observedAt": 33766.40000009537,
+          "blockingDuration": 0,
+          "renderStart": 33670.5,
+          "styleAndLayoutStart": 33691.5,
+          "scripts": [
+            {
+              "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+              "sourceFunctionName": "frame",
+              "sourceCharPosition": 53901,
+              "invoker": "FrameRequestCallback",
+              "invokerType": "user-callback",
+              "executionStart": 33670.5,
+              "duration": 20.5,
+              "pauseDuration": 0,
+              "forcedStyleAndLayoutDuration": 0
+            }
+          ]
+        }
+      ],
+      "longTasks": [
+        {
+          "name": "self",
+          "startTime": 17892.600000023842,
+          "duration": 69,
+          "phaseAtStart": "night-first-no-fireworks",
+          "phaseAtObservation": "night-first-no-fireworks",
+          "observedAt": 17962.400000095367
+        }
+      ],
+      "observerErrors": [],
+      "errors": [],
+      "consoleErrors": [],
+      "notes": [
+        {
+          "phase": "setup",
+          "source": "lightweight-host",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+          "url": "http://127.0.0.1:8797/__k3_qa_host?run=mwhwbi6b_44oqljcy",
+          "type": "expected-real-404-host-document"
+        }
+      ],
+      "limits": {
+        "scope": "Controlled rendering diagnostic, not FPS acceptance or a complete fireworks show.",
+        "ownedContext": "Caller must use K3-CANVAS-QA; CDP attaches only to its passed page.",
+        "driverAndBrowserCachesForciblyCleared": false,
+        "nightShadersPreviouslySeenByThisChrome": true,
+        "firstNightMeans": "First transition in this run, not a cold GPU/driver-cache claim.",
+        "profilingObserverOverhead": true,
+        "glLinkStatusQueriedOnlyAfterAllMeasurement": true,
+        "playerPositionInjected": false,
+        "gameClockChanged": false,
+        "runtimeModified": false,
+        "fireworksWindow": "12seconds from host command includes its real3second lead-in and about9seconds of launch/burst activity, covering the nominal first6.25second burst and some trails. Full65second show/finale cost is not established.",
+        "profileStorage": "CPU profiles are returned as JSON for a subsequent trusted Node/fs wx extraction. No VM filesystem escape or added local service."
+      }
+    }
+  ],
+  "descriptiveComparisons": [
+    {
+      "oldRound": 2,
+      "newRound": 5,
+      "sameGpuIdentification": true,
+      "sameLoadedAssetSet": true,
+      "sourceChanges": [
+        {
+          "file": "src/world-v1/client.js",
+          "oldSha256": "17ede7d2c54387318d51720812198dccf25b396ca7010e3d7e182fcbb9a297f7",
+          "newSha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e"
+        },
+        {
+          "file": "src/world-v1/game-rules.js",
+          "oldSha256": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+          "newSha256": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7"
+        },
+        {
+          "file": "src/world-v1/chase-camera.js",
+          "oldSha256": "f2f98928a0b2b5dc43301e25ede20ac1f9732b191b1db677d6a338c30a4ef577",
+          "newSha256": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c"
+        },
+        {
+          "file": "src/world-v1/scene.js",
+          "oldSha256": "1d4e5fd25bf47cde385c19fa9ba305c98b01263324ed62ffaa8a09d580d09e62",
+          "newSha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d"
+        },
+        {
+          "file": "src/world-v1/camera-raycast.js",
+          "oldSha256": "238557fa4f6d19ff3acf36530965c2b67a5a5418d8e5ffe7b0ca317ad826b194",
+          "newSha256": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1"
+        },
+        {
+          "file": "src/park-rendering.js",
+          "oldSha256": null,
+          "newSha256": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a"
+        },
+        {
+          "file": "src/world-v1/quidditch-view-f.js",
+          "oldSha256": null,
+          "newSha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+        }
+      ],
+      "sameFixedCameraDirection": true,
+      "cameraPositionDifferenceMeters": 0.648505816830013,
+      "bodyPositionDifferenceMeters": 0.648505730140569,
+      "phaseProgramCounts": {
+        "old": [
+          123,
+          130,
+          130,
+          130,
+          132
+        ],
+        "new": [
+          85,
+          85,
+          85,
+          85,
+          85
+        ]
+      },
+      "firstNightWholeSavedStatePeak": {
+        "old": {
+          "renderSubmitMs": 100.79999995231628,
+          "frameCpuMs": 112.89999997615814,
+          "frameIntervalMs": 241.70000000000073
+        },
+        "new": {
+          "renderSubmitMs": 58.799999952316284,
+          "frameCpuMs": 68.09999990463257,
+          "frameIntervalMs": 166.70000000000073
+        }
+      },
+      "firstNightExecutionLoaf": {
+        "old": [
+          {
+            "name": "long-animation-frame",
+            "startTime": 14930.799999952316,
+            "duration": 114.30000007152557,
+            "phaseAtStart": "night-first-no-fireworks",
+            "phaseAtObservation": "night-first-no-fireworks",
+            "observedAt": 15142,
+            "blockingDuration": 63.9,
+            "renderStart": 14931.5,
+            "styleAndLayoutStart": 15044.600000023842,
+            "scripts": [
+              {
+                "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+                "sourceFunctionName": "frame",
+                "sourceCharPosition": 53901,
+                "invoker": "FrameRequestCallback",
+                "invokerType": "user-callback",
+                "executionStart": 14931.600000023842,
+                "duration": 112.89999997615814,
+                "pauseDuration": 0,
+                "forcedStyleAndLayoutDuration": 0
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "name": "long-animation-frame",
+            "startTime": 17892.300000071526,
+            "duration": 69.10000002384186,
+            "phaseAtStart": "night-first-no-fireworks",
+            "phaseAtObservation": "night-first-no-fireworks",
+            "observedAt": 18039.300000071526,
+            "blockingDuration": 18.8,
+            "renderStart": 17892.800000071526,
+            "styleAndLayoutStart": 17961.100000023842,
+            "scripts": [
+              {
+                "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+                "sourceFunctionName": "frame",
+                "sourceCharPosition": 53901,
+                "invoker": "FrameRequestCallback",
+                "invokerType": "user-callback",
+                "executionStart": 17892.900000095367,
+                "duration": 68.19999992847443,
+                "pauseDuration": 0,
+                "forcedStyleAndLayoutDuration": 0
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "oldRound": 3,
+      "newRound": 5,
+      "sameGpuIdentification": true,
+      "sameLoadedAssetSet": true,
+      "sourceChanges": [
+        {
+          "file": "src/world-v1/client.js",
+          "oldSha256": "917c83e9f7184528d701e777af4d1ea83e1f3e8a2e81e3d933905a4483bd5115",
+          "newSha256": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e"
+        },
+        {
+          "file": "src/world-v1/game-rules.js",
+          "oldSha256": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+          "newSha256": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7"
+        },
+        {
+          "file": "src/world-v1/scene.js",
+          "oldSha256": "dcf8e6f0468c16e5a515a3110bf8b8302a348368a4c81b7c10e8dddc36471757",
+          "newSha256": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d"
+        },
+        {
+          "file": "src/park-rendering.js",
+          "oldSha256": null,
+          "newSha256": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a"
+        },
+        {
+          "file": "src/world-v1/quidditch-view-f.js",
+          "oldSha256": null,
+          "newSha256": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+        }
+      ],
+      "sameFixedCameraDirection": true,
+      "cameraPositionDifferenceMeters": 0.23697441087061136,
+      "bodyPositionDifferenceMeters": 0.23697442679949404,
+      "phaseProgramCounts": {
+        "old": [
+          134,
+          141,
+          141,
+          141,
+          143
+        ],
+        "new": [
+          85,
+          85,
+          85,
+          85,
+          85
+        ]
+      },
+      "firstNightWholeSavedStatePeak": {
+        "old": {
+          "renderSubmitMs": 112.5,
+          "frameCpuMs": 126,
+          "frameIntervalMs": 183.29999999999927
+        },
+        "new": {
+          "renderSubmitMs": 58.799999952316284,
+          "frameCpuMs": 68.09999990463257,
+          "frameIntervalMs": 166.70000000000073
+        }
+      },
+      "firstNightExecutionLoaf": {
+        "old": [
+          {
+            "name": "long-animation-frame",
+            "startTime": 18613.100000023842,
+            "duration": 127.79999995231628,
+            "phaseAtStart": "night-first-no-fireworks",
+            "phaseAtObservation": "night-first-no-fireworks",
+            "observedAt": 18855.899999976158,
+            "blockingDuration": 77,
+            "renderStart": 18614.199999928474,
+            "styleAndLayoutStart": 18740.5,
+            "scripts": [
+              {
+                "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+                "sourceFunctionName": "frame",
+                "sourceCharPosition": 53901,
+                "invoker": "FrameRequestCallback",
+                "invokerType": "user-callback",
+                "executionStart": 18614.299999952316,
+                "duration": 126.10000002384186,
+                "pauseDuration": 0,
+                "forcedStyleAndLayoutDuration": 0
+              }
+            ]
+          }
+        ],
+        "new": [
+          {
+            "name": "long-animation-frame",
+            "startTime": 17892.300000071526,
+            "duration": 69.10000002384186,
+            "phaseAtStart": "night-first-no-fireworks",
+            "phaseAtObservation": "night-first-no-fireworks",
+            "observedAt": 18039.300000071526,
+            "blockingDuration": 18.8,
+            "renderStart": 17892.800000071526,
+            "styleAndLayoutStart": 17961.100000023842,
+            "scripts": [
+              {
+                "sourceURL": "http://127.0.0.1:8797/src/world-v1/client.js",
+                "sourceFunctionName": "frame",
+                "sourceCharPosition": 53901,
+                "invoker": "FrameRequestCallback",
+                "invokerType": "user-callback",
+                "executionStart": 17892.900000095367,
+                "duration": 68.19999992847443,
+                "pauseDuration": 0,
+                "forcedStyleAndLayoutDuration": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "actualMatchedConditions": {
+    "sameRendererGpuAndBrowserAllRuns": true,
+    "helperViewport": {
+      "width": 1280,
+      "height": 720,
+      "basis": "Actual executed helper explicitly calls setViewportSize. Drawing-buffer dimensions and DPR were not recorded separately."
+    },
+    "same31AssetSetAllRuns": true,
+    "noPendingLoadsInSavedStatesAllRuns": true,
+    "sameDayDrawCountsAllRuns": true,
+    "stationaryBodyAtAllPhaseEnds": true,
+    "isolatedFirstAndRepeatNight": true,
+    "twoPlayersIncludingNonRenderingHostAllPhases": true,
+    "notPixelIdenticalCameraPositions": true,
+    "newFinalShadowMapEnabled": true,
+    "qualityPresetDprAndAASamplesNotIndividuallyRecorded": true,
+    "noQualityChangeCommandInExecutedHelper": true
+  },
+  "measurementInterpretation": [
+    "Phase-end CPU stats are bounded rolling windows (at most180samples), not full-phase maxima. Night5 end25.6/27.5/29.3ms omits an earlier69.1ms LoAF; all saved intermediate state peaks retain58.8ms render and68.1ms frame.",
+    "All LoAFs and raw timestamps retained. Night5 also contains166.6ms and181.8ms boundary-spanning LoAFs with zero blocking duration and about20ms frame scripts; helper starts/stops CDP CPU profiles around phase boundaries. Waiting-time attribution is not established.",
+    "Program IDs/counts are CPU-side observations of actual renderer programs; real driver LINK checks happen only after profilers and RAF/LoAF observers stop. No GL synchronization was added during measurement.",
+    "Oldround2/3 each observed7first-night and2fireworks programs; new5 none. This validates prepared visible measured variants, not every program in seven regions.",
+    "Old/new timings are descriptive, not universal improvement percentages: views differ0.237m/0.649m, source batches include height/camera/genericBVH differences, animation and random seeds differ, browser/driver caches not forcibly cleared.",
+    "Night5 retains68ms client frame and heavy render work. No cold-driver guarantee,20-device capacity, complete65second fireworks finale, WAN latency or full-world FPS acceptance follows."
+  ],
+  "parentReportedWindow": {
+    "round5NoBlenderOrFullSuiteDuringNative": true,
+    "basis": "Parent-controlled task report; this audit runs afterward, without an independent exhaustive process inventory."
+  },
+  "priorCauseEvidence": {
+    "file": "output/K3-night-HDR-program-key-cause-verification.json",
+    "sha256": "012fd61dbb80713edcfeb4aa2e62dee7ca42dbb7d419df1d8f55a5a81b402db2"
+  },
+  "helper": {
+    "file": "dev/k3-night-fireworks-profile.cjs",
+    "sha256": "74bb70807676b1f61d2844ddfa61c72dd54e3173813c46ffec29ce481621c0ec"
+  },
+  "runtimeSourcesChangedByAudit": false,
+  "formalRelease": false,
+  "userVisualApproval": false
+}

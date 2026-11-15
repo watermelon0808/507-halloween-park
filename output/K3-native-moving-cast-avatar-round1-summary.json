@@ -1,0 +1,306 @@
+{
+  "file": "output/K3-native-moving-cast-avatar-round1.txt",
+  "rawSha256": "619a379ddc97c33d8651b9e24405c378422c0dd7a5aa9c5e5b99b2dd69451626",
+  "completed": true,
+  "room": "K3_AIM_mwhwozc5_7ts3wo",
+  "sourceMetadata": {
+    "build": "20261115K3",
+    "performanceFixesK3": {
+      "baseBuild": "20261115K2",
+      "scope": [
+        "movement input timing and collision reconciliation",
+        "continuous chase-camera obstruction handling",
+        "prepared parser lifetime and static authored transforms"
+      ],
+      "sourceSha256": {
+        "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+        "src/world-v1/client.js": "7ef2180d41170a464da7aca8f6f6815e4cf6dea85792b69d2cd79295c61c6a0e",
+        "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+        "src/world-v1/game-rules.js": "de3e490b3a00e27153904b645a2149fc82bf6b9765027597cde5a77345cd3ce7",
+        "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+        "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+        "src/world-v1/camera-comfort.js": "d04f0815eed44fb7f1f72aa04237771cfe559039ae6a7bdf3ed270a1be1a2c25",
+        "src/world-v1/chase-camera.js": "e964b7180bb147d7d2c6f81f30e1875bf63bdf433ef98b9fedb2e4e5ebb8a21c",
+        "src/world-v1/scene.js": "981b54fe368de8683f84ea7132703f6674e55df97a2af9413d3b0c32ba212e2d",
+        "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+        "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+        "src/world-v1/camera-raycast.js": "660a8a3287d5437a4ca18e0ce13542653b419793d10d50d0a07a6b1bcd0310e1",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+        "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7",
+        "src/park-rendering.js": "4c66e5548c077e1fdc414c5c2f2e18aab912532a7c7eca9c8aaecfe9ad55920a",
+        "src/world-v1/quidditch-view-f.js": "217b83fe6b531de318ce11f7d3e775887f8a0ea70d1ef01a35f121864a57d617"
+      },
+      "artChanged": false,
+      "formalRelease": false
+    },
+    "elementProjectiles": {
+      "source": "assets/production/world-v1/element-projectiles-f/editable.blend",
+      "runtime": "assets/production/world-v1/element-projectiles-f/element-projectiles.glb",
+      "runtimeSha256": "bcd427c03e68bb2e00684a7f235e0d3f71010a5f2e4471364dcccedde88cd7d3",
+      "templates": {
+        "fire": "ELEMENT_FIREBALL_ROOT",
+        "water": "ELEMENT_WATER_ROOT",
+        "ice": "ELEMENT_ICE_ROOT",
+        "shadow": "ELEMENT_SHADOW_ROOT",
+        "reaction": "ELEMENT_REACTION_SEED_ROOT"
+      }
+    }
+  },
+  "originalAimMode": "reticle",
+  "selectedAimMode": "avatar",
+  "restoredAimMode": true,
+  "frames": 2115,
+  "states": 242,
+  "summary": [
+    {
+      "label": "stationary-0",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751493.497",
+      "mode": "walk",
+      "observedActionSamples": 23,
+      "windupSamples": 5,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 0,
+      "controlYawAtStart": 0,
+      "selfAimYawAtStart": 0,
+      "bodyYawAtStart": 0,
+      "windupDisplayedTravelMeters": 0,
+      "windupControlTurnRadians": 0,
+      "authoritativeProjectiles": [
+        {
+          "id": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751493.497:orb",
+          "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751493.497",
+          "element": "fire",
+          "startAt": 1794751494.047,
+          "direction": {
+            "x": 0,
+            "y": 0.11971220728891936,
+            "z": -0.9928086358538663
+          },
+          "releaseYaw": 0
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 12,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    },
+    {
+      "label": "stationary-1",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751497.58",
+      "mode": "walk",
+      "observedActionSamples": 25,
+      "windupSamples": 6,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 0,
+      "controlYawAtStart": -1.5501000000000011,
+      "selfAimYawAtStart": -1.5151165628933498,
+      "bodyYawAtStart": -1.5151165628933498,
+      "windupDisplayedTravelMeters": 0.00013869571915271816,
+      "windupControlTurnRadians": 0,
+      "authoritativeProjectiles": [
+        {
+          "id": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751497.58:orb",
+          "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751497.58",
+          "element": "fire",
+          "startAt": 1794751498.1299999,
+          "direction": {
+            "x": 0.9912700628197936,
+            "y": 0.11971220728891938,
+            "z": -0.05525079169801558
+          },
+          "releaseYaw": -1.5151165628933498
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 13,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    },
+    {
+      "label": "stationary-2",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751501.653",
+      "mode": "walk",
+      "observedActionSamples": 25,
+      "windupSamples": 6,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 0,
+      "controlYawAtStart": -3.106350000000004,
+      "selfAimYawAtStart": -3.079548315471402,
+      "bodyYawAtStart": -3.079548315471402,
+      "windupDisplayedTravelMeters": 0.00025481956676778536,
+      "windupControlTurnRadians": 0,
+      "authoritativeProjectiles": [
+        {
+          "id": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751501.653:orb",
+          "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751501.653",
+          "element": "fire",
+          "startAt": 1794751502.203,
+          "direction": {
+            "x": 0.061558641947447965,
+            "y": 0.11971220728891939,
+            "z": 0.9908983404101558
+          },
+          "releaseYaw": -3.079548315471402
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 13,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    },
+    {
+      "label": "stationary-3",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751505.703",
+      "mode": "walk",
+      "observedActionSamples": 25,
+      "windupSamples": 6,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 0,
+      "controlYawAtStart": 1.6018353071795783,
+      "selfAimYawAtStart": 1.6340197864958663,
+      "bodyYawAtStart": -4.64916552068372,
+      "windupDisplayedTravelMeters": 0.00037039966082059506,
+      "windupControlTurnRadians": 0,
+      "authoritativeProjectiles": [
+        {
+          "id": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751505.703:orb",
+          "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751505.703",
+          "element": "fire",
+          "startAt": 1794751506.253,
+          "direction": {
+            "x": -0.9908250664670322,
+            "y": 0.11971220728891938,
+            "z": 0.06272698850268832
+          },
+          "releaseYaw": 1.6340197864958665
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 13,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    },
+    {
+      "label": "moving-turn-fire",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751508.341",
+      "mode": "walk",
+      "observedActionSamples": 23,
+      "windupSamples": 5,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 1.1102230246251565e-16,
+      "controlYawAtStart": 1.6018353071795783,
+      "selfAimYawAtStart": 1.6018353071795783,
+      "bodyYawAtStart": -4.671882315886289,
+      "windupDisplayedTravelMeters": 3.103919936851021,
+      "windupControlTurnRadians": -0.5937000000000001,
+      "authoritativeProjectiles": [
+        {
+          "id": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751508.341:orb",
+          "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751508.341",
+          "element": "fire",
+          "startAt": 1794751508.891,
+          "direction": {
+            "x": -0.8008900703290418,
+            "y": 0.034069397879371396,
+            "z": -0.5978414266145156
+          },
+          "releaseYaw": 0.9295574341211597
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 13,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    },
+    {
+      "label": "flying-rise-turn-water",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751513.273",
+      "mode": "fly",
+      "observedActionSamples": 25,
+      "windupSamples": 7,
+      "windupCaught": true,
+      "actionDirectionVsSelfAimMaxRadians": 5.551115123125783e-17,
+      "controlYawAtStart": 0.7831353071795726,
+      "selfAimYawAtStart": 0.7831353071795726,
+      "bodyYawAtStart": -5.500049999999982,
+      "windupDisplayedTravelMeters": 13.91003521065337,
+      "windupControlTurnRadians": -0.918900000000003,
+      "authoritativeProjectiles": [
+        {
+          "id": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751513.273:orb",
+          "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751513.273",
+          "element": "water",
+          "startAt": 1794751514.023,
+          "direction": {
+            "x": 0.20583068356848297,
+            "y": 0.05004970656849061,
+            "z": -0.9773068896585857
+          },
+          "releaseYaw": -0.20757643563695255
+        }
+      ],
+      "renderSamplesWithSolidProjectileMeshes": 11,
+      "limit": "Self/action comes from the existing predicted review state; projectile directions come from authoritative combat state. Render model roots carry no actionId, so nearby visible model samples are evidence to inspect, not an exact per-projectile association or pixel-quality pass."
+    }
+  ],
+  "cases": [
+    {
+      "label": "stationary-0",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751493.497"
+    },
+    {
+      "label": "stationary-1",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751497.58"
+    },
+    {
+      "label": "stationary-2",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751501.653"
+    },
+    {
+      "label": "stationary-3",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751505.703"
+    },
+    {
+      "label": "moving-turn-fire",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751508.341"
+    },
+    {
+      "label": "flying-rise-turn-water",
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751513.273"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "output/K3-moving-cast-mwhwozc5_7ts3wo-stationary-0.png",
+      "label": "stationary-0",
+      "at": 11029.5,
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751493.497",
+      "actualMode": "walk",
+      "actualFirstPerson": false
+    },
+    {
+      "path": "output/K3-moving-cast-mwhwozc5_7ts3wo-stationary-2.png",
+      "label": "stationary-2",
+      "at": 19124.5,
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751501.653",
+      "actualMode": "walk",
+      "actualFirstPerson": false
+    },
+    {
+      "path": "output/K3-moving-cast-mwhwozc5_7ts3wo-moving-turn-fire.png",
+      "label": "moving-turn-fire",
+      "at": 25872.200000047684,
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751508.341",
+      "actualMode": "walk",
+      "actualFirstPerson": false
+    },
+    {
+      "path": "output/K3-moving-cast-mwhwozc5_7ts3wo-flying-rise-turn-water.png",
+      "label": "flying-rise-turn-water",
+      "at": 30997.200000047684,
+      "actionId": "de785ff1-4c88-4c2b-8e7c-54b1eb383059:cast:1794751513.273",
+      "actualMode": "fly",
+      "actualFirstPerson": false
+    }
+  ],
+  "errors": [],
+  "consoleErrors": [],
+  "scope": "Actual owned loopback QA game and keyboard/UI: four walk-then-stop headings, moving fire and turning during preparation, real broom takeoff plus simultaneous rise/moving water. No input/position/yaw/clock/camera/renderer-state injection. Existing browser/driver caches retained; diagnostics and screenshots are not FPS or visual-quality acceptance.",
+  "observability": [
+    "The existing self.action has direction but no action.aimYaw field; self.aimYaw and actual action.direction are retained separately.",
+    "Authoritative projectiles are read through existing network combat state. Solid rendered model root positions/quaternions and meshes are also captured; those roots lack an actionId, so no exact model-to-projectile association is claimed.",
+    "A released projectile should retain its launch direction; later camera turns are checked against windup aim and later casts, not expected to steer an already-flying ball.",
+    "Per-RAF actual3D body and four arm joint quaternions are retained. Screenshots are actual game views; mesh presence alone is not a quality or animation-continuity pass."
+  ]
+}

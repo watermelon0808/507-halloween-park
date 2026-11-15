@@ -1,0 +1,426 @@
+{
+  "completed": true,
+  "createdAt": "2026-11-15T11:26:43.410Z",
+  "raw": {
+    "file": "output/K3-native-K3-canvas-local-wall-round1.txt",
+    "sha256": "4e0f1bfde985a74935ff7983595f9718fdd8d905ee7b396d9d1488bb52f6ed4b",
+    "frames": 897,
+    "errors": [],
+    "sourceMetadata": {
+      "build": "20261115K3",
+      "performanceFixesK3": {
+        "baseBuild": "20261115K2",
+        "scope": [
+          "movement input timing and collision reconciliation",
+          "continuous chase-camera obstruction handling",
+          "prepared parser lifetime and static authored transforms"
+        ],
+        "sourceSha256": {
+          "world-v1-server.mjs": "c34479f85b927ea29d41ad2f348e9d75a949059712e9c769973af08c5fed3e7a",
+          "src/world-v1/client.js": "48a2927362c8930945d4c58f2feab0367d6aba02f3a28953a9e84f84230e5ba0",
+          "src/world-v1/motion.js": "88378bf06d5a245b912891957a757ce7c560b06a279fd9bf3edbd7f5e9c1a9a7",
+          "src/world-v1/game-rules.js": "e6db822a2051aedc6c70b9cfd280c52f2b569dba0cf34ba7fbb511b5704867fd",
+          "src/world-v1/input-edges.js": "4df7c60c53f5cf8d6769319e8adb65a278ac9505940ff82fa9dcc6b4c3592357",
+          "src/world-v1/terrain-rules.js": "808fbfb189e0a8b3f3a7a5dd4b94ac5839b03f8f89b8a2e2d4a5af6e7c27536a",
+          "src/world-v1/camera-comfort.js": "30ca2739c19bb6f2e554985b08b7b4b9ce5673c8d7af199b24e6e9ba3db6fc5c",
+          "src/world-v1/chase-camera.js": "4a496527cb2e1e095f0bed79e680e0bd5a54fb4a27c1b6329da8fbc6c1e87b90",
+          "src/world-v1/scene.js": "7057e7a1a21d7bcf41712db96fcb01ca420dcb897bf4a2307f4c39d7b3d3ed2d",
+          "src/world-v1/model-lifetime.js": "f86cc1f9e2c622b9ef78428e91665da9632e8916ecbf44efdd2a8048a964a2fc",
+          "src/world-v1/authored-transforms.js": "840ec80212671898919a3a24ba06c1bd421f8a35bd002d379f41bd606f27aee1",
+          "src/world-v1/camera-raycast.js": "a0424b927808eff85cc3a71eac650be3f1fab99ae0622db27114deb05d533172",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/index.module.js": "bdfb3f6f69fd1a33a6c02e4ea3e24977c402335d9aba86d1b8f2853fafa7df1f",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json": "abc1b4d76f1ba268866be73eb24615ca06b20fcfc01f7356b015dcb7d7a6bee3",
+          "src/world-v1/vendor/three-mesh-bvh-0.9.18/provenance.json": "008000a428d9fd0d6b37786aae0591f92ec3a12f893438b51b8b11c3f1a1a5d7"
+        },
+        "artChanged": false,
+        "formalRelease": false
+      }
+    }
+  },
+  "movementAlongActualVelocity": {
+    "sprint-entry": {
+      "evaluatedMovingFrames": 274,
+      "maximumReverseAlongActualVelocityMeters": 0,
+      "reverseAbove1mmFrames": 0
+    },
+    "approach-ticket-house": {
+      "evaluatedMovingFrames": 38,
+      "maximumReverseAlongActualVelocityMeters": 0,
+      "reverseAbove1mmFrames": 0
+    },
+    "wall-contact": {
+      "evaluatedMovingFrames": 34,
+      "maximumReverseAlongActualVelocityMeters": 0,
+      "reverseAbove1mmFrames": 0
+    },
+    "wall-backpedal": {
+      "evaluatedMovingFrames": 41,
+      "maximumReverseAlongActualVelocityMeters": 0,
+      "reverseAbove1mmFrames": 0
+    },
+    "wall-slide": {
+      "evaluatedMovingFrames": 1,
+      "maximumReverseAlongActualVelocityMeters": 0,
+      "reverseAbove1mmFrames": 0
+    },
+    "walk-away-from-wall": {
+      "evaluatedMovingFrames": 55,
+      "maximumReverseAlongActualVelocityMeters": 0,
+      "reverseAbove1mmFrames": 0
+    }
+  },
+  "jump": {
+    "locallyPredictedAttempts": 2,
+    "confirmedAttempts": 2,
+    "rejectedAttempts": 0,
+    "timeouts": 0,
+    "finalPendingRequestId": null,
+    "jumpActionSamples": 9,
+    "perFrameJumpActionSamples": 58,
+    "observedJumpSegments": 2,
+    "uniqueActionIds": 4,
+    "segmentCountIsNotRequestCount": true,
+    "distinctCorrelatedRequestIds": [
+      "09c8d63e-f8a9-4b54-9782-a7c8e67bc454:jump:1",
+      "09c8d63e-f8a9-4b54-9782-a7c8e67bc454:jump:6"
+    ],
+    "uniqueActionIdsAreNotRequestCount": true
+  },
+  "blockedGravity": {
+    "sampleIntervals": 0,
+    "observedDurationSeconds": 0,
+    "worstVerticalVelocity": null,
+    "first": null,
+    "last": null
+  },
+  "groundedByPhase": [
+    {
+      "phase": "idle",
+      "samples": 1,
+      "groundedTrue": 1,
+      "groundedFalse": 0,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": 0
+    },
+    {
+      "phase": "sprint-entry",
+      "samples": 37,
+      "groundedTrue": 37,
+      "groundedFalse": 0,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": 0
+    },
+    {
+      "phase": "approach-ticket-house",
+      "samples": 9,
+      "groundedTrue": 9,
+      "groundedFalse": 0,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": 0
+    },
+    {
+      "phase": "wall-contact",
+      "samples": 16,
+      "groundedTrue": 11,
+      "groundedFalse": 5,
+      "jumpActionSamples": 9,
+      "minVerticalVelocity": -1.8320045471191406
+    },
+    {
+      "phase": "wall-look-around",
+      "samples": 12,
+      "groundedTrue": 12,
+      "groundedFalse": 0,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": 0
+    },
+    {
+      "phase": "wall-backpedal",
+      "samples": 13,
+      "groundedTrue": 12,
+      "groundedFalse": 1,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": -2.646903419494629
+    },
+    {
+      "phase": "wall-slide",
+      "samples": 9,
+      "groundedTrue": 9,
+      "groundedFalse": 0,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": 0
+    },
+    {
+      "phase": "stop-wall-slide",
+      "samples": 7,
+      "groundedTrue": 7,
+      "groundedFalse": 0,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": 0
+    },
+    {
+      "phase": "walk-away-from-wall",
+      "samples": 9,
+      "groundedTrue": 9,
+      "groundedFalse": 0,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": 0
+    },
+    {
+      "phase": "stop-after-wall-exit",
+      "samples": 7,
+      "groundedTrue": 7,
+      "groundedFalse": 0,
+      "jumpActionSamples": 0,
+      "minVerticalVelocity": 0
+    }
+  ],
+  "stops": [
+    {
+      "phase": "stop-wall-slide",
+      "strictKeyUpAt": 31453,
+      "strictKeyUpDisplacementMeters": 0.2626885140489602,
+      "strictKeyUpEndpointDriftMeters": 0.2626885140489602,
+      "strictKeyUpVerticalEndpointChangeMeters": 0,
+      "strictKeyUpBody": {
+        "x": 5.934068475609724,
+        "y": 4.059999942779541,
+        "z": 1.1399745474007459
+      },
+      "strictKeyUpEvidence": {
+        "code": "KeyD",
+        "type": "keyup",
+        "phase": "wall-slide",
+        "repeat": false,
+        "trusted": true,
+        "allMovementKeysReleased": true,
+        "phaseMarkerAt": 31510.799999952316,
+        "previousPhaseMarkerAt": 29591.199999928474,
+        "measuredFrames": 48,
+        "firstMeasuredSampleAt": 31484.699999928474,
+        "lastMeasuredSampleAt": 32988.299999952316
+      },
+      "timeProvenance": "Exact recorded final WASD key-up and its displayed actor position; includes subsequent observed frames before and after the stop-phase marker.",
+      "firstObservedAt": 31507.8,
+      "lastObservedAt": 32941.1,
+      "firstBody": {
+        "x": 5.685282527734393,
+        "y": 4.059999942779541,
+        "z": 1.193116532313624
+      },
+      "lastBody": {
+        "x": 5.6766743147376495,
+        "y": 4.059999942779541,
+        "z": 1.19244836336844
+      },
+      "maxHorizontalExcursionFromFirstStopFrameMeters": 0.008634105670919968,
+      "horizontalEndpointDriftMeters": 0.008634105670919968,
+      "verticalEndpointChangeMeters": 0,
+      "preMarkerFrame": {
+        "at": 31482.8,
+        "phase": "wall-slide",
+        "p": {
+          "x": 5.685282527734394,
+          "y": 4.059999942779541,
+          "z": 1.1931165323136241
+        },
+        "gapToFirstStopFrameMs": 25,
+        "displacementToFirstStopFrameMeters": 9.155133597044475e-16
+      },
+      "firstState": {
+        "at": 31416.2,
+        "sampleOffsetMs": -91.59999999999854,
+        "phase": "wall-slide",
+        "action": null,
+        "mode": "walk",
+        "grounded": true,
+        "blocked": null,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 1.6711424664339347
+        },
+        "predictionCorrectionMeters": 1.0137316219818393e-14,
+        "hardSnaps": 0
+      },
+      "lastState": {
+        "at": 32907.8,
+        "sampleOffsetMs": -33.299999999995634,
+        "phase": "stop-wall-slide",
+        "action": null,
+        "mode": "walk",
+        "grounded": true,
+        "blocked": null,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "predictionCorrectionMeters": 9.614106753255723e-9,
+        "hardSnaps": 0
+      },
+      "verticalIsNotCountedAsStopSlide": true
+    },
+    {
+      "phase": "stop-after-wall-exit",
+      "strictKeyUpAt": 34883.59999990463,
+      "strictKeyUpDisplacementMeters": 0.0014025791721642175,
+      "strictKeyUpEndpointDriftMeters": 0.0014025791721642175,
+      "strictKeyUpVerticalEndpointChangeMeters": 0,
+      "strictKeyUpBody": {
+        "x": 7.569154873061753,
+        "y": 4.059999942779541,
+        "z": 10.348980714239724
+      },
+      "strictKeyUpEvidence": {
+        "code": "KeyW",
+        "type": "keyup",
+        "phase": "walk-away-from-wall",
+        "repeat": false,
+        "trusted": true,
+        "allMovementKeysReleased": true,
+        "phaseMarkerAt": 34930,
+        "previousPhaseMarkerAt": 32989.199999928474,
+        "measuredFrames": 86,
+        "firstMeasuredSampleAt": 34906.5,
+        "lastMeasuredSampleAt": 36444.89999997616
+      },
+      "timeProvenance": "Exact recorded final WASD key-up and its displayed actor position; includes subsequent observed frames before and after the stop-phase marker.",
+      "firstObservedAt": 34928.7,
+      "lastObservedAt": 36428.6,
+      "firstBody": {
+        "x": 7.568856356496118,
+        "y": 4.059999942779541,
+        "z": 10.349196183294413
+      },
+      "lastBody": {
+        "x": 7.5677689432580975,
+        "y": 4.059999942779541,
+        "z": 10.349196183294413
+      },
+      "maxHorizontalExcursionFromFirstStopFrameMeters": 0.0010874132380207513,
+      "horizontalEndpointDriftMeters": 0.0010874132380207513,
+      "verticalEndpointChangeMeters": 0,
+      "preMarkerFrame": {
+        "at": 34903.6,
+        "phase": "walk-away-from-wall",
+        "p": {
+          "x": 7.569166606553762,
+          "y": 4.059999942779541,
+          "z": 10.349196183294413
+        },
+        "gapToFirstStopFrameMs": 25.099999999998545,
+        "displacementToFirstStopFrameMeters": 0.00031025005764373503
+      },
+      "firstState": {
+        "at": 35003.6,
+        "sampleOffsetMs": 74.90000000000146,
+        "phase": "stop-after-wall-exit",
+        "action": null,
+        "mode": "walk",
+        "grounded": true,
+        "blocked": null,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "predictionCorrectionMeters": 0.006253193422153955,
+        "hardSnaps": 0
+      },
+      "lastState": {
+        "at": 36274.4,
+        "sampleOffsetMs": -154.1999999999971,
+        "phase": "stop-after-wall-exit",
+        "action": null,
+        "mode": "walk",
+        "grounded": true,
+        "blocked": null,
+        "velocity": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        },
+        "predictionCorrectionMeters": 0.006232018567263682,
+        "hardSnaps": 0
+      },
+      "verticalIsNotCountedAsStopSlide": true
+    }
+  ],
+  "wallExit": {
+    "from": {
+      "x": 5.67667430786721,
+      "y": 4.059999942779541,
+      "z": 1.192448362835157
+    },
+    "to": {
+      "x": 7.567768942925122,
+      "y": 4.059999942779541,
+      "z": 10.34296416472715
+    },
+    "horizontalMeters": 9.34388454334812,
+    "outwardMetresAlongPositiveZ": 9.150515801891993,
+    "sidewaysMetresAlongX": 1.8910946350579119,
+    "verticalChangeMeters": 0,
+    "projectionAlongObservedWInputMeters": 9.343678163613717,
+    "lastState": {
+      "at": 36053.7,
+      "sampleOffsetMs": -104.99999992847734,
+      "phase": "stop-after-wall-exit",
+      "action": null,
+      "mode": "walk",
+      "grounded": true,
+      "blocked": null,
+      "velocity": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "predictionCorrectionMeters": 0.006232018567279669,
+      "hardSnaps": 0
+    }
+  },
+  "releaseAnalysis": {
+    "eventAt": 31453,
+    "eventDisplayedPosition": [
+      5.934068475609724,
+      4.059999942779541,
+      1.1399745474007459
+    ],
+    "firstPostKeySampleAt": 31484.699999928474,
+    "firstPostKeyDisplayedPosition": [
+      5.685282527734396,
+      4.059999942779541,
+      1.1931165323136244
+    ],
+    "horizontalChangeMeters": 0.2543983459472686,
+    "requestedTimeDeltaSeconds": 0.03279995918273926,
+    "heldSprintDistanceBudgetMeters": 0.26239967346191406,
+    "beforeVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 1.6711424664339347
+    },
+    "afterVelocity": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "authorityBefore": 1794741840.403,
+    "authorityAfter": 1794741840.403,
+    "presentationClampsBefore": 10,
+    "presentationClampsAfter": 10,
+    "afterFirstFrameRemainingMaximumShiftMeters": 0.008634105670919968,
+    "interpretation": "Most event-to-first-render movement is a pre-release input catch-up drawn after a roughly33ms frame. The first new body is already neutral. Later authority acknowledgement contributes8.634mm smoothing. This is visible input/render latency, not a zero-latency pass."
+  },
+  "coverage": {
+    "oldCounterBlockedGravityNotObserved": true,
+    "oldColumnCoordinateNativeRetested": false,
+    "reason": "S/D can now slide off the previously stuck ledge. This run reaches W-exit at X5.68..7.57 and does not traverse the old X9.78/Z9.49 column-contact path. The deterministic real-column regression is separate evidence.",
+    "oldFailuresPreserved": true,
+    "gameplaySourceChanged": false,
+    "newBrowserOrTestsRun": false
+  },
+  "finalGameAccepted": false,
+  "graphicsAndWholeParkPerformanceNotAuditedHere": true
+}

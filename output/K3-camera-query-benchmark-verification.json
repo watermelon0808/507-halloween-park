@@ -1,0 +1,33 @@
+{
+  "checkedAt": "2026-11-15T09:36:58.618Z",
+  "passed": true,
+  "node": "v24.22.1",
+  "fixture": {
+    "hiddenLoadedSphereMeshes": 180,
+    "visibleWallMeshes": 1,
+    "sphereTriangles": 2976
+  },
+  "before": {
+    "samples": 250,
+    "meanMs": 10.200273600000003,
+    "p95Ms": 10.509399999999914,
+    "maxMs": 12.187900000000354
+  },
+  "after": {
+    "samples": 250,
+    "meanMs": 0.0061835999999912015,
+    "p95Ms": 0.007399999999961437,
+    "maxMs": 0.04179999999996653
+  },
+  "counts": {
+    "sourceCandidates": 181,
+    "visibleCandidates": 1,
+    "raycasts": 1,
+    "floorSamples": 12,
+    "shoulderChecks": 0,
+    "shoulderClamped": false
+  },
+  "nearestVisibleHitExact": true,
+  "sourceSha256": "7e0c5da555f25b9b46e98f6db3fbc7079fbbaf50836e94396474a130fa3592c5",
+  "scope": "Synthetic Node CPU raycast benchmark isolates hidden loaded geometry. Before raycasts every mesh then filters the hit; after prefilters and executes the production camera probe including twelve floor calls. This is not the real game scene, browser/GPU, network or a frame-rate claim."
+}

@@ -1,0 +1,2645 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-15T10:43:05.003Z",
+  "completed": true,
+  "currentMovementSourceSha256": "24599f0d48ca631e2196e67cd9fe53d57dc394404dbd57f2e121a21bd08e52c4",
+  "finalGameAccepted": false,
+  "runs": [
+    {
+      "file": "output/K3-native-K3-local-round1.txt",
+      "rawSha256": "0375b5589fa2cc96492dd7487f2005c4b80a6ef41c8f65a49abe76a11f48d9dc",
+      "reportedBuild": "TWILIGHT PARK / 1.0本地测试 · 20261115K3",
+      "qaLeft": true,
+      "scope": "Local HTTP/native WS, actual keyboard and unmodified game physics.",
+      "errors": [],
+      "runError": null,
+      "provenance": {
+        "sourcePinsEmbeddedInRaw": false,
+        "externallyProvidedContext": {
+          "publicationSha256": "418a0944bd97096721cc52959f45ff61abb6c29839dbc75930a213ecd459fcbb",
+          "gameRulesSha256": "c631aa342c76650615870d91f164adbf6b54c5d37ca4c12b651fd936437d49b4",
+          "basis": "Explicit parent-provided run context; not embedded in the native transcript."
+        },
+        "referenceGameRulesSha256": "24599f0d48ca631e2196e67cd9fe53d57dc394404dbd57f2e121a21bd08e52c4",
+        "matchesReferenceMovementSource": false
+      },
+      "frames": 1052,
+      "stateSamples": 101,
+      "invalidFramePairs": [],
+      "phaseMetrics": [
+        {
+          "phase": "idle",
+          "frames": 1,
+          "stateSamples": 1,
+          "intervals": 0,
+          "durationSeconds": 0,
+          "frameDtSeconds": {
+            "mean": null,
+            "p95": null,
+            "max": 0
+          },
+          "maxHorizontalStepMeters": 0,
+          "maxTotalStepMeters": 0,
+          "maxHorizontalExcessMeters": 0,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": null,
+          "largestHorizontalExcess": null,
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "sprint-jump",
+          "frames": 154,
+          "stateSamples": 19,
+          "intervals": 153,
+          "durationSeconds": 4.075099999999999,
+          "frameDtSeconds": {
+            "mean": 0.026634640522875834,
+            "p95": 0.037400000000000544,
+            "max": 0.09579999999999927
+          },
+          "maxHorizontalStepMeters": 0.7656009967053095,
+          "maxTotalStepMeters": 0.7914611191309954,
+          "maxHorizontalExcessMeters": 0.4664009967053051,
+          "excessAbove1cmFrames": 49,
+          "excessAbove10cmFrames": 6,
+          "largestRawStep": {
+            "phase": "sprint-jump",
+            "fromAt": 7389.7,
+            "toAt": 7427.1,
+            "dtSeconds": 0.037400000000000544,
+            "horizontalMeters": 0.7656009967053095,
+            "totalMeters": 0.7914611191309954,
+            "horizontalBudgetMeters": 0.29920000000000435,
+            "totalBudgetMeters": 0.37400000000000544,
+            "horizontalExcessMeters": 0.4664009967053051,
+            "totalExcessMeters": 0.41746111913098993,
+            "horizontalMetresPerSecond": 20.470614885168406,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 0,
+              "y": 4.883958834275877,
+              "z": 55.53401792565796
+            },
+            "to": {
+              "x": 0,
+              "y": 5.084622276237596,
+              "z": 54.768416928952654
+            },
+            "context": {
+              "at": 7522.9,
+              "sampleOffsetMs": 95.79999999999927,
+              "phase": "sprint-jump",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 1.0111961364746094,
+                "z": -8
+              },
+              "predictionCorrectionMeters": 3.475414932376311e-7,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "sprint-jump",
+            "fromAt": 7389.7,
+            "toAt": 7427.1,
+            "dtSeconds": 0.037400000000000544,
+            "horizontalMeters": 0.7656009967053095,
+            "totalMeters": 0.7914611191309954,
+            "horizontalBudgetMeters": 0.29920000000000435,
+            "totalBudgetMeters": 0.37400000000000544,
+            "horizontalExcessMeters": 0.4664009967053051,
+            "totalExcessMeters": 0.41746111913098993,
+            "horizontalMetresPerSecond": 20.470614885168406,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 0,
+              "y": 4.883958834275877,
+              "z": 55.53401792565796
+            },
+            "to": {
+              "x": 0,
+              "y": 5.084622276237596,
+              "z": 54.768416928952654
+            },
+            "context": {
+              "at": 7522.9,
+              "sampleOffsetMs": 95.79999999999927,
+              "phase": "sprint-jump",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 1.0111961364746094,
+                "z": -8
+              },
+              "predictionCorrectionMeters": 3.475414932376311e-7,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "stop-after-jump",
+          "frames": 73,
+          "stateSamples": 9,
+          "intervals": 72,
+          "durationSeconds": 1.841699999999999,
+          "frameDtSeconds": {
+            "mean": 0.025579166666666642,
+            "p95": 0.03330000000000109,
+            "max": 0.03339999999999964
+          },
+          "maxHorizontalStepMeters": 0.0006007553679410194,
+          "maxTotalStepMeters": 0.1519316706507644,
+          "maxHorizontalExcessMeters": 0.0006007553679410194,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "stop-after-jump",
+            "fromAt": 10293.8,
+            "toAt": 10327.1,
+            "dtSeconds": 0.03330000000000109,
+            "horizontalMeters": 0.000018031249140904038,
+            "totalMeters": 0.1519316706507644,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.9990000000000328,
+            "horizontalExcessMeters": 0.000018031249140904038,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.0005414789531802837,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 0,
+              "y": 4.211931612360331,
+              "z": 35.922883754212286
+            },
+            "to": {
+              "x": 0,
+              "y": 4.059999942779541,
+              "z": 35.922865722963145
+            },
+            "context": {
+              "at": 10268.8,
+              "sampleOffsetMs": -58.30000000000109,
+              "phase": "stop-after-jump",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": -5.019203186035156,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.00008174486481192614,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "stop-after-jump",
+            "fromAt": 9902.1,
+            "toAt": 9922.9,
+            "dtSeconds": 0.020799999999999274,
+            "horizontalMeters": 0.0006007553679410194,
+            "totalMeters": 0.013279474145293083,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.12479999999999564,
+            "horizontalExcessMeters": 0.0006007553679410194,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.028882469612550015,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 0,
+              "y": 5.118946502101153,
+              "z": 35.926019121485034
+            },
+            "to": {
+              "x": 0,
+              "y": 5.132212380382043,
+              "z": 35.92541836611709
+            },
+            "context": {
+              "at": 9860.4,
+              "sampleOffsetMs": -62.5,
+              "phase": "sprint-jump",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 1.5215988159179688,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 6.169458916593964e-7,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "strafe-model",
+          "frames": 81,
+          "stateSamples": 10,
+          "intervals": 80,
+          "durationSeconds": 2.0666,
+          "frameDtSeconds": {
+            "mean": 0.025832499999999998,
+            "p95": 0.03339999999999964,
+            "max": 0.03760000000000036
+          },
+          "maxHorizontalStepMeters": 0.29509128988799105,
+          "maxTotalStepMeters": 0.33401341333286594,
+          "maxHorizontalExcessMeters": 0.030399606741967733,
+          "excessAbove1cmFrames": 20,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "strafe-model",
+            "fromAt": 12064.6,
+            "toAt": 12102.2,
+            "dtSeconds": 0.03760000000000036,
+            "horizontalMeters": 0.2901662445163711,
+            "totalMeters": 0.33401341333286594,
+            "horizontalBudgetMeters": 0.3008000000000029,
+            "totalBudgetMeters": 0.3760000000000036,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 7.717187354158731,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 1.9145648056521651,
+              "y": 4.473420971515628,
+              "z": 35.92282009124886
+            },
+            "to": {
+              "x": 2.204731050168536,
+              "y": 4.638855281226575,
+              "z": 35.922820091248454
+            },
+            "context": {
+              "at": 12164.5,
+              "sampleOffsetMs": 62.29999999999927,
+              "phase": "strafe-model",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 8,
+                "y": 3.1375999450683594,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.00532281272442206,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "strafe-model",
+            "fromAt": 12527,
+            "toAt": 12543.8,
+            "dtSeconds": 0.016799999999999274,
+            "horizontalMeters": 0.16479960674196192,
+            "totalMeters": 0.17461509259440036,
+            "horizontalBudgetMeters": 0.1343999999999942,
+            "totalBudgetMeters": 0.5216122697943143,
+            "horizontalExcessMeters": 0.030399606741967733,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 9.809500401307682,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 5.594628460479918,
+              "y": 4.967290020524781,
+              "z": 35.922820091247566
+            },
+            "to": {
+              "x": 5.75942806722188,
+              "y": 4.909570698114988,
+              "z": 35.922820091247566
+            },
+            "context": {
+              "at": 12589.6,
+              "sampleOffsetMs": 45.80000000000109,
+              "phase": "strafe-model",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 8,
+                "y": -3.6847991943359375,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.00009306067232834708,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "stop-near-model",
+          "frames": 74,
+          "stateSamples": 8,
+          "intervals": 73,
+          "durationSeconds": 1.825,
+          "frameDtSeconds": {
+            "mean": 0.025000000000000005,
+            "p95": 0.03339999999999964,
+            "max": 0.0375
+          },
+          "maxHorizontalStepMeters": 0.0007547251054482729,
+          "maxTotalStepMeters": 0.12268194581558589,
+          "maxHorizontalExcessMeters": 0.0007547251054482729,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "stop-near-model",
+            "fromAt": 13947.8,
+            "toAt": 13968.7,
+            "dtSeconds": 0.020900000000001456,
+            "horizontalMeters": 0.0003717990738163479,
+            "totalMeters": 0.12268194581558589,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.6270000000000436,
+            "horizontalExcessMeters": 0.0003717990738163479,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.01778942936920201,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 15.96384909460244,
+              "y": 4.237369019387674,
+              "z": 35.92282009124756
+            },
+            "to": {
+              "x": 15.964220893676256,
+              "y": 4.114687636959259,
+              "z": 35.92282009124756
+            },
+            "context": {
+              "at": 14052,
+              "sampleOffsetMs": 83.29999999999927,
+              "phase": "stop-near-model",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.0006953777559234271,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "stop-near-model",
+            "fromAt": 13877,
+            "toAt": 13897.9,
+            "dtSeconds": 0.020899999999999638,
+            "horizontalMeters": 0.0007547251054482729,
+            "totalMeters": 0.09572044024337378,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.6269999999999891,
+            "horizontalExcessMeters": 0.0007547251054482729,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.03611124906451129,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 15.961818785172358,
+              "y": 4.567549172353855,
+              "z": 35.92282009124756
+            },
+            "to": {
+              "x": 15.962573510277807,
+              "y": 4.471831707539954,
+              "z": 35.92282009124756
+            },
+            "context": {
+              "at": 13852,
+              "sampleOffsetMs": -45.899999999999636,
+              "phase": "strafe-model",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": -3.8736000061035156,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 6.765292670182955e-9,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "run-turn",
+          "frames": 133,
+          "stateSamples": 13,
+          "intervals": 132,
+          "durationSeconds": 2.5792000000000006,
+          "frameDtSeconds": {
+            "mean": 0.019539393939393964,
+            "p95": 0.029100000000000365,
+            "max": 0.0375
+          },
+          "maxHorizontalStepMeters": 0.2912003857812147,
+          "maxTotalStepMeters": 0.2912003857812147,
+          "maxHorizontalExcessMeters": 0.08159258055177032,
+          "excessAbove1cmFrames": 35,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "run-turn",
+            "fromAt": 17285.4,
+            "toAt": 17322.9,
+            "dtSeconds": 0.0375,
+            "horizontalMeters": 0.2912003857812147,
+            "totalMeters": 0.2912003857812147,
+            "horizontalBudgetMeters": 0.3,
+            "totalBudgetMeters": 1.1643131022195017,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 7.765343620832392,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 23.914562552560195,
+              "y": 4.014999866485596,
+              "z": 27.727458518047715
+            },
+            "to": {
+              "x": 24.16344415662457,
+              "y": 4.014999866485596,
+              "z": 27.576277792300445
+            },
+            "context": {
+              "at": 17418.6,
+              "sampleOffsetMs": 95.69999999999709,
+              "phase": "run-turn",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 6.8375058676909735,
+                "y": 0,
+                "z": -4.153132975151741
+              },
+              "predictionCorrectionMeters": 0.0000066605204723228065,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "run-turn",
+            "fromAt": 17027,
+            "toAt": 17039.5,
+            "dtSeconds": 0.0125,
+            "horizontalMeters": 0.18159258055177033,
+            "totalMeters": 0.18159258055177033,
+            "horizontalBudgetMeters": 0.1,
+            "totalBudgetMeters": 0.38810436740650056,
+            "horizontalExcessMeters": 0.08159258055177032,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 14.527406444141626,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 22.14794755196739,
+              "y": 4.014999866485596,
+              "z": 28.800856494052663
+            },
+            "to": {
+              "x": 22.303132978265666,
+              "y": 4.014999866485596,
+              "z": 28.70655194073696
+            },
+            "context": {
+              "at": 17010.3,
+              "sampleOffsetMs": -29.200000000000728,
+              "phase": "run-turn",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 6.837505867690858,
+                "y": 0,
+                "z": -4.1531329751517285
+              },
+              "predictionCorrectionMeters": 0.00038484319434265205,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "stop-after-turn",
+          "frames": 161,
+          "stateSamples": 19,
+          "intervals": 160,
+          "durationSeconds": 3.958300000000003,
+          "frameDtSeconds": {
+            "mean": 0.024739375000000046,
+            "p95": 0.0295,
+            "max": 0.0375
+          },
+          "maxHorizontalStepMeters": 0.0008992206320391855,
+          "maxTotalStepMeters": 0.06040000915527344,
+          "maxHorizontalExcessMeters": 0.0008992206320391855,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "stop-after-turn",
+            "fromAt": 21806.2,
+            "toAt": 21835.3,
+            "dtSeconds": 0.029099999999998544,
+            "horizontalMeters": 0,
+            "totalMeters": 0.06040000915527344,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.3491999999999825,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 30.77803707756957,
+              "y": 5.119699954986572,
+              "z": 23.558523669136505
+            },
+            "to": {
+              "x": 30.77803707756957,
+              "y": 5.180099964141846,
+              "z": 23.558523669136505
+            },
+            "context": {
+              "at": 21806.2,
+              "sampleOffsetMs": -29.099999999998545,
+              "phase": "stop-after-turn",
+              "action": "broom-takeoff",
+              "mode": "fly",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "stop-after-turn",
+            "fromAt": 18389.5,
+            "toAt": 18414.5,
+            "dtSeconds": 0.025,
+            "horizontalMeters": 0.0008992206320391855,
+            "totalMeters": 0.0008992206320391855,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.75,
+            "horizontalExcessMeters": 0.0008992206320391855,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.03596882528156742,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 30.774562593077746,
+              "y": 4.014999866485596,
+              "z": 23.560634087687614
+            },
+            "to": {
+              "x": 30.775331146326568,
+              "y": 4.014999866485596,
+              "z": 23.560167264756718
+            },
+            "context": {
+              "at": 18456.2,
+              "sampleOffsetMs": 41.70000000000073,
+              "phase": "stop-after-turn",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.002086451329147451,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "flight",
+          "frames": 217,
+          "stateSamples": 14,
+          "intervals": 216,
+          "durationSeconds": 2.825,
+          "frameDtSeconds": {
+            "mean": 0.013078703703703702,
+            "p95": 0.024900000000001456,
+            "max": 0.0375
+          },
+          "maxHorizontalStepMeters": 0.7040029000802769,
+          "maxTotalStepMeters": 0.8207488897937295,
+          "maxHorizontalExcessMeters": 0.2880029000802914,
+          "excessAbove1cmFrames": 81,
+          "excessAbove10cmFrames": 6,
+          "largestRawStep": {
+            "phase": "flight",
+            "fromAt": 24235.3,
+            "toAt": 24256.1,
+            "dtSeconds": 0.020799999999999274,
+            "horizontalMeters": 0.7040029000802769,
+            "totalMeters": 0.8207488897937295,
+            "horizontalBudgetMeters": 0.4159999999999855,
+            "totalBudgetMeters": 0.485135197651112,
+            "horizontalExcessMeters": 0.2880029000802914,
+            "totalExcessMeters": 0.3356136921426175,
+            "horizontalMetresPerSecond": 33.84629327309142,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 63.09782749293563,
+              "y": 24.460786008138168,
+              "z": 3.927332132130061
+            },
+            "to": {
+              "x": 63.69953048795692,
+              "y": 24.038875286804615,
+              "z": 3.561854924764338
+            },
+            "context": {
+              "at": 24293.6,
+              "sampleOffsetMs": 37.5,
+              "phase": "flight",
+              "action": null,
+              "mode": "fly",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 17.093764669227365,
+                "y": 0,
+                "z": -10.382832437879056
+              },
+              "predictionCorrectionMeters": 0.0014586443052405518,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "flight",
+            "fromAt": 24235.3,
+            "toAt": 24256.1,
+            "dtSeconds": 0.020799999999999274,
+            "horizontalMeters": 0.7040029000802769,
+            "totalMeters": 0.8207488897937295,
+            "horizontalBudgetMeters": 0.4159999999999855,
+            "totalBudgetMeters": 0.485135197651112,
+            "horizontalExcessMeters": 0.2880029000802914,
+            "totalExcessMeters": 0.3356136921426175,
+            "horizontalMetresPerSecond": 33.84629327309142,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 63.09782749293563,
+              "y": 24.460786008138168,
+              "z": 3.927332132130061
+            },
+            "to": {
+              "x": 63.69953048795692,
+              "y": 24.038875286804615,
+              "z": 3.561854924764338
+            },
+            "context": {
+              "at": 24293.6,
+              "sampleOffsetMs": 37.5,
+              "phase": "flight",
+              "action": null,
+              "mode": "fly",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 17.093764669227365,
+                "y": 0,
+                "z": -10.382832437879056
+              },
+              "predictionCorrectionMeters": 0.0014586443052405518,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "stop-flight",
+          "frames": 158,
+          "stateSamples": 8,
+          "intervals": 157,
+          "durationSeconds": 1.6082999999999992,
+          "frameDtSeconds": {
+            "mean": 0.010243949044585976,
+            "p95": 0.016600000000002182,
+            "max": 0.016700000000000728
+          },
+          "maxHorizontalStepMeters": 0.009732499273752563,
+          "maxTotalStepMeters": 0.011350120188790037,
+          "maxHorizontalExcessMeters": 0.009732499273752563,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "stop-flight",
+            "fromAt": 25168.6,
+            "toAt": 25181.1,
+            "dtSeconds": 0.0125,
+            "horizontalMeters": 0.009732499273752563,
+            "totalMeters": 0.011350120188790037,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.15000000000000002,
+            "horizontalExcessMeters": 0.009732499273752563,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.778599941900205,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 78.35643519158593,
+              "y": 13.853698232473976,
+              "z": -5.340817397015117
+            },
+            "to": {
+              "x": 78.34811693897448,
+              "y": 13.859538068617772,
+              "z": -5.335764851557056
+            },
+            "context": {
+              "at": 25114.4,
+              "sampleOffsetMs": -66.69999999999709,
+              "phase": "flight",
+              "action": null,
+              "mode": "fly",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 17.09376466922719,
+                "y": 0,
+                "z": -10.382832437879086
+              },
+              "predictionCorrectionMeters": 0.0000042246925021231405,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "stop-flight",
+            "fromAt": 25168.6,
+            "toAt": 25181.1,
+            "dtSeconds": 0.0125,
+            "horizontalMeters": 0.009732499273752563,
+            "totalMeters": 0.011350120188790037,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.15000000000000002,
+            "horizontalExcessMeters": 0.009732499273752563,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.778599941900205,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 78.35643519158593,
+              "y": 13.853698232473976,
+              "z": -5.340817397015117
+            },
+            "to": {
+              "x": 78.34811693897448,
+              "y": 13.859538068617772,
+              "z": -5.335764851557056
+            },
+            "context": {
+              "at": 25114.4,
+              "sampleOffsetMs": -66.69999999999709,
+              "phase": "flight",
+              "action": null,
+              "mode": "fly",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 17.09376466922719,
+                "y": 0,
+                "z": -10.382832437879086
+              },
+              "predictionCorrectionMeters": 0.0000042246925021231405,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        }
+      ],
+      "stops": [
+        {
+          "phase": "stop-after-jump",
+          "strictKeyUpAt": null,
+          "strictKeyUpDisplacementMeters": null,
+          "timeProvenance": "Raw transcript has no keyboard-event timestamps. First RAF frame after the post-key-up phase marker is the measured origin.",
+          "firstObservedAt": 9902.1,
+          "lastObservedAt": 11743.8,
+          "firstBody": {
+            "x": 0,
+            "y": 5.118946502101153,
+            "z": 35.926019121485034
+          },
+          "lastBody": {
+            "x": 0,
+            "y": 4.059999942779541,
+            "z": 35.92282009127967
+          },
+          "maxHorizontalExcursionFromFirstStopFrameMeters": 0.003199030205365716,
+          "horizontalEndpointDriftMeters": 0.003199030205365716,
+          "verticalEndpointChangeMeters": -1.0589465593216119,
+          "preMarkerFrame": {
+            "at": 9881.3,
+            "phase": "sprint-jump",
+            "p": {
+              "x": 0,
+              "y": 5.098643111994534,
+              "z": 35.92601921549174
+            },
+            "gapToFirstStopFrameMs": 20.80000000000109,
+            "displacementToFirstStopFrameMeters": 9.400670819559309e-8
+          },
+          "firstState": {
+            "at": 9860.4,
+            "sampleOffsetMs": -41.70000000000073,
+            "phase": "sprint-jump",
+            "action": "jump",
+            "mode": "walk",
+            "grounded": false,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": 1.5215988159179688,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 6.169458916593964e-7,
+            "hardSnaps": 0
+          },
+          "lastState": {
+            "at": 11743.8,
+            "sampleOffsetMs": 0,
+            "phase": "stop-after-jump",
+            "action": null,
+            "mode": "walk",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 3.210726910065513e-11,
+            "hardSnaps": 0
+          },
+          "verticalIsNotCountedAsStopSlide": true
+        },
+        {
+          "phase": "stop-near-model",
+          "strictKeyUpAt": null,
+          "strictKeyUpDisplacementMeters": null,
+          "timeProvenance": "Raw transcript has no keyboard-event timestamps. First RAF frame after the post-key-up phase marker is the measured origin.",
+          "firstObservedAt": 13877,
+          "lastObservedAt": 15702,
+          "firstBody": {
+            "x": 15.961818785172358,
+            "y": 4.567549172353855,
+            "z": 35.92282009124756
+          },
+          "lastBody": {
+            "x": 15.965820407819967,
+            "y": 4.014999866485595,
+            "z": 35.92282009124756
+          },
+          "maxHorizontalExcursionFromFirstStopFrameMeters": 0.004001622647608727,
+          "horizontalEndpointDriftMeters": 0.004001622647608727,
+          "verticalEndpointChangeMeters": -0.5525493058682605,
+          "preMarkerFrame": {
+            "at": 13852,
+            "phase": "strafe-model",
+            "p": {
+              "x": 15.96181878367741,
+              "y": 4.671100584702211,
+              "z": 35.92282009124756
+            },
+            "gapToFirstStopFrameMs": 25,
+            "displacementToFirstStopFrameMeters": 1.4949481652593022e-9
+          },
+          "firstState": {
+            "at": 13852,
+            "sampleOffsetMs": -25,
+            "phase": "strafe-model",
+            "action": "jump",
+            "mode": "walk",
+            "grounded": false,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": -3.8736000061035156,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 6.765292670182955e-9,
+            "hardSnaps": 0
+          },
+          "lastState": {
+            "at": 15756.2,
+            "sampleOffsetMs": 54.20000000000073,
+            "phase": "run-turn",
+            "action": null,
+            "mode": "walk",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": -3.800000000003552
+            },
+            "predictionCorrectionMeters": 2.7604447369466743e-11,
+            "hardSnaps": 0
+          },
+          "verticalIsNotCountedAsStopSlide": true
+        },
+        {
+          "phase": "stop-after-turn",
+          "strictKeyUpAt": null,
+          "strictKeyUpDisplacementMeters": null,
+          "timeProvenance": "Raw transcript has no keyboard-event timestamps. First RAF frame after the post-key-up phase marker is the measured origin.",
+          "firstObservedAt": 18331.1,
+          "lastObservedAt": 22289.4,
+          "firstBody": {
+            "x": 30.77393502399713,
+            "y": 4.014999866485596,
+            "z": 23.561015276437086
+          },
+          "lastBody": {
+            "x": 30.77803707756957,
+            "y": 5.614999866485595,
+            "z": 23.558523669136505
+          },
+          "maxHorizontalExcursionFromFirstStopFrameMeters": 0.0047994739765406585,
+          "horizontalEndpointDriftMeters": 0.0047994739765406585,
+          "verticalEndpointChangeMeters": 1.5999999999999996,
+          "preMarkerFrame": {
+            "at": 18310.4,
+            "phase": "run-turn",
+            "p": {
+              "x": 30.773934909126915,
+              "y": 4.014999866485595,
+              "z": 23.561015346397483
+            },
+            "gapToFirstStopFrameMs": 20.69999999999709,
+            "displacementToFirstStopFrameMeters": 1.3449767027637514e-7
+          },
+          "firstState": {
+            "at": 18247.9,
+            "sampleOffsetMs": -83.19999999999709,
+            "phase": "run-turn",
+            "action": null,
+            "mode": "walk",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 6.837505867690891,
+              "y": 0,
+              "z": -4.153132975151699
+            },
+            "predictionCorrectionMeters": 5.634955181644758e-7,
+            "hardSnaps": 0
+          },
+          "lastState": {
+            "at": 22222.8,
+            "sampleOffsetMs": -66.60000000000218,
+            "phase": "stop-after-turn",
+            "action": "broom-takeoff",
+            "mode": "fly",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 0,
+            "hardSnaps": 0
+          },
+          "verticalIsNotCountedAsStopSlide": true
+        },
+        {
+          "phase": "stop-flight",
+          "strictKeyUpAt": null,
+          "strictKeyUpDisplacementMeters": null,
+          "timeProvenance": "Raw transcript has no keyboard-event timestamps. First RAF frame after the post-key-up phase marker is the measured origin.",
+          "firstObservedAt": 25147.8,
+          "lastObservedAt": 26756.1,
+          "firstBody": {
+            "x": 78.36256188670629,
+            "y": 13.849396947633773,
+            "z": -5.344538780224934
+          },
+          "lastBody": {
+            "x": 78.28564342750751,
+            "y": 13.903397649149438,
+            "z": -5.297818149123774
+          },
+          "maxHorizontalExcursionFromFirstStopFrameMeters": 0.0899959262189402,
+          "horizontalEndpointDriftMeters": 0.0899959262189402,
+          "verticalEndpointChangeMeters": 0.054000701515665384,
+          "preMarkerFrame": {
+            "at": 25139.5,
+            "phase": "flight",
+            "p": {
+              "x": 78.3625620686569,
+              "y": 13.849396795258768,
+              "z": -5.344538890742582
+            },
+            "gapToFirstStopFrameMs": 8.299999999999272,
+            "displacementToFirstStopFrameMeters": 2.1288535753264035e-7
+          },
+          "firstState": {
+            "at": 25114.4,
+            "sampleOffsetMs": -33.39999999999782,
+            "phase": "flight",
+            "action": null,
+            "mode": "fly",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 17.09376466922719,
+              "y": 0,
+              "z": -10.382832437879086
+            },
+            "predictionCorrectionMeters": 0.0000042246925021231405,
+            "hardSnaps": 0
+          },
+          "lastState": {
+            "at": 26731.1,
+            "sampleOffsetMs": -25,
+            "phase": "stop-flight",
+            "action": null,
+            "mode": "fly",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 1.581612132675615e-8,
+            "hardSnaps": 0
+          },
+          "verticalIsNotCountedAsStopSlide": true
+        }
+      ],
+      "jump": {
+        "locallyPredictedAttempts": 6,
+        "confirmedAttempts": 6,
+        "rejectedAttempts": 0,
+        "timeouts": 0,
+        "finalPendingRequestId": null,
+        "jumpActionSamples": 28,
+        "observedJumpSegments": 6,
+        "uniqueActionIds": null,
+        "segmentCountIsNotRequestCount": true
+      },
+      "busy": {
+        "observedUiMutationCount": 0,
+        "uniqueExactUiObservations": 0,
+        "wireBusyRejectionCount": null,
+        "reason": "Notices are UI observations; the transcript records neither incoming busy packets nor per-result rejection reasons. Jump-rejection counters above are independent measured totals.",
+        "observations": []
+      },
+      "groundedByPhase": [
+        {
+          "phase": "idle",
+          "samples": 1,
+          "groundedTrue": 1,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "sprint-jump",
+          "samples": 19,
+          "groundedTrue": 7,
+          "groundedFalse": 12,
+          "jumpActionSamples": 16,
+          "minVerticalVelocity": -4.140800476074219
+        },
+        {
+          "phase": "stop-after-jump",
+          "samples": 9,
+          "groundedTrue": 7,
+          "groundedFalse": 2,
+          "jumpActionSamples": 2,
+          "minVerticalVelocity": -5.019203186035156
+        },
+        {
+          "phase": "strafe-model",
+          "samples": 10,
+          "groundedTrue": 4,
+          "groundedFalse": 6,
+          "jumpActionSamples": 9,
+          "minVerticalVelocity": -3.8736000061035156
+        },
+        {
+          "phase": "stop-near-model",
+          "samples": 8,
+          "groundedTrue": 8,
+          "groundedFalse": 0,
+          "jumpActionSamples": 1,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "run-turn",
+          "samples": 13,
+          "groundedTrue": 13,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "stop-after-turn",
+          "samples": 19,
+          "groundedTrue": 19,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "flight",
+          "samples": 14,
+          "groundedTrue": 14,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "stop-flight",
+          "samples": 8,
+          "groundedTrue": 8,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        }
+      ],
+      "blockedGravityAccumulation": {
+        "sampleIntervals": 0,
+        "observedDurationSeconds": 0,
+        "worstVerticalVelocity": null,
+        "first": null,
+        "last": null
+      },
+      "wall": {
+        "fixture": "East ticket front: outward street normal is +Z; this direction label is not a global park rule.",
+        "phaseDirections": [
+          {
+            "phase": "wall-backpedal",
+            "stateSamples": 0,
+            "yaw": null,
+            "fixtureInput": {
+              "forward": -1,
+              "strafe": 0,
+              "speed": 8
+            },
+            "approximateWorldDirection": null,
+            "projectionOnTicketStreetOutwardNormal": null,
+            "interpretation": "Phase not observed.",
+            "sampledHorizontalDisplacementMeters": null
+          },
+          {
+            "phase": "wall-slide",
+            "stateSamples": 0,
+            "yaw": null,
+            "fixtureInput": {
+              "forward": -1,
+              "strafe": 1,
+              "speed": 8
+            },
+            "approximateWorldDirection": null,
+            "projectionOnTicketStreetOutwardNormal": null,
+            "interpretation": "Phase not observed.",
+            "sampledHorizontalDisplacementMeters": null
+          },
+          {
+            "phase": "walk-away-from-wall",
+            "stateSamples": 0,
+            "yaw": null,
+            "fixtureInput": {
+              "forward": 1,
+              "strafe": 0,
+              "speed": 8
+            },
+            "approximateWorldDirection": null,
+            "projectionOnTicketStreetOutwardNormal": null,
+            "interpretation": "Phase not observed.",
+            "sampledHorizontalDisplacementMeters": null
+          }
+        ],
+        "exit": null
+      },
+      "acceptance": {
+        "finalGameAccepted": false,
+        "requiresNewMovementRun": true,
+        "requiresReview": true,
+        "reason": "These source pins do not cover the currently corrected movement code. Do not relabel old-skin observations as final K3 acceptance."
+      },
+      "limits": [
+        "Keyboard-event times and exact per-frame simulation delta are absent. Post-key-up phase measurements exclude any movement before their first captured RAF frame.",
+        "Per-frame speed budgets use actual RAF intervals and the documented held-Shift fixture speeds (8m/s ground,20m/s flight,12m/s vertical flight). Excess is a diagnostic requiring review, not proof of teleportation.",
+        "State/action/yaw/grounded samples are approximately200ms apart. Action kind may be a string; jump segments cannot replace request counters, and sampled yaw makes direction estimates approximate.",
+        "Long-frame displacement within its time budget is not a position warp. Vertical jump/fall/broom motion is reported separately from horizontal stop slide.",
+        "No new browser, network, gameplay source change or regression suite was executed by this extractor."
+      ]
+    },
+    {
+      "file": "output/K3-native-K3-local-wall-round2.txt",
+      "rawSha256": "781c5783498fa2a836773d5c07bf31b0d2148978414e50359aea655250023618",
+      "reportedBuild": "TWILIGHT PARK / 1.0本地测试 · 20261115K3",
+      "qaLeft": true,
+      "scope": "Local HTTP/native WS, actual keyboard and unmodified game physics.",
+      "errors": [],
+      "runError": null,
+      "provenance": {
+        "sourcePinsEmbeddedInRaw": false,
+        "externallyProvidedContext": {
+          "publicationSha256": "418a0944bd97096721cc52959f45ff61abb6c29839dbc75930a213ecd459fcbb",
+          "gameRulesSha256": "c631aa342c76650615870d91f164adbf6b54c5d37ca4c12b651fd936437d49b4",
+          "basis": "Explicit parent-provided run context; not embedded in the native transcript."
+        },
+        "referenceGameRulesSha256": "24599f0d48ca631e2196e67cd9fe53d57dc394404dbd57f2e121a21bd08e52c4",
+        "matchesReferenceMovementSource": false
+      },
+      "frames": 756,
+      "stateSamples": 122,
+      "invalidFramePairs": [],
+      "phaseMetrics": [
+        {
+          "phase": "idle",
+          "frames": 1,
+          "stateSamples": 1,
+          "intervals": 0,
+          "durationSeconds": 0,
+          "frameDtSeconds": {
+            "mean": null,
+            "p95": null,
+            "max": 0
+          },
+          "maxHorizontalStepMeters": 0,
+          "maxTotalStepMeters": 0,
+          "maxHorizontalExcessMeters": 0,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": null,
+          "largestHorizontalExcess": null,
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "sprint-entry",
+          "frames": 258,
+          "stateSamples": 39,
+          "intervals": 257,
+          "durationSeconds": 8.6249,
+          "frameDtSeconds": {
+            "mean": 0.03355992217898834,
+            "p95": 0.0708000000000011,
+            "max": 0.09590000000000146
+          },
+          "maxHorizontalStepMeters": 0.7640001107790511,
+          "maxTotalStepMeters": 0.7640001107790511,
+          "maxHorizontalExcessMeters": 0.42160009872927817,
+          "excessAbove1cmFrames": 62,
+          "excessAbove10cmFrames": 3,
+          "largestRawStep": {
+            "phase": "sprint-entry",
+            "fromAt": 10753.3,
+            "toAt": 10849.2,
+            "dtSeconds": 0.09590000000000146,
+            "horizontalMeters": 0.7640001107790511,
+            "totalMeters": 0.7640001107790511,
+            "horizontalBudgetMeters": 0.7672000000000117,
+            "totalBudgetMeters": 2.977536706742718,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 7.9666330633893585,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 0,
+              "y": 4.059999942779541,
+              "z": 25.725440066849025
+            },
+            "to": {
+              "x": 0,
+              "y": 4.059999942779541,
+              "z": 24.961439956069974
+            },
+            "context": {
+              "at": 10753.3,
+              "sampleOffsetMs": -95.90000000000146,
+              "phase": "sprint-entry",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": -8
+              },
+              "predictionCorrectionMeters": 4.151942853128157e-8,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "sprint-entry",
+            "fromAt": 6878.5,
+            "toAt": 6915.8,
+            "dtSeconds": 0.03730000000000018,
+            "horizontalMeters": 0.7200000987292796,
+            "totalMeters": 0.7200000987292796,
+            "horizontalBudgetMeters": 0.29840000000000144,
+            "totalBudgetMeters": 1.1581034323410033,
+            "horizontalExcessMeters": 0.42160009872927817,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 19.302951708559682,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 0,
+              "y": 4.014999866485596,
+              "z": 56.617441902497205
+            },
+            "to": {
+              "x": 0,
+              "y": 4.014999866485596,
+              "z": 55.897441803767926
+            },
+            "context": {
+              "at": 6915.8,
+              "sampleOffsetMs": 0,
+              "phase": "sprint-entry",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": -8
+              },
+              "predictionCorrectionMeters": 8.934285632235982e-7,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 8,
+          "largestLegalLongFrameStep": {
+            "phase": "sprint-entry",
+            "fromAt": 10753.3,
+            "toAt": 10849.2,
+            "dtSeconds": 0.09590000000000146,
+            "horizontalMeters": 0.7640001107790511,
+            "totalMeters": 0.7640001107790511,
+            "horizontalBudgetMeters": 0.7672000000000117,
+            "totalBudgetMeters": 2.977536706742718,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 7.9666330633893585,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 0,
+              "y": 4.059999942779541,
+              "z": 25.725440066849025
+            },
+            "to": {
+              "x": 0,
+              "y": 4.059999942779541,
+              "z": 24.961439956069974
+            },
+            "context": {
+              "at": 10753.3,
+              "sampleOffsetMs": -95.90000000000146,
+              "phase": "sprint-entry",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": -8
+              },
+              "predictionCorrectionMeters": 4.151942853128157e-8,
+              "hardSnaps": 0
+            }
+          }
+        },
+        {
+          "phase": "approach-ticket-house",
+          "frames": 50,
+          "stateSamples": 9,
+          "intervals": 49,
+          "durationSeconds": 1.9707999999999992,
+          "frameDtSeconds": {
+            "mean": 0.040220408163265296,
+            "p95": 0.05,
+            "max": 0.05
+          },
+          "maxHorizontalStepMeters": 0.37939732125210673,
+          "maxTotalStepMeters": 0.37939732125210673,
+          "maxHorizontalExcessMeters": 0.023998836158162118,
+          "excessAbove1cmFrames": 8,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "approach-ticket-house",
+            "fromAt": 14407.5,
+            "toAt": 14457.5,
+            "dtSeconds": 0.05,
+            "horizontalMeters": 0.37939732125210673,
+            "totalMeters": 0.37939732125210673,
+            "horizontalBudgetMeters": 0.4,
+            "totalBudgetMeters": 1.5524174696260022,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 7.5879464250421345,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 1.771170923264556,
+              "y": 4.059999942779541,
+              "z": 6.666240170064288
+            },
+            "to": {
+              "x": 2.1505682445166623,
+              "y": 4.059999942779541,
+              "z": 6.666240150339592
+            },
+            "context": {
+              "at": 14407.5,
+              "sampleOffsetMs": -50,
+              "phase": "approach-ticket-house",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 8,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.0015295715655484331,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "approach-ticket-house",
+            "fromAt": 14903.3,
+            "toAt": 14936.6,
+            "dtSeconds": 0.03330000000000109,
+            "horizontalMeters": 0.29039883615817086,
+            "totalMeters": 0.29039883615817086,
+            "horizontalBudgetMeters": 0.26640000000000874,
+            "totalBudgetMeters": 1.0339100347709516,
+            "horizontalExcessMeters": 0.023998836158162118,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 8.720685770515356,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 5.724051627490529,
+              "y": 4.059999942779541,
+              "z": 6.666240120286351
+            },
+            "to": {
+              "x": 6.0144504636487,
+              "y": 4.059999942779541,
+              "z": 6.666240120186579
+            },
+            "context": {
+              "at": 14828.3,
+              "sampleOffsetMs": -108.30000000000109,
+              "phase": "approach-ticket-house",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 8,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.00002364033592473483,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "wall-contact",
+          "frames": 66,
+          "stateSamples": 15,
+          "intervals": 65,
+          "durationSeconds": 3.4374999999999982,
+          "frameDtSeconds": {
+            "mean": 0.052884615384615356,
+            "p95": 0.06670000000000073,
+            "max": 0.075
+          },
+          "maxHorizontalStepMeters": 0.4527608022020755,
+          "maxTotalStepMeters": 0.496104797268723,
+          "maxHorizontalExcessMeters": 0.04360210311286983,
+          "excessAbove1cmFrames": 4,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "wall-contact",
+            "fromAt": 16349.1,
+            "toAt": 16403.2,
+            "dtSeconds": 0.05410000000000036,
+            "horizontalMeters": 0.40358282457644346,
+            "totalMeters": 0.496104797268723,
+            "horizontalBudgetMeters": 0.4328000000000029,
+            "totalBudgetMeters": 0.5410000000000036,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 7.459941304555282,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 9.441639712347081,
+              "y": 4,
+              "z": 5.254827249561371
+            },
+            "to": {
+              "x": 9.441639970156585,
+              "y": 4.288514945158722,
+              "z": 4.85124442498501
+            },
+            "context": {
+              "at": 16403.2,
+              "sampleOffsetMs": 0,
+              "phase": "wall-contact",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 5.139198303222656,
+                "z": -8
+              },
+              "predictionCorrectionMeters": 0.011258706043042046,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "wall-contact",
+            "fromAt": 16440.8,
+            "toAt": 16482.4,
+            "dtSeconds": 0.041600000000002184,
+            "horizontalMeters": 0.3764021031128873,
+            "totalMeters": 0.4261341947248011,
+            "horizontalBudgetMeters": 0.33280000000001747,
+            "totalBudgetMeters": 0.41600000000002185,
+            "horizontalExcessMeters": 0.04360210311286983,
+            "totalExcessMeters": 0.010134194724779222,
+            "horizontalMetresPerSecond": 9.0481274786747,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 9.441640082730398,
+              "y": 4.466646286056818,
+              "z": 4.56377615172936
+            },
+            "to": {
+              "x": 9.441640166663644,
+              "y": 4.666425686110853,
+              "z": 4.187374048616482
+            },
+            "context": {
+              "at": 16403.2,
+              "sampleOffsetMs": -79.20000000000073,
+              "phase": "wall-contact",
+              "action": "jump",
+              "mode": "walk",
+              "grounded": false,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 5.139198303222656,
+                "z": -8
+              },
+              "predictionCorrectionMeters": 0.011258706043042046,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "wall-look-around",
+          "frames": 50,
+          "stateSamples": 13,
+          "intervals": 49,
+          "durationSeconds": 2.7749000000000015,
+          "frameDtSeconds": {
+            "mean": 0.056630612244898,
+            "p95": 0.08330000000000291,
+            "max": 0.09169999999999709
+          },
+          "maxHorizontalStepMeters": 0,
+          "maxTotalStepMeters": 0,
+          "maxHorizontalExcessMeters": 0,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "wall-look-around",
+            "fromAt": 19624.1,
+            "toAt": 19674.1,
+            "dtSeconds": 0.05,
+            "horizontalMeters": 0,
+            "totalMeters": 0,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 1.5,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 9.441640329360961,
+              "y": 4.920000076293945,
+              "z": 1.3149238543648807
+            },
+            "to": {
+              "x": 9.441640329360961,
+              "y": 4.920000076293945,
+              "z": 1.3149238543648807
+            },
+            "context": {
+              "at": 19624.1,
+              "sampleOffsetMs": -50,
+              "phase": "wall-look-around",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.002014832005974945,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "wall-look-around",
+            "fromAt": 19624.1,
+            "toAt": 19674.1,
+            "dtSeconds": 0.05,
+            "horizontalMeters": 0,
+            "totalMeters": 0,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 1.5,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 9.441640329360961,
+              "y": 4.920000076293945,
+              "z": 1.3149238543648807
+            },
+            "to": {
+              "x": 9.441640329360961,
+              "y": 4.920000076293945,
+              "z": 1.3149238543648807
+            },
+            "context": {
+              "at": 19624.1,
+              "sampleOffsetMs": -50,
+              "phase": "wall-look-around",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.002014832005974945,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "wall-backpedal",
+          "frames": 85,
+          "stateSamples": 12,
+          "intervals": 84,
+          "durationSeconds": 2.6209000000000016,
+          "frameDtSeconds": {
+            "mean": 0.03120119047619049,
+            "p95": 0.07079999999999927,
+            "max": 0.09159999999999854
+          },
+          "maxHorizontalStepMeters": 0.08595701014463386,
+          "maxTotalStepMeters": 0.08595701014463386,
+          "maxHorizontalExcessMeters": 0,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "wall-backpedal",
+            "fromAt": 22532.4,
+            "toAt": 22603.2,
+            "dtSeconds": 0.07079999999999927,
+            "horizontalMeters": 0.08595701014463386,
+            "totalMeters": 0.08595701014463386,
+            "horizontalBudgetMeters": 0.5663999999999941,
+            "totalBudgetMeters": 2.1982231369903964,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 1.2140820641897563,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 9.41232808695174,
+              "y": 4.920000076293945,
+              "z": 1.3094495812717626
+            },
+            "to": {
+              "x": 9.326373162961215,
+              "y": 4.920000076293945,
+              "z": 1.3100484425141148
+            },
+            "context": {
+              "at": 22532.4,
+              "sampleOffsetMs": -70.79999999999927,
+              "phase": "wall-backpedal",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": -1.7192251361739335,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.0011803869350309483,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "wall-backpedal",
+            "fromAt": 22474,
+            "toAt": 22503.2,
+            "dtSeconds": 0.02920000000000073,
+            "horizontalMeters": 0.005962423483073384,
+            "totalMeters": 0.005962423483073384,
+            "horizontalBudgetMeters": 0.23360000000000583,
+            "totalBudgetMeters": 0.906611802261608,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.20419258503675464,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 9.441640329360961,
+              "y": 4.920000076293945,
+              "z": 1.3149238543648807
+            },
+            "to": {
+              "x": 9.440252116744533,
+              "y": 4.920000076293945,
+              "z": 1.3091252890661973
+            },
+            "context": {
+              "at": 22532.4,
+              "sampleOffsetMs": 29.200000000000728,
+              "phase": "wall-backpedal",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": -1.7192251361739335,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.0011803869350309483,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "wall-slide",
+          "frames": 68,
+          "stateSamples": 9,
+          "intervals": 67,
+          "durationSeconds": 1.8790999999999984,
+          "frameDtSeconds": {
+            "mean": 0.02804626865671638,
+            "p95": 0.033400000000001456,
+            "max": 0.0375
+          },
+          "maxHorizontalStepMeters": 0.014400482177734568,
+          "maxTotalStepMeters": 0.014400482177734568,
+          "maxHorizontalExcessMeters": 0,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "wall-slide",
+            "fromAt": 26915.7,
+            "toAt": 26949,
+            "dtSeconds": 0.033299999999999275,
+            "horizontalMeters": 0.014400482177734568,
+            "totalMeters": 0.014400482177734568,
+            "horizontalBudgetMeters": 0.2663999999999942,
+            "totalBudgetMeters": 1.033910034770895,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.4324469122442907,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 9.274556936180222,
+              "y": 4.908805902928481,
+              "z": 1.3080112003382194
+            },
+            "to": {
+              "x": 9.260492915983935,
+              "y": 4.90880590292846,
+              "z": 1.3111059091887722
+            },
+            "context": {
+              "at": 26886.5,
+              "sampleOffsetMs": -62.5,
+              "phase": "wall-slide",
+              "action": null,
+              "mode": "walk",
+              "grounded": false,
+              "blocked": "w1:common:authored structural piece E2_ticket_house_east front beneath reveal:2100",
+              "velocity": {
+                "x": 0,
+                "y": -30,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 7.779397199932341e-11,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "wall-slide",
+            "fromAt": 25128.2,
+            "toAt": 25153.2,
+            "dtSeconds": 0.025,
+            "horizontalMeters": 3.4493060643252917e-11,
+            "totalMeters": 9.544854228786548e-7,
+            "horizontalBudgetMeters": 0.2,
+            "totalBudgetMeters": 0.7762087348130011,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 1.3797224257301166e-9,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 9.274801869083978,
+              "y": 4.90881021797724,
+              "z": 1.3091243070920702
+            },
+            "to": {
+              "x": 9.27480186907711,
+              "y": 4.9088092634918175,
+              "z": 1.3091243070582677
+            },
+            "context": {
+              "at": 25153.2,
+              "sampleOffsetMs": 0,
+              "phase": "wall-slide",
+              "action": null,
+              "mode": "walk",
+              "grounded": false,
+              "blocked": "w1:common:authored structural piece E2_ticket_house_east front opening transom:2504",
+              "velocity": {
+                "x": 0,
+                "y": -30,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.000003360563412455967,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "stop-wall-slide",
+          "frames": 51,
+          "stateSamples": 7,
+          "intervals": 50,
+          "durationSeconds": 1.4123999999999979,
+          "frameDtSeconds": {
+            "mean": 0.02824799999999996,
+            "p95": 0.033400000000001456,
+            "max": 0.033400000000001456
+          },
+          "maxHorizontalStepMeters": 0.0036358959788582094,
+          "maxTotalStepMeters": 0.0036358959788582094,
+          "maxHorizontalExcessMeters": 0.0036358959788582094,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "stop-wall-slide",
+            "fromAt": 27044.9,
+            "toAt": 27074,
+            "dtSeconds": 0.029099999999998544,
+            "horizontalMeters": 0.0036358959788582094,
+            "totalMeters": 0.0036358959788582094,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.8729999999999563,
+            "horizontalExcessMeters": 0.0036358959788582094,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.12494487899857015,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 9.260492915978416,
+              "y": 4.908805902928427,
+              "z": 1.3111059091636919
+            },
+            "to": {
+              "x": 9.264043860580257,
+              "y": 4.908805902928422,
+              "z": 1.3103245436898359
+            },
+            "context": {
+              "at": 27099,
+              "sampleOffsetMs": 25,
+              "phase": "stop-wall-slide",
+              "action": null,
+              "mode": "walk",
+              "grounded": false,
+              "blocked": "w1:common:authored structural piece E2_ticket_house_east front beneath reveal:2100",
+              "velocity": {
+                "x": 0,
+                "y": -30,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.008383468161124305,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "stop-wall-slide",
+            "fromAt": 27044.9,
+            "toAt": 27074,
+            "dtSeconds": 0.029099999999998544,
+            "horizontalMeters": 0.0036358959788582094,
+            "totalMeters": 0.0036358959788582094,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 0.8729999999999563,
+            "horizontalExcessMeters": 0.0036358959788582094,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.12494487899857015,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 9.260492915978416,
+              "y": 4.908805902928427,
+              "z": 1.3111059091636919
+            },
+            "to": {
+              "x": 9.264043860580257,
+              "y": 4.908805902928422,
+              "z": 1.3103245436898359
+            },
+            "context": {
+              "at": 27099,
+              "sampleOffsetMs": 25,
+              "phase": "stop-wall-slide",
+              "action": null,
+              "mode": "walk",
+              "grounded": false,
+              "blocked": "w1:common:authored structural piece E2_ticket_house_east front beneath reveal:2100",
+              "velocity": {
+                "x": 0,
+                "y": -30,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.008383468161124305,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        },
+        {
+          "phase": "walk-away-from-wall",
+          "frames": 72,
+          "stateSamples": 9,
+          "intervals": 71,
+          "durationSeconds": 1.9207999999999992,
+          "frameDtSeconds": {
+            "mean": 0.027053521126760554,
+            "p95": 0.0375,
+            "max": 0.05829999999999927
+          },
+          "maxHorizontalStepMeters": 0.4399602727697461,
+          "maxTotalStepMeters": 1.0096995646295714,
+          "maxHorizontalExcessMeters": 0.0230068414159956,
+          "excessAbove1cmFrames": 8,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "walk-away-from-wall",
+            "fromAt": 28669.8,
+            "toAt": 28728.1,
+            "dtSeconds": 0.05829999999999927,
+            "horizontalMeters": 0.4399602727697461,
+            "totalMeters": 1.0096995646295714,
+            "horizontalBudgetMeters": 0.46639999999999415,
+            "totalBudgetMeters": 1.810118769583896,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 7.546488383700714,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 9.480147496993322,
+              "y": 4.908805902928407,
+              "z": 2.242325199335811
+            },
+            "to": {
+              "x": 9.574696342521342,
+              "y": 4,
+              "z": 2.6720059615592877
+            },
+            "context": {
+              "at": 28794.8,
+              "sampleOffsetMs": 66.70000000000073,
+              "phase": "walk-away-from-wall",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 1.7192251361735091,
+                "y": 0,
+                "z": 7.813082933845585
+              },
+              "predictionCorrectionMeters": 0.01922301516992822,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "walk-away-from-wall",
+            "fromAt": 29003.1,
+            "toAt": 29032.3,
+            "dtSeconds": 0.02920000000000073,
+            "horizontalMeters": 0.25660684141600143,
+            "totalMeters": 0.25660684141600143,
+            "horizontalBudgetMeters": 0.23360000000000583,
+            "totalBudgetMeters": 0.906611802261608,
+            "horizontalExcessMeters": 0.0230068414159956,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 8.787905527945036,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 10.046937254755782,
+              "y": 4,
+              "z": 4.818122446904275
+            },
+            "to": {
+              "x": 10.102082871251492,
+              "y": 4,
+              "z": 5.068733763573745
+            },
+            "context": {
+              "at": 29003.1,
+              "sampleOffsetMs": -29.200000000000728,
+              "phase": "walk-away-from-wall",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 1.7192251361735076,
+                "y": 0,
+                "z": 7.813082933845596
+              },
+              "predictionCorrectionMeters": 0.0023943415542932614,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 1,
+          "largestLegalLongFrameStep": {
+            "phase": "walk-away-from-wall",
+            "fromAt": 28669.8,
+            "toAt": 28728.1,
+            "dtSeconds": 0.05829999999999927,
+            "horizontalMeters": 0.4399602727697461,
+            "totalMeters": 1.0096995646295714,
+            "horizontalBudgetMeters": 0.46639999999999415,
+            "totalBudgetMeters": 1.810118769583896,
+            "horizontalExcessMeters": 0,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 7.546488383700714,
+            "reverseAlongApproximateInputMeters": 0,
+            "from": {
+              "x": 9.480147496993322,
+              "y": 4.908805902928407,
+              "z": 2.242325199335811
+            },
+            "to": {
+              "x": 9.574696342521342,
+              "y": 4,
+              "z": 2.6720059615592877
+            },
+            "context": {
+              "at": 28794.8,
+              "sampleOffsetMs": 66.70000000000073,
+              "phase": "walk-away-from-wall",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 1.7192251361735091,
+                "y": 0,
+                "z": 7.813082933845585
+              },
+              "predictionCorrectionMeters": 0.01922301516992822,
+              "hardSnaps": 0
+            }
+          }
+        },
+        {
+          "phase": "stop-after-wall-exit",
+          "frames": 55,
+          "stateSamples": 8,
+          "intervals": 54,
+          "durationSeconds": 1.608300000000003,
+          "frameDtSeconds": {
+            "mean": 0.029783333333333398,
+            "p95": 0.0375,
+            "max": 0.04159999999999855
+          },
+          "maxHorizontalStepMeters": 0.0008106420061846464,
+          "maxTotalStepMeters": 0.0008106420061846464,
+          "maxHorizontalExcessMeters": 0.0008106420061846464,
+          "excessAbove1cmFrames": 0,
+          "excessAbove10cmFrames": 0,
+          "largestRawStep": {
+            "phase": "stop-after-wall-exit",
+            "fromAt": 30453.1,
+            "toAt": 30490.7,
+            "dtSeconds": 0.03760000000000218,
+            "horizontalMeters": 0.0008106420061846464,
+            "totalMeters": 0.0008106420061846464,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 1.1280000000000654,
+            "horizontalExcessMeters": 0.0008106420061846464,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.021559627824058496,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 12.425512526690568,
+              "y": 4,
+              "z": 10.341934484169707
+            },
+            "to": {
+              "x": 12.426150093684964,
+              "y": 4,
+              "z": 10.342435132539173
+            },
+            "context": {
+              "at": 30490.7,
+              "sampleOffsetMs": 0,
+              "phase": "stop-after-wall-exit",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.001775982246808497,
+              "hardSnaps": 0
+            }
+          },
+          "largestHorizontalExcess": {
+            "phase": "stop-after-wall-exit",
+            "fromAt": 30453.1,
+            "toAt": 30490.7,
+            "dtSeconds": 0.03760000000000218,
+            "horizontalMeters": 0.0008106420061846464,
+            "totalMeters": 0.0008106420061846464,
+            "horizontalBudgetMeters": 0,
+            "totalBudgetMeters": 1.1280000000000654,
+            "horizontalExcessMeters": 0.0008106420061846464,
+            "totalExcessMeters": 0,
+            "horizontalMetresPerSecond": 0.021559627824058496,
+            "reverseAlongApproximateInputMeters": null,
+            "from": {
+              "x": 12.425512526690568,
+              "y": 4,
+              "z": 10.341934484169707
+            },
+            "to": {
+              "x": 12.426150093684964,
+              "y": 4,
+              "z": 10.342435132539173
+            },
+            "context": {
+              "at": 30490.7,
+              "sampleOffsetMs": 0,
+              "phase": "stop-after-wall-exit",
+              "action": null,
+              "mode": "walk",
+              "grounded": true,
+              "blocked": null,
+              "velocity": {
+                "x": 0,
+                "y": 0,
+                "z": 0
+              },
+              "predictionCorrectionMeters": 0.001775982246808497,
+              "hardSnaps": 0
+            }
+          },
+          "absoluteHalfMetreDetectorFalsePositiveCount": 0,
+          "largestLegalLongFrameStep": null
+        }
+      ],
+      "stops": [
+        {
+          "phase": "stop-wall-slide",
+          "strictKeyUpAt": null,
+          "strictKeyUpDisplacementMeters": null,
+          "timeProvenance": "Raw transcript has no keyboard-event timestamps. First RAF frame after the post-key-up phase marker is the measured origin.",
+          "firstObservedAt": 27044.9,
+          "lastObservedAt": 28457.3,
+          "firstBody": {
+            "x": 9.260492915978416,
+            "y": 4.908805902928427,
+            "z": 1.3111059091636919
+          },
+          "lastBody": {
+            "x": 9.27455692583693,
+            "y": 4.908805902928407,
+            "z": 1.3080112025547188
+          },
+          "maxHorizontalExcursionFromFirstStopFrameMeters": 0.014400471599776999,
+          "horizontalEndpointDriftMeters": 0.014400471599776999,
+          "verticalEndpointChangeMeters": -2.042810365310288e-14,
+          "preMarkerFrame": {
+            "at": 27007.3,
+            "phase": "wall-slide",
+            "p": {
+              "x": 9.260492915979981,
+              "y": 4.908805902928436,
+              "z": 1.3111059091708064
+            },
+            "gapToFirstStopFrameMs": 37.60000000000218,
+            "displacementToFirstStopFrameMeters": 7.284619844475677e-12
+          },
+          "firstState": {
+            "at": 27099,
+            "sampleOffsetMs": 54.099999999998545,
+            "phase": "stop-wall-slide",
+            "action": null,
+            "mode": "walk",
+            "grounded": false,
+            "blocked": "w1:common:authored structural piece E2_ticket_house_east front beneath reveal:2100",
+            "velocity": {
+              "x": 0,
+              "y": -30,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 0.008383468161124305,
+            "hardSnaps": 0
+          },
+          "lastState": {
+            "at": 28390.6,
+            "sampleOffsetMs": -66.70000000000073,
+            "phase": "stop-wall-slide",
+            "action": null,
+            "mode": "walk",
+            "grounded": false,
+            "blocked": "w1:common:authored structural piece E2_ticket_house_east front beneath reveal:2100",
+            "velocity": {
+              "x": 0,
+              "y": -30,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 2.060991415456949e-8,
+            "hardSnaps": 0
+          },
+          "verticalIsNotCountedAsStopSlide": true
+        },
+        {
+          "phase": "stop-after-wall-exit",
+          "strictKeyUpAt": null,
+          "strictKeyUpDisplacementMeters": null,
+          "timeProvenance": "Raw transcript has no keyboard-event timestamps. First RAF frame after the post-key-up phase marker is the measured origin.",
+          "firstObservedAt": 30453.1,
+          "lastObservedAt": 32061.4,
+          "firstBody": {
+            "x": 12.425512526690568,
+            "y": 4,
+            "z": 10.341934484169707
+          },
+          "lastBody": {
+            "x": 12.42754689706272,
+            "y": 4,
+            "z": 10.343531969953416
+          },
+          "maxHorizontalExcursionFromFirstStopFrameMeters": 0.0025866239850901337,
+          "horizontalEndpointDriftMeters": 0.0025866239850901337,
+          "verticalEndpointChangeMeters": 0,
+          "preMarkerFrame": {
+            "at": 30419.8,
+            "phase": "walk-away-from-wall",
+            "p": {
+              "x": 12.425512526690568,
+              "y": 4,
+              "z": 10.34130324191255
+            },
+            "gapToFirstStopFrameMs": 33.29999999999927,
+            "displacementToFirstStopFrameMeters": 0.0006312422571568277
+          },
+          "firstState": {
+            "at": 30490.7,
+            "sampleOffsetMs": 37.60000000000218,
+            "phase": "stop-after-wall-exit",
+            "action": null,
+            "mode": "walk",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 0.001775982246808497,
+            "hardSnaps": 0
+          },
+          "lastState": {
+            "at": 32032.3,
+            "sampleOffsetMs": -29.100000000002183,
+            "phase": "stop-after-wall-exit",
+            "action": null,
+            "mode": "walk",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 3.5838926066771276e-10,
+            "hardSnaps": 0
+          },
+          "verticalIsNotCountedAsStopSlide": true
+        }
+      ],
+      "jump": {
+        "locallyPredictedAttempts": 2,
+        "confirmedAttempts": 2,
+        "rejectedAttempts": 0,
+        "timeouts": 0,
+        "finalPendingRequestId": null,
+        "jumpActionSamples": 8,
+        "observedJumpSegments": 2,
+        "uniqueActionIds": null,
+        "segmentCountIsNotRequestCount": true
+      },
+      "busy": {
+        "observedUiMutationCount": 0,
+        "uniqueExactUiObservations": 0,
+        "wireBusyRejectionCount": null,
+        "reason": "Notices are UI observations; the transcript records neither incoming busy packets nor per-result rejection reasons. Jump-rejection counters above are independent measured totals.",
+        "observations": []
+      },
+      "groundedByPhase": [
+        {
+          "phase": "idle",
+          "samples": 1,
+          "groundedTrue": 1,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "sprint-entry",
+          "samples": 39,
+          "groundedTrue": 39,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "approach-ticket-house",
+          "samples": 9,
+          "groundedTrue": 9,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "wall-contact",
+          "samples": 15,
+          "groundedTrue": 11,
+          "groundedFalse": 4,
+          "jumpActionSamples": 8,
+          "minVerticalVelocity": -2.6800003051757812
+        },
+        {
+          "phase": "wall-look-around",
+          "samples": 13,
+          "groundedTrue": 13,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        },
+        {
+          "phase": "wall-backpedal",
+          "samples": 12,
+          "groundedTrue": 3,
+          "groundedFalse": 9,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": -30
+        },
+        {
+          "phase": "wall-slide",
+          "samples": 9,
+          "groundedTrue": 0,
+          "groundedFalse": 9,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": -30
+        },
+        {
+          "phase": "stop-wall-slide",
+          "samples": 7,
+          "groundedTrue": 0,
+          "groundedFalse": 7,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": -30
+        },
+        {
+          "phase": "walk-away-from-wall",
+          "samples": 9,
+          "groundedTrue": 8,
+          "groundedFalse": 1,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": -30
+        },
+        {
+          "phase": "stop-after-wall-exit",
+          "samples": 8,
+          "groundedTrue": 8,
+          "groundedFalse": 0,
+          "jumpActionSamples": 0,
+          "minVerticalVelocity": 0
+        }
+      ],
+      "blockedGravityAccumulation": {
+        "sampleIntervals": 19,
+        "observedDurationSeconds": 4.116500000000004,
+        "worstVerticalVelocity": -30,
+        "first": {
+          "fromAt": 23428.3,
+          "toAt": 23644.8,
+          "phase": "wall-backpedal",
+          "p": {
+            "x": 9.274801869052935,
+            "y": 4.914167994720174,
+            "z": 1.3091243069392546
+          },
+          "velocityY": -13.327197074890137,
+          "blocked": "w1:common:authored structural piece E2_ticket_house_east front beneath reveal:2100"
+        },
+        "last": {
+          "fromAt": 28161.5,
+          "toAt": 28390.6,
+          "phase": "stop-wall-slide",
+          "p": {
+            "x": 9.274556936167736,
+            "y": 4.908805902928407,
+            "z": 1.3080112002814828
+          },
+          "velocityY": -30,
+          "blocked": "w1:common:authored structural piece E2_ticket_house_east front beneath reveal:2100"
+        }
+      },
+      "wall": {
+        "fixture": "East ticket front: outward street normal is +Z; this direction label is not a global park rule.",
+        "phaseDirections": [
+          {
+            "phase": "wall-backpedal",
+            "stateSamples": 12,
+            "yaw": -2.9250000000000007,
+            "fixtureInput": {
+              "forward": -1,
+              "strafe": 0,
+              "speed": 8
+            },
+            "approximateWorldDirection": {
+              "x": -0.21490314202168623,
+              "z": -0.9766353667306991
+            },
+            "projectionOnTicketStreetOutwardNormal": -0.9766353667306991,
+            "interpretation": "Input points toward the ticket facade; collision stopping is expected.",
+            "sampledHorizontalDisplacementMeters": 0.13754693992302477
+          },
+          {
+            "phase": "wall-slide",
+            "stateSamples": 9,
+            "yaw": -2.9250000000000007,
+            "fixtureInput": {
+              "forward": -1,
+              "strafe": 1,
+              "speed": 8
+            },
+            "approximateWorldDirection": {
+              "x": -0.842544959583718,
+              "z": -0.5386260215400579
+            },
+            "projectionOnTicketStreetOutwardNormal": -0.5386260215400579,
+            "interpretation": "Input points toward the ticket facade; collision stopping is expected.",
+            "sampledHorizontalDisplacementMeters": 0.0011397361755370648
+          },
+          {
+            "phase": "walk-away-from-wall",
+            "stateSamples": 9,
+            "yaw": -2.9250000000000007,
+            "fixtureInput": {
+              "forward": 1,
+              "strafe": 0,
+              "speed": 8
+            },
+            "approximateWorldDirection": {
+              "x": 0.21490314202168623,
+              "z": 0.9766353667306991
+            },
+            "projectionOnTicketStreetOutwardNormal": 0.9766353667306991,
+            "interpretation": "Input points outward toward the street.",
+            "sampledHorizontalDisplacementMeters": 9.171070298569933
+          }
+        ],
+        "exit": {
+          "from": {
+            "x": 9.274556936167736,
+            "y": 4.908805902928407,
+            "z": 1.3080112002814828
+          },
+          "to": {
+            "x": 12.427546897273425,
+            "y": 4,
+            "z": 10.343531970118871
+          },
+          "horizontalMeters": 9.56984750542014,
+          "outwardMetresAlongPositiveZ": 9.035520769837388,
+          "sidewaysMetresAlongX": 3.152989961105689,
+          "verticalChangeMeters": -0.9088059029284068,
+          "projectionAlongObservedWInputMeters": 9.501996590057432,
+          "lastState": {
+            "at": 31598.9,
+            "sampleOffsetMs": -102.80000004768226,
+            "phase": "stop-after-wall-exit",
+            "action": null,
+            "mode": "walk",
+            "grounded": true,
+            "blocked": null,
+            "velocity": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            },
+            "predictionCorrectionMeters": 2.7326699580079655e-8,
+            "hardSnaps": 0
+          }
+        }
+      },
+      "acceptance": {
+        "finalGameAccepted": false,
+        "requiresNewMovementRun": true,
+        "requiresReview": true,
+        "reason": "These source pins do not cover the currently corrected movement code. Do not relabel old-skin observations as final K3 acceptance."
+      },
+      "limits": [
+        "Keyboard-event times and exact per-frame simulation delta are absent. Post-key-up phase measurements exclude any movement before their first captured RAF frame.",
+        "Per-frame speed budgets use actual RAF intervals and the documented held-Shift fixture speeds (8m/s ground,20m/s flight,12m/s vertical flight). Excess is a diagnostic requiring review, not proof of teleportation.",
+        "State/action/yaw/grounded samples are approximately200ms apart. Action kind may be a string; jump segments cannot replace request counters, and sampled yaw makes direction estimates approximate.",
+        "Long-frame displacement within its time budget is not a position warp. Vertical jump/fall/broom motion is reported separately from horizontal stop slide.",
+        "No new browser, network, gameplay source change or regression suite was executed by this extractor."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-11-15T14:55:32.882Z",
+  "helper": {
+    "file": "dev/k3-native-moving-cast.cjs",
+    "sha256": "0c6b19ada2c478240b3939aa98533f77932124ba8975d206056d694550c954fb",
+    "previousFile": "output/K3-native-moving-cast-995466-before-first-person.cjs.txt",
+    "previousSha256": "995466eb2b269da9d8a44fac1cf656df74ba0b71b4538d6b1aa87681b7fc112b"
+  },
+  "sourceOnlyQA": true,
+  "marker": "about:blank#aim-reticle-look-only-first-person",
+  "actualBrowserRunByThisAgent": false,
+  "realViewControl": "Optional first-person mode presses V when the actual view is third person, then waits for a recorded first-person hidden idle with four camera-local arm joints.",
+  "addedObservations": [
+    "frames.firstPerson from actual cameraStats",
+    "frames.firstPersonHands root existence, local/effective visibility and four local joint quaternions",
+    "states.firstPersonHands at existing snapshot times"
+  ],
+  "originalFields": "bodyPosition, bodyQuaternion, visible and arms still describe the actual third-person actor, including when that actor is hidden in first-person view.",
+  "defaultControlRouteByteIdentical": true,
+  "summaryFunctionByteIdentical": true,
+  "targetedTests": {
+    "passed": 7,
+    "failed": 0,
+    "log": "output/K3-native-cast-first-person-helper-focused-tests.log",
+    "logSha256": "65f80448af881c1ec0809e5ad0df990669dd4c8dd7feb3e7fd84ae6d2ee16536",
+    "syntaxPassed": true
+  },
+  "protectedFiles": [
+    {
+      "file": "src/avatar.js",
+      "sha256": "257b7bb4a47fad06969a26a94704f1db8554d11755a92cc579d9077995020340"
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "a51eb941ee7ec81eeba8f7209806b29b9ef2ca3922164b4f824e0ddb528a1858"
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "d068e47e1e9225d7502ce475fc757b7c25fbfa6459b6530c597e64f14dbdeedd"
+    },
+    {
+      "file": "tools/freeze-world-v1-k3.mjs",
+      "sha256": "89779c7de6a0f3a22ec17b32c50fbb88a71757a642d8446ef8aa6c768d8013f2"
+    },
+    {
+      "file": "dev/k3-review-freeze.mjs",
+      "sha256": "52df4abf6cda1cb918c2a96f3ff164a41dc0ccfc23a2e7132c49c07cd5e9363b"
+    }
+  ],
+  "limitations": [
+    "This is QA preparation, not a native recording or pixel-quality acceptance.",
+    "The default route remains third person unless the game itself reports a different view; actual controls and screenshot first-person flags identify the observed mode.",
+    "No game input state, pose, simulation clock or camera transform is injected."
+  ]
+}

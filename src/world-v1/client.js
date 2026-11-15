@@ -441,12 +441,15 @@ async function boot(){
   const interactionReady=Promise.all([loadElementCombatView({stage,world:api.world}).then(v=>combatView=v),loadIndoorGamesGView({stage,world:api.world,deferInitial:true}).then(v=>indoorGView=v)]);
   await Promise.all([sceneryReady,interactionReady,loadSkeletonArt({renderer:stage.renderer}),loadBroomArt({renderer:stage.renderer}),effects.loadArt(),castView?.loadServices(entranceStaff(api.npcs,api.world.park?.arrivalSpawn))]);stage.spiritsLayout=api.world.spirits;createNPCs();activityView=createVisitorActivitiesView({stage,art:namedArt,getNPC:id=>npcActors.get(id)?.avatar,getPlayerHand:id=>{const avatar=id===self?.id&&firstPerson&&!photographCamera?firstHands:actors.get(id)?.avatar;return avatar?{position:avatar.getHandPosition('right',new THREE.Vector3()),quaternion:avatar.getHandQuaternion('right',new THREE.Quaternion())}:null;}});
   indoorGView?.setMuted($('#mute').checked);
-  lakeView=api.world.lakeLife?createLakeShowView(stage.scene):null;await lakeView?.prewarm(stage.renderer,stage.camera,stage.scene);
-  await effects.prewarm(stage.renderer,stage.camera);
+  lakeView=api.world.lakeLife?createLakeShowView(stage.scene):null;await lakeView?.prewarm(stage,stage.camera,stage.scene);
+  await effects.prewarm(stage,stage.camera);
   const character=[...npcActors.values()].find(n=>n.avatar)?.avatar.group;
-  if(character)await stage.renderer.compileAsync(character,stage.camera,stage.scene);
-  await stage.renderer.compileAsync(firstHands.group,stage.camera,stage.scene);
+  if(character)await stage.compileAsync(character,stage.camera,stage.scene);
+  await stage.compileAsync(firstHands.group,stage.camera,stage.scene);
   fishingView=await loadFishingView({scene:stage.scene,renderer:stage.renderer,getState:()=>({myId:self?.id,time:now()})});
+  // Include live derived ghosts and hidden night-light pools, which are outside
+  // individual glTF warmup scopes. Compilation also visits hidden scene nodes.
+  await stage.compileAsync(stage.scene,stage.camera);
   $('.load-bar i').style.width='100%';$('#load-text').textContent='场景与人物已准备好';$('#enter').disabled=false;$('#enter').textContent='进入乐园';ready=true;
   buildMap();
   $('#enter').onclick=async()=>{if(!ready)return;audio.unlock();fireworksAudio.unlock();indoorView?.unlock();indoorGView?.unlock();$('#enter').disabled=true;$('#enter').textContent='正在入园';try{await connect();playing=true;$('#loading').hidden=true;document.body.classList.add('playing');stage.stream(new THREE.Vector3(self.position.x,self.position.y,self.position.z)).catch(console.error);$('#game').focus();}catch(error){notify(error.message,8000);$('#enter').disabled=false;$('#enter').textContent='重新连接';}};

@@ -1,0 +1,50 @@
+{
+  "checkedAt": "2026-11-15T09:37:01.236Z",
+  "passed": true,
+  "sourceStable": true,
+  "files": [
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "c098561b06965bc8330b34afeb7ec9f86230f536c7f0c61c914d66cf5d917a85"
+    },
+    {
+      "file": "src/world-v1/camera-comfort.js",
+      "sha256": "cb8214b582b36704e37deaafe68e8d9724a8608c9fbda6b844cdffd4edb7c38a"
+    },
+    {
+      "file": "src/world-v1/chase-camera.js",
+      "sha256": "7e0c5da555f25b9b46e98f6db3fbc7079fbbaf50836e94396474a130fa3592c5"
+    },
+    {
+      "file": "tests/world-v1-chase-camera.test.mjs",
+      "sha256": "0ad9f6a6409e458d358d41e2c993bbc7b16aef0308f3327a8635f510e35dc048"
+    }
+  ],
+  "focusedTests": {
+    "passed": 25,
+    "failed": 0,
+    "log": "output/K3-camera-focused-tests.log"
+  },
+  "geometryAndQualityUnchanged": true,
+  "changes": [
+    "prefilter hidden meshes and occupied vehicle before exact triangle raycasts; preserve layer31 proxies",
+    "reuse camera ray hit arrays/vectors and terrain sample point",
+    "bound side avoidance turns to1.8rad/sec and.09rad maximum per long frame; retest actual intermediate angle",
+    "clamp shoulder target from actual head anchor before beginning the boom",
+    "never force a minimum camera distance through near hits; allow zero arm length and preserve view direction",
+    "read-only cameraStats collision and side diagnostics"
+  ],
+  "benchmark": {
+    "report": "output/K3-camera-query-benchmark-verification.json",
+    "meanBeforeMs": 10.200273600000003,
+    "meanAfterMs": 0.0061835999999912015,
+    "scope": "Synthetic Node CPU raycast benchmark isolates hidden loaded geometry. Before raycasts every mesh then filters the hit; after prefilters and executes the production camera probe including twelve floor calls. This is not the real game scene, browser/GPU, network or a frame-rate claim."
+  },
+  "nativeBrowserTestedByThisAgent": false,
+  "servicesChanged": false,
+  "artOrManifestChanged": false,
+  "limits": [
+    "Synthetic Node fixture timings do not measure the actual world or GPU. Root must compare the native game under equivalent load.",
+    "Real radial obstruction can still require immediate contraction to remain outside geometry; lateral avoidance is bounded and explicitly collision tested."
+  ]
+}

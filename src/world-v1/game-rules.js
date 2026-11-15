@@ -156,7 +156,7 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
   const locked=busy&&!a.element&&!['jump','broom-takeoff','broom-land'].includes(a.kind)||busy&&a.kind==='broom-land'&&a.groundContact,broomLocked=busy&&a.kind==='broom-takeoff'&&time<a.effectAt;
   let forward=locked||broomLocked?0:v.forward,strafe=locked||broomLocked?0:v.strafe,n=Math.hypot(forward,strafe);if(n>1){forward/=n;strafe/=n;}
   const speed=p.mode==='fly'?(v.sprint?WORLD_LIMITS.flySprintSpeed:WORLD_LIMITS.flySpeed):p.mode==='swim'||p.mode==='dive'?(v.sprint?WORLD_LIMITS.swimSprintSpeed:WORLD_LIMITS.swimSpeed):v.sprint?WORLD_LIMITS.sprintSpeed:WORLD_LIMITS.walkSpeed;
-  let next={x:p.position.x+(-Math.sin(p.yaw)*forward+Math.cos(p.yaw)*strafe)*speed*dt,y:p.position.y,z:p.position.z+(-Math.cos(p.yaw)*forward-Math.sin(p.yaw)*strafe)*speed*dt},airborne=false;
+  let next={x:p.position.x+(-Math.sin(p.yaw)*forward+Math.cos(p.yaw)*strafe)*speed*dt,y:p.position.y,z:p.position.z+(-Math.cos(p.yaw)*forward-Math.sin(p.yaw)*strafe)*speed*dt},airborne=false,walkIntent=null,walkPlan=null;
   if(a?.kind==='broom-takeoff'&&time>=a.effectAt&&!a.liftCompleted){p.mode='fly';const progress=clamp((time-a.effectAt)/.8,0,1);next.y=Math.max(p.position.y,a.origin.y+1.6*progress);if(progress===1)a.liftCompleted=true;}
   else if(a?.kind==='broom-land'&&(!a.groundContact||busy)){
     if(a.groundContact){p.mode='walk';next={...a.target};}
@@ -164,16 +164,28 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
       else{airborne=true;next.y=Math.max(floor.height,p.position.y-Math.max(.2,a.landingSpeed)*dt);a.target={...next,y:floor.height};if(next.y<=floor.height+.005){a.groundContact=true;a.effectAt=time;a.recoverAt=time+.15;a.endAt=time+.9;p.mode='walk';}else{a.effectAt=time+(next.y-floor.height)/Math.max(.2,a.landingSpeed);a.recoverAt=a.effectAt+.15;a.endAt=a.recoverAt+.75;}}}
   }else if(p.mode==='fly'||p.mode==='dive')next.y+=(locked?0:v.lift)*(p.mode==='fly'?(v.sprint?WORLD_LIMITS.flySprintLiftSpeed:WORLD_LIMITS.flyLiftSpeed):(v.sprint?WORLD_LIMITS.swimSprintLiftSpeed:WORLD_LIMITS.swimLiftSpeed))*dt;
   else if(p.mode==='walk'){
-    const ground=getWorldSurface(next,environment),jump=busy&&a.kind==='jump'&&time>=a.effectAt&&time<a.recoverAt;
-    if(jump){const age=time-a.effectAt;next.y=a.origin.y+Math.max(0,6*age-8*age*age);p.velocity.y=6-16*age;airborne=true;p.grounded=false;}
-    else if(ground&&(p.grounded&&p.position.y-ground.height<=.7||p.position.y<=ground.height+CONTACT_SKIN)){next.y=ground.height;p.velocity.y=0;p.grounded=true;}
-    else{p.velocity.y=Math.max(-30,p.velocity.y-18*dt);next.y+=p.velocity.y*dt;airborne=true;p.grounded=false;}
+    const jump=busy&&a.kind==='jump'&&time>=a.effectAt&&time<a.recoverAt;
+    // A blocked diagonal may aim at a different floor from its X/Z slide.
+    // Plan every path from the original foot/velocity, not a failed path's
+    // already-lowered Y, and commit vertical state only for the chosen path.
+    walkIntent=horizontal=>{
+      const position={...horizontal,y:p.position.y},ground=getWorldSurface(position,environment);
+      if(jump){const age=time-a.effectAt;position.y=a.origin.y+Math.max(0,6*age-8*age*age);return{position,velocityY:6-16*age,airborne:true,grounded:false};}
+      if(ground&&(p.grounded&&p.position.y-ground.height<=.7||p.position.y<=ground.height+CONTACT_SKIN)){position.y=ground.height;return{position,velocityY:0,airborne:false,grounded:true};}
+      const velocityY=Math.max(-30,p.velocity.y-18*dt);position.y+=velocityY*dt;return{position,velocityY,airborne:true,grounded:false};
+    };
+    walkPlan=walkIntent(next);next=walkPlan.position;airborne=walkPlan.airborne;
   }
   const previous={...p.position},landing=p.action?.kind==='broom-land'&&!p.action.groundContact,takeoff=busy&&a?.kind==='broom-takeoff'&&time>=a.effectAt&&time<a.recoverAt,transition=landing||takeoff,stepMode=transition?'walk':p.mode;let result=resolveWorldStep(p.position,next,{...environment,mode:stepMode,radius,bodyHeight,airborne:airborne||takeoff});
-  if(result.blocked){const slides=[];if(next.x!==p.position.x&&next.z!==p.position.z)slides.push({...next,z:p.position.z},{...next,x:p.position.x});if(next.y!==p.position.y&&(airborne||p.mode==='fly'||p.mode==='dive'))slides.push({...p.position,y:next.y},{...next,y:p.position.y});for(const slide of slides){const r=resolveWorldStep(p.position,slide,{...environment,mode:p.mode,radius,bodyHeight,airborne}),progress=(r.position.x-p.position.x)*(slide.x-p.position.x)+(r.position.y-p.position.y)*(slide.y-p.position.y)+(r.position.z-p.position.z)*(slide.z-p.position.z);if(!r.blocked&&progress>1e-12){result=r;break;}}}
+  if(result.blocked){
+    const slides=[];if(next.x!==p.position.x&&next.z!==p.position.z)slides.push({position:{...next,z:p.position.z},replan:true},{position:{...next,x:p.position.x},replan:true});
+    if(next.y!==p.position.y&&(airborne||p.mode==='fly'||p.mode==='dive'))slides.push({position:{...p.position,y:next.y},replan:true},{position:{...next,y:p.position.y},replan:false});
+    for(const candidate of slides){const plan=walkIntent&&candidate.replan?walkIntent(candidate.position):walkPlan,slide=walkIntent&&candidate.replan?plan.position:candidate.position,r=resolveWorldStep(p.position,slide,{...environment,mode:p.mode,radius,bodyHeight,airborne:plan?.airborne??airborne}),progress=(r.position.x-p.position.x)*(slide.x-p.position.x)+(r.position.y-p.position.y)*(slide.y-p.position.y)+(r.position.z-p.position.z)*(slide.z-p.position.z);if(!r.blocked&&progress>1e-12){result=r;walkPlan=plan;break;}}
+  }
+  if(walkPlan){p.grounded=walkPlan.grounded;p.velocity.y=walkPlan.velocityY;}
   p.position=result.position;p.mode=transition?'fly':result.mode;p.blocked=result.blocked?result.reason:null;
   if(result.blocked&&['broom-takeoff','broom-land'].includes(a?.kind)){p.action=null;p.mode=a.kind==='broom-takeoff'?'walk':'fly';}
-  const ground=getWorldSurface(p.position,environment);if(p.mode==='walk'&&ground&&Math.abs(p.position.y-ground.height)<.08){p.grounded=true;p.velocity.y=0;}
+  const ground=getWorldSurface(p.position,environment);if(p.mode==='walk'&&ground&&Math.abs(p.position.y-ground.height)<=CONTACT_SKIN){p.grounded=true;p.velocity.y=0;}
   p.velocity.x=(p.position.x-previous.x)/dt;p.velocity.z=(p.position.z-previous.z)/dt;
   if(a&&time>=a.endAt){if(a.kind==='broom-land')p.mode='walk';p.action=null;}
   return p;
