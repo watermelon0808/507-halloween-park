@@ -1,0 +1,80 @@
+{
+  "build": "20261115K2",
+  "checkedAt": "2026-11-15T09:00:39.170Z",
+  "passed": true,
+  "publicationSha256": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac",
+  "files": 777,
+  "bytes": 3289172941,
+  "publicUrl": "https://you-screening-clocks-gently.trycloudflare.com/public/world-v1.html?room=CLASS507&v=20261115K2",
+  "tunnelPid": 143432,
+  "publicOriginPreserved": true,
+  "sourcePatches": [
+    {
+      "file": "world-v1-server.mjs",
+      "sha256": "53e07c047d52d02039e3a04d2c03d79b1b463a69168f6a9330fbacc50137eae2"
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "369b5e6622714d58ef67a6eff640f7ed04ce271a5e2f52d3efe394cbc1c8ca81"
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "04a58223a7d6b17d54f21d3bea07410924d302df56d9120efab15a648cda90ca"
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "3c5d13a379d0907e65d547216bde56d06218e27c88b77ad02bd747441a055fe0"
+    },
+    {
+      "file": "src/world-v1/control-intent.js",
+      "sha256": "103c695532fa95e416b30119cc6fd403de2dd926abee03e7b7de683f421f1a65"
+    },
+    {
+      "file": "src/world-v1/network-transport.js",
+      "sha256": "1ed5565a1ab2b56f6086d83bf2532c199311e58e034d4caee63f58168dd7f962"
+    }
+  ],
+  "regression": {
+    "passed": 1011,
+    "failed": 0,
+    "skipped": 0,
+    "log": "output/K2-full-tests-final.log",
+    "sha256": "9a9d12f065f29506930c501e6a3fb28be76edb6741ed23f21361dfb3b4c2dc7f"
+  },
+  "evidence": {
+    "native": {
+      "file": "output/K2-native-jump-verification.json",
+      "sha256": "906491de87ad3a0f330bbdd1db6504723824df4a3cf8e1981e7330b9c5ab2569",
+      "checks": 19
+    },
+    "publicProtocol": {
+      "file": "output/K2-public-protocol-verification.json",
+      "sha256": "1af4c8fa1433156714030af0349a3adf9a6d935a8d7b7efe686251f404bc57f0",
+      "checks": 27
+    },
+    "frozen": {
+      "file": "output/K2-final-freeze-review-verification.json",
+      "sha256": "0449cd31c43a84d0bc2e4115fe5ba23674967e14f63a8bc3e00a745245cf3712",
+      "checks": 20
+    },
+    "contract": {
+      "file": "output/K2-jump-final-contract-review-verification.json",
+      "sha256": "6e9895a3f98575a3edcbaa814ec36eb816fe9ce26e8e9cfb16e0935e868f51a4",
+      "checks": 6
+    },
+    "gateway": {
+      "file": "output/K2-gateway-state-allowlist-verification.json",
+      "sha256": "c4628d75e3e0e8e0115385a895a4b24fbfae6efa5a43e5d3269f191a34c78415",
+      "checks": 14
+    }
+  },
+  "nativeRepeatedJumpAcceptedInSample": true,
+  "fullMovementStabilityAccepted": false,
+  "fullFrameRateAccepted": false,
+  "independentNetworksVerified": false,
+  "fullWorldAcceptance": false,
+  "formalRelease": false,
+  "userVisualApproval": false,
+  "newLfsObjects": 0,
+  "scope": "Actual native public WSS controls from host PC, loopback large-asset/code/API loads, public protocol and immutable snapshot review. Does not establish independent mainland/HK performance, cold loading, twenty devices or perfect gameplay."
+}

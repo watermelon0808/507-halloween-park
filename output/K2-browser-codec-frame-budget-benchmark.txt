@@ -1,0 +1,24 @@
+### Result
+{"browser":"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/157.0.0.0 Safari/537.36","visibility":"visible","results":[{"method":"blobStream","sequentialMessages":50,"decodedBytes":20000,"gzipBytes":1656,"syntheticFrameBudgetMs":36,"loadFrames":99,"totalMs":3562.7000000476837,"meanMs":71.25400000095368,"p95Ms":72.89999997615814,"maxMs":73},{"method":"memoryStream","sequentialMessages":50,"decodedBytes":20000,"gzipBytes":1656,"syntheticFrameBudgetMs":36,"loadFrames":1,"totalMs":4.700000047683716,"meanMs":0.09400000095367432,"p95Ms":0.20000004768371582,"maxMs":0.6000000238418579},{"method":"fflateSync","sequentialMessages":50,"decodedBytes":20000,"gzipBytes":1656,"syntheticFrameBudgetMs":36,"loadFrames":1,"totalMs":6.200000047683716,"meanMs":0.12200000286102294,"p95Ms":0.30000007152557373,"maxMs":0.8999999761581421}],"scope":"Aboutblank only with synthetic36ms RAF main-thread work, representative20KB JSON. Not actual game/GPU measurement and not physical network latency."}
+### Ran Playwright code
+```js
+await (async page=>{
+ const origin='http://127.0.0.1:8799',sources=await Promise.all(['/src/world-v1/network-transport.js','/vendor/three/examples/jsm/libs/fflate.module.js'].map(async url=>{const r=await page.request.get(origin+url);if(!r.ok())throw Error('Benchmark source HTTP '+r.status());return r.text();}));
+ return await page.evaluate(async({sources})=>{
+  const urls=sources.map(text=>URL.createObjectURL(new Blob([text],{type:'text/javascript'}))),[current,fflate]=await Promise.all(urls.map(url=>import(url))),encoder=new TextEncoder();
+  async function memoryDecode(bytes){const reader=new ReadableStream({start(controller){controller.enqueue(bytes);controller.close();}}).pipeThrough(new DecompressionStream('gzip')).getReader(),decoder=new TextDecoder('utf-8',{fatal:true});let text='';try{for(;;){const{value,done}=await reader.read();if(done)break;text+=decoder.decode(value,{stream:true});}text+=decoder.decode();}finally{reader.releaseLock();}return JSON.parse(text);}
+  const decoders={blobStream:bytes=>current.decodeWorldNetworkMessage(bytes),memoryStream:memoryDecode,fflateSync:bytes=>JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(fflate.gunzipSync(bytes)))};
+  const message={type:'cast-state',time:1794730000.25,characters:Array.from({length:100},(_,i)=>({id:'character-'+i,position:{x:i*1.7,y:4,z:i*.731},yaw:i*.017,phase:'wandering',action:null})),padding:''};message.padding='x'.repeat(20000-encoder.encode(JSON.stringify(message)).length);
+  const bytes=encoder.encode(JSON.stringify(message)),gzip=new Uint8Array(await new Response(new ReadableStream({start(c){c.enqueue(bytes);c.close();}}).pipeThrough(new CompressionStream('gzip'))).arrayBuffer()),results=[];
+  for(const[name,decode]of Object.entries(decoders)){
+   let busy=true,frames=0;const loadAt=performance.now();
+   function load(){if(!busy)return;if(performance.now()-loadAt>6000){busy=false;return;}frames++;const end=performance.now()+36;while(performance.now()<end){}requestAnimationFrame(load);}
+   requestAnimationFrame(load);await new Promise(requestAnimationFrame);const start=performance.now(),samples=[];
+   for(let i=0;i<50;i++){const one=performance.now(),decoded=await decode(gzip);if(decoded.type!==message.type)throw Error('Packet changed');samples.push(performance.now()-one);}
+   busy=false;samples.sort((a,b)=>a-b);results.push({method:name,sequentialMessages:50,decodedBytes:bytes.length,gzipBytes:gzip.length,syntheticFrameBudgetMs:36,loadFrames:frames,totalMs:performance.now()-start,meanMs:samples.reduce((a,b)=>a+b,0)/samples.length,p95Ms:samples[47],maxMs:samples.at(-1)});await new Promise(r=>setTimeout(r,100));
+  }
+  urls.forEach(url=>URL.revokeObjectURL(url));return{browser:navigator.userAgent,visibility:document.visibilityState,results,scope:'Aboutblank only with synthetic36ms RAF main-thread work, representative20KB JSON. Not actual game/GPU measurement and not physical network latency.'};
+ },{sources});
+}
+)(page);
+```

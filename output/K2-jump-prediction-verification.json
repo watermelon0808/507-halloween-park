@@ -1,0 +1,103 @@
+{
+  "checkedAt": "2026-11-15T08:29:52.0360419Z",
+  "scope": "Deterministic60Hz presentation/20Hz authority using actual shared scheduling and jump rules, ordered upload and download delay, correlated accepted/rejected RPCs, not native browser or regionalnetwork acceptance",
+  "source": {
+    "file": "src/world-v1/motion.js",
+    "sha256": "04a58223a7d6b17d54f21d3bea07410924d302df56d9120efab15a648cda90ca"
+  },
+  "testFile": "tests/world-v1-wan-jump-prediction.test.mjs",
+  "bundleFile": "output/K2-jump-motion-final-tests.txt",
+  "passed": true,
+  "cases": [
+    {
+      "rttSeconds": 0.3,
+      "jitterSeconds": 0.08,
+      "beforeFirstRiseSeconds": 1.3666666666666667,
+      "afterFirstRiseSeconds": 1.15,
+      "beforeHeight": 1.1044904464619894,
+      "afterHeight": 1.1069049133723752,
+      "beforeCorrections": 0.9865343415953163,
+      "afterCorrections": 0.9081880633533856,
+      "beforeRPCs": 7,
+      "afterRPCs": 1,
+      "beforeRejects": 6,
+      "afterRejects": 0,
+      "afterHardSnaps": 0,
+      "afterFinalPending": null
+    },
+    {
+      "rttSeconds": 0.5,
+      "jitterSeconds": 0.08,
+      "beforeFirstRiseSeconds": 1.5333333333333334,
+      "afterFirstRiseSeconds": 1.15,
+      "beforeHeight": 0.9578232049217954,
+      "afterHeight": 1.1075480555342985,
+      "beforeCorrections": 1.50839030886997,
+      "afterCorrections": 0.9701971514237613,
+      "beforeRPCs": 7,
+      "afterRPCs": 1,
+      "beforeRejects": 6,
+      "afterRejects": 0,
+      "afterHardSnaps": 0,
+      "afterFinalPending": null
+    },
+    {
+      "rttSeconds": 0.7,
+      "jitterSeconds": 0.08,
+      "beforeFirstRiseSeconds": 1.7333333333333334,
+      "afterFirstRiseSeconds": 1.15,
+      "beforeHeight": 0.42371195162969233,
+      "afterHeight": 1.1061016148144596,
+      "beforeCorrections": 3.5460616382075356,
+      "afterCorrections": 0.907582032529703,
+      "beforeRPCs": 7,
+      "afterRPCs": 1,
+      "beforeRejects": 6,
+      "afterRejects": 0,
+      "afterHardSnaps": 0,
+      "afterFinalPending": null
+    },
+    {
+      "rttSeconds": 1,
+      "jitterSeconds": 0.08,
+      "beforeFirstRiseSeconds": null,
+      "afterFirstRiseSeconds": 1.1333333333333333,
+      "beforeHeight": 0,
+      "afterHeight": 1.109800124359026,
+      "beforeCorrections": 4.632021565169304,
+      "afterCorrections": 0.9358558730661031,
+      "beforeRPCs": 7,
+      "afterRPCs": 1,
+      "beforeRejects": 6,
+      "afterRejects": 0,
+      "afterHardSnaps": 0,
+      "afterFinalPending": null
+    },
+    {
+      "rttSeconds": 1.6,
+      "jitterSeconds": 0.08,
+      "beforeFirstRiseSeconds": null,
+      "afterFirstRiseSeconds": 1.1333333333333333,
+      "beforeHeight": 0,
+      "afterHeight": 1.109800124359026,
+      "beforeCorrections": 6.893333435058594,
+      "afterCorrections": 1.0070366458297286,
+      "beforeRPCs": 7,
+      "afterRPCs": 1,
+      "beforeRejects": 6,
+      "afterRejects": 0,
+      "afterHardSnaps": 0,
+      "afterFinalPending": null
+    }
+  ],
+  "allCasesImmediatePreparation": true,
+  "allCasesSingleJumpRPCDuringAirTime": true,
+  "allCasesNoBusyReject": true,
+  "knownLimits": [
+    "UnderlyingWANlatency/jitter remains; independentdevices nottested bythisfixture.",
+    "Onlyowncorrelatedjump followslocalintentclock; allotherabsoluteactions/peerposes retainauthoritativeclock.",
+    "Authoritativeblocked/travel/ride/mode/newactiveaction overridesprediction.",
+    "Additional30tap andturncases areinthefulltestdiagnostics; 30tapspermitlaterlegitimatejumps, notpermanentlocking.",
+    "ClientcoalescingonceperRAFisinrootclientchange, notimplementedhere."
+  ]
+}

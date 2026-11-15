@@ -9,6 +9,7 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 // Native server-measured RTT, plus bounded delivery/scheduling tolerance.
 export const getWorldInputLease=(rttMs,receiptGapSeconds=0)=>clamp(Math.max(Number.isFinite(rttMs)&&rttMs>=0?rttMs*.001*1.5+.25:WORLD_INPUT_GRACE.warmup,Number.isFinite(receiptGapSeconds)&&receiptGapSeconds>0?receiptGapSeconds+.15:0),WORLD_LIMITS.inputTimeout,WORLD_INPUT_GRACE.maximum);
 export const isWorldPoint=p=>!!p&&['x','y','z'].every(k=>typeof p[k]==='number'&&Number.isFinite(p[k]));
+export const isWorldJumpRequestId=value=>typeof value==='string'&&/^[A-Za-z0-9:_-]{1,64}$/.test(value);
 export const worldDistance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
 const copy=s=>({...s,position:{...s.position},velocity:{...(s.velocity??{x:0,y:0,z:0})},cooldowns:{...s.cooldowns},quest:structuredClone(s.quest??{}),action:s.action?structuredClone(s.action):null,ride:s.ride?structuredClone(s.ride):null});
 const colliderIndexes=new WeakMap(),COLLIDER_CELL=16;
@@ -80,10 +81,11 @@ export function traceWorldRay(origin,direction,range=22,environment={}){
 function actionBusy(p,time){return p.action&&time<p.action.endAt;}
 export function startWorldAction(state,message,time,environment={}){
   const p=copy(state),fail=error=>({player:state,error});if(!Number.isFinite(time)||time<state.updatedAt-.1)return fail('Invalid clock');
+  const kind=message?.kind;if(kind==='jump'&&message.requestId!==undefined&&!isWorldJumpRequestId(message.requestId))return fail('无效跳跃请求。');
   if(p.ride||actionBusy(p,time))return fail('当前动作尚未结束。');
-  const kind=message?.kind;if(!['jump','broom','cast','giant','dive'].includes(kind))return fail('未知动作。');
+  if(!['jump','broom','cast','giant','dive'].includes(kind))return fail('未知动作。');
   if((p.cooldowns[kind]??0)>time)return fail('技能仍在恢复。');
-  let phases,actualKind=kind,details={id:`${p.id}:${kind}:${time}`,actorId:p.id,origin:{...p.position},position:{...p.position}};
+  let phases,actualKind=kind,details={id:`${p.id}:${kind}:${time}`,actorId:p.id,origin:{...p.position},position:{...p.position},...(kind==='jump'&&message.requestId!==undefined?{requestId:message.requestId}:{})};
   if(kind==='cast'){
     if(!Object.hasOwn(WORLD_ELEMENTS,message.element))return fail('未知元素。');const direction=normalizeWorldDirection(message.direction??worldLookDirection(Number.isFinite(p.aimYaw)?p.aimYaw:p.yaw,Number.isFinite(p.aimPitch)?p.aimPitch:p.pitch));if(!direction)return fail('无效施法方向。');
     // The accepted cast is already aimed. Do not render its preparation with

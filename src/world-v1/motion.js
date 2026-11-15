@@ -1,4 +1,4 @@
-import {WORLD_LIMITS,advanceWorldPlayer,resolveWorldStep} from './game-rules.js';
+import {WORLD_LIMITS,advanceWorldPlayer,resolveWorldStep,startWorldAction} from './game-rules.js';
 
 const copy=p=>structuredClone(p);
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y,a.z-b.z);
@@ -38,6 +38,21 @@ export function createWorldPrediction(){
  let state=null,history=[],lastAuthority=-Infinity,authorityPosition=null,authorityVelocity=null,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0,boundedCorrections=0,presentationClamps=0;
  let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0,inputMarks=new Map(),timelineRebases=0;
  let lastMotion={x:0,z:0},lastPresented=null,idleStopHolds=0;
+ let jumpIntent=null,lastAuthorityState=null,jumpPredictions=0,jumpRejections=0,jumpConfirmations=0,jumpTimeouts=0;
+ function clearPendingJump(){jumpIntent=null;}
+ function predictJump(requestId,time,environment={}){
+  if(!state||jumpIntent||typeof requestId!=='string'||!requestId.length||requestId.length>128||!Number.isFinite(time))return null;
+  const result=startWorldAction(state,{kind:'jump'},time,environment);if(result.error)return null;
+  state=result.player;state.action.requestId=requestId;
+  jumpIntent={requestId,requestedAt:time,expiresAt:time+4,localAction:copy(state.action),localCooldown:state.cooldowns.jump,epoch:state.travelEpoch,id:state.id,serverAction:null,serverCooldown:null};jumpPredictions++;return state;
+ }
+ function resolveJump(result,environment={}){
+  if(!jumpIntent||result?.requestId!==jumpIntent.requestId)return state;
+  if(result.accepted===true){const action=result.action??result.player?.action;if(action?.kind==='jump'&&action.requestId===jumpIntent.requestId){if(!jumpIntent.serverAction)jumpConfirmations++;jumpIntent.serverAction=copy(action);if(Number.isFinite(result.player?.cooldowns?.jump))jumpIntent.serverCooldown=result.player.cooldowns.jump;}}
+  else if(result.accepted===false){jumpRejections++;jumpIntent=null;}
+  const authority=result.player&&(!lastAuthorityState||result.player.updatedAt>=lastAuthorityState.updatedAt)?result.player:lastAuthorityState;
+  return authority?receive(authority,environment):state;
+ }
  function integrate(player,input,to,environment){
   let p=player;
   while(to-p.updatedAt>1e-6){const dt=Math.min(.05,to-p.updatedAt);p=advanceWorldPlayer(p,input,dt,p.updatedAt+dt,environment);steps++;}
@@ -52,6 +67,24 @@ export function createWorldPrediction(){
  }
  function receive(authority,environment){
   if(!authority||authority.updatedAt<lastAuthority)return state;
+  lastAuthorityState=copy(authority);
+  if(jumpIntent){
+   const request=jumpIntent,a=authority.action,otherAction=a&&a.endAt>request.requestedAt&& (a.kind!=='jump'||a.requestId!==request.requestId),interrupted=authority.id!==request.id||authority.travelEpoch!==request.epoch||authority.ride||authority.mode!=='walk'||authority.blocked||otherAction;
+   if(interrupted)jumpIntent=null;
+   else{
+    if(a?.kind==='jump'&&a.requestId===request.requestId){if(!request.serverAction)jumpConfirmations++;request.serverAction=copy(a);if(Number.isFinite(authority.cooldowns?.jump))request.serverCooldown=authority.cooldowns.jump;}
+    const completed=request.serverAction&&authority.grounded&&!a&&authority.updatedAt>=request.serverAction.endAt-.001;
+    if(completed)jumpIntent=null;
+    else if(authority.updatedAt>request.expiresAt){jumpIntent=null;jumpTimeouts++;}
+    else{
+     // Only our correlated jump follows its local button-press clock. Other
+     // visitors and all other absolute-time actions retain the server clock.
+     const action=copy(request.serverAction??request.localAction),shift=request.serverAction?request.requestedAt-request.serverAction.startAt:0;
+     if(request.serverAction)for(const key of['startAt','effectAt','recoverAt','endAt'])action[key]+=shift;
+     authority={...authority,action,cooldowns:{...authority.cooldowns,jump:Number.isFinite(request.serverCooldown)?request.serverCooldown+shift:request.localCooldown}};
+    }
+   }
+  }
   const startSteps=steps;
   const authorityGap=Math.max(0,authority.updatedAt-lastAuthority),speed=Math.max(Math.hypot(WORLD_LIMITS.flySprintSpeed,WORLD_LIMITS.flySprintLiftSpeed),Math.hypot(authority.velocity?.x||0,authority.velocity?.y||0,authority.velocity?.z||0),Math.hypot(authorityVelocity?.x||0,authorityVelocity?.y||0,authorityVelocity?.z||0));
   const relocated=authorityPosition&&distance(authorityPosition,authority.position)>4+speed*authorityGap;
@@ -72,7 +105,8 @@ export function createWorldPrediction(){
   // one uplink to reach that clock. Replay from the acknowledged command's
   // client time plus its real consumed duration. Otherwise a turn or release
   // gets replayed from a different point in the input history and drifts.
-  const mark=inputMarks.get(authority.lastSeq),free=p=>!p.blocked&&!p.ride&&(!p.action||p.action.element)&&(p.mode!=='walk'||p.grounded);
+  const ownJump=p=>jumpIntent&&p.action?.kind==='jump'&&p.action.requestId===jumpIntent.requestId;
+  const mark=inputMarks.get(authority.lastSeq),free=p=>!p.blocked&&!p.ride&&(!p.action||p.action.element||ownJump(p))&&(p.mode!=='walk'||p.grounded||ownJump(p));
   if(!hard&&pendingEdgeSeq>=0&&old.mode===authority.mode&&free(old)&&free(authority)&&Number.isFinite(mark)&&Number.isFinite(authority.lastInputAt)&&authority.lastInputAt<=authority.updatedAt){
    const at=mark+authority.updatedAt-authority.lastInputAt;
    if(at<=target&&authority.updatedAt-at>=-.000001&&authority.updatedAt-at<=2){replayFrom=at;next.updatedAt=at;timelineRebases++;}
@@ -89,6 +123,7 @@ export function createWorldPrediction(){
  }
  function advance(input,time,dt,environment){
   if(!state)return null;
+  if(jumpIntent&&time>jumpIntent.expiresAt){jumpIntent=null;jumpTimeouts++;}
   const startSteps=steps;requestedTime=time;
   const from=state.updatedAt,to=Math.max(from,Math.min(time,from+.25)),before=state.position;lastInput={...input};
   if(Number.isSafeInteger(input.seq))inputMarks.set(input.seq,time);
@@ -127,7 +162,7 @@ export function createWorldPrediction(){
   advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
+ return {receive,advance,presentation,predictJump,resolveJump,clearPendingJump,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,pendingJumpRequestId:jumpIntent?.requestId??null,jumpPredictions,jumpRejections,jumpConfirmations,jumpTimeouts,latestAuthorityUpdatedAt:lastAuthorityState?.updatedAt??null,latestAuthorityLastSeq:lastAuthorityState?.lastSeq??null,latestAuthorityLastInputAt:lastAuthorityState?.lastInputAt??null,acknowledgedMark:inputMarks.get(lastAuthorityState?.lastSeq)??null,inputMarks:inputMarks.size,oldestInputMark:inputMarks.values().next().value??null,requestedTime,stateUpdatedAt:state?.updatedAt??null,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){

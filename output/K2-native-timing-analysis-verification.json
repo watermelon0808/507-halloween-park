@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-11-15T08:40:58.9540556Z",
+  "sourceFile": "output/K2-jump-native-third-person.txt",
+  "sourceSha256": "4dffa4f4c1191df5893092ce5029a084eab52209a97101697e5447f24534216a",
+  "scope": "Read-only analysis of already captured same-host native public WSS test; no source, clock, process or game state changed",
+  "jumpClockComparisons": [
+    {
+      "requestId": "6b1976f1-aa78-4078-b342-d18005ed681e:jump:1",
+      "localActionStart": 1794731526.7349002,
+      "wallSentSeconds": 1794731526.966,
+      "localClockMinusWallSeconds": -0.23109984397888184
+    },
+    {
+      "requestId": "6b1976f1-aa78-4078-b342-d18005ed681e:jump:19",
+      "localActionStart": 1794731530.7698002,
+      "wallSentSeconds": 1794731531.002,
+      "localClockMinusWallSeconds": -0.23219990730285645
+    }
+  ],
+  "performanceElapsedSeconds": 10.1865,
+  "localWorldClockProgressSeconds": 10.175700187683105,
+  "authorityPlayerClockProgressSeconds": 4.401000022888184,
+  "localClockRate": 0.9989397916539641,
+  "authorityPlayerClockRate": 0.43204241131774246,
+  "initialPlayerAuthorityLagSeconds": 1.559999942779541,
+  "finalPlayerAuthorityLagSeconds": 7.334700107574463,
+  "uniqueObservedPlayerAuthorityStates": 64,
+  "clockOverAheadSupported": false,
+  "growingPlayerAuthorityStalenessSupported": true,
+  "unresolved": "Must compare raw snapshot.time to player.updatedAt and receivewallclock; current data does not distinguish wire/codec queue from server player integration backlog."
+}

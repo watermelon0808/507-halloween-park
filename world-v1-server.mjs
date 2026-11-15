@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 import {gzipSync,brotliCompressSync,constants as zlibConstants} from 'node:zlib';
 import {WebSocketServer,WebSocket} from 'ws';
-import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,getWorldInputLease,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
+import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,getWorldInputLease,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,isWorldJumpRequestId,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
 import {createDistinctRegionChallenge,advanceDistinctRegionChallenge} from './src/world-v1/distinct-region-challenges.js';
 import {createAcademyAdventure,advanceAcademyAdventure,interactAcademyAdventure,publicAcademyAdventure} from './src/world-v1/academy-adventure.js';
 import {createForestAdventure,advanceForestAdventure,interactForestAdventure,publicForestAdventure} from './src/world-v1/forest-adventure.js';
@@ -317,6 +317,16 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null,inputLeaseSeconds:inputLease(s),transportRttMs:s.transportRttMs??null,inputReceiptGapSeconds:s.heldInputGapSeconds??0});return;}
     if(m.type==='cancel'||m.type==='action'&&m.kind==='cancel'){if(p.action?.kind==='zone-transit'&&time<p.action.recoverAt){p.action=null;notice(s,'传送已取消。');emit(room,{type:'action-cancelled',playerId:p.id});}return;}
     if(m.type==='action'){
+      if(m.kind==='jump'&&m.requestId!==undefined){
+        const requestId=isWorldJumpRequestId(m.requestId)?m.requestId:null,prefix=s.id+':jump:',serial=requestId?.startsWith(prefix)?Number(requestId.slice(prefix.length)):NaN;
+        const reject=reason=>send(s.ws,{type:'jump-result',requestId,accepted:false,reason,time,player:publicPlayer(p)});
+        if(!requestId||!requestId.startsWith(prefix)||!/^[1-9]\d{0,15}$/.test(requestId.slice(prefix.length))||!Number.isSafeInteger(serial)){reject('无效跳跃请求。');return;}
+        if(serial<=(s.lastJumpRequestSerial??0)){reject('重复的跳跃请求。');return;}s.lastJumpRequestSerial=serial;
+        if(p.arena?.respawnAt&&p.arena.respawnAt>time){reject('请等待复位。');return;}
+        const result=startWorldAction(p,m,time,environmentFor(room,time));
+        if(result.error){reject(result.error);if(p.action?.kind!=='jump'&&p.grounded&&(p.cooldowns.jump??0)<=time)notice(s,result.error);return;}
+        room.players.set(s.id,result.player);send(s.ws,{type:'jump-result',requestId,accepted:true,time,action:result.player.action});actionEvent(room,result.player,result.event);return;
+      }
       if(p.arena?.respawnAt&&p.arena.respawnAt>time){notice(s,'请等待复位。');return;}
       const teaching=data.npcs.some(n=>n.role==='lesson'&&worldDistance(p.position,n.position)<=n.interactionRadius),trial=['anime','forest','academy'].includes(p.quest.active?.regionId)&&(p.quest.active.challenge?.targets?.some(t=>t.active&&worldDistance(p.position,t.position)<30)||data.npcs.some(n=>n.id===p.quest.active.regionId+'-core'&&worldDistance(p.position,n.position)<=n.interactionRadius));
       const flyingMatch=inQuidditch(room,p.id)&&room.quidditch.status==='running'&&isInQuidditchF(p.position,room.quidditch.config);

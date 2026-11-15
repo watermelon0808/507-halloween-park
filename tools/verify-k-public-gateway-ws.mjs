@@ -25,11 +25,11 @@ try{
  await new Promise(resolve=>backend.listen(0,'127.0.0.1',resolve));const backendPort=backend.address().port;
  gateway=await createKPublicGateway({port:0,backendPort,stateFile});
  assert.equal((await fetch('http://127.0.0.1:'+gateway.port+'/assets/world-v1/preview/access.json')).status,503);check('unready-invite-remains-503');
- for(const build of['20261115K','20261115K1']){
+ for(const build of['20261115K','20261115K1','20261115K2']){
   await fs.writeFile(stateFile,JSON.stringify({build,ready:true,publicOrigin:'https://example.com',gameUrl:'https://example.com/public/world-v1.html?room=CLASS507&v='+build}));
   const config=await(await fetch('http://127.0.0.1:'+gateway.port+'/assets/world-v1/preview/access.json')).json();assert.equal(config.publicOrigin,'https://example.com');assert.equal(config.qrRoom,'CLASS507');
  }
- check('K-and-K1-invite-state-accepted');
+ check('K-K1-K2-invite-state-accepted');
  assert.equal(await(await fetch('http://127.0.0.1:'+gateway.port+'/ordinary')).text(),'unchanged HTTP');check('ordinary-HTTP-body-unchanged');
  const ws=client(gateway.port),received=[];
  ws.on('message',(data,binary)=>received.push({data:Buffer.from(data),binary}));
@@ -60,7 +60,7 @@ try{
  const invalid=new WebSocket('ws://127.0.0.1:'+gateway.port+'/private-ws');clients.push(invalid);let rejected=null;invalid.on('error',()=>{});invalid.on('unexpected-response',(_req,res)=>{rejected=res.statusCode;res.resume();invalid.terminate();});await until(()=>rejected!==null);assert.equal(rejected,404);check('non-ws-upgrade-path-stays-404');
  await new Promise(resolve=>backend.close(resolve));
  deadGateway=await createKPublicGateway({port:0,backendPort,stateFile});const broken=client(deadGateway.port);let closeCode=null;broken.on('close',code=>{closeCode=code;});await until(()=>closeCode!==null);assert.equal(closeCode,1011);check('unavailable-backend-closes-half-open-browser');
- const report={passed:true,checkedAt:new Date().toISOString(),checks,backendControlRttMs:Math.round(verifiedDelayedRtt),compression,productionProcessesRestarted:false};await fs.writeFile(path.join(root,'output/K-gateway-ws-verification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
+ const report={passed:true,checkedAt:new Date().toISOString(),checks,backendControlRttMs:Math.round(verifiedDelayedRtt),compression,productionProcessesRestarted:false};await fs.writeFile(path.join(root,'output/K2-gateway-state-allowlist-verification.json'),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report));
 }catch(error){failure=error.stack??error.message;console.error(failure);process.exitCode=1;}
 finally{
  for(const ws of clients)if(ws.readyState!==WebSocket.CLOSED)ws.terminate();

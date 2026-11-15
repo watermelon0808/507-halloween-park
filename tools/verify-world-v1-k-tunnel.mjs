@@ -11,7 +11,7 @@ import {WORLD_GZIP_PROTOCOL,createWorldNetworkReceiver} from '../src/world-v1/ne
 
 const input=new URL(process.argv[2]),origin=input.origin;
 assert.equal(input.protocol,'https:');assert.equal(input.username,'');assert.equal(input.password,'');
-const build=input.searchParams.get('v');assert.ok(['20261115K','20261115K1'].includes(build),'URL must select a verified K or K1 build');
+const build=input.searchParams.get('v');assert.ok(['20261115K','20261115K1','20261115K2'].includes(build),'URL must select a verified K, K1 or K2 build');
 assert.equal(input.pathname,'/public/world-v1.html');assert.equal(input.searchParams.get('room'),'CLASS507');
 const label=build.slice(8),root=path.resolve(import.meta.dirname,'..'),frozen=path.join(root,'.runtime/world-v1-published',build);
 const output=path.join(root,'output',label+'-public-protocol-verification.json'),sha=b=>createHash('sha256').update(b).digest('hex'),sleep=ms=>new Promise(r=>setTimeout(r,ms)),run=promisify(execFile);
@@ -27,7 +27,7 @@ async function request(relative,{method='GET',headers={},cap=64*1024*1024}={}){
  }finally{await fs.unlink(headerFile).catch(e=>{if(e.code!=='ENOENT')throw e;});await fs.rmdir(temporary);}
 }
 async function client(name){
- const endpoint=new URL('/ws',origin);endpoint.protocol='wss:';const ws=new WebSocket(endpoint,label==='K1'?[WORLD_GZIP_PROTOCOL]:[],{origin,handshakeTimeout:30000}),messages=[],transport={frames:0,gzipFrames:0,payloadBytes:0,decodedJsonBytes:0};sockets.push(ws);socketStats.set(ws,transport);
+ const endpoint=new URL('/ws',origin);endpoint.protocol='wss:';const ws=new WebSocket(endpoint,label!=='K'?[WORLD_GZIP_PROTOCOL]:[],{origin,handshakeTimeout:30000}),messages=[],transport={frames:0,gzipFrames:0,payloadBytes:0,decodedJsonBytes:0};sockets.push(ws);socketStats.set(ws,transport);
  const receiver=createWorldNetworkReceiver({onMessage:message=>{transport.decodedJsonBytes+=Buffer.byteLength(JSON.stringify(message));messages.push(message);if(messages.length>1500)messages.shift();},onError:error=>{socketErrors.push('Invalid game frame: '+error.message);ws.close(1007,'Invalid game packet');}});
  ws.on('message',(b,binary)=>{transport.frames++;transport.payloadBytes+=b.length;if(binary&&b[0]===0x1f&&b[1]===0x8b)transport.gzipFrames++;receiver.receive({data:binary?b:b.toString()});});ws.on('error',e=>socketErrors.push(e.message));
  await new Promise((resolve,reject)=>{const timer=setTimeout(()=>{ws.terminate();reject(Error('WSS open timeout'));},35000);ws.once('open',()=>{clearTimeout(timer);resolve();});ws.once('error',e=>{clearTimeout(timer);reject(e);});});
@@ -37,11 +37,11 @@ async function client(name){
 let failure=null;
 try{
  const manifest=JSON.parse(await fs.readFile(path.join(frozen,'assets/world-v1/world.json'),'utf8'));assert.equal(manifest.build,build);
- for(const relative of['/public/world-v1.html','/src/world-v1/world.css','/src/world-v1/client.js','/src/world-v1/aim-control.js','/src/world-v1/motion.js','/src/world-v1/game-rules.js','/src/world-v1/spirit-system.js','/src/world-v1/ghost-tail-morph-k.js',...(label==='K1'?['/src/world-v1/network-transport.js']:[])]){
+ for(const relative of['/public/world-v1.html','/src/world-v1/world.css','/src/world-v1/client.js','/src/world-v1/aim-control.js','/src/world-v1/motion.js','/src/world-v1/game-rules.js','/src/world-v1/spirit-system.js','/src/world-v1/ghost-tail-morph-k.js',...(label!=='K'?['/src/world-v1/network-transport.js']:[]),...(label==='K2'?['/src/world-v1/control-intent.js']:[])]){
   const response=await request(relative,{cap:2*1024*1024}),expected=await fs.readFile(path.join(frozen,relative.slice(1)));assert.equal(response.status,200);assert.equal(sha(response.body),sha(expected));if(relative.endsWith('.html'))assert.ok(response.body.includes(Buffer.from(build)));check('frozen-'+label+'-resource-exact',{path:relative,bytes:response.body.length,sha256:sha(response.body)});
  }
  const response=await request('/api/world'),api=JSON.parse(response.body);assert.equal(response.status,200);assert.equal(api.world.build,manifest.build);assert.deepEqual(api.assets,manifest.assets);assert.equal(api.limits.roomCapacity,20);check(label+'-api-and-complete-asset-declarations',{decodedBytes:response.body.length,assetCount:api.assets.length,roomCapacity:20});
- if(label==='K1'){
+ if(label!=='K'){
   const ridePack=JSON.parse(await fs.readFile(path.join(frozen,'assets/world-v1/rides/layout.json'),'utf8'));
   const registered=[];
   for(const[key,apiKey,redundant,expectedCount]of[['staticColliders','worldColliders','nativeBounds',188],['walkSurfaces','walkSurfaces','nativeVertices',58]]){
@@ -49,7 +49,7 @@ try{
    assert.equal(expected.size,expectedCount);const actual=new Map(api[apiKey].map(record=>[record.id,record]));for(const[id,record]of expected)assert.deepEqual(actual.get(id),record,'Missing or changed ride geometry '+id);
    registered.push({kind:key,uniqueRegistered:expected.size});
   }
-  check('K1-all-authored-ride-statics-and-walk-surfaces-registered',{registered,scope:'Every unique authored ride ID and its exact projected collision/surface geometry is present in the public API. Native authoring duplicates are excluded as in server wire projection. This verifies registration, not browser walk-through or moving ride interaction.'});
+  check(label+'-all-authored-ride-statics-and-walk-surfaces-registered',{registered,scope:'Every unique authored ride ID and its exact projected collision/surface geometry is present in the public API. Native authoring duplicates are excluded as in server wire projection. This verifies registration, not browser walk-through or moving ride interaction.'});
  }
  const access=await request('/assets/world-v1/preview/access.json',{cap:65536}),invite=JSON.parse(access.body);assert.equal(access.status,200);assert.deepEqual(invite,{publicOrigin:origin,qrRoom:'CLASS507',qrUrl:'/assets/world-v1/preview/k-public-join.png'});assert.match(access.headers.get('cache-control'),/no-store/);check('current-public-invitation-origin-no-old-H1',{publicOrigin:invite.publicOrigin,room:invite.qrRoom,qrPath:invite.qrUrl});
  const qr=await request(invite.qrUrl,{cap:1024*1024}),gameUrl=origin+'/public/world-v1.html?room=CLASS507&v='+build,expectedQR=await QRCode.toBuffer(gameUrl,{type:'png',width:512,margin:3,errorCorrectionLevel:'M'});assert.equal(qr.status,200);assert.match(qr.row.contentType,/image\/png/);assert.equal(qr.body.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(qr.body.readUInt32BE(16),512);assert.equal(sha(qr.body),sha(expectedQR));check('public-invitation-PNG-exact-current-room-target',{target:gameUrl,bytes:qr.body.length,width:512,sha256:sha(qr.body),verification:'PNG byte-equivalent to deterministic QR encoding of the current CLASS507 '+label+' URL; no claim of an independent camera scan.'});
@@ -58,7 +58,7 @@ try{
  const large=manifest.assets.find(a=>a.id==='sky-island-H-08'),range=await request(large.url,{headers:{Range:'bytes=0-4095'},cap:8192}),source=await fs.open(path.join(frozen,large.url.slice(1)),'r'),expected=Buffer.alloc(4096);try{await source.read(expected,0,4096,0);}finally{await source.close();}assert.equal(range.status,206);assert.equal(range.headers.get('content-range'),'bytes 0-4095/'+large.bytes);assert.deepEqual(range.body,expected);check('large-'+label+'-model-actual-range',{id:large.id,bytes:range.body.length,contentRange:range.row.contentRange});
  for(const relative of['/.git/config','/world-v1-server.mjs','/assets/production/world-v1/ghost-refinement-k/pearl-04/editable.blend','/.runtime/world-v1-local-current.json']){const r=await request(relative,{method:'HEAD',cap:65536});assert.equal(r.status,404);check('non-runtime-path-not-public',{path:relative,status:r.status});}
  const a=await client(label+'公网核验甲'),b=await client(label+'公网核验乙'),ids=[a.id,b.id];assert.equal(a.welcome.hostId,a.id);assert.notEqual(a.id,b.id);
- if(label==='K1'){for(const c of[a,b]){assert.equal(c.ws.protocol,WORLD_GZIP_PROTOCOL);assert.ok(c.transport.gzipFrames>0,'Negotiated client must receive and decode a real gzip binary frame');}check('K1-public-application-gzip-negotiated-and-used',{clients:2,protocol:WORLD_GZIP_PROTOCOL,gzipFrames:[a.transport.gzipFrames,b.transport.gzipFrames],scope:'Each real public WSS client negotiated application gzip and decoded actual gzip binary frames. This does not depend on Cloudflare forwarding permessage-deflate. Sustained bandwidth and round-trip timing require their separate measurement reports.'});}
+ if(label!=='K'){for(const c of[a,b]){assert.equal(c.ws.protocol,WORLD_GZIP_PROTOCOL);assert.ok(c.transport.gzipFrames>0,'Negotiated client must receive and decode a real gzip binary frame');}check(label+'-public-application-gzip-negotiated-and-used',{clients:2,protocol:WORLD_GZIP_PROTOCOL,gzipFrames:[a.transport.gzipFrames,b.transport.gzipFrames],scope:'Each real public WSS client negotiated application gzip and decoded actual gzip binary frames. This does not depend on Cloudflare forwarding permessage-deflate. Sustained bandwidth and round-trip timing require their separate measurement reports.'});}
  await Promise.all([a,b].map(c=>c.wait(m=>m.type==='state'&&m.room===room&&ids.every(id=>m.players?.some(p=>p.id===id)))));check('two-real-public-WSS-clients-share-room',{room,clients:2,protocol:'wss:'});
  const initial=a.welcome.players.find(p=>p.id===a.id).position;let seq=0;
  for(let i=0;i<16;i++){a.send({type:'input',seq:++seq,forward:1,strafe:0,lift:0,yaw:0,pitch:0,sprint:false});await sleep(80);}

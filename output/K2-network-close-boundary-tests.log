@@ -1,0 +1,65 @@
+TAP version 13
+# Subtest: gzip capability is opt-in and legacy browsers retain plain JSON
+ok 1 - gzip capability is opt-in and legacy browsers retain plain JSON
+  ---
+  duration_ms: 2.2979
+  type: 'test'
+  ...
+# Subtest: plain JSON and native gzip preserve messages and UTF-8
+ok 2 - plain JSON and native gzip preserve messages and UTF-8
+  ---
+  duration_ms: 5.4755
+  type: 'test'
+  ...
+# Subtest: a plain state cannot overtake asynchronous compressed welcome
+ok 3 - a plain state cannot overtake asynchronous compressed welcome
+  ---
+  duration_ms: 27.4386
+  type: 'test'
+  ...
+# Subtest: corrupt gzip explicitly reports one error and stops later states
+ok 4 - corrupt gzip explicitly reports one error and stops later states
+  ---
+  duration_ms: 1.1332
+  type: 'test'
+  ...
+# Subtest: gzip checksum corruption remains rejected by the native decoder
+ok 5 - gzip checksum corruption remains rejected by the native decoder
+  ---
+  duration_ms: 0.7303
+  type: 'test'
+  ...
+# Subtest: a burst of100 compressed states and plain notices drains in exact order
+ok 6 - a burst of100 compressed states and plain notices drains in exact order
+  ---
+  duration_ms: 26.9577
+  type: 'test'
+  ...
+# 100 ordered packets drained in 26.3ms; main-thread frame-pressure behavior is measured separately in the real browser.
+# Subtest: decompressed size is bounded and malformed JSON is rejected
+ok 7 - decompressed size is bounded and malformed JSON is rejected
+  ---
+  duration_ms: 38.5897
+  type: 'test'
+  ...
+# Subtest: queued memory is bounded and closing discards pending delivery
+ok 8 - queued memory is bounded and closing discards pending delivery
+  ---
+  duration_ms: 0.1946
+  type: 'test'
+  ...
+# Subtest: closing or failing during asynchronous decode cannot deliver a stale state afterwards
+ok 9 - closing or failing during asynchronous decode cannot deliver a stale state afterwards
+  ---
+  duration_ms: 1.1986
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 189.3431

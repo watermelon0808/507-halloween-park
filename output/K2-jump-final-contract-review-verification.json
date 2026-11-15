@@ -1,0 +1,147 @@
+{
+  "checkedAt": "2026-11-15T08:56:37.468Z",
+  "build": "20261115K2",
+  "passed": true,
+  "reviewOnly": true,
+  "networkTrafficSent": false,
+  "sourceModifiedInReview": false,
+  "checks": [
+    {
+      "id": "bounded-request-correlation-does-not-trust-client-clock-or-origin",
+      "passed": true,
+      "method": "actual shared rules execution"
+    },
+    {
+      "id": "session-owned-positive-monotonic-id-and-ack-before-action-event",
+      "passed": true,
+      "method": "static source review; prior real-socket tests are not rerun under this no-network task",
+      "stateBound": "one lastJumpRequestSerial field; no action queue"
+    },
+    {
+      "id": "rejection-clears-pending-and-older-snapshot-or-old-ack-cannot-resurrect-it",
+      "passed": true,
+      "method": "actual predictor execution"
+    },
+    {
+      "id": "legacy-jumps-still-use-unchanged-noncorrelated-route",
+      "passed": true,
+      "method": "shared rules execution plus source branch review"
+    },
+    {
+      "id": "real-client-handler-coalesces-only-self-replay-and-preserves-discrete-side-effects",
+      "passed": true,
+      "method": "actual onMessage and frame-consume source bodies executed with observational stubs, no network or scene",
+      "observedEvents": [
+        [
+          "notice",
+          "first-notice"
+        ],
+        [
+          "notice",
+          "已抵达。走近工作人员按 E 互动，或打开地图继续游园。"
+        ],
+        [
+          "player-state",
+          1
+        ],
+        [
+          "fireworks",
+          "show-1"
+        ],
+        [
+          "fireworks-audio",
+          "show-1"
+        ],
+        [
+          "jump-result",
+          "self:jump:1"
+        ],
+        [
+          "impact",
+          "impact-1"
+        ],
+        [
+          "player-state",
+          2
+        ],
+        [
+          "fireworks",
+          "show-2"
+        ],
+        [
+          "fireworks-audio",
+          "show-2"
+        ],
+        [
+          "dialogue",
+          "npc-1"
+        ],
+        [
+          "pong"
+        ],
+        [
+          "reconcile",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "disconnect-clears-queued-authority-and-post-decode-close-guard-is-present",
+      "passed": true,
+      "method": "static source review; dedicated nine-case decoder test report referenced below"
+    }
+  ],
+  "warnings": [
+    {
+      "severity": "informational",
+      "note": "Raw type=action broadcasts are not directly handled by this client, as before K2. Existing snapshot updateNetworkActor still runs on every state, and correlated jump-result is immediate. No new loss attributable to pendingAuthorityPlayer was found."
+    },
+    {
+      "severity": "informational",
+      "note": "predictJump has a broader internal length check than the server helper; the production generator is own-session UUID + :jump: + positive safe counter, and server rejects malformed/foreign/stale identifiers. No trust bypass is present."
+    }
+  ],
+  "sourceHashes": [
+    {
+      "file": "world-v1-server.mjs",
+      "sha256": "53e07c047d52d02039e3a04d2c03d79b1b463a69168f6a9330fbacc50137eae2"
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "3c5d13a379d0907e65d547216bde56d06218e27c88b77ad02bd747441a055fe0"
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "04a58223a7d6b17d54f21d3bea07410924d302df56d9120efab15a648cda90ca"
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "369b5e6622714d58ef67a6eff640f7ed04ce271a5e2f52d3efe394cbc1c8ca81"
+    },
+    {
+      "file": "src/world-v1/network-transport.js",
+      "sha256": "1ed5565a1ab2b56f6086d83bf2532c199311e58e034d4caee63f58168dd7f962"
+    }
+  ],
+  "relatedChecks": [
+    {
+      "file": "output/K2-jump-rules-tests.log",
+      "scope": "Earlier27test run including real protocol tests; not rerun in this no-network review."
+    },
+    {
+      "file": "output/K2-network-close-boundary-tests.log",
+      "scope": "Nine decoder tests passed after explicitly authorized post-decode close/failure guard; this was the only source patch in this follow-up."
+    }
+  ],
+  "limits": [
+    "The real client message handler is exercised with observational UI/effect stubs, not a real rendered scene.",
+    "This review does not replace root native or public protocol verification and does not accept all network jitter or full-game playability."
+  ],
+  "authorizedSeparateBoundaryPatch": {
+    "file": "src/world-v1/network-transport.js",
+    "sha256": "1ed5565a1ab2b56f6086d83bf2532c199311e58e034d4caee63f58168dd7f962",
+    "reason": "Parent separately authorized post-decode close/failure recheck after the read-only audit found a reproducible stale-delivery race.",
+    "focusedTests": 9,
+    "failed": 0
+  }
+}

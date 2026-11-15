@@ -1,0 +1,279 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T08:58:10.842Z",
+  "passed": false,
+  "scope": "Independent filesystem and source-integrity review only",
+  "checks": [
+    {
+      "name": "20261115K-publication-baseline",
+      "passed": true,
+      "detail": {
+        "files": 767,
+        "sha256": "0ce1a9cae8c267589b473358b4f2db8c5eed45359fbc32c8fecd19bc3cfbdfce"
+      }
+    },
+    {
+      "name": "20261115K-all-payload-hashes",
+      "passed": true,
+      "detail": {
+        "files": 767,
+        "bytes": 3305131925
+      }
+    },
+    {
+      "name": "20261115K-world-baseline",
+      "passed": true,
+      "detail": {
+        "sha256": "4f332ef1876695595d38a986ace37520aaf89a6d7092bf55937250656320f5a1"
+      }
+    },
+    {
+      "name": "20261115K1-publication-baseline",
+      "passed": true,
+      "detail": {
+        "files": 774,
+        "sha256": "018d7c51fc86d843aaa0a2b7a743cc8bad4041d950dfc78984f19d9f4727c5f5"
+      }
+    },
+    {
+      "name": "20261115K1-all-payload-hashes",
+      "passed": true,
+      "detail": {
+        "files": 774,
+        "bytes": 3289161858
+      }
+    },
+    {
+      "name": "20261115K1-world-baseline",
+      "passed": true,
+      "detail": {
+        "sha256": "62c94aecc0fe0f9ada7d0efb8777e5f790a06dbe95c8ec0c07d2eccac171462c"
+      }
+    },
+    {
+      "name": "20261115K2-publication-baseline",
+      "passed": true,
+      "detail": {
+        "files": 777,
+        "sha256": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac"
+      }
+    },
+    {
+      "name": "20261115K2-all-payload-hashes",
+      "passed": true,
+      "detail": {
+        "files": 777,
+        "bytes": 3289172941
+      }
+    },
+    {
+      "name": "K2-exact-listed-tree-and-no-extra-links",
+      "passed": true,
+      "detail": {
+        "payloadFiles": 777,
+        "publicationFiles": 1,
+        "dependencyJunctionOnly": true
+      }
+    },
+    {
+      "name": "K2-six-source-overlay-hashes",
+      "passed": true,
+      "detail": [
+        {
+          "file": "world-v1-server.mjs",
+          "sha256": "53e07c047d52d02039e3a04d2c03d79b1b463a69168f6a9330fbacc50137eae2"
+        },
+        {
+          "file": "src/world-v1/client.js",
+          "sha256": "369b5e6622714d58ef67a6eff640f7ed04ce271a5e2f52d3efe394cbc1c8ca81"
+        },
+        {
+          "file": "src/world-v1/motion.js",
+          "sha256": "04a58223a7d6b17d54f21d3bea07410924d302df56d9120efab15a648cda90ca"
+        },
+        {
+          "file": "src/world-v1/game-rules.js",
+          "sha256": "3c5d13a379d0907e65d547216bde56d06218e27c88b77ad02bd747441a055fe0"
+        },
+        {
+          "file": "src/world-v1/control-intent.js",
+          "sha256": "103c695532fa95e416b30119cc6fd403de2dd926abee03e7b7de683f421f1a65"
+        },
+        {
+          "file": "src/world-v1/network-transport.js",
+          "sha256": "1ed5565a1ab2b56f6086d83bf2532c199311e58e034d4caee63f58168dd7f962"
+        }
+      ]
+    },
+    {
+      "name": "K2-inherited-byte-and-mtime-boundary",
+      "passed": false,
+      "error": "Inherited mtime src/world-v1/aim-control.js\n+ actual - expected\n\n+ 1794706355214\n- 1794706355213\n              ^\n"
+    },
+    {
+      "name": "K2-twelve-regenerated-compression-sidecars",
+      "passed": true,
+      "detail": {
+        "sidecars": 12,
+        "allRoundTripByteEqual": true
+      }
+    },
+    {
+      "name": "K2-world-build-and-fix-metadata-only",
+      "passed": true,
+      "detail": {
+        "assetsAndLayoutIdentical": true,
+        "metadata": {
+          "baseBuild": "20261115K1",
+          "scope": [
+            "correlated immediate jump prediction",
+            "authoritative jump acceptance and rejection",
+            "walk versus flight vertical input intent",
+            "memory-backed native gzip decoding"
+          ],
+          "artChanged": false,
+          "formalRelease": false
+        }
+      }
+    },
+    {
+      "name": "K2-html-build-token-only",
+      "passed": true,
+      "detail": {
+        "html": "Exact K1 to K2 build-token replacement"
+      }
+    },
+    {
+      "name": "K2-existing-dependencies-reused",
+      "passed": true,
+      "detail": {
+        "packageLockSha256": "c23b9e7c59712f263657c4ba706f38f182f01c2e4471958199937a6e85c1dded",
+        "nodeModulesRealpath": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\node_modules",
+        "newDependencies": false
+      }
+    },
+    {
+      "name": "K2-pointer-and-preserved-tunnel-state",
+      "passed": true,
+      "detail": {
+        "pointerBuild": "20261115K2",
+        "publicationSha256": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac",
+        "cloudflaredPid": 143432,
+        "publicOrigin": "https://you-screening-clocks-gently.trycloudflare.com",
+        "readOnlyStateInspection": true
+      }
+    },
+    {
+      "name": "runtime-working-tree-change-boundary",
+      "passed": true,
+      "detail": {
+        "baseCommit": "02d371fbbe1978469471baf16c8a0c86ef321955",
+        "trackedChanged": [
+          "src/world-v1/client.js",
+          "src/world-v1/game-rules.js",
+          "src/world-v1/motion.js",
+          "src/world-v1/network-transport.js",
+          "world-v1-server.mjs"
+        ],
+        "newSources": [
+          "src/world-v1/control-intent.js"
+        ],
+        "unrelatedPreexistingUntrackedArtNotAssessed": true
+      }
+    },
+    {
+      "name": "preserved-K1-acceptance-evidence",
+      "passed": true,
+      "detail": [
+        {
+          "file": "output/K1-full-tests-with-transport.log",
+          "expected": "e42b11b8c543971540086923bfd7a94e38a79d7b32c0999f6d20aa0b4e05cfe2",
+          "actual": "e42b11b8c543971540086923bfd7a94e38a79d7b32c0999f6d20aa0b4e05cfe2",
+          "match": true
+        },
+        {
+          "file": "output/K1-native-application-gzip-browser.txt",
+          "expected": "8ad7817e91332a0dd5277dedb520abd5dc5eb445fd310772a5c2c86073f89aea",
+          "actual": "8ad7817e91332a0dd5277dedb520abd5dc5eb445fd310772a5c2c86073f89aea",
+          "match": true
+        },
+        {
+          "file": "output/K1-public-protocol-verification.json",
+          "expected": "e6662e761b7728f5ef1e3286c978b58e9b081e9cc1111ef668d45f3453232a45",
+          "actual": "e6662e761b7728f5ef1e3286c978b58e9b081e9cc1111ef668d45f3453232a45",
+          "match": true
+        },
+        {
+          "file": "output/K1-public-application-gzip-verification.json",
+          "expected": "6a7a45c203b6376e79eca5045eee6d0b5a246a8deb2513ecd2a9aa1601b8fea3",
+          "actual": "6a7a45c203b6376e79eca5045eee6d0b5a246a8deb2513ecd2a9aa1601b8fea3",
+          "match": true
+        },
+        {
+          "file": "output/K1-network-motion-verification.json",
+          "expected": "621ab93495527329b88bbf19439d14894d7d34e759d854ff977a0deba02b6164",
+          "actual": "621ab93495527329b88bbf19439d14894d7d34e759d854ff977a0deba02b6164",
+          "match": true
+        },
+        {
+          "file": "output/K-gateway-ws-verification.json",
+          "expected": "74a60311011f6e106e31ab8fdd1a7a9d030701977a5f629b5cbce6077ada6a4f",
+          "actual": "74a60311011f6e106e31ab8fdd1a7a9d030701977a5f629b5cbce6077ada6a4f",
+          "match": true
+        }
+      ]
+    },
+    {
+      "name": "dedicated-K2-report-and-preserved-old-gateway-report",
+      "passed": true,
+      "detail": {
+        "historicalFile": "output/K-gateway-ws-verification.json",
+        "historicalSha256": "74a60311011f6e106e31ab8fdd1a7a9d030701977a5f629b5cbce6077ada6a4f",
+        "preservedBackup": "output/K1-gateway-before-K2-state-allowlist.json",
+        "newEvidenceFile": "output/K2-gateway-state-allowlist-verification.json",
+        "newEvidenceSha256": "123546c8bb7ea7bb83d0c759362f8df9ed751ee7ac62dde519d5de0c4e16eebb",
+        "futureTestOutputUsesK2Name": true
+      }
+    },
+    {
+      "name": "source-and-manifest-stable-through-review",
+      "passed": true,
+      "detail": {
+        "stable": true
+      }
+    }
+  ],
+  "errors": [
+    {
+      "name": "K2-inherited-byte-and-mtime-boundary",
+      "error": "Inherited mtime src/world-v1/aim-control.js\n+ actual - expected\n\n+ 1794706355214\n- 1794706355213\n              ^\n"
+    }
+  ],
+  "publicationHashes": {
+    "20261115K": "0ce1a9cae8c267589b473358b4f2db8c5eed45359fbc32c8fecd19bc3cfbdfce",
+    "20261115K1": "018d7c51fc86d843aaa0a2b7a743cc8bad4041d950dfc78984f19d9f4727c5f5",
+    "20261115K2": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac"
+  },
+  "payloadResults": {
+    "20261115K": {
+      "files": 767,
+      "bytes": 3305131925
+    },
+    "20261115K1": {
+      "files": 774,
+      "bytes": 3289161858
+    },
+    "20261115K2": {
+      "files": 777,
+      "bytes": 3289172941
+    }
+  },
+  "formalRelease": false,
+  "userVisualApproval": false,
+  "fullGameAcceptance": false,
+  "nativeAcceptance": "Parent owns native play tests; this review does not independently assert their outcome",
+  "servicesChanged": false,
+  "runtimeSourceEdits": false,
+  "networkOrBrowserProbes": false,
+  "outputFile": "output/K2-final-freeze-review-verification.json"
+}

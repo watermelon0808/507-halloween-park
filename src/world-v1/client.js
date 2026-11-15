@@ -6,6 +6,7 @@ import { createWorldClock, createWorldPrediction, locomotionFacing, flightTurnBa
 import {traceWorldRay} from './game-rules.js';
 import { createClientProfiler } from './client-performance.js';
 import {createWorldNetworkReceiver,worldNetworkProtocols} from './network-transport.js';
+import {worldControlIntent} from './control-intent.js';
 import { createActorPoseVisibility, hasFishingPose, writeText, placeLabel } from './actor-work.js';
 import { getInviteDetails } from './invite.js';
 import { createSkillHud } from './skill-hud.js';
@@ -47,7 +48,7 @@ const quality=localStorage.getItem('world-v1-quality')||'medium';$('#quality').v
 const keys=new Set(),actors=new Map(),npcActors=new Map(),seenActions=new Set(),seenShows=new Set();
 const heldControlCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','ControlLeft','ControlRight','KeyT','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
 const movementControlCodes=new Set([...heldControlCodes].filter(code=>!code.startsWith('Arrow')));
-let movementEdgeSeq=0,movementSignature='0:0:0:0';
+let movementEdgeSeq=0,movementSignature='0:0:0:0',jumpRequestSerial=0;
 const skillHud=createSkillHud($('#skills'));
 const sceneLoadStates=new Map();let entryBar=0,travelRequest=0,activeTravel=null;
 const stage=createWorldScene($('#game'),{quality,refractionLOD:!(params.has('review')&&params.get('refraction')==='0'),instanceCellSize:params.has('review')&&params.get('instanceCell')==='64'?64:96,fixtureBatchLimit:params.has('review')&&params.get('batchLimit')==='512'?512:4096,onProgress:(id,loaded,total,phase='fetch')=>{sceneLoadStates.set(id,phase);if(ready&&activeTravel){if(phase==='ready')activeTravel.done.add(id);notify(`正在前往${activeTravel.name} · 已准备${activeTravel.done.size}项 · ${phase==='prepare'?'准备画面':phase==='ready'?'已就绪':'下载'}：${label(id)}${phase==='fetch'&&total>0?'（此文件'+Math.min(100,Math.round(loaded/total*100))+'%）':''}`,30000);}if(!ready){const done=[...sceneLoadStates.values()].filter(s=>s==='ready').length;entryBar=Math.max(entryBar,Math.min(92,done/Math.max(1,sceneLoadStates.size)*92));$('.load-bar i').style.width=entryBar+'%';$('#load-text').textContent=`已准备 ${done} 项 · ${phase==='prepare'?'正在准备画面：':phase==='ready'?'已就绪：':'正在下载：'}${label(id)}${phase==='fetch'&&total>0?'（此文件 '+Math.min(100,Math.round(loaded/total*100))+'%）':''}`;}},onError:(id,error)=>{console.error('Authored scene failed',id,error);notify('场景载入失败，请刷新重试：'+label(id),9000);}});
@@ -63,7 +64,7 @@ const actorDesired=new THREE.Vector3(),audioPosition=new THREE.Vector3(),stagePl
 const frameTimer=new THREE.Timer();frameTimer.connect(document);
 const poseVisibility=createActorPoseVisibility(stage.camera),inactiveFishing={active:false},fishingPlayers=[];
 let posedPlayers=0,posedNPCs=0,nearbyNPCs=0,frameDelta=0;
-let yaw=0,pitch=-.12,firstPerson=false,playing=false,ready=false,ws=null,network=null,self=null,predicted=null,api=null;
+let yaw=0,pitch=-.12,firstPerson=false,playing=false,ready=false,ws=null,network=null,self=null,predicted=null,api=null,pendingAuthorityPlayer=null;
 let dayMode='day',inputSeq=0,sendAt=0,pingAt=0,nearest=null,noticeTimer=null,hostId=null,frameAt=performance.now(),fps=0,frameCount=0,fpsAt=0;
 let reviewCamera=null,lastCamera=false,previousSelfPosition=null,fireworkRacks=[],fishingView=null,rideVehicle=null,rideVehicleKey=null;
 let cameraSampleTime=0,cameraSampleSeat=null,cameraSampleRide=null;
@@ -95,7 +96,7 @@ const label=id=>id==='arrival-landmarks'?'迎宾城堡与湖畔天象剧场':id=
 function notify(message,duration=4200){$('#notice').textContent=message;$('#notice').hidden=false;noticeExpiresAt=performance.now()+duration;clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>$('#notice').hidden=true,duration);}
 function endLookDrag(){if(lookDrag&&$('#game').hasPointerCapture?.(lookDrag.id))$('#game').releasePointerCapture(lookDrag.id);lookDrag=null;$('#game').classList.remove('looking');}
 function synchronizeInputEdge(){if(playing&&predicted)predicted=prediction.advance(input(),now(),0,environment());}
-function flushInputEdge(forceNeutral=false){if(!playing)return;const packet=input(),signature=[packet.forward,packet.strafe,packet.lift,packet.sprint?1:0].join(':');if(!forceNeutral&&signature===movementSignature)return;movementSignature=signature;movementEdgeSeq=packet.seq;packet.edgeSeq=packet.seq;packet.edgeAt=performance.now()/1000;if(forceNeutral)packet.forceNeutral=true;prediction.noteInputEdge(packet.seq,now());prediction.setInput(packet);send(packet);sendAt=performance.now();}
+function flushInputEdge(forceNeutral=false,packet){if(!playing)return;packet??=input();const signature=[packet.forward,packet.strafe,packet.lift,packet.sprint?1:0].join(':');if(!forceNeutral&&signature===movementSignature)return;movementSignature=signature;movementEdgeSeq=packet.seq;packet.edgeSeq=packet.seq;packet.edgeAt=performance.now()/1000;if(forceNeutral)packet.forceNeutral=true;prediction.noteInputEdge(packet.seq,now());prediction.setInput(packet);send(packet);sendAt=performance.now();}
 function stopControls(){synchronizeInputEdge();keys.clear();rightAim=false;endLookDrag();flushInputEdge(true);}
 function release(){document.exitPointerLock?.();stopControls();}
 const dialogs=[...document.querySelectorAll('dialog')];
@@ -112,7 +113,13 @@ function currentAim(){
 }
 function aim(out=direction){const a=currentAim().direction;return out.set(a.x,a.y,a.z);}
 function canCastHere(){return !!predicted?.quidditch&&network?.quidditch?.status==='running'&&isInQuidditchF(predicted.position,network.quidditch.field)||!!predicted?.indoorGamesG?.targets?.some(t=>Math.hypot(t.position.x-predicted.position.x,t.position.y-predicted.position.y,t.position.z-predicted.position.z)<15)||!!predicted?.indoorGames?.targets?.some(t=>Math.hypot(t.position.x-predicted.position.x,t.position.y-predicted.position.y,t.position.z-predicted.position.z)<15)||dayMode==='night'||!!predicted?.arena||['anime','academy','forest'].includes(predicted?.quest?.active?.regionId)&&!!predicted.quest.active.challenge?.targets?.some(t=>Math.hypot(t.position.x-predicted.position.x,t.position.y-predicted.position.y,t.position.z-predicted.position.z)<30)||!!predicted&&api.npcs.some(n=>n.role==='lesson'&&Math.hypot(predicted.position.x-n.position.x,predicted.position.y-n.position.y,predicted.position.z-n.position.z)<=n.interactionRadius);}
-function action(kind,element){if(!playing||anyDialog())return;if(kind==='cast'&&!canCastHere()){notify('白天可在元素课程与探险挑战内施法；20点后全园开放。',6000);return;}const a=currentAim();send(input());send({type:'action',kind,element,direction:a.direction});}
+function requestJump(){
+ if(!playing||anyDialog()||!predicted||ws?.readyState!==WebSocket.OPEN)return;
+ const time=now(),packet=input();predicted=prediction.advance(packet,time,0,environment());
+ const requestId=`${self.id}:jump:${++jumpRequestSerial}`,jump=prediction.predictJump(requestId,time,environment());
+ if(!jump)return;predicted=jump;send(packet);send({type:'action',kind:'jump',requestId});sendAt=performance.now();
+}
+function action(kind,element){if(!playing||anyDialog())return;if(kind==='jump'){requestJump();return;}if(kind==='cast'&&!canCastHere()){notify('白天可在元素课程与探险挑战内施法；20点后全园开放。',6000);return;}const a=currentAim();send(input());send({type:'action',kind,element,direction:a.direction});}
 for(const b of document.querySelectorAll('[data-element]'))b.onclick=()=>action('cast',b.dataset.element);
 for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>action(b.dataset.action);
 for(const b of document.querySelectorAll('[data-host]'))b.onclick=()=>send({type:'host',action:b.dataset.host});
@@ -192,6 +199,7 @@ function connect(){
    if(m.type==='dialogue'){showDialogue(m);return;}
    if(m.type==='impact'){effects.impact(m);return;}
    if(m.type==='cast-state'){castStates=m.characters||[];return;}
+   if(m.type==='jump-result'){if(predicted)predicted=prediction.resolveJump(m,environment());return;}
    if(m.type==='pong'){worldClock.sample(m.time,m.echo,performance.now());return;}
    if(m.type==='welcome'||m.type==='state'){
     const t=m.time??m.serverTime;if(m.type==='state'&&Number.isFinite(t)&&network&&t<network.time)return;
@@ -202,7 +210,7 @@ function connect(){
     if(m.id&&!self)self={id:m.id};
     const players=Array.isArray(m.players)?m.players:Object.values(m.players||{});
     const p=players.find(p=>p.id===self?.id);
-    if(p){const start=cpu.start();if(self?.travelEpoch!==undefined&&p.travelEpoch!==self.travelEpoch){notify('已抵达。走近工作人员按 E 互动，或打开地图继续游园。',2600);}if(p.action?.kind==='zone-transit'&&p.action.applied&&p.action.id!==lastArrivalAction){lastArrivalAction=p.action.id;if(Number.isFinite(p.action.targetYaw)){yaw=p.action.targetYaw;pitch=.08;lastCamera=false;}}self=p;predicted=prediction.receive(p,environment());cpu.end('replay',start);}
+    if(p){if(self?.travelEpoch!==undefined&&p.travelEpoch!==self.travelEpoch){notify('已抵达。走近工作人员按 E 互动，或打开地图继续游园。',2600);}if(p.action?.kind==='zone-transit'&&p.action.applied&&p.action.id!==lastArrivalAction){lastArrivalAction=p.action.id;if(Number.isFinite(p.action.targetYaw)){yaw=p.action.targetYaw;pitch=.08;lastCamera=false;}}self=p;if(m.type==='welcome'){pendingAuthorityPlayer=null;predicted=prediction.receive(p,environment());}else pendingAuthorityPlayer=p;}
     const shot=m.activities?.parade?.photo?.lastShot;if(shot&&shot.id!==lastPhotoCameraId&&p?.paradePhoto?.photoId===shot.id){lastPhotoCameraId=shot.id;photoCameraUntil=performance.now()+900;}
     for(const player of players)updateNetworkActor(player);
     const active=new Set(players.map(p=>p.id));for(const [id,a]of actors)if(!active.has(id)){a.avatar.dispose();a.label?.remove();actors.delete(id);effects.cancelActor(id);}
@@ -214,7 +222,7 @@ function connect(){
    }
   },onError:error=>{console.error('World transport failed',error);keys.clear();ws.close(1007,'Invalid game packet');if(!welcomed)reject(new Error('试玩连接数据无法读取，请刷新重试'));else notify('试玩连接数据异常，请刷新重新入园。',15000);}});ws.onmessage=receiver.receive;
   ws.onerror=()=>{if(!welcomed)reject(new Error('无法连接试玩服务器'));};
-  ws.onclose=()=>{receiver.close();keys.clear();$('#connection').textContent='连接已断开';if(playing)notify('连接已断开，请刷新重新入园。',15000);else if(!welcomed)reject(new Error('入园连接已关闭'));};
+  ws.onclose=()=>{receiver.close();pendingAuthorityPlayer=null;prediction.clearPendingJump();keys.clear();$('#connection').textContent='连接已断开';if(playing)notify('连接已断开，请刷新重新入园。',15000);else if(!welcomed)reject(new Error('入园连接已关闭'));};
  });
 }
 function updateNetworkActor(player){
@@ -280,7 +288,7 @@ async function ensureStaff(region){
 async function prepareRegion(region,extra=[]){const[,staffReady,indoorReady]=await Promise.all([stage.loadArrival(region,extra),ensureStaff(region),indoorGView?.ensureRegion(region)]);if(!staffReady||indoorReady===false)throw new Error('目的地尚未准备好，请稍后重试。');}
 function buildMap(){visitorMap=createVisitorMap({svg:$('#world-map'),list:$('#destinations'),status:$('#map-location'),api,onTravel:travel});}
 async function travel(id){const request=++travelRequest;activeTravel={name:api.world.park?.destinations?.find(d=>d.id===id)?.name||api.world.indoorDestinations?.find(d=>d.id===id)?.name||label(id),done:new Set()};$('#map').close();notify('正在准备目的地与沿途场景……',30000);try{const park=[...(api.world.park?.destinations||[]),...(api.world.indoorDestinations||[])].find(d=>d.id===id);if(park){await prepareRegion(park.regionId||'common',[park.assetId]);}else if(id==='photo'){if(!api.world.photoProps?.models?.length)throw new Error('合照区尚未就绪');await Promise.all(api.world.photoProps.models.map(m=>stage.load(m.id)));}else if(id.startsWith('ride:'))await stage.load('ride-'+id.slice(5));else await prepareRegion(id);if(id.startsWith('room-g:')){const r=api.world.indoorGamesG?.rooms.find(r=>'room-g:'+r.id===id);if(r)stage.setGuideTarget(r.console,{waypoints:r.samples});}else if(id.startsWith('room:')){const r=api.world.indoorGames?.rooms.find(r=>'room:'+r.id===id);if(r)stage.setGuideTarget({...r.console,y:r.room.y},{waypoints:r.samples});}else if(park)stage.setGuideTarget({x:park.position[0],y:park.position[1],z:park.position[2]});if(request!==travelRequest)return;send({type:'travel',destination:id==='common'?'entry':id});lastCamera=false;}catch{if(request===travelRequest)notify('目的地载入失败，暂时无法传送。');}finally{if(request===travelRequest)activeTravel=null;}}
-function input(){const blocked=anyDialog()||!playing,a=currentAim();return{type:'input',seq:++inputSeq,edgeSeq:movementEdgeSeq,forward:blocked?0:Number(keys.has('KeyW'))-Number(keys.has('KeyS')),strafe:blocked?0:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),lift:blocked?0:Number(keys.has('Space'))-Number(keys.has('ControlLeft')||keys.has('ControlRight')||keys.has('KeyT')),yaw,pitch,aimYaw:a.yaw,aimPitch:a.pitch,sprint:!blocked&&(keys.has('ShiftLeft')||keys.has('ShiftRight'))};}
+function input(){const a=currentAim();return{type:'input',seq:++inputSeq,edgeSeq:movementEdgeSeq,...worldControlIntent(keys,predicted?.mode,anyDialog()||!playing),yaw,pitch,aimYaw:a.yaw,aimPitch:a.pitch};}
 function getSeat(p,time){if(!p.ride||['boarding','exiting'].includes(p.ride.phase))return null;const id=typeof p.ride==='string'?p.ride:p.ride.id||p.ride.rideId;const def=api.rideDefs?.[id]||api.world.rides?.[id];const state=network?.rides?.[id];return def&&getBoundedRideSeat(def,p.ride.seatIndex??p.ride.seat??0,time-(p.ride.startAt??state?.startAt??time));}
 function updateRideView(dt,time){
  const p=predicted,seat=getSeat(p,time),change=rideCamera.update(p.ride,seat,dt);
@@ -385,7 +393,11 @@ function frame(t){
  if(!$('#notice').hidden&&t>=noticeExpiresAt)$('#notice').hidden=true;
  const frameStart=cpu.start();cpu.record('frameInterval',Math.max(0,t-frameAt));let segment=frameStart;
  frameTimer.update(t);const dt=Math.max(0,frameTimer.getDelta());frameDelta=dt;frameAt=t;const time=now();frameCount++;if(t-fpsAt>1000){fps=Math.round(frameCount*1000/(t-fpsAt));fpsAt=t;frameCount=0;}
- if(playing&&predicted){if(!anyDialog())turnLook((Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*750*dt,(Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp')))*550*dt);const i=input();if(t-sendAt>50){send(i);sendAt=t;}if(t-pingAt>5000){send({type:'ping',echo:t});pingAt=t;}
+ // Full self snapshots can arrive in a burst. Reconcile the newest once per
+ // rendered frame; ordered actions, notices, peer state and effects above
+ // still run for every message, and welcome remains immediate.
+ if(playing&&pendingAuthorityPlayer){const start=cpu.start(),authority=pendingAuthorityPlayer;pendingAuthorityPlayer=null;predicted=prediction.receive(authority,environment());cpu.end('replay',start);}
+ if(playing&&predicted){if(!anyDialog())turnLook((Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*750*dt,(Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp')))*550*dt);const i=input();flushInputEdge(false,i);if(t-sendAt>50){send(i);sendAt=t;}if(t-pingAt>5000){send({type:'ping',echo:t});pingAt=t;}
   frameInput=i;predicted=prediction.advance(i,time,dt,environment());photographCamera=!!predicted.paradePhoto?.active||t<photoCameraUntil;document.body.classList.toggle('photographing',photographCamera);
   skillHud.update({player:predicted,time,dayMode,canCastByDay:canCastHere()});
   cpu.end('prediction',segment);segment=cpu.start();stage.sampleRides(time,network?.rides||{});updateRideView(dt,time);cpu.end('rides',segment);segment=cpu.start();updateActorTransforms(dt,time);updateIndoorGView(dt,time);updateActors(dt,time);cpu.end('actors',segment);segment=cpu.start();updateCamera(dt,time);cpu.end('camera',segment);segment=cpu.start();updateNPCs(dt,time);cpu.end('npcs',segment);segment=cpu.start();

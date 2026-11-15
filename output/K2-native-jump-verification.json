@@ -1,0 +1,1728 @@
+{
+  "build": "20261115K2",
+  "checkedAt": "2026-11-15T08:57:53.392Z",
+  "passed": true,
+  "checks": [
+    {
+      "id": "memoryThirdPerson-visible-jump",
+      "passed": true
+    },
+    {
+      "id": "memoryThirdPerson-no-repeated-busy-notices-or-walk-lift",
+      "passed": true
+    },
+    {
+      "id": "memoryThirdPerson-correlated-acknowledgement",
+      "passed": true
+    },
+    {
+      "id": "memoryThirdPerson-no-large-backward-frame",
+      "passed": true
+    },
+    {
+      "id": "memoryThirdPerson-no-browser-errors-and-QA-left",
+      "passed": true
+    },
+    {
+      "id": "memoryFirstPerson-visible-jump",
+      "passed": true
+    },
+    {
+      "id": "memoryFirstPerson-no-repeated-busy-notices-or-walk-lift",
+      "passed": true
+    },
+    {
+      "id": "memoryFirstPerson-correlated-acknowledgement",
+      "passed": true
+    },
+    {
+      "id": "memoryFirstPerson-no-large-backward-frame",
+      "passed": true
+    },
+    {
+      "id": "memoryFirstPerson-no-browser-errors-and-QA-left",
+      "passed": true
+    },
+    {
+      "id": "finalThirdPerson-visible-jump",
+      "passed": true
+    },
+    {
+      "id": "finalThirdPerson-no-repeated-busy-notices-or-walk-lift",
+      "passed": true
+    },
+    {
+      "id": "finalThirdPerson-correlated-acknowledgement",
+      "passed": true
+    },
+    {
+      "id": "finalThirdPerson-no-large-backward-frame",
+      "passed": true
+    },
+    {
+      "id": "finalThirdPerson-no-browser-errors-and-QA-left",
+      "passed": true
+    },
+    {
+      "id": "native-first-person-selected",
+      "passed": true
+    },
+    {
+      "id": "native-third-person-selected",
+      "passed": true
+    },
+    {
+      "id": "native-flight-cast-land-jump-cycle",
+      "passed": true
+    },
+    {
+      "id": "native-reticle-subpixel-and-no-sprint-backstep",
+      "passed": true
+    }
+  ],
+  "publicationSha256": "5a38258c4dce2ce15a43fb3a6169387e1f43fd3a61258acd0ae6e4016449cdac",
+  "sourcePatches": [
+    {
+      "file": "world-v1-server.mjs",
+      "sha256": "53e07c047d52d02039e3a04d2c03d79b1b463a69168f6a9330fbacc50137eae2"
+    },
+    {
+      "file": "src/world-v1/client.js",
+      "sha256": "369b5e6622714d58ef67a6eff640f7ed04ce271a5e2f52d3efe394cbc1c8ca81"
+    },
+    {
+      "file": "src/world-v1/motion.js",
+      "sha256": "04a58223a7d6b17d54f21d3bea07410924d302df56d9120efab15a648cda90ca"
+    },
+    {
+      "file": "src/world-v1/game-rules.js",
+      "sha256": "3c5d13a379d0907e65d547216bde56d06218e27c88b77ad02bd747441a055fe0"
+    },
+    {
+      "file": "src/world-v1/control-intent.js",
+      "sha256": "103c695532fa95e416b30119cc6fd403de2dd926abee03e7b7de683f421f1a65"
+    },
+    {
+      "file": "src/world-v1/network-transport.js",
+      "sha256": "1ed5565a1ab2b56f6086d83bf2532c199311e58e034d4caee63f58168dd7f962"
+    }
+  ],
+  "observations": {
+    "baseline": {
+      "rawLocalFile": "output/K2-jump-native-K1-baseline.txt",
+      "rawSha256": "2f6dd9f2ee6ad16ac2009be9b6bc4e6dcadff6c0de7377e860229afbb8d9ec88",
+      "rawBackedUp": false,
+      "before": {
+        "build": "TWILIGHT PARK / 1.0本地测试 · 20261115K1",
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 68
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 1111.3999999761581,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 53
+      },
+      "after": {
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 50.72879981994629
+        },
+        "grounded": true,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 390,
+          "deferredSnapshots": 60,
+          "idleStopHolds": 0,
+          "timelineRebases": 0,
+          "historyFrames": 40,
+          "correctionDistance": 34.110050503709886,
+          "remainingDisplayError": 33.927250503709885,
+          "hardSnaps": 0,
+          "boundedCorrections": 64,
+          "presentationClamps": 13,
+          "integrationSteps": 4208,
+          "lastReplaySteps": 171,
+          "lastAdvanceSteps": 2,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 1111.3999999761581,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 20
+      },
+      "summary": {
+        "physicalSpaceTaps": 30,
+        "jumpRequests": 30,
+        "walkLiftEdges": 30,
+        "busyNotices": 5,
+        "firstActionDelayMs": null,
+        "firstVisibleRiseDelayMs": null,
+        "maximumRise": 0.04500007629394531,
+        "observedJumpIds": 0,
+        "maxBackwardStep": 0.20039985224613588,
+        "backwardFrames": 1,
+        "maxCameraBackwardStep": 0.20039985224613588
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "qaLeft": true,
+      "scope": "Native public HTML/WSS, loopback model/code/API downloads. Third-person Shift+W with30realSpacepresses at150ms intervals. Read-only RAF samples use avatar/camera transforms; detailed stats10Hz to reduce measurement overhead. Same hosting PC, not independent regions."
+    },
+    "firstCandidate": {
+      "rawLocalFile": "output/K2-jump-native-third-person.txt",
+      "rawSha256": "4dffa4f4c1191df5893092ce5029a084eab52209a97101697e5447f24534216a",
+      "rawBackedUp": false,
+      "before": {
+        "build": "TWILIGHT PARK / 1.0本地测试 · 20261115K2",
+        "firstPerson": false,
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 68
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 842.7999999523163,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 63
+      },
+      "after": {
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 50.216799163818365
+        },
+        "grounded": true,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 368,
+          "deferredSnapshots": 23,
+          "idleStopHolds": 0,
+          "timelineRebases": 0,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 2,
+          "latestAuthorityUpdatedAt": 1794731528.788,
+          "latestAuthorityLastSeq": 116,
+          "latestAuthorityLastInputAt": 1794731528.771,
+          "acknowledgedMark": null,
+          "inputMarks": 47,
+          "oldestInputMark": 1794731534.1984,
+          "requestedTime": 1794731536.1556,
+          "stateUpdatedAt": 1794731536.1556,
+          "historyFrames": 47,
+          "correctionDistance": 22.910884809125314,
+          "remainingDisplayError": 19.544498556750987,
+          "hardSnaps": 0,
+          "boundedCorrections": 197,
+          "presentationClamps": 44,
+          "integrationSteps": 7585,
+          "lastReplaySteps": 165,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 842.7999999523163,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 21,
+        "cpu": {
+          "enabled": true,
+          "scope": "Main-thread CPU durations; render is command submission, not a GPU timer.",
+          "timing": {
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 41.73500000000001,
+              "p95Ms": 75,
+              "maxMs": 79.20000000000073
+            },
+            "stage": {
+              "samples": 180,
+              "meanMs": 0.1655555526415507,
+              "p95Ms": 0.2999999523162842,
+              "maxMs": 0.30000007152557373
+            },
+            "effects": {
+              "samples": 180,
+              "meanMs": 0.0066666662693023685,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.10000002384185791
+            },
+            "fishing": {
+              "samples": 180,
+              "meanMs": 0.01722222169240316,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.10000002384185791
+            },
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 26.201666669713127,
+              "p95Ms": 34.39999997615814,
+              "maxMs": 55.39999997615814
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 39.24666666984558,
+              "p95Ms": 72.89999997615814,
+              "maxMs": 76.70000004768372
+            },
+            "prediction": {
+              "samples": 180,
+              "meanMs": 6.053333336114884,
+              "p95Ms": 20.09999990463257,
+              "maxMs": 21.600000023841858
+            },
+            "rides": {
+              "samples": 180,
+              "meanMs": 0.15111110475328232,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.30000007152557373
+            },
+            "actors": {
+              "samples": 180,
+              "meanMs": 0.24222222765286763,
+              "p95Ms": 0.30000007152557373,
+              "maxMs": 0.40000009536743164
+            },
+            "camera": {
+              "samples": 180,
+              "meanMs": 5.636111111773385,
+              "p95Ms": 19.40000009536743,
+              "maxMs": 20.300000071525574
+            },
+            "npcs": {
+              "samples": 180,
+              "meanMs": 0.10555555356873406,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.2999999523162842
+            },
+            "hudAudio": {
+              "samples": 180,
+              "meanMs": 0.6238888892862532,
+              "p95Ms": 0.8000000715255737,
+              "maxMs": 1
+            },
+            "replay": {
+              "samples": 81,
+              "meanMs": 9.729629629923974,
+              "p95Ms": 17.799999952316284,
+              "maxMs": 19.100000023841858
+            }
+          },
+          "counts": {
+            "players": 1,
+            "playerPosed": 1,
+            "npcs": 49,
+            "npcNearby": 2,
+            "npcPosed": 1,
+            "fishingPlayers": 1,
+            "frameDeltaMs": 33.30000000000291,
+            "prediction": {
+              "pendingEdgeSeq": 368,
+              "deferredSnapshots": 23,
+              "idleStopHolds": 0,
+              "timelineRebases": 0,
+              "pendingJumpRequestId": null,
+              "jumpPredictions": 2,
+              "jumpRejections": 0,
+              "jumpConfirmations": 0,
+              "jumpTimeouts": 2,
+              "latestAuthorityUpdatedAt": 1794731528.788,
+              "latestAuthorityLastSeq": 116,
+              "latestAuthorityLastInputAt": 1794731528.771,
+              "acknowledgedMark": null,
+              "inputMarks": 47,
+              "oldestInputMark": 1794731534.1984,
+              "requestedTime": 1794731536.1556,
+              "stateUpdatedAt": 1794731536.1556,
+              "historyFrames": 47,
+              "correctionDistance": 22.910884809125314,
+              "remainingDisplayError": 19.544498556750987,
+              "hardSnaps": 0,
+              "boundedCorrections": 197,
+              "presentationClamps": 44,
+              "integrationSteps": 7585,
+              "lastReplaySteps": 165,
+              "lastAdvanceSteps": 1,
+              "simulationLagMs": 0
+            }
+          }
+        }
+      },
+      "summary": {
+        "physicalSpaceTaps": 30,
+        "jumpRequests": 2,
+        "walkLiftEdges": 0,
+        "busyNotices": 0,
+        "firstActionDelayMs": 102.29999995231628,
+        "firstVisibleRiseDelayMs": 236.10000002384186,
+        "maximumRise": 1.164959240685337,
+        "observedJumpIds": 2,
+        "maxBackwardStep": 0.25039940724272114,
+        "backwardFrames": 1,
+        "maxCameraBackwardStep": 0.25039940724272114
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "qaLeft": true,
+      "scope": "Native public HTML/WSS, loopback model/code/API downloads. Shift+W with real Space presses at150ms intervals, native V for first person. Read-only RAF samples use avatar/camera transforms; detailed stats10Hz to reduce measurement overhead. Same hosting PC, not independent regions."
+    },
+    "observedBacklog": {
+      "rawLocalFile": "output/K2-jump-native-observed-alone.txt",
+      "rawSha256": "51e468f709ac428ea584b7c0e9f73a35a061eee26dd66c4142ab98198b7a810f",
+      "rawBackedUp": false,
+      "before": {
+        "systemEpoch": 1794732071.118,
+        "build": "TWILIGHT PARK / 1.0本地测试 · 20261115K2",
+        "firstPerson": false,
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 68
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 859.7000000476837,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 59
+      },
+      "after": {
+        "systemEpoch": 1794732081.924,
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 46.04959716796876
+        },
+        "grounded": true,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 369,
+          "deferredSnapshots": 27,
+          "idleStopHolds": 0,
+          "timelineRebases": 0,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 2,
+          "latestAuthorityUpdatedAt": 1794732075.096,
+          "latestAuthorityLastSeq": 149,
+          "latestAuthorityLastInputAt": 1794732075.068,
+          "acknowledgedMark": null,
+          "inputMarks": 55,
+          "oldestInputMark": 1794732080.08275,
+          "requestedTime": 1794732082.0598502,
+          "stateUpdatedAt": 1794732082.0598502,
+          "historyFrames": 55,
+          "correctionDistance": 17.989696439312358,
+          "remainingDisplayError": 13.272935851904453,
+          "hardSnaps": 0,
+          "boundedCorrections": 208,
+          "presentationClamps": 47,
+          "integrationSteps": 7522,
+          "lastReplaySteps": 162,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 859.7000000476837,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 30,
+        "cpu": {
+          "enabled": true,
+          "scope": "Main-thread CPU durations; render is command submission, not a GPU timer.",
+          "timing": {
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 38.912222222222226,
+              "p95Ms": 62.600000000000364,
+              "maxMs": 79.20000000000073
+            },
+            "stage": {
+              "samples": 180,
+              "meanMs": 0.1783333381017049,
+              "p95Ms": 0.2999999523162842,
+              "maxMs": 0.30000007152557373
+            },
+            "effects": {
+              "samples": 180,
+              "meanMs": 0.0016666664017571343,
+              "p95Ms": 0,
+              "maxMs": 0.10000002384185791
+            },
+            "fishing": {
+              "samples": 180,
+              "meanMs": 0.0183333330684238,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.10000002384185791
+            },
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 25.455555553568733,
+              "p95Ms": 34.700000047683716,
+              "maxMs": 56.60000002384186
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 36.623888884650334,
+              "p95Ms": 61.39999997615814,
+              "maxMs": 77.70000004768372
+            },
+            "prediction": {
+              "samples": 180,
+              "meanMs": 5.491111108329561,
+              "p95Ms": 18.700000047683716,
+              "maxMs": 19.799999952316284
+            },
+            "rides": {
+              "samples": 180,
+              "meanMs": 0.13166666362020704,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.2999999523162842
+            },
+            "actors": {
+              "samples": 180,
+              "meanMs": 0.26333333452542623,
+              "p95Ms": 0.3999999761581421,
+              "maxMs": 0.40000009536743164
+            },
+            "camera": {
+              "samples": 180,
+              "meanMs": 4.474444443649716,
+              "p95Ms": 18.700000047683716,
+              "maxMs": 19.100000023841858
+            },
+            "npcs": {
+              "samples": 180,
+              "meanMs": 0.10111111336284213,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.2999999523162842
+            },
+            "hudAudio": {
+              "samples": 180,
+              "meanMs": 0.47222221824857924,
+              "p95Ms": 0.6000000238418579,
+              "maxMs": 1
+            },
+            "replay": {
+              "samples": 83,
+              "meanMs": 9.022891563105295,
+              "p95Ms": 17,
+              "maxMs": 17.5
+            }
+          },
+          "counts": {
+            "players": 3,
+            "playerPosed": 3,
+            "npcs": 49,
+            "npcNearby": 2,
+            "npcPosed": 1,
+            "fishingPlayers": 1,
+            "frameDeltaMs": 29.099999999998545,
+            "prediction": {
+              "pendingEdgeSeq": 369,
+              "deferredSnapshots": 27,
+              "idleStopHolds": 0,
+              "timelineRebases": 0,
+              "pendingJumpRequestId": null,
+              "jumpPredictions": 2,
+              "jumpRejections": 0,
+              "jumpConfirmations": 0,
+              "jumpTimeouts": 2,
+              "latestAuthorityUpdatedAt": 1794732075.096,
+              "latestAuthorityLastSeq": 149,
+              "latestAuthorityLastInputAt": 1794732075.068,
+              "acknowledgedMark": null,
+              "inputMarks": 55,
+              "oldestInputMark": 1794732080.08275,
+              "requestedTime": 1794732082.0598502,
+              "stateUpdatedAt": 1794732082.0598502,
+              "historyFrames": 55,
+              "correctionDistance": 17.989696439312358,
+              "remainingDisplayError": 13.272935851904453,
+              "hardSnaps": 0,
+              "boundedCorrections": 208,
+              "presentationClamps": 47,
+              "integrationSteps": 7522,
+              "lastReplaySteps": 162,
+              "lastAdvanceSteps": 1,
+              "simulationLagMs": 0
+            }
+          }
+        }
+      },
+      "summary": {
+        "physicalSpaceTaps": 30,
+        "jumpRequests": 2,
+        "walkLiftEdges": 0,
+        "busyNotices": 0,
+        "firstActionDelayMs": 95,
+        "firstVisibleRiseDelayMs": 197.79999995231628,
+        "maximumRise": 1.1617221549940737,
+        "observedJumpIds": 2,
+        "maxBackwardStep": 0.25,
+        "backwardFrames": 1,
+        "maxCameraBackwardStep": 0.25
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "qaLeft": true,
+      "scope": "Native public HTML/WSS, loopback model/code/API downloads. Shift+W with real Space presses at150ms intervals, native V for first person. Read-only RAF samples use avatar/camera transforms; detailed stats10Hz to reduce measurement overhead. Same hosting PC, not independent regions."
+    },
+    "memoryThirdPerson": {
+      "rawLocalFile": "output/K2-jump-native-memory-third-person.txt",
+      "rawSha256": "e00ad190b9ed1b4d354acdcc9685ea6098095a0bdfbbeead94b177536828e824",
+      "rawBackedUp": false,
+      "before": {
+        "systemEpoch": 1794732596.172,
+        "build": "TWILIGHT PARK / 1.0本地测试 · 20261115K2",
+        "firstPerson": false,
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 68
+        },
+        "camera": {
+          "x": 0.82,
+          "y": 5.556582726396539,
+          "z": 73.46044749719627
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 621.5,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 60
+      },
+      "after": {
+        "systemEpoch": 1794732607.339,
+        "p": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": 7.001598358154297
+        },
+        "grounded": true,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 351,
+          "deferredSnapshots": 11,
+          "idleStopHolds": 33,
+          "timelineRebases": 43,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 4,
+          "jumpRejections": 0,
+          "jumpConfirmations": 4,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794732606.609,
+          "latestAuthorityLastSeq": 382,
+          "latestAuthorityLastInputAt": 1794732606.515,
+          "acknowledgedMark": 1794732606.2695498,
+          "inputMarks": 38,
+          "oldestInputMark": 1794732605.26735,
+          "requestedTime": 1794732607.21815,
+          "stateUpdatedAt": 1794732607.21815,
+          "historyFrames": 18,
+          "correctionDistance": 0.03831895199382718,
+          "remainingDisplayError": 0.03831895199382741,
+          "hardSnaps": 0,
+          "boundedCorrections": 21,
+          "presentationClamps": 3,
+          "integrationSteps": 1495,
+          "lastReplaySteps": 19,
+          "lastAdvanceSteps": 2,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 597.6999999284744,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 19,
+        "cpu": {
+          "enabled": true,
+          "scope": "Main-thread CPU durations; render is command submission, not a GPU timer.",
+          "timing": {
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 43.93500000000001,
+              "p95Ms": 62.5,
+              "maxMs": 83.39999999999964
+            },
+            "stage": {
+              "samples": 180,
+              "meanMs": 0.18499999907281664,
+              "p95Ms": 0.30000007152557373,
+              "maxMs": 0.30000007152557373
+            },
+            "effects": {
+              "samples": 180,
+              "meanMs": 0.0033333328035142686,
+              "p95Ms": 0,
+              "maxMs": 0.10000002384185791
+            },
+            "fishing": {
+              "samples": 180,
+              "meanMs": 0.01666666799121433,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.10000002384185791
+            },
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 27.628333337439432,
+              "p95Ms": 35.60000002384186,
+              "maxMs": 58.5
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 41.199999998013176,
+              "p95Ms": 59.10000002384186,
+              "maxMs": 79.10000002384186
+            },
+            "replay": {
+              "samples": 52,
+              "meanMs": 2.5692307696892667,
+              "p95Ms": 4.200000047683716,
+              "maxMs": 13.5
+            },
+            "prediction": {
+              "samples": 180,
+              "meanMs": 2.3572222219573127,
+              "p95Ms": 5.5,
+              "maxMs": 6.799999952316284
+            },
+            "rides": {
+              "samples": 180,
+              "meanMs": 0.13944443927870856,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.30000007152557373
+            },
+            "actors": {
+              "samples": 180,
+              "meanMs": 0.2355555580721961,
+              "p95Ms": 0.30000007152557373,
+              "maxMs": 0.3999999761581421
+            },
+            "camera": {
+              "samples": 180,
+              "meanMs": 9.873888882001241,
+              "p95Ms": 18.800000071525574,
+              "maxMs": 19.09999990463257
+            },
+            "npcs": {
+              "samples": 180,
+              "meanMs": 0.12722223003705344,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.40000009536743164
+            },
+            "hudAudio": {
+              "samples": 180,
+              "meanMs": 0.5866666648122999,
+              "p95Ms": 0.7000000476837158,
+              "maxMs": 1.2999999523162842
+            }
+          },
+          "counts": {
+            "players": 1,
+            "playerPosed": 1,
+            "npcs": 49,
+            "npcNearby": 3,
+            "npcPosed": 1,
+            "fishingPlayers": 1,
+            "frameDeltaMs": 54.20000000000073,
+            "prediction": {
+              "pendingEdgeSeq": 351,
+              "deferredSnapshots": 11,
+              "idleStopHolds": 33,
+              "timelineRebases": 43,
+              "pendingJumpRequestId": null,
+              "jumpPredictions": 4,
+              "jumpRejections": 0,
+              "jumpConfirmations": 4,
+              "jumpTimeouts": 0,
+              "latestAuthorityUpdatedAt": 1794732606.609,
+              "latestAuthorityLastSeq": 382,
+              "latestAuthorityLastInputAt": 1794732606.515,
+              "acknowledgedMark": 1794732606.2695498,
+              "inputMarks": 38,
+              "oldestInputMark": 1794732605.26735,
+              "requestedTime": 1794732607.21815,
+              "stateUpdatedAt": 1794732607.21815,
+              "historyFrames": 18,
+              "correctionDistance": 0.03831895199382718,
+              "remainingDisplayError": 0.03831895199382741,
+              "hardSnaps": 0,
+              "boundedCorrections": 21,
+              "presentationClamps": 3,
+              "integrationSteps": 1495,
+              "lastReplaySteps": 19,
+              "lastAdvanceSteps": 2,
+              "simulationLagMs": 0
+            }
+          }
+        }
+      },
+      "summary": {
+        "physicalSpaceTaps": 30,
+        "jumpRequests": 4,
+        "walkLiftEdges": 0,
+        "busyNotices": 0,
+        "firstActionDelayMs": 91.89999997615814,
+        "firstVisibleRiseDelayMs": 226.5,
+        "maximumRise": 1.1696724096141224,
+        "maximumCameraRise": 1.1696724096141224,
+        "observedJumpIds": 4,
+        "maxBackwardStep": 0,
+        "backwardFrames": 0,
+        "maxCameraBackwardStep": 0
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "qaLeft": true,
+      "scope": "Native public HTML/WSS, loopback model/code/API downloads. Shift+W with real Space presses at150ms intervals, native V for first person. Read-only RAF samples use avatar/camera transforms; detailed stats10Hz to reduce measurement overhead. Same hosting PC, not independent regions."
+    },
+    "memoryFirstPerson": {
+      "rawLocalFile": "output/K2-jump-native-memory-first-person.txt",
+      "rawSha256": "606ffba78edff581067ccf1ce5694db9ae7d5992b9218ae4330a3182c299aaf8",
+      "rawBackedUp": false,
+      "before": {
+        "systemEpoch": 1794732632.527,
+        "build": "TWILIGHT PARK / 1.0本地测试 · 20261115K2",
+        "firstPerson": true,
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 68
+        },
+        "camera": {
+          "x": 0,
+          "y": 5.664999866485596,
+          "z": 68
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 534.5,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 50
+      },
+      "after": {
+        "systemEpoch": 1794732639.644,
+        "p": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": 35.806400299072266
+        },
+        "grounded": true,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 215,
+          "deferredSnapshots": 9,
+          "idleStopHolds": 14,
+          "timelineRebases": 28,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 2,
+          "jumpRejections": 0,
+          "jumpConfirmations": 2,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794732639.207,
+          "latestAuthorityLastSeq": 285,
+          "latestAuthorityLastInputAt": 1794732639.175,
+          "acknowledgedMark": 1794732638.9169502,
+          "inputMarks": 73,
+          "oldestInputMark": 1794732637.5354502,
+          "requestedTime": 1794732639.5335503,
+          "stateUpdatedAt": 1794732639.5335503,
+          "historyFrames": 23,
+          "correctionDistance": 2.98913960250502e-9,
+          "remainingDisplayError": 9.704315472318113e-10,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 3,
+          "integrationSteps": 941,
+          "lastReplaySteps": 17,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 534.5,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 36,
+        "cpu": {
+          "enabled": true,
+          "scope": "Main-thread CPU durations; render is command submission, not a GPU timer.",
+          "timing": {
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 28.703888888888894,
+              "p95Ms": 37.600000000000364,
+              "maxMs": 54.20000000000073
+            },
+            "stage": {
+              "samples": 180,
+              "meanMs": 0.18666666878594293,
+              "p95Ms": 0.30000007152557373,
+              "maxMs": 0.30000007152557373
+            },
+            "effects": {
+              "samples": 180,
+              "meanMs": 0.003333332141240438,
+              "p95Ms": 0,
+              "maxMs": 0.10000002384185791
+            },
+            "fishing": {
+              "samples": 180,
+              "meanMs": 0.01722222169240316,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.10000002384185791
+            },
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 22.943888887431886,
+              "p95Ms": 24.699999928474426,
+              "maxMs": 41.60000002384186
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 26.138333329227237,
+              "p95Ms": 28.600000023841858,
+              "maxMs": 44.700000047683716
+            },
+            "replay": {
+              "samples": 41,
+              "meanMs": 1.914634140526376,
+              "p95Ms": 3.6999999284744263,
+              "maxMs": 12.900000095367432
+            },
+            "prediction": {
+              "samples": 180,
+              "meanMs": 2.015555551317003,
+              "p95Ms": 4.300000071525574,
+              "maxMs": 5.800000071525574
+            },
+            "rides": {
+              "samples": 180,
+              "meanMs": 0.13333333399560715,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.30000007152557373
+            },
+            "actors": {
+              "samples": 180,
+              "meanMs": 0.24444444311989677,
+              "p95Ms": 0.30000007152557373,
+              "maxMs": 0.3999999761581421
+            },
+            "camera": {
+              "samples": 180,
+              "meanMs": 0.027222222752041288,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.10000002384185791
+            },
+            "npcs": {
+              "samples": 180,
+              "meanMs": 0.09555555780728658,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.2999999523162842
+            },
+            "hudAudio": {
+              "samples": 180,
+              "meanMs": 0.44499999748335944,
+              "p95Ms": 0.6000000238418579,
+              "maxMs": 0.8999999761581421
+            }
+          },
+          "counts": {
+            "players": 1,
+            "playerPosed": 1,
+            "npcs": 49,
+            "npcNearby": 2,
+            "npcPosed": 1,
+            "fishingPlayers": 1,
+            "frameDeltaMs": 29.200000000000728,
+            "prediction": {
+              "pendingEdgeSeq": 215,
+              "deferredSnapshots": 9,
+              "idleStopHolds": 14,
+              "timelineRebases": 28,
+              "pendingJumpRequestId": null,
+              "jumpPredictions": 2,
+              "jumpRejections": 0,
+              "jumpConfirmations": 2,
+              "jumpTimeouts": 0,
+              "latestAuthorityUpdatedAt": 1794732639.207,
+              "latestAuthorityLastSeq": 285,
+              "latestAuthorityLastInputAt": 1794732639.175,
+              "acknowledgedMark": 1794732638.9169502,
+              "inputMarks": 73,
+              "oldestInputMark": 1794732637.5354502,
+              "requestedTime": 1794732639.5335503,
+              "stateUpdatedAt": 1794732639.5335503,
+              "historyFrames": 23,
+              "correctionDistance": 2.98913960250502e-9,
+              "remainingDisplayError": 9.704315472318113e-10,
+              "hardSnaps": 0,
+              "boundedCorrections": 0,
+              "presentationClamps": 3,
+              "integrationSteps": 941,
+              "lastReplaySteps": 17,
+              "lastAdvanceSteps": 1,
+              "simulationLagMs": 0
+            }
+          }
+        }
+      },
+      "summary": {
+        "physicalSpaceTaps": 15,
+        "jumpRequests": 2,
+        "walkLiftEdges": 0,
+        "busyNotices": 0,
+        "firstActionDelayMs": 116.09999990463257,
+        "firstVisibleRiseDelayMs": 235.59999990463257,
+        "maximumRise": 1.1237500381466603,
+        "maximumCameraRise": 1.1237500381466603,
+        "observedJumpIds": 2,
+        "maxBackwardStep": 0.025969289403157347,
+        "backwardFrames": 1,
+        "maxCameraBackwardStep": 0.025969289403157347
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "qaLeft": true,
+      "scope": "Native public HTML/WSS, loopback model/code/API downloads. Shift+W with real Space presses at150ms intervals, native V for first person. Read-only RAF samples use avatar/camera transforms; detailed stats10Hz to reduce measurement overhead. Same hosting PC, not independent regions."
+    },
+    "finalThirdPerson": {
+      "rawLocalFile": "output/K2-jump-native-final-third-person.txt",
+      "rawSha256": "7493352f9587c85dff16ad28e070e698448471fdbd844cb5394c0b4fc3d00538",
+      "rawBackedUp": false,
+      "before": {
+        "systemEpoch": 1794733030.101,
+        "build": "TWILIGHT PARK / 1.0本地测试 · 20261115K2",
+        "firstPerson": false,
+        "p": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 68
+        },
+        "camera": {
+          "x": 0.82,
+          "y": 5.556582726396539,
+          "z": 73.46044749719627
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 415.89999992847515,
+          "clockCorrectionSeconds": -0.17901968955993652
+        },
+        "fps": 46
+      },
+      "after": {
+        "systemEpoch": 1794733041.098,
+        "p": {
+          "x": 0,
+          "y": 4.059999942779541,
+          "z": 5.063999176025391
+        },
+        "grounded": true,
+        "action": null,
+        "prediction": {
+          "pendingEdgeSeq": 351,
+          "deferredSnapshots": 6,
+          "idleStopHolds": 4,
+          "timelineRebases": 60,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 4,
+          "jumpRejections": 0,
+          "jumpConfirmations": 4,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794733040.703,
+          "latestAuthorityLastSeq": 381,
+          "latestAuthorityLastInputAt": 1794733040.428,
+          "acknowledgedMark": 1794733040.0672503,
+          "inputMarks": 38,
+          "oldestInputMark": 1794733039.0367503,
+          "requestedTime": 1794733041.0301502,
+          "stateUpdatedAt": 1794733041.0301502,
+          "historyFrames": 14,
+          "correctionDistance": 1.5843625078559876e-8,
+          "remainingDisplayError": 5.1436719736550925e-9,
+          "hardSnaps": 0,
+          "boundedCorrections": 37,
+          "presentationClamps": 2,
+          "integrationSteps": 1800,
+          "lastReplaySteps": 21,
+          "lastAdvanceSteps": 2,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 415.89999992847515,
+          "clockCorrectionSeconds": 0
+        },
+        "fps": 19,
+        "cpu": {
+          "enabled": true,
+          "scope": "Main-thread CPU durations; render is command submission, not a GPU timer.",
+          "timing": {
+            "frameInterval": {
+              "samples": 180,
+              "meanMs": 45.67111111111111,
+              "p95Ms": 66.69999999999709,
+              "maxMs": 87.60000000000036
+            },
+            "stage": {
+              "samples": 180,
+              "meanMs": 0.1827777749962277,
+              "p95Ms": 0.2999999523162842,
+              "maxMs": 0.3999999761581421
+            },
+            "effects": {
+              "samples": 180,
+              "meanMs": 0.006111111905839708,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.10000002384185791
+            },
+            "fishing": {
+              "samples": 180,
+              "meanMs": 0.023333335585064358,
+              "p95Ms": 0.10000002384185791,
+              "maxMs": 0.10000002384185791
+            },
+            "renderSubmit": {
+              "samples": 180,
+              "meanMs": 28.429444447490905,
+              "p95Ms": 37.700000047683716,
+              "maxMs": 58.39999997615814
+            },
+            "frameCpu": {
+              "samples": 180,
+              "meanMs": 42.359444442722534,
+              "p95Ms": 61.10000002384186,
+              "maxMs": 81
+            },
+            "replay": {
+              "samples": 69,
+              "meanMs": 2.631884058316549,
+              "p95Ms": 5,
+              "maxMs": 13.299999952316284
+            },
+            "prediction": {
+              "samples": 180,
+              "meanMs": 2.6811111125681135,
+              "p95Ms": 5.700000047683716,
+              "maxMs": 8.799999952316284
+            },
+            "rides": {
+              "samples": 180,
+              "meanMs": 0.1288888845178816,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.30000007152557373
+            },
+            "actors": {
+              "samples": 180,
+              "meanMs": 0.25833333399560715,
+              "p95Ms": 0.3999999761581421,
+              "maxMs": 0.40000009536743164
+            },
+            "camera": {
+              "samples": 180,
+              "meanMs": 9.978888888491525,
+              "p95Ms": 19.600000023841858,
+              "maxMs": 21.899999976158142
+            },
+            "npcs": {
+              "samples": 180,
+              "meanMs": 0.13333333532015482,
+              "p95Ms": 0.20000004768371582,
+              "maxMs": 0.3999999761581421
+            },
+            "hudAudio": {
+              "samples": 180,
+              "meanMs": 0.4966666645473904,
+              "p95Ms": 0.6999999284744263,
+              "maxMs": 1
+            }
+          },
+          "counts": {
+            "players": 1,
+            "playerPosed": 1,
+            "npcs": 49,
+            "npcNearby": 3,
+            "npcPosed": 1,
+            "fishingPlayers": 1,
+            "frameDeltaMs": 58.29999999999927,
+            "prediction": {
+              "pendingEdgeSeq": 351,
+              "deferredSnapshots": 6,
+              "idleStopHolds": 4,
+              "timelineRebases": 60,
+              "pendingJumpRequestId": null,
+              "jumpPredictions": 4,
+              "jumpRejections": 0,
+              "jumpConfirmations": 4,
+              "jumpTimeouts": 0,
+              "latestAuthorityUpdatedAt": 1794733040.703,
+              "latestAuthorityLastSeq": 381,
+              "latestAuthorityLastInputAt": 1794733040.428,
+              "acknowledgedMark": 1794733040.0672503,
+              "inputMarks": 38,
+              "oldestInputMark": 1794733039.0367503,
+              "requestedTime": 1794733041.0301502,
+              "stateUpdatedAt": 1794733041.0301502,
+              "historyFrames": 14,
+              "correctionDistance": 1.5843625078559876e-8,
+              "remainingDisplayError": 5.1436719736550925e-9,
+              "hardSnaps": 0,
+              "boundedCorrections": 37,
+              "presentationClamps": 2,
+              "integrationSteps": 1800,
+              "lastReplaySteps": 21,
+              "lastAdvanceSteps": 2,
+              "simulationLagMs": 0
+            }
+          }
+        }
+      },
+      "summary": {
+        "physicalSpaceTaps": 30,
+        "jumpRequests": 4,
+        "walkLiftEdges": 0,
+        "busyNotices": 0,
+        "firstActionDelayMs": 116.20000004768372,
+        "firstVisibleRiseDelayMs": 226.20000004768372,
+        "maximumRise": 1.1666307575745831,
+        "maximumCameraRise": 1.1666307575745822,
+        "observedJumpIds": 4,
+        "maxBackwardStep": 0,
+        "backwardFrames": 0,
+        "maxCameraBackwardStep": 0
+      },
+      "errors": [],
+      "consoleErrors": [],
+      "qaLeft": true,
+      "scope": "Native public HTML/WSS, loopback model/code/API downloads. Shift+W with real Space presses at150ms intervals, native V for first person. Read-only RAF samples use avatar/camera transforms; detailed stats10Hz to reduce measurement overhead. Same hosting PC, not independent regions."
+    },
+    "controlsBeforeExplicitDescent": {
+      "rawLocalFile": "output/K2-native-memory-wan-controls-before-landing-descent.txt",
+      "rawSha256": "4257a178d842f018b12832575d90f13cb48e87857c67c69e26d8c2d461a8445d",
+      "rawBackedUp": false,
+      "ready": true,
+      "error": "page.waitForFunction: Timeout 15000ms exceeded.",
+      "notice": "先飞到安全陆地上方，按 Ctrl 降到离地十二米内，再按 F 降落。",
+      "errors": [],
+      "consoleErrors": [],
+      "qaLeft": true
+    },
+    "controls": {
+      "rawLocalFile": "output/K2-native-memory-wan-controls.txt",
+      "rawSha256": "faf40c3beb2402ca58e3f5f58e0a15f3864f10e97680cc10ade6e96b294d032c",
+      "rawBackedUp": false,
+      "before": {
+        "fps": 59,
+        "position": {
+          "x": 0,
+          "y": 4.014999866485596,
+          "z": 68
+        },
+        "mode": "walk",
+        "action": null,
+        "aim": [
+          -0.03341105617601862,
+          0.0340888638627696
+        ],
+        "prediction": {
+          "pendingEdgeSeq": -1,
+          "deferredSnapshots": 0,
+          "idleStopHolds": 0,
+          "timelineRebases": 0,
+          "pendingJumpRequestId": null,
+          "jumpPredictions": 0,
+          "jumpRejections": 0,
+          "jumpConfirmations": 0,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794732775.125,
+          "latestAuthorityLastSeq": 0,
+          "latestAuthorityLastInputAt": null,
+          "acknowledgedMark": null,
+          "inputMarks": 11,
+          "oldestInputMark": 1794732775.23385,
+          "requestedTime": 1794732775.88675,
+          "stateUpdatedAt": 1794732775.8437498,
+          "historyFrames": 11,
+          "correctionDistance": 0,
+          "remainingDisplayError": 0,
+          "hardSnaps": 0,
+          "boundedCorrections": 0,
+          "presentationClamps": 0,
+          "integrationSteps": 51,
+          "lastReplaySteps": 8,
+          "lastAdvanceSteps": 5,
+          "simulationLagMs": 43.000221252441406
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 621.2999999523163,
+          "clockCorrectionSeconds": 0
+        },
+        "playing": true
+      },
+      "after": {
+        "fps": 41,
+        "position": {
+          "x": 55.30613016001005,
+          "y": 4,
+          "z": 17.488797981968627
+        },
+        "mode": "walk",
+        "action": null,
+        "aim": [
+          -0.3335610561760221,
+          0.034088863862769644
+        ],
+        "prediction": {
+          "pendingEdgeSeq": 879,
+          "deferredSnapshots": 32,
+          "idleStopHolds": 0,
+          "timelineRebases": 95,
+          "pendingJumpRequestId": "26361502-e630-4732-9beb-ec8ed4eb93f0:jump:2",
+          "jumpPredictions": 1,
+          "jumpRejections": 0,
+          "jumpConfirmations": 1,
+          "jumpTimeouts": 0,
+          "latestAuthorityUpdatedAt": 1794732796.457,
+          "latestAuthorityLastSeq": 1038,
+          "latestAuthorityLastInputAt": 1794732796.378,
+          "acknowledgedMark": 1794732796.2080498,
+          "inputMarks": 88,
+          "oldestInputMark": 1794732795.2549498,
+          "requestedTime": 1794732797.24905,
+          "stateUpdatedAt": 1794732797.24905,
+          "historyFrames": 43,
+          "correctionDistance": 3.1441516057384433e-13,
+          "remainingDisplayError": 8.127873872341841e-16,
+          "hardSnaps": 0,
+          "boundedCorrections": 99,
+          "presentationClamps": 0,
+          "integrationSteps": 3541,
+          "lastReplaySteps": 15,
+          "lastAdvanceSteps": 1,
+          "simulationLagMs": 0
+        },
+        "clock": {
+          "anchored": true,
+          "bestRttMs": 391.6999999284744,
+          "clockCorrectionSeconds": 0
+        },
+        "playing": true
+      },
+      "summary": {
+        "samples": 186,
+        "maxReticleCentreError": 0.16670751571655273,
+        "maxSprintBackwardStep": 0,
+        "maxSprintSideStep": 0,
+        "stopDrift": 1.0642154538258823
+      },
+      "ready": true,
+      "checkpoints": [
+        {
+          "fps": 59,
+          "position": {
+            "x": 0,
+            "y": 4.014999866485596,
+            "z": 68
+          },
+          "mode": "walk",
+          "action": null,
+          "aim": [
+            -0.03341105617601862,
+            0.0340888638627696
+          ],
+          "prediction": {
+            "pendingEdgeSeq": -1,
+            "deferredSnapshots": 0,
+            "idleStopHolds": 0,
+            "timelineRebases": 0,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 0,
+            "jumpRejections": 0,
+            "jumpConfirmations": 0,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794732775.125,
+            "latestAuthorityLastSeq": 0,
+            "latestAuthorityLastInputAt": null,
+            "acknowledgedMark": null,
+            "inputMarks": 11,
+            "oldestInputMark": 1794732775.23385,
+            "requestedTime": 1794732775.88675,
+            "stateUpdatedAt": 1794732775.8437498,
+            "historyFrames": 11,
+            "correctionDistance": 0,
+            "remainingDisplayError": 0,
+            "hardSnaps": 0,
+            "boundedCorrections": 0,
+            "presentationClamps": 0,
+            "integrationSteps": 51,
+            "lastReplaySteps": 8,
+            "lastAdvanceSteps": 5,
+            "simulationLagMs": 43.000221252441406
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 621.2999999523163,
+            "clockCorrectionSeconds": 0
+          },
+          "playing": true
+        },
+        {
+          "fps": 65,
+          "position": {
+            "x": 9.614900274576856,
+            "y": 4.014999866485596,
+            "z": 42.198253911095556
+          },
+          "mode": "walk",
+          "action": null,
+          "aim": [
+            -1.1084618846317882,
+            0.03408970803125893
+          ],
+          "prediction": {
+            "pendingEdgeSeq": 158,
+            "deferredSnapshots": 8,
+            "idleStopHolds": 0,
+            "timelineRebases": 30,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 0,
+            "jumpRejections": 0,
+            "jumpConfirmations": 0,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794732781.483,
+            "latestAuthorityLastSeq": 199,
+            "latestAuthorityLastInputAt": 1794732781.253,
+            "acknowledgedMark": 1794732781.1264591,
+            "inputMarks": 143,
+            "oldestInputMark": 1794732779.87085,
+            "requestedTime": 1794732781.859867,
+            "stateUpdatedAt": 1794732781.859867,
+            "historyFrames": 41,
+            "correctionDistance": 0.0027279164076080696,
+            "remainingDisplayError": 0.0005155804617372939,
+            "hardSnaps": 0,
+            "boundedCorrections": 12,
+            "presentationClamps": 0,
+            "integrationSteps": 921,
+            "lastReplaySteps": 26,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 499.40000002384113,
+            "clockCorrectionSeconds": -0.04439711570739746
+          },
+          "playing": true
+        },
+        {
+          "fps": 71,
+          "position": {
+            "x": 54.14555174078126,
+            "y": 18.776327991485594,
+            "z": 18.116429616620092
+          },
+          "mode": "fly",
+          "action": null,
+          "aim": [
+            -1.1083462673395343,
+            0.004552784377928572
+          ],
+          "prediction": {
+            "pendingEdgeSeq": 606,
+            "deferredSnapshots": 17,
+            "idleStopHolds": 0,
+            "timelineRebases": 43,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 0,
+            "jumpRejections": 0,
+            "jumpConfirmations": 0,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794732786.57,
+            "latestAuthorityLastSeq": 561,
+            "latestAuthorityLastInputAt": 1794732786.518,
+            "acknowledgedMark": 1794732786.3448207,
+            "inputMarks": 146,
+            "oldestInputMark": 1794732784.9195,
+            "requestedTime": 1794732786.91375,
+            "stateUpdatedAt": 1794732786.91375,
+            "historyFrames": 43,
+            "correctionDistance": 1.88243213370292,
+            "remainingDisplayError": 1.460523590330137,
+            "hardSnaps": 0,
+            "boundedCorrections": 54,
+            "presentationClamps": 0,
+            "integrationSteps": 1799,
+            "lastReplaySteps": 31,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 391.6999999284744,
+            "clockCorrectionSeconds": 0
+          },
+          "playing": true
+        },
+        {
+          "fps": 61,
+          "position": {
+            "x": 55.30613016001005,
+            "y": 17.984677219390868,
+            "z": 17.488797981968627
+          },
+          "mode": "fly",
+          "action": {
+            "id": "26361502-e630-4732-9beb-ec8ed4eb93f0:cast:1794732788.672",
+            "actorId": "26361502-e630-4732-9beb-ec8ed4eb93f0",
+            "origin": {
+              "x": 55.30613016001005,
+              "y": 17.984677219390868,
+              "z": 17.488797981968627
+            },
+            "position": {
+              "x": 55.30613016001005,
+              "y": 17.984677219390868,
+              "z": 17.488797981968627
+            },
+            "element": "fire",
+            "direction": {
+              "x": 0.8945225980739773,
+              "y": 0.050134137463186776,
+              "z": -0.4442025324058881
+            },
+            "range": 22,
+            "kind": "element-fire",
+            "startAt": 1794732788.672,
+            "effectAt": 1794732789.222,
+            "recoverAt": 1794732790.722,
+            "endAt": 1794732791.0219998
+          },
+          "aim": [
+            -1.1098880099391375,
+            0.05015516270774726
+          ],
+          "prediction": {
+            "pendingEdgeSeq": 619,
+            "deferredSnapshots": 26,
+            "idleStopHolds": 0,
+            "timelineRebases": 58,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 0,
+            "jumpRejections": 0,
+            "jumpConfirmations": 0,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794732788.823,
+            "latestAuthorityLastSeq": 701,
+            "latestAuthorityLastInputAt": 1794732788.672,
+            "acknowledgedMark": 1794732788.28085,
+            "inputMarks": 127,
+            "oldestInputMark": 1794732787.0841498,
+            "requestedTime": 1794732789.07775,
+            "stateUpdatedAt": 1794732789.07775,
+            "historyFrames": 41,
+            "correctionDistance": 0.000040477012384943784,
+            "remainingDisplayError": 0.000025552475937596302,
+            "hardSnaps": 0,
+            "boundedCorrections": 87,
+            "presentationClamps": 0,
+            "integrationSteps": 2360,
+            "lastReplaySteps": 36,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 391.6999999284744,
+            "clockCorrectionSeconds": 0
+          },
+          "playing": true
+        },
+        {
+          "fps": 34,
+          "position": {
+            "x": 55.30613016001005,
+            "y": 17.984677219390868,
+            "z": 17.488797981968627
+          },
+          "mode": "fly",
+          "action": null,
+          "aim": [
+            -0.33498796652636964,
+            0.050154354538444135
+          ],
+          "prediction": {
+            "pendingEdgeSeq": 619,
+            "deferredSnapshots": 26,
+            "idleStopHolds": 0,
+            "timelineRebases": 76,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 0,
+            "jumpRejections": 0,
+            "jumpConfirmations": 0,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794732790.673,
+            "latestAuthorityLastSeq": 798,
+            "latestAuthorityLastInputAt": 1794732790.632,
+            "acknowledgedMark": 1794732790.4352498,
+            "inputMarks": 72,
+            "oldestInputMark": 1794732789.07775,
+            "requestedTime": 1794732791.0544498,
+            "stateUpdatedAt": 1794732791.0544498,
+            "historyFrames": 22,
+            "correctionDistance": 3.7539594045311887e-13,
+            "remainingDisplayError": 6.796421455908113e-14,
+            "hardSnaps": 0,
+            "boundedCorrections": 87,
+            "presentationClamps": 0,
+            "integrationSteps": 2754,
+            "lastReplaySteps": 14,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 391.6999999284744,
+            "clockCorrectionSeconds": 0
+          },
+          "playing": true
+        },
+        {
+          "fps": 42,
+          "position": {
+            "x": 55.30613016001005,
+            "y": 4,
+            "z": 17.488797981968627
+          },
+          "mode": "walk",
+          "action": null,
+          "aim": [
+            -0.3335610561760221,
+            0.034088863865772465
+          ],
+          "prediction": {
+            "pendingEdgeSeq": 879,
+            "deferredSnapshots": 32,
+            "idleStopHolds": 0,
+            "timelineRebases": 86,
+            "pendingJumpRequestId": null,
+            "jumpPredictions": 0,
+            "jumpRejections": 0,
+            "jumpConfirmations": 0,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794732795.901,
+            "latestAuthorityLastSeq": 1012,
+            "latestAuthorityLastInputAt": 1794732795.808,
+            "acknowledgedMark": 1794732795.63675,
+            "inputMarks": 84,
+            "oldestInputMark": 1794732794.1557498,
+            "requestedTime": 1794732796.1341498,
+            "stateUpdatedAt": 1794732796.1341498,
+            "historyFrames": 12,
+            "correctionDistance": 9.466294415005905e-11,
+            "remainingDisplayError": 5.735859068613269e-11,
+            "hardSnaps": 0,
+            "boundedCorrections": 99,
+            "presentationClamps": 0,
+            "integrationSteps": 3316,
+            "lastReplaySteps": 8,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 391.6999999284744,
+            "clockCorrectionSeconds": 0
+          },
+          "playing": true
+        },
+        {
+          "fps": 41,
+          "position": {
+            "x": 55.30613016001005,
+            "y": 4,
+            "z": 17.488797981968627
+          },
+          "mode": "walk",
+          "action": null,
+          "aim": [
+            -0.3335610561760221,
+            0.034088863862769644
+          ],
+          "prediction": {
+            "pendingEdgeSeq": 879,
+            "deferredSnapshots": 32,
+            "idleStopHolds": 0,
+            "timelineRebases": 95,
+            "pendingJumpRequestId": "26361502-e630-4732-9beb-ec8ed4eb93f0:jump:2",
+            "jumpPredictions": 1,
+            "jumpRejections": 0,
+            "jumpConfirmations": 1,
+            "jumpTimeouts": 0,
+            "latestAuthorityUpdatedAt": 1794732796.457,
+            "latestAuthorityLastSeq": 1038,
+            "latestAuthorityLastInputAt": 1794732796.378,
+            "acknowledgedMark": 1794732796.2080498,
+            "inputMarks": 88,
+            "oldestInputMark": 1794732795.2549498,
+            "requestedTime": 1794732797.24905,
+            "stateUpdatedAt": 1794732797.24905,
+            "historyFrames": 43,
+            "correctionDistance": 3.1441516057384433e-13,
+            "remainingDisplayError": 8.127873872341841e-16,
+            "hardSnaps": 0,
+            "boundedCorrections": 99,
+            "presentationClamps": 0,
+            "integrationSteps": 3541,
+            "lastReplaySteps": 15,
+            "lastAdvanceSteps": 1,
+            "simulationLagMs": 0
+          },
+          "clock": {
+            "anchored": true,
+            "bestRttMs": 391.6999999284744,
+            "clockCorrectionSeconds": 0
+          },
+          "playing": true
+        }
+      ],
+      "errors": [],
+      "consoleErrors": [],
+      "qaLeft": true,
+      "scope": "Native UI/keyboard and public HTML origin, loopback model/code/API downloads, actual public WSS from host PC, isolated QA room. Not independent mainland/HK devices or cold loading."
+    }
+  },
+  "limits": [
+    "Only the final third-person run was repeated after adding the close-during-decode guard. The two prior successful perspective runs used the same memory codec without this close guard; both are retained rather than relabelled as fresh runs.",
+    "Public HTML origin and actual native public WSS from the host PC; scenery/code/API routed to loopback. Not a public cold-load or independent mainland/Hong Kong device test.",
+    "Checks cover repeated-jump visibility, request acknowledgements, notice spam and large backward steps in the sampled runs. They do not establish full movement stability or sustained frame-rate acceptance.",
+    "Turning/stopping observation still includes about 1.06 metres of stop drift and transient flight correction. Complex third-person rendering still has long frames.",
+    "Raw CLI transcripts remain locally with their SHA256; this compact report preserves measured results, failures and limits. Original K and K1 remain immutable."
+  ],
+  "formalRelease": false,
+  "userVisualApproval": false,
+  "fullMovementStabilityAccepted": false,
+  "fullWorldAcceptance": false,
+  "twentyDeviceCapacityAccepted": false
+}
