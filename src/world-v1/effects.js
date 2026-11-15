@@ -174,7 +174,7 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     const beam=new THREE.Mesh(own(new THREE.BufferGeometry()),vm), instance=new THREE.Mesh(own(new THREE.BufferGeometry()),im);
     beam.visible=instance.visible=false;beam.frustumCulled=instance.frustumCulled=false;group.add(beam,instance);
     const ringMat=own(new THREE.MeshBasicMaterial({color:0xdda04a,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:true}));
-    const ring=new THREE.Mesh(own(new THREE.BufferGeometry()),ringMat);ring.visible=false;group.add(ring);
+    const ring=new THREE.Mesh(own(new THREE.BufferGeometry()),ringMat);ring.name='spell-charge-rune';ring.visible=false;group.add(ring);
     const slot={group,u,points,beam,instance,ring,vm,dark,active:false,activeIndex:-1,direction:new THREE.Vector3(0,0,-1),oriented:false,origin:new THREE.Vector3(),aimOutput:new THREE.Vector3(),hit:new THREE.Vector3(),hasHit:false,kind:0,seq:-1,index};
     slots.push(slot);return slot;
   }
@@ -277,7 +277,11 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
       s.instance.visible=!s.projectileDriven&&phase>0&&!!art.bolt&&!s.hasVolume;
       s.points.visible=!s.projectileDriven||phase===0;
       u.uRange.value=length*Math.max(.001,front);
-      s.ring.visible=!!art.rune&&fade>.005;s.ring.scale.setScalar((phase===0?.16+progress*.26:.42+Math.sin(u.uAge.value*5)*.02));s.ring.rotation.z=u.uAge.value*(s.element==='shadow'?-1:1);s.ring.material.opacity=fade*(phase===0?.65:.23);
+      // A projectile leaves the hand once. Its palm rune releases with it,
+      // rather than remaining a large opaque-looking hoop for the whole flight.
+      const releaseAge=Math.max(0,time-s.effectAt),runeOpacity=s.projectileDriven?(phase===0?progress*.65:phase===1?.65*Math.exp(-releaseAge/.085):0):fade*(phase===0?.65:.23);
+      s.ring.visible=!!art.rune&&runeOpacity>.005;s.ring.position.z=s.projectileDriven?.28:0;
+      s.ring.scale.setScalar(s.projectileDriven?(phase===0?.06+progress*.07:.13+.08*clamp(releaseAge/.22)):(phase===0?.16+progress*.26:.42+Math.sin(u.uAge.value*5)*.02));s.ring.rotation.z=u.uAge.value*(s.element==='shadow'?-1:1);s.ring.material.opacity=runeOpacity;
       s.group.userData.phase=PHASE_NAMES[phase];
     }
     for(let i=0;i<activeImpacts.length;){const s=activeImpacts[i],age=time-s.startAt;if(age>=1.4){s.p.visible=false;release(activeImpacts,s);continue;}i++;s.p.visible=age>=0;if(s.p.visible){s.m.uniforms.uTime.value=age;s.m.uniforms.uScale.value=scale;}}

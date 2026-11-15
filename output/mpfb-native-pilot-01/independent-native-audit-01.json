@@ -1,0 +1,149 @@
+{
+  "schema": "mpfb-native-pilot-independent-audit-1",
+  "sourceResultSha256": "95ba2067ac92e877e8d863e8973ab612ee26fb30d253a28a6c2643f8582ff971",
+  "sourceGlbSha256": "ad25f31667004bb19aa750e1df34e1ce333f3ac932670649ccb9ce32aff64d7d",
+  "completedRealBlenderPilot": true,
+  "processObservation": {
+    "ownedPid": 131804,
+    "presentAfterRun": false,
+    "normalBlenderQuitInLog": true,
+    "operatingSystemExitCode": null,
+    "limit": "The detached launcher did not retain an OS process exit code; do not claim an observed exit0."
+  },
+  "sourceVersion": [
+    5,
+    2,
+    2
+  ],
+  "addonVersion": [
+    2,
+    0,
+    18
+  ],
+  "nativeVertexCount": 19158,
+  "nativeUvSha": [
+    {
+      "name": "UVMap",
+      "loops": 73944,
+      "sha256Float32": "9422e331f097fe3604df9711b4e8df55c845af3fe9de9bd5ffe6b1019bb3bd9f"
+    }
+  ],
+  "sourceBones": 53,
+  "glbSkinJointCounts": [
+    53
+  ],
+  "mesh": [
+    {
+      "name": "high-poly",
+      "primitives": [
+        {
+          "vertices": 1076,
+          "triangles": 2040,
+          "material": 0,
+          "weightCount": 1076,
+          "maxWeightSumError": 0.0,
+          "finiteNonnegativeWeights": true,
+          "maxJointIndex": 44,
+          "minimumPositionY": 1.525865912437439
+        }
+      ]
+    },
+    {
+      "name": "base",
+      "primitives": [
+        {
+          "vertices": 4765,
+          "triangles": 9076,
+          "material": 1,
+          "weightCount": 4765,
+          "maxWeightSumError": 1.0244548320770264e-07,
+          "finiteNonnegativeWeights": true,
+          "maxJointIndex": 44,
+          "minimumPositionY": 1.3289045095443726
+        }
+      ]
+    }
+  ],
+  "totalTriangles": 11116,
+  "materials": [
+    {
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "name": "MPFB_PILOT_YoungMale.high-poly",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.699999988079071
+      }
+    },
+    {
+      "alphaMode": "BLEND",
+      "doubleSided": true,
+      "name": "MPFB_PILOT_YoungMale.body",
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 1
+        },
+        "metallicFactor": 0,
+        "roughnessFactor": 0.5
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "brown_eye",
+      "mimeType": "image/png",
+      "size": [
+        1024,
+        1024
+      ],
+      "bytes": 610817,
+      "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+      "decodedOriginalRgbaExact": true,
+      "sourceImage": "brown_eye.png"
+    },
+    {
+      "name": "young_lightskinned_male_diffuse",
+      "mimeType": "image/png",
+      "size": [
+        2048,
+        2048
+      ],
+      "bytes": 3693828,
+      "sha256": "d81fcf05e89972e49d960b657b5d18cfe321a9288414183b0726e92dd5a904cf",
+      "decodedOriginalRgbaExact": true,
+      "sourceImage": "young_lightskinned_male_diffuse.png"
+    }
+  ],
+  "actualWarnings": [
+    "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\mpfb-native-pilot-01\\run01\\pilot-source.py:79: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0",
+    "[WARN ] services.locationservice ...............: User home directory does not exist C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\mpfb-native-pilot-01\\run01\\user-resources\\extensions\\.user\\mpfb_pilot\\mpfb",
+    "[WARN ] services.humanservice ..................: Creating game engine skin material",
+    "04:26:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.",
+    "04:26:40 | WARNING: More than one shader node tex image used for a texture. The resulting glTF sampler will behave like the first shader node tex image.",
+    "04:26:40 | WARNING: There are more than 4 joint vertex influences.The 4 with highest weight will be used (and normalized)."
+  ],
+  "visualReadOnlyReview": {
+    "inspected": [
+      "01-front.png",
+      "02-three-quarter.png",
+      "03-profile.png"
+    ],
+    "findings": [
+      "Face/ears/lips and eye placement use the actual coherent native topology/UV and source texture.",
+      "Skin is pale/low contrast under this specific neutral studio setup; pores/facial shading and eye surfaces still need art review.",
+      "No hairstyle, character likeness, uniform or game integration is present.",
+      "Non-destructive mask leaves a visible jagged cut at the bottom of all3images. It is a diagnostic mesh boundary, not clothing. Before user presentation, reframe the camera bottom slightly above the measured cut; no body UV remap or fake garment needed."
+    ],
+    "approved": false
+  },
+  "scopeLimits": [
+    "Actual CPU Blender renders were inspected; no browser/GPU Three.js comparison in this task.",
+    "4-influence glTF export warning is retained. Normalized output weights are verified; pose error caused by dropping smaller extra influences is not evaluated.",
+    "Texture decoded RGBA equality proves image data preservation, not browser color-management or lighting equality.",
+    "The editable source still contains internal full native body data behind portrait masks; only portrait geometry is exported/presented. Do not distribute a nude full-body screenshot or describe the pilot as clothed."
+  ],
+  "runtimeOrExistingHarryChanged": false
+}

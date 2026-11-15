@@ -8,28 +8,30 @@
   "filmQualityAccepted": false,
   "userApproved": false,
   "harry": {
-    "folder": "harry-01/attempt15",
-    "source": "harry-01/attempt15/editable.blend",
-    "runtime": "harry-01/attempt15/harry-player-candidate.glb",
-    "runtimeSha256": "e06fe1f85bc07ba74a3a26eb412c888decd1a8c33c0662e7d41ecc5a28fa23f3",
-    "runtimeProfile": "harry-01/attempt15/runtime-three-profile.json",
-    "poseContactProfile": "harry-01/attempt15/pose-contact-three-profile.json",
-    "visualReview": "harry-01/attempt15/visual-review.json",
+    "folder": "harry-01/attempt16d3-poses",
+    "source": "harry-01/attempt16d3-poses/editable.blend",
+    "runtime": "harry-01/attempt16d3-poses/harry-player-candidate.glb",
+    "runtimeSha256": "67aa73050adabe8219cd0f68f7ee135961a46e38b28a6e316ed2b86e78282cf3",
+    "runtimeProfile": "harry-01/attempt16d3-poses/runtime-three-profile.json",
+    "poseContactProfile": "harry-01/attempt16d3-poses/pose-contact-three-profile.json",
+    "visualReview": "harry-01/attempt16d3-poses/visual-review.json",
     "reviewedPreviews": [
-      "harry-01/attempt15/01-front.png",
-      "harry-01/attempt15/05-raised-hand.png",
-      "harry-01/attempt15/06-riding-pose.png"
+      "harry-01/attempt16d3-poses/01-front.png",
+      "harry-01/attempt16d3-poses/05-raised-hand.png",
+      "harry-01/attempt16d3-poses/06-riding-pose.png"
     ],
     "visualReviewNotes": [
-      "Generic face and sculpted hair remain below the requested film appearance.",
-      "The wide rigid collar, visible skin through sleeve openings and stiff riding skirt remain blocking visual defects.",
-      "Finite skin contact samples and independent Three.js pose replay do not approve live gameplay or complete riding contact.",
-      "A matching Blender-authored first-person arm and sleeve asset is still missing."
+      "Face, hair and skin remain below the requested film appearance.",
+      "White shirt shoulder panels cross the outer robe; the full tie crosses vest and shirt.",
+      "Both shoe/ankle anchors are about50mm outside the real skin ankles; old shoes lack a flat sole and ankle opening.",
+      "Riding skirt and matching first-person arms remain unaccepted."
     ],
     "deformationAccepted": false,
     "actorLikenessAccepted": false,
-    "reproducibleTool": "tools/build-harry-player-k.py",
-    "savedBuilderIsAsRunSnapshotNotAnInPlaceEntrypoint": true
+    "asRunBuilder": "harry-01/attempt16d3-poses/builder-source.py",
+    "savedBuilderIsAsRunSnapshotNotAnInPlaceEntrypoint": true,
+    "mainAuthoringToolStillAtPrevious15": true,
+    "nextDraftInProgress": "17"
   },
   "nimbus": {
     "folder": "nimbus-01/attempt05",
@@ -60,5 +62,31 @@
     "previousAttemptsPreservedLocally": true,
     "frozenK2AndK3Changed": false,
     "publicEntranceChanged": false
-  }
+  },
+  "previousHarryDrafts": [
+    {
+      "folder": "harry-01/attempt15",
+      "source": "harry-01/attempt15/editable.blend",
+      "runtime": "harry-01/attempt15/harry-player-candidate.glb",
+      "runtimeSha256": "e06fe1f85bc07ba74a3a26eb412c888decd1a8c33c0662e7d41ecc5a28fa23f3",
+      "runtimeProfile": "harry-01/attempt15/runtime-three-profile.json",
+      "poseContactProfile": "harry-01/attempt15/pose-contact-three-profile.json",
+      "visualReview": "harry-01/attempt15/visual-review.json",
+      "reviewedPreviews": [
+        "harry-01/attempt15/01-front.png",
+        "harry-01/attempt15/05-raised-hand.png",
+        "harry-01/attempt15/06-riding-pose.png"
+      ],
+      "visualReviewNotes": [
+        "Generic face and sculpted hair remain below the requested film appearance.",
+        "The wide rigid collar, visible skin through sleeve openings and stiff riding skirt remain blocking visual defects.",
+        "Finite skin contact samples and independent Three.js pose replay do not approve live gameplay or complete riding contact.",
+        "A matching Blender-authored first-person arm and sleeve asset is still missing."
+      ],
+      "deformationAccepted": false,
+      "actorLikenessAccepted": false,
+      "reproducibleTool": "tools/build-harry-player-k.py",
+      "savedBuilderIsAsRunSnapshotNotAnInPlaceEntrypoint": true
+    }
+  ]
 }

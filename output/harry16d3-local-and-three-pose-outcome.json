@@ -1,0 +1,292 @@
+{
+  "schema": "harry16d3-local-and-three-pose-outcome-1",
+  "status": "Local distal-sleeve and robe-layer repair demonstrated; overall character remains UNACCEPTED.",
+  "scope": {
+    "outputDraftOnly": true,
+    "mainToolsBuilderEdited": false,
+    "defaultGameOrRuntimeEdited": false,
+    "blenderBackgroundCpuThreads": 4,
+    "automaticScriptsDisabled": true,
+    "fullRegressionRun": false,
+    "nativeGameTest": false,
+    "independentExportedGeometryProbe": false
+  },
+  "sourcePins": {
+    "newDraft": {
+      "file": "output/harry16d-builder-draft.py",
+      "sha256": "d8cbd64bd667212e8c8302d43c9a368225f0163618e42f88c9233feec0bb10a7"
+    },
+    "preservedMainBuilder": {
+      "file": "tools/build-harry-player-k.py",
+      "sha256": "58823430aecbbeddffd007ecbba25a84e8ccf81d33f7b0bb931d0c98e6ca903e"
+    },
+    "baseline16cBuilderSha256": "8cdf92fb7500db1e97fddae671c0ec91835a364040bb298630761430b7a9028b",
+    "preservedFunctionsAstEqual": [
+      "append_and_shape",
+      "eye_details",
+      "fit_landmarks",
+      "make_rig",
+      "apply_finger_curl",
+      "append_nimbus_reference",
+      "conceal_body_under_cloth",
+      "preserve_attempt15_contract",
+      "hair_and_spectacles",
+      "shoes"
+    ]
+  },
+  "retainedFailures": [
+    {
+      "attempt": "attempt16d",
+      "failure": "Actual proximal22-point contour had45.783degree max angular gap versus45degree quality cap, with+15.4025mm safe physical chord clearance. It was sampling quality, not the distal skin-window cause.",
+      "correctiveScope": "Split original safe proximal edges and update adjacent garment faces; physical old chord locations unchanged."
+    },
+    {
+      "attempt": "attempt16d2",
+      "failure": "Processed left new64-point distal rings covered5.625degrees per sector; final station-.012m had+6.463mm chord clearance versus6.8mm construction requirement. No actual penetration was claimed.",
+      "correctiveScope": "Add only necessary local outward cloth ease at failing ray endpoints and neighbors, while retaining angles, skin geometry and physical thresholds."
+    }
+  ],
+  "construction": {
+    "trueGarmentCutStationMeters": -0.14,
+    "proximalSeamSubdivision": {
+      "L": {
+        "originalVertices": 22,
+        "subdividedVertices": 37,
+        "targetMaximumAngleDegrees": 15,
+        "existingBoundarySurfaceDisplacementMeters": 0,
+        "purpose": "Improve zipper seam sampling only. Original15.4mm safe proximal chords were not the distal window cause."
+      },
+      "R": {
+        "originalVertices": 22,
+        "subdividedVertices": 37,
+        "targetMaximumAngleDegrees": 15,
+        "existingBoundarySurfaceDisplacementMeters": 0,
+        "purpose": "Improve zipper seam sampling only. Original15.4mm safe proximal chords were not the distal window cause."
+      }
+    },
+    "uniformRobeRings": 12,
+    "samplesPerUniformRobeRing": 64,
+    "maximumUniformRobeGapDegrees": 5.625061047925335,
+    "allRingMaximumGapDegrees": 14.551692477651589,
+    "minimumUniformRobeChordSkinGapMeters": 0.008045573253184557,
+    "robeRequiredPreShellGapMeters": 0.0068,
+    "minimumWhiteCuffChordSkinGapMeters": 0.0032062067330116406,
+    "whiteCuffRequiredGapMeters": 0.002,
+    "newSleeveFaceChecks": [
+      {
+        "side": "L",
+        "faces": 420,
+        "samples": 5187,
+        "minimumSignedSkinGapMeters": 0.007860176207032055,
+        "requiredBeforeShellMeters": 0.0068,
+        "failures": [],
+        "limit": "Finite actual skin BVH samples on zipper/ring triangles, not exact full triangle collision certification"
+      },
+      {
+        "side": "R",
+        "faces": 420,
+        "samples": 5187,
+        "minimumSignedSkinGapMeters": 0.007474237238056958,
+        "requiredBeforeShellMeters": 0.0068,
+        "failures": [],
+        "limit": "Finite actual skin BVH samples on zipper/ring triangles, not exact full triangle collision certification"
+      }
+    ],
+    "localEase": {
+      "maximumAddedRadialMeters": 0.009910009329559518,
+      "constructionTargetReachedAll": true,
+      "noSkinMovement": true,
+      "uniformAnglesRetained": true,
+      "fullPerRingIterationEvidence": "rig-profile.json clothTopologyAndWeights.attempt16dLocalEase"
+    },
+    "orientation": {
+      "lowerBackAnchorFaces": 19,
+      "beforeAreaWeightedRadialDot": -0.02144983878656317,
+      "wholeConnectedSurfaceReversed": true,
+      "lowerBackInwardFaces": [],
+      "newSleeveInwardFaces": [],
+      "method": "Anchor geometric outer orientation before solidify; material/UV roles are unchanged"
+    },
+    "backPanelMaterialRays": [
+      {
+        "z": 0.45,
+        "robe": {
+          "distance": 0.17525579035282135,
+          "normalDotDirection": 0.9662186503410339
+        },
+        "lining": {
+          "distance": 0.17243778705596924,
+          "normalDotDirection": -0.9659854769706726
+        },
+        "blackFartherOutThanLiningMeters": 0.002818003296852112,
+        "passed": true
+      },
+      {
+        "z": 0.55,
+        "robe": {
+          "distance": 0.16865511238574982,
+          "normalDotDirection": 0.9538704752922058
+        },
+        "lining": {
+          "distance": 0.1658308058977127,
+          "normalDotDirection": -0.9534938335418701
+        },
+        "blackFartherOutThanLiningMeters": 0.0028243064880371094,
+        "passed": true
+      },
+      {
+        "z": 0.65,
+        "robe": {
+          "distance": 0.16155092418193817,
+          "normalDotDirection": 0.9430938959121704
+        },
+        "lining": {
+          "distance": 0.1587284803390503,
+          "normalDotDirection": -0.94252610206604
+        },
+        "blackFartherOutThanLiningMeters": 0.0028224438428878784,
+        "passed": true
+      }
+    ],
+    "noUvOrTextureRoleSwap": true
+  },
+  "posedDistalContainment": [
+    {
+      "pose": "fresh-neutral",
+      "samples": 384,
+      "minimumInsideMarginMeters": 0.012340284883975983,
+      "outsideSamples": 0,
+      "missingRays": 0,
+      "passed": true
+    },
+    {
+      "pose": "raised-hand",
+      "samples": 384,
+      "minimumInsideMarginMeters": 0.01234031468629837,
+      "outsideSamples": 0,
+      "missingRays": 0,
+      "passed": true
+    },
+    {
+      "pose": "riding",
+      "samples": 384,
+      "minimumInsideMarginMeters": 0.012265104800462723,
+      "outsideSamples": 0,
+      "missingRays": 0,
+      "passed": true
+    }
+  ],
+  "preservedActualContract": {
+    "body": {
+      "bodyGeometryMaximumDifferenceMeters": 0.0,
+      "handAndDistalWristWeightRowsReused": 1322,
+      "gripStrengths": {
+        "L": 0.5671875,
+        "R": 0.5765625
+      },
+      "preservedContactSampleCounts": {
+        "L": 614,
+        "R": 615
+      },
+      "sourceBlendSha256": "9ecc3cc30bb5e49a6ce2a0e485f37332e4d30790c3fad1be9b70ff8c14338e22",
+      "sourceScriptsExecuted": false,
+      "skinHiddenOrDeleted": false,
+      "limit": "Existing attempt15 rest skin is retained, including its previous volume tailoring; no further skin shrinking is used to fix this garment."
+    },
+    "neutral": {
+      "restBoneMatrixMaximumDifferenceFrom15": 0.0,
+      "freshVersusRideThenNeutralSkinMaximumDifferenceMeters": 0.0,
+      "maximumMatrixBasisIdentityError": 0.0,
+      "rootMatrixMaximumChange": 0.0,
+      "allPoseBonesResetWithFullMatrixBasis": true
+    },
+    "heightMeters": 1.5884236246347427,
+    "eyeHeightMeters": 1.4674198627471924,
+    "bones": 56,
+    "grip": {
+      "L": {
+        "vertices": 614,
+        "minimumSignedGapMeters": 0.0006146189366744714,
+        "penetratingVerticesOver1mm": 0,
+        "penetratingFaceSamplesOver1mm": 0
+      },
+      "R": {
+        "vertices": 615,
+        "minimumSignedGapMeters": 0.0005651039537656333,
+        "penetratingVerticesOver1mm": 0,
+        "penetratingFaceSamplesOver1mm": 0
+      }
+    }
+  },
+  "budget": {
+    "triangles": 85612,
+    "materials": 13,
+    "materialTargetExceeded": true
+  },
+  "exports": {
+    "localDirectory": "assets\\production\\player-harry-nimbus-k\\harry-01\\attempt16d3",
+    "threePoseDirectory": "assets\\production\\player-harry-nimbus-k\\harry-01\\attempt16d3-poses",
+    "localGlbSha256": "3ba07eeacbad95837fb2f11b6485cee7c8556ecddc9a786e7d3c8842fa1ea892",
+    "threePoseGlbSha256": "67aa73050adabe8219cd0f68f7ee135961a46e38b28a6e316ed2b86e78282cf3",
+    "glbBytesIdentical": false,
+    "poseProfileSha256": "d19a00d4742428573074b03c761aa029463bbfa434fa4d9b87e825d72904c68e",
+    "poseEditableBlendSha256": "d29f155e7a4fe3b0912ae92782a205b5f088fc67af0eb06db730bfd44e626ef6",
+    "localAndPoseRigDataEqual": true
+  },
+  "actualImages": [
+    {
+      "file": "assets\\production\\player-harry-nimbus-k\\harry-01\\attempt16d3\\08-cuff-standing-close.png",
+      "sha256": "60e375f7484c2e08d2467d13bb620129c35d8beea4aba1875868a3ea36ab93df",
+      "viewed": true,
+      "actual3D": "Blender Cycles CPU, runtime-level source geometry"
+    },
+    {
+      "file": "assets\\production\\player-harry-nimbus-k\\harry-01\\attempt16d3-poses\\01-front.png",
+      "sha256": "77fab07767eb5b4f56400b2152492a24d7193b02aadb5804e21dacf86e48cd3a",
+      "viewed": true,
+      "actual3D": "Blender Cycles CPU, runtime-level source geometry"
+    },
+    {
+      "file": "assets\\production\\player-harry-nimbus-k\\harry-01\\attempt16d3-poses\\05-raised-hand.png",
+      "sha256": "a20bc0dbcbad84135a8a91afb5456955ff1fa8708c26da338c290ec5f380dbeb",
+      "viewed": true,
+      "actual3D": "Blender Cycles CPU, runtime-level source geometry"
+    },
+    {
+      "file": "assets\\production\\player-harry-nimbus-k\\harry-01\\attempt16d3-poses\\06-riding-pose.png",
+      "sha256": "33cf3856f36f7db0485d913322b29532bb26439fa84d341455fe072a16b7157a",
+      "viewed": true,
+      "actual3D": "Blender Cycles CPU, runtime-level source geometry"
+    }
+  ],
+  "visualReview": {
+    "localImprovement": "Large distal forearm window is absent in the inspected cuff closeup and all3 full poses; black outer cloth and inner burgundy hem are restored.",
+    "remainingFailures": [
+      "Shirt fragments still pass through shoulder/lapel surfaces.",
+      "Tie fragments remain visible through the vest; garment layering is unaccepted.",
+      "A small skin exposure remains near the raised armpit, outside the repaired distal sleeve interval.",
+      "The transition into the new distal sleeve has a visible structured crease; natural cloth flow is not accepted.",
+      "Face, skin and clumped hair remain a generic draft, not approved film likeness or film quality.",
+      "Riding skirt and foot/footrest fit remain unaccepted.",
+      "No matched first-person sleeve/hand asset or game replacement has been completed."
+    ],
+    "limit": "Finite chord/triangle samples and384 posed rays per pose are not complete triangle collision certification. Blender appearance is not native Three.js acceptance."
+  },
+  "stopState": {
+    "workers": [
+      {
+        "pid": 100872,
+        "finished": true,
+        "images": 1
+      },
+      {
+        "pid": 126112,
+        "finished": true,
+        "images": 3
+      }
+    ],
+    "cpuGpuWindowReturned": true,
+    "noFurtherDraftEditsOrRenders": true,
+    "noAttempt17": true
+  }
+}

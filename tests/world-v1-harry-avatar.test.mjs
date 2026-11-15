@@ -16,7 +16,7 @@ const poseSignature = root => {
 const get = (avatar, name) => avatar.group.getObjectByName(name);
 const rootTransform = group => [group.position.toArray(), group.quaternion.toArray(), group.scale.toArray()];
 
-for (const revision of ['attempt08', 'attempt15']) test(`actual Harry ${revision}/Nimbus05 adapter preserves action, grip, clone and profile contracts`, async t => {
+for (const revision of ['attempt08', 'attempt15', 'attempt16d3-poses']) test(`actual Harry ${revision}/Nimbus05 adapter preserves action, grip, clone and profile contracts`, async t => {
   const directory = new URL(`../assets/production/player-harry-nimbus-k/harry-01/${revision}/`, import.meta.url);
   const profile = JSON.parse(fs.readFileSync(new URL('runtime-three-profile.json', directory)));
   const poseProfile = JSON.parse(fs.readFileSync(new URL('pose-contact-three-profile.json', directory)));
@@ -24,6 +24,7 @@ for (const revision of ['attempt08', 'attempt15']) test(`actual Harry ${revision
   const nimbusBytes = fs.readFileSync(new URL('../assets/production/player-harry-nimbus-k/nimbus-01/attempt05/nimbus-2000-flight-candidate.glb', import.meta.url));
   assert.equal(hash(characterBytes), profile.glbSha256); assert.equal(profile.glbSha256, poseProfile.glbSha256);
   if (revision === 'attempt15') assert.equal(profile.glbSha256, 'e06fe1f85bc07ba74a3a26eb412c888decd1a8c33c0662e7d41ecc5a28fa23f3');
+  if (revision === 'attempt16d3-poses') assert.equal(profile.glbSha256, '67aa73050adabe8219cd0f68f7ee135961a46e38b28a6e316ed2b86e78282cf3');
   const oldBitmap = globalThis.createImageBitmap, oldSelf = globalThis.self;
   const avatars = [];
   let character, nimbus;
