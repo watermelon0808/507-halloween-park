@@ -136,3 +136,9 @@ K阶段提交 `cfb34a9` 及标签 `checkpoint-world-v1-local-20261115K` 已完�
 本阶段8个小型fixture通过，主机脚本仅做本机语法检查，服务模板仅做静态检查；没有执行真实主机检查、复制游戏资产、生成真实部署包或加载云端服务。主机登录、现有AI服务资源、最终域名配置、DNS和HTTPS均不在这份准备证据的通过范围内，原临时入口保留。K3运行修复、角色源稿和后续实际连接部署仍在进行，未混入此检查点，也不代表完整1.0或最终美术完成。
 
 制作台账另列的K3角色库存报告和场景LOD建议是本地在制参考，未纳入这份云准备备份；其存在不代表新角色或LOD已经完成集成。
+
+## 云主机实查与K2内部部署包
+
+提交 `e793a0d` 与标签 `checkpoint-world-v1-cloud-host-package-20261115` 保存16个文本文件、0新增LFS对象，见[备份核验](../../output/aliyun-host-package-backup-verification.json)。已通过阿里云命令助手UI认证并只读核实Linux 4.0.6、Node 24.22.1、Caddy占用80端口和AI后端3080；这不等于SSH或Workbench CLI认证完成。游戏拟独立使用回环18796，原AI服务和临时试玩入口保留。
+
+[本地包核验](../../output/aliyun-K2-local-package-verification.json)记录2,392,753,007字节归档及3分片哈希，只证明本地文件，不证明云端已收齐。安装加固17项本地检查和内部验证器4项解压自检分别留证，Linux权限、真实安装启动、HTTP/WS、正式域名TLS及独立设备仍待验证。上传队列由主开发继续处理，K3代码、角色稿及真实运行包不属于这份Git备份。详见[部署说明](../../deploy/aliyun/README.md)与[安装加固范围](../../output/aliyun-K2-install-hardening-verification.json)。
