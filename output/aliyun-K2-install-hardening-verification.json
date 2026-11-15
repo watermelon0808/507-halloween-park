@@ -1,0 +1,144 @@
+{
+  "checkedAt": "2026-11-15T12:01:44.197288+00:00",
+  "script": "deploy/aliyun/install-internal-k2.sh",
+  "scriptSha256": "a8da3b3fdd58a32a50d86203f5b02aea57b2b83447b522ba709d86417699c812",
+  "beforeHardeningScriptSha256": "e1fc738356401997df97b039a426f8671f89ce85d664164dad29a9e171b4c4de",
+  "beforeHardeningReport": "output/aliyun-K2-install-script-before-hardening-verification.json",
+  "beforeHardeningReportSha256": "44b67daa977147db23756cb01ab3c54c3655c295f834b5753e87f8e1019dea3e",
+  "localChecksPassed": 17,
+  "checks": [
+    {
+      "name": "bash-n-no-script-execution",
+      "passed": true
+    },
+    {
+      "name": "embedded-python-compile-only",
+      "passed": true
+    },
+    {
+      "name": "isolated-python-and-trusted-path-static-review",
+      "passed": true
+    },
+    {
+      "name": "unit-remains-loopback-dedicated-user-and-readonly",
+      "passed": true
+    },
+    {
+      "name": "before-hardening-report-byte-identical",
+      "passed": true
+    },
+    {
+      "name": "real-temporary-fd-stream-hash-and-copy",
+      "passed": true,
+      "bytes": 77824,
+      "kernel": "Windows",
+      "linuxNoFollowOrUid1000NotExercised": true
+    },
+    {
+      "name": "exclusive-create-refuses-existing-archive",
+      "passed": true
+    },
+    {
+      "name": "real-fstat-detects-size-mismatch",
+      "passed": true
+    },
+    {
+      "name": "copy-time-hash-rejects-modified-part",
+      "passed": true
+    },
+    {
+      "name": "actual-hardlink-identity-observed",
+      "passed": true,
+      "linuxOwnerPolicyEnforcementPending": true
+    },
+    {
+      "name": "local-fstat-owner-differs-from-required-uid1000",
+      "passed": true,
+      "observedUid": 0,
+      "scope": "Negative owner predicate only; Windows ownership does not establish Linux UID enforcement."
+    },
+    {
+      "name": "synthetic-secret-remains-byte-identical",
+      "passed": true,
+      "scope": "No genuine credentials were used; Linux NOFOLLOW rejection remains pending."
+    },
+    {
+      "name": "shell-trap-success-keeps-new-service",
+      "passed": true
+    },
+    {
+      "name": "shell-trap-failure-stops-only-new-service",
+      "passed": true
+    },
+    {
+      "name": "shell-trap-prestart-failure-stops-nothing",
+      "passed": true
+    },
+    {
+      "name": "shell-trap-failed-stop-preserves-original-exit",
+      "passed": true
+    },
+    {
+      "name": "readiness-60-second-deadline-branch",
+      "passed": true,
+      "scope": "Actual shell loop with fake clock/curl/sleep; no network or actual waiting."
+    }
+  ],
+  "portableLocalFacts": {
+    "localFileUid": 0,
+    "linuxUid1000PositiveCaseExecuted": false,
+    "symlinkCreated": true,
+    "platform": "win32",
+    "osNoFollowAvailable": false,
+    "osCloseOnExecAvailable": false,
+    "linuxNoFollowExecuted": false,
+    "linuxUid1000AcceptanceExecuted": false,
+    "linux0600And0700EnforcementExecuted": false,
+    "realSystemdAccessed": false
+  },
+  "cleanupShellFixtures": [
+    {
+      "case": "success-keeps-new-service",
+      "exitCode": 0,
+      "fakeSystemctlCalls": [],
+      "realServicesAccessed": false
+    },
+    {
+      "case": "failure-stops-only-new-service",
+      "exitCode": 7,
+      "fakeSystemctlCalls": [
+        "stop twilight-park.service"
+      ],
+      "realServicesAccessed": false
+    },
+    {
+      "case": "prestart-failure-stops-nothing",
+      "exitCode": 7,
+      "fakeSystemctlCalls": [],
+      "realServicesAccessed": false
+    },
+    {
+      "case": "failed-stop-preserves-original-exit",
+      "exitCode": 7,
+      "fakeSystemctlCalls": [
+        "stop twilight-park.service"
+      ],
+      "realServicesAccessed": false
+    }
+  ],
+  "linuxKernelChecksPending": [
+    "O_NOFOLLOW rejects final-component symbolic links before privileged read",
+    "fstat accepts actual admin UID1000 regular upload and rejects foreign owner or nonregular file",
+    "copy-time SHA rejects in-place mutation on Linux",
+    "incoming mode0700 and newly created archive0600 are effective under Linux permissions"
+  ],
+  "readinessDeadlineSeconds": 60,
+  "failureCleanupScope": "Only this script-created new twilight-park.service after start was attempted; no files/users/uploads removed.",
+  "temporaryFixtureRemoved": true,
+  "gameSourceOrFrozenBuildModified": false,
+  "remoteVerifierModified": false,
+  "caddyAiDnsFirewallChanged": false,
+  "remoteHostExecutionPerformed": false,
+  "browserOrBlenderStarted": false,
+  "scope": "Local Bash syntax, embedded Python compilation, portable real-file stream checks and fake-command cleanup/deadline fixtures only. Linux kernel descriptor/ownership/permissions and actual service installation remain unverified; Windows results must not be reported as Linux security acceptance."
+}

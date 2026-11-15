@@ -1,0 +1,66 @@
+{
+  "checkedAt": "2026-11-15T19:48:23.466221+08:00",
+  "script": "deploy/aliyun/install-internal-k2.sh",
+  "scriptSha256": "e1fc738356401997df97b039a426f8671f89ce85d664164dad29a9e171b4c4de",
+  "scriptLines": 117,
+  "shellSyntaxPassed": true,
+  "embeddedPythonSyntaxPassed": true,
+  "serviceMatchesExistingTemplateWithInspectedNodePath": true,
+  "inspectorScriptSha256": "a7d70501593d951255af5bbe6368db5d56b7f9c85979af427f13297630f3a4b7",
+  "pythonMinimum": "3.9",
+  "gameRoot": "/srv/twilight-park",
+  "newRelease": "20261115K2-domain-01",
+  "user": "twilight-park (system, nologin)",
+  "bind": "127.0.0.1:18796",
+  "refuseExistingBaseUserUnitPort": true,
+  "newDirectoriesHaveTraversableUmask": true,
+  "retainSourceUploadsAndMergedArchive": true,
+  "npmLockAndIgnoreScripts": true,
+  "mtimePreservedForCompressionSidecars": true,
+  "localCompressionSidecars": {
+    "count": 181,
+    "stale": 0
+  },
+  "gameServiceBootEnabledByScript": false,
+  "caddyAiDnsFirewallChangedByScript": false,
+  "executedOnHost": false,
+  "rootReportedReadonlyHostInspection": {
+    "executionId": "t-sz0736mkmi4ypz4",
+    "utc": "2026-11-15T11:42:51Z",
+    "exitCode": 0,
+    "adminHome": {
+      "path": "/home/admin",
+      "uid": 1000,
+      "gid": 1000,
+      "mode": "700"
+    },
+    "plannedGameDirectoriesAbsent": [
+      "/srv/twilight-park",
+      "/opt/twilight-park"
+    ],
+    "gamePortListening": false,
+    "caddy": {
+      "unit": "caddy.service",
+      "state": "active/running",
+      "pid": 1211,
+      "fragmentPath": "/etc/systemd/system/caddy.service",
+      "configPath": "/etc/caddy/Caddyfile",
+      "httpListeners": {
+        "srv0": [
+          ":80"
+        ]
+      },
+      "fullConfigOutput": false,
+      "onlyAllowlistedListenersInspected": true
+    }
+  },
+  "scope": "Local installer syntax/review checks and parent-reported allowlisted host facts. No upload, installation, remote startup, public release or multiplayer acceptance performed by this agent.",
+  "remoteVerifier": {
+    "selfCheckNetworkOrServiceAccess": false,
+    "sha256": "4e70c9d16d835ed626cc3002cb7a3cc6363c8237a1ca4d1e9904db59073b8056",
+    "syntaxPassed": true,
+    "localRepresentationSelfChecks": 4,
+    "file": "deploy/aliyun/verify-internal-k2.mjs",
+    "executedOnHost": false
+  }
+}
