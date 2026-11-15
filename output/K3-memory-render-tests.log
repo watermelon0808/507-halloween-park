@@ -1,0 +1,155 @@
+TAP version 13
+# Subtest: static world matrices stay exact while metadata, interaction and callback subtrees keep updating
+ok 1 - static world matrices stay exact while metadata, interaction and callback subtrees keep updating
+  ---
+  duration_ms: 4.3229
+  type: 'test'
+  ...
+# Subtest: a live ride-bound pivot can be reparented without freezing its children or changing their world pose
+ok 2 - a live ride-bound pivot can be reparented without freezing its children or changing their world pose
+  ---
+  duration_ms: 1.1304
+  type: 'test'
+  ...
+# Subtest: real life-common Blender bell/contact pivots remain dynamic and exact rather than becoming frozen decorations
+ok 3 - real life-common Blender bell/contact pivots remain dynamic and exact rather than becoming frozen decorations
+  ---
+  duration_ms: 3.5702
+  type: 'test'
+  ...
+# Subtest: first-entry plan preserves entrance scenery and complete distant sky but defers near island and named activities
+ok 4 - first-entry plan preserves entrance scenery and complete distant sky but defers near island and named activities
+  ---
+  duration_ms: 0.5607
+  type: 'test'
+  ...
+# Subtest: a sky arrival requests all mutually exclusive near assets before letting the visitor enter
+ok 5 - a sky arrival requests all mutually exclusive near assets before letting the visitor enter
+  ---
+  duration_ms: 0.1428
+  type: 'test'
+  ...
+# Subtest: surface streaming defers invisible below-ground districts while entry into them still requests full scenery
+ok 6 - surface streaming defers invisible below-ground districts while entry into them still requests full scenery
+  ---
+  duration_ms: 0.0957
+  type: 'test'
+  ...
+# Subtest: entrance loads a real nearby greeter without making invisible points, distant staff or named guests gate entry
+ok 7 - entrance loads a real nearby greeter without making invisible points, distant staff or named guests gate entry
+  ---
+  duration_ms: 0.4431
+  type: 'test'
+  ...
+# Subtest: real animated ride releases its parser BIN reference while geometry, materials, textures and animation remain identical
+ok 8 - real animated ride releases its parser BIN reference while geometry, materials, textures and animation remain identical
+  ---
+  duration_ms: 61.5551
+  type: 'test'
+  ...
+# Subtest: real named-character template still skeleton-clones and animates after parser release without closing shared images
+ok 9 - real named-character template still skeleton-clones and animates after parser release without closing shared images
+  ---
+  duration_ms: 22.7489
+  type: 'test'
+  ...
+# Subtest: actual scene load releases only after all parser-backed preparation and coalesces concurrent/repeated loads
+ok 10 - actual scene load releases only after all parser-backed preparation and coalesces concurrent/repeated loads
+  ---
+  duration_ms: 17.2354
+  type: 'test'
+  ...
+# Subtest: distant thin window retains original geometry and tint; nearby view restores exact physical transparency
+ok 11 - distant thin window retains original geometry and tint; nearby view restores exact physical transparency
+  ---
+  duration_ms: 1.7841
+  type: 'test'
+  ...
+# Subtest: ocean dome remains physically refractive underwater and dry-city, while earth occludes it from above
+ok 12 - ocean dome remains physically refractive underwater and dry-city, while earth occludes it from above
+  ---
+  duration_ms: 0.3076
+  type: 'test'
+  ...
+# Subtest: known auxiliary pools restore their original material; other physical surfaces and disabled reference preserve source
+ok 13 - known auxiliary pools restore their original material; other physical surfaces and disabled reference preserve source
+  ---
+  duration_ms: 0.3616
+  type: 'test'
+  ...
+# Subtest: fixture batches preserve world triangles, inverse-transpose normals, exact UVs and original material identity
+ok 14 - fixture batches preserve world triangles, inverse-transpose normals, exact UVs and original material identity
+  ---
+  duration_ms: 5.0873
+  type: 'test'
+  ...
+# Subtest: camera rays still hit the exact original mesh at the same distance after rendering is merged
+ok 15 - camera rays still hit the exact original mesh at the same distance after rendering is merged
+  ---
+  duration_ms: 1.9248
+  type: 'test'
+  ...
+# Subtest: bindings, animation roots, glass, transparent parts and differing render flags are never merged together
+ok 16 - bindings, animation roots, glass, transparent parts and differing render flags are never merged together
+  ---
+  duration_ms: 0.7426
+  type: 'test'
+  ...
+# Subtest: different cells and different material objects retain independent submissions
+ok 17 - different cells and different material objects retain independent submissions
+  ---
+  duration_ms: 0.425
+  type: 'test'
+  ...
+# Subtest: merged geometry disposal restores source layers and never disposes authored geometry or shared materials
+ok 18 - merged geometry disposal restores source layers and never disposes authored geometry or shared materials
+  ---
+  duration_ms: 0.968
+  type: 'test'
+  ...
+# Subtest: separate day/night roots keep their batches and camera proxies under the original visibility controller
+ok 19 - separate day/night roots keep their batches and camera proxies under the original visibility controller
+  ---
+  duration_ms: 0.5855
+  type: 'test'
+  ...
+# Subtest: interleaved source geometry deinterleaves only its owned copy and preserves full UV and normal data
+ok 20 - interleaved source geometry deinterleaves only its owned copy and preserves full UV and normal data
+  ---
+  duration_ms: 0.673
+  type: 'test'
+  ...
+# Subtest: SHA-256 secure-context and LAN fallback match node crypto for real image payloads and block boundaries
+ok 21 - SHA-256 secure-context and LAN fallback match node crypto for real image payloads and block boundaries
+  ---
+  duration_ms: 132.7089
+  type: 'test'
+  ...
+# Subtest: all eight real interior GLBs share exact embedded payload/sampler textures without changing materials, native nodes or bitmap ownership
+ok 22 - all eight real interior GLBs share exact embedded payload/sampler textures without changing materials, native nodes or bitmap ownership
+  ---
+  duration_ms: 487.8159
+  type: 'test'
+  ...
+# {"checkedAt":"2026-11-15T09:38:33.441Z","sourceScope":"Actual eight GLBs and GLTFParser associations/bufferView bytes. CPU-only dimensions from encoded image headers; no GPU/VRAM/FPS or visual-quality measurement.","embeddedImages":154,"referencedTexturesBefore":159,"referencedTexturesAfter":33,"inputTextures":159,"inputImages":154,"replacedTextures":126,"skippedTextures":0,"uniquePayloads":33,"uniqueTextures":33,"uniqueImages":33,"rgba8BytesBefore":806354944,"rgba8ImageBytesBefore":801112064,"rgba8BytesAfter":190840832,"scope":"Theoretical base-level RGBA8 of referenced textures/images. Does not include mipmaps/driver overhead and is not a measured GPU/VRAM/FPS result.","rgba8ImageMiBBefore":764,"rgba8MiBAfter":182,"independentMaterialCount":171,"materialStateAndNativeNodesPreserved":true,"imageBitmapCloseCalls":0}
+# Subtest: real payload identity never merges color-space/sampler/UV variants or different named pixels; tints stay independent material values
+ok 23 - real payload identity never merges color-space/sampler/UV variants or different named pixels; tints stay independent material values
+  ---
+  duration_ms: 83.5386
+  type: 'test'
+  ...
+# Subtest: actual scene template branch keeps nodes/material clones and prewarms shared textures before native compile
+ok 24 - actual scene template branch keeps nodes/material clones and prewarms shared textures before native compile
+  ---
+  duration_ms: 212.0285
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 24
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1087.961

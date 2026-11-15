@@ -1,0 +1,110 @@
+TAP version 13
+# Subtest: J clockwork keeps the real handrails blocking direct and narrow inter-floor shortcuts
+ok 1 - J clockwork keeps the real handrails blocking direct and narrow inter-floor shortcuts
+  ---
+  duration_ms: 0.3841
+  type: 'test'
+  ...
+# Subtest: J clockwork has a bidirectional supported full-body floor transition at 8, 20 and 60fps with walking or Shift
+ok 2 - J clockwork has a bidirectional supported full-body floor transition at 8, 20 and 60fps with walking or Shift
+  ---
+  duration_ms: 0.4807
+  type: 'test'
+  ...
+# Subtest: J clockwork continuously walks both flights and their connection from ground to third floor and back in both phases
+ok 3 - J clockwork continuously walks both flights and their connection from ground to third floor and back in both phases
+  ---
+  duration_ms: 0.1491
+  type: 'test'
+  ...
+# Subtest: actual ticket-counter landing supports the real top, stays grounded, and accepts the next jump
+ok 4 - actual ticket-counter landing supports the real top, stays grounded, and accepts the next jump
+  ---
+  duration_ms: 93.228
+  type: 'test'
+  ...
+# {"fps":8,"land":{"x":10.42241973876953,"y":4.920000076293945,"z":1.7000000000000002},"maxRiseStep":0.6149997711181641,"grounded":true,"blocked":null}
+# {"fps":20,"land":{"x":10.42241973876953,"y":4.920000076293945,"z":1.5000000000000004},"maxRiseStep":0.2559997978210049,"grounded":true,"blocked":null}
+# {"fps":60,"land":{"x":10.42241973876953,"y":4.920000076293945,"z":1.3666666666666671},"maxRiseStep":0.09422213787502187,"grounded":true,"blocked":null}
+# Subtest: walking forward or backward away from the actual counter falls smoothly and returns to the street
+ok 5 - walking forward or backward away from the actual counter falls smoothly and returns to the street
+  ---
+  duration_ms: 44.5241
+  type: 'test'
+  ...
+# {"fps":8,"forward":-1,"end":{"x":10.42241973876953,"y":4,"z":8.930858039855949},"maxDrop":0.5625,"grounded":true}
+# {"fps":8,"forward":1,"end":{"x":10.42241973876953,"y":4,"z":8.930858039855949},"maxDrop":0.5625,"grounded":true}
+# {"fps":20,"forward":-1,"end":{"x":10.42241973876953,"y":4,"z":8.930858039855957},"maxDrop":0.2699999999999996,"grounded":true}
+# {"fps":20,"forward":1,"end":{"x":10.42241973876953,"y":4,"z":8.930858039855957},"maxDrop":0.2699999999999996,"grounded":true}
+# {"fps":60,"forward":-1,"end":{"x":10.42241973876953,"y":4,"z":8.930858039855952},"maxDrop":0.09499999999999975,"grounded":true}
+# {"fps":60,"forward":1,"end":{"x":10.42241973876953,"y":4,"z":8.930858039855952},"maxDrop":0.09499999999999975,"grounded":true}
+# Subtest: the old exact ticket position can take a valid bounded step onto its real slab and walk back out
+ok 6 - the old exact ticket position can take a valid bounded step onto its real slab and walk back out
+  ---
+  duration_ms: 15.015
+  type: 'test'
+  ...
+# Subtest: solid supports never turn a high ticket wall into a normal step or allow walking through its window
+ok 7 - solid supports never turn a high ticket wall into a normal step or allow walking through its window
+  ---
+  duration_ms: 13.5176
+  type: 'test'
+  ...
+# Subtest: a low platform with insufficient headroom is blocked instead of accepting a false support or stepping inside it
+ok 8 - a low platform with insufficient headroom is blocked instead of accepting a false support or stepping inside it
+  ---
+  duration_ms: 0.2007
+  type: 'test'
+  ...
+# Subtest: a descending airborne body follows gravity until actual floor crossing rather than snapping down within 0.7 metres
+ok 9 - a descending airborne body follows gravity until actual floor crossing rather than snapping down within 0.7 metres
+  ---
+  duration_ms: 4.5001
+  type: 'test'
+  ...
+# Subtest: invalid headroom on a platform far below cannot block clear flight, and null collider IDs remain solid
+ok 10 - invalid headroom on a platform far below cannot block clear flight, and null collider IDs remain solid
+  ---
+  duration_ms: 0.4155
+  type: 'test'
+  ...
+# Subtest: actual near-arch 6.5mm skin contact stays grounded without forcing the head into the arch, and W exits
+ok 11 - actual near-arch 6.5mm skin contact stays grounded without forcing the head into the arch, and W exits
+  ---
+  duration_ms: 53.7295
+  type: 'test'
+  ...
+# {"rest":{"x":9.057437445494593,"y":4.913502202842096,"z":1.4607951063898088},"restGrounded":true,"intoWall":{"x":9.057437445494593,"y":4.913502202842096,"z":1.4607951063898088},"wallReason":"w1:common:actual arch-wall segment E2_ticket_house_east front opening carved stone surround 16:2188","outward":{"x":10.35159555960632,"y":4,"z":7.011935059199385},"skinMillimetres":6.4978734518490455}
+# Subtest: Shift boosts actual flight and underwater horizontal/lift speed, keeping finite input caps
+ok 12 - Shift boosts actual flight and underwater horizontal/lift speed, keeping finite input caps
+  ---
+  duration_ms: 16.4805
+  type: 'test'
+  ...
+# Subtest: boosted flight, dive and giant movement still sweep through thin walls and ceilings
+ok 13 - boosted flight, dive and giant movement still sweep through thin walls and ceilings
+  ---
+  duration_ms: 5.1145
+  type: 'test'
+  ...
+# Subtest: giant preparation intentionally holds movement, then normal/Shift movement follows the walking limits with its large body
+ok 14 - giant preparation intentionally holds movement, then normal/Shift movement follows the walking limits with its large body
+  ---
+  duration_ms: 2.7201
+  type: 'test'
+  ...
+# Subtest: ride recall remains attached through fade-out and returns only at the hidden authority boundary
+ok 15 - ride recall remains attached through fade-out and returns only at the hidden authority boundary
+  ---
+  duration_ms: 27.5782
+  type: 'test'
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 15
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1037.7066

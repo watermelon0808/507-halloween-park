@@ -1,0 +1,29 @@
+✔ static world matrices stay exact while metadata, interaction and callback subtrees keep updating (4.3828ms)
+✔ a live ride-bound pivot can be reparented without freezing its children or changing their world pose (1.1574ms)
+✔ real life-common Blender bell/contact pivots remain dynamic and exact rather than becoming frozen decorations (3.6096ms)
+✔ only marked camera rays accelerate; shared render geometry and ordinary picking retain every native hit (7.7835ms)
+✔ live, skinned, instanced, morph, unindexed and custom-picking meshes are never indexed (1.7154ms)
+✔ builds yield one at a time and disposal cancels queued work without leaving raycast overrides (2.5269ms)
+✔ vendored upstream bytes and complete runtime MIT notice match the reviewed official distribution (2.1609ms)
+✔ actual Blender gate: exact door opening, all material sides and clip limits, unchanged source bytes (975.7351ms)
+ℹ {"sourceSha256":"5bc5432969646b96c2f35419890b980e12d2ff11940492f7cd10b3184c8d7de7","comparisons":210,"builtGeometries":2,"acceleratedMeshes":2,"packedBytes":1698280,"buildMs":34.108000000000004,"maxBuildMs":31.255100000000027,"longBuilds":0,"failedBuilds":0,"cameraQueries":210,"queuedGeometries":0,"entries":[{"assetId":"arrival-landmarks","name":"ARRIVAL_arrival-gate_shared_1","state":"ready","buildMs":31.255100000000027,"packedBytes":1527408},{"assetId":"arrival-landmarks","name":"ARRIVAL_arrival-gate_shared_11","state":"ready","buildMs":2.852899999999977,"packedBytes":170872}],"scope":"Camera-only exact triangle BVH. Build occurs before this asset reports ready, one synchronous build per yielded task; >50ms builds are counted. Packed bytes exclude existing source vertex/index buffers and are not process RSS."}
+✔ camera skips hidden ancestors and occupied vehicle before exact raycasts, retaining original proxy layer (2.7897ms)
+✔ door frames keep the actual open gap rather than using the whole building box (0.7866ms)
+✔ side avoidance turns gradually and checks clearance on the intermediate ray (1.5996ms)
+✔ a hidden loaded LOD does not take triangle work or change visible-hit results (3.808ms)
+✔ shoulder target stops before a thin side wall instead of beginning its boom inside it (0.3811ms)
+✔ an extreme near boom hit never forces the camera through the wall (0.3216ms)
+✔ a newly blocked orbit retracts through a continuous visible path instead of snapping to a near radial hit (5.0397ms)
+✔ walking and backpedalling along a thin wall retain a clear, continuous camera path (1.4167ms)
+✔ resetting a camera intentionally resets trajectory history and seated probes do not inherit walking lag (0.3007ms)
+✔ real animated ride releases its parser BIN reference while geometry, materials, textures and animation remain identical (58.7526ms)
+✔ real named-character template still skeleton-clones and animates after parser release without closing shared images (21.3272ms)
+✔ actual scene load releases only after all parser-backed preparation and coalesces concurrent/repeated loads (34.1854ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1119.9226

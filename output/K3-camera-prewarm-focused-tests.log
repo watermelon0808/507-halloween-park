@@ -1,0 +1,51 @@
+✔ camera clears a rising bank without shrinking into the head (0.5456ms)
+✔ same-layer underground camera does not jump to surface above cave (0.1326ms)
+✔ unavoidable narrow space fades only character presentation (0.1169ms)
+✔ a camera at the true head keeps the current heading and never turns ninety degrees toward its right shoulder (0.8649ms)
+✔ leaving a close obstruction finishes orientation recovery rather than snapping on the first unrestricted frame (0.9061ms)
+✔ local canvas fade patches only the selected shared material and restores its callbacks without changing opacity or depth (1.3787ms)
+✔ disposing a streamed material removes the fade cache reference (0.1149ms)
+✔ preparing camera canvas before asset compile makes first real activation uniform-only (0.1658ms)
+✔ only marked camera rays accelerate; shared render geometry and ordinary picking retain every native hit (8.0513ms)
+✔ live, skinned, instanced, morph, unindexed and custom-picking meshes are never indexed (1.5663ms)
+✔ all-hits mode is marked-ray-only, synchronous, nested and exception-safe while ordinary picking stays native (3.392ms)
+✔ builds yield one at a time and disposal cancels queued work without leaving raycast overrides (2.7033ms)
+✔ vendored upstream bytes and complete runtime MIT notice match the reviewed official distribution (2.3155ms)
+✔ five actual Blender blockers preserve native closest/all hits, all material sides, clip limits and source bytes (1620.7426ms)
+ℹ {"sourceHashes":{"arrival-landmarks":"5bc5432969646b96c2f35419890b980e12d2ff11940492f7cd10b3184c8d7de7","common":"2d06e9ca39f26f8fd2c738cda6b1db0262085aaa51e5c57d00d69a0a07e8271d"},"originalClosestComparisons":210,"additionalClosestComparisons":735,"allHitComparisons":945,"totalComparisons":1890,"extraResults":[{"assetId":"arrival-landmarks","name":"ARRIVAL_arrival-gate_shared_9","triangles":26144,"closestComparisons":273,"positiveHitCases":122,"sourceIndexAndAttributeBytesUnchanged":true},{"assetId":"common","name":"G_SHELL_common_SHARED_E2_bronze_0_-1","triangles":21968,"closestComparisons":231,"positiveHitCases":64,"sourceIndexAndAttributeBytesUnchanged":true},{"assetId":"common","name":"G_SHELL_common_SHARED_E2_wood_dark_0_-1","triangles":8924,"closestComparisons":231,"positiveHitCases":68,"sourceIndexAndAttributeBytesUnchanged":true}],"builtGeometries":5,"acceleratedMeshes":5,"packedBytes":2157984,"buildMs":47.48450000000025,"maxBuildMs":36.6626,"longBuilds":0,"failedBuilds":0,"cameraQueries":1890,"queuedGeometries":0,"entries":[{"assetId":"arrival-landmarks","name":"ARRIVAL_arrival-gate_shared_1","state":"ready","buildMs":36.6626,"packedBytes":1527408},{"assetId":"arrival-landmarks","name":"ARRIVAL_arrival-gate_shared_11","state":"ready","buildMs":2.9128999999999223,"packedBytes":170872},{"assetId":"arrival-landmarks","name":"ARRIVAL_arrival-gate_shared_9","state":"ready","buildMs":3.5960999999999785,"packedBytes":212256},{"assetId":"common","name":"G_SHELL_common_SHARED_E2_bronze_0_-1","state":"ready","buildMs":3.0148000000001502,"packedBytes":178752},{"assetId":"common","name":"G_SHELL_common_SHARED_E2_wood_dark_0_-1","state":"ready","buildMs":1.298100000000204,"packedBytes":68696}],"scope":"Camera-only exact triangle BVH. Build occurs before this asset reports ready, one synchronous build per yielded task; >50ms builds are counted. Packed bytes exclude existing source vertex/index buffers and are not process RSS."}
+✔ camera skips hidden ancestors and occupied vehicle before exact raycasts, retaining original proxy layer (3.2777ms)
+✔ door frames keep the actual open gap rather than using the whole building box (0.6774ms)
+✔ side avoidance turns gradually and checks clearance on the intermediate ray (1.8315ms)
+✔ a hidden loaded LOD does not take triangle work or change visible-hit results (4.1347ms)
+✔ shoulder target stops before a thin side wall instead of beginning its boom inside it (0.365ms)
+✔ an extreme near boom hit never forces the camera through the wall (0.305ms)
+✔ a newly blocked orbit retracts through a continuous visible path instead of snapping to a near radial hit (6.7409ms)
+✔ walking and backpedalling along a thin wall retain a clear, continuous camera path (2.8803ms)
+✔ resetting a camera intentionally resets trajectory history and seated probes do not inherit walking lag (0.1706ms)
+✔ continuous third person still clears a rising terrain bank and retains the underground layer (1.5791ms)
+✔ continuous extreme near thin walls preserve the zero-length safety limit (0.5312ms)
+✔ a wall that actually appears across the whole old view invokes safe recovery rather than interpolating through it (0.1889ms)
+✔ an actually replaced terrain layer cannot leave the emergency camera buried below its surface (0.1319ms)
+✔ a local canvas visibility fade never removes the actual camera sweep or a stone wall behind it (0.8742ms)
+✔ complete BVH visibility hits retain the distant canvas faces in the same mesh (3.0878ms)
+✔ jumping through a thin decorative canopy keeps the external camera continuous in both directions (0.8881ms)
+✔ segment sphere filtering preserves exact hits and invalidates cached frozen matrices and geometry bounds (0.896ms)
+✔ moving doors refresh their sphere each sample while custom picking remains unfiltered (0.1856ms)
+✔ long arms and nonuniform mirrored transforms retain the exact source obstacle (0.3247ms)
+✔ the camera box comes from actual glTF geometry bounds and inherits the same placed root transform (4.459ms)
+✔ camera rays use the twelve-triangle box without invoking the original dense mesh raycast (2.2074ms)
+✔ proxy disposal removes only engine-owned data and restores original camera flags (0.4092ms)
+✔ coaster enters first person once after full seating and respects subsequent V or a pre-seat manual choice (0.6762ms)
+✔ seated head offsets cross 2pi without a full revolution and do not alter the vehicle quaternion (0.7075ms)
+✔ coaster chase heading follows the short yaw arc and reduced motion keeps a level reference (0.244ms)
+✔ camera obstruction skips only the occupied vehicle and still sees station/tunnel and hidden phase rules (1.8017ms)
+✔ early return fades before server relocation, stays opaque through it and recovers on the absolute timeline (0.1107ms)
+✔ camera and seated avatars stop with the rendered cycle while waiting for the server end snapshot (0.3665ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1761.0623

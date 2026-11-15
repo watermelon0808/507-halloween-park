@@ -142,3 +142,15 @@ K阶段提交 `cfb34a9` 及标签 `checkpoint-world-v1-local-20261115K` 已完�
 提交 `e793a0d` 与标签 `checkpoint-world-v1-cloud-host-package-20261115` 保存16个文本文件、0新增LFS对象，见[备份核验](../../output/aliyun-host-package-backup-verification.json)。已通过阿里云命令助手UI认证并只读核实Linux 4.0.6、Node 24.22.1、Caddy占用80端口和AI后端3080；这不等于SSH或Workbench CLI认证完成。游戏拟独立使用回环18796，原AI服务和临时试玩入口保留。
 
 [本地包核验](../../output/aliyun-K2-local-package-verification.json)记录2,392,753,007字节归档及3分片哈希，只证明本地文件，不证明云端已收齐。安装加固17项本地检查和内部验证器4项解压自检分别留证，Linux权限、真实安装启动、HTTP/WS、正式域名TLS及独立设备仍待验证。上传队列由主开发继续处理，K3代码、角色稿及真实运行包不属于这份Git备份。详见[部署说明](../../deploy/aliyun/README.md)与[安装加固范围](../../output/aliyun-K2-install-hardening-verification.json)。
+
+## K3运动、相机与资源源码检查点（未发布）
+
+[K3说明](../K3运动相机与资源优化检查点.md)记录持续输入、窗台支撑、相机路径、布檐预热和资源引用的修订。源码 `46552cc` 与标签 `checkpoint-world-v1-motion-camera-20261115K3` 已备份，94个文本文件、0新增LFS对象，见[备份核验](../../output/K3-source-backup-verification.json)。最终1096项回归记录在 `K3-full-tests-prewarm-vm-fixed.log`；较早1049项阶段和4项VM依赖失败均保留，未改写为同一轮通过。804文件候选及21项冻结核对只证明文件一致性，实际公网仍使用K2。
+
+相机87毫秒峰值、拱门约13毫米单帧及34毫米连续回退、20点附近约0.76秒停顿后6米画面追赶仍未关闭；旧柱确定性回放不替代尚缺的原生复测。昼夜与整点节目原因仍需分开验证，堆样本和引用解除也不等于长期内存或显存收益。后续工作树、角色新稿和云端传输另行记录，本批未接受全园流畅、美术或完整1.0。
+
+补存的11份本机留存日志中，5份与冻结报告或fixture记录的SHA一致；另6份没有当时的哈希记录，仅引用和文件时间相容。后6份保存当前原文与指纹，但不标为已确认的冻结原文，详见[K3索引及证据核对](K3源码检查点索引核对.json)。
+
+## K2云端接收核验（安装前）
+
+独立文档提交 `ece6f4f` 保存[云端分片接收报告](../../output/aliyun-K2-upload-arrival-02-verification.json)：已认证命令助手读取到3个普通文件，大小和各分片SHA均与本地预期一致。该报告没有解包或安装游戏，也未改变服务或激活正式域名。云端接收、内部安装、HTTPS/WSS和实际同学验收继续分阶段记录，不与K3源码检查点混为一个完成状态。
