@@ -1,0 +1,32 @@
+# Add to the EXISTING approved nginx http{} configuration only after checking
+# port ownership and existing DeepSeek routes. This is not a replacement file.
+map $http_upgrade $twilight_connection_upgrade {
+    default upgrade;
+    ''      close;
+}
+
+server {
+    listen 443 ssl;
+    server_name @@GAME_DOMAIN@@;
+    ssl_certificate     @@CERTIFICATE_FULLCHAIN@@;
+    ssl_certificate_key @@CERTIFICATE_PRIVATE_KEY_PATH@@;
+
+    location ^~ /assets/world-v1/preview/ {
+        proxy_pass http://127.0.0.1:18796;
+        proxy_set_header Host $host;
+        proxy_hide_header Cache-Control;
+        add_header Cache-Control "no-store" always;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:18796;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $twilight_connection_upgrade;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_read_timeout 75s;
+        proxy_send_timeout 75s;
+        proxy_buffering off;
+    }
+}

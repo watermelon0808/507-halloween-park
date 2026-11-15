@@ -1,0 +1,80 @@
+{
+  "checkedAt": "2026-11-15T10:34:22.779Z",
+  "passed": true,
+  "phase": "prepared-only",
+  "files": [
+    {
+      "file": "tools/package-world-v1-cloud.mjs",
+      "sha256": "a39b30d9929ee4f93aae5c7b1a76ef33fed88ad71f090ff3b29cb1fb43299717"
+    },
+    {
+      "file": "tests/world-v1-cloud-package.test.mjs",
+      "sha256": "bac379657ec52af5a6fe338ef230a6169d0f36e8bd00cc3e786f97e510c0a67b"
+    },
+    {
+      "file": "deploy/aliyun/inspect-host.sh",
+      "sha256": "889ab9ecc63ac89819cf08383cdc56eb082564b3ee0c721ad041aeaf2778453d"
+    },
+    {
+      "file": "deploy/aliyun/twilight-park.service.in",
+      "sha256": "4cd0ca80930b85b984e8f254abaa1e9ee0bd0b38ea20f662637588003d8dec33"
+    },
+    {
+      "file": "deploy/aliyun/nginx-https.conf.in",
+      "sha256": "eabab9b77a187342cae5016bc45c4660c0b26dd11467860d83d171a0708063de"
+    },
+    {
+      "file": "deploy/aliyun/README.md",
+      "sha256": "168ac98ff7f6dec046fe76d9fb852b14c06ee88fa960a3c85426ecffe52d0449"
+    }
+  ],
+  "fixtureTests": {
+    "passed": 8,
+    "failed": 0,
+    "log": "output/aliyun-package-fixture-tests.log",
+    "sha256": "cf5007f3d3ff703568bffaac5c33fa12bbaaddc6e79fad53dbdbe82ec2c81aaa"
+  },
+  "hostScriptSyntax": {
+    "checkedWith": "Existing Git for Windows bash -n",
+    "passed": true,
+    "hostScriptExecuted": false
+  },
+  "templateSyntaxScope": "Static fixture checks only; systemd and nginx templates still contain required host/domain/certificate tokens and have not been loaded by any service.",
+  "textHygiene": {
+    "layerAInspectionOnly": true,
+    "suspiciousTotal": 0,
+    "statisticalRewrite": false,
+    "newBinaryDeliverable": false
+  },
+  "readOnlyPlan": {
+    "build": "20261115K3",
+    "sourcePublicationSha256": "418a0944bd97096721cc52959f45ff61abb6c29839dbc75930a213ecd459fcbb",
+    "files": 792,
+    "sourceBytes": 3289205385,
+    "destination": ".runtime/world-v1-cloud/20261115K3",
+    "publicOrigin": null,
+    "room": "CLASS507",
+    "runtimeEntrypoint": "world-v1-server.mjs",
+    "nodeHost": "127.0.0.1",
+    "nodePort": 18796,
+    "applied": false,
+    "sourcePayloadsHashed": 0,
+    "domainDnsOrCertificateVerified": false,
+    "remoteDeploymentPerformed": false,
+    "pending": [
+      "new HTTPS origin"
+    ],
+    "scope": "Plan only: no model reads, staging copies, archive, dependency installation, remote access or service changes."
+  },
+  "planSnapshotScope": "The plan pins the then-existing K3 candidate, not an approved or deployed release. Re-run with the final independently verified publication SHA before any actual copy.",
+  "remoteAccessByThisTask": false,
+  "actualHostInspectionByThisTask": false,
+  "domainDnsOrCertificateVerificationByThisTask": false,
+  "realAssetBytesCopiedByThisTask": 0,
+  "realArchiveCreatedByThisTask": false,
+  "newDependenciesInstalled": false,
+  "keysCreated": false,
+  "servicesChanged": false,
+  "currentPublicRouteChanged": false,
+  "compressionBoundary": "Current frozen K3 backend does not enable permessage-deflate; the old Cloudflare gateway/state is excluded. Native standard compression is only a documented future environment-controlled candidate, requiring real WSS verification."
+}

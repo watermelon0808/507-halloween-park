@@ -1,0 +1,26 @@
+[Unit]
+Description=Twilight Park frozen world-v1 classroom game
+After=network.target
+
+[Service]
+Type=simple
+User=twilight-park
+Group=twilight-park
+WorkingDirectory=/srv/twilight-park/current
+Environment=NODE_ENV=production
+Environment=WORLD_V1_HOST=127.0.0.1
+Environment=WORLD_V1_PORT=18796
+# Replace this token with the inspected absolute Linux Node executable path.
+ExecStart=@@NODE_EXECUTABLE@@ /srv/twilight-park/current/world-v1-server.mjs
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGTERM
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/srv/twilight-park
+
+[Install]
+WantedBy=multi-user.target

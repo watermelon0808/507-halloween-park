@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: cloud package paths reject traversal, private runtime, credentials and Blender sources
+ok 1 - cloud package paths reject traversal, private runtime, credentials and Blender sources
+  ---
+  duration_ms: 0.9034
+  type: 'test'
+  ...
+# Subtest: cloud invitation requires a new HTTPS DNS origin, never an old tunnel or private/insecure target
+ok 2 - cloud invitation requires a new HTTPS DNS origin, never an old tunnel or private/insecure target
+  ---
+  duration_ms: 0.3057
+  type: 'test'
+  ...
+# Subtest: default planning never creates a staging copy or hashes model payloads and reports the missing domain
+ok 3 - default planning never creates a staging copy or hashes model payloads and reports the missing domain
+  ---
+  duration_ms: 25.5605
+  type: 'test'
+  ...
+# Subtest: small frozen fixture copies only verified payloads and regenerates invitation, QR and compression sidecars
+ok 4 - small frozen fixture copies only verified payloads and regenerates invitation, QR and compression sidecars
+  ---
+  duration_ms: 70.9657
+  type: 'test'
+  ...
+# Subtest: wrong manifest pin, case-colliding paths, source tampering and unsafe destinations fail closed
+ok 5 - wrong manifest pin, case-colliding paths, source tampering and unsafe destinations fail closed
+  ---
+  duration_ms: 50.6536
+  type: 'test'
+  ...
+# Subtest: an unexpected old tunnel in runtime text is rejected instead of rewritten silently
+ok 6 - an unexpected old tunnel in runtime text is rejected instead of rewritten silently
+  ---
+  duration_ms: 55.3671
+  type: 'test'
+  ...
+# Subtest: source directory links cannot introduce files from outside the selected frozen publication
+ok 7 - source directory links cannot introduce files from outside the selected frozen publication
+  ---
+  duration_ms: 48.0886
+  type: 'test'
+  ...
+# Subtest: inspection and deployment templates keep the game loopback-only and never select the old npm start entry
+ok 8 - inspection and deployment templates keep the game loopback-only and never select the old npm start entry
+  ---
+  duration_ms: 0.9847
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 348.9999
