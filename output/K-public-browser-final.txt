@@ -1,0 +1,14 @@
+### Result
+{"ready":false,"elapsedMs":34716,"loading":"已准备 16 项 · 正在下载：暮光大街（此文件 100%）","errors":[],"consoleErrors":[],"bad":[],"failed":[]}
+### Ran Playwright code
+```js
+await (async page=>{
+ const errors=[],consoleErrors=[],bad=[],failed=[];page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(m.type()==='error')consoleErrors.push(m.text());});page.on('response',r=>{if(r.status()>=400)bad.push({status:r.status(),path:new URL(r.url()).pathname});});page.on('requestfailed',r=>failed.push({path:new URL(r.url()).pathname,error:r.failure()?.errorText}));const started=Date.now(),origin='https://stuck-supervisor-waves-notre.trycloudflare.com';
+ await page.goto(origin+'/public/world-v1.html?room=CLASS507&review=1&v=20261115K',{waitUntil:'domcontentloaded',timeout:60000});try{await page.waitForFunction(()=>window.worldV1Review?.stats().ready,{timeout:150000});}catch{return{ready:false,elapsedMs:Date.now()-started,loading:await page.locator('#load-text').textContent(),errors,consoleErrors,bad,failed};}
+ const readyMs=Date.now()-started;await page.locator('#player-name').fill('公网入口检查');await page.locator('#enter').click();await page.waitForFunction(()=>worldV1Review.stats().playing,{timeout:30000});await page.locator('#game').focus();const before=await page.evaluate(()=>worldV1Review.stats().self.position);await page.keyboard.down('w');await page.waitForTimeout(1600);await page.keyboard.up('w');await page.waitForTimeout(800);const after=await page.evaluate(()=>{const s=worldV1Review.stats();return{p:s.self.position,playing:s.playing,build:document.querySelector('#hud small').textContent,spirits:s.spirits,connection:document.querySelector('#connection').textContent};});
+ await page.locator('#invite-button').click();await page.waitForFunction(origin=>document.querySelector('#invite-link').value.startsWith(origin+'/public/world-v1.html?room=CLASS507'),origin,{timeout:30000});await page.waitForFunction(()=>{const n=document.querySelector('#invite-qr');return !document.querySelector('#invite-qr-box').hidden&&n.complete&&n.naturalWidth>0;},{timeout:30000});const invite=await page.locator('#invite-link').inputValue(),qr=await page.locator('#invite-qr').evaluate(n=>({src:n.src,width:n.naturalWidth,height:n.naturalHeight}));await page.goto('about:blank');return{ready:true,readyMs,elapsedMs:Date.now()-started,origin,before,after,invite,qr,errors,consoleErrors,bad,failed,qaVisitorLeft:true,scope:'Actual public HTTPS/WSS browser entry and native W walking. CLASS507 invite and QR checked; visitor left after testing. Same computer only, not two geographical networks or twenty-device capacity.'};
+})(page);
+```
+### Page
+- Page URL: https://stuck-supervisor-waves-notre.trycloudflare.com/public/world-v1.html?room=CLASS507&review=1&v=20261115K
+- Page Title: 暮光乐园 · 连续世界

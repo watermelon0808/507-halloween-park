@@ -1,0 +1,6 @@
+### Result
+{"url":"https://salad-potatoes-dome-memories.trycloudflare.com/public/world-v1.html?room=K_PUBLIC_BROWSER&review=1&v=20261115K","inputs":[{"id":"invite-link","value":"https://navy-experimental-fuji-drinking.trycloudflare.com/public/world-v1.html?room=K_PUBLIC_BROWSER"}],"text":"×\n一起游园\n邀请同学\n\n把邀请链接发给同学，输入昵称后即可加入你的房间。\n\n当前房间\nK_PUBLIC_BROWSER\n\n同学加入链接\n复制邀请链接\n\n请分享这条公网链接。本机的 127.0.0.1 地址只在你自己的电脑有效。\n\n临时试玩入口需要房主的电脑与公网通道保持运行。","images":[{"alt":"扫码加入当前房间","loaded":false}],"errors":""}
+### Ran Playwright code
+```js
+await (async page=>{await page.waitForTimeout(1500);return{url:page.url(),inputs:await page.locator('dialog[open] input').evaluateAll(nodes=>nodes.map(n=>({id:n.id,value:n.value}))),text:await page.locator('dialog[open]').innerText(),images:await page.locator('dialog[open] img').evaluateAll(nodes=>nodes.map(n=>({alt:n.alt,loaded:n.complete&&n.naturalWidth>0}))),errors:await page.locator('#notice').textContent()};})(page);
+```

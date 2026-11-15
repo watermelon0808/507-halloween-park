@@ -1,0 +1,9 @@
+### Result
+{"url":"https://salad-potatoes-dome-memories.trycloudflare.com/public/world-v1.html?room=K_PUBLIC_BROWSER&review=1&v=20261115K","title":"暮光乐园 · 连续世界","body":"TWILIGHT PARK / 1.0本地测试 · 20261115K\n暮光大街\n正在连接\n鼠标跟随\n地图 M\n游园护照\n视角 V\n邀请同学\n设置\n白昼游园\n\n走近工作人员，按 E 交谈\n\n+\n拖动场景看向 · 方向键转向 · 点击场景或“鼠标跟随”可隐藏光标\nW A S D 移动　Shift 加速　Space 跳跃 / 上升　Ctrl 下降　R 潜水 / 上浮\nF\n扫帚\nZ\n火球\nX\n水流\nC\n雷电\n1\n寒冰\n2\n暗影\nG\n巨化\n月蚀之夜 · 七域异景\n暮光乐园\n\n沿着水岸，走进同一个世界。\n\n正在准备场景\n\n你的名字\n准备中\n\nWASD 移动；按住鼠标拖动场景，或用方向键自由看向。\n点击场景可开启鼠标跟随，Esc 释放；浏览器不支持时仍可拖动。\n本场景为 1.0 制作试玩，画面与玩法仍在逐项验收。"}
+### Ran Playwright code
+```js
+await (async page=>{await page.goto('https://salad-potatoes-dome-memories.trycloudflare.com/public/world-v1.html?room=K_PUBLIC_BROWSER&review=1&v=20261115K',{waitUntil:'domcontentloaded',timeout:60000});return{url:page.url(),title:await page.title(),body:(await page.locator('body').innerText()).slice(0,1200)};})(page);
+```
+### Page
+- Page URL: https://salad-potatoes-dome-memories.trycloudflare.com/public/world-v1.html?room=K_PUBLIC_BROWSER&review=1&v=20261115K
+- Page Title: 暮光乐园 · 连续世界

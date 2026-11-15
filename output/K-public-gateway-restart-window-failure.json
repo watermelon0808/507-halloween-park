@@ -1,0 +1,105 @@
+{
+  "startedAt": "2026-11-15T00:32:44.685Z",
+  "checkedAt": "2026-11-15T00:32:51.150Z",
+  "build": "20261115K",
+  "publicUrl": "https://stuck-supervisor-waves-notre.trycloudflare.com/public/world-v1.html?room=CLASS507&v=20261115K",
+  "origin": "https://stuck-supervisor-waves-notre.trycloudflare.com",
+  "passed": false,
+  "checks": [
+    {
+      "id": "frozen-K-resource-exact",
+      "passed": true,
+      "path": "/public/world-v1.html",
+      "bytes": 7456,
+      "sha256": "06a20fd9ffb440ae984a54aa9169960f4b3d5090c7874042d7d021318d3b8cff"
+    },
+    {
+      "id": "frozen-K-resource-exact",
+      "passed": true,
+      "path": "/src/world-v1/world.css",
+      "bytes": 13061,
+      "sha256": "6a0282b09d7730f48214bdf2fca09d17d0c4234eed627f324feb0efaef91af54"
+    },
+    {
+      "id": "frozen-K-resource-exact",
+      "passed": true,
+      "path": "/src/world-v1/client.js",
+      "bytes": 67629,
+      "sha256": "b8a7c13aeb1c1761924d7f810996227921e3052b2f8db866629d257ae92c26c6"
+    },
+    {
+      "id": "frozen-K-resource-exact",
+      "passed": true,
+      "path": "/src/world-v1/spirit-system.js",
+      "bytes": 18160,
+      "sha256": "c4291de2556aab025a305a35ad6279bc75033b3efa61a52c94668332bb65f5cf"
+    },
+    {
+      "id": "ephemeral-QA-sockets-closed",
+      "passed": true,
+      "clients": 0
+    }
+  ],
+  "http": [
+    {
+      "path": "/public/world-v1.html",
+      "method": "GET",
+      "status": 200,
+      "bytes": 7456,
+      "decodedByNativeCurl": true,
+      "contentType": "text/html; charset=utf-8",
+      "contentRange": null,
+      "elapsedMs": 1459
+    },
+    {
+      "path": "/src/world-v1/world.css",
+      "method": "GET",
+      "status": 200,
+      "bytes": 13061,
+      "decodedByNativeCurl": true,
+      "contentType": "text/css; charset=utf-8",
+      "contentRange": null,
+      "elapsedMs": 1199
+    },
+    {
+      "path": "/src/world-v1/client.js",
+      "method": "GET",
+      "status": 200,
+      "bytes": 67629,
+      "decodedByNativeCurl": true,
+      "contentType": "text/javascript; charset=utf-8",
+      "contentRange": null,
+      "elapsedMs": 1254
+    },
+    {
+      "path": "/src/world-v1/spirit-system.js",
+      "method": "GET",
+      "status": 200,
+      "bytes": 18160,
+      "decodedByNativeCurl": true,
+      "contentType": "text/javascript; charset=utf-8",
+      "contentRange": null,
+      "elapsedMs": 1189
+    },
+    {
+      "path": "/src/world-v1/ghost-tail-morph-k.js",
+      "method": "GET",
+      "status": 502,
+      "bytes": 6572,
+      "decodedByNativeCurl": true,
+      "contentType": "text/html; charset=UTF-8",
+      "contentRange": null,
+      "elapsedMs": 1204
+    }
+  ],
+  "commands": [],
+  "socketErrors": [],
+  "socketsClosed": true,
+  "failure": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n502 !== 200\n\n    at file:///C:/Users/ROG/Desktop/507/halloween-park/tools/verify-world-v1-k-tunnel.mjs:37:131",
+  "limits": [
+    "All HTTP and WSS probes originate from the host computer and traverse the public tunnel; they are not independent mainland or Hong Kong network tests.",
+    "This is not browser/GPU rendering, twenty-device capacity, sustained bandwidth or uptime verification.",
+    "Only the selected small model is fully downloaded and hashed. The large island is verified by an actual 4096-byte range, not a complete download.",
+    "The temporary free tunnel and hosting PC must remain running. Private-path checks record status only; response bodies from those paths are not read or printed."
+  ]
+}
