@@ -103,3 +103,11 @@ inspect-caddy-isolation.sh是本次追加的只读核验脚本。install-interna
 verify-internal-k2.mjs供实际启动后单独运行，检查HTTP压缩、模块路由、模型范围读取、私有路径拒绝，以及同一临时房间的两条真实WS连接。它也核对原Caddy和AI监听仍在，但不读取AI网页内容，不能据此证明AI业务或20人负载正常。该脚本的4项本地自检只覆盖解压帮助函数，尚未在云端运行。
 
 verify-internal-k2.mjs供安装后的云端内部检查使用，不启动或修改服务。它核对HTTP压缩响应、K2元数据、邀请、模型范围请求、私有路径隔离及两个真实WS客户端互见，并在前后检查现有Caddy和AI监听。冻结K2后端本身不协商permessage-deflate，邀请缓存头是no-cache；旧PC网关的实时压缩及no-store规则不会自动随包转移。脚本本地仅完成语法和4项解压函数自检，没有在本机运行网络或服务检查。新二维码已通过仅本机元数据服务检查，未发现AI专属元数据；该服务的c2patool不可用，完整C2PA工具核验未完成，图片像素及来源信息均未改动。
+
+## 8. 三片已在服务器接收并通过哈希核验
+
+2026年11月15日20:47:28（北京时间），命令助手实际执行twilight-upload-inspect-20261115-02，执行ID为t-sz0736sbbjxw6io，退出码0。服务器UTC时间为2026-11-15T12:47:28.698848+00:00。三片均为UID1000持有的正规文件，大小分别为805306368、805306368、782140271字节，SHA256全部匹配本地归档清单；allThreeArrived和allUploadHashesMatch均为true。第三片曾遇到Workbench连接超时，同一任务重试后完成，没有重新上传前两片或删除上传文件。证据见[云端接收核验](../../output/aliyun-K2-upload-arrival-02-verification.json)。
+
+同次只读检查确认Node实际路径为/usr/local/bin/node，npm实际路径为/usr/local/lib/node_modules/npm/bin/npm-cli.js，Node不位于/home下。以上只证明分片接收完整及这两条程序路径，不代表合并归档、云端安装或游戏服务验收已经完成。
+
+本阶段尚未运行install-internal-k2.sh，等待安装动作确认；没有新建游戏服务或修改Caddy、AI、DNS、防火墙。ICP备案状态仍未确认，域名尚未作为游戏公网入口启用。后续先安装仅监听127.0.0.1:18796的独立服务，再执行HTTP/API及双WS内部检查；备案、HTTPS/WSS、浏览器与大陆和香港设备复测分别验收。现有公网K2继续保留，K3与新美术不随本包发布。
