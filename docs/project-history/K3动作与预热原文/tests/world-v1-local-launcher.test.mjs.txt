@@ -1,0 +1,102 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const projectRoot = fileURLToPath(new URL('../', import.meta.url));
+const windowsOnly = { skip: process.platform !== 'win32', timeout: 60_000 };
+const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
+const psQuote = value => `'${value.replaceAll("'", "''")}'`;
+function fixture(t) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'world-local-launcher-'));
+  t.after(() => {
+    assert.equal(path.dirname(root), fs.realpathSync(os.tmpdir()));
+    assert.ok(path.basename(root).startsWith('world-local-launcher-'));
+    fs.rmSync(root, { recursive: true, force: true });
+  });
+  const relativeRoot = '.runtime/world-v1-published/20261115J';
+  const frozen = path.join(root, relativeRoot);
+  const write = (name, data) => { const file = path.join(root, name); fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, data); };
+  write('Start-World-Local.ps1', fs.readFileSync(path.join(projectRoot, 'Start-World-Local.ps1')));
+  const files = ['world-v1-server.mjs', 'public/world-v1.html', 'assets/world-v1/world.json', 'package.json', 'package-lock.json', 'src/world-v1/client.js', 'src/world-v1/game-rules.js', 'src/world-v1/motion.js', 'src/world-v1/material-cache.js'];
+  const contents = files.map(file => Buffer.from(`frozen fixture: ${file}\n`));
+  files.forEach((file, index) => write(`${relativeRoot}/${file}`, contents[index]));
+  write('package-lock.json', contents[files.indexOf('package-lock.json')]);
+  for (const dependency of ['ws', 'three']) write(`${relativeRoot}/node_modules/${dependency}/package.json`, '{}');
+  const publication = { schemaVersion: 1, completed: true, allSourceAndTargetHashesMatch: true, build: '20261115J', relativeRoot, entry: 'world-v1-server.mjs', formalRelease: false, localOnly: true, dependencyReuse: { packageLockSha256: sha(contents[files.indexOf('package-lock.json')]) }, files: files.map((file, index) => ({ file, bytes: contents[index].length, sha256: sha(contents[index]) })) };
+  const pointer = { schemaVersion: 1, build: publication.build, relativeRoot, entry: publication.entry, formalRelease: false, localOnly: true };
+  const save = () => { const report = JSON.stringify(publication); write(`${relativeRoot}/publication.json`, report); pointer.reportSha256 = sha(report); write('.runtime/world-v1-local-current.json', JSON.stringify(pointer)); };
+  save();
+  return { root, frozen, write, publication, pointer, save };
+}
+function run(f, body = `& ${psQuote(path.join(f.root, 'Start-World-Local.ps1'))} -Check -NoOpen`) {
+  const result = spawnSync('powershell.exe', ['-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-Command', "$ErrorActionPreference='Stop'; [Console]::OutputEncoding=New-Object Text.UTF8Encoding($false); " + body], { encoding: 'utf8', timeout: 15_000, windowsHide: true });
+  assert.ifError(result.error);
+  return { status: result.status, text: result.stdout + result.stderr, stdout: result.stdout };
+}
+function rejected(f, expected) { const result = run(f); assert.notEqual(result.status, 0, result.text); assert.match(result.text, expected); }
+
+test('local launcher Check verifies frozen bytes without process, network or browser work', windowsOnly, t => {
+  const f = fixture(t);
+  const result = run(f, `function Get-NetTCPConnection { throw 'unexpected port probe' }; function Get-CimInstance { throw 'unexpected process probe' }; function Start-Process { throw 'unexpected launch' }; & ${psQuote(path.join(f.root, 'Start-World-Local.ps1'))} -Check`);
+  assert.equal(result.status, 0, result.text);
+  assert.equal(result.stdout.trim(), f.frozen);
+  assert.equal(fs.existsSync(path.join(f.root, '.runtime/world-v1-local-logs')), false);
+  fs.rmSync(path.join(f.root, '.runtime/world-v1-local-current.json'));
+  rejected(f, /LOCAL_FREEZE_REQUIRED/);
+});
+
+test('local launcher refuses unsafe pointers and incomplete or mismatched publication evidence', windowsOnly, t => {
+  const f = fixture(t);
+  for (const edit of [p => { p.build = '../working'; }, p => { p.relativeRoot = '.'; }, p => { p.entry = 'server.mjs'; }, p => { p.formalRelease = true; }, p => { p.localOnly = 'true'; }, p => { p.schemaVersion = '1'; }]) {
+    const original = structuredClone(f.pointer); edit(f.pointer); f.write('.runtime/world-v1-local-current.json', JSON.stringify(f.pointer)); rejected(f, /INVALID_LOCAL_POINTER/); Object.assign(f.pointer, original);
+  }
+  f.save(); f.write(`${f.pointer.relativeRoot}/publication.json`, '{}'); rejected(f, /PUBLICATION_HASH/);
+  for (const edit of [p => { p.completed = false; }, p => { p.allSourceAndTargetHashesMatch = 'true'; }, p => { p.build = 'another-build'; }, p => { p.formalRelease = true; }, p => { p.localOnly = false; }]) {
+    const original = structuredClone(f.publication); edit(f.publication); f.save(); rejected(f, /INCOMPLETE_LOCAL_PUBLICATION/); Object.assign(f.publication, original);
+  }
+});
+
+test('local launcher rejects stale critical bytes, changed dependencies and unsafe fingerprint rows', windowsOnly, t => {
+  const f = fixture(t);
+  for (const file of ['world-v1-server.mjs', 'public/world-v1.html', 'assets/world-v1/world.json', 'src/world-v1/motion.js', 'src/world-v1/material-cache.js']) {
+    const frozenFile = path.join(f.frozen, file); const original = fs.readFileSync(frozenFile); fs.writeFileSync(frozenFile, 'tampered'); rejected(f, /FROZEN_FILE_HASH/); fs.writeFileSync(frozenFile, original);
+  }
+  const lock = fs.readFileSync(path.join(f.root, 'package-lock.json')); f.write('package-lock.json', 'changed'); rejected(f, /DEPENDENCY_HASH/); f.write('package-lock.json', lock);
+  const rows = structuredClone(f.publication.files);
+  f.publication.files = rows.filter(row => row.file !== 'src/world-v1/motion.js'); f.save(); rejected(f, /MISSING_FINGERPRINT/);
+  f.publication.files = [...rows, { ...rows.at(-1), file: rows.at(-1).file.toUpperCase().replace('.JS', '.js') }]; f.save(); rejected(f, /DUPLICATE_FINGERPRINT/);
+  f.publication.files = [...rows, { ...rows.at(-1), file: '../outside.js' }]; f.save(); rejected(f, /INVALID_FROZEN_PATH/);
+  f.publication.files = rows; f.save(); fs.rmSync(path.join(f.frozen, 'node_modules/ws/package.json')); rejected(f, /MISSING_DEPENDENCY/);
+});
+
+test('local launcher rejects another listener without launching or stopping it', windowsOnly, t => {
+  const f = fixture(t);
+  const result = run(f, `function Get-NetTCPConnection { [pscustomobject]@{LocalPort=8796;LocalAddress='127.0.0.1';OwningProcess=4242} }; function Get-CimInstance { [pscustomobject]@{Name='node.exe';CommandLine='node.exe C:\\wrong\\world-v1-server.mjs'} }; function Start-Process { throw 'unexpected launch' }; function Stop-Process { throw 'unexpected stop' }; & ${psQuote(path.join(f.root, 'Start-World-Local.ps1'))} -NoOpen`);
+  assert.notEqual(result.status, 0, result.text); assert.match(result.text, /PORT_IN_USE/); assert.doesNotMatch(result.text, /unexpected/);
+  assert.equal(fs.existsSync(path.join(f.root, '.runtime/world-v1-local-logs')), false);
+});
+
+test('local launcher refuses wildcard listeners even with the correct frozen entry', windowsOnly, t => {
+  const f = fixture(t);
+  for (const address of ['0.0.0.0', '::']) {
+    const result = run(f, `function Get-NetTCPConnection { [pscustomobject]@{LocalPort=8796;LocalAddress=${psQuote(address)};OwningProcess=4242} }; function Get-CimInstance { [pscustomobject]@{Name='node.exe';CommandLine=${psQuote('node.exe "' + path.join(f.frozen, 'world-v1-server.mjs') + '"')} } }; function Start-Process { throw 'unexpected launch' }; function Stop-Process { throw 'unexpected stop' }; & ${psQuote(path.join(f.root, 'Start-World-Local.ps1'))} -NoOpen`);
+    assert.notEqual(result.status, 0, result.text); assert.match(result.text, /PORT_IN_USE/); assert.doesNotMatch(result.text, /unexpected/);
+  }
+});
+
+test('local launcher process identity uses the complete frozen entry argument', windowsOnly, t => {
+  const f = fixture(t);
+  const body = `$tokens=$null;$errors=$null;$ast=[Management.Automation.Language.Parser]::ParseFile(${psQuote(path.join(f.root, 'Start-World-Local.ps1'))},[ref]$tokens,[ref]$errors);if($errors.Count){throw 'syntax failure'};$fn=$ast.Find({param($node) $node -is [Management.Automation.Language.FunctionDefinitionAst] -and $node.Name -ceq 'Test-ParkLocalOwner'},$true);Invoke-Expression $fn.Extent.Text;$parkEntry=${psQuote(path.join(f.frozen, 'world-v1-server.mjs'))};function Get-CimInstance {[pscustomobject]@{Name='node.exe';CommandLine=$script:fixtureCommand}};$listener=@([pscustomobject]@{LocalAddress='127.0.0.1';OwningProcess=4242});$script:fixtureCommand='"C:\\fixed node\\node.exe" "'+$parkEntry+'"';if(-not(Test-ParkLocalOwner $listener)){throw 'correct entry refused'};foreach($suffix in @('.other','/child',' --eval')){$script:fixtureCommand='node.exe "'+$parkEntry+$suffix+'"';if(Test-ParkLocalOwner $listener){throw 'ambiguous entry accepted'}};Write-Output 'exact-entry-passed'`;
+  const result = run(f, body); assert.equal(result.status, 0, result.text); assert.match(result.stdout, /exact-entry-passed/);
+});
+
+test('local launcher child startup is hidden, scoped to loopback and restores parent environment on error', windowsOnly, t => {
+  const f = fixture(t);
+  const result = run(f, `function Get-NetTCPConnection {}; function Start-Process { param($FilePath,$ArgumentList,$WorkingDirectory,$WindowStyle,$RedirectStandardOutput,$RedirectStandardError,[switch]$PassThru); if($env:WORLD_V1_HOST -cne '127.0.0.1' -or $env:WORLD_V1_PORT -cne '8796' -or $WindowStyle -cne 'Hidden' -or $WorkingDirectory -cne ${psQuote(f.frozen)} -or $ArgumentList -cne ${psQuote('"' + path.join(f.frozen, 'world-v1-server.mjs') + '"')} -or -not $RedirectStandardOutput.EndsWith('.stdout.log') -or -not $RedirectStandardError.EndsWith('.stderr.log')) {throw 'bad child startup contract'}; throw 'MOCK_CHILD_START' }; $env:WORLD_V1_HOST='parent-host';$env:WORLD_V1_PORT='parent-port'; try { & ${psQuote(path.join(f.root, 'Start-World-Local.ps1'))} -NoOpen } catch {if($_.Exception.Message -cne 'MOCK_CHILD_START'){throw}; if($env:WORLD_V1_HOST -cne 'parent-host' -or $env:WORLD_V1_PORT -cne 'parent-port'){throw 'parent environment changed'}; Write-Output 'scoped-child-contract-passed'}`);
+  assert.equal(result.status, 0, result.text); assert.match(result.stdout, /scoped-child-contract-passed/);
+});

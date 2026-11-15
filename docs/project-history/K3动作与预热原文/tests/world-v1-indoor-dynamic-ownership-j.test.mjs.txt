@@ -1,0 +1,22 @@
+import test,{before} from 'node:test';
+import assert from 'node:assert/strict';
+import {auditIndoorDynamicOwnership} from '../tools/audit-world-v1-indoor-dynamic-ownership-j.mjs';
+
+let evidence;
+// Recorded public success snapshot fields; no dependency on temporary browser
+// logs. Geometry, preparation and both competing controllers are real imports.
+const nativeRecord={finished:{p:{x:-24.399477766207138,y:4.239999771118164,z:-133.8270277525808},yaw:.00044477752758092376,pitch:-.8367194213867186,g:{roomId:'main-street-lanterns',kind:'paper',family:'craft',phase:'complete',startedAt:1794677846.2819998,completedAt:1794677900.069,launchAt:1794677898.964,launchYaw:.00044477752758092376,heldProp:null,placedProp:null,orientations:[0,0,0],orientation:0,target:{ownerId:'cpu-owner'}}}};
+before(async()=>{evidence=await auditIndoorDynamicOwnership({nativeRecord});});
+test('J real lantern remains at its actual released-flight transform after the subsequent atmosphere update',()=>{
+ assert.equal(evidence.prepare.batching.sourceMeshes,0,'Actual current authored flags already prevent static batching');
+ for(const row of evidence.lanternSamples){assert.equal(row.preserved,true,'Atmosphere overwrote the real controller at launch age '+row.age);assert.equal(row.carryAfterAtmosphere.visible,row.age<3);if(row.age<3)assert.ok(row.carryAfterAtmosphere.worldPosition[1]>5.3);}
+ const raw=evidence.rawAndRuntimeBounds.filter(r=>r.suffix==='RESULT');assert.equal(raw.length,2);assert.deepEqual(raw[0].bounds,raw[1].bounds);assert.equal(raw[0].meshes.length,1);assert.equal(raw[0].meshes[0].materials[0].emissive,'000000');
+});
+test('actual book, seedling and mask hand poses survive scene atmosphere evaluation',()=>{for(const row of evidence.heldSamples)assert.equal(row.preserved,true,row.assetId+' held pose was overwritten');});
+test('actual repair part and prism controller rotations survive scene atmosphere evaluation',()=>{assert.equal(evidence.repairSample.preserved,true,'Repair part rotation reset');assert.equal(evidence.prismSample.preserved,true,'Prism orientation reset');});
+test('actual alloy needle temperature and hammer contact poses survive atmosphere evaluation',()=>{for(const row of evidence.alloySamples)assert.equal(row.preserved,true,row.key+' control pose reset');});
+test('all authored layouts with explicit atmosphere types still run their actual ghost, bat, rotate and float nodes',()=>{
+ assert.ok(evidence.typedLayoutInventory.scanned>=430);assert.equal(evidence.typedLayoutInventory.layouts.length,7);
+ for(const row of evidence.typedLayoutInventory.layouts){assert.equal(row.animatedNodes,row.records,row.file);assert.equal(row.changedNodes,row.records,row.file);}
+ assert.deepEqual([...new Set(evidence.typedLayoutInventory.layouts.flatMap(r=>r.types))].sort(),['bat','float','ghost','rotate']);
+});

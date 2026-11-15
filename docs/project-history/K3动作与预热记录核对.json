@@ -1,0 +1,579 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-11-15T16:22:14.518317+00:00",
+  "sourceCommit": "05f587506e69538c6b92f2d49fcc95d15f796d4e",
+  "parentCommit": "952dab867161747178874afd3f749b71ad7506d1",
+  "tag": "checkpoint-world-v1-pose-first-use-20261115K3",
+  "tagObject": "1cc2a89e546c7ad1260c3231fc1ca77d05ea0755",
+  "sourceChangedPaths": 291,
+  "sourceTextFiles": 277,
+  "newLfsObjects": 14,
+  "newLfsBytes": 10265667,
+  "rootSupplementPaths": [
+    "docs/project-history/README.md",
+    "docs/project-history/开发过程.md",
+    "docs/project-history/创作总结.md",
+    "docs/project-history/备份记录.md",
+    "docs/project-history/K3动作与预热备份核验.json",
+    "docs/project-history/K3动作与预热记录核对.json",
+    "tools/verify-world-v1-k3-pose-backup.mjs",
+    "output/K3-pose-first-use-backup-verification.json",
+    "docs/project-history/K3动作与预热原文/tests/world-v1-floor-transitions-j.test.mjs.txt",
+    "docs/project-history/K3动作与预热原文/tests/world-v1-indoor-dynamic-ownership-j.test.mjs.txt",
+    "docs/project-history/K3动作与预热原文/tests/world-v1-instanced-lod.test.mjs.txt",
+    "docs/project-history/K3动作与预热原文/tests/world-v1-lighting-k02.test.mjs.txt",
+    "docs/project-history/K3动作与预热原文/tests/world-v1-local-launcher.test.mjs.txt",
+    "docs/project-history/K3动作与预热原文/tests/world-v1-lod-authoring-plan.test.mjs.txt",
+    "output/K3-avatar-eighteenth-freeze-focused-tests.log",
+    "output/K3-avatar-first-fp-idle-and-eighteenth-gate-focused-tests.log",
+    "output/K3-avatar-8c7-exact-source-before-first-fp-idle-fix.js.txt",
+    "output/K3-avatar-shared-pose-entry-focused-tests.log",
+    "output/K3-global-prewarm-boot-gate-tests.log",
+    "output/K3-native-cast-first-person-helper-focused-tests.log",
+    "output/K3-native-cast-look-only-focused-tests.log",
+    "output/K3-night-program-mapping-focused-tests.log"
+  ],
+  "rootNewLfsObjects": 0,
+  "runtimeClosure": {
+    "files": 810,
+    "bytes": 3289697946,
+    "inheritedFromK2": 754,
+    "derivedFiles": 56,
+    "sourcePins": 18,
+    "newSidecarsMatched": 36,
+    "additionalInheritedSidecarsRegeneratedFromArchivedPlainSources": 8,
+    "publicationSha256": "3736bb591a5dbda6a13e6f5aa67abba4e902afeadc776bdea6e734c024a7aba2",
+    "KToK1ToK2ToK3ConfigurationFingerprintsMatched": true,
+    "backupPlanItemsMatched": 348,
+    "priorThreeGigabyteAssetPayloadsRehashed": false,
+    "fullFreshRestoreTested": false
+  },
+  "workspaceRegression": {
+    "recordedPass": 1158,
+    "recordedFail": 0,
+    "topLevelPlan": 1121,
+    "snapshotFiles": 246,
+    "snapshotHashesStable": true,
+    "rerunByMonitor": false,
+    "cleanRepositoryRerunClaimed": false
+  },
+  "preservedOriginals": [
+    {
+      "path": "tests/world-v1-floor-transitions-j.test.mjs",
+      "sourceReport": "output/K3-pose-presentation-first-use-regression-before.json",
+      "field": "files[128].sha256",
+      "sha256": "40e69e63a1b00c1117435b49c5d18a9919b7b495a116050ddfb660a1ffadb3f0",
+      "category": "workspace-regression-test-original",
+      "bytes": 2356,
+      "currentSha256": "40e69e63a1b00c1117435b49c5d18a9919b7b495a116050ddfb660a1ffadb3f0",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-14T17:37:11.851Z",
+      "archivePath": "docs/project-history/K3动作与预热原文/tests/world-v1-floor-transitions-j.test.mjs.txt",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "tests/world-v1-indoor-dynamic-ownership-j.test.mjs",
+      "sourceReport": "output/K3-pose-presentation-first-use-regression-before.json",
+      "field": "files[136].sha256",
+      "sha256": "0da7b5e2d239fbc78f8c66c6208c2c0a8f55e3c2d1aed9bd71ce34387eaf2fb3",
+      "category": "workspace-regression-test-original",
+      "bytes": 2834,
+      "currentSha256": "0da7b5e2d239fbc78f8c66c6208c2c0a8f55e3c2d1aed9bd71ce34387eaf2fb3",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-14T17:52:35.560Z",
+      "archivePath": "docs/project-history/K3动作与预热原文/tests/world-v1-indoor-dynamic-ownership-j.test.mjs.txt",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "tests/world-v1-instanced-lod.test.mjs",
+      "sourceReport": "output/K3-pose-presentation-first-use-regression-before.json",
+      "field": "files[149].sha256",
+      "sha256": "6ba70c377fb0014d4f5d4758fd39b71a55fbb20d94ba0e7060d85498b1565668",
+      "category": "workspace-regression-test-original",
+      "bytes": 6245,
+      "currentSha256": "6ba70c377fb0014d4f5d4758fd39b71a55fbb20d94ba0e7060d85498b1565668",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T10:09:20.949Z",
+      "archivePath": "docs/project-history/K3动作与预热原文/tests/world-v1-instanced-lod.test.mjs.txt",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "tests/world-v1-lighting-k02.test.mjs",
+      "sourceReport": "output/K3-pose-presentation-first-use-regression-before.json",
+      "field": "files[158].sha256",
+      "sha256": "1a7647df32818f622434b12b1649dfb8395618f8ff11b48338d0cb1b712df809",
+      "category": "workspace-regression-test-original",
+      "bytes": 5112,
+      "currentSha256": "1a7647df32818f622434b12b1649dfb8395618f8ff11b48338d0cb1b712df809",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-14T20:07:13.439Z",
+      "archivePath": "docs/project-history/K3动作与预热原文/tests/world-v1-lighting-k02.test.mjs.txt",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "tests/world-v1-local-launcher.test.mjs",
+      "sourceReport": "output/K3-pose-presentation-first-use-regression-before.json",
+      "field": "files[160].sha256",
+      "sha256": "6cb011348e5d73f0db42f7c87aba0264fe72c32c37da64954f4ea73f6396037d",
+      "category": "workspace-regression-test-original",
+      "bytes": 10587,
+      "currentSha256": "6cb011348e5d73f0db42f7c87aba0264fe72c32c37da64954f4ea73f6396037d",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-14T18:24:30.244Z",
+      "archivePath": "docs/project-history/K3动作与预热原文/tests/world-v1-local-launcher.test.mjs.txt",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "tests/world-v1-lod-authoring-plan.test.mjs",
+      "sourceReport": "output/K3-pose-presentation-first-use-regression-before.json",
+      "field": "files[163].sha256",
+      "sha256": "09eb4b22dae12d20c0fc2fe6a6bebcadef887b0c28d7d65c9e56949fb7c1f2a7",
+      "category": "workspace-regression-test-original",
+      "bytes": 2608,
+      "currentSha256": "09eb4b22dae12d20c0fc2fe6a6bebcadef887b0c28d7d65c9e56949fb7c1f2a7",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T10:07:40.688Z",
+      "archivePath": "docs/project-history/K3动作与预热原文/tests/world-v1-lod-authoring-plan.test.mjs.txt",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "output/K3-avatar-eighteenth-freeze-focused-tests.log",
+      "sourceReport": "output/K3-avatar-eighteenth-8c7-gate-history-before-first-fp-fix.json",
+      "field": "files[2].sha256",
+      "sha256": "6d22c8f6154d9274f9ebfa03f95f9f487fc239426ed38fffa48e6415057e1a3a",
+      "category": "historical-qa-original",
+      "bytes": 814,
+      "currentSha256": "6d22c8f6154d9274f9ebfa03f95f9f487fc239426ed38fffa48e6415057e1a3a",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T14:48:47.033Z",
+      "archivePath": "output/K3-avatar-eighteenth-freeze-focused-tests.log",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "output/K3-avatar-first-fp-idle-and-eighteenth-gate-focused-tests.log",
+      "sourceReport": "output/K3-avatar-first-fp-hidden-idle-and-freeze-gate-verification.json",
+      "field": "files[6].sha256",
+      "sha256": "23ce0d23991324645f02ab290c0eeb7f25a9e2f167c4040033655a4ed3d748bb",
+      "category": "historical-qa-original",
+      "bytes": 6961,
+      "currentSha256": "23ce0d23991324645f02ab290c0eeb7f25a9e2f167c4040033655a4ed3d748bb",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T14:50:58.271Z",
+      "archivePath": "output/K3-avatar-first-fp-idle-and-eighteenth-gate-focused-tests.log",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "output/K3-avatar-8c7-exact-source-before-first-fp-idle-fix.js.txt",
+      "sourceReport": "output/K3-avatar-first-fp-hidden-idle-and-freeze-gate-verification.json",
+      "field": "files[7].sha256",
+      "sha256": "8c7b14513f17742469654769d261e796ce19f4028f57dcadfdb736381b6b9832",
+      "category": "historical-qa-original",
+      "bytes": 30679,
+      "currentSha256": "8c7b14513f17742469654769d261e796ce19f4028f57dcadfdb736381b6b9832",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T14:51:46.989Z",
+      "archivePath": "output/K3-avatar-8c7-exact-source-before-first-fp-idle-fix.js.txt",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "output/K3-avatar-shared-pose-entry-focused-tests.log",
+      "sourceReport": "output/K3-avatar-shared-pose-entry-verification.json",
+      "field": "files[6].sha256",
+      "sha256": "39c5d97775aa18ebe2ed6d607f20aa70d0a33ce17431ff9a93e09ed4cbddee52",
+      "category": "historical-qa-original",
+      "bytes": 6144,
+      "currentSha256": "39c5d97775aa18ebe2ed6d607f20aa70d0a33ce17431ff9a93e09ed4cbddee52",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T14:37:10.381Z",
+      "archivePath": "output/K3-avatar-shared-pose-entry-focused-tests.log",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "output/K3-global-prewarm-boot-gate-tests.log",
+      "sourceReport": "output/K3-global-prewarm-boot-gate-verification.json",
+      "field": "tests.logSha256",
+      "sha256": "f785a66880c209bd273d8b267d83ac9a8f0a175d64de9a80ff893b8d43822130",
+      "category": "historical-qa-original",
+      "bytes": 420,
+      "currentSha256": "f785a66880c209bd273d8b267d83ac9a8f0a175d64de9a80ff893b8d43822130",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T13:01:12.903Z",
+      "archivePath": "output/K3-global-prewarm-boot-gate-tests.log",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "output/K3-native-cast-first-person-helper-focused-tests.log",
+      "sourceReport": "output/K3-native-cast-first-person-helper-preparation-verification.json",
+      "field": "targetedTests.logSha256",
+      "sha256": "65f80448af881c1ec0809e5ad0df990669dd4c8dd7feb3e7fd84ae6d2ee16536",
+      "category": "historical-qa-original",
+      "bytes": 972,
+      "currentSha256": "65f80448af881c1ec0809e5ad0df990669dd4c8dd7feb3e7fd84ae6d2ee16536",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T14:54:53.066Z",
+      "archivePath": "output/K3-native-cast-first-person-helper-focused-tests.log",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "output/K3-native-cast-look-only-focused-tests.log",
+      "sourceReport": "output/K3-native-cast-look-only-preparation-verification.json",
+      "field": "focusedTests.logSha256",
+      "sha256": "12226337cb4b9b18c3f06494ec15d87bac348b550e9e0232d236658d7b6697a7",
+      "category": "historical-qa-original",
+      "bytes": 841,
+      "currentSha256": "12226337cb4b9b18c3f06494ec15d87bac348b550e9e0232d236658d7b6697a7",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T14:12:52.062Z",
+      "archivePath": "output/K3-native-cast-look-only-focused-tests.log",
+      "independentFrozenHashLookupMatched": true
+    },
+    {
+      "path": "output/K3-night-program-mapping-focused-tests.log",
+      "sourceReport": "output/K3-night-final-program-mapping-preparation-verification.json",
+      "field": "focusedTests.logSha256",
+      "sha256": "c945cc1517c5d2897bffb18d4fdedf3069022f8ec8bfb15651a338b9ab0f57e0",
+      "category": "historical-qa-original",
+      "bytes": 482,
+      "currentSha256": "c945cc1517c5d2897bffb18d4fdedf3069022f8ec8bfb15651a338b9ab0f57e0",
+      "matchesFrozenPin": true,
+      "lastWriteTimeUtc": "2026-11-15T13:32:24.764Z",
+      "archivePath": "output/K3-night-program-mapping-focused-tests.log",
+      "independentFrozenHashLookupMatched": true
+    }
+  ],
+  "testStaticDependencyAudit": {
+    "completeWithinFrozenGitAfterRestoringOriginalTestText": [
+      "tests/world-v1-indoor-dynamic-ownership-j.test.mjs",
+      "tests/world-v1-lighting-k02.test.mjs",
+      "tests/world-v1-local-launcher.test.mjs"
+    ],
+    "missingFrozenDependencies": [
+      {
+        "test": "tests/world-v1-floor-transitions-j.test.mjs",
+        "paths": [
+          "tools/verify-world-v1-floor-transitions-j.mjs"
+        ]
+      },
+      {
+        "test": "tests/world-v1-instanced-lod.test.mjs",
+        "paths": [
+          "src/world-v1/instanced-lod.js"
+        ]
+      },
+      {
+        "test": "tests/world-v1-lod-authoring-plan.test.mjs",
+        "paths": [
+          "tools/world-v1-author-scenery-lods.py",
+          "assets/production/world-v1/lod-candidates/batch-01/spec.json"
+        ],
+        "externalRuntime": "C:/Users/ROG/Desktop/GPT SKILL LIST/_runtimes/jupyter/Scripts/python.exe"
+      }
+    ],
+    "limits": [
+      "Static source/explicit fixture lookup only; no test was executed.",
+      "The 1158 result is a recorded full-workspace run, not a reproduced clean-repository test result.",
+      "The LOD authoring spec may require additional source/art candidates deliberately outside this checkpoint."
+    ]
+  },
+  "testArchivePlacement": {
+    "directory": "docs/project-history/K3动作与预热原文/tests/",
+    "suffix": ".test.mjs.txt",
+    "reason": "Preserve the frozen-hash test text without adding incomplete separate-batch tests to runtime test discovery. Original workspace tests remain untouched."
+  },
+  "excludedLocalQaEvidence": {
+    "unPinnedFocusedLogs": [
+      "output/K3-camera-canvas-focused-tests.log",
+      "output/K3-camera-focused-tests.log",
+      "output/K3-camera-trajectory-focused-tests.log",
+      "output/K3-contact-skin-focused-tests-initial.log",
+      "output/K3-motion-collision-final-tests-v2.log",
+      "output/K3-presentation-height-focused-tests-initial.log",
+      "output/K3-slide-height-focused-tests-initial.log"
+    ],
+    "unPinnedLogStatus": "No historical SHA in frozen evidence; earlier local mtimes alone do not prove exact frozen content. Left local.",
+    "historicalScreenshotReferenceCountNotArchived": 18,
+    "plannedSuggestedRawFileNotCountedAsExecutedEvidence": "output/K3-native-moving-cast-round1.txt",
+    "workingCharacterAndLodSourcesNotIncluded": true
+  },
+  "backupEvidence": {
+    "independent": "docs/project-history/K3动作与预热备份核验.json",
+    "mainDeveloperOriginal": "output/K3-pose-first-use-backup-verification.json",
+    "mainDeveloperProofSha256": "35b618406c0ff43acbdced53cb3fdcb57a6fe98be1cba2e4b4eaeea931b66a0b",
+    "verifier": "tools/verify-world-v1-k3-pose-backup.mjs",
+    "verifierSha256": "3c9b95d419acaa12edbdeb318f0b6f2917792ca30a4e529a35e961750a94ed6c",
+    "transport": "tools/g-backup-curl-http.mjs",
+    "remoteLfsRangePass": 14,
+    "coldSampleFullDownloadPass": true,
+    "fullRepositoryRestoreTested": false
+  },
+  "hygiene": {
+    "rows": [
+      {
+        "path": "docs/project-history/README.md",
+        "sha256": "1ec4c1ef1c265b4303cf3c03d7d5e270ec98de4af29c8bc24460a473c5d26ab2",
+        "kind": "container",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "docs/project-history/开发过程.md",
+        "sha256": "3a8bac6343b711904a3d2cc03bcab6527cdfba87e77b8da7f4db12e3928b4377",
+        "kind": "container",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "docs/project-history/创作总结.md",
+        "sha256": "377d697858bd050948190335b278986545ce2aa44beaf1d077a4de4771983c26",
+        "kind": "container",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "docs/project-history/备份记录.md",
+        "sha256": "4b8d2a01fff6d80dc848f2a33d16e86fe503cdfce8899d70e0e1ba55a46c535a",
+        "kind": "container",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/playwright/K3-full-lake-mwhyasap_uwvppu-preview-lake-fireworks.png",
+        "sha256": "10f19dfab0d68519e865bf859360751b09ce8aaf0baee9d746f3fb2c8eee062b",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/playwright/K3-full-lake-mwhyc8ze_zaprqn-fireworks-age06.png",
+        "sha256": "1e71dd626d1804f3e44cf9aaa3aa8a052825c5b6408fda790ca8e2d539d1557b",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/K3-moving-cast-mwhyxvge_i5i9g7-stationary-0.png",
+        "sha256": "27156839c3cc1b55d168c25af2ba461bdd90f6d2633856280677b3cf36dc8f25",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/K3-moving-cast-mwhz1o58_mw8csv-stationary-0.png",
+        "sha256": "5156cd26df2693db3538c682e9317eb191747ab234ad36ebfa7a80918633983f",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/K3-moving-cast-mwhyxvge_i5i9g7-stationary-2.png",
+        "sha256": "7b4625d3f99fcead6457afd93d716fd7c64e8dd713fa85fd07d93827c70c7ed6",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/K3-moving-cast-mwhz1o58_mw8csv-moving-turn-fire.png",
+        "sha256": "c188ba2e4c96a3233ec74da8ae41f73fbdc3fefbebad3fc500f130a2bf4553c4",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/K3-moving-cast-mwhz1o58_mw8csv-stationary-2.png",
+        "sha256": "c2ccd13f61f2cc012be0d60f8691de2b63f7bbd07e2d2f377c6f8cc1334be371",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/K3-moving-cast-mwhz1o58_mw8csv-flying-rise-turn-water.png",
+        "sha256": "d41e7cb69dcb012d09d16ca018cd965f035863a4e3cc31c963d7c18de7a1737c",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/playwright/K3-full-lake-mwhyc8ze_zaprqn-fireworks-age64.png",
+        "sha256": "d6b76862c3f32b081b8904a65822a3cd159df454353ea3feb071e815b1deba67",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/playwright/K3-full-lake-mwhyc8ze_zaprqn-fireworks-age57.png",
+        "sha256": "e05e153cdc13afd747b598f68cf1139c4746e8c2ebcb9d9bb32a4600f7469d16",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/playwright/K3-full-lake-mwhyc8ze_zaprqn-fireworks-age20.png",
+        "sha256": "ed4b52ff18fa8d022a9b5dd3f1cef54355a1b7c229da0158bf749ed71d481b20",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/playwright/K3-full-lake-mwhy5n1h_lmfmgj-preview-clear-lookout.png",
+        "sha256": "ef208466ffe3cc943fc9b4f6fcc9319a2389f05d30999473d314cafb4a62aa28",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/playwright/K3-full-lake-mwhyc8ze_zaprqn-after-full-show-cleanup.png",
+        "sha256": "f1f87e5bcae48491297db6230b6f7e5d9f70b009c255f91f08098b9461b8e443",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      },
+      {
+        "path": "output/playwright/K3-full-lake-mwhyc8ze_zaprqn-fireworks-age45.png",
+        "sha256": "fa1ad7a0e737f60c0b7ec8aae15e951bd889059fe2a89a75ea9369233d1e5cbb",
+        "kind": "image",
+        "layerA": {
+          "suspicious_total": 0
+        },
+        "provenance": {
+          "has_c2pa": false,
+          "has_ai_metadata": false
+        },
+        "changed": false
+      }
+    ],
+    "cleaned": false,
+    "originalEvidencePreserved": true,
+    "layerBUsed": false
+  },
+  "documentationLinks": {
+    "checked": 379,
+    "missing": [],
+    "basis": "Four owned reader documents from current worktree; other history readers and all prior targets from immutable source commit plus this explicit supplement."
+  },
+  "acceptance": {
+    "formalRelease": false,
+    "fullCameraAccepted": false,
+    "fullPoseAccepted": false,
+    "fullFrameRateAccepted": false,
+    "userArtApproved": false,
+    "publicBuild": "20261115K2",
+    "cloudInstallationExecutedByMonitor": false
+  },
+  "limits": [
+    "Runtime reconstruction closure and workspace regression repeatability are different scopes. Three archived test originals still reference four dependencies outside the frozen tree.",
+    "Full lake-show visual observations used the previous candidate and did not establish a complete simultaneous water-screen show.",
+    "No game tests, Blender jobs, services, cloud deployment, domain, tunnel or billing operations were performed by this monitor.",
+    "All original source, test and log bytes were preserved; only new reader prose was authored."
+  ],
+  "stagingAudit": {
+    "paths": 22,
+    "allSelectedIndexBytesMatch": true,
+    "highConfidenceSecretPatternFindings": 0,
+    "newReaderAndVerifierWhitespacePassed": true,
+    "fullWhitespaceExitCode": 0,
+    "originalWhitespaceFindings": [],
+    "originalWhitespacePreserved": true
+  }
+}

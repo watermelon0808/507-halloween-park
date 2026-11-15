@@ -1,0 +1,23 @@
+import test,{before} from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {auditClockworkFloorTransitions} from '../tools/verify-world-v1-floor-transitions-j.mjs';
+
+let report;
+before(()=>{report=auditClockworkFloorTransitions(JSON.parse(fs.readFileSync(new URL('../assets/world-v1/world.json',import.meta.url))));});
+
+test('J clockwork keeps the real handrails blocking direct and narrow inter-floor shortcuts',()=>{
+ const negative=report.checks.filter(r=>!r.expectedPass);assert.equal(negative.length,8);for(const row of negative){assert.equal(row.ok,false);assert.equal(row.reason,'collision');assert.match(row.obstacle,/clockwork return continuous handrail/);assert.equal(row.matched,true);}
+});
+
+test('J clockwork has a bidirectional supported full-body floor transition at 8, 20 and 60fps with walking or Shift',()=>{
+ const connections=report.checks.filter(r=>r.name==='second-floor-stair-connection');assert.equal(connections.length,24);assert.deepEqual(report.body,{radius:.35,height:1.8});
+ for(const row of connections){assert.equal(row.ok,true,JSON.stringify({phase:row.phase,fps:row.fps,sprint:row.sprint,direction:row.direction,reason:row.reason}));assert.ok(row.maxSupportGap<.08);assert.ok(Math.abs(row.minY-7.84)<.001);assert.ok(Math.abs(row.maxY-7.84)<.001);assert.equal(row.waypointsReached.length,3);}
+ assert.equal(report.proposedTransitionGame[1].x,-21.9);assert.equal(report.proposedTransitionGame[2].x,-21.9);
+});
+
+test('J clockwork continuously walks both flights and their connection from ground to third floor and back in both phases',()=>{
+ const complete=report.checks.filter(r=>r.name==='continuous-ground-to-third-floor');assert.equal(complete.length,24);
+ for(const row of complete){assert.equal(row.ok,true,JSON.stringify({phase:row.phase,fps:row.fps,sprint:row.sprint,direction:row.direction,reason:row.reason}));assert.equal(row.mode,'walk');assert.ok(row.maxSupportGap<.08);assert.ok(row.minY<4.25&&row.maxY>11.43);assert.ok(Math.abs(row.end.y-(row.direction==='forward'?11.44:4.24))<.001);assert.equal(row.waypointsReached.length,report.fullChainWaypoints-1);assert.equal(row.travelEpoch??0,0);}
+ assert.equal(report.passed,true);assert.ok(report.environmentRecordCounts.colliders>20_000);assert.ok(report.fallbackRegionIds.length>0);assert.equal(report.worldWritten,false);
+});
