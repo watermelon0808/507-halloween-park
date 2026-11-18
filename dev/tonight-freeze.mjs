@@ -9,9 +9,10 @@ import {cloudPayloadPath} from '../tools/package-world-v1-cloud.mjs';
 
 const root=path.resolve(import.meta.dirname,'..'),baseName='20261116K3S',base=path.join(root,'.runtime/world-v1-published',baseName);
 const pinnedBase='2860124e52b6f309f91e3722c507435918abdc8650e731e55feeed0d6c32530c';
-const build=process.argv[2]??'20261118T1',apply=process.argv.includes('--apply');
-if(!/^20261118T[1-9][0-9]*$/.test(build)||process.argv.slice(3).some(a=>a!=='--apply'))throw Error('Usage: tonight-freeze.mjs 20261118T1 [--apply]');
-const sourceFiles=['public/world-v1.html','src/world-v1/client.js','src/world-v1/motion.js','src/world-v1/camera-raycast.js','src/world-v1/effects.js','src/world-v1/element-combat-view.js','src/world-v1/player-art.js','src/world-v1/harry-avatar.js','src/world-v1/harry-first-person.js','src/world-v1/humanoid-pose.js','src/world-v1/humanoid-ik.js'];
+const build=process.argv[2]??'20261119S1',apply=process.argv.includes('--apply');
+const releaseMarker=/202611(?:18T|19S)[1-9][0-9]*/g;
+if(!/^202611(?:18T|19S)[1-9][0-9]*$/.test(build)||process.argv.slice(3).some(a=>a!=='--apply'))throw Error('Usage: tonight-freeze.mjs 20261119S1 [--apply]');
+const sourceFiles=['public/world-v1.html','src/world-v1/client.js','src/world-v1/session-identity.js','src/world-v1/player-wire.js','src/world-v1/motion.js','src/world-v1/camera-raycast.js','src/world-v1/effects.js','src/world-v1/element-combat-view.js','src/world-v1/player-art.js','src/world-v1/harry-avatar.js','src/world-v1/harry-first-person.js','src/world-v1/humanoid-pose.js','src/world-v1/humanoid-ik.js'];
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 async function digest(file){const h=createHash('sha256');for await(const bytes of createReadStream(file))h.update(bytes);return h.digest('hex');}
 async function unlinked(relative){cloudPayloadPath(relative);let current=root;for(const part of relative.split('/')){current=path.join(current,part);assert.equal((await fs.lstat(current)).isSymbolicLink(),false,'Linked input '+relative);}return path.join(root,relative);}
@@ -23,12 +24,14 @@ const exactAssets=['character.glb','first-person.glb','nimbus.glb','runtime-prof
 assert.deepEqual(assetManifest.files.map(row=>row.file).sort(),exactAssets.slice().sort());
 const patches=new Map(),sourcePins=[];
 function patch(file,bytes,source){cloudPayloadPath(file);patches.set(file,bytes);return{file,bytes:bytes.length,sha256:sha(bytes),source};}
-for(const file of sourceFiles){const original=await fs.readFile(await unlinked(file));let bytes=original;if(file==='public/world-v1.html'){assert.ok(/20261118T[1-9][0-9]*/.test(bytes.toString()),'HTML must have a tonight build marker');bytes=Buffer.from(bytes.toString().replace(/20261118T[1-9][0-9]*/g,build));}sourcePins.push({...patch(file,bytes,'explicit-tonight-source'),sourceSha256:sha(original)});}
+for(const file of sourceFiles){const original=await fs.readFile(await unlinked(file));let bytes=original;if(file==='public/world-v1.html'){assert.ok(/202611(?:18T|19S)[1-9][0-9]*/.test(bytes.toString()),'HTML must have a classroom build marker');bytes=Buffer.from(bytes.toString().replace(releaseMarker,build));}sourcePins.push({...patch(file,bytes,'explicit-tonight-source'),sourceSha256:sha(original)});}
 assert.ok(patches.get('public/world-v1.html').toString().includes(build),'HTML must name the requested tonight build');
 for(const row of assetManifest.files){assert.equal((await fs.stat(await unlinked(row.file))).size,row.bytes);const bytes=await fs.readFile(path.join(root,row.file));assert.equal(sha(bytes),row.sha256,'Player asset changed '+row.file);patch(row.file,bytes,'pinned-tonight-player-asset');
  if(row.file.endsWith('.glb')){assert.equal(bytes.subarray(0,4).toString(),'glTF');const jsonLength=bytes.readUInt32LE(12),gltf=JSON.parse(bytes.subarray(20,20+jsonLength).toString().trim());for(const resource of [...(gltf.buffers??[]),...(gltf.images??[])])assert.ok(!resource.uri||resource.uri.startsWith('data:'),'External GLB resource '+row.file);}
 }
-const serverFile='world-v1-server.mjs',baseServer=await fs.readFile(path.join(base,serverFile),'utf8');
+// Carry the reviewed current server's identity fixes rather than silently
+// reconstructing the old K3S server. The renderer asset allowlist stays exact.
+const serverFile='world-v1-server.mjs',baseServer=await fs.readFile(await unlinked(serverFile),'utf8'),serverSourceSha256=sha(Buffer.from(baseServer));
 const parkDeclaration="const parkFiles=new Set(['skeleton-soldier.glb','broom-v1.glb','fishing-action-props.glb']);";
 assert.equal(baseServer.split(parkDeclaration).length,2,'Frozen server park allowlist changed');
 const parkFiles=['skeleton-soldier.glb','broom-v1.glb','fishing-action-props.glb',...exactAssets.map(file=>file.slice('assets/park/'.length))];
@@ -42,10 +45,10 @@ const serverBytes=Buffer.from(baseServer
  .replace(staticFormats,"formats=tonightAssetPaths.has(pathname)?[['br','.br'],['gzip','.gz']]:['.js','.mjs','.css'].includes(extension)?[['br','.br'],['gzip','.gz']]:extension==='.glb'?[['gzip','.gz']]:[]"));
 patch(serverFile,serverBytes,'K3S-server-with-six-exact-player-routes-and-compression');
 for(const[file,bytes]of patches)if(/\.(?:js|mjs)$/.test(file)){const syntax=spawnSync(process.execPath,['--input-type=module','--check'],{input:bytes,encoding:'utf8',windowsHide:true});assert.equal(syntax.status,0,'Patched module syntax failed '+file+': '+syntax.stderr);}
-const sourcePatches=[...sourcePins,{file:serverFile,bytes:serverBytes.length,sha256:sha(serverBytes),source:'K3S-server-with-six-exact-player-routes-and-compression'}];
+const sourcePatches=[...sourcePins,{file:serverFile,bytes:serverBytes.length,sha256:sha(serverBytes),sourceSha256:serverSourceSha256,source:'reviewed-server-with-six-exact-player-routes-and-compression'}];
 const worldFile='assets/world-v1/world.json',world=JSON.parse(await fs.readFile(path.join(base,worldFile),'utf8'));world.build=build;
 for(const row of sourcePatches)if(Object.hasOwn(world.performanceFixesK3?.sourceSha256??{},row.file))world.performanceFixesK3.sourceSha256[row.file]=row.sha256;
-world.tonightPresentation={build,basePackage:baseName,formalRelease:false,userVisualApproval:false,playerAssets:assetManifest.files.map(({file,bytes,sha256})=>({file,bytes,sha256})),sourcePatches:sourcePatches.map(({file,sha256})=>({file,sha256})),scope:'Classroom candidate: authored Harry/Nimbus avatar, first-person derivative, camera numeric fix, input timeline correction and fire projectile visuals. Existing K3S world assets and gameplay are inherited.'};
+world.tonightPresentation={build,basePackage:baseName,formalRelease:false,userVisualApproval:false,activePlayerArt:'skeleton classroom fallback',playerAssets:assetManifest.files.map(({file,bytes,sha256})=>({file,bytes,sha256})),sourcePatches:sourcePatches.map(({file,sha256})=>({file,sha256})),scope:'Classroom stability candidate: skeleton player, connection-bound identity, disconnected-input suspension and fresh reconnect. Existing K3S world assets and gameplay are inherited; archived Harry/Nimbus candidates are not selected.'};
 patch(worldFile,Buffer.from(JSON.stringify(world)),'tonight-build-and-asset-pins');
 // Build compression sidecars from exactly these patched modules. Never copy
 // unrelated source folders, production masters, logs, credentials or backups.
@@ -83,6 +86,7 @@ for(const row of report.files){const to=path.join(target,row.file);await fs.mkdi
  assert.equal(await digest(to),row.sha256,'Candidate payload differs '+row.file);
 }
 for(const row of sourcePins)assert.equal(await digest(path.join(root,row.file)),row.sourceSha256,'Working source changed during freeze '+row.file);
+assert.equal(await digest(path.join(root,serverFile)),serverSourceSha256,'Working server changed during freeze');
 for(const row of assetManifest.files)assert.equal(await digest(path.join(root,row.file)),row.sha256,'Working asset changed during freeze '+row.file);
 assert.equal(sha(await fs.readFile(assetManifestFile)),report.assetManifestSha256,'Asset manifest changed during freeze');
 assert.equal(sha(await fs.readFile(path.join(base,'publication.json'))),pinnedBase,'K3S publication changed');

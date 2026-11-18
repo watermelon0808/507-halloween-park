@@ -1,0 +1,27 @@
+✖ twenty classroom arrivals occupy separate nearby safe positions without moving existing guests (2784.8748ms)
+✔ a flyer well above the entry does not unnecessarily displace a ground arrival (2617.8484ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5612.95
+
+✖ failing tests:
+
+test at tests\world-v1-arrival-spacing.test.mjs:13:1
+✖ twenty classroom arrivals occupy separate nearby safe positions without moving existing guests (2784.8748ms)
+  AssertionError [ERR_ASSERTION]: Guests must not share or overlap the same spawn
+      at TestContext.<anonymous> (file:///C:/Users/ROG/Desktop/507/halloween-park/tests/world-v1-arrival-spacing.test.mjs:21:49)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

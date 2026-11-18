@@ -1,0 +1,161 @@
+{
+  "at": "2026-11-18T16:34:54.718613+00:00",
+  "scope": "Read-only current-source hash and existing actual-render visual review; no Blender process, MCP command, new render or gameplay test executed",
+  "modifiedAssets": [],
+  "inspectedImages": [
+    {
+      "file": "assets/production/player-harry-nimbus-k/harry-01/attempt17c-poses/01-front.png",
+      "sha256": "f85fad3515c0a69cd0402bc796483f65a2f496dad5d32b712ad4342f5623f8bb"
+    },
+    {
+      "file": "assets/production/player-harry-nimbus-k/harry-01/attempt17c-poses/05-raised-hand.png",
+      "sha256": "730e0777f5c622c25a4cbf85d2f200e20d759e3f6c8fe70174e3e2f990f9d580"
+    },
+    {
+      "file": "assets/production/player-harry-nimbus-k/harry-01/attempt17c-poses/06-riding-pose.png",
+      "sha256": "ebeca127af0a941e797dacedbac3fcffc15342fbc7baf87570440b34aff02ad0"
+    },
+    {
+      "file": "assets/production/player-harry-nimbus-k/harry-01/attempt17c-poses/10-ankles-shoes-standing-close.png",
+      "sha256": "f9209f693716ac666c84f070b0d5f52f09e82b244371197fbf63394dac358fca"
+    },
+    {
+      "file": "assets/production/player-harry-nimbus-k/nimbus-01/attempt05/renders/three-quarter-day.png",
+      "sha256": "a168e065f3fd9e2129043689b7b01164d5504e9e856a3907c42c17a9d1a97d8c"
+    },
+    {
+      "file": "assets/production/player-harry-nimbus-k/nimbus-01/attempt05/renders/logo-close-day.png",
+      "sha256": "96a49d46a467637f573fcf56f1d766dc0679c8c0c485f5c294b0850e4f028c56"
+    },
+    {
+      "file": "assets/production/player-harry-nimbus-k/nimbus-01/attempt05/renders/front-day.png",
+      "sha256": "787b2d6160ca6ea5a8275f5b6f81a998efb72ce230385fd77185dcc481effc4b"
+    },
+    {
+      "file": "assets/production/player-harry-nimbus-k/nimbus-01/references/official-full-size-product.jpg",
+      "sha256": "75924314ff43235421434c35c8c80067a7ecc403d1e679d196494656872daeb3"
+    },
+    {
+      "file": "assets/production/player-harry-nimbus-k/harry-01/reference/movie1-promotional-portrait-reference.jpg",
+      "sha256": "c484805b017059aa306400c6538eb533ebef32d0ff9f1bf968b773bd05f8f4a1"
+    }
+  ],
+  "harry": {
+    "revision": "17c",
+    "source": "assets/production/player-harry-nimbus-k/harry-01/attempt17c/editable.blend",
+    "sourceSha256": "9d6e6e4c7c704908ec180a6dbe9bc2065bdedc606486557674784cd8ffe5d150",
+    "glbSha256": "b2f56f4ba39a96593db66fd40b4384736a8fbae5a74ea7a72f6c4da14880046b",
+    "profileStatistics": {
+      "height": 1.5884236246347427,
+      "eyeHeight": 1.4674198627471924,
+      "actualExportedJointCount": 56,
+      "triangles": 98868,
+      "meshCount": 2,
+      "runtimeBudget": {
+        "targetTriangles": [
+          60000,
+          100000
+        ],
+        "targetMaterials": [
+          8,
+          12
+        ],
+        "atlasSize": [
+          2048,
+          2048
+        ],
+        "actualTriangles": 98868,
+        "actualMaterials": 13,
+        "overTriangleBudget": false,
+        "overMaterialBudget": true
+      },
+      "restBoundsBlender": {
+        "min": [
+          -0.35993558168411255,
+          -0.18287791311740875,
+          0.0003009885549545288
+        ],
+        "max": [
+          0.36006709933280945,
+          0.15943115949630737,
+          1.5887246131896973
+        ]
+      }
+    },
+    "visualFindings": [
+      "The generic adult-derived lower face and broad shoulder silhouette do not yet capture the first-film youthful likeness",
+      "Hair reads as regular combed black strips rather than the reference asymmetrical tousled brown-black silhouette",
+      "Robe shoulders look padded; the raised-arm image shows visible exposed skin/seam gaps around the armpit",
+      "Riding robe panels flare into stiff broad slabs instead of credible cloth folds and drag",
+      "Standing soles are visibly level in the current close view; remaining shoe issues are bulbous shape, thick-looking sole and overly plastic/glossy finish"
+    ],
+    "recommendation": "Do not integrate this candidate as film-quality. First approve head/shoulder identity and garment patterns, then deformation and flight contacts. Evaluate professionally authored/licensed youthful head/body alternatives before another generic procedural face patch. Preserve semantic rig interfaces only if they suit the revised geometry; do not accept unknown license models.",
+    "firstPersonDerivedQa": {
+      "file": "output/tonight-harry-fp-qa/asset-qa-game.json",
+      "pass": false,
+      "errors": [
+        "HARRY_Uniform_Hair_And_Props_Skin: 260 zero-area UV faces",
+        "HARRY_Uniform_Hair_And_Props_Skin: degenerate faces=53 zero-len edges=45",
+        "z-fighting: HARRY_Uniform_Hair_And_Props_Skin (410 overlapping coplanar tri pairs)",
+        "z-fighting: HARRY_Continuous_Body_Skin<->HARRY_Uniform_Hair_And_Props_Skin (2 overlapping coplanar tri pairs)"
+      ],
+      "scope": "Existing audit of matched first-person derivative; not a new full-character QA run"
+    }
+  },
+  "nimbus": {
+    "revision": "05",
+    "source": "assets/production/player-harry-nimbus-k/nimbus-01/attempt05/nimbus-2000-editable.blend",
+    "glbSha256": "5e0349179973c4813ae25db6e66a1300bc39f8bea821fb42b2a5386339dde358",
+    "profileStatistics": {
+      "meshes": 3,
+      "primitives": 3,
+      "triangles": 45436,
+      "materials": 3,
+      "images": 3,
+      "allNormalUv": true,
+      "onePrimitivePerMesh": true,
+      "expectedBasePassDrawCalls": 3,
+      "drawCountExcludesShadowsAndReflections": true,
+      "sharedAtlasResolution": [
+        2048,
+        2048
+      ],
+      "gameBoundsMeters": {
+        "min": [
+          -0.08562063425779343,
+          -0.10619936138391495,
+          -0.9399999976158142
+        ],
+        "max": [
+          0.08468744903802872,
+          0.1325906366109848,
+          0.6600000262260437
+        ]
+      },
+      "actualDimensionsMeters": [
+        0.17030808329582214,
+        0.23878999799489975,
+        1.600000023841858
+      ]
+    },
+    "visualFindings": [
+      "Length, bend, bound tail, three brass wraps and footrest arrangement are a useful recognizable base",
+      "Varnish reads too orange and glossy, with broad white highlights under the existing studio light",
+      "The raised thick lettering and its proportions differ from the thin gold marking in the product reference",
+      "Tail strands are overly regular; the direct front view reads as a radial brush/fan rather than natural bundled twigs"
+    ],
+    "recommendation": "Keep the overall authored broom and refine lacquer/metal roughness, lettering relief/shape and layered irregular tail. Preserve silhouette and grip sockets; bake hidden strand detail where practical rather than adding polygons. Ready-made replacement is not necessary solely to improve this prop."
+  },
+  "acceptance": {
+    "filmQuality": false,
+    "userVisualApproval": false,
+    "runtimeIntegratedByThisAudit": false,
+    "newRigQaExecuted": false,
+    "newPerformanceClaim": false
+  },
+  "previewCleanup": {
+    "ownedPid79180Absent": true,
+    "loopback8812NoListener": true,
+    "userGameAndBlenderProcessesUntouched": true
+  }
+}

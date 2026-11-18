@@ -1,0 +1,441 @@
+{
+  "startedAt": "2026-11-18T16:54:33.092Z",
+  "finishedAt": "2026-11-18T16:54:54.299Z",
+  "passed": true,
+  "expectedBuild": "20261119S2",
+  "origin": "https://header-develop-fred-depth.trycloudflare.com",
+  "room": "S2_QA_mwmd2xz8",
+  "count": 7,
+  "activeAtStart": {
+    "package": "20261119S2",
+    "build": "20261119S2",
+    "backendPort": 8807,
+    "backendPid": 75836,
+    "publicationSha256": "008069b2e7e38473967ec84dba47206987f8ae7ee5c6e8458a8a07eb7f80ec7a",
+    "selectedAt": "2026-11-18T16:53:57.7264215Z"
+  },
+  "serverInstanceId": "abd36be7-1ef9-4217-bb0a-91761b7fc723",
+  "roomInstanceId": "05897e77-d70f-4a14-8d98-e480a6e75c81",
+  "checks": [
+    {
+      "id": "public-html-client-session-identity-match-frozen-S2",
+      "passed": true,
+      "files": [
+        {
+          "file": "src/world-v1/session-identity.js",
+          "status": 200,
+          "bytes": 3497,
+          "sha256": "937fed12d2207dc5258f2c74f0a42b386a5457ccbec57250a4bf74f53641811b",
+          "matchesFrozen": true
+        },
+        {
+          "file": "public/world-v1.html",
+          "status": 200,
+          "bytes": 7454,
+          "sha256": "3aa53ef6517953c0b2363ea6807c54bf307d6b25108a6d55cb59c2e8c445b809",
+          "matchesFrozen": true
+        },
+        {
+          "file": "src/world-v1/client.js",
+          "status": 200,
+          "bytes": 75781,
+          "sha256": "463c0c17fde572a056676af3515218345b3f64487d19134e0f252a2c09b8d857",
+          "matchesFrozen": true
+        }
+      ]
+    },
+    {
+      "id": "seven-unique-socket-identities-one-host-same-instances-all-peers-visible",
+      "passed": true,
+      "count": 7,
+      "ids": [
+        "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+        "8b96d718-63f8-4420-958f-65f8efbdc607",
+        "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+        "7b2b18d7-2f41-4112-9719-e2c995201033",
+        "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+        "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+        "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7"
+      ],
+      "hostId": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+      "serverInstanceId": "abd36be7-1ef9-4217-bb0a-91761b7fc723",
+      "roomInstanceId": "05897e77-d70f-4a14-8d98-e480a6e75c81"
+    },
+    {
+      "id": "six-identical-host-looking-nicknames-do-not-grant-host",
+      "passed": true
+    },
+    {
+      "id": "all-21-arrival-pairs-at-least-1.6-metres-apart",
+      "passed": true,
+      "minimumMetres": 1.7999999999999972,
+      "pairs": [
+        {
+          "a": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+          "b": "8b96d718-63f8-4420-958f-65f8efbdc607",
+          "metres": 1.7999999999999972
+        },
+        {
+          "a": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+          "b": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+          "metres": 1.8000000000000005
+        },
+        {
+          "a": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+          "b": "7b2b18d7-2f41-4112-9719-e2c995201033",
+          "metres": 1.8000000000000036
+        },
+        {
+          "a": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+          "b": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+          "metres": 1.800000000000003
+        },
+        {
+          "a": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+          "b": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+          "metres": 1.8
+        },
+        {
+          "a": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+          "b": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+          "metres": 3.5999999999999943
+        },
+        {
+          "a": "8b96d718-63f8-4420-958f-65f8efbdc607",
+          "b": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+          "metres": 2.000052838870565
+        },
+        {
+          "a": "8b96d718-63f8-4420-958f-65f8efbdc607",
+          "b": "7b2b18d7-2f41-4112-9719-e2c995201033",
+          "metres": 3.3259663170406335
+        },
+        {
+          "a": "8b96d718-63f8-4420-958f-65f8efbdc607",
+          "b": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+          "metres": 3.53082700945163
+        },
+        {
+          "a": "8b96d718-63f8-4420-958f-65f8efbdc607",
+          "b": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+          "metres": 2.545584412271569
+        },
+        {
+          "a": "8b96d718-63f8-4420-958f-65f8efbdc607",
+          "b": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+          "metres": 1.7999999999999972
+        },
+        {
+          "a": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+          "b": "7b2b18d7-2f41-4112-9719-e2c995201033",
+          "metres": 2.0000528388705736
+        },
+        {
+          "a": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+          "b": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+          "metres": 3.3259663170406357
+        },
+        {
+          "a": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+          "b": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+          "metres": 3.53082700945163
+        },
+        {
+          "a": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+          "b": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+          "metres": 3.3526739651431057
+        },
+        {
+          "a": "7b2b18d7-2f41-4112-9719-e2c995201033",
+          "b": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+          "metres": 2.0000528388705683
+        },
+        {
+          "a": "7b2b18d7-2f41-4112-9719-e2c995201033",
+          "b": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+          "metres": 3.3259663170406344
+        },
+        {
+          "a": "7b2b18d7-2f41-4112-9719-e2c995201033",
+          "b": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+          "metres": 5.036278773477264
+        },
+        {
+          "a": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+          "b": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+          "metres": 2.00005283887057
+        },
+        {
+          "a": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+          "b": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+          "metres": 5.30786951058014
+        },
+        {
+          "a": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+          "b": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+          "metres": 4.024922359499617
+        }
+      ],
+      "initial": [
+        {
+          "id": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+          "position": {
+            "x": 0,
+            "y": 4.014999866485596,
+            "z": 68
+          }
+        },
+        {
+          "id": "8b96d718-63f8-4420-958f-65f8efbdc607",
+          "position": {
+            "x": 1.1021821192326179e-16,
+            "y": 4.014999866485596,
+            "z": 69.8
+          }
+        },
+        {
+          "id": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+          "position": {
+            "x": -1.662983158520316,
+            "y": 4.014999866485596,
+            "z": 68.68883017825716
+          }
+        },
+        {
+          "id": "7b2b18d7-2f41-4112-9719-e2c995201033",
+          "position": {
+            "x": -1.272792206135786,
+            "y": 4.014999866485596,
+            "z": 66.72720779386421
+          }
+        },
+        {
+          "id": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+          "position": {
+            "x": 0.688830178257162,
+            "y": 4.014999866485596,
+            "z": 66.33701684147968
+          }
+        },
+        {
+          "id": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+          "position": {
+            "x": 1.8,
+            "y": 4.014999866485596,
+            "z": 68
+          }
+        },
+        {
+          "id": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+          "position": {
+            "x": 2.2043642384652358e-16,
+            "y": 4.014999866485596,
+            "z": 71.6
+          }
+        }
+      ]
+    },
+    {
+      "id": "same-input-sequences-with-seven-distinct-headings-control-correct-players",
+      "passed": true,
+      "moves": [
+        {
+          "id": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+          "client": 1,
+          "metres": 19.32099976539618,
+          "expectedYaw": 0,
+          "actualYaw": 0,
+          "yawError": 0,
+          "lastSeq": 33
+        },
+        {
+          "id": "8b96d718-63f8-4420-958f-65f8efbdc607",
+          "client": 2,
+          "metres": 18.693000793457152,
+          "expectedYaw": 0.8975979010256552,
+          "actualYaw": 0.8975979010256552,
+          "yawError": 0,
+          "lastSeq": 33
+        },
+        {
+          "id": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+          "client": 3,
+          "metres": 19.035000467300428,
+          "expectedYaw": 1.7951958020513104,
+          "actualYaw": 1.7951958020513104,
+          "yawError": 0,
+          "lastSeq": 33
+        },
+        {
+          "id": "7b2b18d7-2f41-4112-9719-e2c995201033",
+          "client": 4,
+          "metres": 18.693000793457077,
+          "expectedYaw": 2.6927937030769655,
+          "actualYaw": 2.6927937030769655,
+          "yawError": 0,
+          "lastSeq": 33
+        },
+        {
+          "id": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+          "client": 5,
+          "metres": 18.69300079345706,
+          "expectedYaw": 3.5903916041026207,
+          "actualYaw": -2.6927937030769655,
+          "yawError": 2.4492935982947064e-16,
+          "lastSeq": 33
+        },
+        {
+          "id": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+          "client": 6,
+          "metres": 18.69300079345704,
+          "expectedYaw": 4.487989505128276,
+          "actualYaw": -1.795195802051311,
+          "yawError": 6.432490598706546e-16,
+          "lastSeq": 33
+        },
+        {
+          "id": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+          "client": 7,
+          "metres": 18.69300079345715,
+          "expectedYaw": 5.385587406153931,
+          "actualYaw": -0.8975979010256554,
+          "yawError": 2.4492935982947064e-16,
+          "lastSeq": 33
+        }
+      ]
+    },
+    {
+      "id": "guest-cannot-forge-host-id-self-role-or-nickname-to-change-day-mode",
+      "passed": true,
+      "rejection": [
+        {
+          "at": 1795020888277,
+          "message": "只有主持人可调整演出。"
+        }
+      ]
+    },
+    {
+      "id": "all-seven-remain-connected-and-public-backend-unchanged",
+      "passed": true
+    }
+  ],
+  "errors": [],
+  "failure": null,
+  "socketsClosed": true,
+  "clients": [
+    {
+      "n": 1,
+      "name": "普通游客",
+      "id": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+      "selfId": "1578dc3d-7fb8-49fa-a799-7f6d01389256",
+      "isHost": true,
+      "receivedBytes": 1009438,
+      "gzipFrames": 323,
+      "snapshots": 259,
+      "notices": [],
+      "closed": {
+        "code": 1000,
+        "reason": "S2 identity audit complete"
+      }
+    },
+    {
+      "n": 2,
+      "name": "房主",
+      "id": "8b96d718-63f8-4420-958f-65f8efbdc607",
+      "selfId": "8b96d718-63f8-4420-958f-65f8efbdc607",
+      "isHost": false,
+      "receivedBytes": 858050,
+      "gzipFrames": 271,
+      "snapshots": 217,
+      "notices": [
+        {
+          "at": 1795020888277,
+          "message": "只有主持人可调整演出。"
+        }
+      ],
+      "closed": {
+        "code": 1006,
+        "reason": ""
+      }
+    },
+    {
+      "n": 3,
+      "name": "房主",
+      "id": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+      "selfId": "1000bbd1-70a0-4b06-a659-72124c0e34ec",
+      "isHost": false,
+      "receivedBytes": 854100,
+      "gzipFrames": 269,
+      "snapshots": 215,
+      "notices": [],
+      "closed": {
+        "code": 1000,
+        "reason": "S2 identity audit complete"
+      }
+    },
+    {
+      "n": 4,
+      "name": "房主",
+      "id": "7b2b18d7-2f41-4112-9719-e2c995201033",
+      "selfId": "7b2b18d7-2f41-4112-9719-e2c995201033",
+      "isHost": false,
+      "receivedBytes": 832874,
+      "gzipFrames": 270,
+      "snapshots": 216,
+      "notices": [],
+      "closed": {
+        "code": 1000,
+        "reason": "S2 identity audit complete"
+      }
+    },
+    {
+      "n": 5,
+      "name": "房主",
+      "id": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+      "selfId": "963824c4-fc18-4f1d-b775-6fddb7a19b9a",
+      "isHost": false,
+      "receivedBytes": 836572,
+      "gzipFrames": 271,
+      "snapshots": 217,
+      "notices": [],
+      "closed": {
+        "code": 1000,
+        "reason": "S2 identity audit complete"
+      }
+    },
+    {
+      "n": 6,
+      "name": "房主",
+      "id": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+      "selfId": "83c058c7-f3d0-44f3-ba88-dd39aa51e8b5",
+      "isHost": false,
+      "receivedBytes": 829269,
+      "gzipFrames": 268,
+      "snapshots": 214,
+      "notices": [],
+      "closed": {
+        "code": 1000,
+        "reason": "S2 identity audit complete"
+      }
+    },
+    {
+      "n": 7,
+      "name": "房主",
+      "id": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+      "selfId": "2fd8a7d0-fc2b-4405-8a4e-8a59b91641f7",
+      "isHost": false,
+      "receivedBytes": 824004,
+      "gzipFrames": 267,
+      "snapshots": 213,
+      "notices": [],
+      "closed": {
+        "code": 1000,
+        "reason": "S2 identity audit complete"
+      }
+    }
+  ],
+  "limits": [
+    "Seven real WebSocket clients use the public HTTPS/WSS tunnel from this PC. Seven independent browser renderers, hardware profiles and outside networks are not measured.",
+    "This audit changes only its unique QA room and closes every QA connection; it never joins CLASS507."
+  ]
+}

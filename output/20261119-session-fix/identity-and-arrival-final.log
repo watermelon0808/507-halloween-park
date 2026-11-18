@@ -1,0 +1,22 @@
+✔ twenty classroom arrivals occupy separate nearby safe positions without moving existing guests (3002.4722ms)
+✔ a flyer well above the entry does not unnecessarily displace a ground arrival (2807.2742ms)
+✔ actual close pauses movement, clears host/self/actors/FP and offers reconnect without loading scenery again (6.0321ms)
+✔ actual reconnect assigns the new UUID, clears input history and does not let the old socket close or message revoke it (1.0879ms)
+✔ two overlapping actual join promises cannot use a late first welcome or change the second guest role (0.6097ms)
+✔ a foreign recipient snapshot pauses the actual client instead of driving another player or retaining the host panel (0.4805ms)
+✔ actual host handoff changes the explicit role, and new server/room UUIDs are accepted only on a fresh welcome (0.7278ms)
+✔ invalid welcome, join rejection and timeout all restore the actual cached-resource entry button (0.8959ms)
+✔ seven independent sockets retain one host and cannot move another player by supplying their identity (3328.4333ms)
+✔ disconnect transfers room ownership once, while a replacement connection receives a fresh independent identity (2942.9847ms)
+✔ a new connection owns only its own welcome and retiring it clears its host role (0.9495ms)
+✔ foreign self IDs, room/backend instance changes and contradictory host flags are rejected before mutation (0.677ms)
+✔ welcome requires a single real own player, accepts legacy fields and ignores states before welcome (0.1536ms)
+✔ host handoff is accepted only from the current authoritative snapshot and changes no own identity (0.0858ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6493.9764
