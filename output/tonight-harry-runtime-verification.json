@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-11-18T11:26:18.4294599Z",
+  "sourceGlbSha256": "b2f56f4ba39a96593db66fd40b4384736a8fbae5a74ea7a72f6c4da14880046b",
+  "firstPersonGlbSha256": "e7510ef0c6b6529d4ce863641fbc86d87f8f23c62ccee6cb27334a8f823aecc5",
+  "files": [
+    {
+      "path": "src/world-v1/harry-avatar.js",
+      "sha256": "8b662235c434f6fbb41ac0effdcece6e43e6475a0015c83b2094c43a16aeb298"
+    },
+    {
+      "path": "src/world-v1/harry-first-person.js",
+      "sha256": "1ceaf8b308f674e9cd409e94b17e9785228d86486460530caae1d17e7f8c4a87"
+    },
+    {
+      "path": "tests/world-v1-harry-first-person.test.mjs",
+      "sha256": "22a8e997a5e0670e941be5806aa8fe15f7120c5390f2115c495f0820896de457"
+    }
+  ],
+  "focusedTests": {
+    "command": "node --test tests/world-v1-harry-first-person.test.mjs tests/world-v1-harry-avatar.test.mjs output/harry17c-runtime-adapter-local.test.mjs",
+    "passed": 5,
+    "failed": 0,
+    "log": "output/tonight-harry-runtime-focused-tests.log"
+  },
+  "soleCheck": {
+    "report": "output/harry17c-initial-sole-check-03.json",
+    "passed": true,
+    "minimumShoeYMeters": [
+      0.00030065711768850355,
+      0.0003008504821776307
+    ],
+    "maximumSoleTiltDegrees": 0.00010497944650622914
+  },
+  "firstPerson": {
+    "matched56BoneRig": true,
+    "frameOffsetMeters": [
+      0,
+      0.32,
+      0
+    ],
+    "cameraModelOffsetMeters": [
+      0,
+      -1.4674198627471924,
+      -0.38
+    ],
+    "nativeBroomFullSize": true,
+    "leftGripNDC": [
+      -0.06626959940986854,
+      -0.8346436835261332
+    ],
+    "rightGripNDC": [
+      -0.01660450629807944,
+      -0.6965047994874434
+    ],
+    "cameraTargetsRotatedRoot": true,
+    "flyingFireReleaseAndRecovery": true
+  },
+  "scope": "Harry adapter, first-person helper and focused tests only. No client entry, world defaults or publish directory edits.",
+  "limitations": [
+    "CPU hierarchy and actual skinned geometry verification only.",
+    "Texture pixels and actual browser visuals still require integration review.",
+    "No whole-project test run or visual likeness acceptance."
+  ]
+}

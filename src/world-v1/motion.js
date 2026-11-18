@@ -39,6 +39,20 @@ export function createWorldPrediction(){
  let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0,inputMarks=new Map(),timelineRebases=0,edgeTimelineRebases=0;
  let lastMotion={x:0,z:0},lastPresented=null,idleStopHolds=0;
  let jumpIntent=null,lastAuthorityState=null,jumpPredictions=0,jumpRejections=0,jumpConfirmations=0,jumpTimeouts=0;
+ let timedInputs=false,inputTimeline=[],inputBoundarySplits=0;
+ const sameControls=(a,b)=>['forward','strafe','lift','yaw','pitch','sprint','aimYaw','aimPitch'].every(key=>a?.[key]===b?.[key]);
+ function setInputAt(input,time){
+  if(!Number.isFinite(time))return;
+  // Input events use their event clock even while the rendered simulation is
+  // behind. A later turn/stop must never replace an unconsumed old interval.
+  const at=Math.max(time,state?.updatedAt??time,inputTimeline.at(-1)?.at??-Infinity);
+  if(!timedInputs){timedInputs=true;inputTimeline.push({at:Math.min(state?.updatedAt??at,at),input:{...(lastInput??(state?zero(state):input))}});}
+  if(!sameControls(inputTimeline.at(-1).input,input)){
+   const row={at,input:{...input}};
+   if(inputTimeline.at(-1).at===at)inputTimeline[inputTimeline.length-1]=row;else inputTimeline.push(row);
+  }
+  lastInput={...input};
+ }
  function clearPendingJump(){jumpIntent=null;}
  function predictJump(requestId,time,environment={}){
   if(!state||jumpIntent||typeof requestId!=='string'||!requestId.length||requestId.length>128||!Number.isFinite(time))return null;
@@ -56,6 +70,18 @@ export function createWorldPrediction(){
  function integrate(player,input,to,environment){
   let p=player;
   while(to-p.updatedAt>1e-6){const dt=Math.min(.05,to-p.updatedAt);p=advanceWorldPlayer(p,input,dt,p.updatedAt+dt,environment);steps++;}
+  return p;
+ }
+ function integrateLocal(player,to,environment,record=false){
+  let p=player,cursor=0;
+  while(cursor+1<inputTimeline.length&&inputTimeline[cursor+1].at<=p.updatedAt+1e-6)cursor++;
+  while(to-p.updatedAt>1e-6){
+   const end=Math.min(to,inputTimeline[cursor+1]?.at??Infinity),input=timedInputs?inputTimeline[cursor].input:lastInput??zero(p);
+   if(end-p.updatedAt<=1e-6){cursor++;continue;}
+   if(record)history.push({from:p.updatedAt,to:end,input:{...input}});
+   p=integrate(p,input,end,environment);
+   if(end<to-1e-6){cursor++;inputBoundarySplits++;}
+  }
   return p;
  }
  function presentation(){return state?{x:state.position.x+offset.x,y:state.position.y+offset.y,z:state.position.z+offset.z}:null;}
@@ -110,7 +136,7 @@ export function createWorldPrediction(){
   const old=state,target=Math.max(authority.updatedAt,old?.updatedAt??authority.updatedAt),gap=old?authority.updatedAt-old.updatedAt:0;
   // Compare both trajectories at the same time. Comparing a newer packet to
   // the last rendered frame would manufacture a fresh one-frame lag at 20Hz.
-  const aligned=old&&gap>0&&gap<=.25?integrate(copy(old),lastInput??zero(old),authority.updatedAt,environment):old;
+  const aligned=old&&gap>0&&gap<=.25?integrateLocal(copy(old),authority.updatedAt,environment):old;
   const shown=aligned?{x:aligned.position.x+offset.x,y:aligned.position.y+offset.y,z:aligned.position.z+offset.z}:null;
   const hard=!old||old.id!==authority.id||old.travelEpoch!==authority.travelEpoch||!!relocated||!!old.ride||!!authority.ride;
   // Receipt of an older stationary snapshot does not acknowledge a short tap.
@@ -130,7 +156,7 @@ export function createWorldPrediction(){
    if(at<=target&&authority.updatedAt-at>=-.000001&&authority.updatedAt-at<=2){replayFrom=at;next.updatedAt=at;timelineRebases++;if(edgeAnchored)edgeTimelineRebases++;}
   }
   for(const frame of history){if(frame.to<=next.updatedAt||frame.from>=target)continue;const end=Math.min(frame.to,target);if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);next=integrate(next,frame.input,end,environment);}
-  if(target>next.updatedAt)next=integrate(next,lastInput??zero(next),target,environment);
+  if(target>next.updatedAt)next=integrateLocal(next,target,environment);
   state=next;lastCorrection=shown?distance(shown,next.position):0;
   if(hard){offset={x:0,y:0,z:0};lastPresented=null;if(old)snaps++;}
   else offset={x:shown.x-next.position.x,y:shown.y-next.position.y,z:shown.z-next.position.z};
@@ -143,9 +169,10 @@ export function createWorldPrediction(){
   if(!state)return null;
   if(jumpIntent&&time>jumpIntent.expiresAt){jumpIntent=null;jumpTimeouts++;}
   const startSteps=steps;requestedTime=time;
-  const from=state.updatedAt,to=Math.max(from,Math.min(time,from+.25)),before=state.position;lastInput={...input};
+  const from=state.updatedAt,to=Math.max(from,Math.min(time,from+.25)),before=state.position;
+  if(timedInputs)setInputAt(input,time);else lastInput={...input};
   if(Number.isSafeInteger(input.seq))inputMarks.set(input.seq,time);
-  if(to>from){history.push({from,to,input:lastInput});state=integrate(state,lastInput,to,environment);}
+  if(to>from)state=integrateLocal(state,to,environment,true);
   // Fast exponential error removal can exceed this frame's real movement and
   // visibly walk backwards on WAN. Bound its speed and opposite-travel part.
   const amount=1-Math.exp(-Math.max(0,dt)*10),length=Math.hypot(offset.x,offset.y,offset.z),factor=length?Math.min(amount,Math.max(0,dt)*4/length):0;
@@ -177,10 +204,11 @@ export function createWorldPrediction(){
   constrainPresentation(environment);
   lastPresented=presentation();
   history=history.filter(frame=>frame.to>state.updatedAt-2);for(const[seq,at]of inputMarks)if(at<state.updatedAt-2&&seq!==pendingEdgeSeq&&seq!==lastAuthorityState?.lastMotionEdgeSeq)inputMarks.delete(seq);
+  while(inputTimeline.length>1&&inputTimeline[1].at<=state.updatedAt-2)inputTimeline.shift();
   advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,predictJump,resolveJump,clearPendingJump,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,edgeTimelineRebases,pendingJumpRequestId:jumpIntent?.requestId??null,jumpPredictions,jumpRejections,jumpConfirmations,jumpTimeouts,latestAuthorityUpdatedAt:lastAuthorityState?.updatedAt??null,latestAuthorityLastSeq:lastAuthorityState?.lastSeq??null,latestAuthorityMotionEdgeSeq:lastAuthorityState?.lastMotionEdgeSeq??null,latestAuthorityMotionEdgeAt:lastAuthorityState?.lastMotionEdgeAt??null,acknowledgedEdgeMark:inputMarks.get(lastAuthorityState?.lastMotionEdgeSeq)??null,latestAuthorityLastInputAt:lastAuthorityState?.lastInputAt??null,acknowledgedMark:inputMarks.get(lastAuthorityState?.lastSeq)??null,inputMarks:inputMarks.size,oldestInputMark:inputMarks.values().next().value??null,requestedTime,stateUpdatedAt:state?.updatedAt??null,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
+ return {receive,advance,presentation,predictJump,resolveJump,clearPendingJump,setInputAt,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,edgeTimelineRebases,timedInputs,inputTimelineFrames:inputTimeline.length,inputBoundarySplits,pendingJumpRequestId:jumpIntent?.requestId??null,jumpPredictions,jumpRejections,jumpConfirmations,jumpTimeouts,latestAuthorityUpdatedAt:lastAuthorityState?.updatedAt??null,latestAuthorityLastSeq:lastAuthorityState?.lastSeq??null,latestAuthorityMotionEdgeSeq:lastAuthorityState?.lastMotionEdgeSeq??null,latestAuthorityMotionEdgeAt:lastAuthorityState?.lastMotionEdgeAt??null,acknowledgedEdgeMark:inputMarks.get(lastAuthorityState?.lastMotionEdgeSeq)??null,latestAuthorityLastInputAt:lastAuthorityState?.lastInputAt??null,acknowledgedMark:inputMarks.get(lastAuthorityState?.lastSeq)??null,inputMarks:inputMarks.size,oldestInputMark:inputMarks.values().next().value??null,requestedTime,stateUpdatedAt:state?.updatedAt??null,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){

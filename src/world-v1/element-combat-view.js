@@ -12,7 +12,7 @@ const fireFragment=`
  float hash(vec3 p){p=fract(p*.1031);p+=dot(p,p.yzx+33.33);return fract((p.x+p.y)*p.z);}
  float noise(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(hash(i),hash(i+vec3(1,0,0)),f.x),mix(hash(i+vec3(0,1,0)),hash(i+vec3(1,1,0)),f.x),f.y),mix(mix(hash(i+vec3(0,0,1)),hash(i+vec3(1,0,1)),f.x),mix(hash(i+vec3(0,1,1)),hash(i+vec3(1,1,1)),f.x),f.y),f.z);}
  void main(){vec3 p=vLocal*17.+vec3(0.,-uTime*2.7,uTime*4.);float n=noise(p)+.25*noise(p*2.1-vec3(0.,uTime*3.,0.));float hot=smoothstep(.2,.95,n),face=abs(dot(normalize(vNormal),normalize(vView)));
- vec3 color=mix(vec3(.48,.009,.001),vec3(1.9,.42,.012),hot);float alpha=smoothstep(.015,.38,face)*(.22+.64*hot)*(1.-uTail*.28);if(alpha<.015)discard;gl_FragColor=vec4(color,alpha);
+  vec3 color=mix(vec3(.48,.009,.001),vec3(1.9,.42,.012),hot);float alpha=smoothstep(.015,.38,face)*(.22+.64*hot)*(1.-uTail*.28)*smoothstep(.45,1.3,vView.z);if(alpha<.015)discard;gl_FragColor=vec4(color,alpha);
  #include <tonemapping_fragment>
  #include <colorspace_fragment>
  #include <fog_fragment>
@@ -51,7 +51,7 @@ export async function loadElementCombatView({stage,world}={}){
    // ahead still filled first-person view even after shortening its length.
    // Both width and length now unfold beyond the launch area in world space.
    if(tail){const growth=THREE.MathUtils.clamp(trailLength/(fireTailReach*modelScale),.001,1);tail.tail.visible=trailLength>.02;tail.tail.scale.set(tail.scale.x*growth,tail.scale.y*growth,tail.scale.z*growth);tail.tail.updateMatrix();}
-   const color=palette[p.element];for(let j=0;j<20&&count<max;j++){const q=j/20,ang=j*2.4+time*8+seed,r=.03+q*.18,back=q*(p.element==='fire'?1.5:.9);if(trailLength<.02||back>trailLength)continue;positions.set([node.position.x-v.x*back+Math.cos(ang)*r,node.position.y-v.y*back+Math.sin(ang)*r,node.position.z-v.z*back],count*3);colors.set([color.r*(1-q),color.g*(1-q),color.b*(1-q)],count*3);count++;}
+   const color=palette[p.element];for(let j=0;j<20&&count<max;j++){const q=j/20,ang=j*2.4+time*8+seed,r=.03+q*.18,back=q*(p.element==='fire'?1.5:.9);if(trailLength<.02||back>trailLength)continue;const px=node.position.x-v.x*back+Math.cos(ang)*r,py=node.position.y-v.y*back+Math.sin(ang)*r,pz=node.position.z-v.z*back,eye=stage.camera?.position;if(eye&&(px-eye.x)**2+(py-eye.y)**2+(pz-eye.z)**2<1)continue;positions.set([px,py,pz],count*3);colors.set([color.r*(1-q),color.g*(1-q),color.b*(1-q)],count*3);count++;}
   }
   for(const[id,node]of live)if(!active.has(id)){node.removeFromParent();live.delete(id);}
   for(const f of state?.flashes||[]){if(time>=f.endAt||time<f.startAt)continue;a.set(f.origin.x,f.origin.y,f.origin.z);b.set(f.position.x,f.position.y,f.position.z);const seed=hash(f.id);for(let i=0;i<24&&boltCount+2<boltPos.length/3;i++){for(const q of[i/24,(i+1)/24]){v.lerpVectors(a,b,q);const wave=Math.sin(Math.PI*q)*.15;v.x+=Math.sin(q*97+seed+Math.floor(time*30))*wave;v.y+=Math.cos(q*71+seed)*wave;boltPos.set(v.toArray(),boltCount++*3);}}}

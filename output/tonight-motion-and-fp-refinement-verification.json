@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-11-18T11:42:28.5688052Z",
+  "files": [
+    {
+      "path": "src/world-v1/motion.js",
+      "sha256": "297e02c363cb32c0744bc5a5550c81ee1779aa8ab211d3722de6c20a79efb84d"
+    },
+    {
+      "path": "src/world-v1/harry-first-person.js",
+      "sha256": "17f72d182fed1848d01b1be778ee02e2dd2c497bb3e11804f927b368670c28d5"
+    },
+    {
+      "path": "tests/world-v1-stalled-input-boundaries.test.mjs",
+      "sha256": "5e7149d17e8f312edc06628a1b57a3ee226b5da743aa290fdc22dfaf654f1e04"
+    },
+    {
+      "path": "tests/world-v1-harry-first-person.test.mjs",
+      "sha256": "9a37bd487501a50a793747c54c7a7cdd1193158c111f2abe946b36eda9d1a1ec"
+    }
+  ],
+  "prediction": {
+    "api": "prediction.setInputAt(packet,eventTime)",
+    "rootCause": "The newest yaw was applied across the entire previously unconsumed simulation interval. Observed 250ms movement exactly matches 8m/s times latest yaw.",
+    "advanceCapSeconds": 0.25,
+    "serverProtocolChanged": false,
+    "clientOwnedByRoot": true,
+    "focusedTestsPassed": 17,
+    "existingWanTestsPassed": 13,
+    "optInTimedWanTestsPassed": 6,
+    "optInTimedWanJumpTestsPassed": 7,
+    "logs": [
+      "output/tonight-harry-motion-wan-regression.log",
+      "output/tonight-wan-timed-input.log",
+      "output/tonight-wan-jump-timed-input.log"
+    ],
+    "browserRunPending": true
+  },
+  "firstPerson": {
+    "bodyForwardOffsetMeters": 0,
+    "broomFrameOffsetMeters": [
+      0,
+      0.4,
+      -0.26
+    ],
+    "nativeBroomFullScale": true,
+    "actualGeometrySearch": "output/tonight-fp-framing-search.json",
+    "maximumGripErrorStaticOrMovingMeters": 4.811001388609616E-08,
+    "maximumTargetNdcAbsYStaticOrMoving": 0.7804743854195273,
+    "bank03GripNdcY": [
+      -0.7808347058834506,
+      -0.6323795193315978
+    ],
+    "focusedTestPassed": 1,
+    "log": "output/tonight-harry-fp-framing-regression.log",
+    "browserRecheckPending": true
+  },
+  "scope": "Only assigned motion module, FP helper and focused tests; no client, server, entry defaults, frozen release or publish directory writes."
+}

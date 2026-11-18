@@ -1,0 +1,76 @@
+{
+  "checkedAt": "2026-11-18T11:57:32.2064432Z",
+  "ready": true,
+  "gameUrl": "https://header-develop-fred-depth.trycloudflare.com/public/world-v1.html?room=CLASS507&v=20261118T2",
+  "build": "20261118T2",
+  "publicationSha256": "9d157f6851198eb49ef31a64cd2706c2c3e938e3fb59ea4f7b9500b0d62f4f25",
+  "backend": {
+    "host": "127.0.0.1",
+    "port": 8807,
+    "pid": 70408
+  },
+  "gateway": {
+    "host": "127.0.0.1",
+    "port": 8809,
+    "pid": 51228
+  },
+  "tunnel": {
+    "pid": 69136,
+    "temporary": true,
+    "accountRequired": false,
+    "publicOrigin": "https://header-develop-fred-depth.trycloudflare.com",
+    "logFile": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\tonight-20261118-192344-643-tunnel.log"
+  },
+  "fallback": {
+    "package": "20261116K3S",
+    "host": "127.0.0.1",
+    "port": 8806,
+    "pid": 50964,
+    "T1FrozenPreserved": true,
+    "old879xUntouched": true
+  },
+  "verification": {
+    "publicProtocolPassed": true,
+    "publicProtocolChecks": 22,
+    "qaSocketsClosed": true,
+    "gzipPublicVerified": true,
+    "brotliPublicPreserved": false,
+    "brotliIdentityFallbacks": 6,
+    "compressionHeadChecks": 12,
+    "localRouteProof": "output/tonight-20261118/20261118T2-local-route-verification.json",
+    "localCompressionProof": "output/tonight-20261118/20261118T2-compression-verification.json",
+    "publicProtocolProof": "output/tonight-20261118/20261118T2-public-protocol-verification.json",
+    "publicCompressionProof": "output/tonight-20261118/20261118T2-public-compression-headers.json"
+  },
+  "processes": [
+    {
+      "Id": 70408,
+      "ProcessName": "node",
+      "StartTime": "2026-11-18T19:43:46.2537828+08:00"
+    },
+    {
+      "Id": 51228,
+      "ProcessName": "node",
+      "StartTime": "2026-11-18T19:23:52.0307775+08:00"
+    },
+    {
+      "Id": 69136,
+      "ProcessName": "cloudflared",
+      "StartTime": "2026-11-18T19:23:53.360612+08:00"
+    },
+    {
+      "Id": 50964,
+      "ProcessName": "node",
+      "StartTime": "2026-11-18T19:23:45.2736891+08:00"
+    }
+  ],
+  "startupScript": "dev/Start-Tonight.ps1",
+  "aliYunTouched": false,
+  "domainTouched": false,
+  "limits": [
+    "All final public probes originated on this hosting PC; independent device or mainland network access is not verified.",
+    "The hosting PC, backend, gateway and cloudflared must remain running. Recreating the temporary tunnel may change the URL.",
+    "No public large GLB was fully downloaded; original payloads were hashed locally and public GLBs were checked using 4096-byte ranges.",
+    "Public gzip compression was verified; Brotli-only requests were observed to fall back to identity through this temporary Cloudflare tunnel. Twenty-device capacity is not established by these checks."
+  ]
+}

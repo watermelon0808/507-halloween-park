@@ -1,0 +1,167 @@
+{
+  "schema": "tonight-render-readonly-bottleneck-review-1",
+  "checkedAt": "2026-11-18T11:34:46.266Z",
+  "scope": "Read-only local source/frozen-package/GLB/QA inspection. No production source edits, browser startup, shadow changes, model edits or service changes.",
+  "suppliedNativeObservation": {
+    "build": "20261118T1",
+    "quality": "medium",
+    "location": "spawn",
+    "player": "Harry idle",
+    "gpu": "RTX 5080",
+    "fps": 53,
+    "calls": 5120,
+    "triangles": 29135063,
+    "source": "Root agent actual browser observation; not independently remeasured here."
+  },
+  "apiRead": {
+    "origin": "http://127.0.0.1:8807",
+    "build": "20261118T1",
+    "method": "Parsed /api/world and printed selected metadata only; full response was not logged."
+  },
+  "sourcePins": [
+    {
+      "file": "src/world-v1/scene.js",
+      "workingSha256": "ba04820af6ae2dba4454f726ceca4173f62cf68a45b5cb79d371cb46651a86c2",
+      "k3sSha256": "ba04820af6ae2dba4454f726ceca4173f62cf68a45b5cb79d371cb46651a86c2",
+      "t1Sha256": "ba04820af6ae2dba4454f726ceca4173f62cf68a45b5cb79d371cb46651a86c2",
+      "allEqual": true
+    },
+    {
+      "file": "src/park-rendering.js",
+      "workingSha256": "fbc93b80319036a3813d104517dd7606220859079d674d9d0aad26c5e6127eea",
+      "k3sSha256": "fbc93b80319036a3813d104517dd7606220859079d674d9d0aad26c5e6127eea",
+      "t1Sha256": "fbc93b80319036a3813d104517dd7606220859079d674d9d0aad26c5e6127eea",
+      "allEqual": true
+    },
+    {
+      "file": "src/world-v1/render-work.js",
+      "workingSha256": "acabe0005289b03081de44872c9a188fe7e2f9880d7122ef8add9f5e015dc3d7",
+      "k3sSha256": "acabe0005289b03081de44872c9a188fe7e2f9880d7122ef8add9f5e015dc3d7",
+      "t1Sha256": "acabe0005289b03081de44872c9a188fe7e2f9880d7122ef8add9f5e015dc3d7",
+      "allEqual": true
+    },
+    {
+      "file": "src/world-v1/refraction-lod.js",
+      "workingSha256": "93b477f2fa876104450124b3392013263c3b3c2b3e3d045fa20049e5f4d1d026",
+      "k3sSha256": "93b477f2fa876104450124b3392013263c3b3c2b3e3d045fa20049e5f4d1d026",
+      "t1Sha256": "93b477f2fa876104450124b3392013263c3b3c2b3e3d045fa20049e5f4d1d026",
+      "allEqual": true
+    },
+    {
+      "file": "src/world-v1/spatial-instances.js",
+      "workingSha256": "dda309f48634c86f14157d7a1e21964fc8d1181f108249f648c5cce4b3960efa",
+      "k3sSha256": "dda309f48634c86f14157d7a1e21964fc8d1181f108249f648c5cce4b3960efa",
+      "t1Sha256": "dda309f48634c86f14157d7a1e21964fc8d1181f108249f648c5cce4b3960efa",
+      "allEqual": true
+    },
+    {
+      "file": "src/world-v1/static-batches.js",
+      "workingSha256": "59abc544ac23dcd650fb991cee3611e778f7c7c3cc9e2f3ca4a7c398dc00f620",
+      "k3sSha256": "59abc544ac23dcd650fb991cee3611e778f7c7c3cc9e2f3ca4a7c398dc00f620",
+      "t1Sha256": "59abc544ac23dcd650fb991cee3611e778f7c7c3cc9e2f3ca4a7c398dc00f620",
+      "allEqual": true
+    }
+  ],
+  "primaryCandidate": {
+    "name": "Small spectacle lenses trigger a full-scene physical transmission color pass.",
+    "evidence": {
+      "lensMaterial": {
+        "alphaMode": "BLEND",
+        "doubleSided": true,
+        "extensions": {
+          "KHR_materials_transmission": {
+            "transmissionFactor": 1
+          },
+          "KHR_materials_ior": {
+            "ior": 1.4600000381469727
+          }
+        },
+        "name": "Harry_Clear_Spectacle_Lens",
+        "pbrMetallicRoughness": {
+          "baseColorFactor": [
+            0.9399999976158142,
+            0.9700000286102295,
+            1,
+            0.11999999731779099
+          ],
+          "metallicFactor": 0,
+          "roughnessFactor": 0.04500000178813934
+        }
+      },
+      "lensPrimitives": [
+        {
+          "mesh": "Harry_Chest_Crest_Cloth_Mesh.001",
+          "triangles": 1920,
+          "vertices": 1118,
+          "boundsMin": [
+            -0.05519998073577881,
+            1.4462199211120605,
+            -0.14315557479858398
+          ],
+          "boundsMax": [
+            0.05519999563694,
+            1.4906198978424072,
+            -0.1415555775165558
+          ]
+        }
+      ],
+      "sceneGlassPolicy": "scene.js assigns regular E2_glass refractionNearDistance=6m (rides 12m), but refraction-lod.js only registers E2_glass; Harry lens name is excluded and player-art.js preserves its original physical material.",
+      "rendererContract": "WebGLRenderer.js:1782 runs renderTransmissionPass whenever transmissiveObjects is nonempty. :2076 redraws all opaqueObjects. Its target has at least 4 MSAA samples and mipmap generation. Water mirror may have its own transmissive list."
+    },
+    "smallestReviewableChange": "Runtime-only exact-name material policy for Harry_Clear_Spectacle_Lens: transmission=0, preserve alpha=.12, base color, roughness and environment reflection, material.needsUpdate=true. Preserve original GLB. Alternatively use a near/far policy, but a shared material must account for all avatars before toggling.",
+    "scopeAndQuality": "Affects two thin spectacle panes only; preserves all world geometry, textures, current LODs, water, shadows, pose/binding and camera behavior. Full screen refraction is replaced by existing alpha transparency on the panes.",
+    "proofStillRequired": "Root should A/B this one material in the current browser, measuring warmed 3-5s sample calls/triangles/frame times and checking face/eyes. Other E2_glass near the camera can keep the transmission pass active, so source evidence alone does not establish a full-pass saving or an FPS improvement.",
+    "nativeABMeasuredByThisAgent": false
+  },
+  "shadowReview": {
+    "current": "One 2048x2048 PCF directional sun map. 170m x 170m orthographic coverage with far=640m. renderer.shadowMap.autoUpdate retains default true; sun anchor follows the quantized camera point every update.",
+    "duplicateShadowAlreadyAvoided": "Three Water.js saves renderer.shadowMap.autoUpdate, sets it false before mirror renderer.render, then restores it. Thus a second mirror shadow rendering is already avoided.",
+    "whyNotGlobalFreezeTonight": "Moving camera anchor, animated rides/ghosts/avatars, late asset loads, day/night and teleports require invalidation. A blanket one-shot shadow freeze would leave stale dynamic shadows. A bounded 30Hz shadow cadence could be a second candidate only after its pass cost is measured and camera/teleport/load invalidation is explicit."
+  },
+  "existingOptimizationsVerified": {
+    "oneMainSceneRender": "park-rendering.js has one RenderPass; bloom/output passes process its HDR image.",
+    "reflectionDedup": "render-work.js caches one reflection update per camera/world frame.",
+    "staticTransforms": "scene.js updates scene world matrices once and disables automatic world matrix updates around all render passes.",
+    "instanceCells": "scene.js defaults landscape/seasonal to 96m cells; other eligible packs 64m. Static exact-equivalent cells merge across landscape and scoped seasonal roots.",
+    "staticFixtureBatches": "Opaque eligible fixtures merge with maxTriangles=4096, exact materials/flags/scope preserved; named source proxies live on layer31.",
+    "lod": "Distant Blender-authored landmark and sky variants already exist; no whole-map simplification proposed."
+  },
+  "historicalEvidence": {
+    "file": "output/world-v1-render-performance-verification.json",
+    "scope": "One real headless browser and an isolated localhost8792 room, 1440x900, DPR1, medium quality. The startup/common-area path loaded thirteen packs; no loadAll and no photo props were loaded. Original GLB and Blender files were not changed by this renderer work.",
+    "samples": {
+      "before": {
+        "calls": 7834,
+        "triangles": 52580692,
+        "reflection": null,
+        "frameIntervalMs": 28.69,
+        "p95Ms": 45.79999999999927
+      },
+      "after": {
+        "calls": 7551,
+        "triangles": 30383006,
+        "reflection": {
+          "draws": 2,
+          "updates": 1
+        },
+        "frameIntervalMs": 23.06034482758621,
+        "p95Ms": 33.399999999999636
+      },
+      "opt2": {
+        "calls": 7123,
+        "triangles": 30383666,
+        "reflection": {
+          "draws": 2,
+          "updates": 1
+        },
+        "frameIntervalMs": 32.92295081967213,
+        "p95Ms": 45.899999999999636
+      }
+    },
+    "limitation": "Sequential older headless samples under different desktop workload. Their timings are not current RTX native measurements and are not an FPS promise. Triangle counters include all render passes, not unique authored triangles."
+  },
+  "nextGate": "Root native A/B and face inspection before implementing or freezing any patch.",
+  "unmodifiedSourceEvidence": true,
+  "productionChanges": false,
+  "newProseHygiene": "ASCII prose only in this new report; no invisible Unicode introduced. Protected source metadata, paths, exact values and attribution retained. No statistical rewriting or unsupported binary metadata cleaning."
+}

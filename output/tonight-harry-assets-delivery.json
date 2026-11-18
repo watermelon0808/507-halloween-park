@@ -1,0 +1,157 @@
+{
+  "schema": "tonight-harry-assets-delivery-1",
+  "status": "Candidate generated and ready for runtime integration; asset QA has inherited source errors and native first-person visibility is still a runtime check.",
+  "sourceFullPinsStillEqual": true,
+  "sourceFullPins": {
+    "editable.blend": "9d6e6e4c7c704908ec180a6dbe9bc2065bdedc606486557674784cd8ffe5d150",
+    "harry-player-candidate.glb": "b2f56f4ba39a96593db66fd40b4384736a8fbae5a74ea7a72f6c4da14880046b",
+    "rig-profile.json": "00e509bef377b5db4c897a0f1272dc141090a46c4d9b496a724a82c86cf869c1"
+  },
+  "glb": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\assets\\production\\player-harry-nimbus-k\\harry-01\\attempt17c-first-person01\\harry-first-person-candidate.glb",
+  "glbSha256": "e7510ef0c6b6529d4ce863641fbc86d87f8f23c62ccee6cb27334a8f823aecc5",
+  "glbBytes": 2273500,
+  "editableBlend": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\assets\\production\\player-harry-nimbus-k\\harry-01\\attempt17c-first-person01\\editable-first-person.blend",
+  "editableBlendSha256": "545822f64a5252bc000e6d6016a9dc44ca6e461ec5e78349352cfa2475c86adb",
+  "profile": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\assets\\production\\player-harry-nimbus-k\\harry-01\\attempt17c-first-person01\\first-person-profile.json",
+  "qaSummary": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\tonight-harry-fp-qa\\summary.json",
+  "assetQaPass": false,
+  "assetQaErrors": [
+    "HARRY_Uniform_Hair_And_Props_Skin: 260 zero-area UV faces",
+    "HARRY_Uniform_Hair_And_Props_Skin: degenerate faces=53 zero-len edges=45",
+    "z-fighting: HARRY_Uniform_Hair_And_Props_Skin (410 overlapping coplanar tri pairs)",
+    "z-fighting: HARRY_Continuous_Body_Skin<->HARRY_Uniform_Hair_And_Props_Skin (2 overlapping coplanar tri pairs)"
+  ],
+  "assetQaWarnings": [
+    "HARRY_Continuous_Body_Skin: duplicate verts=1112 loose verts=0",
+    "HARRY_Uniform_Hair_And_Props_Skin: ~30.01% UV overlap (ok only if mirrored/stacked on purpose; bakes break)",
+    "HARRY_Uniform_Hair_And_Props_Skin: duplicate verts=7152 loose verts=0",
+    "hidden back-to-back faces: HARRY_Uniform_Hair_And_Props_Skin (572 pairs) - delete to save tris"
+  ],
+  "rigQaPass": true,
+  "rigQaWarnings": [
+    "L/R bones without mirror partner: ['HARRY_Root']",
+    "HARRY_Uniform_Hair_And_Props_Skin: ~1 sampled verts with asymmetric L/R weights (mirror weights?)"
+  ],
+  "metrics": {
+    "HARRY_Continuous_Body_Skin": {
+      "verts": 8104,
+      "faces": 13860,
+      "tris": 13860,
+      "ngons": 0,
+      "boundary_edges": 2284,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 1112,
+      "islands": 32,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 0.0,
+      "uv_coverage_pct": 13.0,
+      "dimensionsMetersActualImportedObject": [
+        0.7200026512145996,
+        0.23813340067863464,
+        1.3288021087646484
+      ]
+    },
+    "HARRY_Uniform_Hair_And_Props_Skin": {
+      "verts": 27667,
+      "faces": 39324,
+      "tris": 39324,
+      "ngons": 0,
+      "boundary_edges": 14726,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 53,
+      "zero_length_edges": 45,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 7152,
+      "islands": 716,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 7,
+      "unweighted_verts": 0,
+      "verts_over_4_influences": 0,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 260,
+      "uv_overlap_pct": 30.01,
+      "uv_coverage_pct": 100.0,
+      "dimensionsMetersActualImportedObject": [
+        0.6886535882949829,
+        0.34230953454971313,
+        1.3778215646743774
+      ]
+    }
+  },
+  "triangles": 53184,
+  "bones": 56,
+  "materialCount": 8,
+  "materialNames": [
+    "Harry_Skin",
+    "Harry_Lining",
+    "Harry_Robe",
+    "Harry_Subdued_Gold_Embroidery",
+    "Harry_Leather",
+    "Harry_Shirt",
+    "Harry_Knit",
+    "Harry_Tie"
+  ],
+  "embeddedImages": 0,
+  "embeddedTextures": 0,
+  "materialContract": "Borrow full17c actual materials by exact name before making FP visible; dispose generated placeholders only; never dispose borrowed full materials or textures from FP ownership.",
+  "same56BonesAndBindingRestAndNeutral": true,
+  "maximumInverseBindDifferenceFromFull": 0,
+  "maximumDefaultNodeWorldDifferenceFromFull": 0,
+  "retainedBodyPositionMaximumErrorMeters": 0.0,
+  "retainedBodyWeightMaximumError": 0,
+  "retainedBodyCornerUVMaximumError": 0,
+  "handContactSampleCounts": {
+    "L": 614,
+    "R": 615
+  },
+  "doNotApplyFootNeutralTwice": true,
+  "newAnimationClipsOrActionClock": false,
+  "visualReview": {
+    "sheetsOpenedAndInspected": [
+      "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\tonight-harry-fp-qa\\fp-material.png",
+      "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\tonight-harry-fp-qa\\fp-random.png",
+      "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\tonight-harry-fp-qa\\fp-wire.png"
+    ],
+    "observed": "Head and upper neck are removed; body, sleeves, hands and boots remain. Hard shoulders, small source armpit skin window, rear waist opening and riding skirt limitations are preserved. No broad art repair was attempted.",
+    "wireReviewerAdapter": "Read-only thinner wire with even-offset miter disabled at degenerate seams; frozen evaluated geometry.",
+    "rigCheckerAdapter": "Read-only in-memory list conversion for upstream 5.2 stepped-slice compatibility.",
+    "nativePoseAndCameraAcceptance": "Pending root/runtime integration and browser validation.",
+    "filmQualityAccepted": false
+  },
+  "metadataInspection": {
+    "report": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\tonight-harry-fp-qa\\metadata-inspection.json",
+    "pngSheets": "Local service inspection found no AI provenance metadata; files were preserved.",
+    "glb": "Local service kind=unknown; no claim of full GLB metadata coverage. No binary or unsupported container rewriting was performed.",
+    "blend": "Unsupported by the metadata service; preserved without rewriting.",
+    "text": "Only ASCII factual prose was newly written in this report; identifiers, paths, source attribution and numeric records preserved; no statistical rewrite."
+  },
+  "nimbusIndependentAudit": "C:\\Users\\ROG\\Desktop\\507\\halloween-park\\output\\tonight-nimbus-lossless-audit.json",
+  "scope": "No runtime source, full17c source, frontmost Blender session, server, frozen package or Git commit was changed by this asset task.",
+  "ownedBackgroundBlenderWorkersBeforeThisSummary": 0,
+  "summaryWorkerExitsAfterWrite": true,
+  "licenseAttribution": "Blender Foundation Human Base Meshes v1.4.1, CC0 per embedded README. Original README and legacy RainRig CC-BY4 text retained in adjacent third-party provenance."
+}

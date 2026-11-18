@@ -40,8 +40,7 @@ function validateProfileRest(prototype, profile, poseProfile) {
   }
 }
 
-/** Candidate-only third-person adapter. Callers own loading and shared assets.
- * This does not install a default player or provide new first-person hand art.
+/** Shared Harry body adapter. Callers own loading and shared assets.
  * Pass the actual GLTFLoader scene, runtime-three-profile and, for08+, its
  * pose-contact-three-profile. Construct before sampling any gameplay pose.
  */
@@ -99,8 +98,9 @@ export function createHarryAvatar({ character, broom, profile, poseProfile = nul
     bindings.push({ bone: upper, source: dUpper }, { bone: lower, source: dLower }, { bone: end, source: dHand });
     const thigh = bone('thigh.' + suffix), shin = bone('shin.' + suffix), foot = bone('foot.' + suffix);
     const dThigh = driver.group.getObjectByName(`skeleton-${name}-thigh`), dShin = driver.group.getObjectByName(`skeleton-${name}-shin`);
-    q.setFromUnitVectors(down, directionBetween(thigh, shin)); setModelRotation(dThigh, q);
-    q.setFromUnitVectors(down, directionBetween(shin, foot)); setModelRotation(dShin, q);
+    // Natural leg angles and the authored Foot neutral already plant the real
+    // sole. Capture the driver's ordinary idle legs so its first update applies
+    // no leg delta; only the arms above need their authored A-pose removed.
     bindings.push({ bone: thigh, source: dThigh }, { bone: shin, source: dShin }, { bone: foot, source: dShin });
     const effector = model.getObjectByName(profile.handSockets?.[suffix]);
     if (!effector) throw new Error('Harry runtime palm socket missing: ' + suffix);
@@ -178,6 +178,7 @@ export function createHarryAvatar({ character, broom, profile, poseProfile = nul
     for (const side of sides) for (let i = 0; i < side.joints.length; i++) side.shown[i].copy(side.joints[i].quaternion);
     driver.update(delta, options); bridge.update();
     flightFrame.position.copy(driverFlight.position).multiplyScalar(translationScale); flightFrame.quaternion.copy(driverFlight.quaternion);
+    if (options.broomOffset?.isVector3) flightFrame.position.add(options.broomOffset);
     meshScale.scale.copy(legacyBroom.scale); meshScale.visible = legacyBroom.visible;
     group.updateWorldMatrix(true, true);
     for (const side of sides) {
@@ -248,6 +249,7 @@ export function createHarryAvatar({ character, broom, profile, poseProfile = nul
   return { group, update,
     getHandPosition(side = 'right', out = new Vector3()) { return sides.find(row => row.name === side)?.effector.getWorldPosition(out) ?? null; },
     getHandQuaternion(side = 'right', out = new Quaternion()) { return sides.find(row => row.name === side)?.effector.getWorldQuaternion(out) ?? null; },
+    getHandGrip(side = 'right') { return driver.getHandGrip(side); },
     getDiagnostics() { return diagnostics; },
     dispose() {
       if (disposed) return; disposed = true;
