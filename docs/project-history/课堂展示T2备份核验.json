@@ -1,0 +1,185 @@
+{
+  "checkedAt": "2026-11-18T12:26:09.669Z",
+  "passed": true,
+  "scope": "Requested commit versus base tree; read-only private GitHub ref and LFS download verification. No index changes, uploads, commits, pushes, force operations, visibility changes or global configuration.",
+  "httpTransport": "Windows native curl with TLS verification, secrets through stdin, manual redirects and a one-byte body limit for range probes.",
+  "verifierSha256": "10b4d14f3fb040bd4c0d2b359e77077370c7fd2b02766fdb9699e461146695c1",
+  "transportHelperSha256": "58c96da52f1618c5804e54816d0ede31316577513751c2eea83937abcc564f73",
+  "credentials": "Git credential helper used internally for this repository only; no credentials, action URLs or authorization headers are recorded.",
+  "checks": [
+    {
+      "id": "all-new-local-lfs-content-and-canonical-pointers",
+      "passed": true,
+      "count": 6
+    },
+    {
+      "id": "private-repository-and-remote-head-main-tag",
+      "passed": true
+    },
+    {
+      "id": "every-new-remote-lfs-action-serves-a-one-byte-range",
+      "passed": true,
+      "count": 6
+    },
+    {
+      "id": "new-storage-real-sample-cold-download-sha-and-size",
+      "passed": true
+    }
+  ],
+  "newObjects": [
+    {
+      "oid": "286c054b864480080c79af6409601b37b2304ff60ef87a68ebf96f24f93311c1",
+      "size": 8947412,
+      "paths": [
+        "assets/park/player-harry-nimbus-k/classroom-20261118/nimbus.glb",
+        "assets/park/player-harry-nimbus-k/nimbus05-lossless-01/nimbus-2000-flight-candidate.glb"
+      ],
+      "localVerifiedSize": 8947412,
+      "localVerifiedSha256": "286c054b864480080c79af6409601b37b2304ff60ef87a68ebf96f24f93311c1",
+      "passed": true
+    },
+    {
+      "oid": "5266ffb08b3cb6fde1c6bd5e9bdc6dcef3c11b141e5202b054e69e83b471dcd9",
+      "size": 62735181,
+      "paths": [
+        "output/classroom-20261118T2-evidence.tar.gz"
+      ],
+      "localVerifiedSize": 62735181,
+      "localVerifiedSha256": "5266ffb08b3cb6fde1c6bd5e9bdc6dcef3c11b141e5202b054e69e83b471dcd9",
+      "passed": true
+    },
+    {
+      "oid": "545822f64a5252bc000e6d6016a9dc44ca6e461ec5e78349352cfa2475c86adb",
+      "size": 36960882,
+      "paths": [
+        "assets/production/player-harry-nimbus-k/harry-01/attempt17c-first-person01/editable-first-person.blend"
+      ],
+      "localVerifiedSize": 36960882,
+      "localVerifiedSha256": "545822f64a5252bc000e6d6016a9dc44ca6e461ec5e78349352cfa2475c86adb",
+      "passed": true
+    },
+    {
+      "oid": "9d6e6e4c7c704908ec180a6dbe9bc2065bdedc606486557674784cd8ffe5d150",
+      "size": 53941730,
+      "paths": [
+        "assets/production/player-harry-nimbus-k/harry-01/attempt17c/editable.blend"
+      ],
+      "localVerifiedSize": 53941730,
+      "localVerifiedSha256": "9d6e6e4c7c704908ec180a6dbe9bc2065bdedc606486557674784cd8ffe5d150",
+      "passed": true
+    },
+    {
+      "oid": "b2f56f4ba39a96593db66fd40b4384736a8fbae5a74ea7a72f6c4da14880046b",
+      "size": 15288176,
+      "paths": [
+        "assets/park/player-harry-nimbus-k/classroom-20261118/character.glb",
+        "assets/production/player-harry-nimbus-k/harry-01/attempt17c/harry-player-candidate.glb"
+      ],
+      "localVerifiedSize": 15288176,
+      "localVerifiedSha256": "b2f56f4ba39a96593db66fd40b4384736a8fbae5a74ea7a72f6c4da14880046b",
+      "passed": true
+    },
+    {
+      "oid": "e7510ef0c6b6529d4ce863641fbc86d87f8f23c62ccee6cb27334a8f823aecc5",
+      "size": 2273500,
+      "paths": [
+        "assets/park/player-harry-nimbus-k/classroom-20261118/first-person.glb",
+        "assets/production/player-harry-nimbus-k/harry-01/attempt17c-first-person01/harry-first-person-candidate.glb"
+      ],
+      "localVerifiedSize": 2273500,
+      "localVerifiedSha256": "e7510ef0c6b6529d4ce863641fbc86d87f8f23c62ccee6cb27334a8f823aecc5",
+      "passed": true
+    }
+  ],
+  "remoteObjectProbes": [
+    {
+      "oid": "286c054b864480080c79af6409601b37b2304ff60ef87a68ebf96f24f93311c1",
+      "size": 8947412,
+      "passed": true,
+      "httpStatus": 206,
+      "boundedProbeBodyBytes": 1,
+      "downloadActionAvailable": true,
+      "fullObjectDownloaded": false
+    },
+    {
+      "oid": "5266ffb08b3cb6fde1c6bd5e9bdc6dcef3c11b141e5202b054e69e83b471dcd9",
+      "size": 62735181,
+      "passed": true,
+      "httpStatus": 206,
+      "boundedProbeBodyBytes": 1,
+      "downloadActionAvailable": true,
+      "fullObjectDownloaded": false
+    },
+    {
+      "oid": "545822f64a5252bc000e6d6016a9dc44ca6e461ec5e78349352cfa2475c86adb",
+      "size": 36960882,
+      "passed": true,
+      "httpStatus": 206,
+      "boundedProbeBodyBytes": 1,
+      "downloadActionAvailable": true,
+      "fullObjectDownloaded": false
+    },
+    {
+      "oid": "9d6e6e4c7c704908ec180a6dbe9bc2065bdedc606486557674784cd8ffe5d150",
+      "size": 53941730,
+      "passed": true,
+      "httpStatus": 206,
+      "boundedProbeBodyBytes": 1,
+      "downloadActionAvailable": true,
+      "fullObjectDownloaded": false
+    },
+    {
+      "oid": "b2f56f4ba39a96593db66fd40b4384736a8fbae5a74ea7a72f6c4da14880046b",
+      "size": 15288176,
+      "passed": true,
+      "httpStatus": 206,
+      "boundedProbeBodyBytes": 1,
+      "downloadActionAvailable": true,
+      "fullObjectDownloaded": false
+    },
+    {
+      "oid": "e7510ef0c6b6529d4ce863641fbc86d87f8f23c62ccee6cb27334a8f823aecc5",
+      "size": 2273500,
+      "passed": true,
+      "httpStatus": 206,
+      "boundedProbeBodyBytes": 1,
+      "downloadActionAvailable": true,
+      "fullObjectDownloaded": false
+    }
+  ],
+  "base": "d7a80b31c67e7c366cd8a3af8e75d39271ce975a",
+  "commit": "8099b479d7ffa901d693e07569452164fbc8870e",
+  "tag": "checkpoint-classroom-20261118T2",
+  "repository": "watermelon0808/507-halloween-park",
+  "baseUniqueLfsOids": 3630,
+  "newUniqueLfsOids": 6,
+  "newUniqueLfsBytes": 180146881,
+  "newLfsPathCount": 9,
+  "privateRepository": {
+    "fullName": "watermelon0808/507-halloween-park",
+    "private": true,
+    "verifiedReadOnly": true
+  },
+  "remoteRefs": {
+    "HEAD": "8099b479d7ffa901d693e07569452164fbc8870e",
+    "main": "8099b479d7ffa901d693e07569452164fbc8870e",
+    "tag": "checkpoint-classroom-20261118T2",
+    "tagObject": "10f265d5726cc3debc822abbdd96ad0a13cb457f",
+    "tagCommit": "8099b479d7ffa901d693e07569452164fbc8870e"
+  },
+  "coldRestore": {
+    "path": ".git/classroom-t2-cold-restore/restore-XH1jqT/first-person.glb",
+    "oid": "e7510ef0c6b6529d4ce863641fbc86d87f8f23c62ccee6cb27334a8f823aecc5",
+    "size": 2273500,
+    "sha256": "e7510ef0c6b6529d4ce863641fbc86d87f8f23c62ccee6cb27334a8f823aecc5",
+    "passed": true,
+    "newIndependentStorage": true,
+    "reusedLocalLfsObject": false,
+    "source": "Fresh GitHub LFS download action; no local-object copy or LFS fetch cache was used."
+  },
+  "limits": [
+    "New OIDs are defined against file pointers in the requested base tree, not estimated remote billing or a declaration that every old historical object was restored.",
+    "Remote availability for all new objects is checked with bounded one-byte GET ranges. Only assets/park/player-harry-nimbus-k/classroom-20261118/first-person.glb is fully downloaded and SHA-verified from remote storage.",
+    "This is backup recovery evidence, not browser, game-performance or external-device verification."
+  ]
+}
