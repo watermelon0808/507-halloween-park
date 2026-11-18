@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-11-18T17:27:26.824Z",
+  "passed": true,
+  "scope": "Requested commit versus base tree; read-only private GitHub ref and LFS download verification. No index changes, uploads, commits, pushes, force operations, visibility changes or global configuration.",
+  "httpTransport": "Windows native curl with TLS verification, secrets through stdin, manual redirects and a one-byte body limit for range probes.",
+  "verifierSha256": "6a165c2ebed6ccb68616863151144bb80ad2cc84d09825589ed1cf52f4430de5",
+  "transportHelperSha256": "58c96da52f1618c5804e54816d0ede31316577513751c2eea83937abcc564f73",
+  "credentials": "Git credential helper used internally for this repository only; no credentials, action URLs or authorization headers are recorded.",
+  "checks": [
+    {
+      "id": "all-new-local-lfs-content-and-canonical-pointers",
+      "passed": true,
+      "count": 1
+    },
+    {
+      "id": "private-repository-and-remote-head-main-tag",
+      "passed": true
+    },
+    {
+      "id": "every-new-remote-lfs-action-serves-a-one-byte-range",
+      "passed": true,
+      "count": 1
+    },
+    {
+      "id": "new-storage-real-sample-cold-download-sha-and-size",
+      "passed": true
+    }
+  ],
+  "newObjects": [
+    {
+      "oid": "c98a01677f9a82b8e32ea0b349074f44a7c6ce258d445fbb1e67e111fea85e9f",
+      "size": 18654023,
+      "paths": [
+        "output/session-20261119S2-evidence.tar.gz"
+      ],
+      "localVerifiedSize": 18654023,
+      "localVerifiedSha256": "c98a01677f9a82b8e32ea0b349074f44a7c6ce258d445fbb1e67e111fea85e9f",
+      "passed": true
+    }
+  ],
+  "remoteObjectProbes": [
+    {
+      "oid": "c98a01677f9a82b8e32ea0b349074f44a7c6ce258d445fbb1e67e111fea85e9f",
+      "size": 18654023,
+      "passed": true,
+      "httpStatus": 206,
+      "boundedProbeBodyBytes": 1,
+      "downloadActionAvailable": true,
+      "fullObjectDownloaded": false
+    }
+  ],
+  "base": "73b5c34c49326ff8cf0460edc31cbda49766aedc",
+  "commit": "05b51220ec6d57d5f0a5500de25d19090a144176",
+  "tag": "checkpoint-session-20261119S2-evidence",
+  "repository": "watermelon0808/507-halloween-park",
+  "baseUniqueLfsOids": 3637,
+  "newUniqueLfsOids": 1,
+  "newUniqueLfsBytes": 18654023,
+  "newLfsPathCount": 1,
+  "privateRepository": {
+    "fullName": "watermelon0808/507-halloween-park",
+    "private": true,
+    "verifiedReadOnly": true
+  },
+  "remoteRefs": {
+    "HEAD": "05b51220ec6d57d5f0a5500de25d19090a144176",
+    "main": "05b51220ec6d57d5f0a5500de25d19090a144176",
+    "tag": "checkpoint-session-20261119S2-evidence",
+    "tagObject": "f321eed58f01a94caa2d1d06ec3f92d60b534cb4",
+    "tagCommit": "05b51220ec6d57d5f0a5500de25d19090a144176"
+  },
+  "coldRestore": {
+    "path": ".git/session-s2-evidence-cold-restore/restore-1DkMjW/session-20261119S2-evidence.tar.gz",
+    "oid": "c98a01677f9a82b8e32ea0b349074f44a7c6ce258d445fbb1e67e111fea85e9f",
+    "size": 18654023,
+    "sha256": "c98a01677f9a82b8e32ea0b349074f44a7c6ce258d445fbb1e67e111fea85e9f",
+    "passed": true,
+    "newIndependentStorage": true,
+    "reusedLocalLfsObject": false,
+    "source": "Fresh GitHub LFS download action; no local-object copy or LFS fetch cache was used."
+  },
+  "limits": [
+    "New OIDs are defined against file pointers in the requested base tree, not estimated remote billing or a declaration that every old historical object was restored.",
+    "Remote availability for all new objects is checked with bounded one-byte GET ranges. Only output/session-20261119S2-evidence.tar.gz is fully downloaded and SHA-verified from remote storage.",
+    "This is backup recovery evidence, not browser, game-performance or external-device verification."
+  ]
+}
