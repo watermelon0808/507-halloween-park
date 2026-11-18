@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-11-18T16:04:28.580Z",
+  "passed": true,
+  "scope": "Requested commit versus base tree; read-only private GitHub ref and LFS download verification. No index changes, uploads, commits, pushes, force operations, visibility changes or global configuration.",
+  "httpTransport": "Windows native curl with TLS verification, secrets through stdin, manual redirects and a one-byte body limit for range probes.",
+  "verifierSha256": "2c1f4f79100657489d76f5b247ca3ff723811a3c8434f31c471ef107ecb2deb9",
+  "transportHelperSha256": "58c96da52f1618c5804e54816d0ede31316577513751c2eea83937abcc564f73",
+  "credentials": "Git credential helper used internally for this repository only; no credentials, action URLs or authorization headers are recorded.",
+  "checks": [
+    {
+      "id": "all-new-local-lfs-content-and-canonical-pointers",
+      "passed": true,
+      "count": 1
+    },
+    {
+      "id": "private-repository-and-remote-head-main-tag",
+      "passed": true
+    },
+    {
+      "id": "every-new-remote-lfs-action-serves-a-one-byte-range",
+      "passed": true,
+      "count": 1
+    },
+    {
+      "id": "new-storage-real-sample-cold-download-sha-and-size",
+      "passed": true
+    }
+  ],
+  "newObjects": [
+    {
+      "oid": "8c5e512618a359beabf18a718102fe6267bd1ea8ce4f358aabef5f497cc45175",
+      "size": 8235615,
+      "paths": [
+        "output/classroom-20261118T3-evidence.tar.gz"
+      ],
+      "localVerifiedSize": 8235615,
+      "localVerifiedSha256": "8c5e512618a359beabf18a718102fe6267bd1ea8ce4f358aabef5f497cc45175",
+      "passed": true
+    }
+  ],
+  "remoteObjectProbes": [
+    {
+      "oid": "8c5e512618a359beabf18a718102fe6267bd1ea8ce4f358aabef5f497cc45175",
+      "size": 8235615,
+      "passed": true,
+      "httpStatus": 206,
+      "boundedProbeBodyBytes": 1,
+      "downloadActionAvailable": true,
+      "fullObjectDownloaded": false
+    }
+  ],
+  "base": "7d069d378f9d9aaf03cf42cec52e5faca752187e",
+  "commit": "5462cb5dbc3214b88bc728631075aba55b1864bd",
+  "tag": "checkpoint-classroom-20261118T3",
+  "repository": "watermelon0808/507-halloween-park",
+  "baseUniqueLfsOids": 3636,
+  "newUniqueLfsOids": 1,
+  "newUniqueLfsBytes": 8235615,
+  "newLfsPathCount": 1,
+  "privateRepository": {
+    "fullName": "watermelon0808/507-halloween-park",
+    "private": true,
+    "verifiedReadOnly": true
+  },
+  "remoteRefs": {
+    "HEAD": "5462cb5dbc3214b88bc728631075aba55b1864bd",
+    "main": "5462cb5dbc3214b88bc728631075aba55b1864bd",
+    "tag": "checkpoint-classroom-20261118T3",
+    "tagObject": "705797e437eaff8dd800e513a3d08cebe90cc46b",
+    "tagCommit": "5462cb5dbc3214b88bc728631075aba55b1864bd"
+  },
+  "coldRestore": {
+    "path": ".git/classroom-t3-cold-restore/restore-vrEX3q/classroom-20261118T3-evidence.tar.gz",
+    "oid": "8c5e512618a359beabf18a718102fe6267bd1ea8ce4f358aabef5f497cc45175",
+    "size": 8235615,
+    "sha256": "8c5e512618a359beabf18a718102fe6267bd1ea8ce4f358aabef5f497cc45175",
+    "passed": true,
+    "newIndependentStorage": true,
+    "reusedLocalLfsObject": false,
+    "source": "Fresh GitHub LFS download action; no local-object copy or LFS fetch cache was used."
+  },
+  "limits": [
+    "New OIDs are defined against file pointers in the requested base tree, not estimated remote billing or a declaration that every old historical object was restored.",
+    "Remote availability for all new objects is checked with bounded one-byte GET ranges. Only output/classroom-20261118T3-evidence.tar.gz is fully downloaded and SHA-verified from remote storage.",
+    "This is backup recovery evidence, not browser, game-performance or external-device verification."
+  ]
+}
