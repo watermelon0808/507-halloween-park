@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<title>哈利 · 肖像审阅</title>
+<style>
+:root{color-scheme:dark;font:15px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;background:#181b20;color:#efeee9}
+*{box-sizing:border-box}body{margin:0}main{display:grid;grid-template-columns:minmax(0,1fr) 245px;height:100dvh}
+#view{position:relative;min-height:0;min-width:0}canvas{display:block;width:100%;height:100%;touch-action:none}aside{padding:26px 21px;overflow:auto;background:#1c1f23;border-left:1px solid #393b40}h1{font:normal 28px/1.1 Georgia,serif;margin:2px 0 7px}p{margin:0 0 22px;color:#b5b7ba;font-size:13px}label{margin:17px 0 6px;display:block;color:#cbcbc7;font-size:13px}select,button{width:100%;padding:7px 9px;border:1px solid #52555b;border-radius:4px;background:#282b30;color:inherit;font:inherit}button{cursor:pointer}select:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid #e6c895;outline-offset:2px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:8px 0}input[type=range]{width:100%;accent-color:#d7b685;margin:0}
+#status{padding:12px;position:absolute;top:45%;left:8%;right:8%;text-align:center;background:#21242ae8;border-radius:4px}#readout{color:#b8babd;font-size:12px;font-variant-numeric:tabular-nums}#help{margin-top:25px;border-top:1px solid #373b40;padding-top:14px}.capture main{display:block}.capture aside{display:none}.capture #view{width:100vw;height:100dvh}
+@media(max-width:700px){main{grid-template-columns:1fr;grid-template-rows:minmax(270px,1.5fr) minmax(180px,.9fr)}aside{padding:12px 18px;border-left:0;border-top:1px solid #393b40}aside h1{font-size:22px}aside>p{margin-bottom:8px}#options{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}label{margin-top:7px}#help{margin-top:8px}}
+</style>
+<script type="importmap">{"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/examples/jsm/"}}</script>
+</head><body><main>
+<section id="view" aria-label="实际三维模型"><canvas></canvas><div id="status" role="status">正在载入角色…</div></section>
+<aside><h1>Harry Potter</h1><p>《魔法石》一年级校袍</p>
+<div id="options">
+<div><label for="revision">同机位对照</label><select id="revision"><option value="20">第 20 稿</option><option value="19">第 19 稿</option></select></div>
+<div><label for="angle">观察视角</label><select id="angle"><option value="portraitQuarter">三分之四肖像</option><option value="portrait">正面肖像</option><option value="eyes">眼睑与鼻梁</option><option value="portraitSide">侧面肖像</option><option value="crown">头顶与刘海</option><option value="hair">后侧发型</option><option value="threequarter">三分之四全身</option><option value="front">正面全身</option><option value="side">侧面全身</option><option value="back">背面全身</option><option value="collar">领口与徽章</option><option value="cast">施法上身</option><option value="castGrip">持杖手指</option><option value="castFull">施法全身</option><option value="ride">骑乘全身</option><option value="grip">骑乘握点</option><option value="gripReverse">握点另一侧</option></select></div>
+<div><label for="lighting">光照</label><select id="lighting"><option value="neutral">中性棚光</option><option value="day">乐园日光</option><option value="night">乐园夜光</option></select></div>
+<div><label for="clip">动作</label><select id="clip"><option value="">静止姿态</option></select></div>
+<div><label for="time">动作进度</label><input id="time" aria-label="动作进度" type="range" min="0" max="1000" value="0"><div id="readout"></div></div>
+</div><div class="row"><button id="play" type="button">播放</button><button id="frame" type="button">复位视角</button></div>
+<p id="help">拖动旋转，滚轮缩放。暂停后可用进度条检查手、脚和衣摆。</p></aside>
+</main><script type="module" src="./preview.js"></script></body></html>
