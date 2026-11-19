@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "workspace": "C:\\Users\\ROG\\Desktop\\507\\halloween-park",
+  "createdAtUtc": "2026-11-19T11:38:01.6205477Z",
+  "baselineCommit": "af43e31f4e7f37c4cf0a4cc8dbc6657277e3359f",
+  "sourceCommit": "d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c",
+  "commitSubject": "Refine first-year Harry portrait, groom, uniform and animated grips",
+  "committedAt": "2026-11-19T19:10:34+08:00",
+  "changedPathCount": 129,
+  "assessment": "Coherent standalone Harry20 review checkpoint; source, runtime derivative and motion/contact evidence exist, while whole-character QA and visual approval remain pending.",
+  "scope": "Frozen Git only. No model, game, test, browser, MCP, service or network operation. Only this .git audit JSON is written.",
+  "backupBoundary": {
+    "sourceCommitsInRange": 1,
+    "separateProofCommitInRange": false,
+    "remoteOrLfsReceiptCheckedByThisAgent": false,
+    "inventoryAgentHandlesReceipts": true
+  },
+  "currentRules": {
+    "asset": "First-year Harry",
+    "oneAssetThroughVisualApproval": true,
+    "nextAfterApproval": "Nimbus2000",
+    "networkServerDistrictWorkSeparate": true,
+    "ruleDelta": "AGENTS top review link changes attempt19 to attempt20; no new gameplay authorization.",
+    "manifestUserApproved": false,
+    "manifestIntegrated": false
+  },
+  "authoredChanges": {
+    "portrait": "Refined eyelids, iris/cornea, brows, nose/mouth/jaw and spectacles fitting; repainted skin, sclera and eye textures.",
+    "hair": "Rebuilt crown/fringe/edge layers; adjusted roots and flow after side-view seams were found in Three.js.",
+    "uniform": "Rebuilt continuous collar, V-neck/tie relationship and restored wrist skin under sleeves.",
+    "hands": "Separate subdivided and skinned continuous hands, nail/pad/knuckle texture work and per-digit wand/broom fitting.",
+    "preview": "Same light/time/camera comparison of19 and20; skinned frustum culling disabled to stop moving hands disappearing."
+  },
+  "sourceDerivativeBinding": {
+    "editableFile": "assets/production/player-harry-nimbus-k/harry-01/attempt20/harry.blend",
+    "editableOid": "a9aafc8e32529521695d2aa3b464f8ae3fa588003b09ed1c2809a5d125560773",
+    "editableBytes": 50588889,
+    "runtimeFile": "assets/production/player-harry-nimbus-k/harry-01/attempt20/harry.glb",
+    "runtimeOid": "baa24f1bb9fa62d379162d3897a982c02224f2f5095d1633072ba24fb68359a6",
+    "runtimeBytes": 29043028,
+    "sourceMatchesGlbReport": true,
+    "glbMatchesNative": true,
+    "servedMatchesNative": true,
+    "recordedPreviousGlbSha256": "0bf99f4d4a7d9a129f22542546b25baafb486e780f2253b6ee10c230275a6c73",
+    "recordedExistingNimbusSha256": "286c054b864480080c79af6409601b37b2304ff60ef87a68ebf96f24f93311c1",
+    "sourceUsedImagesPackedAsReported": true,
+    "modelsOpenedByThisAudit": false
+  },
+  "metrics": {
+    "triangles": 369978,
+    "meshPrimitives": 43,
+    "materials": 24,
+    "skinJoints": 57,
+    "normalizedVerticesChecked": 253032,
+    "weightSumMaxError": 1.7881393432617188e-07,
+    "embeddedImages": 28,
+    "externalPngs": 28,
+    "externalGlbUris": [],
+    "clips": [
+      "idle",
+      "walk",
+      "run",
+      "turn",
+      "cast",
+      "ride"
+    ]
+  },
+  "qa": {
+    "wholeActor": {
+      "report": "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/whole-character.json",
+      "checkerExecuted": true,
+      "pass": false,
+      "errors": 10,
+      "warnings": 42,
+      "tolerance": "1mm",
+      "errorMessages": [
+        "z-fighting: H20 Hair | layered crown and fringe (8994 overlapping coplanar tri pairs)",
+        "z-fighting: H20 Hair | layered crown and fringe<->H20 Hair | loose fibre edge (6565 overlapping coplanar tri pairs)",
+        "z-fighting: H20 Hair | loose fibre edge (3034 overlapping coplanar tri pairs)",
+        "z-fighting: H19_Brow_and_Lash_Fibres (341 overlapping coplanar tri pairs)",
+        "z-fighting: H20 Hair | brushed undergrowth<->H20 Hair | layered crown and fringe (84 overlapping coplanar tri pairs)",
+        "z-fighting: H20 Hair | brushed undergrowth<->H20 Hair | loose fibre edge (34 overlapping coplanar tri pairs)",
+        "z-fighting: H20 Hair | brushed undergrowth (3 overlapping coplanar tri pairs)",
+        "z-fighting: Harry_Continuous_Body<->H20 Hair | layered crown and fringe (2 overlapping coplanar tri pairs)",
+        "z-fighting: Harry_Official_Eye_R<->Harry_Continuous_Body (1 overlapping coplanar tri pairs)",
+        "z-fighting: Harry_Continuous_Body<->H19_Brow_and_Lash_Fibres (1 overlapping coplanar tri pairs)"
+      ]
+    },
+    "faceSubset": {
+      "report": "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/face-local-qa.json",
+      "pass": true,
+      "errors": 0,
+      "warnings": 10,
+      "selectionCount": 13,
+      "pose": "Saved attempt20/harry.blend, idle frame 1; face subdivision 1 and final corneal surface.",
+      "tolerancePerFrozenReadme": "0.035mm"
+    },
+    "hairSubset": {
+      "report": "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/hair-35um.json",
+      "pass": true,
+      "errors": 0,
+      "warnings": 5,
+      "selection": "Three hair objects only",
+      "tolerancePerFrozenReadme": "0.035mm"
+    },
+    "boundary": "Different selections and tolerances: local passes do not supersede whole actor10 errors/42 warnings or approve movie likeness. Exact local tolerance is documented in README; this audit did not rerun checker or locate original invocation args in tracked authoring scripts."
+  },
+  "fingerContact": {
+    "report": "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/finger-contact.json",
+    "implementation": "assets/production/player-harry-nimbus-k/harry-01/attempt20/grip_contact.py",
+    "selection": "Actual hand-surface vertices whose combined weights for that digit distal02/03 joints are at least0.5.",
+    "measurement": "Nearest point to evaluated prop triangle surface for each selected skin vertex. For each digit/frame take minimum absolute distance; reported headline is maximum of these minima across the tested digits/frames.",
+    "cast": {
+      "first": 1,
+      "last": 55,
+      "frames": 55,
+      "deepestSignedSample_mm": 0.165,
+      "largestNearestSample_mm": 0.297,
+      "everyDigitHasSkinWithin2mm": true
+    },
+    "ride": {
+      "first": 27,
+      "last": 64,
+      "frames": 38,
+      "deepestSignedSample_mm": 0.029,
+      "largestNearestSample_mm": 0.404,
+      "everyDigitHasSkinWithin2mm": true
+    },
+    "castScope": "Right hand five digits, integer frames1..55",
+    "rideScope": "Both hands ten digits, integer frames27..64 stable hold only",
+    "roundedHeadlineMillimetres": {
+      "cast": 0.3,
+      "ride": 0.41
+    },
+    "limits": [
+      "Not all finger vertices are within0.30/0.41mm.",
+      "Not complete finger/prop penetration or grasp-physics proof.",
+      "Ride mounting/dismounting deliberately release hands and are outside stable-hold metric.",
+      "Integer frames do not certify intermediate-time motion or game action blending.",
+      "Signed samples depend on prop winding; positive minima do not establish whole-volume containment or all-surface clearance."
+    ]
+  },
+  "poseScope": {
+    "report": "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/poses.json",
+    "integerFrameCount": 326,
+    "clipFrames": {
+      "idle": 73,
+      "walk": 29,
+      "run": 19,
+      "turn": 65,
+      "cast": 55,
+      "ride": 85
+    },
+    "testedSweaterSideIntersectionPairsMaximum": 0,
+    "sideCheckScope": "Inherited selected gown-versus-knit side-region predicate only, not all garment/body surfaces or continuous interpolation."
+  },
+  "browser": {
+    "report": "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/three-runtime.json",
+    "actionsReport": "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/three-actions.json",
+    "dynamicBoundsReport": "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/dynamic-bounds.json",
+    "threePackage": "0.186.1",
+    "browser": "157.0.8103.79",
+    "errorCount": 0,
+    "warningCount": 1,
+    "standaloneReviewOnly": true,
+    "skinnedInstances": 43,
+    "culledSkinnedInstances": 0,
+    "cullingChange": "All preview skinned instances keep frustumCulled=false; static meshes retain defaults. Not applied to S2.",
+    "dependencies": [
+      "installed node_modules/three",
+      "src/park-rendering.js",
+      "attempt19/harry.glb for comparison",
+      "classroom-20261118/nimbus.glb for fitting"
+    ],
+    "mobileFlagIsNotPhysicalPhoneAcceptance": true,
+    "noFrameRateAcceptance": true
+  },
+  "runtimeGameBoundary": {
+    "changedRuntimeSourcePaths": [],
+    "sharedS2StillSkeleton": true,
+    "newGameRegression": false,
+    "newGameIntegration": false,
+    "newNimbusDelivery": false,
+    "newVisualApproval": false
+  },
+  "evidencePaths": [
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/README.md",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/glb.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/whole-character.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/face-local-qa.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/hair-35um.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/finger-contact.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/hand-surface.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/poses.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/three-runtime.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/three-actions.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/dynamic-bounds.json",
+    "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/source-inspection.json"
+  ],
+  "alreadyUpdatedTeacherRecords": [
+    "docs/project-history/开发过程.md",
+    "docs/project-history/迭代日志.md",
+    "docs/project-history/创作总结.md"
+  ],
+  "minimalTeacherGaps": [
+    {
+      "file": "docs/project-history/README.md",
+      "addition": "Index20 source/GLB/28textures/six clips and Three review;10 errors42warnings, local low-tolerance checks and nearest-per-digit contact limits; S2 unchanged."
+    },
+    {
+      "file": "docs/project-history/备份记录.md",
+      "addition": "Record selected20 checkpoint and later actual Git/LFS receipts/recovery scope; do not convert asset loading into game integration, approval or whole-world backup."
+    }
+  ],
+  "limitations": [
+    "Whole actor remains pass=false with10 errors42warnings.",
+    "Face/hair subset passes retain10/5 warnings and use0.035mm rather than whole-actor1mm tolerance.",
+    "Fingerprint binding proves report identity, not artistic or collision acceptance.",
+    "369978triangles/24materials and disabled preview skin culling do not establish whole-game performance or compatibility.",
+    "Standalone preview uses existing project modules,19 reference GLB and Nimbus; not an independent full-world package.",
+    "No new game regression, network/region work, user visual approval or transition to second-asset Nimbus refinement is established.",
+    "Remote Git/LFS transfer verification is separate and was not repeated."
+  ]
+}

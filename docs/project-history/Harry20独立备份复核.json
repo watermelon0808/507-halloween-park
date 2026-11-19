@@ -1,0 +1,931 @@
+{
+  "schemaVersion": 1,
+  "recordType": "Monitor-derived record; observed owner commands, independently read Git refs, and retained complete-file cache checks. No original owner JSON receipt was created.",
+  "sourceCommit": "d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c",
+  "baseCommit": "af43e31f4e7f37c4cf0a4cc8dbc6657277e3359f",
+  "tag": "harry20-portrait-review-20261119",
+  "independentRemoteRefs": {
+    "checkedAt": "2026-11-19T11:36:45.961630+00:00",
+    "sourceCommit": "d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c",
+    "exitCode": 0,
+    "remoteRefs": {
+      "refs/heads/main": "d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c",
+      "refs/tags/harry20-portrait-review-20261119": "d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c"
+    },
+    "method": "Independent noninteractive Git ls-remote; no payload download."
+  },
+  "ownerTranscriptEvidence": {
+    "schemaVersion": 1,
+    "checkedAtUtc": "2026-11-19T11:37:12.064Z",
+    "ownerThreadId": "01a1f34c-a97a-7dd3-a5cc-2c5bc804d058",
+    "ownerTurnId": "01a1f36b-0558-7c73-84d4-77516325ca42",
+    "ownerTurnStatus": "completed",
+    "checkpoint": {
+      "commit": "d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c",
+      "tag": "harry20-portrait-review-20261119",
+      "assetScope": "assets/production/player-harry-nimbus-k/harry-01/attempt20/**",
+      "tagAndAtomicPushToolItem": "exec-3578e879-98bb-4aff-b200-7f08a9fe5210",
+      "tagAndAtomicPushExitCode": 0,
+      "tagAndAtomicPushDurationMs": 38400,
+      "retainedPushLogProgress": {
+        "Percent": 100,
+        "Uploaded": 76,
+        "Total": 76,
+        "RoundedSize": "116 MB"
+      },
+      "retainedPushRefUpdates": [
+        "   af43e31..d670e1c  d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c -> main",
+        " * [new tag]         harry20-portrait-review-20261119 -> harry20-portrait-review-20261119"
+      ]
+    },
+    "independentRecovery": {
+      "fetchAndVerifierToolItem": "exec-2b2e3e36-27c4-47da-95ce-a5bece5832be",
+      "fetchAndVerifierExitCode": 0,
+      "fetchAndVerifierDurationMs": 66850,
+      "storage": "Owner newly absent-guarded TEMP/507-harry20-review/cold-lfs; monitor reused retained objects.",
+      "directoryAbsenceExplicitlyGuardedBeforeFetch": true,
+      "absenceGuard": "if(Test-Path -LiteralPath $storage){throw 'Independent download directory already exists'}",
+      "nativeFetch": "git -c lfs.storage=<new absolute cold-lfs directory> lfs fetch --include=assets/production/player-harry-nimbus-k/harry-01/attempt20/** --exclude= origin d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c",
+      "verifierScript": "output/harry20-mcp/cold_verify.py",
+      "verifierScriptCreationToolItem": "exec-92beb0d3-f7d5-4abd-9c4d-654593b73bfd",
+      "sourceOfExpectedOids": "git lfs ls-files -l for the committed attempt20 scope",
+      "fullContentCheck": "Deduplicate pointer rows by OID; read each complete object from the independent store; compare hashlib.sha256(file.read_bytes()) to the committed OID.",
+      "remoteRefCheck": "git ls-remote must return exactly two requested main/tag rows, both matching the complete d670 commit.",
+      "ownerOutput": {
+        "remoteCommit": "d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c",
+        "tag": "harry20-portrait-review-20261119",
+        "lfsPointers": 90,
+        "coldObjectsVerified": 90,
+        "coldBytes": 117027434
+      },
+      "explicitComparisonToPointerSizeField": false,
+      "remoteFullContentVerificationObserved": true,
+      "batchExistenceOnly": false,
+      "oneByteRangeOnly": false
+    },
+    "safeArtifacts": [
+      {
+        "path": "output/harry20-mcp/checkpoint-push.log",
+        "bytes": 286,
+        "sha256": "7a8fe5ef23203858cde6ef8a52dd1949c99b1501c04840e1b63b93fe72ab9bcc",
+        "originalBytesPreserved": true
+      },
+      {
+        "path": "output/harry20-mcp/cold.log",
+        "bytes": 61,
+        "sha256": "cb2de70a2f26d80150b60858e84f14f44ae7ef1f9dcacc16d305ccb3cbd4e142",
+        "originalBytesPreserved": true
+      },
+      {
+        "path": "output/harry20-mcp/cold_verify.py",
+        "bytes": 952,
+        "sha256": "f81c262e83805aaf1cac79bb0dc97bb36a435dc57c8e085a7c23fa7c8866b64a",
+        "originalBytesPreserved": true
+      }
+    ],
+    "receiptClassification": "Monitor-derived safe excerpt of completed owner commands plus metadata/SHA of retained small logs and verifier script. The owner verifier prints JSON to command stdout; no separate owner JSON backup receipt was observed.",
+    "evidenceBoundaries": [
+      "The explicit absence guard and successful fetch/verification establish a new independent attempt20 storage for this owner run.",
+      "90 pointer rows and90 deduplicated complete objects describe the attempt20 scope, not all repository history.",
+      "76/76 is the retained native upload progress. It is not the90-object cold recovery count or a billing measure.",
+      "Intermediate directory counts during the running download were progress observations, not final completeness results.",
+      "The script records actual object lengths in the total and validates full SHA256; it does not separately parse and compare pointer size fields.",
+      "This monitor did not download objects, rerun the verifier, run tests, operate the preview/game, model assets, change services or contact remote Git endpoints.",
+      "Only this internal evidence JSON was written. Small retained script/log hashes were read locally to identify safe archival evidence.",
+      "Backup/recovery verification does not imply visual approval, full game integration, runtime acceptance, whole-repository restoration or independent-device testing.",
+      "Credentials, authentication headers, signed URLs and runtime configuration contents are excluded."
+    ]
+  },
+  "monitorRetainedRecoveryRecheck": {
+    "checkedAt": "2026-11-19T11:38:34.202796+00:00",
+    "sourceCommit": "d670e1ccf53f8bdd9c6cc9e82a861a1e4da4aa7c",
+    "assetScope": "assets/production/player-harry-nimbus-k/harry-01/attempt20/",
+    "frozenGitPointerReader": "tools/verify-harry19-recovery-cache.py:committed_pointers with explicit attempt20 scope",
+    "readerScriptSha256": "1c090342c9d62b45ab1ab3a9eb2b9663b824dff69aa02aac3a5a2fe4fb630b3d",
+    "uniqueAssetObjects": 90,
+    "completeAssetBytes": 117027434,
+    "newUniqueObjectsVsBase": 76,
+    "newBytesVsBase": 115493933,
+    "objects": [
+      {
+        "oid": "0ac19b94e980adc327f501dc6db1dd208deebd6d786058415844af21fe67f39c",
+        "bytes": 184944,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/cotton-poplin-albedo.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "118f1c8b276d85da20faa83f8d321e37248e81cb131e73f59c9200ed63d2e553",
+        "bytes": 213743,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-front.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "127d60840f3a5372017d23a8755a2b993b8e18a8e11bdbe911ac6e8cab951e61",
+        "bytes": 502523,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-portrait.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "132753e2a5fee64cb97fd7a1e617d89034988bb5fa31bba3b8ea61589ccc406e",
+        "bytes": 123673,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/calfskin-normal.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "13355b5cc06c3c2c8f672f8a51f2051441324e164405f1dc33238a9af3078f3a",
+        "bytes": 523639,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/grip-wand.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "13b8179a25c543f00d36f61a53d3229654def441fb0c73a14f38285c9d1c5e9a",
+        "bytes": 152413,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/charcoal-knit-color.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "15ffaa758c3c5c2a86cd6cbb49cc9d59ea14f1a66ffedbcbb6dd282409527c85",
+        "bytes": 370336,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-ride-fingers.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "16c08ab6e2b8808847a838e50ac47b895a3ec7ff5b126eba9a45ed1044f48714",
+        "bytes": 483668,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-grip.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "18a6ffb77f41d28b8c671828ec2c5d212ffdbf49fda5ebdb65c8688c07310dc4",
+        "bytes": 48791,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/flannel-rough.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "19515af29fd29937a70b1169a11a21a018450c4e5585156381fa6d2105e188ea",
+        "bytes": 108406,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/random_right.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "1a271cb010b2e5aed4d27f19bbb39755d108a256a514488ea81376e0ea157aa4",
+        "bytes": 567884,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/ride-grips.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "1a9b25a284514cd2e889e180767e90e3076aa6924db9b19031fcad888a878fe8",
+        "bytes": 556953,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/wire.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "1bc8d024eeccc18a3ac435342aaec962bcbfbccd78dc4649944c72f48291613e",
+        "bytes": 795214,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/tailoring.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "1c04e3cdd9eb63744f21183e1bf3a8de4ea0e77401d4f20f8e04b0d659c9e497",
+        "bytes": 769556,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/hands-relief.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "1f3ea20a4d1d045fffa6c91ef961a7b98fad0b5f43053cfdf54674207520c5a8",
+        "bytes": 182085,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-day.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "1fbaa7347bbbdb4d61374bdfece7ccbc6ff5dfed038faac8e9eab7bfde778239",
+        "bytes": 158063,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/face20-iris.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "23d36c185ed5a718d634d19eba5093fbe9a678e9ffc7fc1001f9e522991069e9",
+        "bytes": 225627,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-wand-fingers.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "24256f4d86f3ac5c1ffa61df83145a1569f5a124e5842e70fc58e1ab91179fb7",
+        "bytes": 136535,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/wire_back.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "259a4446af95672e2a45771ba4670e5e2f28593065d7194515ba243ed3c0644a",
+        "bytes": 44947,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/sateen-rough.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "25e87c494fd799ac37da24d9a1821cb3d251b674cd0b03bc620f3515ab50da34",
+        "bytes": 185018,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/school-trousers-color.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "28c3b49364e27bb59e2067b64c1117f5b1d140b3a308545399a07da39714c5e9",
+        "bytes": 491804,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/random.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "2cf6e85b0b5adc958142c8c68912b78fc99f9b1a28e844da60e19568ec3a3cb7",
+        "bytes": 383472,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-portrait-night.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "2ebf09189084a8b97964231f7b598779b772ed83460fd26d25792f2e882a1ecf",
+        "bytes": 680810,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/hair-profile.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "324a3ad5517eebeb091a60c2aae6c4436eeb56f75562a3439af086fcfc4d107c",
+        "bytes": 845639,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/face-front.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "3292178bb1c5aeb74c3e1fe845e2cd337d44c39e1fab8b1a302d398c291b86d5",
+        "bytes": 533431,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-portrait-side.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "3c48a27e02985c8d0a67ddeb7db9296ad715dbad75eee8c2dd2bf984ff161bac",
+        "bytes": 579266,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/palm-ride.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "3e9f86e547ddf9ffc9b6cf11b1316364502567e931549f9c20162f1d16923156",
+        "bytes": 656988,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/cast.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "427fecd4b2f2995e57905a806f8540920a42db55a8405abab7dee395df053f6c",
+        "bytes": 193806,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/school-silk-broad-stripe.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "42c02b47372a9462af4d3a113ffbdb57e64cc5a6f0ccf28d936d4f9d5a0e6160",
+        "bytes": 254056,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-portrait-comparison.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "4776a95798086f9090eee187c6f8cda21f68c2d010730542fa69d2b007881a4f",
+        "bytes": 719977,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/crown.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "4e53d2cec5e4fa215a7f842c3ece38bda52b4bc83879b4e006362406d0b99b1d",
+        "bytes": 542740,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/palm-wand.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "4e89c1192fac729e74118b1a63490bd27136d54b49380f90bf651cff702c157f",
+        "bytes": 77391,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/four-views.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "4f00742078a2e6d447df10335d3c2db76de37c8300850b7814b9dbbdfd27394b",
+        "bytes": 522745,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-portrait-quarter.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "518d5f92fb55c178b00bba67553be64bbd314bf0476d831125b852bc69830a17",
+        "bytes": 474659,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-hair.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "526cc0efeb2caf72aa9666f80b013ddc3be51a9880c9edf39901d652e59c5396",
+        "bytes": 316825,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/face20-roughness.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "5329ecd5b17ab6daf053d7cb5103a70feb8ad8543ca6e9a4cba79fe8799b24e2",
+        "bytes": 3209890,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/groom-locks.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "536b7e042e4788e6b6c8730f4cc58e2471fc1669aff3afcc4ff122883a5e4b5d",
+        "bytes": 54742,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/knit-rough.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "57433c5398a9c365cc073ffaaefb6b01b30ce02a0a35bfb6685118855a8237e9",
+        "bytes": 641587,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/hair-back.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "59fa78bca7795a8fe56f55ffd6201ca388b14cc6108de5150320e5fcd27e4e50",
+        "bytes": 589611,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/face20-albedo.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "5cf36c10717b995e2939854377e90ab54e0aaac98dfbd99736952f083ec6a61c",
+        "bytes": 109953,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/random_three_quarter.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "5d507486d034b07e848df801ff12ceb387efbe82868c3d02c5005612ff05bc64",
+        "bytes": 454760,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-portrait-day.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "64c311998076d8fbda97bfaa0ab52396739400413ca52eca5eb03d4d915af509",
+        "bytes": 56754,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/calfskin-rough.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "662194bb4833e19bb87df7a035628c4a1b3f8450cef3bf59605bafe563cc00fd",
+        "bytes": 164826,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-details.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "705b642f03235ea2b2f1c280393eb72d259a83110635f12bde68356115478087",
+        "bytes": 553326,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/ride-hem.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "727308fe79e305a6f910724ded118cc971c79bbba32c745992225f5693bc51ab",
+        "bytes": 632927,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/eye.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "73fd1967f7ebb5aad1a722ccba78b8ea37767f9717633bb16d730b0de21cb074",
+        "bytes": 136055,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/portrait-comparison.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "7848d640d42913eaf3a556da89a97389a0e9e30d0a6718c7595ca36ef7828863",
+        "bytes": 117594,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/random_back.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "7cdf47201ece006cfc895223140cab28bc7138e2ae3ee98a6dfd1df3a3b2a73a",
+        "bytes": 685548,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/hand-dorsal.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "7e0e44c5751d1b5e2badbdb504ffc9017ae30e73dd5cbaaaa388847f14f792f5",
+        "bytes": 1278986,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/groom-roughness.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "7e3a765914d132bd7ce343f911c4ad18c2ce8cc9917bef0e8274d86bf120bca4",
+        "bytes": 97477,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-contact.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "7f078334a8166d657e910f3da353cfdeca8eb53651834ddc1cf8b83145b13956",
+        "bytes": 272988,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/hands-surface.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "8097dc43931208630037dc16efa71b83452418b6d10667f16eb8ac48cfc253bd",
+        "bytes": 1159625,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-actions.mp4"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "80a391482a2c8c784c4a5c5f521be4336d8fe7914ac761cc9b5e283fb601d648",
+        "bytes": 143536,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/polished-oxford-color.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "8f4a4b9d30e09d369379cd26c9b7202fa725db59581d4cf0b30aec395f32154c",
+        "bytes": 80195,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-angles.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "984fab05be1773fde18969a438752ffe381e53b612699dd04780bba24c8c739d",
+        "bytes": 140785,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-side.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "9adbfa15154dd44f04d8bf6b703eba6f95a91ee42130eb438029cef9f85bd4f2",
+        "bytes": 1005947,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/portrait.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "9b6b15b9a20d0d9ae3edb79bdc358919bd6938ebf2a7abe5214a31f878911f1c",
+        "bytes": 44327,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/sateen-normal.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "9fb7ce658da1f847e994107a3f9360f6400b9abb2c3f15bb2803eb85e0153330",
+        "bytes": 28636,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/face20-sclera.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "a776d8a9cbeb529579b8c2ed5980093e6b3feac24e46ebef0ddcef80490c66c1",
+        "bytes": 151007,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-lighting.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "a9aafc8e32529521695d2aa3b464f8ae3fa588003b09ed1c2809a5d125560773",
+        "bytes": 50588889,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/harry.blend"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "b86b9f0f9e5781cc7e418acd81e4370e849676547e0fe6efdcbcc9c800f9d946",
+        "bytes": 159193,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/lion-bullion-badge-color.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "b89bd9ed2b195cd775bf89d7277df0515014a59c767cb007cef92f1709981f80",
+        "bytes": 197999,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-threequarter.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "baa24f1bb9fa62d379162d3897a982c02224f2f5095d1633072ba24fb68359a6",
+        "bytes": 29043028,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/harry.glb"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "bf854221e63d2a421572947b3b0b87b66b1c6c860f0603c04ffc25069cae7576",
+        "bytes": 136537,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/wire_front.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "c0ece9a960ff9d9a7bb7253d08f2f7eea83c4fe9bcdb482858b245e6f29d938c",
+        "bytes": 128264,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/wire_three_quarter.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "c14e27bc90856dfa22d600d62cfa7153b33555b924455f2cdea613fc2bbc18a8",
+        "bytes": 587605,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/profile.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "c767d1fe452b23a8784d5689c51060147eadf92bf9f8fcfe297bb77a2ceba2b1",
+        "bytes": 162775,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-ride.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "c92809ce9ef44e8785404e829db308c0f46622380cbefc9738d9dcb181e35543",
+        "bytes": 408620,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/hands-tissue.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "cca192155bfa809e3c5e6f154da5a3289dde8a17caa9307bcf5417673cea6cb3",
+        "bytes": 593230,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/back.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "cf24f854bb53a72e20d8a37ed147f3e7eb283f4511b116d27f557b3dc02c74f3",
+        "bytes": 242649,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/cotton-poplin-normal.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "cf26b29421f7dc422f852b41396bfb060f362f227c4c78b8a05503e71ffbfa0f",
+        "bytes": 614149,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/front.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "d2f5117526fed02009832081893b3dadae4e557559ebf3648a2834e0ea39999e",
+        "bytes": 684387,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/ride.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "d3d619501902a499e8b7efa0dea967de1f73f82957e2d6ca4afbd4f32df85582",
+        "bytes": 146239,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/knit-normal.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "d41a6af6f5312b1e2d88123e271d2a9ff0ccb27f0c1de8a59c450b74239852f7",
+        "bytes": 984279,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-eyes.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "d5b8801c71fab47589949cd1dad8a502d341f4d7556fad85e5002c27b698ac7b",
+        "bytes": 120617,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/wire_right.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "d6e3a1a662f8a9b9df730f60adf73274f12d258623823730cef63d2aeba87a52",
+        "bytes": 1484976,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/face20-normal.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "d6f2acb16cc3615e9b7ddf1603168d336830448ace4fc7c47151c524b0913f53",
+        "bytes": 199691,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/wine-facing-color.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "dbd2df68824e727a88ee972bd8987ea00ecfc771dab4c512593faa1a0cbe9e82",
+        "bytes": 182102,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-back.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "dbeb0fb4608ab8a1912ea44f4d71f57f2084b76e416345cbec2120a678f557dc",
+        "bytes": 57020,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/hand-culling-comparison.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "dd41933f77cea7f90f1813f26c92f3f17be168d9add7c42bdbf0805d26737afe",
+        "bytes": 616173,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/three-quarter.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "e2431b2dcd7562c74c0eb12a3ea8be9f72dfa15d6cc1b9ae4861681d35d88da7",
+        "bytes": 721730,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-collar.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "e2fc9fa1d50287fb464f8c2116a50e1d295a72b605b4b9199677c1e851e7ce54",
+        "bytes": 805358,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-crown.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "e96d1c1a4c4a33213f199ffd6e99814665bdec498e68e0f491be52f02e866d4e",
+        "bytes": 3392,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/flannel-normal.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "f0065e539d48480dbccff0c2921873f5207cd41827d8b344b9cd54b2f95a81cc",
+        "bytes": 133109,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/uniform-comparison.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "f09b95f9fe0f9b3656d83f1826c7f7462fd0932aa5c9a611ce19495def25663b",
+        "bytes": 170785,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/school-wool-color.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": false
+      },
+      {
+        "oid": "f1bf8fda803581ae26f0a7f4152324e204dc9c6e4ca46c1fd63f6ca797f8d16f",
+        "bytes": 143127,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-night.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "f34baaa1ccbfb8690083ad64f0c844fa7dbd06496dff66aa67bf2bfe3396ebb7",
+        "bytes": 1824928,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/textures/groom-grain.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "f8b5c5946cf5a45ae634dd0ec29d9efe3e381133f947aae0a0d19fd8f2166886",
+        "bytes": 112922,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/checks/random_front.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "fc070495d6de859d547d52d0368d056736adbbcaf01748e40c442490ffabce4b",
+        "bytes": 88526,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/captures/contact.jpg"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      },
+      {
+        "oid": "fe64141d993fe19acbc5dc053e534d2eea10800cc27f6701aeb542eb8792a069",
+        "bytes": 266426,
+        "paths": [
+          "assets/production/player-harry-nimbus-k/harry-01/attempt20/browser/three-cast.png"
+        ],
+        "completeFileSizeAndSha256Matched": true,
+        "newVsBase": true
+      }
+    ],
+    "allMatched": true,
+    "monitorDownloadBytes": 0,
+    "method": "Monitor rechecked full file size and SHA256 of the existing owner cold-fetch store against frozen committed pointers. No fetch was repeated.",
+    "wholeRepositoryRestore": false
+  },
+  "limits": [
+    "The owner guarded absence of its dedicated directory, fetched and hashed all90 asset objects. Monitor did not repeat downloads.",
+    "76 new unique OIDs relative to the parent and90 restored asset OIDs are different scopes; neither is a billing figure.",
+    "This is a single-asset backup, not whole-repository restore, visual approval, shared-game integration or performance acceptance."
+  ]
+}
