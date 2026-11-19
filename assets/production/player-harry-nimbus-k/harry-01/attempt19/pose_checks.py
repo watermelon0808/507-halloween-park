@@ -4,6 +4,7 @@ import json
 import numpy as np
 from pathlib import Path
 from mathutils import Vector
+from mathutils.bvhtree import BVHTree
 
 HERE=Path(__file__).resolve().parent
 
@@ -19,24 +20,32 @@ def run(dest):
     s=bpy.context.scene
     rig=s.objects['HARRY_PLAYER_RIG']
     shoes=[next(o for o in s.objects if 'Laced school oxford '+side in o.name) for side in ['L','R']]
+    gown=s.objects['H19 Open school gown | sleeves and skirt']
+    knit=s.objects['H19 Charcoal V-neck | knitted neck and waistband']
     prof=json.loads((HERE.parent/'attempt17c'/'pose-contact-three-profile.json').read_text())
     info={'clips':{},'rideContact':{},'units':'metres'}
     for name in ['idle','walk','run','turn','cast','ride']:
         action=bpy.data.actions[name];rig.animation_data.action=action
         first,last=[round(n) for n in action.frame_range]
-        floor=[]; mats=[]
+        floor=[]; mats=[]; intersections=[]
         for f in range(first,last+1):
             s.frame_set(f)
             values=[float(np.min(points(o)[:,2])) for o in shoes]
             floor.append(values)
             mats.append(np.stack([np.asarray(b.matrix) for b in rig.pose.bones]))
+            deps=bpy.context.evaluated_depsgraph_get()
+            knit_mesh=knit.evaluated_get(deps).data
+            overlaps=BVHTree.FromObject(gown,deps).overlap(BVHTree.FromObject(knit,deps))
+            centers=[knit_mesh.polygons[j].center for _,j in overlaps]
+            intersections.append(sum(abs(p.x)>.11 and .92<p.z<1.17 for p in centers))
         a=np.asarray(mats)
         floor=np.asarray(floor)
         info['clips'][name]={'sampledFrames':len(floor),'durationSeconds':(last-first)/s.render.fps,
             'lowestSoleZ_ever':float(floor.min()),'highestLowerSoleZ':float(floor.min(axis=1).max()),
             'leftRightSoleMinMax':[[float(floor[:,k].min()),float(floor[:,k].max())] for k in [0,1]],
             'loopEndpointMaxMatrixDelta':float(np.abs(a[-1]-a[0]).max()),
-            'finite':bool(np.isfinite(a).all() and np.isfinite(floor).all())}
+            'finite':bool(np.isfinite(a).all() and np.isfinite(floor).all()),
+            'sweaterGownSideIntersectionPairs_maxOverFrames':max(intersections)}
     rig.animation_data.action=bpy.data.actions['ride'];s.frame_set(43)
     for side in ['L','R']:
         target=Vector(prof['actualNimbusContact']['hands'][side]['palmTargetBlender'])

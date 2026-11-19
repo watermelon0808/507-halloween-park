@@ -1,6 +1,6 @@
 """Harry's first-year uniform. Run apply() against a copy of the H18 source."""
 from pathlib import Path
-from math import sin, cos, pi, atan2, sqrt, exp, hypot
+from math import sin, cos, pi, atan2, sqrt, exp, hypot, copysign
 import bpy, bmesh
 from mathutils import Vector
 from mathutils.bvhtree import BVHTree
@@ -587,5 +587,28 @@ def finish_lower_hem():
         drape.data[v.index].co=sculpt if preserve_ride else sculpt+delta
         count+=1
     coat.data.update();coat['calf_and_sleeve_ease_v1']=True
+    bpy.context.view_layer.update()
+    return count
+
+
+def finish_underarm_knit():
+    knit=bpy.context.scene.objects['H19 Charcoal V-neck | knitted neck and waistband']
+    if knit.get('hidden_sides_fitted_v1'):
+        return 0
+    def smooth(value):
+        t=max(0.,min(1.,value))
+        return t*t*(3.-2.*t)
+    count=0
+    for vertex in knit.data.vertices:
+        x,y,z=vertex.co
+        if abs(y)>=.103 or abs(x)<=.090 or not .919<z<1.195:
+            continue
+        side=smooth((abs(x)-.090)/.045)
+        depth=smooth((.103-abs(y))/.045)
+        height=smooth((z-.919)/.060)*smooth((1.195-z)/.057)
+        vertex.co.x-=copysign(.035*side*depth*height,x)
+        count+=1
+    knit.data.update()
+    knit['hidden_sides_fitted_v1']=True
     bpy.context.view_layer.update()
     return count

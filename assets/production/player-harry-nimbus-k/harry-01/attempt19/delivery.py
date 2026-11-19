@@ -24,6 +24,7 @@ def assemble():
     clips=motion.author()
     wardrobe.add_ride_corrective()
     wardrobe.finish_lower_hem()
+    wardrobe.finish_underarm_knit()
     studio.setup()
     s.name='Harry • First year'
     # Broom meshes retained as a disabled reference set in the authoring scene.
