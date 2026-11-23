@@ -1,0 +1,1083 @@
+{
+  "blender": "5.2.2",
+  "rates_hz": {
+    "source_keys_and_wrist_space_motion": 24,
+    "additional_ride_samples": 60
+  },
+  "method": "Real exported skin; skin vertices and interior centroids of hard-classified finger triangles against wooden shaft. Metallic binding checks use vertices within 30 mm of shaft. Closest distances get a sign from the nearest polygon and three-ray majority inside test. Self-intersection uses triangle BVHs and major bone groups. Body region selection includes clothing weighted to torso, thighs and shins; tests do not cover every possible clipping pair. Depth values are sampled estimates, not continuous-time exact maxima. A negative distance is an interior sample in mm.",
+  "baseline": {
+    "asset": {
+      "file": "C:\\Users\\ROG\\Desktop\\507\\模型\\人物模型\\日间游客-v1\\动作审核\\player.glb",
+      "sha256": "6444d89b6338d3ffb5cd64ce39bc31bc233d2b214d4019651bc0181f593630d0",
+      "meshes": [
+        {
+          "name": "VisitorArms",
+          "bound_skin": 0
+        },
+        {
+          "name": "VisitorBody",
+          "bound_skin": 0
+        }
+      ],
+      "clips": 11,
+      "skin_joints": 42
+    },
+    "clips": {
+      "broom": {
+        "sampled_poses": 145,
+        "lowest_wood_clearance_mm_frame_part": [
+          -10.0,
+          0,
+          "L/Index"
+        ],
+        "lowest_binding_clearance_mm_frame_part": [
+          -1.19,
+          0,
+          "R/Middle"
+        ],
+        "skin_samples_below_minus_2mm": 101645,
+        "frames_with_intersecting_finger_surfaces": 145,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          31.7,
+          18.4,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0.04,
+          1,
+          "IndexTip_R"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          48,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 0.0,
+          "L/Index": 0.0,
+          "L/Middle": 0.0,
+          "L/Ring": 0.0,
+          "L/Pinky": 0.0,
+          "R/Thumb": 0.0,
+          "R/Index": 0.0,
+          "R/Middle": 0.0,
+          "R/Ring": 0.0,
+          "R/Pinky": 0.0
+        }
+      },
+      "cast": {
+        "sampled_poses": 31,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 4,
+        "max_wrist_axis_angle_deg_frame_side": [
+          30.6,
+          14,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          6.399,
+          14,
+          "RingTip_R"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          10.867,
+          14,
+          "R/Middle"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 343.71,
+          "L/Index": 380.66,
+          "L/Middle": 372.5,
+          "L/Ring": 353.62,
+          "L/Pinky": 333.98,
+          "R/Thumb": 719.93,
+          "R/Index": 811.95,
+          "R/Middle": 806.1,
+          "R/Ring": 781.58,
+          "R/Pinky": 754.23
+        }
+      },
+      "idle": {
+        "sampled_poses": 65,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 65,
+        "max_wrist_axis_angle_deg_frame_side": [
+          11.8,
+          21,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          64,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 1.52,
+          "L/Index": 1.67,
+          "L/Middle": 1.78,
+          "L/Ring": 1.85,
+          "L/Pinky": 1.93,
+          "R/Thumb": 1.52,
+          "R/Index": 1.67,
+          "R/Middle": 1.78,
+          "R/Ring": 1.85,
+          "R/Pinky": 1.93
+        }
+      },
+      "jump": {
+        "sampled_poses": 27,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 8,
+        "max_wrist_axis_angle_deg_frame_side": [
+          11.7,
+          4,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          26,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 375.41,
+          "L/Index": 430.63,
+          "L/Middle": 417.57,
+          "L/Ring": 392.09,
+          "L/Pinky": 365.73,
+          "R/Thumb": 375.4,
+          "R/Index": 430.63,
+          "R/Middle": 417.57,
+          "R/Ring": 392.09,
+          "R/Pinky": 365.73
+        }
+      },
+      "land": {
+        "sampled_poses": 118,
+        "lowest_wood_clearance_mm_frame_part": [
+          -15.54,
+          31.6,
+          "R/Palm"
+        ],
+        "lowest_binding_clearance_mm_frame_part": [
+          -1.38,
+          29,
+          "R/Middle"
+        ],
+        "skin_samples_below_minus_2mm": 46308,
+        "frames_with_intersecting_finger_surfaces": 91,
+        "frames_with_digit_body_intersection": 54,
+        "max_wrist_axis_angle_deg_frame_side": [
+          38.5,
+          13,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          24.001,
+          13,
+          "PinkyTip_L"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          11.048,
+          33,
+          "R/Middle"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 441.84,
+          "L/Index": 514.25,
+          "L/Middle": 512.49,
+          "L/Ring": 488.11,
+          "L/Pinky": 462.35,
+          "R/Thumb": 475.52,
+          "R/Index": 514.99,
+          "R/Middle": 517.69,
+          "R/Ring": 500.19,
+          "R/Pinky": 484.0
+        }
+      },
+      "mount": {
+        "sampled_poses": 145,
+        "lowest_wood_clearance_mm_frame_part": [
+          -15.91,
+          9.6,
+          "R/Ring"
+        ],
+        "lowest_binding_clearance_mm_frame_part": [
+          -1.39,
+          16.8,
+          "R/Middle"
+        ],
+        "skin_samples_below_minus_2mm": 68334,
+        "frames_with_intersecting_finger_surfaces": 110,
+        "frames_with_digit_body_intersection": 25,
+        "max_wrist_axis_angle_deg_frame_side": [
+          40.7,
+          32,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          30.545,
+          34,
+          "MiddleTip_L"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          10.758,
+          11,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 343.8,
+          "L/Index": 418.27,
+          "L/Middle": 418.89,
+          "L/Ring": 399.48,
+          "L/Pinky": 378.9,
+          "R/Thumb": 439.78,
+          "R/Index": 513.92,
+          "R/Middle": 516.86,
+          "R/Ring": 499.23,
+          "R/Pinky": 481.72
+        }
+      },
+      "run": {
+        "sampled_poses": 18,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 7,
+        "max_wrist_axis_angle_deg_frame_side": [
+          12.8,
+          17,
+          "L"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          17,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 605.96,
+          "L/Index": 674.01,
+          "L/Middle": 663.21,
+          "L/Ring": 640.86,
+          "L/Pinky": 619.1,
+          "R/Thumb": 599.74,
+          "R/Index": 666.28,
+          "R/Middle": 656.26,
+          "R/Ring": 635.17,
+          "R/Pinky": 614.83
+        }
+      },
+      "sit": {
+        "sampled_poses": 49,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 49,
+        "max_wrist_axis_angle_deg_frame_side": [
+          24.5,
+          39,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          48,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 0.24,
+          "L/Index": 0.32,
+          "L/Middle": 0.3,
+          "L/Ring": 0.26,
+          "L/Pinky": 0.25,
+          "R/Thumb": 0.24,
+          "R/Index": 0.32,
+          "R/Middle": 0.3,
+          "R/Ring": 0.26,
+          "R/Pinky": 0.25
+        }
+      },
+      "swim": {
+        "sampled_poses": 34,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 4,
+        "max_wrist_axis_angle_deg_frame_side": [
+          73.2,
+          10,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          33,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 384.44,
+          "L/Index": 432.61,
+          "L/Middle": 446.9,
+          "L/Ring": 453.36,
+          "L/Pinky": 460.91,
+          "R/Thumb": 388.66,
+          "R/Index": 417.91,
+          "R/Middle": 442.53,
+          "R/Ring": 455.75,
+          "R/Pinky": 467.97
+        }
+      },
+      "walk": {
+        "sampled_poses": 25,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 7,
+        "max_wrist_axis_angle_deg_frame_side": [
+          12.5,
+          24,
+          "L"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          24,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 359.84,
+          "L/Index": 411.4,
+          "L/Middle": 408.09,
+          "L/Ring": 393.1,
+          "L/Pinky": 375.85,
+          "R/Thumb": 359.84,
+          "R/Index": 411.41,
+          "R/Middle": 408.09,
+          "R/Ring": 393.1,
+          "R/Pinky": 375.85
+        }
+      },
+      "wave": {
+        "sampled_poses": 42,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 42,
+        "max_wrist_axis_angle_deg_frame_side": [
+          105.2,
+          17,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0.926,
+          38,
+          "MiddleTip_R"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          1.604,
+          38,
+          "R/Middle"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 1.13,
+          "L/Index": 1.71,
+          "L/Middle": 1.92,
+          "L/Ring": 2.03,
+          "L/Pinky": 2.17,
+          "R/Thumb": 744.11,
+          "R/Index": 881.33,
+          "R/Middle": 892.65,
+          "R/Ring": 868.96,
+          "R/Pinky": 832.49
+        }
+      }
+    }
+  },
+  "candidate": {
+    "asset": {
+      "file": "C:\\Users\\ROG\\Desktop\\507\\模型\\人物模型\\日间游客-v1\\手部复修\\日间游客-手部复修.glb",
+      "sha256": "6864f08e64f770de103fe626257bbc497fa0fc0182f3fa7ec4c76602e8a8d519",
+      "meshes": [
+        {
+          "name": "VisitorArms",
+          "bound_skin": 0
+        },
+        {
+          "name": "VisitorBody",
+          "bound_skin": 0
+        }
+      ],
+      "clips": 11,
+      "skin_joints": 52
+    },
+    "broom_motion_sha256": "29e91ff0eca19c68c03af11ac0e8f3c9e7ff516bed78d4457d10fe7326eace68",
+    "clips": {
+      "broom": {
+        "sampled_poses": 145,
+        "lowest_wood_clearance_mm_frame_part": [
+          0.78,
+          0,
+          "L/Pinky"
+        ],
+        "lowest_binding_clearance_mm_frame_part": [
+          -0.83,
+          0,
+          "L/Thumb"
+        ],
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          32.0,
+          15.6,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          48,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 0.0,
+          "L/Index": 0.0,
+          "L/Middle": 0.0,
+          "L/Ring": 0.0,
+          "L/Pinky": 0.0,
+          "R/Thumb": 0.0,
+          "R/Index": 0.0,
+          "R/Middle": 0.0,
+          "R/Ring": 0.0,
+          "R/Pinky": 0.0
+        }
+      },
+      "cast": {
+        "sampled_poses": 31,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          45.7,
+          6,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          12.643,
+          14,
+          "PinkyMid_R"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          20.439,
+          14,
+          "R/Ring"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 323.47,
+          "L/Index": 340.54,
+          "L/Middle": 351.28,
+          "L/Ring": 350.14,
+          "L/Pinky": 330.3,
+          "R/Thumb": 677.73,
+          "R/Index": 792.34,
+          "R/Middle": 838.66,
+          "R/Ring": 846.25,
+          "R/Pinky": 809.46
+        }
+      },
+      "idle": {
+        "sampled_poses": 65,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          1.5,
+          31,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          64,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 1.4,
+          "L/Index": 1.43,
+          "L/Middle": 1.64,
+          "L/Ring": 1.82,
+          "L/Pinky": 1.96,
+          "R/Thumb": 1.4,
+          "R/Index": 1.43,
+          "R/Middle": 1.64,
+          "R/Ring": 1.82,
+          "R/Pinky": 1.96
+        }
+      },
+      "jump": {
+        "sampled_poses": 27,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          8.8,
+          13,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          26,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 344.37,
+          "L/Index": 381.56,
+          "L/Middle": 383.08,
+          "L/Ring": 371.22,
+          "L/Pinky": 345.42,
+          "R/Thumb": 344.37,
+          "R/Index": 381.56,
+          "R/Middle": 383.08,
+          "R/Ring": 371.22,
+          "R/Pinky": 345.42
+        }
+      },
+      "land": {
+        "sampled_poses": 118,
+        "lowest_wood_clearance_mm_frame_part": [
+          -2.61,
+          10.4,
+          "L/Pinky"
+        ],
+        "lowest_binding_clearance_mm_frame_part": [
+          -1.43,
+          10.4,
+          "L/Index"
+        ],
+        "skin_samples_below_minus_2mm": 17,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          56.3,
+          15,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          22.829,
+          12,
+          "MiddleTip_L"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          29.711,
+          30,
+          "R/Middle"
+        ],
+        "left_right_skin_cross_frame_triangles": [
+          [
+            12,
+            121
+          ]
+        ],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 451.07,
+          "L/Index": 485.16,
+          "L/Middle": 502.52,
+          "L/Ring": 499.04,
+          "L/Pinky": 469.85,
+          "R/Thumb": 462.91,
+          "R/Index": 505.92,
+          "R/Middle": 529.71,
+          "R/Ring": 535.07,
+          "R/Pinky": 514.89
+        }
+      },
+      "mount": {
+        "sampled_poses": 145,
+        "lowest_wood_clearance_mm_frame_part": [
+          -2.26,
+          35.2,
+          "L/Pinky"
+        ],
+        "lowest_binding_clearance_mm_frame_part": [
+          -1.38,
+          12,
+          "R/Pinky"
+        ],
+        "skin_samples_below_minus_2mm": 5,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          55.9,
+          29.2,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          30.928,
+          11,
+          "MiddleTip_R"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          26.843,
+          12,
+          "R/Middle"
+        ],
+        "left_right_skin_cross_frame_triangles": [
+          [
+            33,
+            148
+          ]
+        ],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 559.4,
+          "L/Index": 568.06,
+          "L/Middle": 589.9,
+          "L/Ring": 594.74,
+          "L/Pinky": 576.31,
+          "R/Thumb": 462.19,
+          "R/Index": 498.88,
+          "R/Middle": 521.78,
+          "R/Ring": 527.23,
+          "R/Pinky": 509.32
+        }
+      },
+      "run": {
+        "sampled_poses": 18,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          5.8,
+          17,
+          "L"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          17,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 593.09,
+          "L/Index": 630.36,
+          "L/Middle": 635.5,
+          "L/Ring": 621.07,
+          "L/Pinky": 604.64,
+          "R/Thumb": 591.97,
+          "R/Index": 628.69,
+          "R/Middle": 633.79,
+          "R/Ring": 619.59,
+          "R/Pinky": 603.36
+        }
+      },
+      "sit": {
+        "sampled_poses": 49,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          11.1,
+          41,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          48,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 0.0,
+          "L/Index": 0.0,
+          "L/Middle": 0.0,
+          "L/Ring": 0.0,
+          "L/Pinky": 0.0,
+          "R/Thumb": 0.0,
+          "R/Index": 0.0,
+          "R/Middle": 0.0,
+          "R/Ring": 0.0,
+          "R/Pinky": 0.0
+        }
+      },
+      "swim": {
+        "sampled_poses": 34,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          8.6,
+          25,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.001,
+          21,
+          "L/Ring"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 1157.33,
+          "L/Index": 1254.21,
+          "L/Middle": 1252.41,
+          "L/Ring": 1216.54,
+          "L/Pinky": 1140.47,
+          "R/Thumb": 1150.36,
+          "R/Index": 1244.45,
+          "R/Middle": 1241.36,
+          "R/Ring": 1205.06,
+          "R/Pinky": 1129.66
+        }
+      },
+      "walk": {
+        "sampled_poses": 25,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          5.2,
+          24,
+          "L"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          0
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          0.0,
+          24,
+          "R/Pinky"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 335.72,
+          "L/Index": 371.43,
+          "L/Middle": 380.92,
+          "L/Ring": 378.4,
+          "L/Pinky": 361.92,
+          "R/Thumb": 335.72,
+          "R/Index": 371.43,
+          "R/Middle": 380.92,
+          "R/Ring": 378.4,
+          "R/Pinky": 361.92
+        }
+      },
+      "wave": {
+        "sampled_poses": 42,
+        "lowest_wood_clearance_mm_frame_part": null,
+        "lowest_binding_clearance_mm_frame_part": null,
+        "skin_samples_below_minus_2mm": 0,
+        "frames_with_intersecting_finger_surfaces": 0,
+        "frames_with_digit_body_intersection": 0,
+        "max_wrist_axis_angle_deg_frame_side": [
+          38.2,
+          24,
+          "R"
+        ],
+        "local_phalanx_angular_step_deg_frame_bone": [
+          2.031,
+          36,
+          "Pinky_R"
+        ],
+        "skin_tip_step_in_wrist_space_mm_frame_digit": [
+          3.122,
+          37,
+          "R/Thumb"
+        ],
+        "left_right_skin_cross_frame_triangles": [],
+        "max_world_excursion_of_each_skin_tip_mm": {
+          "L/Thumb": 1.4,
+          "L/Index": 1.43,
+          "L/Middle": 1.64,
+          "L/Ring": 1.82,
+          "L/Pinky": 1.95,
+          "R/Thumb": 785.12,
+          "R/Index": 912.33,
+          "R/Middle": 954.24,
+          "R/Ring": 958.2,
+          "R/Pinky": 918.42
+        }
+      }
+    },
+    "prop_vs_clothing_including_appearance_and_disappearance": {
+      "mount": {
+        "all_samples": 145,
+        "tested_broom_geometry": [
+          "broom-wooden-shaft",
+          "broom-bindings",
+          "broom-bristle-tail"
+        ],
+        "regions_with_intersecting_triangles": {
+          "Thigh_L/broom-wooden-shaft": {
+            "frames_with_overlap": 7,
+            "first_and_last_frame": [
+              46,
+              48
+            ],
+            "deepest_frame": 48,
+            "deepest_sample": {
+              "overlap_pairs": 5,
+              "lowest_body_surface_clearance_mm": -0.21,
+              "contact_point_xyz_m": [
+                0.0097,
+                -0.0972,
+                0.8848
+              ],
+              "contact_region_center_xyz_m": [
+                0.0147,
+                -0.1043,
+                0.8853
+              ]
+            }
+          },
+          "Thigh_R/broom-wooden-shaft": {
+            "frames_with_overlap": 7,
+            "first_and_last_frame": [
+              46,
+              48
+            ],
+            "deepest_frame": 48,
+            "deepest_sample": {
+              "overlap_pairs": 3,
+              "lowest_body_surface_clearance_mm": -0.21,
+              "contact_point_xyz_m": [
+                0.0097,
+                -0.0972,
+                0.8848
+              ],
+              "contact_region_center_xyz_m": [
+                0.0031,
+                -0.0854,
+                0.888
+              ]
+            }
+          }
+        }
+      },
+      "broom": {
+        "all_samples": 145,
+        "tested_broom_geometry": [
+          "broom-wooden-shaft",
+          "broom-bindings",
+          "broom-bristle-tail"
+        ],
+        "regions_with_intersecting_triangles": {
+          "Thigh_L/broom-wooden-shaft": {
+            "frames_with_overlap": 80,
+            "first_and_last_frame": [
+              0,
+              48
+            ],
+            "deepest_frame": 35.6,
+            "deepest_sample": {
+              "overlap_pairs": 6,
+              "lowest_body_surface_clearance_mm": -1.42,
+              "contact_point_xyz_m": [
+                0.0097,
+                -0.0976,
+                0.8824
+              ],
+              "contact_region_center_xyz_m": [
+                0.013,
+                -0.1142,
+                0.8866
+              ]
+            }
+          },
+          "Thigh_R/broom-wooden-shaft": {
+            "frames_with_overlap": 80,
+            "first_and_last_frame": [
+              0,
+              48
+            ],
+            "deepest_frame": 35.6,
+            "deepest_sample": {
+              "overlap_pairs": 4,
+              "lowest_body_surface_clearance_mm": -1.42,
+              "contact_point_xyz_m": [
+                0.0097,
+                -0.0976,
+                0.8824
+              ],
+              "contact_region_center_xyz_m": [
+                0.0031,
+                -0.0858,
+                0.8856
+              ]
+            }
+          }
+        }
+      },
+      "land": {
+        "all_samples": 118,
+        "tested_broom_geometry": [
+          "broom-wooden-shaft",
+          "broom-bindings",
+          "broom-bristle-tail"
+        ],
+        "regions_with_intersecting_triangles": {
+          "Thigh_L/broom-wooden-shaft": {
+            "frames_with_overlap": 7,
+            "first_and_last_frame": [
+              0,
+              2
+            ],
+            "deepest_frame": 0,
+            "deepest_sample": {
+              "overlap_pairs": 5,
+              "lowest_body_surface_clearance_mm": -0.21,
+              "contact_point_xyz_m": [
+                0.0097,
+                -0.0972,
+                0.8848
+              ],
+              "contact_region_center_xyz_m": [
+                0.0147,
+                -0.1043,
+                0.8853
+              ]
+            }
+          },
+          "Thigh_R/broom-wooden-shaft": {
+            "frames_with_overlap": 7,
+            "first_and_last_frame": [
+              0,
+              2
+            ],
+            "deepest_frame": 0,
+            "deepest_sample": {
+              "overlap_pairs": 3,
+              "lowest_body_surface_clearance_mm": -0.21,
+              "contact_point_xyz_m": [
+                0.0097,
+                -0.0972,
+                0.8848
+              ],
+              "contact_region_center_xyz_m": [
+                0.0031,
+                -0.0854,
+                0.888
+              ]
+            }
+          }
+        }
+      }
+    },
+    "palm_vs_clothing_per_clip": {
+      "broom": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "cast": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "idle": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "jump": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "land": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "mount": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "run": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "sit": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "swim": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "walk": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      },
+      "wave": {
+        "intersecting_pose_count": 0,
+        "worst_frame_side_triangle_count": null
+      }
+    }
+  }
+}
