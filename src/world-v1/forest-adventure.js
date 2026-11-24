@@ -30,7 +30,7 @@ export function buildForestAdventureConfig({environment={},route=DEFAULT_PATH}={
 export function createForestAdventure(time,config={}){
  if(!Number.isFinite(time))throw new TypeError('Forest adventure requires an authoritative clock');
  const layout=config.layout??buildForestAdventureConfig(config),home=layout.home??{x:-274,y:8.82,z:-358};
- return{regionId:'forest',ownerId:config.playerId??null,layout,stage:0,total:TOTAL,phase:PHASES[0],startedAt:time,updatedAt:time,checkpoint:layout.entry?copy(layout.entry):null,observed:[],observation:0,trust:0,offered:false,carryBerry:true,pending:null,gate:0,failures:0,cooldownUntil:time,alarmedUntil:time,reactions:{},shadowUntil:time,notice:layout.available?'观察地面的两组兽踪：松开 Shift，靠近并面向足迹。':layout.reason,beast:{position:copy(home),yaw:Math.PI/2,clip:'idle',clipAt:time,moving:false,waiting:false,affinity:0},_previous:null,_speedSamples:[],_trail:[],_escortDistance:0,_lastStageAt:time,_feedApplied:false,_alarmCount:0};
+ return{regionId:'forest',ownerId:config.playerId??null,layout,stage:0,total:TOTAL,phase:PHASES[0],startedAt:time,updatedAt:time,checkpoint:layout.entry?copy(layout.entry):null,observed:[],observation:0,trust:0,offered:false,carryBerry:true,pending:null,gate:0,failures:0,cooldownUntil:time,alarmedUntil:time,reactions:{},shadowUntil:time,notice:layout.available?'观察地面的两组兽踪：松开加速键，靠近并面向足迹。':layout.reason,beast:{position:copy(home),yaw:Math.PI/2,clip:'idle',clipAt:time,moving:false,waiting:false,affinity:0},_previous:null,_speedSamples:[],_trail:[],_escortDistance:0,_lastStageAt:time,_feedApplied:false,_alarmCount:0};
 }
 function vineState(state,gate,time,dayMode){const cooled=state.reactions[gate.id]??0;if(time<cooled)return{phase:'cooled',secondsRemaining:cooled-time};const cycle=dayMode==='night'?5.2:6.4,t=((time-state.startedAt+gate.phaseOffset)%cycle+cycle)%cycle;return{phase:t<1.2?'warning':t<2.6?'sweeping':'safe',secondsRemaining:t<1.2?1.2-t:t<2.6?2.6-t:cycle-t};}
 function clip(state,name,time){if(state.beast.clip!==name){state.beast.clip=name;state.beast.clipAt=time;}}
@@ -70,17 +70,17 @@ export function advanceForestAdventure(state,player,time,{environment={},dayMode
  if(pending){
   const range=pending.kind==='forest-feed'?1.55:3.2;
   if(!grounded||!pending.applied&&(player.action?.id!==pending.actionId||player.action?.cancelled)||(player.travelEpoch??0)!==pending.travelEpoch||near>range+.03){state.pending=null;clip(state,'idle',time);state.notice='它收回了头。慢慢靠近，再试着递给它。';}
-  else if(!pending.applied&&time>=pending.effectAt&&time<=pending.effectAt+.3){pending.applied=true;player.action.forestContactApplied=true;if(pending.kind==='forest-offer'){state.offered=true;state.notice='它闻到了月莓。松开 Shift，在它身边慢行或停步，让它安心。';}else state._feedApplied=true;}
+  else if(!pending.applied&&time>=pending.effectAt&&time<=pending.effectAt+.3){pending.applied=true;player.action.forestContactApplied=true;if(pending.kind==='forest-offer'){state.offered=true;state.notice='它闻到了月莓。松开加速键，在它身边慢行或停步，让它安心。';}else state._feedApplied=true;}
   else if(!pending.applied&&time>pending.effectAt+.3){state.pending=null;clip(state,'idle',time);state.notice='这次递食没有实际接触，请再试一次。';}
   if(state.pending&&time>=pending.endAt){state.pending=null;if(state._feedApplied){stage(state,4,time);state.carryBerry=false;clip(state,'celebrate',time);state.notice='苔角灵兽安心归巢！返回守林人领取森林印记。';return finish(state,time,dayMode);}}
  }
  if(state.stage===0){
   const index=state.observed.length,target=state.layout.tracks[index];if(target&&grounded&&v<=4.5&&horizontal(player.position,target.position)<=target.radius&&continuous){const look=worldLookDirection(player.yaw||0,0),dx=target.position.x-player.position.x,dz=target.position.z-player.position.z,d=Math.hypot(dx,dz),facing=d<.65||(look.x*dx+look.z*dz)/d>.35;if(facing){state.observation+=dt;if(state.observation>=1.1){state.observed.push(index);state.observation=0;state.notice=index===0?'发现苔光爪印，继续沿步道寻找第二组。':'两组兽踪吻合。前方就是苔角灵兽，慢行靠近并递出月莓。';if(index===1)stage(state,1,time);}}else state.observation=Math.max(0,state.observation-dt);}else state.observation=Math.max(0,state.observation-dt*.6);
  }else if(state.stage===1&&state.offered){
-  if(v>5.8&&near<9){state.alarmedUntil=time+1.4;state.trust=Math.max(0,state.trust-.65*dt);clip(state,'startle',time);state.notice='跑得太快会惊动它。松开 Shift，停一小会儿。';}
+  if(v>5.8&&near<9){state.alarmedUntil=time+1.4;state.trust=Math.max(0,state.trust-.65*dt);clip(state,'startle',time);state.notice='跑得太快会惊动它。松开加速键，停一小会儿。';}
   else if(grounded&&continuous&&near<5.2&&near>.65&&time>=state.alarmedUntil){state.trust+=dt;clip(state,'sniff',time);state.beast.yaw=directionTo(state.beast.position,player.position);if(state.trust>=(dayMode==='night'?3.5:2.5)){stage(state,2,time);state.checkpoint=copy(state.layout.home);state._trail=[copy(player.position)];state.notice='它愿意跟着你了！向根巢慢行，经过两道荧藤；绿色时通过，橙色预警时等待。';}}
  }else if(state.stage===2){
-  if(v>5.8&&near<10){state.alarmedUntil=time+1.4;state.notice='它被奔跑惊动了。松开 Shift，等它重新跟上。';clip(state,'startle',time);}
+  if(v>5.8&&near<10){state.alarmedUntil=time+1.4;state.notice='它被奔跑惊动了。松开加速键，等它重新跟上。';clip(state,'startle',time);}
   state.beast.waiting=near>11||time<state.alarmedUntil;const nextGate=state.layout.gates[state.gate],hazard=nextGate&&vineState(state,nextGate,time,dayMode);
   if(nextGate&&hazard.phase==='sweeping'&&horizontal(player.position,nextGate.position)<nextGate.hazardRadius&&Math.abs(player.position.y-nextGate.position.y)<1.2)return finish(state,time,dayMode,{failure:fail(state,time,'荧藤伸出了枝条，请等绿色窗口，或用水与冰安抚',environment)});
   if(continuous){const last=state._trail.at(-1);if(!last||horizontal(last,player.position)>.25)state._trail.push(copy(player.position));while(state._trail.length>240)state._trail.shift();state._escortDistance+=horizontal(previous.position,player.position);}

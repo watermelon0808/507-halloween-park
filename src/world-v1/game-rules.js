@@ -112,7 +112,7 @@ export function startWorldAction(state,message,time,environment={}){
   }else if(kind==='dive'){
     if(!['swim','dive'].includes(p.mode))return fail('需要先进入水域。');phases={windup:.45,active:.65,recovery:.3};details.targetMode=p.mode==='swim'?'dive':'swim';
   }else if(p.mode==='fly'){
-    const ground=getWorldSurface(p.position,environment);if(!ground||p.position.y-ground.height>12||getWaterVolume({...p.position,y:ground.height})||blockAt({...p.position,y:ground.height},environment.colliders??[],.35,1.8))return fail('先飞到安全陆地上方，按 Ctrl 降到离地十二米内，再按 F 降落。');
+    const ground=getWorldSurface(p.position,environment);if(!ground||p.position.y-ground.height>12||getWaterVolume({...p.position,y:ground.height})||blockAt({...p.position,y:ground.height},environment.colliders??[],.35,1.8))return fail('先飞到安全陆地上方，按 T 降到离地十二米内，再按 F 降落。');
     actualKind='broom-land';const duration=Math.max(.9,(p.position.y-ground.height)/3);phases={windup:duration,active:.15,recovery:.75};details.target={...p.position,y:ground.height};details.landingSpeed=(p.position.y-ground.height)/duration;
   }else{
     if(p.mode!=='walk'||!p.grounded||isInDryCityAir(p.position)||p.giantUntil>time)return fail('这里无法骑上扫帚。');actualKind='broom-takeoff';phases={windup:1.05,active:.8,recovery:.2};

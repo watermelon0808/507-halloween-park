@@ -6,7 +6,7 @@ import {createWorldSessionIdentity} from '../src/world-v1/session-identity.js';
 import {createWorldNetworkReceiver,worldNetworkProtocols} from '../src/world-v1/network-transport.js';
 import {createWorldClock,createWorldPrediction} from '../src/world-v1/motion.js';
 import {createWorldPlayer} from '../src/world-v1/game-rules.js';
-import {worldControlIntent} from '../src/world-v1/control-intent.js';
+import {WORLD_SPRINT_CODE,worldControlIntent} from '../src/world-v1/control-intent.js';
 
 // Execute the actual connection/disconnection functions and actual entry button
 // handler with WebSocket/DOM/render-resource boundaries controlled. This does
@@ -50,7 +50,7 @@ function fixture(){
 
 test('actual close pauses movement, clears host/self/actors/FP and offers reconnect without loading scenery again',async()=>{
  const f=fixture(),socket=await f.start('old');assert.equal(f.ctx.playing,true);assert.equal(f.$('#host-controls').hidden,false);
- f.ctx.keys.add('KeyW');f.ctx.keys.add('ShiftLeft');f.ctx.keys.add('Space');f.ctx.inputSeq=77;f.ctx.jumpRequestSerial=9;f.ctx.firstHands.group.visible=true;f.ctx.broomView.visible=true;f.ctx.dialogs[0].open=true;
+ f.ctx.keys.add('KeyW');f.ctx.keys.add(WORLD_SPRINT_CODE);f.ctx.keys.add('Space');f.ctx.inputSeq=77;f.ctx.jumpRequestSerial=9;f.ctx.firstHands.group.visible=true;f.ctx.broomView.visible=true;f.ctx.dialogs[0].open=true;
  f.ctx.seenActions.add('old-action');f.ctx.seenShows.add('old-show');const oldPrediction=f.ctx.prediction,oldClock=f.ctx.worldClock;
  socket.close();
  assert.equal(f.ctx.playing,false);for(const key of ['self','predicted','network','hostId','pendingAuthorityPlayer','ws'])assert.equal(f.ctx[key],null,key);

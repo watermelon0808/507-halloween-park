@@ -7,7 +7,7 @@ import {traceWorldRay} from './game-rules.js';
 import { createClientProfiler } from './client-performance.js';
 import {createWorldNetworkReceiver,worldNetworkProtocols} from './network-transport.js';
 import {createWorldSessionIdentity} from './session-identity.js';
-import {worldControlIntent} from './control-intent.js';
+import {isWorldShortcut,WORLD_DESCEND_CODE,WORLD_SPRINT_CODE,worldControlIntent} from './control-intent.js';
 import { createActorPoseVisibility, hasFishingPose, writeText, placeLabel } from './actor-work.js';
 import { getInviteDetails } from './invite.js';
 import { createSkillHud } from './skill-hud.js';
@@ -47,8 +47,9 @@ const elements=new Map(),$=s=>{let node=elements.get(s);if(!node){node=document.
 const cpu=createClientProfiler({enabled:params.has('review')||params.has('profile')});
 const quality=localStorage.getItem('world-v1-quality')||'medium';$('#quality').value=quality;
 const keys=new Set(),actors=new Map(),npcActors=new Map(),seenActions=new Set(),seenShows=new Set();
-const heldControlCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space','ControlLeft','ControlRight','KeyT','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
-const movementControlCodes=new Set([...heldControlCodes].filter(code=>!code.startsWith('Arrow')));
+const movementControlCodes=new Set(['KeyW','KeyA','KeyS','KeyD','Space',WORLD_DESCEND_CODE,WORLD_SPRINT_CODE]);
+const lookControlCodes=new Set(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight']);
+const editableTarget=target=>target?.isContentEditable||!!target?.closest?.('input,select,textarea');
 let movementEdgeSeq=0,movementSignature='0:0:0:0',jumpRequestSerial=0;
 const skillHud=createSkillHud($('#skills'));
 const sceneLoadStates=new Map();let entryBar=0,travelRequest=0,activeTravel=null;
@@ -165,16 +166,28 @@ document.addEventListener('mousemove',e=>{if(document.pointerLockElement===$('#g
 document.addEventListener('pointerlockchange',()=>{endLookDrag();if(document.pointerLockElement!==$('#game'))stopControls();updateLookHint();});
 document.addEventListener('pointerlockerror',pointerLockFallback);
 addEventListener('blur',stopControls);
+addEventListener('pagehide',stopControls);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopControls();});
+document.addEventListener('focusin',e=>{if(editableTarget(e.target))stopControls();});
+document.addEventListener('compositionstart',stopControls);
 updateLookHint();
 addEventListener('keydown',e=>{
- if(!playing||e.target.matches('input,select,textarea'))return;
- if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();
- if(e.repeat){if(heldControlCodes.has(e.code)&&!anyDialog()&&document.hasFocus()&&!document.hidden&&!keys.has(e.code)){synchronizeInputEdge();keys.add(e.code);if(movementControlCodes.has(e.code))flushInputEdge();}return;}
+ if(!playing||document.hidden||!document.hasFocus()||editableTarget(e.target)||e.defaultPrevented)return;
+ if(isWorldShortcut(e)){if(keys.size||rightAim)stopControls();return;}
+ const dialogOpen=anyDialog(),activatesButton=e.code==='Space'&&e.target?.closest?.('button,a[href],[role="button"]');
+ if(!dialogOpen&&!activatesButton&&(e.code==='Space'||lookControlCodes.has(e.code)))e.preventDefault();
+ // Key repeats from a hold that began before blur or a dialog must not resume movement.
+ if(e.repeat)return;
  if(e.code==='KeyM'){if($('#map').open)$('#map').close();else openDialog('#map');return;}
- if(e.code==='Escape'){if(predicted?.paradePhoto?.active){send({type:'interact',npcId:'parade-photo-cancel'});photoCameraUntil=0;}release();return;}if(anyDialog())return;
- if(movementControlCodes.has(e.code)&&!keys.has(e.code))synchronizeInputEdge();
- const fresh=!keys.has(e.code);keys.add(e.code);if(fresh&&['KeyW','KeyA','KeyS','KeyD'].includes(e.code)&&!rightAim)lookAim=false;if(fresh&&movementControlCodes.has(e.code))flushInputEdge();
+ if(e.code==='Escape'){if(predicted?.paradePhoto?.active){send({type:'interact',npcId:'parade-photo-cancel'});photoCameraUntil=0;}release();return;}
+ if(dialogOpen||activatesButton)return;
+ const movement=movementControlCodes.has(e.code);
+ if((movement||lookControlCodes.has(e.code))&&!keys.has(e.code)){
+  if(movement)synchronizeInputEdge();
+  keys.add(e.code);
+  if(['KeyW','KeyA','KeyS','KeyD'].includes(e.code)&&!rightAim)lookAim=false;
+  if(movement)flushInputEdge();
+ }
  if(e.code==='KeyV')toggleView();
  else if(e.code==='KeyQ'&&predicted?.ride)endRide();
  else if(e.code==='KeyQ'&&predicted?.quidditch)quidditchCommand('leave');
@@ -286,7 +299,7 @@ function updateQuidditchHud(time){
  const team=member.team==='amber'?'琥珀队':'紫月队',role=member.role==='seeker'?'找球手':'攻守手',seconds=Math.max(0,Math.ceil(q.status==='countdown'?q.startAt-time:q.secondsRemaining));
  const clock=q.status==='countdown'?'起飞准备 '+seconds+' 秒':q.status==='running'?`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`:q.status==='complete'?q.winner==='draw'?'本场平局':(q.winner==='amber'?'琥珀队':'紫月队')+'获胜':'等待开赛';
  writeText($('#quidditch-score'),`镜湖 3V3 · ${q.scores.amber} : ${q.scores.violet} · ${clock}`);
- writeText($('#quidditch-role'),team+' · '+role+(q.status==='complete'?' · 飞回岸边，F 降落后找裁判领奖':!member.entered?' · F 起飞，进入球场亮线内':' · Shift 加速，移动中也能投球'));
+ writeText($('#quidditch-role'),team+' · '+role+(q.status==='complete'?' · 飞回岸边，F 降落后找裁判领奖':!member.entered?' · F 起飞，进入球场亮线内':' · Y 加速，移动中也能投球'));
  const held=q.quaffle.ownerId===member.slotId,live=q.status==='running'&&member.entered;
  for(const b of panel.querySelectorAll('[data-quidditch]')){const a=b.dataset.quidditch;b.hidden=a==='start'?q.captainId!==self?.id||!['lobby','complete'].includes(q.status):a==='catch-snitch'?member.role!=='seeker':['throw','pass','reach'].includes(a)?member.role!=='chaser':false;b.disabled=a==='leave'?false:a==='start'?false:!live||(['throw','pass'].includes(a)?!held:a==='reach'?held:a==='catch-snitch'?!q.snitch.visible:false);}
 }
@@ -443,7 +456,7 @@ function frame(t){
   const region=stage.getRegion(predicted.position);writeText($('#region'),api.world.park&&region==='common'&&predicted.position.z>0?'入园广场':label(region));writeText($('#time-label'),dayMode==='night'?'万圣夜 · 奇幻夜游':'白昼 · 自由游园');
   if(time>=paradeStatusAt){paradeStatusAt=time+.25;const event=dayMode==='night'&&getParadeState(network?.parade,time),node=$('#parade-status');node.hidden=!event||event.phase==='finished';if(!node.hidden){const text=event.phase==='announcement'?`百鬼夜行 · ${Math.ceil(event.secondsUntilStart)} 秒后开场`:`百鬼夜行 · ${event.phase==='finale'?'谢幕':'主街巡游中'}`;writeText(node,text);}}
   const quest=predicted.quest,q=quest?.active,task=q&&WORLD_REGION_TASKS[q.regionId];writeText($('#objective-text'),task?`${task.name} ${q.stage}/${q.total} · ${q.stage===q.total?'返回向导交回记录':q.challenge?.notice||task.brief}`:api.world.park&&region==='common'&&predicted.position.z>0?'左侧换装室，前方双塔城门 · 走近迎宾员按 E 交谈':'靠近工作人员，按 E 交谈与参加项目');
-  const r=predicted.ride,remaining=r?Math.max(0,Math.ceil((r.startAt||time)+(api.rideDefs?.[r.id]?.duration||0)-time)):0;writeText($('#ride-state'),r?(r.phase==='boarding'?(time<r.boardAt?'候乘 · 空载设施回站 '+Math.max(0,Math.ceil(r.boardAt-time))+' 秒':'正在沿入口登乘'):r.phase==='exiting'?'起身与离场':r.phase==='seated'?`等待发车 · ${Math.max(0,Math.ceil(r.startAt-time))} 秒`:`运行中 · 剩余 ${remaining} 秒 · V 切换视角`):predicted.mode==='fly'?'扫帚飞行 · Shift 加速 · Space 上升 / Ctrl 下降':predicted.mode==='dive'?'水下探索 · Shift 加速 · Space 上游 / Ctrl 下潜':'');
+  const r=predicted.ride,remaining=r?Math.max(0,Math.ceil((r.startAt||time)+(api.rideDefs?.[r.id]?.duration||0)-time)):0;writeText($('#ride-state'),r?(r.phase==='boarding'?(time<r.boardAt?'候乘 · 空载设施回站 '+Math.max(0,Math.ceil(r.boardAt-time))+' 秒':'正在沿入口登乘'):r.phase==='exiting'?'起身与离场':r.phase==='seated'?`等待发车 · ${Math.max(0,Math.ceil(r.startAt-time))} 秒`:`运行中 · 剩余 ${remaining} 秒 · V 切换视角`):predicted.mode==='fly'?'扫帚飞行 · Y 加速 · Space 上升 / T 下降':predicted.mode==='dive'?'水下探索 · Y 加速 · Space 上游 / T 下潜':'');
   $('#ride-exit').hidden=!r;$('#ride-exit').disabled=predicted.action?.kind==='ride-recall';recallOpacityDrawn=recallCoverFrame?1:rideRecallOpacity(predicted.action,time);$('#ride-recall-screen').style.opacity=recallOpacityDrawn;
   const shown=prediction.presentation(),currentPosition=audioPosition.set(shown.x,shown.y,shown.z),speed=previousSelfPosition?currentPosition.distanceTo(previousSelfPosition)/Math.max(.001,dt):0,dy=previousSelfPosition?currentPosition.y-previousSelfPosition.y:0;if(!previousSelfPosition)previousSelfPosition=new THREE.Vector3();previousSelfPosition.copy(currentPosition);
   audio.update({rideId:r?.id||null,phase:r?.phase==='exiting'?'finished':r?.phase||'idle',speed:Math.min(1,speed/32),stage:dy>0&&speed<8?'lift':''});
