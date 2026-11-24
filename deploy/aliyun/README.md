@@ -111,3 +111,33 @@ verify-internal-k2.mjs供安装后的云端内部检查使用，不启动或修�
 同次只读检查确认Node实际路径为/usr/local/bin/node，npm实际路径为/usr/local/lib/node_modules/npm/bin/npm-cli.js，Node不位于/home下。以上只证明分片接收完整及这两条程序路径，不代表合并归档、云端安装或游戏服务验收已经完成。
 
 本阶段尚未运行install-internal-k2.sh，等待安装动作确认；没有新建游戏服务或修改Caddy、AI、DNS、防火墙。ICP备案状态仍未确认，域名尚未作为游戏公网入口启用。后续先安装仅监听127.0.0.1:18796的独立服务，再执行HTTP/API及双WS内部检查；备案、HTTPS/WSS、浏览器与大陆和香港设备复测分别验收。现有公网K2继续保留，K3与新美术不随本包发布。
+
+## 9. 正式服自动发布
+
+正式服从私有仓库的 `production` 分支读取已冻结的游戏包清单。向 `main` 推送开发代码和美术稿可以继续照常备份。`production` 已推送 S2 基线，清单包含 850 个文件。阿里云定时器启用后，每分钟检查分支，逐文件验证哈希，向 Git LFS 请求服务器缺少的文件。每个通过校验的候选版本放在独立目录。
+
+上线前在服务器内部测试入口、静态资源、模型下载和七人房间。检查通过后，切换 `current` 并重启游戏进程，再验证正式 HTTPS 和 WSS。公网验证失败会尝试恢复旧版本并复验。换版或回滚会让正在游玩的连接短暂中断。旧版文件保留在服务器上。
+
+生成并验证新的冻结版后，用实际版本号和发布清单 SHA 执行以下命令。
+
+```powershell
+node tools/package-world-v1-cloud.mjs --build=<BUILD> --publication-sha256=<SHA256> --origin=https://denghaonan.cn --apply
+node deploy/aliyun/prepare-domain-package.mjs .runtime/world-v1-cloud/<BUILD>
+node deploy/aliyun/stage-production.mjs .runtime/world-v1-cloud/<BUILD> --push
+```
+
+要通过 GitHub 恢复指定版本，将旧 `production` 提交的清单重新发布。历史提交会保留。
+
+```powershell
+node deploy/aliyun/stage-production.mjs --rollback <PRODUCTION_COMMIT> --push
+```
+
+定时器启用后，也可在阿里云命令助手用 root 查看状态或直接回滚到上一版。末尾加上保留目录名可指定版本。
+
+```sh
+python3 /srv/twilight-park/ops/production/production.py status
+python3 /srv/twilight-park/ops/production/production.py rollback
+journalctl -u twilight-park-production.service -n 60 --no-pager
+```
+
+首装需要在阿里云执行 `bootstrap-production.sh`，把它生成的公钥登记为 GitHub 仓库的只读 Deploy Key，再把 `production.py`、`verify-release.mjs` 和激活脚本安全传到服务器。执行 `activate-production.sh` 会先确认当前 S2 和 GitHub 上的 S2 哈希匹配，再启用定时器。目前分支与工具已就绪，实际云端激活仍待通过命令助手完成。
