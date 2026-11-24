@@ -24,7 +24,7 @@ import {createPhotoCameraProxy} from './photo-camera-proxy.js';
 import {createSpiritSystem} from './spirit-system.js';
 import {createTemplateTextureCache} from './template-textures-g1.js';
 import {calibratedAuthoredMarker,calibrateAuthoredDiffuser} from './authored-lighting.js';
-import {removeLegacySkyVisualsH,updateSkyVisibilityH} from './sky-world-view-h.js';
+import {removeClosedSkyVisuals,removeLegacySkyVisualsH,scopedSkyAtmosphere,updateSkyVisibilityH} from './sky-world-view-h.js';
 import {shareWorldMaterial} from './material-cache.js';
 import {releasePreparedModelParser} from './model-lifetime.js';
 import {freezeAuthoredMatrices} from './authored-transforms.js';
@@ -93,7 +93,9 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  }
  async function prewarmTextures(root){let start=performance.now();const textures=new Set();root.traverse(n=>{if(!n.isMesh)return;for(const m of[n.material].flat())for(const value of Object.values(m))if(value?.isTexture)textures.add(value);});for(const t of textures){if(warmedTextures.has(t))continue;renderer.initTexture(t);warmedTextures.add(t);if(performance.now()-start>4){await new Promise(resolve=>setTimeout(resolve,0));start=performance.now();}}}
  async function prepare(gltf,id){
-  removeLegacySkyVisualsH(gltf,id,world?.skyWorld,{sanitize:THREE.PropertyBinding.sanitizeNodeName});
+  const detached=new Set();
+  if(world?.parkScope?.id==='main')removeClosedSkyVisuals(gltf,id,detached);
+  else removeLegacySkyVisualsH(gltf,id,world?.skyWorld,{sanitize:THREE.PropertyBinding.sanitizeNodeName});
   gltf.scene.traverse(n=>{for(const m of[n.material].flat())if(m)for(const t of Object.values(m))if(t?.isTexture)t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);});await templateTextures.share(gltf);
   if(id.startsWith('npc-')||['forest-adventure','adventure-academy','element-projectiles','quidditch-f'].includes(id)||id.startsWith('parade-cast-')||world?.templateAssetIds?.includes(id)){gltf.scene.visible=false;await prewarmTextures(gltf.scene);await post.compileAsync(gltf.scene,camera,scene);packs.set(id,gltf);return gltf;}
   if(id==='spirits'){
@@ -145,8 +147,9 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   const sourceVisibility=gltf.scene.visible;gltf.scene.visible=false;gltf.scene.userData.authoredSource=true;scene.add(gltf.scene);packs.set(id,gltf);
   if(PHOTO_PROP_IDS.has(id))syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);
   if(world[id]&&(['festival','icons','seasonal'].includes(id)||world.park?.components?.includes(id)||world.life?.components?.includes(id)||world.streets?.components?.includes(id)||world.skyWorld?.bootstrapAssets?.includes(id)||world.skyWorld?.nearAssets?.includes(id))){
-   if(world.spirits)spirits.registerAmbient(gltf.scene,world[id]);
-   atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,world[id],{reducedMotion,hiddenAnimationTypes:world.spirits?['ghost']:[],nightEmissionMultiplier:world.park?.components?.includes(id)?1:2.1}));
+   const layout=scopedSkyAtmosphere(world[id],detached,THREE.PropertyBinding.sanitizeNodeName);
+   if(world.spirits)spirits.registerAmbient(gltf.scene,layout);
+   atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,layout,{reducedMotion,hiddenAnimationTypes:world.spirits?['ghost']:[],nightEmissionMultiplier:world.park?.components?.includes(id)?1:2.1}));
   }
   if(gltf.animations.length){const mixer=new THREE.AnimationMixer(gltf.scene);const actions=gltf.animations.map(c=>mixer.clipAction(c).play());ridePacks.set(id.replace('ride-',''),{gltf,mixer,actions});}
   // Register only camera-relevant canvas before the existing awaited shader
@@ -185,7 +188,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
    reflectionUpdate=createFrameReflectionUpdate(water.onBeforeRender);water.onBeforeRender=reflectionUpdate.render;
   }
  }
- async function init(data){world=data;templateTextures.registerExternal(world.externalTextures);validatePhotoProps(world);const waterPromise=load('terrain-water');
+ async function init(data){world=data;const mainParkOnly=world.parkScope?.id==='main';if(mainParkOnly)scene.remove(skyBounce,skyBounce.target);templateTextures.registerExternal(world.externalTextures);validatePhotoProps(world);const waterPromise=load('terrain-water');
   // Landmark preview lights were authored for Cycles. Their converted WebGL
   // fill must preserve the stone/metal below the emissive inlays, not clip it.
   const styleLights=world.seasonal?(world.seasonal.lightMarkers||[]):[...(world.festival?.lightMarkers||[]),...(world.icons?.lightMarkers||[])];
@@ -193,8 +196,8 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   const architectureLights=lightLayouts.flatMap(layout=>layout.lightMarkers);
   for(const layout of lightLayouts)streetLight.registerLayout(layout);
   const sportsWashes=(world.quidditch?.art?.authoredWashes||[]).map(m=>({...m,position:m.game,mode:'night',candela:m.runtimeCandela,dayCandela:0,range:m.runtimeRange,landmark:true}));
-  const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights,...sportsWashes];
-  for(const candidate of candidates){const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
+  const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights,...sportsWashes,...(world.parkMarket?.lights||[])];
+  for(const candidate of candidates){if(mainParkOnly&&(candidate.region==='sky'||candidate.id?.startsWith('icon-sky-')))continue;const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
   const additions=world.seasonal?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons'];
   await Promise.all(bootstrapAssetIds(world).filter(id=>id!=='terrain-water').map(load));installWater(await waterPromise);spirits.setReducedMotion(reducedMotion);initialized=true;
   // A distant floating landmass needs its skyline as well as its underside.
@@ -203,7 +206,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  }
  async function loadArrival(region,extra=[]){await Promise.all(arrivalAssetIds(world,region,extra).map(load));}
  function getRegion(position){
-  return visitorRegion(position);
+  return world?.parkScope?.id==='main'?'common':visitorRegion(position);
  }
  async function stream(position,force=false){
   if(!world||!initialized)return;streamClock++;if(!force&&streamClock%50)return;

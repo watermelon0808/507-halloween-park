@@ -42,6 +42,7 @@ import {selectNPCFocusH,stripNPCPromptH} from './npc-focus-h.js';
 import {loadQuidditchFView} from './quidditch-view-f.js';
 import {isInQuidditchF} from './quidditch-f.js';
 import {entranceStaff} from './load-plan.js';
+import {createBossTableView,loadParkMarketView} from './park-market-view.js';
 
 const elements=new Map(),$=s=>{let node=elements.get(s);if(!node){node=document.querySelector(s);if(node)elements.set(s,node);}return node;},params=new URLSearchParams(location.search);
 const cpu=createClientProfiler({enabled:params.has('review')||params.has('profile')});
@@ -93,6 +94,8 @@ const now=()=>worldClock.now(performance.now());
 let baseEnvironment={colliders:[],walkSurfaces:[],rides:{}};
 const environment=()=>getWorldEnvironment(baseEnvironment,dayMode);
 const send=message=>{const connection=sessionIdentity.current();if(connection?.welcomed&&connection.socket===ws&&ws?.readyState===WebSocket.OPEN)ws.send(JSON.stringify(message));};
+let marketView;
+const bossTableView=createBossTableView({dialog:$('#boss-table'),send:message=>send({type:'park-boss',...message})});
 const quidditchCommand=action=>send({type:'quidditch',action});
 for(const b of document.querySelectorAll('[data-quidditch]'))b.onclick=()=>quidditchCommand(b.dataset.quidditch);
 async function ensureQuidditch(){if(!api?.world.quidditch||quidditchView||quidditchLoading||quidditchFailed)return;quidditchLoading=true;try{quidditchView=await loadQuidditchFView({stage,world:api.world,onNote:notify});await quidditchView?.ready;await quidditchView?.prewarm?.();}catch(error){quidditchFailed=true;console.error('Quidditch view failed',error);notify('飞行赛场加载失败，请刷新重试。');}finally{quidditchLoading=false;}}
@@ -221,6 +224,10 @@ function resetWorldSession(){
  rideCamera.update(null,null,0);travelRequest++;activeTravel=null;seenActions.clear();seenShows.clear();namedStates.clear();castStates=[];
  for(const rack of fireworkRacks)rack.removeFromParent();fireworkRacks=[];effects.reset();fireworksAudio.setShow({id:'session-reset'},[]);audio.stop();
  firstHands&&(firstHands.group.visible=false);if(firstHands)delete firstHands.group.userData.indoorRelease;broomView?.update(false,now());
+ if(api?.world.parkMarket){
+  marketView?.update([],0);
+  $('#park-wallet').hidden=true;
+ }
  lakeView?.update(now(),null,false);combatView?.update(now(),null);cameraSoftFade.update(null,cameraHead,1,1);
  for(const dialog of dialogs)if(dialog.open)dialog.close();
  clearTimeout(noticeTimer);noticeExpiresAt=0;$('#notice').hidden=true;
@@ -243,11 +250,24 @@ function connect(){
   const sendLocal=message=>{if(sessionIdentity.isCurrent(connection)&&socket.readyState===WebSocket.OPEN)socket.send(JSON.stringify(message));};
   const stop=(error,code=1007)=>{clearTimeout(joinTimer);receiver?.close();if(!sessionIdentity.isCurrent(connection))return;disconnectWorldSession(connection,error.message);fail(error);try{socket.close(code,'Game session ended');}catch{}};
   joinTimer=setTimeout(()=>stop(new Error('入园连接超时，资源已保留，请点击重新连接'),1000),30000);
-  socket.onopen=()=>{if(!sessionIdentity.isCurrent(connection))return;joinSentAt=performance.now();sendLocal({type:'join',room,name:$('#player-name').value.trim()||'游园同学'});};
+  const walletStorage='twilight-park-wallet:'+room;
+  socket.onopen=()=>{
+   if(!sessionIdentity.isCurrent(connection))return;
+   joinSentAt=performance.now();
+   let parkWalletToken;
+   if(api.world.parkMarket)try{parkWalletToken=sessionStorage.getItem(walletStorage);}catch{}
+   sendLocal({type:'join',room,name:$('#player-name').value.trim()||'游园同学',...(parkWalletToken?{parkWalletToken}:{})});
+  };
   receiver=createWorldNetworkReceiver({onMessage:m=>{
    if(!sessionIdentity.isCurrent(connection))return;
    if(m.type==='notice'){if(!welcomed){stop(new Error(m.message||'入园请求未被接受'),1000);return;}notify(m.message);return;}
    if(!welcomed&&m.type!=='welcome')return;
+   if(m.type==='park-boss-open'){
+    openDialog('#boss-table');
+    bossTableView.update(m.parkBoss,m.parkBalance,network?.players??[],self?.id);
+    return;
+   }
+   if(m.type==='park-boss-feedback'){bossTableView.error(m.message);return;}
    if(m.type==='dialogue'){showDialogue(m);return;}
    if(m.type==='impact'){effects.impact(m);return;}
    if(m.type==='cast-state'){castStates=m.characters||[];return;}
@@ -262,6 +282,12 @@ function connect(){
     network=m;namedStates=new Map((m.namedNPCs||[]).map(n=>[n.id,n]));hostId=identity.hostId;dayMode=m.dayMode||dayMode;
     if(m.parkCast)castStates=m.parkCast;
     const players=identity.players,p=identity.player;
+    if(Number.isSafeInteger(m.parkBalance)){
+     if(identity.welcome&&m.parkWalletToken)try{sessionStorage.setItem(walletStorage,m.parkWalletToken);}catch{}
+     $('#park-wallet').hidden=false;
+     writeText($('#park-wallet b'),String(m.parkBalance));
+     bossTableView.update(m.parkBoss,m.parkBalance,players,identity.ownId);
+    }
     if(p){if(self?.travelEpoch!==undefined&&p.travelEpoch!==self.travelEpoch){notify('已抵达。走近工作人员按 E 互动，或打开地图继续游园。',2600);}if(p.action?.kind==='zone-transit'&&p.action.applied&&p.action.id!==lastArrivalAction){lastArrivalAction=p.action.id;if(Number.isFinite(p.action.targetYaw)){yaw=p.action.targetYaw;pitch=.08;lastCamera=false;}}self=p;if(m.type==='welcome'){pendingAuthorityPlayer=null;predicted=prediction.receive(p,environment());}else pendingAuthorityPlayer=p;}
     const shot=m.activities?.parade?.photo?.lastShot;if(shot&&shot.id!==lastPhotoCameraId&&p?.paradePhoto?.photoId===shot.id){lastPhotoCameraId=shot.id;photoCameraUntil=performance.now()+900;}
     for(const player of players)updateNetworkActor(player);
@@ -434,8 +460,14 @@ function updateNPCs(dt,time){
   if(n.role!=='named-character'&&near&&(!state||state.opacity>.5)&&d2<distance){nearest=n;distance=d2;}
   if(d2<(n.avatar?900:144)&&playing){projected.set(p.x,p.y+(n.avatar?(n.height||2.1)+.35:1.2),p.z).project(stage.camera);const visible=projected.z<=1&&projected.z>=-1&&Math.abs(projected.x)<=1&&Math.abs(projected.y)<=1;placeLabel(n.el,visible,(projected.x*.5+.5)*innerWidth,(-projected.y*.5+.5)*innerHeight);}else placeLabel(n.el,false);
  }
+ const pickups=network?.parkPickups??[];
+ marketView?.update(pickups,time);
  const lakeInteraction=lakeView?.interaction(time,dayMode==='night',predicted.position);
- const dynamic=[...(lakeInteraction?[lakeInteraction]:[]),...(castView?.getInteractions()||[]),...(predicted.indoorGamesG?.interactions||[]).map(n=>({...n,interactionRadius:n.radius,prompt:n.name})),...(predicted.indoorGames?.interactions||[]).map(n=>({...n,interactionRadius:n.radius,prompt:n.name}))];const interaction=forestView?.getInteraction(predicted.quest?.active?.challenge);if(interaction)dynamic.push({...interaction,interactionRadius:interaction.radius,prompt:interaction.name});const parade=dayMode==='night'&&activityView?.paradeInteraction(network?.parade,time,predicted.position);if(parade)dynamic.push(parade);const photo=network?.activities?.parade?.photo;if(photo&&['available','countdown','complete'].includes(photo.phase))dynamic.push({id:'parade-photo',name:'巡游合照',position:photo.position,interactionRadius:photo.radius,prompt:photo.phase==='countdown'?'加入合照 · '+Math.max(0,Math.ceil(photo.countdownEndAt-time))+' 秒':'参加巡游终点合照'});
+ const dynamic=[...(marketView?.interactions(pickups)??[]),...(lakeInteraction?[lakeInteraction]:[]),...(castView?.getInteractions()||[]),...(predicted.indoorGamesG?.interactions||[]).map(n=>{
+  const state=predicted.indoorGamesG.games?.find(g=>g.roomId===n.roomId);
+  const price=n.id.endsWith(':start')&&state?.phase!=='rest'?api.world.parkMarket?.indoorPrice:0;
+  return {...n,interactionRadius:n.radius,prompt:n.name+(price?' · '+price+' 游园币':'')};
+ }),...(predicted.indoorGames?.interactions||[]).map(n=>({...n,interactionRadius:n.radius,prompt:n.name}))];const interaction=forestView?.getInteraction(predicted.quest?.active?.challenge);if(interaction)dynamic.push({...interaction,interactionRadius:interaction.radius,prompt:interaction.name});const parade=dayMode==='night'&&activityView?.paradeInteraction(network?.parade,time,predicted.position);if(parade)dynamic.push(parade);const photo=network?.activities?.parade?.photo;if(photo&&['available','countdown','complete'].includes(photo.phase))dynamic.push({id:'parade-photo',name:'巡游合照',position:photo.position,interactionRadius:photo.radius,prompt:photo.phase==='countdown'?'加入合照 · '+Math.max(0,Math.ceil(photo.countdownEndAt-time))+' 秒':'参加巡游终点合照'});
  for(const n of dynamic){const d=Math.hypot(predicted.position.x-n.position.x,predicted.position.y-n.position.y,predicted.position.z-n.position.z);if(d<=n.interactionRadius&&d*d<distance){nearest=n;distance=d*d;}}
  const namedFocus=selectNPCFocusH({player:predicted,candidates:[...npcActors.values()].filter(n=>n.role==='named-character'),namedStates,time,padding:NPC_INTERACTION_PADDING});if(namedFocus&&(namedFocus.distanceSquared<distance||namedFocus.npc.id==='hagrid-creature'&&predicted.npcHeldProp?.kind==='feed'))nearest={...namedFocus.npc,prompt:namedFocus.prompt,canInteract:namedFocus.canInteract};
  nearest=indoorGInteractionAt(api.world.indoorGamesG?.rooms||[],predicted,dynamic)||nearest;
@@ -461,7 +493,7 @@ function frame(t){
   const shown=prediction.presentation(),currentPosition=audioPosition.set(shown.x,shown.y,shown.z),speed=previousSelfPosition?currentPosition.distanceTo(previousSelfPosition)/Math.max(.001,dt):0,dy=previousSelfPosition?currentPosition.y-previousSelfPosition.y:0;if(!previousSelfPosition)previousSelfPosition=new THREE.Vector3();previousSelfPosition.copy(currentPosition);
   audio.update({rideId:r?.id||null,phase:r?.phase==='exiting'?'finished':r?.phase||'idle',speed:Math.min(1,speed/32),stage:dy>0&&speed<8?'lift':''});
   const a=predicted.action;if(a?.element&&time>=a.effectAt&&time<a.endAt&&lastSoundAction!==a.id){lastSoundAction=a.id;audio.feedback(a.element==='ice'?'water':a.element==='shadow'?'damage':a.element);}
-  if($('#map').open)visitorMap?.update(predicted,region);if($('#passport').open&&time>passportAt){passportAt=time+.5;renderVisitorPassport($('#passport-content'),predicted,id=>{$('#passport').close();travel(id);},api?.world);}$('#day-training').hidden=dayMode!=='day'||canCastHere();fireworksAudio.update(time,stage.camera);
+  if($('#map').open)visitorMap?.update(predicted,region);if($('#passport').open&&time>passportAt){passportAt=time+.5;renderVisitorPassport($('#passport-content'),predicted,id=>{$('#passport').close();travel(id);},api?.world);}$('#day-training').hidden=api?.world.parkScope?.id==='main'||dayMode!=='day'||canCastHere();fireworksAudio.update(time,stage.camera);
   const visit=predicted.paradeVisit,duet=network?.activities?.duet,photo=network?.activities?.parade?.photo;if(visit?.active)writeText($('#activity-status'),'巡游同行 '+Math.floor(visit.followSeconds||0)+'/20 秒 · '+(visit.routeStages||0)+'/2 路段'+(visit.paused?' · 请跟上队伍':''));else if(photo?.phase==='countdown')writeText($('#activity-status'),'合照倒计时 '+Math.max(0,Math.ceil(photo.countdownEndAt-time))+' 秒 · '+photo.participantCount+' 人');else if(duet&&Math.hypot(predicted.position.x+50,predicted.position.z+188.1)<18)writeText($('#activity-status'),duet.prompt+' · '+duet.round+'/3');else writeText($('#activity-status'),'');
   const activeG=predicted.indoorGamesG?.games?.find(g=>g.phase!=='complete'&&api.world.indoorGamesG?.rooms.some(r=>r.id===g.roomId&&Math.hypot(predicted.position.x-r.room.x,predicted.position.y-r.room.y,predicted.position.z-r.room.z)<Math.max(18,r.width)));if(activeG)writeText($('#activity-status'),activeG.notice);
   const indoorCue=indoorGTimingCue(activeG,time);$('#indoor-cue').hidden=!indoorCue;if(indoorCue){const busy=activeG.actionPhase==='preparation'||activeG.actionPhase==='contact'||activeG.actionPhase==='recovery';$('#indoor-cue').dataset.ready=String(indoorCue.ready&&!busy);$('#indoor-cue-pointer').style.left=(indoorCue.value*100)+'%';$('#indoor-cue-meter').setAttribute('aria-valuenow',Math.round(indoorCue.value*100));writeText($('#indoor-cue-hint'),busy?'动作进行中，等待收手':indoorCue.hint);}
@@ -488,12 +520,19 @@ async function boot(){
  try{
   const response=await fetch('/api/world');if(!response.ok)throw new Error('场景目录不可用');api=await response.json();if(!api.world?.regions?.length)throw new Error('场景清单不完整');api.npcs||=[];
   if(api.rideDefs)api.world.rides=api.rideDefs;
+  if(api.world.parkScope?.id==='main'){
+   $('#park-build').textContent='TWILIGHT PARK / 主院区试玩 · '+api.world.build;
+   $('#park-entry-scope').textContent='月蚀之夜 · 主院区';
+   $('#map-title').textContent='主院区导览';
+   $('#map-scope').textContent='入口、主街与月湖';
+   $('#map-vertical-legend').hidden=true;
+  }
   baseEnvironment={colliders:api.worldColliders||[],dayColliders:api.dayColliders||[],nightColliders:api.nightColliders||[],walkSurfaces:api.walkSurfaces||[],dayWalkSurfaces:api.dayWalkSurfaces||[],nightWalkSurfaces:api.nightWalkSurfaces||[],rides:api.rideDefs||api.world.rides||{}};
   api.world.runtimeEnvironment=baseEnvironment;
   if(api.world.park?.arrivalSpawn){const[x,y,z]=api.world.park.arrivalSpawn;stage.camera.position.set(x,y+12,z+25);stage.camera.lookAt(0,19,18);}else{stage.camera.position.set(0,9,17);stage.camera.lookAt(0,8,-35);}
    const playerReady=loadPlayerArt({renderer:stage.renderer}).then(art=>{playerArt=art;firstHands=art.createFirstPerson(stage.camera);broomView=firstHands.broomView;});
    const sceneryReady=stage.init(api.world);castView=await loadParkCastView({stage,world:api.world,npcs:api.npcs});namedArt={createActor:n=>namedFactories.get(n.characterId||n.id)?.createActor(n)||null,cloneProp:(id,kind)=>namedFactories.get(id)?.cloneProp(id,kind)||null};
-  const interactionReady=Promise.all([loadElementCombatView({stage,world:api.world}).then(v=>combatView=v),loadIndoorGamesGView({stage,world:api.world,deferInitial:true}).then(v=>indoorGView=v)]);
+  const interactionReady=Promise.all([api.world.parkMarket&&loadParkMarketView(stage.scene,api.world.parkMarket).then(view=>marketView=view),loadElementCombatView({stage,world:api.world}).then(v=>combatView=v),loadIndoorGamesGView({stage,world:api.world,deferInitial:true}).then(v=>indoorGView=v)]);
    await Promise.all([playerReady,sceneryReady,interactionReady,loadSkeletonArt({renderer:stage.renderer}),loadBroomArt({renderer:stage.renderer}),effects.loadArt(),castView?.loadServices(entranceStaff(api.npcs,api.world.park?.arrivalSpawn))]);stage.spiritsLayout=api.world.spirits;createNPCs();activityView=createVisitorActivitiesView({stage,art:namedArt,getNPC:id=>npcActors.get(id)?.avatar,getPlayerHand:id=>{const avatar=id===self?.id&&firstPerson&&!photographCamera?firstHands:actors.get(id)?.avatar;return avatar?{position:avatar.getHandPosition('right',new THREE.Vector3()),quaternion:avatar.getHandQuaternion('right',new THREE.Quaternion())}:null;}});
   indoorGView?.setMuted($('#mute').checked);
   lakeView=api.world.lakeLife?createLakeShowView(stage.scene):null;await lakeView?.prewarm(stage,stage.camera,stage.scene);

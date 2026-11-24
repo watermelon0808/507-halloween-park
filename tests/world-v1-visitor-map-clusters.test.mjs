@@ -56,3 +56,24 @@ test('Enter/Space expand, Escape collapses without closing the map and restores 
 test('an expanded place survives viewport regrouping and Escape focuses its new connected map marker',()=>{
  const world={regions:[{id:'common',nativeOrigin:[0,0,4],markers:[{role:'arrival',game:[0,4,0]}]},{id:'sky',nativeOrigin:[100,820,100],markers:[{role:'arrival',game:[100,100,-820]}]}],indoorDestinations:[{id:'room:sky',regionId:'sky',name:'飞行大厅',position:{x:100,y:100,z:-814}}]},f=fixture({world,rideDefs:{}}),old=all(f.svg).find(e=>e.getAttribute('data-destinations')?.includes('room:sky'));old.onclick();const selected=f.doc.activeElement.dataset.destination;f.svg.rect={width:280,height:420};f.view.update({position:{x:100,y:100,z:-820}},'sky');const picker=all(f.list).find(e=>e.className==='map-place-picker'),current=all(f.svg).find(e=>e.getAttribute('aria-expanded')==='true');assert.equal(picker.hidden,false);assert.ok(current?.isConnected);assert.notEqual(current,old);assert.equal(f.doc.activeElement.dataset.destination,selected);assert.equal(key(f.doc.activeElement,'Escape').defaultPrevented,true);assert.equal(f.doc.activeElement,current);assert.deepEqual(f.travels,[]);
 });
+
+test('main-park map frames the physical park and lists only open destinations',async t=>{
+ const app=await createWorldV1Server({port:0,host:'127.0.0.1',parkScope:'main'});
+ t.after(()=>app.close());
+ const api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json());
+ api.world.parkMarket={...api.world.parkMarket,ridePrices:{coaster:8}};
+ const f=fixture(api),mapNodes=all(f.svg),player=mapNodes.find(e=>e.id==='map-player');
+ assert.equal(f.svg.getAttribute('aria-label'),'主院区游园地图');
+ assert.ok(Number(f.svg.getAttribute('viewBox').split(' ')[2])<600);
+ assert.ok(mapNodes.some(e=>e.getAttribute('clip-path')==='url(#world-map-open-area)'));
+ assert.deepEqual(all(f.list).filter(e=>e.tagName==='details').map(e=>e.dataset.region),['common']);
+ assert.ok(visitorDestinations(api).every(d=>d.regionId==='common'));
+ assert.equal(player.getAttribute('visibility'),'hidden');
+ f.view.update({position:{x:0,y:4,z:68},yaw:0},'common');
+ assert.equal(player.getAttribute('visibility'),'visible');
+ assert.ok(f.status.textContent.includes('迎宾街与月蚀湖'));
+ const coaster=all(f.list).find(e=>e.dataset.destination==='ride:coaster');
+ assert.ok(coaster.children.some(child=>child.textContent.includes('8 乐园币/次')));
+ coaster.onclick();
+ assert.deepEqual(f.travels,['ride:coaster']);
+});

@@ -89,17 +89,19 @@ export function indoorGTimingCue(g,time){
  // Keep a margin inside the actual scoring window for frame/input delivery.
  return{value,min:.72,max:.86,ready:value>=.72&&value<=.86,hint:'绿色时按 E · 已计入 0.32 秒落手动作'};
 }
-export function interactIndoorGameG(state,id,p,{time=state.time}={}){
+export function interactIndoorGameG(state,id,p,{time=state.time,sessionPrice=0,charge}={}){
  const bits=typeof id==='string'?id.split(':'):[];if(bits.length!==3||bits[0]!=='indoor-g')return{handled:false};const room=state.rooms.find(r=>r.id===bits[1]);
  if(!room)return{handled:true,error:'这间屋子尚未通过连续步行验证。'};
  if(!Number.isFinite(time)||time<state.time-.02||time>state.time+.3||!isInsideIndoorG(room,p))return{handled:true,error:'请实际步行进入这间屋子，再操作室内物品。'};
  const g=ownGame(state,p,room,time),option=options(g,room,time).find(o=>o.id===id);
  if(!option||distance(p.position,option.position)>option.radius+.12)return{handled:true,error:'请靠近当前可操作的实物。'};
  if(g.pending||p.action&&time<p.action.endAt)return{handled:true,error:'请等手上的动作收好。'};
- const op=bits[2];if(op==='exit'){g.phase='idle';g.heldProp=null;g.placedProp=null;g.pending=null;g.telegraph=null;g.notice='道具已收回，随时可以重新开始。';return{handled:true,notice:g.notice};}
+ const op=bits[2],requiresTicket=op==='start'&&g.phase!=='rest'&&sessionPrice>0;
+ if(requiresTicket&&!charge?.(sessionPrice))return{handled:true,error:'余额不足，单轮票价 '+sessionPrice+' 游园币。'};
+ if(op==='exit'){g.phase='idle';g.heldProp=null;g.placedProp=null;g.pending=null;g.telegraph=null;g.notice='道具已收回，随时可以重新开始。';return{handled:true,notice:g.notice};}
  const scale=room.heldPropScale??1,pickGrip=room.kind==='cargo'?.8:room.kind==='paper'?.92:.15,targetHeight=op.startsWith('pick-')?1.09+pickGrip*scale:op==='take-food'?1.37:op==='harvest'?.3+.45*scale:op==='launch'?room.kind==='paper'?2:1.8:op==='place'&&g.heldProp?.kind==='satchel'?.825+.8*scale:1.05;
  const action=createWorldAction(op==='feed'?'npc-feed':'contact',time,{windup:op.startsWith('pick')?.42:.32,active:op==='feed'?.85:.35,recovery:.32},{id:`${p.id}:indoor-g:${room.id}:${++g.serial}:${time}`,actorId:p.id,origin:copy(p.position),target:{...option.position,y:option.position.y+targetHeight},indoorGRoomId:room.id,indoorOperation:op,heldProp:g.heldProp?.kind??null,hand:op==='place'||op==='harvest'||op==='assemble'?'both':'right'});
- p.action=action;g.pending={operation:op,actionId:action.id,effectAt:action.effectAt,contactEnd:action.effectAt+.35,endAt:action.endAt,travelEpoch:p.travelEpoch??0,target:copy(option.position),applied:false};return{handled:true,notice:'正在'+option.name,event:{type:'action',playerId:p.id,action:copy(action)}};
+ p.action=action;g.pending={operation:op,actionId:action.id,effectAt:action.effectAt,contactEnd:action.effectAt+.35,endAt:action.endAt,travelEpoch:p.travelEpoch??0,target:copy(option.position),applied:false};return{handled:true,notice:(requiresTicket?'已购票 · '+sessionPrice+' 币。':'')+'正在'+option.name,event:{type:'action',playerId:p.id,action:copy(action)}};
 }
 function contact(g,r,p,time){
  const a=g.pending;if(!a)return;
