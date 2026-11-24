@@ -141,3 +141,5 @@ journalctl -u twilight-park-production.service -n 60 --no-pager
 ```
 
 首装需要在阿里云执行 `bootstrap-production.sh`，把它生成的公钥登记为 GitHub 仓库的只读 Deploy Key，再把 `production.py`、`verify-release.mjs` 和激活脚本安全传到服务器。执行 `activate-production.sh` 会先确认当前 S2 和 GitHub 上的 S2 哈希匹配，再启用定时器。目前分支与工具已就绪，实际云端激活仍待通过命令助手完成。
+
+服务器缺少 Git LFS 且初次下载超时时，在命令助手用 root 执行 `finish-production.sh` 的内容，超时设为 1200 秒。下载会保留已收到的字节，完整包通过官方 SHA-256 校验后才安装并进入 S2 验收。日志最后应显示定时器 `enabled` 和 `active`。
