@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""Verify and seed exactly the immutable MAIN-03 deployment objects."""
+import argparse
+import hashlib
+import json
+import os
+import stat
+import subprocess
+import sys
+import tempfile
+import zipfile
+from pathlib import Path
+
+PINNED = {'archiveBytes': 10337588,
+ 'archiveSha256': '96bae740bc58071faa536807f9f8b12929ee5f86e3f51818128625a559556de7',
+ 'build': '20261124-MAIN-03',
+ 'commit': '46bed767f0a13f5a5cdb8c22c9921bef18ccbaf4',
+ 'objects': {'1c0ef41c83e646d48d6e69981cde55deadbfb8666b97555556140063d2fef2e5': 17793,
+             '5583b0b716d9315484a9c6b5261765101d414c4fd4de7c5687e49d62edc75464': 5872,
+             '5b69de0a78dc2fa494fead462ece06dbe29a9f4929638d285804e3622b4ddd18': 33192,
+             '6152b3d1061ca40dfa6a2d0dff74877e307e042bf99f64ac512eb70f40133557': 10253,
+             '6444d89b6338d3ffb5cd64ce39bc31bc233d2b214d4019651bc0181f593630d0': 7564068,
+             '6ddc0fd8888fbcc8a8f781051acebb78cc89a80b298a6fba9be64726cc5b990c': 7346,
+             '6f36c6c86ba70369936e4fe7bc1f14e63ec65d629252a576437493a46058391e': 1241328,
+             '7174937662448ab829e33a4a70c3b8cb35344b50a431597872c635ac15e58128': 19752,
+             '765ffe2f7752fb08058977f03b7793f77c4e1ff71f2467f24acb59f3db288ab9': 1767,
+             '7667d0e595201b59d82958c8bef5ec89ce34c4f0da97d97265b6e78e82243add': 3902,
+             '79e628231c377e511870f970912cd2fe7f75ac99b5c0a02054c950721d508395': 12269,
+             '7fb751faf71559e29e41972651491c10b627c47481b03ebbdb4194a8a5f7a39d': 7479,
+             '84fd04b93397ce606465f9460bccbb608669ee4a5b4a99fef7ab53a101694c5e': 73296,
+             '8ddf7a8343c2b152e099b3b07bc0014993e936af05944d50e56d37c6fd9c1a77': 22490,
+             'a46b763b3ba6b8973df1f40803734467913ab845be8be22f5a292e864a484821': 117,
+             'a75c86f9bcdba38991f0161b9f12ce4fa088baadfaba8b177be859d65f31c695': 25305,
+             'a7bd823d46cfc992627fd20dbd834ce96101f6c073827e02e74cf8406d2876d8': 80092,
+             'b8573f9f7dfa04b2dd706eaf8751f5359b0688a315ad58a4a37b7559d622a809': 2889,
+             'c42084eb05aaebce76a60f9ca70c40a20e303e7e1b4fbb684fb46707b3e51710': 17714,
+             'c53c730249ba96e34def64e3fdefa94cce16de17fa5e7ee1e1c4c3f75781587c': 210960,
+             'd0a5bea166c02edcfef7b88a25cf9daeefc32f0b2ae16ed678e356e68253881b': 9935,
+             'd46642e14b4a9e9226dcaea490068314139409600e0299683a421d33a2254ce5': 2888,
+             'd81d3b4efc591720bab394e296c0bcc5957efadfba4c0dc0a91d06798328d321': 8259,
+             'de3568cc63b88e619a801071c08f212fcda3a8a13f944594a43f6b990a0e0117': 16099,
+             'e26006914fe024d65c6de8fdfe527644bcce5fd4416c14682370ec7a9848299f': 31443,
+             'efeac0b9930878a46c6aa211ad991c4b26dedd28bacf1a3890eb3bdd929d9631': 769,
+             'fa71aafd8dc8ad379ecbf272e54a81ce51af0f5dba5c5d4d01f33b5311c7c915': 1658,
+             'fa85755f9df7db355054b846fe9ec15036ba79c6f69be405b9c0778600e94c05': 3642,
+             'fb034060590f4555b9f563b887ce6b9eeeb55d58c40d28f623b62d209763f7e2': 40372100,
+             'fb84190a1b50854ae34dd15eeee6be4fde282b59d0b26710a02b0a7d25543e19': 1674},
+ 'releaseSha256': 'd942fe83078e53a8dfea2cda44ba1967dc38d02eec48da9caf98124ed5ef809f'}
+
+OPS = Path("/srv/twilight-park/ops/production")
+CACHE = OPS / "repository/.git/lfs/objects"
+BUFFER_SIZE = 1024 * 1024
+
+
+def ensure(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def file_digest(handle):
+    digest = hashlib.sha256()
+    for block in iter(lambda: handle.read(BUFFER_SIZE), b""):
+        digest.update(block)
+    return digest.hexdigest()
+
+
+def safe_read(file):
+    flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_NONBLOCK", 0)
+    flags |= getattr(os, "O_BINARY", 0) | getattr(os, "O_CLOEXEC", 0)
+    handle = os.fdopen(os.open(file, flags), "rb")
+    if not stat.S_ISREG(os.fstat(handle.fileno()).st_mode):
+        handle.close()
+        raise RuntimeError("Expected a regular file: {}".format(file))
+    return handle
+
+
+def verified_objects(archive, staging=None):
+    objects = PINNED["objects"]
+    with safe_read(archive) as handle:
+        ensure(os.fstat(handle.fileno()).st_size == PINNED["archiveBytes"], "Archive byte count differs")
+        ensure(file_digest(handle) == PINNED["archiveSha256"], "Archive SHA256 differs")
+        handle.seek(0)
+        with zipfile.ZipFile(handle, "r") as bundle:
+            members = bundle.infolist()
+            ensure(len(members) == len(objects) and set(m.filename for m in members) == set(objects),
+                   "Archive entries differ from the approved objects")
+            for member in members:
+                expected = objects[member.filename]
+                ensure(member.file_size == expected and stat.S_ISREG(member.external_attr >> 16),
+                       "Unexpected archive file attributes: " + member.filename)
+                with bundle.open(member, "r") as contents:
+                    if staging is None:
+                        sha = file_digest(contents)
+                    else:
+                        sha = unpack_verified(contents, staging / member.filename, expected)
+                ensure(sha == member.filename, "Object SHA256 differs: " + member.filename)
+
+
+def unpack_verified(contents, target, expected):
+    digest = hashlib.sha256()
+    total = 0
+    with target.open("xb") as destination:
+        for block in iter(lambda: contents.read(BUFFER_SIZE), b""):
+            total += len(block)
+            ensure(total <= expected, "Object exceeds its expected byte count")
+            digest.update(block)
+            destination.write(block)
+    ensure(total == expected, "Object body length differs")
+    return digest.hexdigest()
+
+
+def root_directory(directory, create=False):
+    if create:
+        directory.mkdir(mode=0o755, exist_ok=True)
+    info = directory.lstat()
+    ensure(stat.S_ISDIR(info.st_mode) and info.st_uid == 0 and not info.st_mode & 0o022,
+           "Expected a root-owned directory with restricted writes: {}".format(directory))
+
+
+def install_objects(staging):
+    seeded = 0
+    reused = 0
+    for oid, expected in PINNED["objects"].items():
+        first = CACHE / oid[:2]
+        second = first / oid[2:4]
+        root_directory(first, create=True)
+        root_directory(second, create=True)
+        target = second / oid
+        try:
+            os.link(staging / oid, target)
+            seeded += 1
+        except FileExistsError:
+            with safe_read(target) as current:
+                info = os.fstat(current.fileno())
+                ensure(info.st_uid == 0 and not info.st_mode & 0o022 and info.st_size == expected
+                       and file_digest(current) == oid, "Existing cache object failed verification: " + oid)
+            reused += 1
+    return seeded, reused
+
+
+def seed_and_release_lock(archive):
+    import fcntl
+
+    ensure(os.geteuid() == 0, "Run from the authorized root command assistant")
+    ensure(OPS.resolve(strict=True) == OPS, "Deployment operations path is redirected")
+    root_directory(OPS)
+    lock_path = OPS / "lock"
+    with safe_read(lock_path) as lock:
+        ensure(os.fstat(lock.fileno()).st_uid == 0, "Deployment lock has unexpected ownership")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("Deployment lock busy. Retry after the active update or authorized download stop.", file=sys.stderr)
+            return 75
+        ensure(not os.path.lexists(OPS / "switch.json"), "Release switch recovery is pending")
+        for directory in [OPS / "repository", OPS / "repository/.git", CACHE.parent, CACHE]:
+            root_directory(directory)
+        os.umask(0o077)
+        with tempfile.TemporaryDirectory(prefix=".main03-lfs-", dir=str(CACHE)) as temporary:
+            staging = Path(temporary)
+            verified_objects(archive, staging)
+            seeded, reused = install_objects(staging)
+    print(json.dumps({"build": PINNED["build"], "commit": PINNED["commit"],
+                      "archiveSha256": PINNED["archiveSha256"], "seeded": seeded, "reused": reused}), flush=True)
+    return 0
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("archive", type=Path, help="Uploaded main-03-lfs.zip absolute path")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--verify-only", action="store_true", help="Validate archive and objects without importing")
+    mode.add_argument("--activate", action="store_true", help="After importing, run the existing pinned update")
+    args = parser.parse_args()
+    if args.verify_only:
+        verified_objects(args.archive)
+        print(json.dumps({"verified": True, "objects": len(PINNED["objects"]),
+                          "archiveSha256": PINNED["archiveSha256"], "commit": PINNED["commit"]}))
+        return 0
+    status = seed_and_release_lock(args.archive)
+    if status == 0 and args.activate:
+        driver = OPS / "production.py"
+        with safe_read(driver) as handle:
+            info = os.fstat(handle.fileno())
+            ensure(info.st_uid == 0 and not info.st_mode & 0o022, "Deployment script ownership or write permissions differ")
+        # The installed deployment tool owns the private key settings, exact
+        # release pin check, candidate verification and rollback.
+        return subprocess.run([sys.executable, "-I", str(driver), "update", PINNED["commit"]]).returncode
+    return status
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (RuntimeError, OSError, zipfile.BadZipFile) as error:
+        print(str(error), file=sys.stderr)
+        sys.exit(1)
