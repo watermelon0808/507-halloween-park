@@ -22,10 +22,16 @@ export function scheduleInputEdge(session,message,receivedAt,consumedAt=received
  // cannot escape its queued controls by omitting negotiated edge metadata.
  if(!hasStamp&&!hasEdge)return session.edgeSeq===undefined?{at:receivedAt,forceNeutral:false}:reset('missing-edge-metadata');
  if(!validSeq(message.edgeSeq)||message.edgeSeq>message.seq)return null;
+ const earliest=Number.isFinite(consumedAt)&&consumedAt<=receivedAt?Math.max(consumedAt,receivedAt-.25):receivedAt;
  if(!hasStamp){
   if(session.edgeSeq===undefined&&message.edgeSeq===0&&isNeutral){Object.assign(session,{edgeSeq:0,edgeHeld:signature,edgeScheduleAt:receivedAt});return{at:receivedAt,forceNeutral:false};}
   if(message.edgeSeq!==session.edgeSeq||signature!==session.edgeHeld)return null;
-  return{at:Math.max(receivedAt,session.edgeScheduleAt??receivedAt),forceNeutral:false};
+  const receipt=Math.max(receivedAt,session.edgeScheduleAt??receivedAt);
+  // Carry mouse/arrow steering on the same timeline as the held controls.
+  // Only the unsimulated interval may be placed earlier than its receipt.
+  const at=validStamp(message.controlAt)&&session.edgeStamp!==undefined?session.edgeScheduleAt+(message.controlAt-session.edgeStamp):NaN;
+  const previous=session.inputHistory?.at(-1)?.at??earliest;
+  return{at:at>=session.edgeScheduleAt&&at<=receivedAt+.25?Math.max(earliest,previous,at):Math.max(previous,receipt),forceNeutral:false};
  }
  if(message.edgeSeq!==message.seq||!validStamp(message.edgeAt)||session.edgeSeq!==undefined&&message.edgeSeq<=session.edgeSeq)return null;
  if(session.edgeStamp!==undefined&&message.edgeAt<session.edgeStamp)return reset('backwards-edge-clock');
@@ -38,7 +44,6 @@ export function scheduleInputEdge(session,message,receivedAt,consumedAt=received
  const idleReset=session.edgeHeld==='0:0:0:0'&&receivedAt-(session.edgeReceiptAt??receivedAt)>limit;
  // A delayed edge may still belong to the server's unconsumed tick. Honour
  // that verified interval without ever rewinding already simulated movement.
- const earliest=Number.isFinite(consumedAt)&&consumedAt<=receivedAt?Math.max(consumedAt,receivedAt-.25):receivedAt;
  const at=idleReset||session.edgeStamp===undefined?receivedAt:Math.max(earliest,session.edgeScheduleAt+(message.edgeAt-session.edgeStamp));
  if(at>receivedAt+limit+1e-8)return reset('edge-queue-budget');
  // Normal edge/heartbeat traffic fits well below this bound. On hostile

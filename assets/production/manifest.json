@@ -7732,6 +7732,35 @@
       "technicalArtChecks": "assets/production/main-park-boss-court/geometry-qa.json",
       "acceptance": "docs/project-history/主院区布局与玩法检查点.md"
     },
+    "mainParkDropTower": {
+      "name": "月坠跳楼机",
+      "stage": "local-integrated-under-review",
+      "localOnly": true,
+      "userApproved": false,
+      "scope": "common",
+      "source": "assets/production/world-v1/drop-tower-main/editable.blend",
+      "sourceFamily": "assets/production/expanded-rides-v1/editable.blend",
+      "runtime": "assets/world-v1/rides/drop.glb",
+      "layout": "assets/world-v1/rides/drop.layout.json",
+      "sourceTool": "tools/export-world-v1-drop-tower.py",
+      "verification": "tests/world-v1-drop-tower.test.mjs",
+      "technicalArt": {"triangles": 44420, "meshBatches": 10, "materials": 7, "pbrImages": 3},
+      "rideCycle": {"durationSeconds": 30, "dropHeightsMetres": [24.4, 12.2, 24.4], "seats": 8}
+    },
+    "mainParkCoasterTrack": {
+      "name": "暗林过山车",
+      "stage": "local-integrated-under-review",
+      "localOnly": true,
+      "userApproved": false,
+      "scope": "common",
+      "source": "assets/production/world-v1/main-park-coaster/coaster-track-main.blend",
+      "runtime": "assets/world-v1/rides/coaster-track-main.glb",
+      "layout": "assets/world-v1/rides/coaster-track-main.layout.json",
+      "sourceTool": "tools/build-main-park-coaster-track.py",
+      "runtimeBytes": 11480248,
+      "terrainFoundations": "assets/production/world-v1/main-park-coaster/foundations.json",
+      "inspectionLighting": ["neutral", "day", "night"]
+    },
     "localJ": {
       "build": "20261115J",
       "localOnly": true,

@@ -12,11 +12,20 @@ export const REGION_GUIDE={
  anime:{name:'结界之都',color:'#dc91ba',brief:'移动瞄准试炼与无脸男递票'},
 };
 const point=p=>Array.isArray(p)?{x:p[0],y:p[1],z:p[2]}:p;
+const mainParkStops={
+ arrival:{name:'入园广场',color:'#d8b979',brief:'迎宾城堡与换装室'},
+ avenue:{name:'暮光大街',color:'#edaa82',brief:'旋转木马、跳楼机与沿街室内项目'},
+ lake:{name:'月蚀湖',color:'#9fc2d3',brief:'过山车、摩天轮、海盗船和湖岸演出'},
+};
+function mainParkMapStop(position){
+ if(position.z>=-10)return 'arrival';
+ return position.z>=-175?'avenue':'lake';
+}
 export function visitorDestinations(api){
  const result=[],scope=api.world.parkScope,ridePrices=api.world.parkMarket?.ridePrices??api.parkMarket?.ridePrices;
  for(const r of api.world.regions){const m=r.markers?.find(m=>m.role==='arrival');result.push({id:r.id,name:r.name||REGION_GUIDE[r.id].name,regionId:r.id,position:point(m?.game||[r.nativeOrigin[0],r.nativeOrigin[2],-r.nativeOrigin[1]]),brief:r.id==='common'?'抵达暮光大街，沿水岸开始游园':REGION_GUIDE[r.id].brief});}
  for(const[id,r]of Object.entries(api.rideDefs||{}))if(r.boarding?.entrance){
-  const brief=({ferris:'高空环湖观景',carousel:'旋转木马 · 轻松游玩',pirate:'往复高摆 · 可提前结束',coaster:'爬升与俯冲 · 自动第一视角'})[id]??'抵达后向售票员购票';
+  const brief=r.description??({ferris:'高空环湖观景',carousel:'旋转木马 · 轻松游玩',pirate:'往复高摆 · 可提前结束',coaster:'爬升与俯冲 · 自动第一视角'})[id]??'抵达后向售票员购票';
   const price=ridePrices?.[id];
   result.push({id:'ride:'+id,name:r.name||({ferris:'月蚀摩天轮',carousel:'幻夜旋转木马',pirate:'幽灵海盗船',coaster:'暗林过山车'})[id],regionId:'common',position:point(r.boarding.entrance),brief:brief+(Number.isSafeInteger(price)?` · ${price} 乐园币/次`:'')});
  }
@@ -65,7 +74,7 @@ export function createVisitorMap({svg,list,status,api,onTravel}){
  }
  if(scope){
   add('polyline',{points:'0,68 0,-211',fill:'none',stroke:'#dfc592','stroke-width':8,'stroke-linecap':'round'},topography);
-  for(const [name,x,z] of [['暮光大街',61,-98],['月蚀湖',0,-370]]){
+  for(const [name,x,z] of [['木马广场',63,-33],['暮光大街',61,-98],['月蚀湖',0,-370]]){
    add('text',{x,y:z,'text-anchor':'middle',class:'map-area-label'},topography).textContent=name;
   }
  }
@@ -80,8 +89,11 @@ export function createVisitorMap({svg,list,status,api,onTravel}){
   picker.hidden=false;distances();if(focus)first?.focus();else previous?.focus();
  }
  collapse.onclick=closePlace;const escape=e=>{if(e.key==='Escape'&&closePlace()){e.preventDefault();e.stopPropagation();}};svg.addEventListener('keydown',escape);list.addEventListener('keydown',escape);
- for(const[id,g]of Object.entries(REGION_GUIDE)){if(scope&&!scope.openRegionIds.includes(id))continue;const details=doc.createElement('details');details.dataset.region=id;details.open=id==='common';const summary=doc.createElement('summary');summary.textContent=g.name;summary.style.setProperty('--zone-color',g.color);details.append(summary);const p=doc.createElement('p');p.textContent=g.brief;details.append(p);list.append(details);groups.set(id,details);}
- for(const d of destinations)if(d.position)destinationButton(d,groups.get(d.regionId||'common')||groups.get('common'),distanceNodes);
+ for(const[id,g]of Object.entries(scope?mainParkStops:REGION_GUIDE)){const details=doc.createElement('details');details.dataset.region=id;details.open=id===(scope?'arrival':'common');const summary=doc.createElement('summary');summary.textContent=g.name;summary.style.setProperty('--zone-color',g.color);details.append(summary);const p=doc.createElement('p');p.textContent=g.brief;details.append(p);list.append(details);groups.set(id,details);}
+ for(const d of destinations)if(d.position){
+  const group=scope?mainParkMapStop(d.position):(d.regionId||'common');
+  destinationButton(d,groups.get(group)||groups.get('common'),distanceNodes);
+ }
  const markers=add('g',{class:'map-destination-markers'});
  function rebuildMarkers(){const rect=svg.getBoundingClientRect(),box=svg.viewBox?.baseVal,raw=(svg.getAttribute('viewBox')||'-560 -970 1120 1100').split(/[\s,]+/).map(Number),units=rect.width>0&&rect.height>0?Math.max((box?.width||raw[2])/rect.width,(box?.height||raw[3])/rect.height):2;if(markerScale!==null&&Math.abs(units-markerScale)<.02)return;markerScale=units;const oldIds=[...openedIds],focusId=doc.activeElement?.dataset?.destination;let reopened=false;markers.replaceChildren();
   for(const group of groupMapDestinations(destinations,{unitsPerPixel:units})){const multi=group.destinations.length>1,d=group.destinations[0],label=multi?`此处有 ${group.destinations.length} 个地点：${group.destinations.map(d=>d.name).join('、')}，展开选择`:d.name,marker=add('g',{transform:`translate(${group.x} ${group.z})`,class:'map-node',role:'button',tabindex:0,'aria-label':label},markers);add('circle',{r:20*units,fill:'transparent',class:'map-marker-hit'},marker);
@@ -94,10 +106,11 @@ export function createVisitorMap({svg,list,status,api,onTravel}){
  rebuildMarkers();
  const player=add('g',{id:'map-player',role:'img','aria-label':'你在这里','pointer-events':'none'});add('circle',{r:17,fill:'#fae9a3','fill-opacity':.18,stroke:'#fae9a3','stroke-width':2},player);add('path',{id:'map-heading',d:'M0 -14 L7 7 L0 3 L-7 7 Z',fill:'#fff6ca',stroke:'#10151d','stroke-width':2},player);const here=add('text',{x:22,y:6,class:'map-here'},player);here.textContent='你在这里';
  let lastRegion=null;
- return{update(p,region,{expand=false}={}){if(!p)return;lastPlayer=p;rebuildMarkers();if(scope)region='common';const {x,y,z}=p.position;
+ return{update(p,region,{expand=false}={}){if(!p)return;lastPlayer=p;rebuildMarkers();if(scope)region=mainParkMapStop(p.position);const {x,y,z}=p.position;
   const onMap=!scope||scope.bands.some(b=>x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ);
   player.setAttribute('visibility',onMap?'visible':'hidden');player.setAttribute('transform',`translate(${x} ${z})`);player.querySelector('#map-heading').setAttribute('transform',`rotate(${-((p.yaw||0)*180/Math.PI)})`);distances();if(expand||region!==lastRegion){for(const[id,details]of groups){details.open=id===region;details.dataset.current=String(id===region);}lastRegion=region;}
-  status.textContent=onMap?`你在${REGION_GUIDE[region]?.name||'园区'} · ${Math.round(y)} 米高度。选择地点传送，抵达后按 E 参加项目。`:'正在经过园区外围轨道，回站后会恢复位置标记。';
+  const guide=scope?mainParkStops:REGION_GUIDE;
+  status.textContent=onMap?`你在${guide[region]?.name||'园区'} · ${Math.round(y)} 米高度。选择地点传送，抵达后按 E 参加项目。`:'正在经过园区外围轨道，回站后会恢复位置标记。';
  }};
 }
 const passportVersions=new WeakMap();

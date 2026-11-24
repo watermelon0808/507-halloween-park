@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {createWorldV1Server} from '../world-v1-server.mjs';
 import {createVisitorMap,groupMapDestinations,visitorDestinations,REGION_GUIDE} from '../src/world-v1/visitor-map.js';
+import {getWorldSurface,resolveWorldStep} from '../src/world-v1/game-rules.js';
+import {isMainParkPosition} from '../src/world-v1/main-park-scope.js';
 
 // A small event-capable DOM fixture exercises production construction and
 // callbacks. It does not claim native browser hit-testing or visual QA.
@@ -66,14 +69,51 @@ test('main-park map frames the physical park and lists only open destinations',a
  assert.equal(f.svg.getAttribute('aria-label'),'主院区游园地图');
  assert.ok(Number(f.svg.getAttribute('viewBox').split(' ')[2])<600);
  assert.ok(mapNodes.some(e=>e.getAttribute('clip-path')==='url(#world-map-open-area)'));
- assert.deepEqual(all(f.list).filter(e=>e.tagName==='details').map(e=>e.dataset.region),['common']);
+ assert.deepEqual(all(f.list).filter(e=>e.tagName==='details').map(e=>e.dataset.region),['arrival','avenue','lake']);
  assert.ok(visitorDestinations(api).every(d=>d.regionId==='common'));
  assert.equal(player.getAttribute('visibility'),'hidden');
  f.view.update({position:{x:0,y:4,z:68},yaw:0},'common');
  assert.equal(player.getAttribute('visibility'),'visible');
- assert.ok(f.status.textContent.includes('迎宾街与月蚀湖'));
+ assert.ok(f.status.textContent.includes('入园广场'));
+ assert.equal(all(f.list).find(e=>e.dataset.destination==='ride:carousel').parentElement.dataset.region,'avenue');
  const coaster=all(f.list).find(e=>e.dataset.destination==='ride:coaster');
+ assert.equal(coaster.parentElement.dataset.region,'lake');
  assert.ok(coaster.children.some(child=>child.textContent.includes('8 乐园币/次')));
  coaster.onclick();
  assert.deepEqual(f.travels,['ride:coaster']);
+});
+
+test('compacted main park keeps relocated models, boarding points and grounded routes aligned',async t=>{
+ const app=await createWorldV1Server({port:0,host:'127.0.0.1',parkScope:'main'});
+ t.after(()=>app.close());
+ const api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json());
+ const original=JSON.parse(readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url),'utf8')).rides;
+ const environment={colliders:api.worldColliders,walkSurfaces:api.walkSurfaces};
+ for(const [id,x,z] of [['carousel',38,-24.4],['pirate',64.6,-193.7]]){
+  const ride=api.rideDefs[id],old=original[id],entrance=ride.boarding.entrance;
+  assert.ok(Math.hypot(entrance.x-x,entrance.z-z)<.01,id);
+  assert.ok(isMainParkPosition(entrance),id);
+  const {x:dx,z:dz}=api.world.parkScope.rideOffsets[id],frames=ride.seats[0].samples;
+  for(const key of ['position','eye','foot']){
+   const p=old.seats[0].samples.at(-1)[key];
+   const shifted=Array.isArray(p)?[p[0]+dx,p[1],p[2]+dz]:{...p,x:p.x+dx,z:p.z+dz};
+   assert.deepEqual(frames.at(-1)[key],shifted,`${id} ${key}`);
+  }
+  const npc=api.npcs.find(n=>n.id===`ride:${id}`);
+  assert.ok(Math.hypot(npc.position.x-entrance.x,npc.position.z-entrance.z)<1,id);
+  assert.ok(Math.abs(getWorldSurface(entrance,environment).height-entrance.y)<.1,id);
+ }
+ const stop={x:0,y:4.015,z:68};
+ const route=[[0,12],[0,-16],[38,-16],[38,-24.4]];
+ let current=stop;
+ for(const [x,z] of route){
+  const count=Math.ceil(Math.hypot(x-current.x,z-current.z)/.4),start=current;
+  for(let i=1;i<=count;i++){
+   const target={x:start.x+(x-start.x)*i/count,y:current.y,z:start.z+(z-start.z)*i/count};
+   current=resolveWorldStep(current,target,environment).position;
+   assert.ok(Math.hypot(current.x-target.x,current.z-target.z)<.05);
+  }
+ }
+ assert.equal(api.world.parkScope.bounds.maxX-api.world.parkScope.bounds.minX,403);
+ assert.equal(isMainParkPosition({x:270,y:4,z:-225}),false);
 });

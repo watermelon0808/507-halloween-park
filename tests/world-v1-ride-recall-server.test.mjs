@@ -6,6 +6,7 @@ import { WORLD_LIMITS, WORLD_SPAWN, getWorldSurface, resolveWorldStep, getRideSe
 import { getWaterFootprint } from '../src/world-v1/terrain-rules.js';
 import { getWorldEnvironment } from '../src/world-v1/environment.js';
 import { rideDisplayPose } from '../src/world-v1/ride-display.js';
+import { getRideClipElapsed } from '../src/world-v1/ride-playback.js';
 
 async function connect(port, room, name) {
   const ws = new WebSocket(`ws://127.0.0.1:${port}/ws`), messages = [];
@@ -110,15 +111,48 @@ test('quick return on all four moving rides is delayed, owner-only and leaves ot
   }
 });
 
-test('main park boards all four stationed rides without an empty lap and follows the authored seat path', async t => {
+test('main park acknowledges the first arrival before announcing a scheduled parade',async t=>{
+  const time=Date.parse('2026-11-24T22:15:05+08:00')/1000;
+  const app=await createWorldV1Server({port:0,host:'127.0.0.1',parkScope:'main',now:()=>time});
+  t.after(()=>app.close());
+  const guest=await connect(app.port,'parade-first-entry','visitor');
+  try{
+    assert.equal(guest.messages[0].type,'welcome');
+    assert.equal(guest.welcome.parade?.source,'scheduled');
+    const notice=await guest.wait(m=>m.type==='notice'&&m.message.includes('百鬼巡游'));
+    assert.ok(guest.messages.indexOf(notice)>guest.messages.indexOf(guest.welcome));
+  }finally{guest.ws.close();}
+});
+
+test('main park allows immediate ticketing once transfer has landed',async t=>{
+  let time=1.79e9;
+  const app=await createWorldV1Server({port:0,host:'127.0.0.1',parkScope:'main',now:()=>time});
+  t.after(()=>app.close());
+  const room='pirate-transfer-tickets',guest=await connect(app.port,room,'visitor');
+  try{
+    guest.send({type:'travel',destination:'ride:pirate'});
+    const travel=await guest.wait(m=>m.type==='action'&&m.action.kind==='zone-transit');
+    time=travel.action.recoverAt+.01;
+    app.tick();
+    const p=app.rooms.get(room).players.get(guest.welcome.id);
+    assert.equal(p.action?.applied,true);
+    assert.ok(p.grounded&&p.action.endAt>time);
+    guest.send({type:'interact',npcId:'ride:pirate',choice:'ride-board'});
+    const boarding=await guest.wait(m=>m.type==='action'&&m.action.kind==='ride-board');
+    assert.equal(boarding.playerId,guest.welcome.id);
+  }finally{guest.ws.close();}
+});
+
+test('main park boards stationed rides without an empty lap and follows the authored seat path', async t => {
   let time = 1.79e9;
   const app = await createWorldV1Server({ port: 0, host: '127.0.0.1', parkScope: 'main', now: () => time }); t.after(() => app.close());
   const {rideDefs} = await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r => r.json());
-  const departureBudget = {ferris:4,carousel:2.5,pirate:3.5,coaster:10.5}, measurements = {};
+  const departureBudget = {ferris:4,carousel:2.5,pirate:3.5,coaster:10.5,drop:4}, measurements = {};
   for(const [id,def] of Object.entries(rideDefs)){
     const roomName = 'quick-station-' + id, guest = await connect(app.port, roomName, id);
     const room = app.rooms.get(roomName), player = () => room.players.get(guest.welcome.id);
-    const entrance = def.boarding.entrance, stationFrame = def.animation?.start??0;
+    const entrance = def.boarding.entrance, clipStart = def.animation?.glTFStart??def.animation?.start??0;
+    const stationFrame = clipStart + getRideClipElapsed(def,0);
     assert.deepEqual(rideDisplayPose(def,null,time),{clipTime:stationFrame,gateOpen:1,empty:true});
     player().position = {...entrance};
     const acceptedAt = time;
@@ -141,9 +175,9 @@ test('main park boards all four stationed rides without an empty lap and follows
     time = startAt+.04; app.tick();
     assert.equal(room.rides[id].phase,'running');
     assert.equal(rideDisplayPose(def,room.rides[id],time).gateOpen,0);
-    assert.equal(rideDisplayPose(def,room.rides[id],time).clipTime,stationFrame+time-startAt);
+    assert.equal(rideDisplayPose(def,room.rides[id],time).clipTime,clipStart+getRideClipElapsed(def,time-startAt));
     const state = await guest.wait(m=>m.type==='state'&&m.time===time);
-    assert.equal(state.parkBalance,100-({ferris:5,carousel:3,pirate:6,coaster:8}[id]));
+    assert.equal(state.parkBalance,100-({ferris:5,carousel:3,pirate:6,coaster:8,drop:6}[id]));
     guest.ws.close(); time += 1;
   }
   t.diagnostic(JSON.stringify({secondsFromTicketToDepartureAtEntrance:measurements}));

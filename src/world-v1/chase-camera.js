@@ -29,7 +29,7 @@ export function createChaseCameraProbe(){
  const previousPosition=new Vector3(),previousAnchor=new Vector3(),previousShoulder=new Vector3(),shoulderGoal=new Vector3(),translated=new Vector3(),candidate=new Vector3(),ideal=new Vector3(),toward=new Vector3(),fallback=new Vector3(),terrainEnd=new Vector3();let following=false,visibilityFloor=null,visibilityScale=1;
  const slideStart=new Vector3(),slideGoal=new Vector3(),slideRemaining=new Vector3(),slideNormal=new Vector3(),normalMatrix=new Matrix3(),instanceMatrix=new Matrix4();let lastHit=null,softAnchor=null,softScale=1;
  const edgeVertices=[new Vector3(),new Vector3(),new Vector3()],edgeNormal=new Vector3(),edgeDelta=new Vector3(),edgeBase=new Vector3(),edgeInstanceMatrix=new Matrix4();
- const forecastDelta=new Vector3(),forecastCameraMotion=new Vector3(),headMotion=new Vector3(),previousHeadMotion=new Vector3(),anticipationGoal=new Vector3(),sightSweep=createCameraSightSweep();let anticipationTime=0;
+ const forecastDelta=new Vector3(),forecastCameraMotion=new Vector3(),headMotion=new Vector3(),previousHeadMotion=new Vector3(),anticipationGoal=new Vector3(),sightSweep=createCameraSightSweep();let anticipationTime=0,centredClearTime=0;
  const escapeDirections=[new Vector3(0,1,0),new Vector3(0,-1,0),new Vector3(1,0,0),new Vector3(-1,0,0),new Vector3(0,0,1),new Vector3(0,0,-1)];
  markCameraRaycaster(ray);
  ray.layers.enable(STATIC_CAMERA_PROXY_LAYER);
@@ -184,7 +184,15 @@ export function createChaseCameraProbe(){
    probeDirection.copy(end).sub(origin);const distance=probeDirection.length(),hit=firstHit(origin,probeDirection.normalize(),distance,true);out.angle=angle;out.allowed=hit?Math.max(0,hit.distance-.25):distance;out.direction.copy(probeDirection);return out;
   }
   const current=seated||reset?0:side,angles=seated?[0]:cameraSideAngles(current);best.allowed=-Infinity;
-  for(const angle of angles){probe(angle,result);if(result.allowed>best.allowed+.1){best.angle=angle;best.allowed=result.allowed;best.direction.copy(result.direction);}if(result.allowed>=Math.min(ray.far-.1,2.6*scale))break;}
+  function choose(sample){best.angle=sample.angle;best.allowed=sample.allowed;best.direction.copy(sample.direction);}
+  // Wait for a consistently open path so brief gaps between railings do not
+  // pull the camera back and forth as the player passes them.
+  if(current){
+   probe(0,result);
+   if(result.allowed>=ray.far-.1){centredClearTime+=Math.min(.05,dt);if(centredClearTime>=.12)choose(result);}
+   else centredClearTime=0;
+  }else centredClearTime=0;
+  if(best.allowed===-Infinity)for(const angle of angles){probe(angle,result);if(result.allowed>best.allowed+.1)choose(result);if(result.allowed>=Math.min(ray.far-.1,2.6*scale))break;}
   // A discrete choice of another boom angle used to teleport the camera by
   // metres. Turn toward that choice, then test the actual intermediate ray.
   const turnStep=Math.min(.05,Math.max(0,dt))*1.8,delta=Math.max(-turnStep,Math.min(turnStep,best.angle-current)),angle=seated?0:current+delta;

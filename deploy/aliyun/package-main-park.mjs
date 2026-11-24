@@ -5,9 +5,10 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { Writable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
-import { createGunzip } from 'node:zlib';
+import { createGunzip, gzipSync } from 'node:zlib';
 import QRCode from 'qrcode';
 import { applyMainParkScope } from '../../src/world-v1/main-park-scope.js';
+import { MAIN_PARK_RIDE_LAYOUTS, registerMainParkRidePacks } from '../../src/world-v1/main-park-layout.js';
 import { cloudPayloadPath } from '../../tools/package-world-v1-cloud.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
@@ -104,6 +105,18 @@ function assetPath(uri, relativeTo = '/') {
   return runtimePath(url.pathname.slice(1));
 }
 
+async function compressNewRideModel(model, output) {
+  const original = path.join(output, model.file);
+  const bytes = gzipSync(await fs.readFile(original), {level: 6});
+  if (bytes.length >= model.bytes * .9) return null;
+  const file = model.file + '.gz';
+  const destination = path.join(output, file);
+  await fs.writeFile(destination, bytes, {flag: 'wx'});
+  const stamp = Math.ceil((await fs.stat(original)).mtimeMs / 1000) + 1;
+  await fs.utimes(destination, stamp, stamp);
+  return {file, bytes: bytes.length, sha256: checksum(bytes)};
+}
+
 async function glbDependencies(relative) {
   const file = await fs.open(await runtimeFile(relative), 'r');
   try {
@@ -163,6 +176,18 @@ async function buildPackage(build, extras) {
   const world = await readJson(await runtimeFile(worldFile));
   const ridesPath = 'assets/world-v1/rides/layout.json';
   const { rides: rideDefs } = await readJson(await runtimeFile(ridesPath));
+  const rideFiles = [];
+  const ridePacks = [];
+  for (const file of MAIN_PARK_RIDE_LAYOUTS) {
+    try {
+      ridePacks.push(await readJson(await runtimeFile(file)));
+      rideFiles.push(file);
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+  }
+  registerMainParkRidePacks(world, rideDefs, ridePacks);
+  const newRideModels = new Set(ridePacks.map(({asset})=>assetPath(asset.url)));
   const scoped = applyMainParkScope({ world, assets: world.assets, rideDefs, npcs: [], layouts: {}, environment: {} });
   const openAssetIds = new Set(scoped.assets.map(entry => entry.id));
   world.mainParkArchivedAssetIds = world.assets.filter(entry => !openAssetIds.has(entry.id)).map(entry => entry.id);
@@ -180,7 +205,7 @@ async function buildPackage(build, extras) {
     'assets/park/fishing-action-props.glb',
   ]);
   const files = new Set([
-    'package.json', 'package-lock.json', 'src/world-v1/world.css', ridesPath,
+    'package.json', 'package-lock.json', 'src/world-v1/world.css', ridesPath, ...rideFiles,
     'assets/world-v1/terrain-extra-colliders.json', 'assets/world-v1/main-park-boss/layout.json',
     'src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json',
     ...regions.map(id => 'assets/production/world-v1/regions/' + id + '/layout.json'),
@@ -243,6 +268,9 @@ async function buildPackage(build, extras) {
         reusedModelGzip.files++;
         reusedModelGzip.bytes += compressed.bytes;
         reusedModelGzip.originalBytes += bytes;
+      } else if (newRideModels.has(file)) {
+        const sidecar = await compressNewRideModel(model, output);
+        if (sidecar) rows.push(sidecar);
       }
     }
   }

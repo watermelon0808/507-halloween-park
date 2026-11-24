@@ -6,14 +6,14 @@ import {createWorldClock,createWorldPrediction,locomotionFacing,flightTurnBank,c
 const controls=(seq,forward=1,strafe=0)=>({seq,forward,strafe,lift:0,yaw:0,pitch:0,sprint:false});
 const near=(a,b,e=1e-5)=>assert.ok(Math.abs(a-b)<e,`${a} differs from ${b}`);
 
-test('3D body turns to actual movement while aim, fishing, flight and seats keep their own direction',()=>{
+test('3D body follows movement during casting, with separate facing for fishing, flight and seats',()=>{
  const p=createWorldPlayer('a','A',1000);
  near(locomotionFacing({...p,velocity:{x:0,y:0,z:-4.8}},0,0),0);
  near(Math.abs(locomotionFacing({...p,velocity:{x:0,y:0,z:4.8}},0,0)),Math.PI);
  near(locomotionFacing({...p,velocity:{x:-4.8,y:0,z:0}},0,0),Math.PI/2);
  near(locomotionFacing({...p,velocity:{x:4.8,y:0,z:0}},0,0),-Math.PI/2);
  near(locomotionFacing(p,0,1.2),1.2);
- near(locomotionFacing({...p,action:{element:'fire'},velocity:{x:4.8,z:0}},.4,0),.4);
+ near(locomotionFacing({...p,action:{element:'fire'},velocity:{x:4.8,z:0}},.4,0),-Math.PI/2);
  near(locomotionFacing({...p,mode:'fly'},.6,0),0);
  near(locomotionFacing({...p,ride:{id:'ferris'},yaw:.8},0,0),.8);
  near(locomotionFacing({...p,fishing:{phase:'waiting'}},.2,0),.2);
@@ -66,7 +66,7 @@ test('flight faces all horizontal travel directions independently of camera, whi
  for(const[vx,vz,heading]of [[0,-10,0],[0,10,Math.PI],[-10,0,Math.PI/2],[10,0,-Math.PI/2]]){const actual=locomotionFacing({...p,velocity:{x:vx,y:3,z:vz}},0,0);near(Math.atan2(Math.sin(actual-heading),Math.cos(actual-heading)),0);}
  near(locomotionFacing({...p,velocity:{x:0,y:6.4,z:0}},.8,1.2,controls(1,0)),1.2);
  for(const kind of ['broom-takeoff','broom-land'])near(locomotionFacing({...p,action:{kind},velocity:{x:10,z:0}},.6,0),.6);
- near(locomotionFacing({...p,action:{element:'fire'},velocity:{x:10,z:0}},.4,0),.4);
+ near(locomotionFacing({...p,action:{element:'fire'},velocity:{x:10,z:0}},.4,0),-Math.PI/2);
  assert.equal(flightTurnBank(.03,.02),.5);assert.equal(flightTurnBank(-.06,.02),-1);assert.equal(flightTurnBank(0,.02),0);assert.equal(flightTurnBank(1,0),0);
 });
 

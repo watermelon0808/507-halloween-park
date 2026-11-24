@@ -37,6 +37,14 @@ test('a delayed authority tick catches up at most 120ms from the real release, n
  assert.equal(h.hits.length,0);assert.equal(h.state.projectiles.length,1);near(h.state.projectiles[0].travelled,24*.12);
 });
 
+test('a delayed release keeps its action direction even if a later view has already arrived',()=>{
+ const p=aim(player(),Math.PI),a=cast(p,'water'),h=setup(p);
+ p.aimYaw=0;
+ h.tick(a.effectAt+.03);
+ near(h.state.projectiles[0].direction.z,1);
+ near(h.state.projectiles[0].position.z,ELEMENT_PROJECTILES.water.speed*.03);
+});
+
 test('authored thin wall blocks a swept projectile even across a long server tick',()=>{
  const wall={id:'thin-arch-wall',gameBounds:{minX:-2,maxX:2,minY:99,maxY:104,minZ:-4.03,maxZ:-4}},p=aim(player()),a=cast(p,'fire'),h=setup(p,[target('behind-wall')],{colliders:[wall]});
  h.tick(a.effectAt);const r=h.tick(a.effectAt+.8);assert.equal(r.hits.length,0);assert.equal(h.state.projectiles.length,0);

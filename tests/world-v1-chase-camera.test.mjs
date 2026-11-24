@@ -36,6 +36,24 @@ test('side avoidance turns gradually and checks clearance on the intermediate ra
  assert.ok(Math.abs(probe.sample({...base,side:0,occluders,dt:1}).angle)<=.09+1e-9,'a long frame cannot skip the entire avoidance transition');
 });
 
+test('the chase view recentres after a side obstruction leaves its path',()=>{
+ const wall=box(0,1.6,2,.35),probe=createChaseCameraProbe(),anchor=base.target,occluders=[wall];
+ const frame={...base,anchor,continuous:true,occluders};
+ let side=0,position;
+ for(let i=0;i<30;i++){
+  const sample=probe.sample({...frame,side,reset:i===0});side=sample.angle;position=sample.position.clone();
+ }
+ assert.ok(side>.05,'fixture must first build up a retained side offset');
+ wall.visible=false;
+ for(let i=0;i<30;i++){
+  const sample=probe.sample({...frame,side});
+  assert.ok(Math.abs(sample.angle-side)<=1.8/60+1e-9);
+  assert.ok(sample.position.distanceTo(position)<=12/60+1e-7);
+  side=sample.angle;position.copy(sample.position);
+ }
+ assert.equal(side,0);assert.ok(Math.abs(position.x-anchor.x)<1e-8);
+});
+
 test('a hidden loaded LOD does not take triangle work or change visible-hit results',()=>{
  const root=new Group(),objects=[];
  for(let i=0;i<80;i++){const parent=new Group(),m=box((i%5-2)*.1,1.6,1+i*.03);parent.add(m);parent.visible=i%3!==0;root.add(parent);objects.push(m);}

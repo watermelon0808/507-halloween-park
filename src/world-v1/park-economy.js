@@ -3,7 +3,7 @@ import {getWaterFootprint} from './terrain-rules.js';
 
 export const PARK_START_COINS=100;
 export const PARK_PICKUP_RADIUS=Object.freeze({coin:1.9,ghost:2.8});
-const ridePrices=Object.freeze({ferris:5,carousel:3,pirate:6,coaster:8});
+const ridePrices=Object.freeze({ferris:5,carousel:3,pirate:6,coaster:8,drop:6});
 
 // Entrance lanes, the promenade, the photo forecourt, and both lake approaches.
 // Keep an authored surface check at spawn time so reshaping the park cannot put

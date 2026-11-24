@@ -14,7 +14,7 @@ import {WORLD_SPRINT_CODE,worldControlIntent} from '../src/world-v1/control-inte
 const source=fs.readFileSync(new URL('../src/world-v1/client.js',import.meta.url),'utf8');
 const a=source.indexOf('function disposeSessionPlayers(){'),b=source.indexOf('function updateNetworkActor(',a);assert.ok(a>=0&&b>a);
 const enter=source.split('\n').find(line=>line.startsWith("  $('#enter').onclick=async()=>"));assert.ok(enter);
-const input=source.split('\n').find(line=>line.startsWith('function input(){'));assert.ok(input);
+const input=source.split('\n').find(line=>line.startsWith('function input('));assert.ok(input);
 const harness=new Function('ctx',`with(ctx){${source.slice(a,b)}\n${input}\n${enter}\nreturn{connect,disconnectWorldSession,resetWorldSession,input};}`);
 
 function fixture(){
@@ -25,7 +25,7 @@ function fixture(){
   sessionIdentity:createWorldSessionIdentity(),entryRequest:0,worldClock:createWorldClock(Date.now()/1000,performance.now()),prediction:createWorldPrediction(),
   room:'CLASS507',playing:false,ready:true,keys:new Set(),actors:new Map(),seenActions:new Set(),seenShows:new Set(),namedStates:new Map(),castStates:[],
   ws:null,self:null,predicted:null,network:null,hostId:null,pendingAuthorityPlayer:null,nearest:null,frameInput:null,
-  inputSeq:0,movementEdgeSeq:0,jumpRequestSerial:0,movementSignature:'0:0:0:0',sendAt:0,pingAt:0,
+  inputSeq:0,movementEdgeSeq:0,jumpRequestSerial:0,landingRequestSerial:0,movementSignature:'0:0:0:0',sendAt:0,pingAt:0,
   yaw:0,pitch:0,firstPerson:false,cameraSide:0,lastCamera:false,followDistance:5.5,previousSelfPosition:null,
   photographCamera:false,photoPending:false,photoCameraUntil:0,lastPhotoCameraId:null,lastArrivalAction:null,lastSoundAction:null,
   cameraSampleTime:0,cameraSampleSeat:null,cameraSampleRide:null,rideVehicle:null,rideVehicleKey:null,recallCoverFrame:false,recallOpacityDrawn:0,

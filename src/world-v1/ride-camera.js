@@ -12,20 +12,22 @@ export function getBoundedRideSeat(def,seatIndex,elapsed){return getRideSeatPose
 // World aim and seated free-look have different reference frames. Keep head
 // offsets explicit rather than subtracting two independently wrapped yaws.
 export function createRideCamera(){
- let key=null,active=false,manual=false,automatic=false,yaw=0,pitch=0,heading=0;
+ let key=null,active=false,manual=false,automatic=false,yaw=0,pitch=0,heading=0,chaseOffset=0;
  const look=new Euler(0,0,0,'YXZ'),offset=new Quaternion(),up=new Vector3(0,1,0);
- function select(ride){const next=rideKey(ride);if(next!==key){key=next;manual=false;automatic=false;yaw=pitch=0;}}
+ function select(ride){const next=rideKey(ride);if(next!==key){key=next;manual=false;automatic=false;yaw=pitch=0;chaseOffset=ride?.id==='drop'?.98:0;}}
  return {
   update(ride,seat,dt){const wasActive=active;select(ride);active=!!seat;
    if(active){if(!wasActive)heading=seat.yaw;else heading+=wrap(seat.yaw-heading)*(1-Math.exp(-Math.max(0,dt)*12));}
-   const autoFirstPerson=active&&ride.id==='coaster'&&!automatic&&!manual;
-   if(active&&ride.id==='coaster')automatic=true;
+   const hasOnboardView=active&&(ride.id==='coaster'||ride.id==='drop');
+   const autoFirstPerson=hasOnboardView&&!automatic&&!manual;
+   if(hasOnboardView)automatic=true;
    return{autoFirstPerson,entered:active&&!wasActive,left:!active&&wasActive};
   },
   turn(deltaYaw,deltaPitch){if(!active)return false;yaw=wrap(yaw+deltaYaw);pitch=clamp(pitch+deltaPitch,-1.35,1.25);return true;},
   manualView(ride){select(ride);if(ride)manual=true;},
   orientation(seat,reducedMotion,out){if(reducedMotion)out.setFromAxisAngle(up,heading);else out.fromArray(seat.rotation).normalize();return out.multiply(offset.setFromEuler(look.set(pitch,yaw,0,'YXZ')));},
-  chaseDirection(out){return out.set(0,0,-1).applyEuler(look.set(clamp(-.12+pitch,-1.35,1.25),heading+yaw,0,'YXZ')).normalize();},
+  // A centred chase position behind a drop-tower rider is inside the shaft.
+  chaseDirection(out){return out.set(0,0,-1).applyEuler(look.set(clamp(-.12+pitch,-1.35,1.25),heading+yaw+chaseOffset,0,'YXZ')).normalize();},
   stats:()=>({active,key,yaw,pitch,heading,automatic,manual}),
  };
 }

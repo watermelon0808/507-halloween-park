@@ -1,3 +1,5 @@
+import {fitMainParkRides, MAIN_PARK_RIDE_OFFSETS, MAIN_PARK_LANTERN_LIFTS} from './main-park-layout.js';
+
 const CLOSED_REGIONS = ['sky', 'ocean', 'underground', 'forest', 'academy', 'ancient', 'anime'];
 const MIN_Y = -19;
 const MAX_Y = 140;
@@ -8,12 +10,10 @@ const BANDS = [
   {minX:-178,maxX:178,minZ:-480,maxZ:-317},
   {minX:-198,maxX:178,minZ:-317,maxZ:-268},
   {minX:-178,maxX:178,minZ:-268,maxZ:-265},
-  {minX:-225,maxX:178,minZ:-265,maxZ:-245},
-  {minX:-225,maxX:293,minZ:-245,maxZ:-197},
-  {minX:-178,maxX:293,minZ:-197,maxZ:-191},
-  {minX:-178,maxX:178,minZ:-191,maxZ:86},
+  {minX:-225,maxX:178,minZ:-265,maxZ:-197},
+  {minX:-178,maxX:178,minZ:-197,maxZ:86},
 ];
-const BOUNDS = {minX:-225,maxX:293,minZ:-480,maxZ:86};
+const BOUNDS = {minX:-225,maxX:178,minZ:-480,maxZ:86};
 
 export const MAIN_PARK_CLOSED_NOTICE = '该园区待开放，目前可在主院区游玩。';
 
@@ -73,8 +73,9 @@ const mainDestination = d => d.regionId === 'common' && isMainParkPosition(d.pos
 
 export function applyMainParkScope(data) {
   const world = {...data.world};
+  data = fitMainParkRides(data, world);
   world.parkScope = {id:'main',openRegionIds:['common'],closedRegionIds:[...CLOSED_REGIONS],
-    bands:BANDS,bounds:BOUNDS,minY:MIN_Y,maxY:MAX_Y};
+    bands:BANDS,bounds:BOUNDS,minY:MIN_Y,maxY:MAX_Y,rideOffsets:MAIN_PARK_RIDE_OFFSETS,lanternLifts:MAIN_PARK_LANTERN_LIFTS};
   world.regions = Object.values(world.regions ?? {}).filter(r => r.id === 'common');
   world.park = {...world.park,
     destinations:(world.park?.destinations ?? []).filter(mainDestination),
@@ -104,7 +105,7 @@ export function applyMainParkScope(data) {
   const mainAssets = new Set(['common','terrain-base','terrain-structures','terrain-water','landscape','vfx',
     'practicals','corrections','seasonal','festival','icons','user-photo-sofa','user-photo-figure','spirits',
     'life-common','street-common','element-projectiles','ambient-spirits-f',
-    ...Object.keys(data.rideDefs).map(id => `ride-${id}`),...world.park.components,...world.templateAssetIds,
+    ...Object.keys(data.rideDefs).map(id => `ride-${id}`),...(world.mainParkRideAssets ?? []),...world.park.components,...world.templateAssetIds,
     ...(world.indoorGamesG?.patches ?? []).map(p => p.newAssetId),
     ...(world.paradeCast?.characters ?? []).map(d => d.assetId),...(world.namedNPCs?.characters ?? []).map(d => d.assetId),
   ]);

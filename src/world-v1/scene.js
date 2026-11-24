@@ -15,6 +15,7 @@ import { createAuthoredAtmosphere } from './atmosphere.js';
 import { createShadowGrid,updateFixedLightPool,calibratedEmission,calibrateOrdinaryLampMarker } from './render-stability.js';
 import {createFrameReflectionUpdate,createViewRefresh,shouldSampleRidePose} from './render-work.js';
 import {rideDisplayPose} from './ride-display.js';
+import {MAIN_COASTER_CARS,removeOriginalCoasterTrack,sampleCoasterCarPose} from './coaster-playback.js';
 import {visitorRegion} from './region-location.js';
 import {loadModelWithRetry} from './asset-retry.js';
 import { partitionStaticInstances } from './spatial-instances.js';
@@ -97,6 +98,19 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  async function prewarmTextures(root){let start=performance.now();const textures=new Set();root.traverse(n=>{if(!n.isMesh)return;for(const m of[n.material].flat())for(const value of Object.values(m))if(value?.isTexture)textures.add(value);});for(const t of textures){if(warmedTextures.has(t))continue;renderer.initTexture(t);warmedTextures.add(t);if(performance.now()-start>4){await new Promise(resolve=>setTimeout(resolve,0));start=performance.now();}}}
  async function prepare(gltf,id){
   const detached=new Set();
+  const isNewCoaster=id==='ride-coaster'&&world.rides?.coaster?.coasterRoute;
+  if(isNewCoaster)removeOriginalCoasterTrack(gltf.scene);
+  for(const [rideId,offset]of Object.entries(world?.parkScope?.rideOffsets??{})){
+   const shift=(node,dy=0)=>{node.position.x+=offset.x;node.position.y+=dy;node.position.z+=offset.z;};
+   if(id==='ride-'+rideId)shift(gltf.scene);
+   if(id==='corrections'){
+    const queue=nodeNamed(gltf.scene,`R4 ${rideId} grounded queue finished paving`);
+    if(queue)shift(queue);
+   }
+   if(id==='practicals')gltf.scene.traverse(node=>{
+    if(node.name.startsWith(`W1_PRACTICAL_${rideId}-`))shift(node,world.parkScope.lanternLifts?.[node.name.slice('W1_PRACTICAL_'.length)]??0);
+   });
+  }
   if(world?.parkScope?.id==='main')removeClosedSkyVisuals(gltf,id,detached);
   else removeLegacySkyVisualsH(gltf,id,world?.skyWorld,{sanitize:THREE.PropertyBinding.sanitizeNodeName});
   gltf.scene.traverse(n=>{for(const m of[n.material].flat())if(m)for(const t of Object.values(m))if(t?.isTexture)t.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy(),8);});await templateTextures.share(gltf);
@@ -154,7 +168,11 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
    if(world.spirits)spirits.registerAmbient(gltf.scene,layout);
    atmospheres.set(id,createAuthoredAtmosphere(gltf.scene,layout,{reducedMotion,hiddenAnimationTypes:world.spirits?['ghost']:[],nightEmissionMultiplier:world.park?.components?.includes(id)?1:2.1}));
   }
-  if(gltf.animations.length){const mixer=new THREE.AnimationMixer(gltf.scene);const actions=gltf.animations.map(c=>mixer.clipAction(c).play());ridePacks.set(id.replace('ride-',''),{gltf,mixer,actions});}
+  if(isNewCoaster){
+   const cars=MAIN_COASTER_CARS.map(name=>nodeNamed(gltf.scene,name));
+   if(cars.some(car=>!car))throw new Error('过山车缺少原始车体');
+   ridePacks.set('coaster',{gltf,cars});
+  }else if(gltf.animations.length){const mixer=new THREE.AnimationMixer(gltf.scene);const actions=gltf.animations.map(c=>mixer.clipAction(c).play());ridePacks.set(id.replace('ride-',''),{gltf,mixer,actions});}
   // Register only camera-relevant canvas before the existing awaited shader
   // warmup. Uniform-only fades must not compile a new program on a jump.
   await prepareCameraMaterials(cameraMaterialMeshes,{assetId:id});
@@ -168,7 +186,9 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  async function load(id){
   if(pending.has(id))return pending.get(id);if(packs.has(id))return packs.get(id);
   const info=world.assets.find(a=>a.id===id);if(!info)throw new Error('未登记的场景：'+id);
-  onProgress(id,0,info.bytes,'fetch');const task=loadModelWithRetry(loader,info.url,e=>onProgress(id,e.loaded,info.bytes,'fetch')).then(g=>{onProgress(id,info.bytes,info.bytes,'prepare');return prepare(g,id);}).then(g=>{const released=releasePreparedModelParser(g);modelMemory.preparedModels++;modelMemory.detachedParsers+=released.detachedParsers;modelMemory.sourceBytesReleased+=released.sourceBytesReleased;onProgress(id,info.bytes,info.bytes,'ready');return g;}).catch(e=>{onError(id,e);throw e;}).finally(()=>pending.delete(id));pending.set(id,task);return task;
+  const track=id==='ride-coaster'&&world.rides?.coaster?.coasterRoute?world.rides.coaster.trackAssetId:null;
+  const assets=track?[load(track)]:[];
+  onProgress(id,0,info.bytes,'fetch');const task=Promise.all([loadModelWithRetry(loader,info.url,e=>onProgress(id,e.loaded,info.bytes,'fetch')),...assets]).then(([g])=>{onProgress(id,info.bytes,info.bytes,'prepare');return prepare(g,id);}).then(g=>{const released=releasePreparedModelParser(g);modelMemory.preparedModels++;modelMemory.detachedParsers+=released.detachedParsers;modelMemory.sourceBytesReleased+=released.sourceBytesReleased;onProgress(id,info.bytes,info.bytes,'ready');return g;}).catch(e=>{onError(id,e);throw e;}).finally(()=>pending.delete(id));pending.set(id,task);return task;
  }
  function normalTexture(){
   // Water normals are engine waves, not a substitute for authored visible art.
@@ -230,13 +250,21 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   for(const id of world.streets?.components||[])if(force||id==='street-'+currentRegion)await load(id);
   for(const landmark of world.park?.landmarks||[])if(force||landmark.regionId===currentRegion||position.distanceTo(new THREE.Vector3(...landmark.position))<(world.distantLandmarks?.some(d=>d.nearAssetId===landmark.assetId)?450:340))await load(landmark.assetId);
   const rides={carousel:[-50,4,-170],ferris:[100,4,-220],pirate:[270,4,-225],coaster:[-180,5,-250]};
-  for(const [id,p]of Object.entries(rides))if(force||position.distanceTo(new THREE.Vector3(...p))<290)await load('ride-'+id);
+  for(const [id,p]of Object.entries(rides)){
+   const offset=world.parkScope?.rideOffsets?.[id];
+   const center=new THREE.Vector3(p[0]+(offset?.x??0),p[1],p[2]+(offset?.z??0));
+   if(force||position.distanceTo(center)<290)await load('ride-'+id);
+  }
+  const drop=world?.rides?.drop?.position;
+  if(drop&&(force||position.distanceTo(new THREE.Vector3(drop.x,drop.y,drop.z))<155))await load('ride-drop');
  }
  let rideSampleTime=null,rideSampleState=null;
  function sampleRides(time,rideStates={}){
   if(rideSampleTime===time&&rideSampleState===rideStates)return;rideSampleTime=time;rideSampleState=rideStates;
   for(const [id,p]of ridePacks){const r=rideStates[id],def=world?.rides?.[id],pose=rideDisplayPose(def,r,time),open=pose.gateOpen;
-   if(!shouldSampleRidePose(p,pose.clipTime,open)){ridePoseSkips++;continue;}ridePoseSamples++;p.mixer.setTime(pose.clipTime);
+   if(!shouldSampleRidePose(p,pose.clipTime,open)){ridePoseSkips++;continue;}ridePoseSamples++;
+   if(p.cars)p.cars.forEach((car,index)=>sampleCoasterCarPose(pose.clipTime,index,car.position,car.quaternion));
+   else p.mixer.setTime(pose.clipTime);
    for(const [index,h]of(def?.hinges||def?.animation?.hinges||[]).entries()){
     const n=nodeNamed(p.gltf.scene,h.name);if(!n)continue;const amount=(id==='ferris'||id==='coaster')&&index!==0?0:open;
     n.quaternion.fromArray(h.closedRotation).multiply(hingeRotation.setFromAxisAngle(hingeAxis.fromArray(h.axis),h.openAngle*amount));

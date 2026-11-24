@@ -18,6 +18,8 @@ import {getWorldEnvironment} from './src/world-v1/environment.js';
 import {getScheduledParade,createHostParade} from './src/world-v1/parade-rules.js';
 import {scheduleInputEdge,trimInputHistory} from './src/world-v1/input-edges.js';
 import {emptyRideCycle,queuedRideFor} from './src/world-v1/ride-display.js';
+import {withMainParkRidePlayback} from './src/world-v1/ride-playback.js';
+import {withCoasterPlayback} from './src/world-v1/coaster-playback.js';
 import {recordVisitorProgress} from './src/world-v1/region-location.js';
 import {createLakeShow,interactLakeShow,advanceLakeShow,publicLakeShow} from './src/world-v1/lake-show.js';
 import {playerStateForViewer} from './src/world-v1/player-wire.js';
@@ -26,6 +28,7 @@ import {createIndoorGames,advanceIndoorGames,interactIndoorGame,publicIndoorGame
 import {createIndoorGamesG,advanceIndoorGamesG,interactIndoorGameG,publicIndoorGamesG} from './src/world-v1/indoor-games-g.js';
 import {buildQuidditchFConfig,createQuidditchF,commandQuidditchF,advanceQuidditchF,publicQuidditchF,isInQuidditchF} from './src/world-v1/quidditch-f.js';
 import {applyMainParkScope,isClosedMainParkDestination,isMainParkPosition,MAIN_PARK_CLOSED_NOTICE} from './src/world-v1/main-park-scope.js';
+import {MAIN_PARK_RIDE_LAYOUTS,registerMainParkRidePacks} from './src/world-v1/main-park-layout.js';
 
 import {advanceParkEconomy,parkPickupSnapshot,parkBalance,parkRidePrice,spendParkCoins,creditParkCoins} from './src/world-v1/park-economy.js';
 import {advanceParkBoss,removeParkBossPlayer,PARK_BOSS_HOST_ID} from './src/world-v1/park-boss.js';
@@ -79,7 +82,7 @@ function staticFile(raw,{sidecar=false}={}){
   else return null;
   try{const real=fs.realpathSync(path.join(ROOT,relative)),root=fs.realpathSync(path.join(ROOT,base)),r=path.relative(root,real);if(r.startsWith('..')||path.isAbsolute(r)||!fs.statSync(real).isFile())return null;return real;}catch{return null;}
 }
-function loadWorld(){
+function loadWorld(mainParkOnly){
   const manifest=json('assets/world-v1/world.json'),layouts={};for(const id of ['common','sky','forest','underground','ocean','academy','ancient','anime']){const fromManifest=Array.isArray(manifest?.regions)?manifest.regions.find(r=>r.id===id):manifest?.regions?.[id];layouts[id]=fromManifest?.colliders?fromManifest:json(`assets/production/world-v1/regions/${id}/layout.json`);}
   const world=manifest??{version:'1.0-dev',regions:Object.values(layouts).filter(Boolean)},worldColliders=Object.values(layouts).filter(Boolean).flatMap(l=>l.colliders??[]),walkSurfaces=Object.values(layouts).filter(Boolean).flatMap(l=>l.walkSurfaces??[]);
   worldColliders.push(...(json('assets/world-v1/terrain-extra-colliders.json')?.boxes??[]));
@@ -93,6 +96,7 @@ function loadWorld(){
   const architecture=[...new Set(componentIds.filter(Boolean))].map(id=>world[id]??(id===manifest?.academyAdventure?.assetId?manifest.academyAdventure.art:id===manifest?.forestAdventure?.assetId?manifest.forestAdventure.art:null)).filter(Boolean);
   for(const layout of architecture){worldColliders.push(...(layout.colliders??[]));walkSurfaces.push(...(layout.walkSurfaces??[]));}
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
+  if(mainParkOnly)registerMainParkRidePacks(world,rideDefs,MAIN_PARK_RIDE_LAYOUTS.map(json));
   // Ride support and guard geometry must join the same physics catalog as
   // scenery; loading the visible GLB alone does not block free movement.
   for(const ride of Object.values(rideDefs)){worldColliders.push(...(ride.staticColliders??[]));walkSurfaces.push(...(ride.walkSurfaces??[]));}
@@ -125,12 +129,16 @@ function loadWorld(){
 export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date.now()/1000,parkScope='full'}={}){
   if(!Number.isInteger(port)||port<0||port>65535||typeof now!=='function'||!['main','full'].includes(parkScope))throw new TypeError('Invalid server options');
   const mainParkOnly=parkScope==='main';
-  const loadedWorld=loadWorld(),data=mainParkOnly?applyMainParkScope(loadedWorld):loadedWorld,rooms=new Map(),sessions=new Map(),serverInstanceId=crypto.randomUUID(),wss=new WebSocketServer({noServer:true,maxPayload:8192,perMessageDeflate:false});let lastTime=now();if(!Number.isFinite(lastTime))throw new TypeError('now must return epoch seconds');
+  const loadedWorld=loadWorld(mainParkOnly),data=mainParkOnly?applyMainParkScope(loadedWorld):loadedWorld,rooms=new Map(),sessions=new Map(),serverInstanceId=crypto.randomUUID(),wss=new WebSocketServer({noServer:true,maxPayload:8192,perMessageDeflate:false});let lastTime=now();if(!Number.isFinite(lastTime))throw new TypeError('now must return epoch seconds');
   if(mainParkOnly){
     const layout=json('assets/world-v1/main-park-boss/layout.json');
     if(!layout)throw new Error('Main park market layout is missing');
     installMainParkMarket(data,layout);
-    for(const def of Object.values(data.rideDefs))def.idleAtStation=true;
+    for(const [id,def] of Object.entries(data.rideDefs)){
+      const playback=id==='coaster'?withCoasterPlayback(def):withMainParkRidePlayback(id,def);
+      data.rideDefs[id]={...playback,idleAtStation:true};
+    }
+    data.environment.rides=data.rideDefs;
   }
   const bossHost=data.npcs.find(npc=>npc.id===PARK_BOSS_HOST_ID);
   const paradeLeaderNpcId=resolveWorldParadeLeader(data.world,data.npcs);
@@ -181,7 +189,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   const paradeOverlaps=(a,b)=>a&&b&&a.startAt<b.startAt+b.duration&&a.startAt+a.duration>b.announcementAt;
   function stopParade(room,time){const scheduled=getScheduledParade(time,'night',paradeLeaderNpcId);if(room.parade)room.paradeSuppressedId=paradeOverlaps(room.parade,scheduled)?scheduled.id:room.parade.id;room.parade=null;}
   function announceParade(room,time){if(!room.parade||room.paradeLastAnnouncedId===room.parade.id)return;room.paradeLastAnnouncedId=room.parade.id;emit(room,{type:'notice',message:time<room.parade.startAt?'百鬼巡游即将在暮光大街开始，可在道路两侧观看。':'百鬼巡游正在暮光大街进行。'});}
-  function updateParade(room,time){
+  function updateParade(room,time,announce=true){
     const scheduled=castParade(getScheduledParade(time,'night',paradeLeaderNpcId,{duration:castDuration}));
     if(getBeijingDayMode(time,room.dayMode)!=='night'){if(room.parade)stopParade(room,time);return;}
     if(room.parade){
@@ -189,9 +197,9 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       if(time<room.parade.startAt+room.parade.duration)return;
       if(room.parade.source==='scheduled')room.paradeSuppressedId=room.parade.id;room.parade=null;
     }
-    if(scheduled&&scheduled.id!==room.paradeSuppressedId){room.parade=castParade(scheduled);announceParade(room,time);}
+    if(scheduled&&scheduled.id!==room.paradeSuppressedId){room.parade=castParade(scheduled);if(announce)announceParade(room,time);}
   }
-  function snapshot(room,type='state',id){const time=clock();updateParade(room,time);return{type,...(id?{id}:{}),time,room:room.id,serverInstanceId,roomInstanceId:room.instanceId,hostId:room.hostId,dayMode:getBeijingDayMode(time,room.dayMode),timeMode:room.dayMode,players:[...room.players.values()].map(publicPlayer),rides:structuredClone(room.rides),fireworks:room.fireworks?{...room.fireworks}:null,parade:room.parade?{...room.parade}:null,lakeShow:data.world.lakeLife?publicLakeShow(room.lakeShow,time):null,arena:structuredClone(room.arena),quidditch:publicQuidditchF(room.quidditch,id,time),combat:publicElementCombat(room.combat),namedNPCs:publicNamedNPCs(room.namedNPCs),activities:publicParkActivities(room.activities),...(room.economy?{parkPickups:parkPickupSnapshot(room.economy)}:{}),...(type==='welcome'?{parkCast:publicParkCast(room.cast)}:{})};}
+  function snapshot(room,type='state',id){const time=clock();updateParade(room,time,type!=='welcome');return{type,...(id?{id}:{}),time,room:room.id,serverInstanceId,roomInstanceId:room.instanceId,hostId:room.hostId,dayMode:getBeijingDayMode(time,room.dayMode),timeMode:room.dayMode,players:[...room.players.values()].map(publicPlayer),rides:structuredClone(room.rides),fireworks:room.fireworks?{...room.fireworks}:null,parade:room.parade?{...room.parade}:null,lakeShow:data.world.lakeLife?publicLakeShow(room.lakeShow,time):null,arena:structuredClone(room.arena),quidditch:publicQuidditchF(room.quidditch,id,time),combat:publicElementCombat(room.combat),namedNPCs:publicNamedNPCs(room.namedNPCs),activities:publicParkActivities(room.activities),...(room.economy?{parkPickups:parkPickupSnapshot(room.economy)}:{}),...(type==='welcome'?{parkCast:publicParkCast(room.cast)}:{})};}
   function newRoom(id){const time=clock(),markers=data.world['life-common']?.featureMarkers?.filter(m=>m.kind==='duet-pad')||[],pads=markers.length===2?markers.map(m=>({id:m.id==='duet-left'?'lake-duet-left':'lake-duet-right',position:m.game||m.position,contactPosition:m.contactPosition})):undefined;const r={id,instanceId:crypto.randomUUID(),quidditch:createQuidditchF(time,{config:buildQuidditchFConfig({environment:getWorldEnvironment(data.environment,getBeijingDayMode(time)),layout:data.world.quidditch?.art})}),cast:createParkCast(castConfig,time),indoor:createIndoorGames(time,{rooms:data.world.indoorGames?.rooms??[]}),indoorG:createIndoorGamesG(time,{rooms:data.world.indoorGamesG?.rooms??[]}),lakeShow:createLakeShow(),regionChallenges:new Map(),adventures:new Map(),combat:createElementCombat(time),namedNPCs:createNamedNPCs(data.world.namedNPCs,time),activities:createParkActivities(time,{duetPads:pads??[{id:'lake-duet-left',position:[-55,4,-188.1],contactPosition:[-55,5.19,-189.2]},{id:'lake-duet-right',position:[-45,4,-188.1],contactPosition:[-45,5.19,-189.2]}]}),players:new Map(),hostId:null,dayMode:'auto',rides:{},fireworks:null,lastFireworkSlot:null,parade:null,paradeLastAnnouncedId:null,paradeSuppressedId:null,arena:{phase:'waiting',queue:[],scores:[0,0],startAt:null,endAt:null},...(mainParkOnly?createMainParkRoom():{})};rooms.set(id,r);return r;}
   function adventureFor(room,p,time){
     const q=p.quest.active;if(!q||!['forest','academy'].includes(q.regionId)){room.adventures.delete(p.id);return null;}
@@ -235,7 +243,10 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     clearTimeout(s.joinTimer);s.id=crypto.randomUUID();s.room=room;s.inputAt=-Infinity;s.inputHistory=[];s.lastSeq=-1;const environment=environmentFor(room,clock()),arrival=data.world.park?.arrivalSpawn;
     const target=Array.isArray(arrival)?safeWalkingLanding({x:arrival[0],y:arrival[1],z:arrival[2]},environment,{occupants:[...room.players.values()],searchRadii:[1.8,3.6,5.4,7.2]}):null;
     if(arrival&&!target){notice(s,'入口外广场缺少安全落点，请联系房主。');s.ws.close(1011,'Park arrival unavailable');s.room=null;s.id=null;return;}
-    const p=createWorldPlayer(s.id,name,clock(),target??WORLD_SPAWN);const floor=getWorldSurface(p.position,environment);if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;if(room.economy)openMainParkWallet(room,s.id,m.parkWalletToken,crypto.randomUUID);send(s.ws,stateForViewer(room,snapshot(room,'welcome',s.id),s.id));emit(room,snapshot(room));
+    const p=createWorldPlayer(s.id,name,clock(),target??WORLD_SPAWN);const floor=getWorldSurface(p.position,environment);if(floor)p.position.y=floor.height;room.players.set(s.id,p);room.hostId??=s.id;if(room.economy)openMainParkWallet(room,s.id,m.parkWalletToken,crypto.randomUUID);
+    // A pre-welcome notice is interpreted by the client as an entry rejection.
+    send(s.ws,stateForViewer(room,snapshot(room,'welcome',s.id),s.id));
+    announceParade(room,clock());emit(room,snapshot(room));
   }
   function safeWalkingLanding(target,environment,{skipExact=false,angle=Math.PI/2,radius=.35,bodyHeight=1.8,occupants=[],searchRadii=[1.8,1.6,2]}={}){
     if(!isWorldPoint(target))return null;
@@ -282,7 +293,8 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(!boarding||!Array.isArray(boarding.path)||boarding.path.length<2){notice(s,'本设施尚缺已验证的实际登乘路径，暂不开放。');return;}
     if(inQuidditch(room,p.id)){notice(s,'请先退出飞行赛，再排队乘坐。');return;}
     const fast=!!def.idleAtStation,walkSpeed=fast?4.8:3;
-    if(p.mode!=='walk'||fast&&!p.grounded||p.giantUntil>time||p.ride||p.action&&time<p.action.endAt){notice(s,'请在地面停稳后再登乘。');return;}
+    const arrived=fast&&p.action?.kind==='zone-transit'&&p.action.applied;
+    if(p.mode!=='walk'||fast&&!p.grounded||p.giantUntil>time||p.ride||!arrived&&p.action&&time<p.action.endAt){notice(s,'请在地面停稳后再登乘。');return;}
     const ride=room.rides[id]??={id,phase:'idle',seats:{},startAt:null,departAt:null};
     const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v;
     const entrance=toPoint(boarding.path[0]);
@@ -428,7 +440,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       // Learn application delivery gaps only during continuous held movement.
       // Idle/resume and long absences cannot inflate the next movement lease.
       s.heldInputGapSeconds=movingInput(v)&&movingInput(s.input)&&gap>=0&&gap<=2?Math.max(gap,(s.heldInputGapSeconds??0)*Math.exp(-gap/8)):0;
-      s.lastSeq=v.seq;s.input=v;s.inputAt=time;s.latestAim={yaw:v.aimYaw??v.yaw,pitch:v.aimPitch??v.pitch};const frame={at:schedule.at,input:v,leaseSeconds:m.edgeSeq===undefined?inputLease(s):2,edgeSeq:s.edgeSeq,edgeAt:s.edgeScheduleAt},history=s.inputHistory;if(schedule.forceNeutral)history.splice(0,history.length);else if(m.edgeAt!==undefined)while(history.at(-1)?.at>=frame.at)history.pop();if(history.at(-1)?.at===frame.at)history[history.length-1]=frame;else history.push(frame);trimInputHistory(history,p.updatedAt);return;}
+      s.lastSeq=v.seq;s.input=v;s.inputAt=time;s.latestAim={yaw:v.aimYaw??v.yaw,pitch:v.aimPitch??v.pitch};const frame={at:schedule.at,input:v,leaseSeconds:m.edgeSeq===undefined?inputLease(s):2,edgeSeq:s.edgeSeq,edgeAt:s.edgeScheduleAt},history=s.inputHistory;if(schedule.forceNeutral||m.edgeAt!==undefined)while(history.at(-1)?.at>=frame.at)history.pop();if(history.at(-1)?.at===frame.at)history[history.length-1]=frame;else history.push(frame);trimInputHistory(history,p.updatedAt);return;}
     if(m.type==='ping'){send(s.ws,{type:'pong',time,echo:typeof m.echo==='number'&&Number.isFinite(m.echo)?m.echo:null,inputLeaseSeconds:inputLease(s),transportRttMs:s.transportRttMs??null,inputReceiptGapSeconds:s.heldInputGapSeconds??0});return;}
     if(m.type==='cancel'||m.type==='action'&&m.kind==='cancel'){if(p.action?.kind==='zone-transit'&&time<p.action.recoverAt){p.action=null;notice(s,'传送已取消。');emit(room,{type:'action-cancelled',playerId:p.id});}return;}
     if(m.type==='action'){
@@ -442,11 +454,28 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
         if(result.error){reject(result.error);if(p.action?.kind!=='jump'&&p.grounded&&(p.cooldowns.jump??0)<=time)notice(s,result.error);return;}
         room.players.set(s.id,result.player);send(s.ws,{type:'jump-result',requestId,accepted:true,time,action:result.player.action});actionEvent(room,result.player,result.event);return;
       }
+      if(m.kind==='broom'&&m.requestId!==undefined){
+        const requestId=isWorldJumpRequestId(m.requestId)?m.requestId:null,prefix=s.id+':land:',suffix=requestId?.startsWith(prefix)?requestId.slice(prefix.length):'',serial=Number(suffix);
+        let current=p;
+        const reject=reason=>{send(s.ws,{type:'broom-result',requestId,accepted:false,reason,player:publicPlayer(current)});notice(s,reason);};
+        if(!/^[1-9]\d{0,15}$/.test(suffix)||!Number.isSafeInteger(serial)||serial<=(s.lastLandingRequestSerial??0)){reject('无效降落请求。');return;}
+        s.lastLandingRequestSerial=serial;
+        if(p.arena?.respawnAt&&p.arena.respawnAt>time){reject('请等待复位。');return;}
+        const environment=environmentFor(room,time);
+        const inputFrame=s.inputHistory.at(-1),startAt=inputFrame?.input.seq===m.inputSeq
+          ?Math.max(p.updatedAt,Math.min(time,inputFrame.at)):time;
+        current=advanceWorldPlayerToTime(p,s.inputHistory,startAt,{...environment,inputLeaseSeconds:inputLease(s)});
+        room.players.set(s.id,current);
+        if(current.mode!=='fly'){reject('需要在飞行中才能降落。');return;}
+        const result=startWorldAction(current,m,startAt,environment);
+        if(result.error){reject(result.error);return;}
+        room.players.set(s.id,result.player);send(s.ws,{type:'broom-result',requestId,accepted:true,action:result.player.action});actionEvent(room,result.player,result.event);return;
+      }
       if(p.arena?.respawnAt&&p.arena.respawnAt>time){notice(s,'请等待复位。');return;}
       const teaching=data.npcs.some(n=>n.role==='lesson'&&worldDistance(p.position,n.position)<=n.interactionRadius),trial=['anime','forest','academy'].includes(p.quest.active?.regionId)&&(p.quest.active.challenge?.targets?.some(t=>t.active&&worldDistance(p.position,t.position)<30)||data.npcs.some(n=>n.id===p.quest.active.regionId+'-core'&&worldDistance(p.position,n.position)<=n.interactionRadius));
       const flyingMatch=inQuidditch(room,p.id)&&room.quidditch.status==='running'&&isInQuidditchF(p.position,room.quidditch.config);
       if(m.kind==='cast'&&getBeijingDayMode(time,room.dayMode)!=='night'&&!teaching&&!trial&&!p.arena&&!flyingMatch&&!p.indoorGames?.targets?.some(t=>worldDistance(p.position,t.position)<15)&&!p.indoorGamesG?.targets?.some(t=>worldDistance(p.position,t.position)<15)){notice(s,'白天仅在元素教学点或当前试炼中开放施法。');return;}if(m.kind==='giant'&&getBeijingDayMode(time,room.dayMode)!=='night'){notice(s,'巨化在夜晚开放。');return;}
-      const result=startWorldAction(p,m,time,environmentFor(room,time));if(result.error)notice(s,result.error);else{room.players.set(s.id,result.player);actionEvent(room,result.player,result.event);}return;}
+      const action=m.kind==='cast'?{...m,aimSeq:s.lastSeq}:m,result=startWorldAction(p,action,time,environmentFor(room,time));if(result.error)notice(s,result.error);else{room.players.set(s.id,result.player);actionEvent(room,result.player,result.event);}return;}
     if(m.type==='park-boss'&&room.boss){
       const result=handleMainParkBoss(room,p,bossHost,m,time);
       if(result.error)send(s.ws,{type:'park-boss-feedback',message:result.error});
@@ -518,7 +547,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
         const beforeTravelEpoch=p.travelEpoch;p=applyWorldTransit(p,time);if(p.travelEpoch!==beforeTravelEpoch)notice(s,'已抵达，走近工作人员按 E 互动。');if(p.action?.kind==='zone-transit'&&p.action.applied&&time>=p.action.endAt)p.action=null;const pending=p.action;if(pending?.kind==='fishing-reel'&&time>=pending.recoverAt&&!pending.applied){pending.applied=true;if(pending.success){p.quest.fish++;if(room.economy){creditParkCoins(room.economy,room.walletSeats.get(p.id),1);notice(s,'钓到月鳞鱼 · +1 游园币');}}p.fishing={...p.fishing,phase:'stowed',success:pending.success,retrievedAt:time};}
         const rideBefore=p.ride,history=s.inputHistory;
         p=advanceWorldPlayerToTime(p,p.arena?.respawnAt&&time<p.arena.respawnAt?zero(p):history,time,{...environmentFor(room,time),inputLeaseSeconds:inputLease(s)});recordVisitorProgress(p);if(mainParkOnly&&(p.visitedRegions.length!==1||p.visitedRegions[0]!=='common'))p.visitedRegions=['common'];
-        if(s.latestAim){p.aimYaw=s.latestAim.yaw;p.aimPitch=s.latestAim.pitch;}
+        if(s.latestAim&&!p.action?.element){p.aimYaw=s.latestAim.yaw;p.aimPitch=s.latestAim.pitch;}
         trimInputHistory(history,p.updatedAt);
         if(rideBefore&&!p.ride&&pending?.kind==='ride-recall'){const ride=room.rides[rideBefore.id];if(ride?.seats?.[rideBefore.seatIndex]===p.id)delete ride.seats[rideBefore.seatIndex];}
         if(p.fishing?.phase==='casting'&&time>=p.fishing.waterAt)p.fishing.phase='waiting';if(p.fishing?.phase==='waiting'&&time>=p.fishing.biteAt)p.fishing.phase='bite';if(p.fishing?.phase==='bite'&&time>p.fishing.biteEndAt)p.fishing.phase='missed';

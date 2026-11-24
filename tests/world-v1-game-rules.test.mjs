@@ -46,6 +46,25 @@ test('main-park broom transitions are shorter and land on the same validated gro
   assert.equal(player.action,null);
   assert.deepEqual(player.position,initial.position);
 });
+test('broom ground contact commits the safe slide against a wall and never restores the rejected target',()=>{
+  const env={quickParkActions:true,colliders:[{id:'landing-wall',minX:.8,maxX:1.4,minY:3,maxY:9,minZ:-110,maxZ:-70}]};
+  const initial=createWorldPlayer('pilot','Pilot',epoch,{x:0,y:4.1,z:-80});initial.mode='fly';initial.grounded=false;
+  let player=startWorldAction(initial,{kind:'broom'},epoch,env).player,contact;
+  for(let i=1;i<=30;i++){
+    player=advanceWorldPlayer(player,input(i,{strafe:1,forward:1,sprint:true}),.05,epoch+i*.05,env);
+    assert.ok(player.position.x<.450001);
+    if(player.action?.groundContact){
+      assert.equal(player.position.x,player.action.target.x);
+      assert.equal(player.position.z,player.action.target.z);
+      assert.ok(Math.abs(player.position.y-player.action.target.y)<.012);
+      contact??=player.position;
+    }
+  }
+  assert.ok(contact);
+  assert.equal(player.mode,'walk');
+  assert.ok(Math.abs(player.position.y-getWorldSurface(player.position,env).height)<.012);
+  assert.equal(player.action,null);
+});
 test('giant checks actual 3x avatar height and flight is blocked inside dry ocean city',()=>{
   const p=createWorldPlayer('g','G',epoch);assert.ok(startWorldAction(p,{kind:'giant'},epoch,{colliders:[{id:'ceiling',minX:-2,maxX:2,minZ:-82,maxZ:-78,minY:8,maxY:9}]}).error);
   const city=createWorldPlayer('o','O',epoch,{x:350,y:-38,z:-90});assert.ok(startWorldAction(city,{kind:'broom'},epoch).error);

@@ -34,7 +34,7 @@ export function advanceElementCombat(state,{time,players=new Map(),targets=[],en
  const map=players instanceof Map?players:new Map(players.map(p=>[p.id,p]));
  for(const p of map.values()){
   const a=p.action;if(!a||typeof a.id!=='string'||!a.id.trim()||a.id.length>256||!Object.hasOwn(ELEMENT_PROJECTILES,a.element)||!Number.isFinite(a.effectAt)||a.cancelled||p.ride||!isWorldPoint(p.position)||state.seen.has(a.id)||time<a.effectAt||time>a.effectAt+.4)continue;const def=ELEMENT_PROJECTILES[a.element];state.seen.set(a.id,time+8);
-  const direction=normalizeWorldDirection(Number.isFinite(p.aimYaw)?worldLookDirection(p.aimYaw,p.aimPitch||0):a.direction||worldLookDirection(p.yaw,p.pitch));if(!direction)continue;
+  const direction=normalizeWorldDirection(a.direction??worldLookDirection(p.aimYaw??p.yaw,p.aimPitch??p.pitch));if(!direction)continue;
   const scale=p.giantUntil>time?3:1,origin={x:p.position.x,y:p.position.y+1.3*scale,z:p.position.z},at=Math.max(a.effectAt,time-.12),projectile={id:a.id+':orb',actionId:a.id,actorId:p.id,team:p.arena?.team==null?null:String(p.arena.team),travelEpoch:p.travelEpoch??0,element:a.element,origin,direction,position:{...origin},startAt:at,updatedAt:at,speed:def.speed,range:def.range,radius:def.radius,travelled:0,endAt:at+(Number.isFinite(def.speed)?def.range/def.speed:.3)};
   if(a.element==='lightning'){const hit=collision(projectile,def.range,targets,environment),tip=hit?.position||add(origin,direction,def.range);state.flashes.push({id:projectile.id,element:'lightning',origin,position:tip,startAt:at,endAt:at+.3});if(hit?.target)applyHit(state,projectile,hit.target,tip,at,result);else if(hit)worldHit(projectile,hit,at,result);}
   else if(state.projectiles.length<64)state.projectiles.push(projectile);

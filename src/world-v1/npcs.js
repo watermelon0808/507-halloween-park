@@ -11,7 +11,7 @@ export const WORLD_REGION_TASKS=Object.freeze({
   anime:{name:'靶灵试炼',brief:'前往道场北侧，瞄准三只靶灵依次使用火、雷、暗影。施法时可移动，提前离开脚下预警圈。',type:'elements',sequence:['fire','lightning','shadow']},
 });
 const names={sky:'观风师',forest:'守林人',underground:'矿站站长',ocean:'沉冠领航员',academy:'元素导师',ancient:'水街信使',anime:'道场导师'};
-const rideNames={ferris:'月蚀摩天轮售票员',carousel:'幻夜旋转木马售票员',pirate:'幽灵海盗船售票员',coaster:'暗林过山车售票员'};
+const rideNames={ferris:'月蚀摩天轮售票员',carousel:'幻夜旋转木马售票员',pirate:'幽灵海盗船售票员',coaster:'暗林过山车售票员',drop:'月坠跳楼机售票员'};
 export const NPC_INTERACTION_PADDING=.15;
 export const DELIVERY_NAMES={'HERBAL HOUSE-door':'本草铺','PAPER WORKS-door':'纸作坊','MOON TEA-door':'月下茶馆'};
 const choice=(id,label)=>({id,label});
@@ -54,7 +54,8 @@ export function interactWorldNPC(state,npc,choiceId,time,{environment={}}={}){
   if(choiceId==='park-info')return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:npc.details??npc.brief,choices:npc.choices}};
   if(choiceId==='status')return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:questStatus(state),choices:npc.choices}};
   if(choiceId==='travel-menu')return{player:state,dialogue:{npcId:npc.id,name:npc.name,text:'区域传送包含三秒准备与两秒过渡；抵达会中止当前动作。',choices:npc.choices}};
-  if(state.ride||state.action&&time<state.action.endAt)return error('当前动作尚未结束。');
+  const landedForRide=environment.quickParkActions&&npc.role==='ride-ticket'&&choiceId==='ride-board'&&state.action?.kind==='zone-transit'&&state.action.applied;
+  if(state.ride||!landedForRide&&state.action&&time<state.action.endAt)return error('当前动作尚未结束。');
   const p=structuredClone(state);
   if(choiceId==='return'||choiceId.startsWith('travel:')){
     const id=choiceId==='return'?'entry':choiceId.slice(7),target=id==='ocean'?D.transportNodes.dome:D.transportNodes[id];if(!target)return error('目的地不存在。');const floor=getWorldSurface(target,environment);if(!floor||Math.abs(floor.height-target.y)>.7)return error('目的地暂不可用。');

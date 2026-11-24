@@ -38,7 +38,7 @@ export function createWorldPrediction(){
  let state=null,history=[],lastAuthority=-Infinity,authorityPosition=null,authorityVelocity=null,offset={x:0,y:0,z:0},lastInput=null,lastCorrection=0,snaps=0,steps=0,replaySteps=0,advanceSteps=0,requestedTime=0,boundedCorrections=0,presentationClamps=0;
  let pendingEdgeSeq=-1,pendingEdgeAt=-Infinity,deferredSnapshots=0,inputMarks=new Map(),timelineRebases=0,edgeTimelineRebases=0;
  let lastMotion={x:0,z:0},lastPresented=null,idleStopHolds=0;
- let jumpIntent=null,lastAuthorityState=null,jumpPredictions=0,jumpRejections=0,jumpConfirmations=0,jumpTimeouts=0;
+ let jumpIntent=null,landingIntent=null,lastAuthorityState=null,jumpPredictions=0,jumpRejections=0,jumpConfirmations=0,jumpTimeouts=0;
  let timedInputs=false,inputTimeline=[],inputBoundarySplits=0;
  const sameControls=(a,b)=>['forward','strafe','lift','yaw','pitch','sprint','aimYaw','aimPitch'].every(key=>a?.[key]===b?.[key]);
  function setInputAt(input,time){
@@ -66,6 +66,25 @@ export function createWorldPrediction(){
   else if(result.accepted===false){jumpRejections++;jumpIntent=null;}
   const authority=result.player&&(!lastAuthorityState||result.player.updatedAt>=lastAuthorityState.updatedAt)?result.player:lastAuthorityState;
   return authority?receive(authority,environment):state;
+ }
+ function predictBroomLanding(requestId,time,environment={}){
+  if(state?.mode!=='fly'||landingIntent)return null;
+  const result=startWorldAction(state,{kind:'broom',requestId},time,environment);if(result.error)return null;
+  state=result.player;
+  landingIntent={requestId,requestedAt:time,expiresAt:time+5,epoch:state.travelEpoch,id:state.id,serverStartAt:null};
+  return state;
+ }
+ function resolveBroomLanding(result,environment={}){
+  if(!landingIntent||result?.requestId!==landingIntent.requestId)return state;
+  if(result.accepted&&result.action?.kind==='broom-land'){
+   landingIntent.serverStartAt=result.action.startAt;
+   return state;
+  }
+  if(result.accepted===false){
+   landingIntent=null;
+   if(result.player)return receive(result.player,environment);
+  }
+  return state;
  }
  function integrate(player,input,to,environment){
   let p=player;
@@ -129,6 +148,16 @@ export function createWorldPrediction(){
     }
    }
   }
+  let pendingLanding=false,landingTimeline=false;
+  const landing=landingIntent,a=authority.action;
+  if(landing){
+   const own=a?.kind==='broom-land'&&a.requestId===landing.requestId;
+   const interrupted=authority.id!==landing.id||authority.travelEpoch!==landing.epoch||authority.ride||authority.updatedAt>landing.expiresAt||a&&!own&&a.endAt>landing.requestedAt&&a.kind!=='broom-takeoff';
+   if(interrupted)landingIntent=null;
+   else if(own){landing.serverStartAt=a.startAt;landingTimeline=true;}
+   else if(landing.serverStartAt===null||authority.updatedAt<landing.serverStartAt)pendingLanding=true;
+   else {landingTimeline=authority.mode==='walk';landingIntent=null;}
+  }
   const startSteps=steps;
   const authorityGap=Math.max(0,authority.updatedAt-lastAuthority),speed=Math.max(Math.hypot(WORLD_LIMITS.flySprintSpeed,WORLD_LIMITS.flySprintLiftSpeed),Math.hypot(authority.velocity?.x||0,authority.velocity?.y||0,authority.velocity?.z||0),Math.hypot(authorityVelocity?.x||0,authorityVelocity?.y||0,authorityVelocity?.z||0));
   const relocated=authorityPosition&&distance(authorityPosition,authority.position)>4+speed*authorityGap;
@@ -143,7 +172,7 @@ export function createWorldPrediction(){
   // Keep that speculative locomotion until the corresponding edge is actually
   // consumed, while still accepting inventory/quest/server action fields.
   const pending=!hard&&authority.lastSeq<pendingEdgeSeq&&authority.updatedAt-pendingEdgeAt<5&&!authority.blocked&&old.mode===authority.mode&&old.action?.id===authority.action?.id;
-  if(pending){const kept=aligned??old;state={...copy(authority),position:{...kept.position},velocity:{...kept.velocity},yaw:kept.yaw,pitch:kept.pitch,grounded:kept.grounded,updatedAt:kept.updatedAt,action:kept.action?copy(kept.action):null};deferredSnapshots++;constrainPresentation(environment);history=history.filter(frame=>frame.to>state.updatedAt-2);return state;}
+  if(pending||!hard&&pendingLanding&&!authority.blocked){const kept=aligned??old;state={...copy(authority),position:{...kept.position},velocity:{...kept.velocity},yaw:kept.yaw,pitch:kept.pitch,mode:kept.mode,grounded:kept.grounded,updatedAt:kept.updatedAt,action:kept.action?copy(kept.action):null};deferredSnapshots++;constrainPresentation(environment);history=history.filter(frame=>frame.to>state.updatedAt-2);return state;}
   let next=copy(authority),replayFrom=authority.updatedAt;
   // A held-control edge has one stable, server-consumed clock anchor. A
   // heartbeat's variable uplink must not move that anchor every snapshot.
@@ -151,9 +180,16 @@ export function createWorldPrediction(){
   const ownJump=p=>jumpIntent&&p.action?.kind==='jump'&&p.action.requestId===jumpIntent.requestId;
   const edgeMark=inputMarks.get(authority.lastMotionEdgeSeq),edgeAnchored=Number.isFinite(edgeMark)&&Number.isFinite(authority.lastMotionEdgeAt)&&authority.lastMotionEdgeAt<=authority.updatedAt;
   const mark=edgeAnchored?edgeMark:inputMarks.get(authority.lastSeq),consumedAt=edgeAnchored?authority.lastMotionEdgeAt:authority.lastInputAt,free=p=>(!p.blocked||edgeAnchored)&&!p.ride&&(!p.action||p.action.element||ownJump(p))&&(p.mode!=='walk'||p.grounded||ownJump(p));
-  if(!hard&&pendingEdgeSeq>=0&&old.mode===authority.mode&&free(old)&&free(authority)&&Number.isFinite(mark)&&Number.isFinite(consumedAt)&&consumedAt<=authority.updatedAt){
-   const at=mark+authority.updatedAt-consumedAt;
-   if(at<=target&&authority.updatedAt-at>=-.000001&&authority.updatedAt-at<=2){replayFrom=at;next.updatedAt=at;timelineRebases++;if(edgeAnchored)edgeTimelineRebases++;}
+  if(!hard&&((pendingEdgeSeq>=0&&old.mode===authority.mode&&free(old)&&free(authority))||landingTimeline)){
+   let at=Number.isFinite(mark)&&Number.isFinite(consumedAt)&&consumedAt<=authority.updatedAt?mark+authority.updatedAt-consumedAt:NaN;
+   // The landing request itself is an input boundary, including a hover
+   // without movement edges. Keep the pre-landing receipt delay out of replay.
+   if(landingTimeline&&(!edgeAnchored||mark<landing.requestedAt))at=authority.updatedAt+landing.requestedAt-landing.serverStartAt;
+   if(at<=target&&authority.updatedAt-at>=-.000001&&authority.updatedAt-at<=2){
+    replayFrom=at;next.updatedAt=at;
+    if(landingTimeline&&next.action?.requestId===landing.requestId)for(const key of['startAt','effectAt','recoverAt','endAt'])next.action[key]+=at-authority.updatedAt;
+    timelineRebases++;if(edgeAnchored)edgeTimelineRebases++;
+   }
   }
   for(const frame of history){if(frame.to<=next.updatedAt||frame.from>=target)continue;const end=Math.min(frame.to,target);if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);next=integrate(next,frame.input,end,environment);}
   if(target>next.updatedAt)next=integrateLocal(next,target,environment);
@@ -168,6 +204,7 @@ export function createWorldPrediction(){
  function advance(input,time,dt,environment){
   if(!state)return null;
   if(jumpIntent&&time>jumpIntent.expiresAt){jumpIntent=null;jumpTimeouts++;}
+  if(landingIntent&&time>landingIntent.expiresAt)landingIntent=null;
   const startSteps=steps;requestedTime=time;
   const from=state.updatedAt,to=Math.max(from,Math.min(time,from+.25)),before=state.position;
   if(timedInputs)setInputAt(input,time);else lastInput={...input};
@@ -200,7 +237,9 @@ export function createWorldPrediction(){
   // After a negotiated tap, a tiny presentation-only stop offset may wait
   // for the next movement. Clamp against the last drawn frame, not an
   // intermediate replay position. Real walls, rides and relocations win.
-  if(pendingEdgeSeq>=0&&input.forward===0&&input.strafe===0&&!state.blocked&&state.grounded&&state.mode==='walk'&&lastPresented&&Math.hypot(lastPresented.x-state.position.x,lastPresented.z-state.position.z)<=.18){const shown=presentation(),back=(shown.x-lastPresented.x)*lastMotion.x+(shown.z-lastPresented.z)*lastMotion.z;if(back<0){offset.x-=back*lastMotion.x;offset.z-=back*lastMotion.z;idleStopHolds++;}}
+  const idleContact=state.grounded&&state.mode==='walk'||state.mode==='fly'&&input.lift===0;
+  const stopTolerance=state.mode==='fly'||landingIntent?WORLD_LIMITS.flySprintSpeed/WORLD_LIMITS.tickRate:WORLD_LIMITS.sprintSpeed/WORLD_LIMITS.tickRate+.14;
+  if(pendingEdgeSeq>=0&&inputLength===0&&!state.blocked&&idleContact&&lastPresented&&Math.hypot(lastPresented.x-state.position.x,lastPresented.z-state.position.z)<=stopTolerance){const shown=presentation(),back=(shown.x-lastPresented.x)*lastMotion.x+(shown.z-lastPresented.z)*lastMotion.z;if(back<0){offset.x-=back*lastMotion.x;offset.z-=back*lastMotion.z;idleStopHolds++;}}
   constrainPresentation(environment);
   lastPresented=presentation();
   history=history.filter(frame=>frame.to>state.updatedAt-2);for(const[seq,at]of inputMarks)if(at<state.updatedAt-2&&seq!==pendingEdgeSeq&&seq!==lastAuthorityState?.lastMotionEdgeSeq)inputMarks.delete(seq);
@@ -208,12 +247,11 @@ export function createWorldPrediction(){
   advanceSteps=steps-startSteps;
   return state;
  }
- return {receive,advance,presentation,predictJump,resolveJump,clearPendingJump,setInputAt,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,edgeTimelineRebases,timedInputs,inputTimelineFrames:inputTimeline.length,inputBoundarySplits,pendingJumpRequestId:jumpIntent?.requestId??null,jumpPredictions,jumpRejections,jumpConfirmations,jumpTimeouts,latestAuthorityUpdatedAt:lastAuthorityState?.updatedAt??null,latestAuthorityLastSeq:lastAuthorityState?.lastSeq??null,latestAuthorityMotionEdgeSeq:lastAuthorityState?.lastMotionEdgeSeq??null,latestAuthorityMotionEdgeAt:lastAuthorityState?.lastMotionEdgeAt??null,acknowledgedEdgeMark:inputMarks.get(lastAuthorityState?.lastMotionEdgeSeq)??null,latestAuthorityLastInputAt:lastAuthorityState?.lastInputAt??null,acknowledgedMark:inputMarks.get(lastAuthorityState?.lastSeq)??null,inputMarks:inputMarks.size,oldestInputMark:inputMarks.values().next().value??null,requestedTime,stateUpdatedAt:state?.updatedAt??null,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
+ return {receive,advance,presentation,predictJump,resolveJump,clearPendingJump,predictBroomLanding,resolveBroomLanding,setInputAt,noteInputEdge:(seq,time)=>{if(Number.isSafeInteger(seq)&&seq>pendingEdgeSeq&&Number.isFinite(time)){pendingEdgeSeq=seq;pendingEdgeAt=time;inputMarks.set(seq,time);}},setInput:input=>{lastInput={...input};},stats:()=>({pendingEdgeSeq,deferredSnapshots,idleStopHolds,timelineRebases,edgeTimelineRebases,timedInputs,inputTimelineFrames:inputTimeline.length,inputBoundarySplits,pendingJumpRequestId:jumpIntent?.requestId??null,jumpPredictions,jumpRejections,jumpConfirmations,jumpTimeouts,latestAuthorityUpdatedAt:lastAuthorityState?.updatedAt??null,latestAuthorityLastSeq:lastAuthorityState?.lastSeq??null,latestAuthorityMotionEdgeSeq:lastAuthorityState?.lastMotionEdgeSeq??null,latestAuthorityMotionEdgeAt:lastAuthorityState?.lastMotionEdgeAt??null,acknowledgedEdgeMark:inputMarks.get(lastAuthorityState?.lastMotionEdgeSeq)??null,latestAuthorityLastInputAt:lastAuthorityState?.lastInputAt??null,acknowledgedMark:inputMarks.get(lastAuthorityState?.lastSeq)??null,inputMarks:inputMarks.size,oldestInputMark:inputMarks.values().next().value??null,requestedTime,stateUpdatedAt:state?.updatedAt??null,historyFrames:history.length,correctionDistance:lastCorrection,remainingDisplayError:Math.hypot(offset.x,offset.y,offset.z),hardSnaps:snaps,boundedCorrections,presentationClamps,integrationSteps:steps,lastReplaySteps:replaySteps,lastAdvanceSteps:advanceSteps,simulationLagMs:state?Math.max(0,requestedTime-state.updatedAt)*1000:0})};
 }
 
 export function locomotionFacing(player,lookYaw,previousYaw,input=null){
  if(player.ride)return player.yaw;
- if(player.action?.element)return player.aimYaw??lookYaw;
  if(player.action?.kind?.startsWith('broom-')||player.fishing)return lookYaw;
  const v=player.velocity||{};if(Math.hypot(v.x||0,v.z||0)>.12)return Math.atan2(-v.x,-v.z);
  if(input&&!player.blocked&&Math.hypot(input.forward,input.strafe)>.01){const x=-Math.sin(lookYaw)*input.forward+Math.cos(lookYaw)*input.strafe,z=-Math.cos(lookYaw)*input.forward-Math.sin(lookYaw)*input.strafe;return Math.atan2(-x,-z);}
