@@ -27,12 +27,13 @@ export function installMainParkMarket(data,layout){
  });
  data.environment.colliders.push(...layout.colliders);
  data.environment.walkSurfaces.push(...layout.walkSurfaces);
+ data.environment.quickParkActions=true;
  const guide=data.npcs.find(npc=>npc.id==='park-arrival-host');
  if(guide){
   guide.brief='欢迎来到暮光乐园。目前开放暮光大街、月湖和主院区设施。沿着主街往前走，可以从湖畔支路到中央擂台。';
   guide.details='入园赠送 100 游园币。靠近散落的金币或夜间幽灵后按 E，成功钓到鱼也能挣 1 币。设施票价可在地图查看，擂台凑齐人数后每人支付 100 币。';
  }
- data.world.build='20261124-MAIN-01';
+ data.world.build=data.world.mainParkBuild??'20261124-MAIN-01';
 }
 
 export function createMainParkRoom(){

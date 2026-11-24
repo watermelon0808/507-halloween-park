@@ -8,7 +8,8 @@ import * as THREE from 'three';
 const source=fs.readFileSync(new URL('../src/world-v1/scene.js',import.meta.url),'utf8');
 const body=source.slice(source.indexOf(' function render(dt){'),source.indexOf(' function setQuality(value)'));
 assert.match(body,/function render\(dt\)/);
-const renderFor=new Function('scene','post','reflectionUpdate',body+';return render;');
+const renderFor=new Function('scene','post','reflectionUpdate','world',
+ 'let auxiliaryFrame=0,viewRefreshTime=0;\n'+body+';return render;');
 
 function fixture(){
  const scene=new THREE.Scene(),parent=new THREE.Group(),camera=new THREE.PerspectiveCamera();scene.add(parent,camera);

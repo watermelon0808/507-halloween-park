@@ -2,8 +2,20 @@
 // samples the same absolute cycle, followed by a short station dwell.
 const mod=(v,n)=>((v%n)+n)%n;
 export function emptyRideCycle(def,time,idleSince=0){
+ // The main park holds its just-serviced train at the station. The
+ // full-world exhibition can still exercise the complete unoccupied lap.
+ if(def?.idleAtStation)return{elapsed:0,gateOpen:1,parkAt:time};
  const duration=Math.max(1,def?.duration||42),dwell=8,phase=mod(time-idleSince,duration+dwell),running=phase<duration;
  return{elapsed:running?phase:duration,gateOpen:running?0:Math.min(1,(phase-duration)/.8),parkAt:running?time+duration-phase:time};
+}
+
+export function queuedRideFor(rideStates,playerId){
+ if(!playerId)return null;
+ for(const ride of Object.values(rideStates??{})){
+  const index=ride.queue?.indexOf(playerId)??-1;
+  if(index>=0)return{ride,index};
+ }
+ return null;
 }
 export function rideDisplayPose(def,state,time){
  const start=def?.animation?.glTFStart??def?.animation?.start??0,duration=def?.duration||42;

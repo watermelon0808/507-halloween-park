@@ -119,6 +119,10 @@ export function applyMainParkScope(data) {
     }
     world.assets = assets;
   }
+  // Production seals its catalog before upload. Drop the matching closed
+  // layouts from the wire data after the server has prepared its physics.
+  for (const id of world.mainParkArchivedAssetIds ?? []) delete world[id];
+  delete world.mainParkArchivedAssetIds;
 
   const npcs = data.npcs.filter(n => n.regionId === 'common' && isMainParkPosition(n.position)).map(npc => {
     if (!['guide','park-guide'].includes(npc.role)) return npc;

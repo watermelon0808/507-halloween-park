@@ -17,7 +17,7 @@ import {WORLD_V1_DATA as D,getWaterFootprint,getWaterVolume} from './src/world-v
 import {getWorldEnvironment} from './src/world-v1/environment.js';
 import {getScheduledParade,createHostParade} from './src/world-v1/parade-rules.js';
 import {scheduleInputEdge,trimInputHistory} from './src/world-v1/input-edges.js';
-import {emptyRideCycle} from './src/world-v1/ride-display.js';
+import {emptyRideCycle,queuedRideFor} from './src/world-v1/ride-display.js';
 import {recordVisitorProgress} from './src/world-v1/region-location.js';
 import {createLakeShow,interactLakeShow,advanceLakeShow,publicLakeShow} from './src/world-v1/lake-show.js';
 import {playerStateForViewer} from './src/world-v1/player-wire.js';
@@ -130,6 +130,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const layout=json('assets/world-v1/main-park-boss/layout.json');
     if(!layout)throw new Error('Main park market layout is missing');
     installMainParkMarket(data,layout);
+    for(const def of Object.values(data.rideDefs))def.idleAtStation=true;
   }
   const bossHost=data.npcs.find(npc=>npc.id===PARK_BOSS_HOST_ID);
   const paradeLeaderNpcId=resolveWorldParadeLeader(data.world,data.npcs);
@@ -260,7 +261,8 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(!landing){notice(s,'目的地缺少安全步面。');return;}const safe=forceWorldTravel(p,landing,time);
     leaveQuidditch(s.room,p,time);
     if(p.ride){const r=s.room.rides[p.ride.id];if(r)delete r.seats[p.ride.seatIndex];}if(p.arena){s.room.arena.queue=s.room.arena.queue.filter(id=>id!==p.id);s.room.arena.phase='waiting';for(const q of s.room.players.values())q.arena=null;}
-    const q=structuredClone(p);q.fishing=null;q.ride=null;q.arena=null;q.action=createWorldAction('zone-transit',time,{windup:3,active:2,recovery:.7},{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...safe.position},zoneId:destination,...(Number.isFinite(parkDestination?.yaw)?{targetYaw:parkDestination.yaw}:Number.isFinite(regionYaw)?{targetYaw:regionYaw}:destination==='entry'?{targetYaw:0}:{})});s.room.players.set(s.id,q);actionEvent(s.room,q);notice(s,'传送准备中，五秒后抵达。');
+    const phases=mainParkOnly?{windup:.9,active:.65,recovery:.25}:{windup:3,active:2,recovery:.7};
+    const q=structuredClone(p);q.fishing=null;q.ride=null;q.arena=null;q.action=createWorldAction('zone-transit',time,phases,{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...safe.position},zoneId:destination,...(Number.isFinite(parkDestination?.yaw)?{targetYaw:parkDestination.yaw}:Number.isFinite(regionYaw)?{targetYaw:regionYaw}:destination==='entry'?{targetYaw:0}:{})});s.room.players.set(s.id,q);actionEvent(s.room,q);notice(s,mainParkOnly?'传送中，马上抵达。':'传送准备中，五秒后抵达。');
   }
   function fishService(s,kind,time){
     const room=s.room,p=room.players.get(s.id);if(inQuidditch(room,p.id)){notice(s,'请先退出飞行赛，再使用钓竿。');return;}if(kind==='fish-cast'){
@@ -271,20 +273,86 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       const f=p.fishing;if(!f){notice(s,'请先抛竿。');return;}const success=time>=f.biteAt&&time<=f.biteEndAt;p.action=createWorldAction('fishing-reel',time,{windup:.3,active:.65,recovery:.5},{id:`${p.id}:reel:${time}`,actorId:p.id,origin:{...p.position},target:f.target,success,species:success?'月鳞鱼':null});f.phase='retrieving';actionEvent(room,p);
     }else{p.action=createWorldAction('fishing-stow',time,{windup:.2,active:.25,recovery:.2},{id:`${p.id}:stow:${time}`,actorId:p.id});p.fishing=null;actionEvent(room,p);}
   }
-  function boardRide(s,id,time){
-    const room=s.room,p=room.players.get(s.id),def=data.rideDefs[id],boarding=def?.boarding;if(!def||!boarding||!Array.isArray(boarding.path)||boarding.path.length<2){notice(s,'本设施尚缺已验证的实际登乘路径，暂不开放。');return;}
+  function leaveRideQueue(room,playerId){
+    const queued=queuedRideFor(room.rides,playerId);
+    if(queued)queued.ride.queue.splice(queued.index,1);
+  }
+  function boardRide(s,id,time,{queued=false}={}){
+    const room=s.room,p=room.players.get(s.id),def=data.rideDefs[id],boarding=def?.boarding;
+    if(!boarding||!Array.isArray(boarding.path)||boarding.path.length<2){notice(s,'本设施尚缺已验证的实际登乘路径，暂不开放。');return;}
     if(inQuidditch(room,p.id)){notice(s,'请先退出飞行赛，再排队乘坐。');return;}
-    const ride=room.rides[id]??={id,phase:'idle',seats:{},startAt:null,departAt:null};if(ride.phase==='running'||ride.phase==='exiting'||p.mode!=='walk'||p.giantUntil>time||p.ride){notice(s,'请等本轮结束并在地面排队。');return;}
-    const allowed=boarding.boardableSeatIndices??def.boardableSeatIndices??def.seats.map(x=>x.index),seat=def.seats.find(x=>allowed.includes(x.index)&&!ride.seats[x.index]);if(!seat){notice(s,'当前站台可登座位已满。');return;}const pose=getRideSeatPose(def,seat.index,0);if(!pose){notice(s,'座位真实姿态数据无效。');return;}
-    const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v,provided=(boarding.paths?.[seat.index]??boarding.path).map(toPoint);if(!provided.every(isWorldPoint)||worldDistance(provided[0],p.position)>5){notice(s,'请先走到设施入口。');return;}
+    const fast=!!def.idleAtStation,walkSpeed=fast?4.8:3;
+    if(p.mode!=='walk'||fast&&!p.grounded||p.giantUntil>time||p.ride||p.action&&time<p.action.endAt){notice(s,'请在地面停稳后再登乘。');return;}
+    const ride=room.rides[id]??={id,phase:'idle',seats:{},startAt:null,departAt:null};
+    const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v;
+    const entrance=toPoint(boarding.path[0]);
+    if(!isWorldPoint(entrance)||worldDistance(entrance,p.position)>5){notice(s,'请先走到设施入口。');return;}
+    const key=room.economy&&room.walletSeats.get(s.id),price=parkRidePrice(id);
+    if(room.economy&&parkBalance(room.economy,key)<price){
+      leaveRideQueue(room,p.id);
+      notice(s,'余额不足，本设施票价 '+price+' 游园币。');return;
+    }
+    function waitForNextRide(){
+      if(!fast){notice(s,'请等本轮结束并在地面排队。');return;}
+      if(queued)return;
+      if(ride.queue?.includes(p.id)){notice(s,'你已在下一班的队列中。');return;}
+      leaveRideQueue(room,p.id);
+      (ride.queue??=[]).push(p.id);
+      notice(s,'已排入下一班。留在售票口附近，轮到时自动登乘，按 Q 取消。');
+    }
+    if(ride.phase==='running'||ride.phase==='exiting'||(!queued&&ride.queue?.length)){waitForNextRide();return;}
+
+    const allowed=boarding.boardableSeatIndices??def.boardableSeatIndices??def.seats.map(x=>x.index);
+    const openSeats=def.seats.filter(seat=>allowed.includes(seat.index)&&!ride.seats[seat.index]);
+    if(!openSeats.length){waitForNextRide();return;}
+    const candidates=openSeats.map(seat=>{
+      const provided=(boarding.paths?.[seat.index]??boarding.path).map(toPoint);
+      if(provided.length<2||!provided.every(isWorldPoint)||worldDistance(provided[0],p.position)>5||!getRideSeatPose(def,seat.index,0))return null;
+      const path=[{...p.position},...provided];
+      return{seat,path,length:worldPathLength(path)};
+    }).filter(Boolean);
+    if(fast)candidates.sort((a,b)=>a.length-b.length);
+    const candidate=candidates[0];
+    if(!candidate){notice(s,'座位登乘路径暂不可用。');return;}
+
+    const parkAt=ride.phase==='idle'?emptyRideCycle(def,time,ride.idleSince).parkAt:ride.emptyRunEndAt;
+    const boardAt=fast?time+.12:Math.max(time+.3,(parkAt??time)+.9);
+    const sitAt=boardAt+Math.max(.35,candidate.length/walkSpeed),readyAt=sitAt+(fast?.55:.8);
+    const departAt=readyAt+(fast?.6:1);
+    // Early arrivals may share this trip. Later riders join the next one
+    // if fitting them aboard would delay the departure already announced.
+    if(fast&&ride.phase==='boarding'&&time>=ride.admissionClosesAt&&departAt>ride.departAt){waitForNextRide();return;}
     if(room.economy){
-      const key=room.walletSeats.get(s.id),price=parkRidePrice(id);
-      if(!spendParkCoins(room.economy,key,price)){notice(s,'余额不足，本设施票价 '+price+' 游园币。');return;}
+      if(!spendParkCoins(room.economy,key,price)){leaveRideQueue(room,p.id);notice(s,'余额不足，本设施票价 '+price+' 游园币。');return;}
       notice(s,'已购票 · 花费 '+price+' 币，余额 '+parkBalance(room.economy,key)+' 币。');
     }
-    if(ride.phase==='idle')ride.emptyRunEndAt=emptyRideCycle(def,time,ride.idleSince).parkAt;
-    const pathPoints=[{...p.position},...provided],walk=worldPathLength(pathPoints),boardAt=Math.max(time+.3,(ride.emptyRunEndAt??time)+.9),sitAt=boardAt+Math.max(.35,walk/3),readyAt=sitAt+.8;ride.phase='boarding';ride.seats[seat.index]=p.id;ride.departAt=Math.max(ride.departAt??0,readyAt+1);ride.startAt=ride.departAt;
-    p.ride={id,seatIndex:seat.index,phase:'boarding',path:pathPoints,boardAt,sitAt,readyAt,startAt:ride.startAt};p.action=createWorldAction('ride-board',sitAt-.3,{windup:.3,active:.8,recovery:.15},{id:`${p.id}:board:${time}`,actorId:p.id,origin:{...p.position}});for(const other of room.players.values())if(other.ride?.id===id)other.ride.startAt=ride.startAt;actionEvent(room,p);
+    leaveRideQueue(room,p.id);
+    if(ride.phase==='idle'){
+      ride.emptyRunEndAt=parkAt;
+      if(fast)ride.admissionClosesAt=time+.8;
+    }
+    ride.phase='boarding';ride.seats[candidate.seat.index]=p.id;
+    ride.departAt=Math.max(ride.departAt??0,departAt);ride.startAt=ride.departAt;
+    p.fishing=null;
+    p.ride={id,seatIndex:candidate.seat.index,phase:'boarding',path:candidate.path,walkSpeed,boardAt,sitAt,readyAt,startAt:ride.startAt};
+    p.action=createWorldAction('ride-board',sitAt-(fast?.24:.3),{windup:fast?.24:.3,active:fast?.55:.8,recovery:fast?.1:.15},{id:`${p.id}:board:${time}`,actorId:p.id,origin:{...p.position}});
+    for(const other of room.players.values())if(other.ride?.id===id)other.ride.startAt=ride.startAt;
+    actionEvent(room,p);
+  }
+  function advanceRideQueue(room,ride,time){
+    if(!ride.queue?.length)return;
+    const entrance=data.rideDefs[ride.id]?.boarding?.entrance;
+    for(const id of [...ride.queue]){
+      const player=room.players.get(id);
+      const session=[...sessions.values()].find(s=>s.room===room&&s.id===id);
+      if(!session||!player||player.ride||player.mode!=='walk'||!entrance||worldDistance(player.position,entrance)>5){
+        leaveRideQueue(room,id);
+        if(session)notice(session,'已离开售票口，排队已取消。');
+        continue;
+      }
+      if(ride.phase==='running'||ride.phase==='exiting'||!player.grounded||player.action&&time<player.action.endAt||player.giantUntil>time)continue;
+      boardRide(session,ride.id,time,{queued:true});
+    }
   }
   function exitRide(room,p,time){const r=p.ride,def=data.rideDefs[r?.id];if(!r||!def)return;const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v,seatPath=def.boarding.paths?.[r.seatIndex],pathPoints=def.boarding.exitPaths?.[r.seatIndex]?.map(toPoint)??(seatPath?[...seatPath].reverse().map(toPoint):def.boarding.exitPath?.map(toPoint))??[...r.path].reverse();r.phase='exiting';r.exitOrigin={...p.position};r.exitPath=pathPoints;r.standStartAt=time+.1;r.standEndAt=time+.8;r.exitAt=time+.95;r.exitEndAt=r.exitAt+worldPathLength(pathPoints)/3+.15;p.action=createWorldAction('ride-leave',time,{windup:.1,active:.7,recovery:.15},{id:`${p.id}:leave:${time}`,actorId:p.id});actionEvent(room,p);}
   function recallRide(s,npc,time){
@@ -332,6 +400,13 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const named=interactNamedNPC(room.namedNPCs,m.npcId,p,context),activity=named.handled?null:interactParkActivity(room.activities,m.npcId,p,context),special=named.handled?named:activity;
     if(special?.handled){if(special.error)notice(s,special.error);if(special.notice)notice(s,special.notice);if(special.event)actionEvent(room,p,special.event);return;}
     const npc=data.npcs.find(n=>n.id===m.npcId);
+    if(m.choice==='ride-queue-cancel'&&npc?.role==='ride-ticket'){
+      if(queuedRideFor(room.rides,p.id)?.ride.id===npc.rideId){
+        leaveRideQueue(room,p.id);
+        notice(s,'已取消排队。');
+      }
+      return;
+    }
     // A seated guest is intentionally far from the ticket NPC. This one choice
     // authenticates against the session's current ride, never a client role/id.
     if(m.choice==='ride-leave'){recallRide(s,npc,time);return;}
@@ -466,7 +541,18 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       for(const p of room.players.values()){const{rooms,...personal}=publicIndoorGames(room.indoor,p.id,time);personal.interactions=personal.interactions.filter(i=>worldDistance(p.position,i.position)<55);p.indoorGames=personal;}
       for(const p of room.players.values()){const{rooms,...personal}=publicIndoorGamesG(room.indoorG,p.id,time);personal.interactions=personal.interactions.filter(i=>worldDistance(p.position,i.position)<55);p.indoorGamesG=personal;const h=personal.heldProp;p.indoorGHeld=h?{roomId:h.roomId,kind:h.kind,index:h.index,pickedAt:h.pickedAt}:null;}
       advanceParkCast(room.cast,{time,players:room.players,parade:room.parade});if(time-(room.castSentAt??0)>=.2){room.castSentAt=time;emit(room,{type:'cast-state',time,characters:publicParkCast(room.cast)});}
-      for(const[id,r]of Object.entries(room.rides)){if(r.phase==='boarding'&&time>=r.departAt){r.phase='running';r.startAt=r.departAt;}if(r.phase==='running'&&time>=r.startAt+data.rideDefs[id].duration){r.phase='exiting';for(const p of room.players.values())if(p.ride?.id===id&&p.action?.kind!=='ride-recall')exitRide(room,p,time);}if(r.phase==='exiting'&&![...room.players.values()].some(p=>p.ride?.id===id)){r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;r.idleSince=time;r.emptyRunEndAt=null;}}
+      for(const[id,r]of Object.entries(room.rides)){
+        const def=data.rideDefs[id],vacated=def.idleAtStation&&r.phase==='boarding'&&!Object.keys(r.seats).length;
+        if(!vacated&&r.phase==='boarding'&&time>=r.departAt){r.phase='running';r.startAt=r.departAt;}
+        if(r.phase==='running'&&time>=r.startAt+def.duration){
+          r.phase='exiting';
+          for(const p of room.players.values())if(p.ride?.id===id&&p.action?.kind!=='ride-recall')exitRide(room,p,time);
+        }
+        if(vacated||r.phase==='exiting'&&![...room.players.values()].some(p=>p.ride?.id===id)){
+          r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;r.idleSince=time;r.emptyRunEndAt=null;
+        }
+        advanceRideQueue(room,r,time);
+      }
       if(room.arena.phase==='running'&&time>=room.arena.endAt){room.arena.phase='finished';for(const p of room.players.values())p.arena=null;emit(room,{type:'notice',message:'试炼结束：'+room.arena.scores.join(' : ')});room.arena.queue=[];}
       emit(room,snapshot(room));
     }

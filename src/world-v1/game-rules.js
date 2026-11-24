@@ -4,6 +4,8 @@ export const WORLD_LIMITS=Object.freeze({roomCapacity:20,tickRate:20,radius:.35,
 export const WORLD_SPAWN=Object.freeze({...D.transportNodes.entry});
 export const WORLD_ELEMENTS=Object.freeze({fire:{windup:.55,active:1.5,recovery:.3},water:{windup:.75,active:1.5,recovery:.35},lightning:{windup:.9,active:.8,recovery:.4},ice:{windup:.8,active:1.25,recovery:.4},shadow:{windup:.9,active:1.4,recovery:.5}});
 export const WORLD_GIANT=Object.freeze({windup:.95,active:.25,recovery:.3,duration:15,cooldown:45});
+const PARK_CAST_WINDUP={fire:.35,water:.46,lightning:.5,ice:.48,shadow:.52};
+const PARK_LANDING_CONTACT=.12,PARK_LANDING_RECOVERY=.34;
 export const WORLD_INPUT_GRACE=Object.freeze({warmup:.75,maximum:2});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const CONTACT_SKIN=.012;
@@ -103,19 +105,20 @@ export function startWorldAction(state,message,time,environment={}){
     // The accepted cast is already aimed. Do not render its preparation with
     // an older idle heartbeat's yaw before the next simulation tick arrives.
     p.aimYaw=Math.hypot(direction.x,direction.z)>1e-6?Math.atan2(-direction.x,-direction.z):(p.aimYaw??p.yaw);p.aimPitch=Math.asin(clamp(direction.y,-1,1));
-    phases=WORLD_ELEMENTS[message.element];actualKind='element-'+message.element;details={...details,element:message.element,direction,range:22};p.cooldowns.cast=time+phases.windup+phases.active+phases.recovery+.1;
+    phases=WORLD_ELEMENTS[message.element];if(environment.quickParkActions)phases={...phases,windup:PARK_CAST_WINDUP[message.element],recovery:.2};actualKind='element-'+message.element;details={...details,element:message.element,direction,range:22};p.cooldowns.cast=time+phases.windup+phases.active+phases.recovery+.1;
   }else if(kind==='jump'){
-    if(p.mode!=='walk'||!p.grounded)return fail('需要在地面起跳。');phases={windup:.12,active:.75,recovery:.14};p.cooldowns.jump=time+1.05;
+    if(p.mode!=='walk'||!p.grounded)return fail('需要在地面起跳。');phases=environment.quickParkActions?{windup:.095,active:.75,recovery:.105}:{windup:.12,active:.75,recovery:.14};p.cooldowns.jump=time+(environment.quickParkActions?.96:1.05);
   }else if(kind==='giant'){
     if(p.mode!=='walk'||p.giantUntil>time)return fail('当前无法变大。');
     if(blockAt(p.position,environment.colliders??[],1.05,5.4)||resolveTerrainStep(p.position,p.position,{bodyHeight:5.4,radius:1.05}).blocked)return fail('这里没有足够空间变大。');phases=WORLD_GIANT;p.cooldowns.giant=time+WORLD_GIANT.cooldown;
   }else if(kind==='dive'){
-    if(!['swim','dive'].includes(p.mode))return fail('需要先进入水域。');phases={windup:.45,active:.65,recovery:.3};details.targetMode=p.mode==='swim'?'dive':'swim';
+    if(!['swim','dive'].includes(p.mode))return fail('需要先进入水域。');phases=environment.quickParkActions?{windup:.27,active:.42,recovery:.2}:{windup:.45,active:.65,recovery:.3};details.targetMode=p.mode==='swim'?'dive':'swim';
   }else if(p.mode==='fly'){
     const ground=getWorldSurface(p.position,environment);if(!ground||p.position.y-ground.height>12||getWaterVolume({...p.position,y:ground.height})||blockAt({...p.position,y:ground.height},environment.colliders??[],.35,1.8))return fail('先飞到安全陆地上方，按 T 降到离地十二米内，再按 F 降落。');
-    actualKind='broom-land';const duration=Math.max(.9,(p.position.y-ground.height)/3);phases={windup:duration,active:.15,recovery:.75};details.target={...p.position,y:ground.height};details.landingSpeed=(p.position.y-ground.height)/duration;
+    const quick=environment.quickParkActions;
+    actualKind='broom-land';const duration=Math.max(quick?.48:.9,(p.position.y-ground.height)/(quick?4.8:3));phases={windup:duration,active:quick?PARK_LANDING_CONTACT:.15,recovery:quick?PARK_LANDING_RECOVERY:.75};details.target={...p.position,y:ground.height};details.landingSpeed=(p.position.y-ground.height)/duration;
   }else{
-    if(p.mode!=='walk'||!p.grounded||isInDryCityAir(p.position)||p.giantUntil>time)return fail('这里无法骑上扫帚。');actualKind='broom-takeoff';phases={windup:1.05,active:.8,recovery:.2};
+    if(p.mode!=='walk'||!p.grounded||isInDryCityAir(p.position)||p.giantUntil>time)return fail('这里无法骑上扫帚。');actualKind='broom-takeoff';phases=environment.quickParkActions?{windup:.55,active:.55,recovery:.14}:{windup:1.05,active:.8,recovery:.2};
     const probe=resolveWorldStep(p.position,{...p.position,y:p.position.y+1.6},{...environment,mode:'fly'});if(probe.blocked)return fail('上方空间不足。');
   }
   p.action=createWorldAction(actualKind,time,phases,details);return{player:p,event:{type:'action',playerId:p.id,action:p.action}};
@@ -133,7 +136,7 @@ export function getRideSeatPose(rideDef,seatIndex,elapsedSeconds){
 }
 export function worldPathLength(path){let length=0;for(let i=1;i<path.length;i++)length+=worldDistance(pointOf(path[i-1]),pointOf(path[i]));return length;}
 export function sampleWorldPath(path,distance){if(!path?.length)return null;let left=Math.max(0,distance);for(let i=1;i<path.length;i++){const a=pointOf(path[i-1]),b=pointOf(path[i]),n=worldDistance(a,b);if(left<=n)return interpolatePoint(a,b,n?left/n:1);left-=n;}return{...pointOf(path.at(-1))};}
-export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurfaces=[],rides={}}={}){
+export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurfaces=[],rides={},quickParkActions=false}={}){
   const p=copy(state);if(!Number.isFinite(dt)||dt<=0||dt>.25||!Number.isFinite(time)||time<=state.updatedAt)return p;
   const v=validateWorldInput(input)??{seq:p.lastSeq,forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false},environment={colliders,walkSurfaces,solidSupports:true};
   p.yaw=v.yaw;p.pitch=v.pitch;p.aimYaw=v.aimYaw??v.yaw;p.aimPitch=v.aimPitch??v.pitch;p.lastSeq=Math.max(p.lastSeq,v.seq);p.updatedAt=time;
@@ -148,7 +151,7 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
   const giant=p.giantUntil>time,radius=giant?1.05:.35,bodyHeight=giant?5.4:1.8;
   environment.radius=radius;environment.bodyHeight=bodyHeight;environment.solidStepUp=p.mode==='walk'&&p.grounded&&!(busy&&a?.kind==='jump')?.65:0;
   if(p.ride){const r=p.ride,definition=rides[r.id],elapsed=r.startAt===null||r.startAt===undefined?0:Math.max(0,Math.min(time-r.startAt,definition?.duration??0)),pose=getRideSeatPose(definition,r.seatIndex,elapsed);if(pose){
-    if(r.phase==='boarding'){p.position=sampleWorldPath(r.path,(time-r.boardAt)*3);if(time>=r.sitAt){const u=clamp((time-r.sitAt)/Math.max(.001,r.readyAt-r.sitAt),0,1),blend=u*u*(3-2*u);p.position=interpolatePoint(r.path.at(-1),pose.position,blend);if(time>=r.readyAt)r.phase='seated';}}
+    if(r.phase==='boarding'){p.position=sampleWorldPath(r.path,(time-r.boardAt)*(r.walkSpeed??3));if(time>=r.sitAt){const u=clamp((time-r.sitAt)/Math.max(.001,r.readyAt-r.sitAt),0,1),blend=u*u*(3-2*u);p.position=interpolatePoint(r.path.at(-1),pose.position,blend);if(time>=r.readyAt)r.phase='seated';}}
     else if(r.phase==='exiting'){if(time<r.exitAt){const u=clamp((time-r.standStartAt)/Math.max(.001,r.standEndAt-r.standStartAt),0,1);p.position=interpolatePoint(r.exitOrigin,r.exitPath[0],u*u*(3-2*u));}else p.position=sampleWorldPath(r.exitPath,(time-r.exitAt)*3);if(time>=r.exitEndAt&&a?.kind!=='ride-recall'){p.ride=null;p.action=null;p.mode='walk';p.grounded=true;}}
     else{p.position={...pose.position};if(r.startAt!==null&&time>=r.startAt)r.phase='running';}
     const elapsed=Math.max(dt,time-state.updatedAt),vx=(p.position.x-state.position.x)/elapsed,vz=(p.position.z-state.position.z)/elapsed,walking=['boarding','exiting'].includes(r.phase);p.yaw=walking&&Math.hypot(vx,vz)>.01?Math.atan2(-vx,-vz):pose.yaw;p.velocity=walking?{x:vx,y:(p.position.y-state.position.y)/elapsed,z:vz}:{x:0,y:0,z:0};if(p.ride)p.ride.pose=pose;return p;
@@ -157,11 +160,17 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
   let forward=locked||broomLocked?0:v.forward,strafe=locked||broomLocked?0:v.strafe,n=Math.hypot(forward,strafe);if(n>1){forward/=n;strafe/=n;}
   const speed=p.mode==='fly'?(v.sprint?WORLD_LIMITS.flySprintSpeed:WORLD_LIMITS.flySpeed):p.mode==='swim'||p.mode==='dive'?(v.sprint?WORLD_LIMITS.swimSprintSpeed:WORLD_LIMITS.swimSpeed):v.sprint?WORLD_LIMITS.sprintSpeed:WORLD_LIMITS.walkSpeed;
   let next={x:p.position.x+(-Math.sin(p.yaw)*forward+Math.cos(p.yaw)*strafe)*speed*dt,y:p.position.y,z:p.position.z+(-Math.cos(p.yaw)*forward-Math.sin(p.yaw)*strafe)*speed*dt},airborne=false,walkIntent=null,walkPlan=null;
-  if(a?.kind==='broom-takeoff'&&time>=a.effectAt&&!a.liftCompleted){p.mode='fly';const progress=clamp((time-a.effectAt)/.8,0,1);next.y=Math.max(p.position.y,a.origin.y+1.6*progress);if(progress===1)a.liftCompleted=true;}
+  if(a?.kind==='broom-takeoff'&&time>=a.effectAt&&!a.liftCompleted){p.mode='fly';const progress=clamp((time-a.effectAt)/Math.max(.001,a.recoverAt-a.effectAt),0,1);next.y=Math.max(p.position.y,a.origin.y+1.6*progress);if(progress===1)a.liftCompleted=true;}
   else if(a?.kind==='broom-land'&&(!a.groundContact||busy)){
     if(a.groundContact){p.mode='walk';next={...a.target};}
     else{const floor=getWorldSurface({...next,y:p.position.y},environment);if(!floor||getWaterVolume({...next,y:floor.height})||p.position.y-floor.height>12){p.action=null;p.mode='fly';next={...p.position};}
-      else{airborne=true;next.y=Math.max(floor.height,p.position.y-Math.max(.2,a.landingSpeed)*dt);a.target={...next,y:floor.height};if(next.y<=floor.height+.005){a.groundContact=true;a.effectAt=time;a.recoverAt=time+.15;a.endAt=time+.9;p.mode='walk';}else{a.effectAt=time+(next.y-floor.height)/Math.max(.2,a.landingSpeed);a.recoverAt=a.effectAt+.15;a.endAt=a.recoverAt+.75;}}}
+      else{
+       airborne=true;next.y=Math.max(floor.height,p.position.y-Math.max(.2,a.landingSpeed)*dt);a.target={...next,y:floor.height};
+       const contact=quickParkActions?PARK_LANDING_CONTACT:.15,recovery=quickParkActions?PARK_LANDING_RECOVERY:.75;
+       if(next.y<=floor.height+.005){a.groundContact=true;a.effectAt=time;p.mode='walk';}
+       else a.effectAt=time+(next.y-floor.height)/Math.max(.2,a.landingSpeed);
+       a.recoverAt=a.effectAt+contact;a.endAt=a.recoverAt+recovery;
+      }}
   }else if(p.mode==='fly'||p.mode==='dive')next.y+=(locked?0:v.lift)*(p.mode==='fly'?(v.sprint?WORLD_LIMITS.flySprintLiftSpeed:WORLD_LIMITS.flyLiftSpeed):(v.sprint?WORLD_LIMITS.swimSprintLiftSpeed:WORLD_LIMITS.swimLiftSpeed))*dt;
   else if(p.mode==='walk'){
     const jump=busy&&a.kind==='jump'&&time>=a.effectAt&&time<a.recoverAt;

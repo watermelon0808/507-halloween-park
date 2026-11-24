@@ -30,6 +30,22 @@ test('takeoff/landing use real phase contact, descent starts immediately and ste
   const time=epoch+2.3;p=startWorldAction(p,{kind:'broom'},time).player;assert.equal(p.action.kind,'broom-land');const y=p.position.y;p=advanceWorldPlayer(p,input(46,{strafe:.2}),.05,time+.05);assert.ok(p.position.y<y);assert.ok(p.position.x>0);assert.equal(p.mode,'fly');assert.ok(p.action.effectAt>time+.05);
   let contact=null;for(let i=2;i<=40;i++){p=advanceWorldPlayer(p,input(46+i),.05,time+i*.05);if(p.action?.groundContact&&!contact)contact={time:time+i*.05,effectAt:p.action.effectAt};}assert.ok(contact);assert.ok(Math.abs(contact.time-contact.effectAt)<.001);assert.equal(p.mode,'walk');assert.equal(p.position.y,4);
 });
+test('main-park broom transitions are shorter and land on the same validated ground',()=>{
+  const env={quickParkActions:true};
+  const initial=createWorldPlayer('pilot','Pilot',epoch);
+  let player=startWorldAction(initial,{kind:'broom'},epoch,env).player;
+  assert.ok(player.action.effectAt>epoch&&player.action.effectAt<epoch+.56);
+  for(let i=1;i<=26;i++)player=advanceWorldPlayer(player,input(i),.05,epoch+i*.05,env);
+  assert.equal(player.mode,'fly');
+  assert.equal(player.action,null);
+  assert.ok(player.position.y>initial.position.y+1.59);
+  const landing=epoch+1.35;
+  player=startWorldAction(player,{kind:'broom'},landing,env).player;
+  for(let i=1;i<=20;i++)player=advanceWorldPlayer(player,input(26+i),.05,landing+i*.05,env);
+  assert.equal(player.mode,'walk');
+  assert.equal(player.action,null);
+  assert.deepEqual(player.position,initial.position);
+});
 test('giant checks actual 3x avatar height and flight is blocked inside dry ocean city',()=>{
   const p=createWorldPlayer('g','G',epoch);assert.ok(startWorldAction(p,{kind:'giant'},epoch,{colliders:[{id:'ceiling',minX:-2,maxX:2,minZ:-82,maxZ:-78,minY:8,maxY:9}]}).error);
   const city=createWorldPlayer('o','O',epoch,{x:350,y:-38,z:-90});assert.ok(startWorldAction(city,{kind:'broom'},epoch).error);

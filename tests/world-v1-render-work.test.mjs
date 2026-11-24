@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createFrameReflectionUpdate,shouldSampleRidePose} from '../src/world-v1/render-work.js';
+import {createFrameReflectionUpdate,createViewRefresh,shouldSampleRidePose} from '../src/world-v1/render-work.js';
 import {partitionStaticInstances} from '../src/world-v1/spatial-instances.js';
 
 test('transmission and main draws share one reflection per camera within each frame',()=>{
@@ -10,6 +10,20 @@ test('transmission and main draws share one reflection per camera within each fr
  assert.equal(calls.length,1);assert.equal(calls[0].receiver,water);assert.deepEqual(render.stats(),{draws:2,updates:1});
  render.render.call(water,1,2,b);assert.equal(calls.length,2);
  render.beginFrame();render.render.call(water,1,2,a);assert.equal(calls.length,3);assert.deepEqual(render.stats(),{draws:1,updates:1});
+ render.beginFrame(false);render.render.call(water,1,2,a);
+ assert.equal(calls.length,3);assert.deepEqual(render.stats(),{draws:1,updates:0});
+});
+
+test('cached auxiliary passes age out and refresh immediately after a sharp turn or travel',()=>{
+ const camera=new THREE.PerspectiveCamera(),update=createViewRefresh({seconds:.04,move:1,turn:.07});
+ assert.equal(update(0,camera),true);
+ assert.equal(update(.02,camera),false);
+ assert.equal(update(.041,camera),true);
+ camera.rotation.y=.12;
+ assert.equal(update(.05,camera),true);
+ camera.position.x=20;
+ assert.equal(update(.06,camera),true);
+ assert.equal(update(.03,camera),true);
 });
 
 test('idle rides skip equal clip/gate poses while boarding, running and rewinds still sample',()=>{
