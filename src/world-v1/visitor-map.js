@@ -14,8 +14,8 @@ export const REGION_GUIDE={
 const point=p=>Array.isArray(p)?{x:p[0],y:p[1],z:p[2]}:p;
 const mainParkStops={
  arrival:{name:'入园广场',color:'#d8b979',brief:'迎宾城堡与换装室'},
- avenue:{name:'暮光大街',color:'#edaa82',brief:'旋转木马、跳楼机与沿街室内项目'},
- lake:{name:'月蚀湖',color:'#9fc2d3',brief:'过山车、摩天轮、海盗船和湖岸演出'},
+ avenue:{name:'暮光大街',color:'#edaa82',brief:'游乐设施、沿街店铺与中央 BOSS 擂台'},
+ lake:{name:'月蚀湖',color:'#9fc2d3',brief:'码头、垂钓、合照与湖岸演出'},
 };
 function mainParkMapStop(position){
  if(position.z>=-10)return 'arrival';
@@ -74,7 +74,7 @@ export function createVisitorMap({svg,list,status,api,onTravel}){
  }
  if(scope){
   add('polyline',{points:'0,68 0,-211',fill:'none',stroke:'#dfc592','stroke-width':8,'stroke-linecap':'round'},topography);
-  for(const [name,x,z] of [['木马广场',63,-33],['暮光大街',61,-98],['月蚀湖',0,-370]]){
+  for(const [name,x,z] of [['木马广场',56,-27],['主街游乐区',18,-147],['月蚀湖',0,-370]]){
    add('text',{x,y:z,'text-anchor':'middle',class:'map-area-label'},topography).textContent=name;
   }
  }
@@ -89,8 +89,10 @@ export function createVisitorMap({svg,list,status,api,onTravel}){
   picker.hidden=false;distances();if(focus)first?.focus();else previous?.focus();
  }
  collapse.onclick=closePlace;const escape=e=>{if(e.key==='Escape'&&closePlace()){e.preventDefault();e.stopPropagation();}};svg.addEventListener('keydown',escape);list.addEventListener('keydown',escape);
+ const boss=scope&&destinations.find(d=>d.id==='park:boss-court'&&d.position);
+ if(boss)destinationButton(boss,list,distanceNodes).className='map-featured-destination';
  for(const[id,g]of Object.entries(scope?mainParkStops:REGION_GUIDE)){const details=doc.createElement('details');details.dataset.region=id;details.open=id===(scope?'arrival':'common');const summary=doc.createElement('summary');summary.textContent=g.name;summary.style.setProperty('--zone-color',g.color);details.append(summary);const p=doc.createElement('p');p.textContent=g.brief;details.append(p);list.append(details);groups.set(id,details);}
- for(const d of destinations)if(d.position){
+ for(const d of destinations)if(d.position&&d!==boss){
   const group=scope?mainParkMapStop(d.position):(d.regionId||'common');
   destinationButton(d,groups.get(group)||groups.get('common'),distanceNodes);
  }

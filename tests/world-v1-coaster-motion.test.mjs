@@ -5,7 +5,7 @@ import {gunzipSync} from 'node:zlib';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {getRideSeatPose} from '../src/world-v1/game-rules.js';
-import {createCoasterRoute,MAIN_COASTER_CARS,removeOriginalCoasterTrack,sampleCoasterCarPose,withCoasterPlayback} from '../src/world-v1/coaster-playback.js';
+import {createCoasterRoute,MAIN_COASTER_CARS,MAIN_COASTER_OFFSET,removeOriginalCoasterTrack,sampleCoasterCarPose,withCoasterPlayback} from '../src/world-v1/coaster-playback.js';
 import {rideDisplayPose} from '../src/world-v1/ride-display.js';
 
 const ride=JSON.parse(fs.readFileSync('assets/world-v1/rides/layout.json','utf8')).rides.coaster;
@@ -38,7 +38,7 @@ test('runtime coaster keeps all non-rotation bytes and serves a matching gzip de
  let changes=0;for(let i=0;i<old.length;i++)if(old[i]!==bytes[i]){changes++;assert.equal(allowed[i],1);}assert.ok(changes>0);assert.deepEqual(gunzipSync(fs.readFileSync('assets/world-v1/rides/coaster.glb.gz')),bytes);
 });
 
-test('the new coaster covers three physical inversions, gains speed in the drop and brakes at its original station',()=>{
+test('the new coaster covers three physical inversions, gains speed in the drop and brakes at the relocated station',()=>{
  const route=createCoasterRoute(),start=route[0],end=route.at(-1),up=new THREE.Vector3(),q=new THREE.Quaternion();
  assert.deepEqual(start.position,end.position);
  assert.ok(end.distance>1100);
@@ -64,7 +64,8 @@ test('the new coaster covers three physical inversions, gains speed in the drop 
  const main=withCoasterPlayback({...ride,trackAssetId:'ride-coaster-track-main'});
  for(const index of ride.boarding.boardableSeatIndices){
   const old=getRideSeatPose(ride,index,0),after=getRideSeatPose(main,index,0),returned=getRideSeatPose(main,index,main.duration);
-  assert.ok(Math.hypot(old.position.x-after.position.x,old.position.y-after.position.y,old.position.z-after.position.z)<.004);
+  const {x,y,z}=MAIN_COASTER_OFFSET;
+  assert.ok(Math.hypot(old.position.x+x-after.position.x,old.position.y+y-after.position.y,old.position.z+z-after.position.z)<.004);
   assert.deepEqual(returned.position,after.position);
  }
 });

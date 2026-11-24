@@ -1,10 +1,13 @@
 import {worldLookDirection} from './game-rules.js';
 
-// New visitors aim through the stable screen centre. Keep an explicit choice
-// of body-facing casting; the old v2 forced-camera preference is obsolete.
-export function getCastAimMode(storage){return storage?.getItem('world-v1-aim-mode-v3')==='avatar'?'avatar':'reticle';}
+export const castAimPreferenceKey=(mainPark=false)=>mainPark?'world-v1-main-aim-mode-v4':'world-v1-aim-mode-v3';
+export function getCastAimMode(storage,mainPark=false){
+ const choice=storage?.getItem(castAimPreferenceKey(mainPark));
+ return choice==='avatar'||choice==='reticle'?choice:mainPark?'avatar':'reticle';
+}
 
-export function castAim({lookYaw=0,pitch=0,bodyYaw=lookYaw,forward=0,strafe=0,firstPerson=false,reticle=false,origin=null,target=null}={}){
+export function castAim({lookYaw=0,pitch=0,bodyYaw=lookYaw,bodyFacing=false,forward=0,strafe=0,firstPerson=false,reticle=false,origin=null,target=null}={}){
+ if(bodyFacing)return {yaw:bodyYaw,pitch:0,direction:worldLookDirection(bodyYaw,0)};
  let yaw=lookYaw;
  if((firstPerson||reticle)&&origin&&target){
   const x=target.x-origin.x,y=target.y-origin.y,z=target.z-origin.z,dist=Math.hypot(x,y,z);

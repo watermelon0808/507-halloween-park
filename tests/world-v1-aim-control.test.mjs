@@ -5,6 +5,21 @@ test('third person casts follow eight intended travel headings with a stationary
 test('idle cast keeps actual body facing; first person and deliberate reticle override it',()=>{near(castAim({bodyYaw:Math.PI/2}).direction.x,-1);near(castAim({bodyYaw:Math.PI/2,firstPerson:true}).direction.z,-1);near(castAim({strafe:1,reticle:true}).direction.z,-1);});
 test('vertical and diagonal casts remain normalized and do not mutate camera or movement input',()=>{const v={lookYaw:1,bodyYaw:2,pitch:.7,forward:1,strafe:1},before=structuredClone(v),a=castAim(v);near(Math.hypot(...Object.values(a.direction)),1);near(a.direction.y,Math.sin(.7));assert.deepEqual(v,before);});
 test('stable reticle is the default while an explicit body-facing choice is preserved',()=>{const make=data=>({getItem:key=>data[key]??null});assert.equal(getCastAimMode(make({})),'reticle');assert.equal(getCastAimMode(make({'world-v1-aim-mode-v2':'avatar'})),'reticle');assert.equal(getCastAimMode(make({'world-v1-aim-mode-v3':'avatar'})),'avatar');assert.equal(getCastAimMode(make({'world-v1-aim-mode-v3':'reticle'})),'reticle');assert.equal(getCastAimMode(make({'world-v1-aim-mode-v3':'invalid'})),'reticle');});
+test('the main park starts with body-facing aim even when the old build saved a camera preference',()=>{
+ const make=data=>({getItem:key=>data[key]??null});
+ assert.equal(getCastAimMode(make({}),true),'avatar');
+ assert.equal(getCastAimMode(make({'world-v1-aim-mode-v3':'reticle'}),true),'avatar');
+ assert.equal(getCastAimMode(make({'world-v1-main-aim-mode-v4':'reticle'}),true),'reticle');
+});
+test('main-park body aim follows the shown forward through movement, stopping and independent camera turns',()=>{
+ for(const [bodyYaw,x,z] of [[0,0,-1],[Math.PI/2,-1,0],[Math.PI,0,1],[-Math.PI/2,1,0]]){
+  for(const forward of [0,1]){
+   const a=castAim({bodyYaw,bodyFacing:true,lookYaw:.8,pitch:.7,reticle:true,firstPerson:true,forward,strafe:1,
+    origin:{x:0,y:1.3,z:0},target:{x:0,y:1.3,z:5}});
+   near(a.direction.x,x);near(a.direction.z,z);near(a.direction.y,0);
+  }
+ }
+});
 test('off-centre third-person casting converges on the camera target rather than a parallel displaced ray',()=>{const origin={x:2,y:1.3,z:0},target={x:0,y:2,z:-12},before=structuredClone({origin,target});for(const firstPerson of[false,true]){const a=castAim({origin,target,reticle:true,firstPerson}),distance=Math.hypot(target.x-origin.x,target.y-origin.y,target.z-origin.z);for(const k of['x','y','z'])near(origin[k]+a.direction[k]*distance,target[k]);}assert.deepEqual({origin,target},before);const body=castAim({origin,target,bodyYaw:Math.PI,reticle:false});near(body.direction.z,1);});
 test('replayed movement and expired inputs preserve the accepted cast direction for all five spells',()=>{
  const oldInput={seq:9,forward:0,strafe:0,lift:0,sprint:false,yaw:0,pitch:0,aimYaw:0};

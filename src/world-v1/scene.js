@@ -101,8 +101,8 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   const isNewCoaster=id==='ride-coaster'&&world.rides?.coaster?.coasterRoute;
   if(isNewCoaster)removeOriginalCoasterTrack(gltf.scene);
   for(const [rideId,offset]of Object.entries(world?.parkScope?.rideOffsets??{})){
-   const shift=(node,dy=0)=>{node.position.x+=offset.x;node.position.y+=dy;node.position.z+=offset.z;};
-   if(id==='ride-'+rideId)shift(gltf.scene);
+   const shift=(node,dy=0)=>{node.position.x+=offset.x;node.position.y+=(offset.y??0)+dy;node.position.z+=offset.z;};
+   if(id==='ride-'+rideId&&!isNewCoaster)shift(gltf.scene);
    if(id==='corrections'){
     const queue=nodeNamed(gltf.scene,`R4 ${rideId} grounded queue finished paving`);
     if(queue)shift(queue);
@@ -219,7 +219,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   const architectureLights=lightLayouts.flatMap(layout=>layout.lightMarkers);
   for(const layout of lightLayouts)streetLight.registerLayout(layout);
   const sportsWashes=(world.quidditch?.art?.authoredWashes||[]).map(m=>({...m,position:m.game,mode:'night',candela:m.runtimeCandela,dayCandela:0,range:m.runtimeRange,landmark:true}));
-  const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights,...sportsWashes,...(world.parkMarket?.lights||[])];
+  const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights,...sportsWashes,...(world.parkMarket?.lights||[]),...(world.mainParkPaths?.lights??[])];
   for(const candidate of candidates){if(mainParkOnly&&(candidate.region==='sky'||candidate.id?.startsWith('icon-sky-')))continue;const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
   await Promise.all(bootstrapAssetIds(world).filter(id=>id!=='terrain-water').map(load));installWater(await waterPromise);spirits.setReducedMotion(reducedMotion);initialized=true;
   // A distant floating landmass needs its skyline as well as its underside.
@@ -252,7 +252,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   const rides={carousel:[-50,4,-170],ferris:[100,4,-220],pirate:[270,4,-225],coaster:[-180,5,-250]};
   for(const [id,p]of Object.entries(rides)){
    const offset=world.parkScope?.rideOffsets?.[id];
-   const center=new THREE.Vector3(p[0]+(offset?.x??0),p[1],p[2]+(offset?.z??0));
+   const center=new THREE.Vector3(p[0]+(offset?.x??0),p[1]+(offset?.y??0),p[2]+(offset?.z??0));
    if(force||position.distanceTo(center)<290)await load('ride-'+id);
   }
   const drop=world?.rides?.drop?.position;

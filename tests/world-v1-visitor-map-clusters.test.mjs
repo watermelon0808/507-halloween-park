@@ -77,7 +77,10 @@ test('main-park map frames the physical park and lists only open destinations',a
  assert.ok(f.status.textContent.includes('入园广场'));
  assert.equal(all(f.list).find(e=>e.dataset.destination==='ride:carousel').parentElement.dataset.region,'avenue');
  const coaster=all(f.list).find(e=>e.dataset.destination==='ride:coaster');
- assert.equal(coaster.parentElement.dataset.region,'lake');
+ assert.equal(coaster.parentElement.dataset.region,'avenue');
+ const boss=all(f.list).find(e=>e.dataset.destination==='park:boss-court');
+ assert.equal(boss.parentElement,f.list);
+ assert.ok(boss.getAttribute('aria-label').includes('BOSS'));
  assert.ok(coaster.children.some(child=>child.textContent.includes('8 乐园币/次')));
  coaster.onclick();
  assert.deepEqual(f.travels,['ride:coaster']);
@@ -89,7 +92,7 @@ test('compacted main park keeps relocated models, boarding points and grounded r
  const api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json());
  const original=JSON.parse(readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url),'utf8')).rides;
  const environment={colliders:api.worldColliders,walkSurfaces:api.walkSurfaces};
- for(const [id,x,z] of [['carousel',38,-24.4],['pirate',64.6,-193.7]]){
+ for(const [id,x,z] of [['carousel',38,-24.4],['pirate',-50.4,-86.7],['ferris',77,-96.6]]){
   const ride=api.rideDefs[id],old=original[id],entrance=ride.boarding.entrance;
   assert.ok(Math.hypot(entrance.x-x,entrance.z-z)<.01,id);
   assert.ok(isMainParkPosition(entrance),id);
@@ -116,4 +119,31 @@ test('compacted main park keeps relocated models, boarding points and grounded r
  }
  assert.equal(api.world.parkScope.bounds.maxX-api.world.parkScope.bounds.minX,403);
  assert.equal(isMainParkPosition({x:270,y:4,z:-225}),false);
+});
+
+test('the main street reaches the central court and the coaster approach in both lighting phases',async t=>{
+ const app=await createWorldV1Server({port:0,host:'127.0.0.1',parkScope:'main'});
+ t.after(()=>app.close());
+ const api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json());
+ const boss=api.world.park.destinations.find(d=>d.id==='park:boss-court');
+ assert.ok(api.assets.some(asset=>asset.id==='main-park-paths'));
+ assert.equal(api.world.mainParkPaths.lights.length,8);
+ assert.ok(api.worldColliders.some(c=>c.id==='main-path:rest-1:bench'));
+ const routes=[[[0,-87],[-22,-87],[boss.position[0],boss.position[2]]],[[0,-120],[-6,-118],[-38,-120],[-80,-120]]];
+ for(const phase of ['day','night']){
+  const environment={colliders:[...api.worldColliders,...api[phase+'Colliders']],walkSurfaces:[...api.walkSurfaces,...api[phase+'WalkSurfaces']]};
+  for(const route of routes){
+   let current={x:route[0][0],y:4.06,z:route[0][1]};
+   for(const [x,z] of route.slice(1)){
+    const start=current,steps=Math.ceil(Math.hypot(x-start.x,z-start.z)/.3);
+    for(let i=1;i<=steps;i++){
+     const target={x:start.x+(x-start.x)*i/steps,y:current.y,z:start.z+(z-start.z)*i/steps};
+     const result=resolveWorldStep(current,target,environment);
+     assert.equal(result.blocked,false,`${phase} ${target.x}, ${target.z} blocked by ${result.reason}`);
+     current=result.position;
+    }
+   }
+  }
+ }
+ assert.ok(Math.hypot(api.rideDefs.coaster.boarding.entrance.x+80,api.rideDefs.coaster.boarding.entrance.z+120)<.01);
 });

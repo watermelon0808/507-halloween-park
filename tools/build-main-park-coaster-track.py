@@ -185,6 +185,11 @@ def build(options):
     if len(route) < 30 or (Vector(route[0]['position']) - Vector(route[-1]['position'])).length > .001:
         raise ValueError('The track must form one closed route')
     station = retain_station()
+    station_offset = blender_position(options.offset)
+    for obj in station:
+        if obj.parent not in station:
+            obj.location += station_offset
+    bpy.context.view_layer.update()
     scene = bpy.context.scene
     scene.unit_settings.system = 'METRIC'
     collection = bpy.data.collections.new('Twilight Park | Dark Forest Coaster')
@@ -226,19 +231,24 @@ def build(options):
             spans.beam(bottom, attach, .29, .21, 8)
             spans.beam(bottom - .04 * vertical, bottom + .16 * vertical, .45, .38, 8)
             endpoints.append((bottom, attach))
-            x, y, z = leg['base']
+            # Runtime translates the entire station collision contract. Keep
+            # these rebuilt footing bounds in that contract's source frame.
+            x, y, z = (coordinate - offset for coordinate, offset in zip(leg['base'], options.offset))
             colliders.append({'id': f"coaster-main-foundation:{row['index']}:{index}", 'gameBounds':
                               {'minX': x-.70, 'maxX': x+.70, 'minY': y-.13, 'maxY': y+.53, 'minZ': z-.70, 'maxZ': z+.70}})
         if len(endpoints) == 2:
             (left, left_top), (right, right_top) = endpoints
-            for u in (.23, .48, .72):
+            # Vertically stagger neighbouring cross-braces. At the folded
+            # turn their planes would otherwise coincide across nearby legs.
+            stagger = .025 if row['index'] % 2 else -.025
+            for u in (.23 + stagger, .48 + stagger, .72 + stagger):
                 if (left_top - left).length < 5.6:
                     break
                 spans.beam(left.lerp(left_top, u), right.lerp(right_top, u + .15), .093, sides=6)
                 spans.beam(right.lerp(right_top, u), left.lerp(left_top, u + .15), .093, sides=6)
     track_objects = {b.finish() for b in (rails, spine, ties, spans, pads, gold)}
     bpy.ops.file.pack_all()
-    review_centre = Vector((-254, 345, 24))
+    review_centre = Vector((-254, 345, 24)) + station_offset
     review = make_review_scene(review_centre, False)
     options.blend.parent.mkdir(parents=True, exist_ok=True)
     bpy.context.preferences.filepaths.save_version = 0
@@ -285,8 +295,9 @@ if __name__ == '__main__':
     for arg in ('route', 'footings', 'layout', 'glb', 'blend'):
         parser.add_argument('--' + arg, required=True, type=Path)
     parser.add_argument('--views', type=Path)
+    parser.add_argument('--offset', nargs=3, default=(0, 0, 0), type=float, metavar=('X', 'Y', 'Z'))
     options = parser.parse_args(sys.argv[sys.argv.index('--') + 1:])
     for key, value in vars(options).items():
-        if value is not None:
+        if isinstance(value, Path):
             setattr(options, key, value.resolve())
     build(options)

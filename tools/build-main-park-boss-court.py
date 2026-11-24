@@ -15,6 +15,9 @@ EDIT = ROOT / 'assets/production/main-park-boss-court'
 GAME = ROOT / 'assets/world-v1/main-park-boss'
 TAU = math.tau
 SCENE = bpy.context.scene
+COURT_ORIGIN = (-22, 4, -104)
+SIGN_DEPTH = 10.0
+SIGN_POSTS = (-3.16, 3.16)
 
 
 def make_collection(name):
@@ -146,8 +149,7 @@ def oval(collection,name,center,radii,mat):
 
 
 def arrival_path(collection,rng,mortar,stone,carved,patina,brass,ember):
-    # Distance from the court center, X offset and half width. Curve away from
-    # the existing market upright while opening directly onto the front treads.
+    # Distance from the court center, X offset and half width.
     profile=[
         (8.40,0,2.52),(9.18,0,2.53),(9.98,0,2.56),(10.80,-.01,2.58),
         (11.66,-.04,2.57),(12.54,-.10,2.54),(13.40,-.18,2.41),
@@ -162,7 +164,7 @@ def arrival_path(collection,rng,mortar,stone,carved,patina,brass,ember):
         return (x+u*width,-distance)
 
     outline=[edge(p,-1) for p in profile]+[edge(p,1) for p in reversed(profile)]
-    prism(collection,'Arrival walk setting bed',outline,-.018,.047,mortar,bevel=.008)
+    prism(collection,'Arrival walk setting bed',outline,-.235,.047,mortar,bevel=.008)
     for row,(near,far) in enumerate(zip(profile,profile[1:])):
         cuts=[-1,-.67,-.34,0,.34,.67,1] if row%2==0 else [-1,-.84,-.50,-.17,.17,.5,.84,1]
         for a,b in zip(cuts,cuts[1:]):
@@ -201,6 +203,56 @@ def arrival_path(collection,rng,mortar,stone,carved,patina,brass,ember):
     return outline,bollards
 
 
+def entry_sign(collection, stone, carved, brass):
+    field = material('Entrance plaque midnight enamel', (.034,.048,.068), .52)
+    letter = material('Entrance plaque enamel gold lettering', (.84,.63,.30), .49, glow=.38)
+    depth = -SIGN_DEPTH
+    for x in SIGN_POSTS:
+        box(collection,'Entrance sign grounded pier',(x,depth),(.76,.69),(-.25,.29),carved,bevel=.05)
+        box(collection,'Entrance sign stone pilaster',(x,depth),(.45,.49),(.25,3.79),stone,bevel=.036)
+        box(collection,'Entrance sign brass footing',(x,depth),(.51,.55),(.28,.36),brass,bevel=.022)
+        box(collection,'Entrance sign pier cap',(x,depth),(.64,.62),(3.71,3.91),carved,bevel=.045)
+    box(collection,'Entrance sign basalt surround',(0,depth),(6.48,.37),(2.65,3.77),carved,bevel=.07)
+    box(collection,'Entrance sign brass lip',(0,depth-.193),(6.05,.05),(2.75,3.67),brass,bevel=.02)
+    box(collection,'Entrance sign enamel plate',(0,depth-.231),(5.90,.051),(2.81,3.61),field,bevel=.023)
+    for x in [-2.73,2.73]:
+        def face(v):
+            return (x + v[0], depth-.256-v[2], 3.21 + v[1])
+        prism(collection,'Entrance sign compass relief',star(.103,.036),.005,.026,brass,transform=face)
+
+    font_path = Path('C:/Windows/Fonts/msyh.ttc')
+    if not font_path.is_file():
+        raise FileNotFoundError(f'The sign requires its original Chinese font: {font_path}')
+    text = bpy.data.curves.new('Cast entrance title lettering','FONT')
+    text.font = bpy.data.fonts.load(str(font_path))
+    text.body = '中央 BOSS 擂台'
+    text.align_x = 'CENTER'
+    text.align_y = 'CENTER'
+    text.size = .56
+    text.extrude = .012
+    text.bevel_depth = .003
+    text.bevel_resolution = 1
+    text.materials.append(letter)
+    source = bpy.data.objects.new('Entrance title type',text)
+    collection.objects.link(source)
+    source.location = (0,depth-.265,3.21)
+    source.rotation_euler.x = math.pi/2
+    bpy.context.view_layer.update()
+    mesh = bpy.data.meshes.new_from_object(source.evaluated_get(bpy.context.evaluated_depsgraph_get()))
+    bm = bmesh.new()
+    bm.from_mesh(mesh)
+    bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=.00003)
+    bmesh.ops.dissolve_degenerate(bm, edges=list(bm.edges), dist=.00001)
+    bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.to_mesh(mesh)
+    bm.free()
+    mesh.update()
+    geometry = bpy.data.objects.new('Entrance sign raised Chinese lettering',mesh)
+    geometry.matrix_world = source.matrix_world.copy()
+    collection.objects.link(geometry)
+    bpy.data.objects.remove(source,do_unlink=True)
+
+
 def court_meshes(collection):
     rng=random.Random(507)
     mortar=material('Slate joints',(.027,.032,.045),.91)
@@ -210,7 +262,7 @@ def court_meshes(collection):
     brass=material('Hammered brass',(.910,.72,.39),.43,metal=1)
     ember=material('Amber lantern glass',(.97,.28,.043),.44,glow=2.15)
     pavers=[material(f'Blasted basalt tone {i+1}',(v*.89,v,v*1.12),.73+i*.06) for i,v in enumerate([.105,.119,.132,.146])]
-    turn(collection,'Continuous stone foundation',[(7.52,0),(7.60,.038),(7.60,.13),(7.57,.15)],mortar,96)
+    turn(collection,'Continuous stone foundation',[(7.52,-.245),(7.59,-.15),(7.60,.038),(7.60,.13),(7.57,.15)],mortar,96)
     turn(collection,'Paver setting bed',[(7.555,.145),(7.555,.27)],mortar,96)
     solid_band(collection,'Machined rim',7.43,7.615,.14,.236,patina,96)
     solid_band(collection,'Bronze edge gleam',7.557,7.620,.226,.237,brass,96)
@@ -219,7 +271,7 @@ def court_meshes(collection):
             angle=(i+(band%2)*.5)*TAU/count
             polygon=wheel_arc(inner,outer,angle+.002,angle+TAU/count-.002)
             prism(collection,f'Radial setts {band+1}.{i+1:02}',polygon,.264,.33,rng.choice(pavers),bevel=.013)
-    box(collection,'Front first stone tread',(0,-7.76),(5.05,1.38),(-.008,.16),stone)
+    box(collection,'Front first stone tread',(0,-7.76),(5.05,1.38),(-.235,.16),stone)
     box(collection,'Front upper stair tread',(0,-7.48),(4.82,.79),(.156,.321),stone)
     box(collection,'First tread bronze nosing',(0,-8.39),(4.57,.046),(.152,.169),brass,bevel=.004)
     for x in [-1.95,-.975,0,.975,1.95]:
@@ -296,6 +348,7 @@ def court_meshes(collection):
             underline=[(arch_space((radius*math.cos(t),rise*math.sin(t),d)),.025) for t in [math.pi*j/22 for j in range(23)]]
             tube(collection,'Continuous forged arch seam',underline,brass)
     approach,bollards=arrival_path(collection,rng,mortar,stone,carved,patina,brass,ember)
+    entry_sign(collection,stone,carved,brass)
     return piers,lamp_points,approach,bollards
 
 
@@ -382,7 +435,7 @@ def export(asset, groups):
 
 
 def publish_layout(piers,lamp_points,approach,bollards):
-    origin=(36,4,-208)
+    origin=COURT_ORIGIN
     def point(x,y,z):
         return [round(origin[0]+x,6),round(origin[1]+y,6),round(origin[2]+z,6)]
     outlines=[
@@ -407,12 +460,15 @@ def publish_layout(piers,lamp_points,approach,bollards):
         blocks.append(collider(f'main-boss-pier-{i+1}',x,-y,.50,.50,.323,2.67))
     for i,(x,y,_) in enumerate(bollards):
         blocks.append(collider(f'main-boss-approach-lantern-{i+1}',x,-y,.36,.36,-.01,1.161))
+    for i,x in enumerate(SIGN_POSTS,1):
+        blocks.append(collider(f'main-boss-sign-post-{i}',x,SIGN_DEPTH,.38,.345,-.25,3.91))
+    blocks.append(collider('main-boss-sign-panel',0,SIGN_DEPTH,3.24,.27,2.65,3.77))
     lights=[{'id':f'main-boss-{label}-light-{i+1}','position':point(x,z-.25,-y),'mode':'night',
              'candela':14,'range':7,'color':'#ffb55f'}
             for label,markers in [('court',lamp_points),('approach',bollards)]
             for i,(x,y,z) in enumerate(markers)]
     layout={'units':'metres','coordinates':'game X/Y-up/Z','origin':point(0,0,0),'statueSocket':point(0,1.658,0),
-            'steward':point(0,0,9.5),'reservedDeckRadius':7.62,
+            'steward':point(0,.064,9.5),'arrival':point(0,.064,12.6),'reservedDeckRadius':7.62,
             'lights':lights,
             'walkSurfaces':[{'id':name,'gameVertices':vertices} for name,vertices in outlines],'colliders':blocks}
     (GAME/'layout.json').write_text(json.dumps(layout,indent=2)+'\n',encoding='utf-8')
@@ -467,7 +523,7 @@ def review_renders(key,fill,warm):
         for lamp in warm:
             is_bollard=lamp.shadow_soft_size<.17
             lamp.energy=(92 if night else 18) if is_bollard else (135 if night else 36)
-        SCENE.render.filepath=str(EDIT/f'court-{phase}.png')
+        SCENE.render.filepath=str(EDIT/f'court-main-02-{phase}.png')
         bpy.ops.render.render(write_still=True)
 
 
@@ -506,7 +562,8 @@ def main():
     pickup_meshes(coin,ghost)
     bpy.context.view_layer.update()
     export(GAME/'court.glb',[('LUNAR_BOSS_COURT',court)])
-    export(GAME/'pickups.glb',[('COLLECTIBLE_COIN',coin),('COLLECTIBLE_GHOST',ghost)])
+    if '--update-pickups' in sys.argv or not (GAME/'pickups.glb').is_file():
+        export(GAME/'pickups.glb',[('COLLECTIBLE_COIN',coin),('COLLECTIBLE_GHOST',ghost)])
     publish_layout(piers,lamps,approach,bollards)
     key,fill,warm=create_review(photo,lamps)
     warm.extend(add_light(photo,'Arrival lantern pool','POINT',p,45,(1,.42,.19),.14) for p in bollards)
@@ -515,10 +572,11 @@ def main():
     SCENE.world.node_tree.nodes.get('Background').inputs[1].default_value=.57
     SCENE.render.image_settings.file_format='PNG'
     bpy.context.preferences.filepaths.save_version=0
-    bpy.ops.wm.save_as_mainfile(filepath=str(EDIT/'lunar-court-and-pickups.blend'),compress=True)
+    bpy.ops.wm.save_as_mainfile(filepath=str(EDIT/'lunar-court-main-02.blend'),compress=True)
     if '--render' in sys.argv:
         review_renders(key,fill,warm)
-        review_pickups(court,coin,ghost,key,fill,warm)
+        if '--update-pickups' in sys.argv:
+            review_pickups(court,coin,ghost,key,fill,warm)
 
 
 if __name__=='__main__':

@@ -105,7 +105,7 @@ export function applyMainParkScope(data) {
   const mainAssets = new Set(['common','terrain-base','terrain-structures','terrain-water','landscape','vfx',
     'practicals','corrections','seasonal','festival','icons','user-photo-sofa','user-photo-figure','spirits',
     'life-common','street-common','element-projectiles','ambient-spirits-f',
-    ...Object.keys(data.rideDefs).map(id => `ride-${id}`),...(world.mainParkRideAssets ?? []),...world.park.components,...world.templateAssetIds,
+    ...Object.keys(data.rideDefs).map(id => `ride-${id}`),...(world.mainParkAssets ?? []),...world.park.components,...world.templateAssetIds,
     ...(world.indoorGamesG?.patches ?? []).map(p => p.newAssetId),
     ...(world.paradeCast?.characters ?? []).map(d => d.assetId),...(world.namedNPCs?.characters ?? []).map(d => d.assetId),
   ]);

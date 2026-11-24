@@ -1,23 +1,29 @@
+import {MAIN_COASTER_OFFSET} from './coaster-playback.js';
+
 // Re-site the original rides, including their waiting areas and lights.
 export const MAIN_PARK_RIDE_OFFSETS = Object.freeze({
   carousel:Object.freeze({x:88,z:137}),
-  pirate:Object.freeze({x:-204,z:23}),
+  pirate:Object.freeze({x:-319,z:130}),
+  ferris:Object.freeze({x:-22,z:112}),
+  coaster:MAIN_COASTER_OFFSET,
 });
 export const MAIN_PARK_LANTERN_LIFTS = Object.freeze({
   'pirate-queue-left':4.72456,
   'pirate-queue-right':2.591075,
   'pirate-stair-side':.05,
 });
-export const MAIN_PARK_RIDE_LAYOUTS = [
+export const MAIN_PARK_PACK_FILES = [
   'assets/world-v1/rides/drop.layout.json',
   'assets/world-v1/rides/coaster-track-main.layout.json',
+  'assets/world-v1/main-park-paths/layout.json',
 ];
 
-export function registerMainParkRidePacks(world, rides, packs) {
-  for (const {asset, rides:definitions} of packs.filter(Boolean)) {
+export function registerMainParkPacks(world, rides, packs) {
+  for (const {asset, rides:definitions={}, paths} of packs.filter(Boolean)) {
     world.assets = [...world.assets.filter(row=>row.id!==asset.id),asset];
-    world.mainParkRideAssets ??= [];
-    if (!world.mainParkRideAssets.includes(asset.id)) world.mainParkRideAssets.push(asset.id);
+    world.mainParkAssets ??= [];
+    if (!world.mainParkAssets.includes(asset.id)) world.mainParkAssets.push(asset.id);
+    if (paths) world.mainParkPaths = {...paths,assetId:asset.id};
     for (const [id, definition] of Object.entries(definitions)) {
       rides[id] = {...rides[id],...definition};
     }
@@ -25,11 +31,11 @@ export function registerMainParkRidePacks(world, rides, packs) {
 }
 
 function relocateRide(data, world, rideId) {
-  const {x,z} = MAIN_PARK_RIDE_OFFSETS[rideId];
+  const {x,y=0,z} = MAIN_PARK_RIDE_OFFSETS[rideId];
   const fixtureId = row => (row.id ?? '').replace(/^(?:fixture-|w1-practical:|w1-r4:)/,'');
-  const isFixture = row => fixtureId(row)!==row.id && fixtureId(row).startsWith(rideId+'-');
-  const lift = m => MAIN_PARK_LANTERN_LIFTS[fixtureId(m)] ?? 0;
-  const point = (p,dy=0) => Array.isArray(p) ? [p[0]+x,p[1]+dy,p[2]+z] : {...p,x:p.x+x,y:p.y+dy,z:p.z+z};
+  const isFixture = row => (fixtureId(row)!==row.id && fixtureId(row).startsWith(rideId+'-')) || (row.id ?? '').startsWith(rideId+'-rim-');
+  const lift = m => y + (MAIN_PARK_LANTERN_LIFTS[fixtureId(m)] ?? 0);
+  const point = (p,dy=y) => Array.isArray(p) ? [p[0]+x,p[1]+dy,p[2]+z] : {...p,x:p.x+x,y:p.y+dy,z:p.z+z};
   const bounds = (b,dy) => ({...b,minX:b.minX+x,maxX:b.maxX+x,minY:b.minY+dy,maxY:b.maxY+dy,minZ:b.minZ+z,maxZ:b.maxZ+z});
   const solid = c => c.gameBounds ? {
     ...c, gameBounds:bounds(c.gameBounds,lift(c)),
@@ -37,7 +43,7 @@ function relocateRide(data, world, rideId) {
       minN:c.nativeBounds.minN-z,maxN:c.nativeBounds.maxN-z,minH:c.nativeBounds.minH+lift(c),maxH:c.nativeBounds.maxH+lift(c)}}),
   } : bounds(c,lift(c));
   const polygon = s => ({...s,gameVertices:s.gameVertices.map(p=>point(p)),
-    ...(s.nativeVertices && {nativeVertices:s.nativeVertices.map(([east,north,height])=>[east+x,north-z,height])})});
+    ...(s.nativeVertices && {nativeVertices:s.nativeVertices.map(([east,north,height])=>[east+x,north-z,height+y])})});
   const marker = m => ({...m,game:point(m.game,lift(m)),position:point(m.position,lift(m)),
     ...(m.native && {native:[m.native[0]+x,m.native[1]-z,m.native[2]+lift(m)]})});
   const ride = data.rideDefs[rideId];

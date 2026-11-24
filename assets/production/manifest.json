@@ -7725,11 +7725,13 @@
       "localOnly": true,
       "userApproved": false,
       "scope": "common",
-      "source": "assets/production/main-park-boss-court/lunar-court-and-pickups.blend",
+      "source": "assets/production/main-park-boss-court/lunar-court-main-02.blend",
+      "sourceFamily": "assets/production/main-park-boss-court/lunar-court-and-pickups.blend",
       "runtime": ["assets/world-v1/main-park-boss/court.glb", "assets/world-v1/main-park-boss/pickups.glb"],
       "layout": "assets/world-v1/main-park-boss/layout.json",
-      "review": ["assets/production/main-park-boss-court/court-day.png", "assets/production/main-park-boss-court/court-night.png", "assets/production/main-park-boss-court/pickups-review.png"],
+      "review": ["assets/production/main-park-boss-court/court-main-02-day.png", "assets/production/main-park-boss-court/court-main-02-night.png", "assets/production/main-park-boss-court/pickups-review.png"],
       "technicalArtChecks": "assets/production/main-park-boss-court/geometry-qa.json",
+      "placementVerification": "tests/world-v1-main-park-boss-location.test.mjs",
       "acceptance": "docs/project-history/主院区布局与玩法检查点.md"
     },
     "mainParkDropTower": {
@@ -7757,9 +7759,23 @@
       "runtime": "assets/world-v1/rides/coaster-track-main.glb",
       "layout": "assets/world-v1/rides/coaster-track-main.layout.json",
       "sourceTool": "tools/build-main-park-coaster-track.py",
-      "runtimeBytes": 11480248,
+      "runtimeBytes": 11494156,
       "terrainFoundations": "assets/production/world-v1/main-park-coaster/foundations.json",
+      "stationTranslationMetres": [126.5, -1, 107],
       "inspectionLighting": ["neutral", "day", "night"]
+    },
+    "mainParkStreetFixtures": {
+      "name": "暮光大街导视与休息点",
+      "stage": "local-integrated-under-review",
+      "localOnly": true,
+      "userApproved": false,
+      "scope": "common",
+      "source": "assets/production/world-v1/main-park-paths/editable.blend",
+      "runtime": "assets/world-v1/main-park-paths/paths.glb",
+      "layout": "assets/world-v1/main-park-paths/layout.json",
+      "sourceTool": "tools/build-main-park-paths.py",
+      "verification": "tests/world-v1-visitor-map-clusters.test.mjs",
+      "technicalArt": {"signs": 8, "restStops": 4, "runtimeBytes": 1110900}
     },
     "localJ": {
       "build": "20261115J",

@@ -28,7 +28,7 @@ import {cameraBodyOpacity,createCameraComfortOrientation,createCameraSoftOcclusi
 import {getGroundSurface} from './terrain-rules.js';
 import {createFireworksAudio} from './fireworks-audio.js';
 import {getParadePose,getParadeState} from './parade-rules.js';
-import {castAim,castPoseAim,getCastAimMode} from './aim-control.js';
+import {castAim,castAimPreferenceKey,castPoseAim,getCastAimMode} from './aim-control.js';
 import {loadElementCombatView} from './element-combat-view.js';
 import {loadForestAdventureView} from './forest-adventure-view.js';
 import {loadAcademyAdventureView} from './academy-adventure-view.js';
@@ -83,9 +83,8 @@ let photographCamera=false,photoCameraUntil=0,lastPhotoCameraId=null;
 let noticeExpiresAt=0,visitorMap=null,cameraSide=0,passportAt=0;
 const rideCamera=createRideCamera();
 let lookDrag=null,suppressLookClick=false,pointerLockFailed=false,frameInput=null,rightAim=false,lookAim=false;
-// Screen-centre aiming is the default; an explicit body-facing preference
-// remains available without displaying a misleading drifting crosshair.
-let aimMode=getCastAimMode(localStorage);$('#aim-mode').value=aimMode;
+let mainParkAim=false,aimMode=getCastAimMode(localStorage);
+const usesBodyAim=()=>mainParkAim&&aimMode==='avatar';
 const room=(params.get('room')||'CLASS507').slice(0,32);
 let worldClock=createWorldClock(Date.now()/1000,performance.now()),prediction=createWorldPrediction();
 const sessionIdentity=createWorldSessionIdentity();let entryRequest=0;
@@ -111,12 +110,14 @@ function anyDialog(){return dialogs.some(d=>d.open);}
 function openDialog(id){release();if(id==='#map'&&predicted)visitorMap?.update(predicted,stage.getRegion(predicted.position),{expand:true});if(id==='#passport')renderVisitorPassport($('#passport-content'),predicted,id=>{$('#passport').close();travel(id);},api?.world);if(!$(id).open)$(id).showModal();}
 for(const d of dialogs){d.querySelector('.close').onclick=()=>d.close();d.addEventListener('close',()=>{keys.clear();$('#game').focus();});}
 function currentAim(){
+ const bodyYaw=actors.get(self?.id)?.yaw??predicted?.yaw??yaw;
+ if(usesBodyAim())return castAim({bodyYaw,bodyFacing:true});
  const reticle=rightAim||lookAim||aimMode==='reticle';let target=null;
  if(predicted&&(firstPerson||reticle)){
   stage.camera.getWorldDirection(cameraAimDirection);const hit=traceWorldRay(stage.camera.position,cameraAimDirection,30,environment());
   target=hit?.position??cameraAimTarget.copy(stage.camera.position).addScaledVector(cameraAimDirection,30);castOrigin.set(predicted.position.x,predicted.position.y+1.3,predicted.position.z);
  }
- return castAim({lookYaw:yaw,pitch,bodyYaw:actors.get(self?.id)?.yaw??yaw,forward:Number(keys.has('KeyW'))-Number(keys.has('KeyS')),strafe:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),firstPerson,reticle,origin:target?castOrigin:null,target});
+ return castAim({lookYaw:yaw,pitch,bodyYaw,forward:Number(keys.has('KeyW'))-Number(keys.has('KeyS')),strafe:Number(keys.has('KeyD'))-Number(keys.has('KeyA')),firstPerson,reticle,origin:target?castOrigin:null,target});
 }
 function canCastHere(){return !!predicted?.quidditch&&network?.quidditch?.status==='running'&&isInQuidditchF(predicted.position,network.quidditch.field)||!!predicted?.indoorGamesG?.targets?.some(t=>Math.hypot(t.position.x-predicted.position.x,t.position.y-predicted.position.y,t.position.z-predicted.position.z)<15)||!!predicted?.indoorGames?.targets?.some(t=>Math.hypot(t.position.x-predicted.position.x,t.position.y-predicted.position.y,t.position.z-predicted.position.z)<15)||dayMode==='night'||!!predicted?.arena||['anime','academy','forest'].includes(predicted?.quest?.active?.regionId)&&!!predicted.quest.active.challenge?.targets?.some(t=>Math.hypot(t.position.x-predicted.position.x,t.position.y-predicted.position.y,t.position.z-predicted.position.z)<30)||!!predicted&&api.npcs.some(n=>n.role==='lesson'&&Math.hypot(predicted.position.x-n.position.x,predicted.position.y-n.position.y,predicted.position.z-n.position.z)<=n.interactionRadius);}
 function requestJump(){
@@ -187,7 +188,7 @@ $('#invite-copy').onclick=async()=>{
 function requestInteraction(){if(!nearest)return;if(nearest.canInteract===false){notify(nearest.prompt,2500);return;}send({type:'interact',npcId:nearest.id});}
 $('#interact').onclick=requestInteraction;
 $('#quality').onchange=e=>{stage.setQuality(e.target.value);localStorage.setItem('world-v1-quality',e.target.value);notify('画质已调整；特效密度在下次进入时应用。');};
-$('#aim-mode').onchange=e=>{aimMode=e.target.value;localStorage.setItem('world-v1-aim-mode-v3',aimMode);};
+$('#aim-mode').onchange=e=>{aimMode=e.target.value;localStorage.setItem(castAimPreferenceKey(mainParkAim),aimMode);};
 $('#reduced-motion').checked=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('#reduced-motion').onchange=e=>stage.setReducedMotion(e.target.checked);
 $('#mute').checked=localStorage.getItem('world-v1-muted')==='true';audio.setMuted($('#mute').checked);fireworksAudio.setMuted($('#mute').checked);$('#mute').onchange=e=>{audio.setMuted(e.target.checked);fireworksAudio.setMuted(e.target.checked);indoorView?.setMuted(e.target.checked);indoorGView?.setMuted(e.target.checked);localStorage.setItem('world-v1-muted',e.target.checked);};
@@ -561,7 +562,7 @@ function frame(t){
  }
  segment=cpu.start();if(predicted)stagePlayer.position.copy(predicted.position);stagePlayer.active=playing;stage.update(dt,time,dayMode,stagePlayer,network?.rides||{},network?.parade);cpu.end('stage',segment);segment=cpu.start();effects.update(time,{camera:stage.camera});cpu.end('effects',segment);
  combatView?.update(time,network?.combat);
- const reticle=$('#crosshair');reticle.hidden=!(playing&&predicted&&!predicted.ride&&!reviewCamera&&(firstPerson||rightAim||lookAim||aimMode==='reticle'));reticle.style.left='50%';reticle.style.top='50%';reticle.textContent='+';
+ const reticle=$('#crosshair');reticle.hidden=!(playing&&predicted&&!predicted.ride&&!reviewCamera&&!usesBodyAim()&&(firstPerson||rightAim||lookAim||aimMode==='reticle'));reticle.style.left='50%';reticle.style.top='50%';reticle.textContent='+';
 
  segment=cpu.start();fishingPlayers.length=0;if(fishingView){for(const[id,a]of actors){const p=id===self?.id?predicted:a.target;if(p&&(id===self?.id||hasFishingPose(p,time)))fishingPlayers.push(p);}fishingView.update(dt,time,fishingPlayers);}cpu.end('fishing',segment);
  segment=cpu.start();stage.render(dt);cpu.end('renderSubmit',segment);cpu.end('frameCpu',frameStart);
@@ -575,6 +576,7 @@ async function boot(){
   const response=await fetch('/api/world');if(!response.ok)throw new Error('场景目录不可用');api=await response.json();if(!api.world?.regions?.length)throw new Error('场景清单不完整');api.npcs||=[];
   if(api.rideDefs)api.world.rides=api.rideDefs;
   const mainParkOnly=api.world.parkScope?.id==='main';
+  mainParkAim=mainParkOnly;aimMode=getCastAimMode(localStorage,mainParkAim);$('#aim-mode').value=aimMode;
   if(mainParkOnly){
    $('#park-build').textContent='TWILIGHT PARK / 主院区试玩 · '+api.world.build;
    $('#park-entry-scope').textContent='月蚀之夜 · 主院区';

@@ -28,7 +28,7 @@ import {createIndoorGames,advanceIndoorGames,interactIndoorGame,publicIndoorGame
 import {createIndoorGamesG,advanceIndoorGamesG,interactIndoorGameG,publicIndoorGamesG} from './src/world-v1/indoor-games-g.js';
 import {buildQuidditchFConfig,createQuidditchF,commandQuidditchF,advanceQuidditchF,publicQuidditchF,isInQuidditchF} from './src/world-v1/quidditch-f.js';
 import {applyMainParkScope,isClosedMainParkDestination,isMainParkPosition,MAIN_PARK_CLOSED_NOTICE} from './src/world-v1/main-park-scope.js';
-import {MAIN_PARK_RIDE_LAYOUTS,registerMainParkRidePacks} from './src/world-v1/main-park-layout.js';
+import {MAIN_PARK_PACK_FILES,registerMainParkPacks} from './src/world-v1/main-park-layout.js';
 
 import {advanceParkEconomy,parkPickupSnapshot,parkBalance,parkRidePrice,spendParkCoins,creditParkCoins} from './src/world-v1/park-economy.js';
 import {advanceParkBoss,removeParkBossPlayer,PARK_BOSS_HOST_ID} from './src/world-v1/park-boss.js';
@@ -96,7 +96,10 @@ function loadWorld(mainParkOnly){
   const architecture=[...new Set(componentIds.filter(Boolean))].map(id=>world[id]??(id===manifest?.academyAdventure?.assetId?manifest.academyAdventure.art:id===manifest?.forestAdventure?.assetId?manifest.forestAdventure.art:null)).filter(Boolean);
   for(const layout of architecture){worldColliders.push(...(layout.colliders??[]));walkSurfaces.push(...(layout.walkSurfaces??[]));}
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
-  if(mainParkOnly)registerMainParkRidePacks(world,rideDefs,MAIN_PARK_RIDE_LAYOUTS.map(json));
+  if(mainParkOnly){
+    registerMainParkPacks(world,rideDefs,MAIN_PARK_PACK_FILES.map(json));
+    worldColliders.push(...(world.mainParkPaths?.colliders??[]));
+  }
   // Ride support and guard geometry must join the same physics catalog as
   // scenery; loading the visible GLB alone does not block free movement.
   for(const ride of Object.values(rideDefs)){worldColliders.push(...(ride.staticColliders??[]));walkSurfaces.push(...(ride.walkSurfaces??[]));}

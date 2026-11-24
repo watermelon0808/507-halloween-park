@@ -2,6 +2,7 @@ import {Matrix4, Quaternion, Vector3} from 'three';
 
 const STATION = [-180,9,-250];
 const REAR_START = [-173.7117157,8.7046099,-250.8405457];
+export const MAIN_COASTER_OFFSET = Object.freeze({x:126.5,y:-1,z:107});
 const FRONT_STATION_ROTATION = [0.0191535782,0.7316306829,-0.0205739234,0.6811214685];
 const platformDirection = new Vector3(0,0,-1).applyQuaternion(new Quaternion().fromArray(FRONT_STATION_ROTATION));
 const vertical = new Vector3(0,1,0);
@@ -69,6 +70,7 @@ function inversion(route,start,tangent,tilt,radius,lead,gap,section) {
 
 export function createCoasterRoute(){
   const route=[],east=new Vector3(1,0,0),north=new Vector3(0,0,-1),south=new Vector3(0,0,1);
+  const {x,y,z}=MAIN_COASTER_OFFSET;
   connector(route,departure,platformDirection,east,'launch-and-drop');
   const first=inversion(route,departure.at(-1),east,0,20,14,-12,'vertical-1');
   connector(route,[first,...transfer],east,north,'banked-transfer');
@@ -93,7 +95,7 @@ export function createCoasterRoute(){
       if(rotation.dot(prior)<0)rotation.set(-rotation.x,-rotation.y,-rotation.z,-rotation.w);
     }
     prior=rotation;
-    return {position:row.position.toArray(),quaternion:rotation.toArray(),distance,seconds,section:row.section};
+    return {position:[row.position.x+x,row.position.y+y,row.position.z+z],quaternion:rotation.toArray(),distance,seconds,section:row.section};
   });
   const finalDistance=route.at(-1).position.distanceTo(route[0].position);
   frames.push({...frames[0],distance:distance+finalDistance,seconds:seconds+2*finalDistance/route.at(-1).speed});
@@ -113,7 +115,9 @@ let course=null;
 function mainCoasterCourse(){
   if(course)return course;
   const frames=createCoasterRoute(),end=frames.at(-1);
-  const rear=frames.find(frame=>frame.position.every((coordinate,index)=>coordinate===REAR_START[index]));
+  const {x,y,z}=MAIN_COASTER_OFFSET;
+  const rearPosition=[REAR_START[0]+x,REAR_START[1]+y,REAR_START[2]+z];
+  const rear=frames.find(frame=>frame.position.every((coordinate,index)=>coordinate===rearPosition[index]));
   return course={frames,duration:end.seconds,length:end.distance,carSpacing:end.distance-rear.distance};
 }
 
