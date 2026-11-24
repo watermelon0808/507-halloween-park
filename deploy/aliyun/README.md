@@ -126,6 +126,19 @@ node deploy/aliyun/prepare-domain-package.mjs .runtime/world-v1-cloud/<BUILD>
 node deploy/aliyun/stage-production.mjs .runtime/world-v1-cloud/<BUILD> --push
 ```
 
+### 私有生产分支快传
+
+Git LFS 从云主机下载较慢时，可以为候选包附带普通 Git gzip 对象。压缩对象与 LFS 指针都留在现有私有 `production` 分支，共用已配置的 GitHub SSH 访问。对象以内容 SHA256 命名，同一文件随多个版本发布时可复用 Git 对象。按需启用即可。
+
+```powershell
+node deploy/aliyun/stage-production.mjs .runtime/world-v1-cloud/<BUILD> --verify-only --fast-transport
+node deploy/aliyun/stage-production.mjs .runtime/world-v1-cloud/<BUILD> --push --fast-transport
+```
+
+第一条命令核对冻结包并报告压缩字节数，不写生产工作树。快传最多带 64 个对象，单个原始对象最多 64 MiB，总原始体积最多 128 MiB，压缩体积最多 32 MiB。超出预算的载荷仍通过 LFS 获取。
+
+启用前需将更新后的 `production.py` 通过现有授权通道安装到云主机的 `/srv/twilight-park/ops/production/`，并在发布任务空闲时替换。新控制器先校验 LFS 指针，再读取已认证提交中的 gzip 对象。解压长度和 SHA256 一致才写入原 LFS 缓存。缺失或损坏的快传对象走原 LFS 路径，候选验收和回滚继续使用现有流程。旧控制器可继续从同一个提交通过 LFS 部署。
+
 要通过 GitHub 恢复指定版本，将旧 `production` 提交的清单重新发布。历史提交会保留。
 
 ```powershell

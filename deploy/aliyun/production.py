@@ -1,6 +1,7 @@
 """Pull immutable game releases from GitHub. Runs on the Alibaba Cloud host."""
-import fcntl
+import gzip
 import hashlib
+import io
 import json
 import os
 import re
@@ -10,6 +11,7 @@ import sys
 import tempfile
 import time
 import urllib.request
+import zlib
 from pathlib import Path
 
 ROOT = Path('/srv/twilight-park')
@@ -29,6 +31,12 @@ PATH = re.compile(r'^[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$')
 LAYOUT = re.compile(r'^assets/production/world-v1/regions/(academy|ancient|anime|common|forest|ocean|sky|underground)/layout\.json$')
 REQUIRED = {'package.json', 'package-lock.json', 'world-v1-server.mjs', 'public/world-v1.html',
             'assets/world-v1/world.json', 'src/world-v1/client.js', 'src/world-v1/world.css'}
+FAST_TREE = 'fast-transfer-v1'
+FAST_BLOB = re.compile(rb'100644 blob [a-f0-9]{40} +([0-9]+)\tfast-transfer-v1/([a-f0-9]{64})\.gz')
+FAST_MAX_OBJECTS = 64
+FAST_MAX_OBJECT_BYTES = 64 * 1024 * 1024
+FAST_MAX_RAW = 128 * 1024 * 1024
+FAST_MAX_COMPRESSED = 32 * 1024 * 1024
 
 
 def command(args, **options):
@@ -113,6 +121,82 @@ def compare_file(file, row):
     return file.is_file() and not file.is_symlink() and file.stat().st_size == row['bytes'] and sha(file) == row['sha256']
 
 
+def seed_fast_blob(payload, destination, row):
+    # Cache paths use only a manifest SHA. Validate the parent chain before
+    # creating any files and publish an object only after verifying raw bytes.
+    cache = REPO / '.git' / 'lfs'
+    for directory in (cache, cache / 'objects', destination.parent.parent, destination.parent):
+        directory.mkdir(exist_ok=True)
+        require(directory.is_dir() and not directory.is_symlink(), 'Unexpected LFS cache directory')
+    fd, temporary = tempfile.mkstemp(prefix='.fast-', dir=str(destination.parent))
+    try:
+        digest = hashlib.sha256()
+        count = 0
+        with os.fdopen(fd, 'wb') as output, gzip.GzipFile(fileobj=io.BytesIO(payload)) as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b''):
+                count += len(block)
+                require(count <= row['bytes'], 'Fast Git object exceeds declared bytes')
+                digest.update(block)
+                output.write(block)
+        require(count == row['bytes'] and digest.hexdigest() == row['sha256'], 'Fast Git object does not match its SHA256')
+        os.replace(temporary, str(destination))
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def seed_fast_git(commit, pending, cache_paths):
+    if not pending:
+        return set()
+    tree = git('ls-tree', '-r', '-l', '-z', commit, '--', FAST_TREE + '/')
+    entries = tree.rstrip(b'\0').split(b'\0') if tree else []
+    if len(entries) > FAST_MAX_OBJECTS:
+        print('Fast Git transport exceeds object limit. Using Git LFS.', flush=True)
+        return set()
+    loaded_raw = 0
+    loaded_compressed = 0
+    seeded = set()
+    for entry in entries:
+        match = FAST_BLOB.fullmatch(entry)
+        if not match:
+            continue
+        size = int(match[1])
+        oid = match[2].decode('ascii')
+        row = pending.get(oid)
+        if not row or not 0 < row['bytes'] <= FAST_MAX_OBJECT_BYTES or not 0 < size <= FAST_MAX_COMPRESSED:
+            continue
+        if loaded_raw + row['bytes'] > FAST_MAX_RAW or loaded_compressed + size > FAST_MAX_COMPRESSED:
+            continue
+        loaded_raw += row['bytes']
+        loaded_compressed += size
+        try:
+            payload = git('cat-file', 'blob', '{}:{}/{}.gz'.format(commit, FAST_TREE, oid))
+            require(len(payload) == size, 'Fast Git object length differs from Git tree')
+            seed_fast_blob(payload, cache_paths[oid], row)
+            seeded.add(oid)
+        except (subprocess.CalledProcessError, OSError, RuntimeError, EOFError, zlib.error) as error:
+            print('Fast Git object {}: {}. Using Git LFS.'.format(oid[:12], error), flush=True)
+    return seeded
+
+
+def fetch_missing(commit, missing):
+    cache_paths = {}
+    for key, row in missing.items():
+        # Preserve the immutable LFS reference even when bytes are locally
+        # available or delivered as an ordinary Git blob.
+        pointer = git('show', '{}:objects/{}'.format(commit, key)).decode('ascii')
+        require(pointer == 'version https://git-lfs.github.com/spec/v1\noid sha256:{}\nsize {}\n'.format(key, row['bytes']),
+                'Missing or inconsistent LFS pointer for ' + row['file'])
+        cache_paths[key] = REPO / '.git' / 'lfs' / 'objects' / key[:2] / key[2:4] / key
+    pending = {key: row for key, row in missing.items() if not compare_file(cache_paths[key], row)}
+    fast = seed_fast_git(commit, pending, cache_paths)
+    keys = [key for key in pending if key not in fast]
+    for offset in range(0, len(keys), 40):
+        include = ','.join('objects/' + key for key in keys[offset:offset + 40])
+        sys.stdout.write(git('lfs', 'fetch', '--include=' + include, '--exclude=', 'origin', commit).decode('utf-8', 'replace'))
+    return cache_paths, keys, len(fast), len(missing) - len(pending)
+
+
 def prepare(commit, data):
     entries = manifest(data)
     target = RELEASES / commit
@@ -140,18 +224,8 @@ def prepare(commit, data):
         if file and compare_file(file, row):
             continue
         missing[key] = row
-    if missing:
-        # Git itself fetches release metadata and LFS pointers. LFS transfers only missing payload hashes.
-        for key, row in missing.items():
-            pointer = git('show', '{}:objects/{}'.format(commit, key)).decode('ascii')
-            require(pointer == 'version https://git-lfs.github.com/spec/v1\noid sha256:{}\nsize {}\n'.format(key, row['bytes']),
-                    'Missing or inconsistent LFS pointer for ' + row['file'])
-        keys = list(missing)
-        for offset in range(0, len(keys), 40):
-            include = ','.join('objects/' + key for key in keys[offset:offset + 40])
-            sys.stdout.write(git('lfs', 'fetch', '--include=' + include, '--exclude=', 'origin', commit).decode('utf-8', 'replace'))
-        for key in missing:
-            existing[key] = REPO / '.git' / 'lfs' / 'objects' / key[:2] / key[2:4] / key
+    cached, lfs_keys, seeded, reused = fetch_missing(commit, missing)
+    existing.update(cached)
     with tempfile.TemporaryDirectory(prefix='.candidate-', dir=str(RELEASES)) as temp:
         stage = Path(temp) / 'release'
         stage.mkdir(mode=0o755)
@@ -195,7 +269,8 @@ def prepare(commit, data):
         require(json.loads((stage / 'assets/world-v1/world.json').read_text(encoding='utf-8-sig'))['build'] == data['build'], 'World and manifest builds differ')
         # The scratch directory must be traversable by the game service only after staging is complete.
         os.rename(str(stage), str(target))
-    print('Prepared {} files. {} payload hashes required from LFS ({} bytes).'.format(len(entries), len(missing), sum(row['bytes'] for row in missing.values())), flush=True)
+    print('Prepared {} files. {} Fast Git objects, {} cached. {} payload hashes required from LFS ({} bytes).'.format(
+        len(entries), seeded, reused, len(lfs_keys), sum(missing[key]['bytes'] for key in lfs_keys)), flush=True)
     return target
 
 
@@ -311,6 +386,8 @@ def update(state, expected_commit=None):
 
 
 def main():
+    import fcntl
+
     os.umask(0o022)
     with (OPS / 'lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { cloudPayloadPath } from '../../tools/package-world-v1-cloud.mjs';
+import { fastGitDirectory, planFastGitObjects } from './fast-git-objects.mjs';
 
 const repository = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const runtime = path.join(repository, '.runtime');
@@ -17,6 +18,7 @@ const baselineSha = '616430fb2c35702d4a43cf100b0d27856dc891d67367ca2754f2ed3fa65
 const baselineReleaseSha = 'ab193c4dfa14141d432a3a5ee6212f15eed7cbeb9f2a3e21e774ed19bcd36a17';
 const shaPattern = /^[0-9a-f]{64}$/;
 const lfsAttributes = 'objects/* filter=lfs diff=lfs merge=lfs -text\nrelease.json -text\n';
+const fastGitAttributes = fastGitDirectory + '/* -text -filter -diff -merge\n';
 const requiredPayloads = [
   'package.json', 'package-lock.json', 'world-v1-server.mjs', 'public/world-v1.html',
   'assets/world-v1/world.json', 'assets/world-v1/preview/access.json',
@@ -209,6 +211,7 @@ function parseArgs(argv) {
     const value = argv[index];
     if (value === '--push') options.push = true;
     else if (value === '--verify-only') options.verifyOnly = true;
+    else if (value === '--fast-transport') options.fastTransport = true;
     else if (value === '--rollback' && !options.rollback) {
       options.rollback = argv[++index] ?? '';
       if (!/^[0-9a-f]{7,64}$/.test(options.rollback)) throw new Error('Rollback requires a production commit SHA');
@@ -217,8 +220,8 @@ function parseArgs(argv) {
     else options.packagePath = value;
   }
   if (Boolean(options.packagePath) === Boolean(options.rollback) ||
-      (options.verifyOnly && (options.rollback || options.push))) {
-    throw new Error('Usage: node deploy/aliyun/stage-production.mjs <cloud-package-directory> [--push | --verify-only]\n' +
+      (options.verifyOnly && (options.rollback || options.push)) || (options.rollback && options.fastTransport)) {
+    throw new Error('Usage: node deploy/aliyun/stage-production.mjs <cloud-package-directory> [--push | --verify-only] [--fast-transport]\n' +
       '   or: node deploy/aliyun/stage-production.mjs --rollback <production-commit> [--push]');
   }
   return options;
@@ -235,9 +238,14 @@ function stagePaths(command, paths) {
   }
 }
 
-async function stage({ packagePath, rollback, push, verifyOnly }) {
+async function stage({ packagePath, rollback, push, verifyOnly, fastTransport }) {
   const staged = packagePath ? await readPackage(packagePath) : null;
-  if (verifyOnly) return { ...releaseReport(staged.release, releaseBytes(staged.release)), verifiedOnly: true };
+  const fastBase = fastTransport ? await baselineHashes() : null;
+  const { blobs, compressedBytes } = fastTransport
+    ? await planFastGitObjects(staged.release, staged.sources, fastBase)
+    : { blobs: new Map(), compressedBytes: 0 };
+  const fastReport = fastTransport ? { fastObjects: blobs.size, fastCompressedBytes: compressedBytes } : {};
+  if (verifyOnly) return { ...releaseReport(staged.release, releaseBytes(staged.release)), ...fastReport, verifiedOnly: true };
   const stat = await fs.lstat(runtime);
   if (!stat.isDirectory() || stat.isSymbolicLink()) throw new Error('The repository runtime directory is redirected');
   await fs.mkdir(lock);
@@ -246,7 +254,7 @@ async function stage({ packagePath, rollback, push, verifyOnly }) {
     const release = rollback ? rollbackRelease(rollback) : staged.release;
     const manifest = releaseBytes(release);
     const report = releaseReport(release, manifest);
-    const base = await baselineHashes();
+    const base = fastBase ?? await baselineHashes();
     const previousCommit = gitRef(`refs/heads/${branch}`);
     const previous = previousCommit ? git(worktree, ['show', 'HEAD:release.json']) : null;
     if (!previous && report.sha256 !== baselineReleaseSha) {
@@ -268,6 +276,13 @@ async function stage({ packagePath, rollback, push, verifyOnly }) {
     }
     const metadata = ['.gitattributes', 'release.json'];
     const createdObjects = [];
+    const previousFast = new Set(git(worktree, ['ls-files', '-z', fastGitDirectory]).split('\0').filter(Boolean));
+    for (const relative of previousFast) {
+      const name = relative.slice(fastGitDirectory.length + 1);
+      if (relative !== `${fastGitDirectory}/${name}` || !name.endsWith('.gz') || !shaPattern.test(name.slice(0, -3))) {
+        throw new Error('Unexpected tracked path under fast Git transport: ' + relative);
+      }
+    }
     try {
       if (missing.size) await fs.mkdir(path.join(worktree, 'objects'), { recursive: true });
       for (const [hash, bytes] of missing) {
@@ -281,9 +296,30 @@ async function stage({ packagePath, rollback, push, verifyOnly }) {
           throw new Error(`Source changed while staging ${relative}`);
         }
       }
-      await fs.writeFile(path.join(worktree, metadata[0]), lfsAttributes);
+      if (blobs.size) await fs.mkdir(path.join(worktree, fastGitDirectory), { recursive: true });
+      for (const [relative, bytes] of blobs) {
+        const destination = path.join(worktree, relative);
+        if (previousFast.has(relative)) {
+          if (!(await fs.readFile(await regularFile(worktree, relative))).equals(bytes)) {
+            await fs.writeFile(destination, bytes);
+          }
+        } else {
+          const handle = await fs.open(destination, 'wx');
+          createdObjects.push(relative);
+          try { await handle.writeFile(bytes); }
+          finally { await handle.close(); }
+        }
+      }
+      await fs.writeFile(path.join(worktree, metadata[0]), lfsAttributes + (blobs.size ? fastGitAttributes : ''));
       await fs.writeFile(path.join(worktree, metadata[1]), manifest);
-      stagePaths(['add'], [...metadata, ...createdObjects]);
+      stagePaths(['rm'], [...previousFast].filter(relative => !blobs.has(relative)));
+      stagePaths(['add'], [...new Set([...metadata, ...createdObjects, ...blobs.keys()])]);
+      for (const relative of blobs.keys()) {
+        const regularBlob = git(worktree, ['hash-object', '--no-filters', '--', relative]).trim();
+        if (git(worktree, ['rev-parse', ':' + relative]).trim() !== regularBlob) {
+          throw new Error('Fast transport must remain an ordinary Git blob: ' + relative);
+        }
+      }
       const pointers = objectPointers();
       for (const [hash, bytes] of missing) {
         if (pointers.get(hash) !== bytes) throw new Error(`Git did not stage the expected LFS pointer for ${hash}`);
@@ -296,7 +332,7 @@ async function stage({ packagePath, rollback, push, verifyOnly }) {
       if (gitRef(`refs/heads/${branch}`) === previousCommit) {
         if (previousCommit) {
           git(worktree, ['reset', '--mixed', '--quiet', previousCommit]);
-          git(worktree, ['restore', '--source', previousCommit, '--worktree', '--', ...metadata]);
+          stagePaths(['restore', '--source', previousCommit, '--worktree'], [...metadata, ...previousFast]);
         } else {
           stagePaths(['rm', '--cached', '--quiet', '--force', '--ignore-unmatch'], [...metadata, ...createdObjects]);
           for (const relative of metadata) await fs.rm(path.join(worktree, relative), { force: true });
@@ -313,6 +349,7 @@ async function stage({ packagePath, rollback, push, verifyOnly }) {
     }
     return {
       ...report, commit, pushed: push,
+      ...fastReport,
       newObjects: missing.size,
       newObjectBytes: [...missing.values()].reduce((sum, bytes) => sum + bytes, 0),
     };
