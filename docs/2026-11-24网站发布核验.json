@@ -1,0 +1,4209 @@
+{
+  "published": true,
+  "url": "https://denghaonan.cn/",
+  "build": "20261119S2",
+  "sourcePublicationSha256": "008069b2e7e38473967ec84dba47206987f8ae7ee5c6e8458a8a07eb7f80ec7a",
+  "archiveSha256": "a2b78176a1bc49db445333ca857b98fa1455c60ae88b9a48a31a8d59a79501ca",
+  "archiveBytes": 2462194032,
+  "payloads": 850,
+  "filingNumber": "蜀ICP备2026073407号-1",
+  "publicChecks": {
+    "origin": "https://denghaonan.cn",
+    "startedAt": "2026-11-24T03:16:33.108Z",
+    "checks": [
+      {
+        "name": "homepage-game-and-verified-icp-link",
+        "passed": true,
+        "url": "https://denghaonan.cn/public/world-v1.html?room=CLASS507&v=20261119S2"
+      },
+      {
+        "name": "S2-api-and-room-capacity",
+        "passed": true,
+        "capacity": 20,
+        "assets": 103
+      },
+      {
+        "name": "module-or-stylesheet",
+        "passed": true,
+        "url": "/src/world-v1/client.js",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "name": "module-or-stylesheet",
+        "passed": true,
+        "url": "/src/world-v1/world.css",
+        "contentType": "text/css; charset=utf-8"
+      },
+      {
+        "name": "module-or-stylesheet",
+        "passed": true,
+        "url": "/vendor/three/build/three.module.js",
+        "contentType": "text/javascript; charset=utf-8"
+      },
+      {
+        "name": "canonical-invitation-origin",
+        "passed": true
+      },
+      {
+        "name": "real-model-range-request",
+        "passed": true,
+        "asset": "common"
+      },
+      {
+        "name": "private-server-files-return-404",
+        "passed": true
+      },
+      {
+        "name": "seven-clients-see-each-other-and-exactly-one-host",
+        "passed": true,
+        "clients": 7,
+        "distinctIdentities": 7,
+        "compressedFrames": true,
+        "room": "CLOUD_VERIFY_85619dc846"
+      },
+      {
+        "name": "simultaneous-inputs-move-only-their-own-players",
+        "passed": true,
+        "xzDistances": [
+          2.799999237060547,
+          2.799999237060547,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "name": "stopped-inputs-remain-stopped",
+        "passed": true,
+        "xzDrift": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "guest-cannot-change-host-time",
+        "passed": true
+      }
+    ],
+    "passed": true,
+    "completedAt": "2026-11-24T03:16:37.412Z",
+    "limitations": [
+      "Seven automated connections from one workstation. Independent mainland/Hong Kong devices and complete gameplay/art acceptance remain separate."
+    ]
+  },
+  "assetRouteAudit": {
+    "origin": "https://denghaonan.cn",
+    "build": "20261119S2",
+    "startedAt": "2026-11-24T03:57:15.603Z",
+    "completedAt": "2026-11-24T03:57:19.721Z",
+    "method": "HEAD",
+    "acceptEncoding": "identity",
+    "concurrency": 6,
+    "payloadsChecked": 611,
+    "passed": true,
+    "failures": [
+      {
+        "file": "assets/production/world-v1/regions/academy/layout.json",
+        "expectedBytes": 332694,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 36,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/ancient/layout.json",
+        "expectedBytes": 36328,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 25,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 43,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/anime/layout.json",
+        "expectedBytes": 38338,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 40,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/common/layout.json",
+        "expectedBytes": 20368632,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/forest/layout.json",
+        "expectedBytes": 265049,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/ocean/layout.json",
+        "expectedBytes": 228880,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 39,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/sky/layout.json",
+        "expectedBytes": 107090,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 36,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/underground/layout.json",
+        "expectedBytes": 71265,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 29,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          }
+        ],
+        "passed": false
+      }
+    ],
+    "firstAttemptProblems": [
+      {
+        "file": "assets/production/world-v1/regions/academy/layout.json",
+        "expectedBytes": 332694,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 36,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/ancient/layout.json",
+        "expectedBytes": 36328,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 25,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 43,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/anime/layout.json",
+        "expectedBytes": 38338,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 40,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/common/layout.json",
+        "expectedBytes": 20368632,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/forest/layout.json",
+        "expectedBytes": 265049,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/ocean/layout.json",
+        "expectedBytes": 228880,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 39,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/sky/layout.json",
+        "expectedBytes": 107090,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 36,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/underground/layout.json",
+        "expectedBytes": 71265,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 29,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          }
+        ],
+        "passed": false
+      }
+    ],
+    "api": {
+      "error": null,
+      "build": "20261119S2",
+      "assets": [
+        {
+          "id": "common",
+          "url": "/assets/world-v1/shops-j-01/common.glb",
+          "expectedApiBytes": 38094244,
+          "manifestBytes": 38094244,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "sky",
+          "url": "/assets/world-v1/regions/sky.glb",
+          "expectedApiBytes": 12666664,
+          "manifestBytes": 12666664,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "ocean",
+          "url": "/assets/world-v1/regions/ocean.glb",
+          "expectedApiBytes": 16456068,
+          "manifestBytes": 16456068,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "underground",
+          "url": "/assets/world-v1/regions/underground.glb",
+          "expectedApiBytes": 14373972,
+          "manifestBytes": 14373972,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "forest",
+          "url": "/assets/world-v1/regions/forest.glb",
+          "expectedApiBytes": 14750096,
+          "manifestBytes": 14750096,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "academy",
+          "url": "/assets/world-v1/regions/academy.glb",
+          "expectedApiBytes": 26873940,
+          "manifestBytes": 26873940,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "ancient",
+          "url": "/assets/world-v1/ancient-interiors-g.glb",
+          "expectedApiBytes": 16022536,
+          "manifestBytes": 16022536,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "anime",
+          "url": "/assets/world-v1/anime-interiors-g.glb",
+          "expectedApiBytes": 43757872,
+          "manifestBytes": 43757872,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "terrain-base",
+          "url": "/assets/world-v1/stream-h-02/terrain-base.glb",
+          "expectedApiBytes": 1481616,
+          "manifestBytes": 1481616,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "terrain-structures",
+          "url": "/assets/world-v1/terrain-structures.glb",
+          "expectedApiBytes": 30333968,
+          "manifestBytes": 30333968,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "terrain-water",
+          "url": "/assets/world-v1/stream-h-02/terrain-water.glb",
+          "expectedApiBytes": 291352,
+          "manifestBytes": 291352,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landscape",
+          "url": "/assets/world-v1/stream-h-02/landscape.glb",
+          "expectedApiBytes": 558924,
+          "manifestBytes": 558924,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "ride-ferris",
+          "url": "/assets/world-v1/rides/ferris.glb",
+          "expectedApiBytes": 7944484,
+          "manifestBytes": 7944484,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "ride-carousel",
+          "url": "/assets/world-v1/stream-h-02/ride-carousel.glb",
+          "expectedApiBytes": 2253056,
+          "manifestBytes": 2253056,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "ride-pirate",
+          "url": "/assets/world-v1/rides/pirate.glb",
+          "expectedApiBytes": 6165956,
+          "manifestBytes": 6165956,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "ride-coaster",
+          "url": "/assets/world-v1/rides/coaster.glb",
+          "expectedApiBytes": 7950796,
+          "manifestBytes": 7950796,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "vfx",
+          "url": "/assets/world-v1/vfx.glb",
+          "expectedApiBytes": 581312,
+          "manifestBytes": 581312,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "practicals",
+          "url": "/assets/world-v1/stream-h-02/practicals.glb",
+          "expectedApiBytes": 203632,
+          "manifestBytes": 203632,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "corrections",
+          "url": "/assets/world-v1/stream-h-02/corrections.glb",
+          "expectedApiBytes": 201384,
+          "manifestBytes": 201384,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "seasonal",
+          "url": "/assets/world-v1/shops-j-01/seasonal.glb",
+          "expectedApiBytes": 10929364,
+          "manifestBytes": 10929364,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "user-photo-sofa",
+          "url": "/assets/world-v1/user-photo-sofa.glb",
+          "expectedApiBytes": 64119840,
+          "manifestBytes": 64119840,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "user-photo-figure",
+          "url": "/assets/world-v1/user-photo-figure.glb",
+          "expectedApiBytes": 63839232,
+          "manifestBytes": 63839232,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "arrival-landmarks",
+          "url": "/assets/world-v1/stream-h-02/arrival-landmarks.glb",
+          "expectedApiBytes": 22720560,
+          "manifestBytes": 22720560,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-sky",
+          "url": "/assets/world-v1/landmark-sky.glb",
+          "expectedApiBytes": 20051588,
+          "manifestBytes": 20051588,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-ocean",
+          "url": "/assets/world-v1/landmark-ocean.glb",
+          "expectedApiBytes": 14286136,
+          "manifestBytes": 14286136,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-underground",
+          "url": "/assets/world-v1/landmark-underground.glb",
+          "expectedApiBytes": 17676436,
+          "manifestBytes": 17676436,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-forest",
+          "url": "/assets/world-v1/landmark-forest.glb",
+          "expectedApiBytes": 20592972,
+          "manifestBytes": 20592972,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-academy",
+          "url": "/assets/world-v1/landmark-academy-interiors-g.glb",
+          "expectedApiBytes": 62349100,
+          "manifestBytes": 62349100,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-ancient",
+          "url": "/assets/world-v1/landmark-ancient-interiors-g.glb",
+          "expectedApiBytes": 24117040,
+          "manifestBytes": 24117040,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-anime",
+          "url": "/assets/world-v1/landmark-anime-interiors-g.glb",
+          "expectedApiBytes": 24410308,
+          "manifestBytes": 24410308,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "spirits",
+          "url": "/assets/world-v1/k-delivery-01/spirits.glb",
+          "expectedApiBytes": 3911904,
+          "manifestBytes": 3911904,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "npc-noface",
+          "url": "/assets/world-v1/cast-h/npc-noface.glb",
+          "expectedApiBytes": 2047336,
+          "manifestBytes": 2047336,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "npc-nyanko",
+          "url": "/assets/world-v1/cast-h/npc-nyanko.glb",
+          "expectedApiBytes": 4342524,
+          "manifestBytes": 4342524,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "npc-hagrid",
+          "url": "/assets/world-v1/npc-hagrid.glb",
+          "expectedApiBytes": 2627072,
+          "manifestBytes": 2627072,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "life-common",
+          "url": "/assets/world-v1/stream-h-02/life-common.glb",
+          "expectedApiBytes": 1664312,
+          "manifestBytes": 1664312,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "life-sky",
+          "url": "/assets/world-v1/life-sky.glb",
+          "expectedApiBytes": 8072428,
+          "manifestBytes": 8072428,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "life-ocean",
+          "url": "/assets/world-v1/life-ocean.glb",
+          "expectedApiBytes": 8081828,
+          "manifestBytes": 8081828,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "life-underground",
+          "url": "/assets/world-v1/life-underground.glb",
+          "expectedApiBytes": 8022276,
+          "manifestBytes": 8022276,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "life-forest",
+          "url": "/assets/world-v1/life-forest.glb",
+          "expectedApiBytes": 8243116,
+          "manifestBytes": 8243116,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "life-academy",
+          "url": "/assets/world-v1/life-academy.glb",
+          "expectedApiBytes": 8240640,
+          "manifestBytes": 8240640,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "life-ancient",
+          "url": "/assets/world-v1/life-ancient.glb",
+          "expectedApiBytes": 7981392,
+          "manifestBytes": 7981392,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "life-anime",
+          "url": "/assets/world-v1/life-anime.glb",
+          "expectedApiBytes": 8557736,
+          "manifestBytes": 8557736,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "street-common",
+          "url": "/assets/world-v1/stream-h-02/street-common.glb",
+          "expectedApiBytes": 2862616,
+          "manifestBytes": 2862616,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "street-sky",
+          "url": "/assets/world-v1/street-sky.glb",
+          "expectedApiBytes": 5976224,
+          "manifestBytes": 5976224,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "street-ocean",
+          "url": "/assets/world-v1/street-ocean.glb",
+          "expectedApiBytes": 6118300,
+          "manifestBytes": 6118300,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "street-underground",
+          "url": "/assets/world-v1/street-underground.glb",
+          "expectedApiBytes": 4429024,
+          "manifestBytes": 4429024,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "street-forest",
+          "url": "/assets/world-v1/street-forest.glb",
+          "expectedApiBytes": 2389544,
+          "manifestBytes": 2389544,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "street-academy",
+          "url": "/assets/world-v1/street-academy.glb",
+          "expectedApiBytes": 3443196,
+          "manifestBytes": 3443196,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "street-ancient",
+          "url": "/assets/world-v1/street-ancient.glb",
+          "expectedApiBytes": 2520604,
+          "manifestBytes": 2520604,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "street-anime",
+          "url": "/assets/world-v1/street-anime.glb",
+          "expectedApiBytes": 5698968,
+          "manifestBytes": 5698968,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "forest-adventure",
+          "url": "/assets/world-v1/forest-adventure.glb",
+          "expectedApiBytes": 1616580,
+          "manifestBytes": 1616580,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "adventure-academy",
+          "url": "/assets/world-v1/adventure-academy.glb",
+          "expectedApiBytes": 10078816,
+          "manifestBytes": 10078816,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "element-projectiles",
+          "url": "/assets/world-v1/element-projectiles.glb",
+          "expectedApiBytes": 247448,
+          "manifestBytes": 247448,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "ambient-spirits-f",
+          "url": "/assets/world-v1/k-delivery-01/ambient-spirits-f.glb",
+          "expectedApiBytes": 530180,
+          "manifestBytes": 530180,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "indoor-games-f",
+          "url": "/assets/world-v1/indoor-games-f.glb",
+          "expectedApiBytes": 15796592,
+          "manifestBytes": 15796592,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "quidditch-f",
+          "url": "/assets/world-v1/quidditch-f.glb",
+          "expectedApiBytes": 21276432,
+          "manifestBytes": 21276432,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-first-06",
+          "url": "/assets/world-v1/parade-cast-first-06.glb",
+          "expectedApiBytes": 6615816,
+          "manifestBytes": 6615816,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-ghibli-two-03",
+          "url": "/assets/world-v1/parade-cast-ghibli-two-03.glb",
+          "expectedApiBytes": 11599076,
+          "manifestBytes": 11599076,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-ghibli-three-03",
+          "url": "/assets/world-v1/parade-cast-ghibli-three-03.glb",
+          "expectedApiBytes": 13139896,
+          "manifestBytes": 13139896,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-ghibli-two-fixes-04",
+          "url": "/assets/world-v1/parade-cast-ghibli-two-fixes-04.glb",
+          "expectedApiBytes": 3371472,
+          "manifestBytes": 3371472,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-ghibli-three-fixes-05",
+          "url": "/assets/world-v1/parade-cast-ghibli-three-fixes-05.glb",
+          "expectedApiBytes": 2021380,
+          "manifestBytes": 2021380,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-kimetsu-one-02",
+          "url": "/assets/world-v1/parade-cast-kimetsu-one-02.glb",
+          "expectedApiBytes": 17967872,
+          "manifestBytes": 17967872,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-kimetsu-two-02",
+          "url": "/assets/world-v1/parade-cast-kimetsu-two-02.glb",
+          "expectedApiBytes": 12753492,
+          "manifestBytes": 12753492,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-jjk-human-01",
+          "url": "/assets/world-v1/parade-cast-jjk-human-01.glb",
+          "expectedApiBytes": 12609948,
+          "manifestBytes": 12609948,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-kimetsu-fixes-03",
+          "url": "/assets/world-v1/parade-cast-kimetsu-fixes-03.glb",
+          "expectedApiBytes": 2766136,
+          "manifestBytes": 2766136,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-jjk-fixes-02",
+          "url": "/assets/world-v1/parade-cast-jjk-fixes-02.glb",
+          "expectedApiBytes": 5689576,
+          "manifestBytes": 5689576,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-haku-longbody-02",
+          "url": "/assets/world-v1/parade-cast-haku-longbody-02.glb",
+          "expectedApiBytes": 4881276,
+          "manifestBytes": 4881276,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-second-05",
+          "url": "/assets/world-v1/parade-cast-second-05.glb",
+          "expectedApiBytes": 8306784,
+          "manifestBytes": 8306784,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-third-a-02",
+          "url": "/assets/world-v1/parade-cast-third-a-02.glb",
+          "expectedApiBytes": 8963276,
+          "manifestBytes": 8963276,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-third-b-03",
+          "url": "/assets/world-v1/parade-cast-third-b-03.glb",
+          "expectedApiBytes": 10896876,
+          "manifestBytes": 10896876,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-third-c-04",
+          "url": "/assets/world-v1/parade-cast-third-c-04.glb",
+          "expectedApiBytes": 11688572,
+          "manifestBytes": 11688572,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-fourth-02",
+          "url": "/assets/world-v1/parade-cast-fourth-02.glb",
+          "expectedApiBytes": 7493128,
+          "manifestBytes": 7493128,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-academy-cast",
+          "url": "/assets/world-v1/parade-cast-academy-cast.glb",
+          "expectedApiBytes": 15308224,
+          "manifestBytes": 15308224,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-coco-coraline",
+          "url": "/assets/world-v1/parade-cast-coco-coraline.glb",
+          "expectedApiBytes": 14615008,
+          "manifestBytes": 14615008,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "sky-landmark-lod-g",
+          "url": "/assets/world-v1/sky-landmark-lod-g.glb",
+          "expectedApiBytes": 1367168,
+          "manifestBytes": 1367168,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "sky-landmark-lod-g-02",
+          "url": "/assets/world-v1/sky-landmark-lod-g-02.glb",
+          "expectedApiBytes": 2139104,
+          "manifestBytes": 2139104,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-anime-interiors-g",
+          "url": "/assets/world-v1/landmark-anime-interiors-g.glb",
+          "expectedApiBytes": 24410308,
+          "manifestBytes": 24410308,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "ancient-interiors-g",
+          "url": "/assets/world-v1/ancient-interiors-g.glb",
+          "expectedApiBytes": 16022536,
+          "manifestBytes": 16022536,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "anime-interiors-g",
+          "url": "/assets/world-v1/anime-interiors-g.glb",
+          "expectedApiBytes": 43757872,
+          "manifestBytes": 43757872,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "common-interiors-g",
+          "url": "/assets/world-v1/shops-j-01/common.glb",
+          "expectedApiBytes": 38094244,
+          "manifestBytes": 38094244,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-academy-interiors-g",
+          "url": "/assets/world-v1/landmark-academy-interiors-g.glb",
+          "expectedApiBytes": 62349100,
+          "manifestBytes": 62349100,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "landmark-ancient-interiors-g",
+          "url": "/assets/world-v1/landmark-ancient-interiors-g.glb",
+          "expectedApiBytes": 24117040,
+          "manifestBytes": 24117040,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interiors-g-common",
+          "url": "/assets/world-v1/shops-j-01/interiors-g-common.glb",
+          "expectedApiBytes": 6851536,
+          "manifestBytes": 6851536,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interiors-g-sky",
+          "url": "/assets/world-v1/interior-stream-h1-01/interiors-g-sky.glb",
+          "expectedApiBytes": 1752032,
+          "manifestBytes": 1752032,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interiors-g-ocean",
+          "url": "/assets/world-v1/interior-stream-h1-01/interiors-g-ocean.glb",
+          "expectedApiBytes": 679748,
+          "manifestBytes": 679748,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interiors-g-underground",
+          "url": "/assets/world-v1/interior-stream-h1-01/interiors-g-underground.glb",
+          "expectedApiBytes": 1005664,
+          "manifestBytes": 1005664,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interiors-g-forest",
+          "url": "/assets/world-v1/interior-stream-h1-01/interiors-g-forest.glb",
+          "expectedApiBytes": 968184,
+          "manifestBytes": 968184,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interiors-g-academy",
+          "url": "/assets/world-v1/interior-stream-h1-01/interiors-g-academy.glb",
+          "expectedApiBytes": 3417156,
+          "manifestBytes": 3417156,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interiors-g-ancient",
+          "url": "/assets/world-v1/interior-stream-h1-01/interiors-g-ancient.glb",
+          "expectedApiBytes": 3394660,
+          "manifestBytes": 3394660,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interiors-g-anime",
+          "url": "/assets/world-v1/k-delivery-01/interiors-g-anime.glb",
+          "expectedApiBytes": 27440008,
+          "manifestBytes": 27440008,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "lake-life-g",
+          "url": "/assets/world-v1/lake-life-g.glb",
+          "expectedApiBytes": 22137524,
+          "manifestBytes": 22137524,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-h-sally-04",
+          "url": "/assets/world-v1/cast-h/parade-cast-h-sally-04.glb",
+          "expectedApiBytes": 16081328,
+          "manifestBytes": 16081328,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "parade-cast-h-dagon-03",
+          "url": "/assets/world-v1/cast-h/parade-cast-h-dagon-03.glb",
+          "expectedApiBytes": 3172620,
+          "manifestBytes": 3172620,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "sky-island-H-08",
+          "url": "/assets/world-v1/k-delivery-01/sky-island-H-08.glb",
+          "expectedApiBytes": 5403788,
+          "manifestBytes": 5403788,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "sky-landmark-H-08",
+          "url": "/assets/world-v1/sky-stream-h-01/sky-landmark-H-08.glb",
+          "expectedApiBytes": 2503636,
+          "manifestBytes": 2503636,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "sky-district-lod-H-08",
+          "url": "/assets/world-v1/sky-stream-h-01/sky-district-lod-H-08.glb",
+          "expectedApiBytes": 1712860,
+          "manifestBytes": 1712860,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "shop-books-h2",
+          "url": "/assets/world-v1/interior-space-i-03/shop-books-h2.glb",
+          "expectedApiBytes": 6368848,
+          "manifestBytes": 6368848,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "shop-apothecary-h2",
+          "url": "/assets/world-v1/shops-j-01/shop-apothecary-h2.glb",
+          "expectedApiBytes": 2645876,
+          "manifestBytes": 2645876,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "shop-clockwork-h2",
+          "url": "/assets/world-v1/shops-j-01/shop-clockwork-h2.glb",
+          "expectedApiBytes": 3866756,
+          "manifestBytes": 3866756,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "shop-lanterns-h2",
+          "url": "/assets/world-v1/shops-j-01/shop-lanterns-h2.glb",
+          "expectedApiBytes": 2713004,
+          "manifestBytes": 2713004,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "shop-curios-h2",
+          "url": "/assets/world-v1/shops-j-01/shop-curios-h2.glb",
+          "expectedApiBytes": 2533060,
+          "manifestBytes": 2533060,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "shop-tailor-h2",
+          "url": "/assets/world-v1/shops-j-01/shop-tailor-h2.glb",
+          "expectedApiBytes": 2499388,
+          "manifestBytes": 2499388,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        },
+        {
+          "id": "interior-anime-house3-k",
+          "url": "/assets/world-v1/k-delivery-01/interior-anime-house3-k.glb",
+          "expectedApiBytes": 4472768,
+          "manifestBytes": 4472768,
+          "headPassed": true,
+          "apiManifestSizeMatched": true
+        }
+      ]
+    },
+    "pngSummary": {
+      "count": 226,
+      "failures": [],
+      "largest": [
+        {
+          "file": "assets/world-v1/shared-h-01/adf3572124546da7dda3c05bde6409dfe925743fd09eea0ee948a4e2d1b7fee0.png",
+          "expectedBytes": 5595937,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "5595937",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 36,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/035b08ce7511350305d9f920d15d4a71091e831e7c8ce71e708d9f6e1836ac75.png",
+          "expectedBytes": 2640828,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2640828",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 39,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f3030f5807640130fa13dcade871b34be1f6c80ae22c0c82d69db4d182ac1e3c.png",
+          "expectedBytes": 2518881,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2518881",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 36,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/review/forest-day.png",
+          "expectedBytes": 2430069,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2430069",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 37,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7bb2ada242642742e7f0268353f7a0702229f0ae4069b116ec679f6c60eae339.png",
+          "expectedBytes": 2414499,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2414499",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 39,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/review/park-lake-day.png",
+          "expectedBytes": 2247356,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2247356",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 36,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/park-review/spirits-contact-sheet.png",
+          "expectedBytes": 2201645,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2201645",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 40,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/4968657e1dd0887f62ff394647bb23c6a6bcfeb980eda822bea0ff95a71d7781.png",
+          "expectedBytes": 2142861,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2142861",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 27,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/796b20f56818b1e31281710848026e3a8229b340403993b6c81dcde507eb9e60.png",
+          "expectedBytes": 2142563,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2142563",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 29,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/review/entrance-day.png",
+          "expectedBytes": 2132385,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2132385",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 40,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/review/forest-night.png",
+          "expectedBytes": 2089142,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2089142",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 30,
+              "matches": true
+            }
+          ],
+          "passed": true
+        },
+        {
+          "file": "assets/world-v1/review/academy-day.png",
+          "expectedBytes": 2078920,
+          "attempts": [
+            {
+              "status": 200,
+              "contentLength": "2078920",
+              "contentEncoding": null,
+              "contentType": "image/png",
+              "durationMs": 29,
+              "matches": true
+            }
+          ],
+          "passed": true
+        }
+      ]
+    },
+    "expectedPrivateLayouts": [
+      {
+        "file": "assets/production/world-v1/regions/academy/layout.json",
+        "expectedBytes": 332694,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 36,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/ancient/layout.json",
+        "expectedBytes": 36328,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 25,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 43,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/anime/layout.json",
+        "expectedBytes": 38338,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 40,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/common/layout.json",
+        "expectedBytes": 20368632,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/forest/layout.json",
+        "expectedBytes": 265049,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 28,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/ocean/layout.json",
+        "expectedBytes": 228880,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 39,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/sky/layout.json",
+        "expectedBytes": 107090,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 36,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 37,
+            "matches": false
+          }
+        ],
+        "passed": false
+      },
+      {
+        "file": "assets/production/world-v1/regions/underground/layout.json",
+        "expectedBytes": 71265,
+        "attempts": [
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 29,
+            "matches": false
+          },
+          {
+            "status": 404,
+            "contentLength": null,
+            "contentEncoding": null,
+            "contentType": null,
+            "durationMs": 38,
+            "matches": false
+          }
+        ],
+        "passed": false
+      }
+    ],
+    "publicFailures": [],
+    "publicPayloadsChecked": 603,
+    "scope": "Public source, static assets and browser payload routes. Production layout files shipped for backend loading are expected to remain HTTP 404.",
+    "pngHttp2": {
+      "completedAt": "2026-11-24T03:58:32.394Z",
+      "protocol": "h2",
+      "method": "GET",
+      "acceptEncoding": "identity",
+      "concurrency": 6,
+      "count": 226,
+      "bytes": 194453793,
+      "sessionError": null,
+      "passed": true,
+      "failures": [],
+      "results": [
+        {
+          "file": "assets/world-v1/festival-review/festival-boulevard-day.png",
+          "status": 200,
+          "bytes": 1803211,
+          "contentLength": "1803211",
+          "contentEncoding": null,
+          "sha256": "4087b776db2656f822f9b60b368eb6efd3927bb7e34fcc8ee5ea5e19b59783b6",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/festival-boulevard-night.png",
+          "status": 200,
+          "bytes": 1748052,
+          "contentLength": "1748052",
+          "contentEncoding": null,
+          "sha256": "b443c8ceae75f705df01eae6a534fc33db0e9a1f8883301c77a0c8497a0c3b76",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/festival-facade-day.png",
+          "status": 200,
+          "bytes": 1579163,
+          "contentLength": "1579163",
+          "contentEncoding": null,
+          "sha256": "47af47da73adc8f6bd50d367227d251536222b7b0b1834f7c1f10b9bf26749c4",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/festival-facade-night.png",
+          "status": 200,
+          "bytes": 1501339,
+          "contentLength": "1501339",
+          "contentEncoding": null,
+          "sha256": "ac6bea0d0875a77cd7de0610e5c5f53b9d3c384b0ae267cc1e2f663b321a23fa",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/festival-street-close-day.png",
+          "status": 200,
+          "bytes": 1797972,
+          "contentLength": "1797972",
+          "contentEncoding": null,
+          "sha256": "903fb73a181d6e61ad69a93ddca647f39c068ee337e34297d4ad15d2270d3ee1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/festival-street-close-night.png",
+          "status": 200,
+          "bytes": 1625452,
+          "contentLength": "1625452",
+          "contentEncoding": null,
+          "sha256": "944850f5ea9ecb9eca2f3873a907e4925439381c47ec39efaa9af608fbebb12e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-academy-close-day.png",
+          "status": 200,
+          "bytes": 902904,
+          "contentLength": "902904",
+          "contentEncoding": null,
+          "sha256": "7c193109af69671d7f6170d7f13fb833f9f3652b77f0c6ebbe31fabeb2a0435a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-academy-close-night.png",
+          "status": 200,
+          "bytes": 875042,
+          "contentLength": "875042",
+          "contentEncoding": null,
+          "sha256": "5a78d44a5cb8aef762641f94b6ff7395ed80d185a1aaaec614ab3c8c9ea3b1f2",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-academy-day.png",
+          "status": 200,
+          "bytes": 913395,
+          "contentLength": "913395",
+          "contentEncoding": null,
+          "sha256": "1858f027cef48cf20358aa0676f8741ac0d2fd6e1dbb185028277c9a186b00c3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-academy-night.png",
+          "status": 200,
+          "bytes": 837026,
+          "contentLength": "837026",
+          "contentEncoding": null,
+          "sha256": "49de637d1c02d38f88e6c9b2329beff636ed9823864f5eea62a8244cafd5bcdf",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-ancient-close-day.png",
+          "status": 200,
+          "bytes": 979925,
+          "contentLength": "979925",
+          "contentEncoding": null,
+          "sha256": "8b9981a386d0cae880413ce4e0cb91d1685a3341259c3f3f04855aa6af498e17",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-ancient-close-night.png",
+          "status": 200,
+          "bytes": 985840,
+          "contentLength": "985840",
+          "contentEncoding": null,
+          "sha256": "b3f076c5f45ba4850724e0c5e240021727a303d7b177a886d1f59fbdf0cc4a1d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-ancient-day.png",
+          "status": 200,
+          "bytes": 923318,
+          "contentLength": "923318",
+          "contentEncoding": null,
+          "sha256": "2e8884e4f375f5da8f5fa60bf759890aec3ba8e44ef9eb3aca9406bb8fbcb1d1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-ancient-night.png",
+          "status": 200,
+          "bytes": 859353,
+          "contentLength": "859353",
+          "contentEncoding": null,
+          "sha256": "ccb80f6d9bd8799bc6f12de3edbf4d03d311c2ee9d0633548ee721710ae43bff",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-anime-day.png",
+          "status": 200,
+          "bytes": 926317,
+          "contentLength": "926317",
+          "contentEncoding": null,
+          "sha256": "0405b8aa2acbac491ef4f4c13dcea60c851aea657cc39c1c33a87a5b874d3356",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-anime-night.png",
+          "status": 200,
+          "bytes": 850049,
+          "contentLength": "850049",
+          "contentEncoding": null,
+          "sha256": "ed4e69ba4096bd54458c037cf437bcacd8cee63a4ef63e3bd70b08c9e9c5aea7",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-common-close-day.png",
+          "status": 200,
+          "bytes": 868681,
+          "contentLength": "868681",
+          "contentEncoding": null,
+          "sha256": "789228929adb61a0f8e5cb53f0b4ca290148c6c924eb78d50f4a5bee95b12f07",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-common-close-night.png",
+          "status": 200,
+          "bytes": 833474,
+          "contentLength": "833474",
+          "contentEncoding": null,
+          "sha256": "84cb4265e8d270bd0c82daf5bf279ea386a9ce1bf88a19633915a0efa0b3ede2",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-common-day.png",
+          "status": 200,
+          "bytes": 923695,
+          "contentLength": "923695",
+          "contentEncoding": null,
+          "sha256": "78e40def58f385ca3d9aaa052a31816df46895913705c66b93cf3fb87d04e6bd",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-common-night.png",
+          "status": 200,
+          "bytes": 833062,
+          "contentLength": "833062",
+          "contentEncoding": null,
+          "sha256": "54869c81a9ec055b8c86840931c35e2510dce1e025c675f51de66b70d9e0b1a5",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-forest-day.png",
+          "status": 200,
+          "bytes": 912691,
+          "contentLength": "912691",
+          "contentEncoding": null,
+          "sha256": "b7ea99ca390573ff8a30d3f056d58680f0d531e23f59aceba3dd34d14f5d27bb",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-forest-night.png",
+          "status": 200,
+          "bytes": 830532,
+          "contentLength": "830532",
+          "contentEncoding": null,
+          "sha256": "2e86e55e8b7caa4118e915bb20442a306af6480bd4807ed4a6efd9265f335f35",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-ocean-day.png",
+          "status": 200,
+          "bytes": 927738,
+          "contentLength": "927738",
+          "contentEncoding": null,
+          "sha256": "02a076d74172e04e558cbc8e029ee1795908d4349b182848490f213362e24f82",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-ocean-night.png",
+          "status": 200,
+          "bytes": 863063,
+          "contentLength": "863063",
+          "contentEncoding": null,
+          "sha256": "1636d133a02dc8c48c2f564b26d8c188af0eaf10bbe73b37794b8ee9dedb9515",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-sky-day.png",
+          "status": 200,
+          "bytes": 930489,
+          "contentLength": "930489",
+          "contentEncoding": null,
+          "sha256": "45dc64c7de54cda0925f6307357c8ae6f85bd63175d51c8eb6b2cea8aa8dd1c0",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-sky-night.png",
+          "status": 200,
+          "bytes": 859253,
+          "contentLength": "859253",
+          "contentEncoding": null,
+          "sha256": "9fb54f38331ed046e7cad3fd0219268d818646760a7247eb09a9cf0a3633c22f",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-underground-day.png",
+          "status": 200,
+          "bytes": 943034,
+          "contentLength": "943034",
+          "contentEncoding": null,
+          "sha256": "87c0a19ebd9245aeb784905757a487a2d47de6a94248ceeeff37a3597f043f32",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/festival-review/icons-underground-night.png",
+          "status": 200,
+          "bytes": 878974,
+          "contentLength": "878974",
+          "contentEncoding": null,
+          "sha256": "479c431e8994930a80e8bc8cc0df0eaafd3ac51218c9c9b5c397eb1479bc8ab1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/academy-day.png",
+          "status": 200,
+          "bytes": 1471181,
+          "contentLength": "1471181",
+          "contentEncoding": null,
+          "sha256": "b7947e963ca99ef9c9b31eea4a53f04fbeb42e190e17cc19faacbeec28a87788",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/academy-night.png",
+          "status": 200,
+          "bytes": 1383650,
+          "contentLength": "1383650",
+          "contentEncoding": null,
+          "sha256": "5e9ed4a2617d3a9ab5e088f91aba3d2356ace01fad8e3e0cfa69e437c008a472",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/ancient-day.png",
+          "status": 200,
+          "bytes": 1231455,
+          "contentLength": "1231455",
+          "contentEncoding": null,
+          "sha256": "e2fa1cdcdf8c9cbb81102c653140e76b500e86cda0d6ddfef011f83a85c9a591",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/ancient-night.png",
+          "status": 200,
+          "bytes": 1125862,
+          "contentLength": "1125862",
+          "contentEncoding": null,
+          "sha256": "503f5bf6dcb32ed30dace2c46338bc36d9793696afd5b8885f3fdb433830b2e3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/anime-day.png",
+          "status": 200,
+          "bytes": 1385119,
+          "contentLength": "1385119",
+          "contentEncoding": null,
+          "sha256": "3ef21781213d28c1c16e5a01d73bdd667af03ab9a1954bd7a8f9bf5b6c77e172",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/anime-night.png",
+          "status": 200,
+          "bytes": 1214790,
+          "contentLength": "1214790",
+          "contentEncoding": null,
+          "sha256": "b8650b21e91cab3582bbec77b74bb4380443d416f9579d246d5150674fe2da0c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/arrival-gate-day.png",
+          "status": 200,
+          "bytes": 1376328,
+          "contentLength": "1376328",
+          "contentEncoding": null,
+          "sha256": "4b6d04c9774f137c0c3ee9c79bb53a5068962f235e246e50891175954416af1e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/arrival-gate-night.png",
+          "status": 200,
+          "bytes": 1151211,
+          "contentLength": "1151211",
+          "contentEncoding": null,
+          "sha256": "1a5d4d6ab34a220de385217e3c631ee5485ae1bd2574fcbc71d355b17e171292",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/arrival-lake-day.png",
+          "status": 200,
+          "bytes": 1186046,
+          "contentLength": "1186046",
+          "contentEncoding": null,
+          "sha256": "347bbdcc2eab6ad568dbda1b67ee920dc62b9239e7e354363f64aef95d0d5e4d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/arrival-lake-night.png",
+          "status": 200,
+          "bytes": 1012439,
+          "contentLength": "1012439",
+          "contentEncoding": null,
+          "sha256": "9ca357d31eb6140eb77d46b257c1572548c8946d9be2f3ccb680a204a72b54b3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/forest-day.png",
+          "status": 200,
+          "bytes": 1554197,
+          "contentLength": "1554197",
+          "contentEncoding": null,
+          "sha256": "240bfae34c942258666c94c7018f7330dd42868082b06d4a85135b203fe30250",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/forest-night.png",
+          "status": 200,
+          "bytes": 1261599,
+          "contentLength": "1261599",
+          "contentEncoding": null,
+          "sha256": "2973b0cbb14f25988dcef9d44698f68218812acc6c804473cad91286e1c820e9",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/ocean-day.png",
+          "status": 200,
+          "bytes": 1637902,
+          "contentLength": "1637902",
+          "contentEncoding": null,
+          "sha256": "36db7476ce10dc55360786d632207f0f015b6dba15837b178acf76da7d265e6a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/ocean-night.png",
+          "status": 200,
+          "bytes": 1546738,
+          "contentLength": "1546738",
+          "contentEncoding": null,
+          "sha256": "ab03f86b924e98edee55ae76f898c16c8ecca1fc9261248eb705af8317b83b87",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/sky-day.png",
+          "status": 200,
+          "bytes": 1330657,
+          "contentLength": "1330657",
+          "contentEncoding": null,
+          "sha256": "43c659be25943977567645ed2472314e1f1f2864a5f6b63fc3ae3f66f155efd1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/sky-night.png",
+          "status": 200,
+          "bytes": 1180091,
+          "contentLength": "1180091",
+          "contentEncoding": null,
+          "sha256": "41b265cfb31fac7a6e164d3c99963fb1478dd993b0cf8fc73093c5f823edb145",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/spirits-contact-sheet.png",
+          "status": 200,
+          "bytes": 2201645,
+          "contentLength": "2201645",
+          "contentEncoding": null,
+          "sha256": "0758156d29bca0ccfa0c3248eead825ce49b07750ab0c008daeac65bbe2a4651",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/underground-day.png",
+          "status": 200,
+          "bytes": 1126400,
+          "contentLength": "1126400",
+          "contentEncoding": null,
+          "sha256": "35691f20d83c2b0913289ca2dbf0d33e16147d5f924427a359429486a6b5311f",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/park-review/underground-night.png",
+          "status": 200,
+          "bytes": 1080471,
+          "contentLength": "1080471",
+          "contentEncoding": null,
+          "sha256": "2cc045cfa5a89951a6eb1e2643ee94167e6a3f2fdfdb2ea7c839358d16f406c8",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/preview/join.png",
+          "status": 200,
+          "bytes": 3979,
+          "contentLength": "3979",
+          "contentEncoding": null,
+          "sha256": "6efd5cf4d0ecc942cef6525ecd7975cf1aa53dd734cc84a9404812d94b430d96",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/academy-day.png",
+          "status": 200,
+          "bytes": 2078920,
+          "contentLength": "2078920",
+          "contentEncoding": null,
+          "sha256": "e796167519b31ecc473ba804387caf20116e62ebd14d896c7187491fd3f4a064",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/academy-night.png",
+          "status": 200,
+          "bytes": 1859646,
+          "contentLength": "1859646",
+          "contentEncoding": null,
+          "sha256": "91b7eea264f75f5eae6a79f6e396ec5b3d4c1b885644092767eebd5458661791",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/ancient-day.png",
+          "status": 200,
+          "bytes": 1871097,
+          "contentLength": "1871097",
+          "contentEncoding": null,
+          "sha256": "2fc246342be578c795b8149033589a7dc280fa0877e6d492b42bb28c0c349996",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/ancient-night.png",
+          "status": 200,
+          "bytes": 1722531,
+          "contentLength": "1722531",
+          "contentEncoding": null,
+          "sha256": "fc101f0e672b89e167338766a0c5cef8cee7171e2b3344cfaa7380a8d93bc9e4",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/anime-day.png",
+          "status": 200,
+          "bytes": 1940731,
+          "contentLength": "1940731",
+          "contentEncoding": null,
+          "sha256": "d522dd58f60f752b7164c4201f80a667da592c15f76b3722e8f21c4082d659e4",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/anime-night.png",
+          "status": 200,
+          "bytes": 1677710,
+          "contentLength": "1677710",
+          "contentEncoding": null,
+          "sha256": "cff4654736076bad92961cc8efe35e98beaadc4974b06c8e62f8fed3ead2030b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/entrance-day.png",
+          "status": 200,
+          "bytes": 2132385,
+          "contentLength": "2132385",
+          "contentEncoding": null,
+          "sha256": "122f9d3afbf3ada7a7c76d6a2c13d16e69ce3c311f659e682b376bca514ed43b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/entrance-night.png",
+          "status": 200,
+          "bytes": 1988172,
+          "contentLength": "1988172",
+          "contentEncoding": null,
+          "sha256": "32c78b207187d1fab86dee9e864b03d7b037c700baca8ed54d71bb0c9a8a6163",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/forest-day.png",
+          "status": 200,
+          "bytes": 2430069,
+          "contentLength": "2430069",
+          "contentEncoding": null,
+          "sha256": "eb7d15322ed35df2fbc3af81449d68e539fee52e7d494ed4cd3b140c16c12d47",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/forest-night.png",
+          "status": 200,
+          "bytes": 2089142,
+          "contentLength": "2089142",
+          "contentEncoding": null,
+          "sha256": "28c1652ea78e8349b1af81b4713a10903791ac782f24d171d30abe1b092685bd",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/ocean-day.png",
+          "status": 200,
+          "bytes": 1773396,
+          "contentLength": "1773396",
+          "contentEncoding": null,
+          "sha256": "411b36428d6423ed54b734da76169b53efa4ce9082aaef14ece3118221ba5583",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/ocean-night.png",
+          "status": 200,
+          "bytes": 1589626,
+          "contentLength": "1589626",
+          "contentEncoding": null,
+          "sha256": "c6d9f2518c0aefefc5f511ba5275054caa8943597eb6ac0e7f9ba8df9137d531",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/overview-day.png",
+          "status": 200,
+          "bytes": 1753972,
+          "contentLength": "1753972",
+          "contentEncoding": null,
+          "sha256": "18f7895b5ec527966944462b8b4e8f712c890240160f80e8e1b1ca863bd50da1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/overview-night.png",
+          "status": 200,
+          "bytes": 1596197,
+          "contentLength": "1596197",
+          "contentEncoding": null,
+          "sha256": "4e6b226df560bd2686a7e007b664e971134a16d7de9ee2055bb7f423aec4fae8",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/park-lake-day.png",
+          "status": 200,
+          "bytes": 2247356,
+          "contentLength": "2247356",
+          "contentEncoding": null,
+          "sha256": "eafb5ff454138eef1daaf4f0d7a8f78e7b739215e4f52e1fb24faf9e71bbceea",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/park-lake-night.png",
+          "status": 200,
+          "bytes": 2054978,
+          "contentLength": "2054978",
+          "contentEncoding": null,
+          "sha256": "664b104970462b4da4957c49d7d5f8aa3fb496d3b6f02c128896694e4bfc9c68",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/sky-day.png",
+          "status": 200,
+          "bytes": 1785140,
+          "contentLength": "1785140",
+          "contentEncoding": null,
+          "sha256": "4835febe2ef57348e7b478de18d23098dcb22e903517195b21a7a81d62647511",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/sky-night.png",
+          "status": 200,
+          "bytes": 1711652,
+          "contentLength": "1711652",
+          "contentEncoding": null,
+          "sha256": "594b67c16eaac84fb3663021c72453dae25b0a103c34d735d9218eb07ce3d1df",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/underground-day.png",
+          "status": 200,
+          "bytes": 1467407,
+          "contentLength": "1467407",
+          "contentEncoding": null,
+          "sha256": "814efed3cb635673ca8d3f2b36ab58724c4359e2fa0a1cb75bbae5f06cc884f2",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/review/underground-night.png",
+          "status": 200,
+          "bytes": 1498980,
+          "contentLength": "1498980",
+          "contentEncoding": null,
+          "sha256": "afe2bcc5d7d2a4d9d5686a487763f58055eab91eb878bb4454765a2c5208a176",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/ancient-day.png",
+          "status": 200,
+          "bytes": 1633501,
+          "contentLength": "1633501",
+          "contentEncoding": null,
+          "sha256": "6328b248158b78cd334c71ad1fb5f35e202f4a8873561c2bd0849fd89519c8d3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/ancient-night.png",
+          "status": 200,
+          "bytes": 1461167,
+          "contentLength": "1461167",
+          "contentEncoding": null,
+          "sha256": "a248748526cfa44c3cce40f51f0665cf8059640260c3e9c0876b7c8fe8ad235f",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/boulevard-day.png",
+          "status": 200,
+          "bytes": 1783077,
+          "contentLength": "1783077",
+          "contentEncoding": null,
+          "sha256": "e20738b2694f53a9dd56ebcf4e815e23b8b07d0c37b61f9ea7d5233deac407e3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/boulevard-night.png",
+          "status": 200,
+          "bytes": 1648731,
+          "contentLength": "1648731",
+          "contentEncoding": null,
+          "sha256": "c73dc5d60039d622c60a27a87271e5ab1d7e24fa9119b3101c79b70f130cee39",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/flower-close-day.png",
+          "status": 200,
+          "bytes": 1738852,
+          "contentLength": "1738852",
+          "contentEncoding": null,
+          "sha256": "2b9287c97268ee0bb0388171f15abb43f137af36be0fd998132f442e85f319da",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/flower-close-night.png",
+          "status": 200,
+          "bytes": 1537592,
+          "contentLength": "1537592",
+          "contentEncoding": null,
+          "sha256": "734dba31cc459d36629bcd7615596bf75bf00dc70a707183321ac0b5e3b38084",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/forest-day.png",
+          "status": 200,
+          "bytes": 1522773,
+          "contentLength": "1522773",
+          "contentEncoding": null,
+          "sha256": "f18fa2a27d8d912a36c145e8e94956cfc93af49f1d648ea997a63b1ea3916ed2",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/forest-night.png",
+          "status": 200,
+          "bytes": 1427737,
+          "contentLength": "1427737",
+          "contentEncoding": null,
+          "sha256": "b08351aafc06d3d0131e0249030dc4f9a77aaf79969089cf16b7ea32cf1a8d73",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/landmark-day.png",
+          "status": 200,
+          "bytes": 1527013,
+          "contentLength": "1527013",
+          "contentEncoding": null,
+          "sha256": "6f05eedadc623b3645c41c9a9edcbf723e7532ecdac370868f9bdbe2b80838d8",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/landmark-night.png",
+          "status": 200,
+          "bytes": 1378518,
+          "contentLength": "1378518",
+          "contentEncoding": null,
+          "sha256": "30f60e82483ac92ea9aa87385386c2ca9f8baed8823582eb3a12c1fcb8db2dd6",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/underground-day.png",
+          "status": 200,
+          "bytes": 1327573,
+          "contentLength": "1327573",
+          "contentEncoding": null,
+          "sha256": "529367942181cd3dfacbf6a970952f19f3532e5d056cf813acf2fd994ffef3ae",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/seasonal-review/underground-night.png",
+          "status": 200,
+          "bytes": 1392543,
+          "contentLength": "1392543",
+          "contentEncoding": null,
+          "sha256": "28af2b5971c26777d9460531d2b81e2b31945062daa4791cf783342a7aebc546",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/00302ea16fdccddc8d249e494ed8998fb96d786a6bfe01a4fc6edd6a33bcffb6.png",
+          "status": 200,
+          "bytes": 263784,
+          "contentLength": "263784",
+          "contentEncoding": null,
+          "sha256": "00302ea16fdccddc8d249e494ed8998fb96d786a6bfe01a4fc6edd6a33bcffb6",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/00d075baaa327e31b9ff18c22e5090357612cf22b42dc92718285fac3c97f284.png",
+          "status": 200,
+          "bytes": 137521,
+          "contentLength": "137521",
+          "contentEncoding": null,
+          "sha256": "00d075baaa327e31b9ff18c22e5090357612cf22b42dc92718285fac3c97f284",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/01a550cb3cf471d6898963e7dbf9565643328a96e4aae53c2700c00f3993b76c.png",
+          "status": 200,
+          "bytes": 237368,
+          "contentLength": "237368",
+          "contentEncoding": null,
+          "sha256": "01a550cb3cf471d6898963e7dbf9565643328a96e4aae53c2700c00f3993b76c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/035b08ce7511350305d9f920d15d4a71091e831e7c8ce71e708d9f6e1836ac75.png",
+          "status": 200,
+          "bytes": 2640828,
+          "contentLength": "2640828",
+          "contentEncoding": null,
+          "sha256": "035b08ce7511350305d9f920d15d4a71091e831e7c8ce71e708d9f6e1836ac75",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/0437dff3927f22c02e5f5d5540580b4741b7e5538097306d1a2a163d46290b1c.png",
+          "status": 200,
+          "bytes": 19380,
+          "contentLength": "19380",
+          "contentEncoding": null,
+          "sha256": "0437dff3927f22c02e5f5d5540580b4741b7e5538097306d1a2a163d46290b1c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/069f96afc8c2246d84e9ff42e0b80b923e2b2603f44aa0a6090abd9dc50cb7b8.png",
+          "status": 200,
+          "bytes": 42247,
+          "contentLength": "42247",
+          "contentEncoding": null,
+          "sha256": "069f96afc8c2246d84e9ff42e0b80b923e2b2603f44aa0a6090abd9dc50cb7b8",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/0778661138c34ce2a86db813f2c39f67062b4a3b37b6780be574aa75527ec342.png",
+          "status": 200,
+          "bytes": 101535,
+          "contentLength": "101535",
+          "contentEncoding": null,
+          "sha256": "0778661138c34ce2a86db813f2c39f67062b4a3b37b6780be574aa75527ec342",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/0d073adcf46eb919ffd47d32f569500922f309942d2fe8e1a00208b21c0b23a5.png",
+          "status": 200,
+          "bytes": 68245,
+          "contentLength": "68245",
+          "contentEncoding": null,
+          "sha256": "0d073adcf46eb919ffd47d32f569500922f309942d2fe8e1a00208b21c0b23a5",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/0de612a92cf4a9cc6708ce4dd974eb386bd8cee1dc8f564c15494b876041c32a.png",
+          "status": 200,
+          "bytes": 1049087,
+          "contentLength": "1049087",
+          "contentEncoding": null,
+          "sha256": "0de612a92cf4a9cc6708ce4dd974eb386bd8cee1dc8f564c15494b876041c32a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/0e020a4bbff465046052b8e9aca35e9ebb74b30a02f9becac8cedd66738a4db6.png",
+          "status": 200,
+          "bytes": 151140,
+          "contentLength": "151140",
+          "contentEncoding": null,
+          "sha256": "0e020a4bbff465046052b8e9aca35e9ebb74b30a02f9becac8cedd66738a4db6",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/0fbff50bf803a28d12e4dc7068a7245846fbbfa286ebaea6e84919666f3bff22.png",
+          "status": 200,
+          "bytes": 191744,
+          "contentLength": "191744",
+          "contentEncoding": null,
+          "sha256": "0fbff50bf803a28d12e4dc7068a7245846fbbfa286ebaea6e84919666f3bff22",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/10bf936a38473abc0046f1e57ff66f6af0f115298b7866ebe919a1e608b52a6b.png",
+          "status": 200,
+          "bytes": 140395,
+          "contentLength": "140395",
+          "contentEncoding": null,
+          "sha256": "10bf936a38473abc0046f1e57ff66f6af0f115298b7866ebe919a1e608b52a6b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/11ddca79d9988fa6cc885cf4dba239d616a5c1d8685c6d2dedbdd5ca145f7ac3.png",
+          "status": 200,
+          "bytes": 40997,
+          "contentLength": "40997",
+          "contentEncoding": null,
+          "sha256": "11ddca79d9988fa6cc885cf4dba239d616a5c1d8685c6d2dedbdd5ca145f7ac3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/1220ba1059e126255b5f39352632430232ebe3dd2f139784278374489232f5c8.png",
+          "status": 200,
+          "bytes": 1477814,
+          "contentLength": "1477814",
+          "contentEncoding": null,
+          "sha256": "1220ba1059e126255b5f39352632430232ebe3dd2f139784278374489232f5c8",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/12e993efc737a83e0260270c2dae4d5a4c209ca4d6b9ad9cd5ac4bb44d0be089.png",
+          "status": 200,
+          "bytes": 95230,
+          "contentLength": "95230",
+          "contentEncoding": null,
+          "sha256": "12e993efc737a83e0260270c2dae4d5a4c209ca4d6b9ad9cd5ac4bb44d0be089",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/12efca2f4d602cac7d268028b8b6562197e317241e192da72059f9c95d909fbd.png",
+          "status": 200,
+          "bytes": 83189,
+          "contentLength": "83189",
+          "contentEncoding": null,
+          "sha256": "12efca2f4d602cac7d268028b8b6562197e317241e192da72059f9c95d909fbd",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/13654c410b15a853a02b3abf32a4b0a35ae89dc6ac381d5e6f68db3e4c9cc6a3.png",
+          "status": 200,
+          "bytes": 88145,
+          "contentLength": "88145",
+          "contentEncoding": null,
+          "sha256": "13654c410b15a853a02b3abf32a4b0a35ae89dc6ac381d5e6f68db3e4c9cc6a3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/19e375729041a10be607eac3d05115b443bd27e3e036015bd9bfc6f80d3302a9.png",
+          "status": 200,
+          "bytes": 1373,
+          "contentLength": "1373",
+          "contentEncoding": null,
+          "sha256": "19e375729041a10be607eac3d05115b443bd27e3e036015bd9bfc6f80d3302a9",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/1b1b0f64887be67b24dc73f1f8330e6d9ecbda6f7c74b6f0d1cac56f4fab5947.png",
+          "status": 200,
+          "bytes": 317179,
+          "contentLength": "317179",
+          "contentEncoding": null,
+          "sha256": "1b1b0f64887be67b24dc73f1f8330e6d9ecbda6f7c74b6f0d1cac56f4fab5947",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/1dc1165bd666b2520ca04cd18c92b9a818772ed756f417b4cdc09511bd06642d.png",
+          "status": 200,
+          "bytes": 511865,
+          "contentLength": "511865",
+          "contentEncoding": null,
+          "sha256": "1dc1165bd666b2520ca04cd18c92b9a818772ed756f417b4cdc09511bd06642d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/1ef71afc6c0a684f62de5004c147022876213aee656e40475432a6200778fb90.png",
+          "status": 200,
+          "bytes": 1207641,
+          "contentLength": "1207641",
+          "contentEncoding": null,
+          "sha256": "1ef71afc6c0a684f62de5004c147022876213aee656e40475432a6200778fb90",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/23a86df2ee6ddf8928793158e911539c873cc0b408c2756130e6a14e09d46c64.png",
+          "status": 200,
+          "bytes": 907841,
+          "contentLength": "907841",
+          "contentEncoding": null,
+          "sha256": "23a86df2ee6ddf8928793158e911539c873cc0b408c2756130e6a14e09d46c64",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/2782e4108501f0aeb6f9fb8c71446e2afdabce94560543a2b5ad182cec920436.png",
+          "status": 200,
+          "bytes": 137697,
+          "contentLength": "137697",
+          "contentEncoding": null,
+          "sha256": "2782e4108501f0aeb6f9fb8c71446e2afdabce94560543a2b5ad182cec920436",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/2941cd5314cae9467daa54226066446483585036d867d83b2f7f5651b9383ff1.png",
+          "status": 200,
+          "bytes": 957335,
+          "contentLength": "957335",
+          "contentEncoding": null,
+          "sha256": "2941cd5314cae9467daa54226066446483585036d867d83b2f7f5651b9383ff1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/2a97415f69033aca51a79948c260b2b3373382df5577c54a44d78b02b0bc6356.png",
+          "status": 200,
+          "bytes": 210168,
+          "contentLength": "210168",
+          "contentEncoding": null,
+          "sha256": "2a97415f69033aca51a79948c260b2b3373382df5577c54a44d78b02b0bc6356",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/2dcd96112c3c6e3f578427dcf96955c611afca995afe88a120a6d86affde6646.png",
+          "status": 200,
+          "bytes": 548542,
+          "contentLength": "548542",
+          "contentEncoding": null,
+          "sha256": "2dcd96112c3c6e3f578427dcf96955c611afca995afe88a120a6d86affde6646",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/2f5c0d7fdf224db284a736ebce0e0a0c8b8dc0ff65ccb028767194dd9af73bc9.png",
+          "status": 200,
+          "bytes": 96050,
+          "contentLength": "96050",
+          "contentEncoding": null,
+          "sha256": "2f5c0d7fdf224db284a736ebce0e0a0c8b8dc0ff65ccb028767194dd9af73bc9",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/2fa7ceaa139ea7c72ef9242bc5a96ebf080ac300ac1df6814f9598083a4a2896.png",
+          "status": 200,
+          "bytes": 488585,
+          "contentLength": "488585",
+          "contentEncoding": null,
+          "sha256": "2fa7ceaa139ea7c72ef9242bc5a96ebf080ac300ac1df6814f9598083a4a2896",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/328f378e55b9f8cead395be32393968cea6699dcdb41155c28e57c35872a2870.png",
+          "status": 200,
+          "bytes": 26485,
+          "contentLength": "26485",
+          "contentEncoding": null,
+          "sha256": "328f378e55b9f8cead395be32393968cea6699dcdb41155c28e57c35872a2870",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/36cfc78a42129dbb598950ecc4d6d616a482e07f9233b47c4b377cff15b0797a.png",
+          "status": 200,
+          "bytes": 1399611,
+          "contentLength": "1399611",
+          "contentEncoding": null,
+          "sha256": "36cfc78a42129dbb598950ecc4d6d616a482e07f9233b47c4b377cff15b0797a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/3984fff60492ed2e8327d4ae4566067e035bce1b94659ba8bfbc2c3461ab54bb.png",
+          "status": 200,
+          "bytes": 52862,
+          "contentLength": "52862",
+          "contentEncoding": null,
+          "sha256": "3984fff60492ed2e8327d4ae4566067e035bce1b94659ba8bfbc2c3461ab54bb",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/3a806a837f29f1e734d8380ec03a0d401c04b241da736c7d3d111aca6ae0e96c.png",
+          "status": 200,
+          "bytes": 1586658,
+          "contentLength": "1586658",
+          "contentEncoding": null,
+          "sha256": "3a806a837f29f1e734d8380ec03a0d401c04b241da736c7d3d111aca6ae0e96c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/3a95a56dd055a087b12d2c2ce417aa90a226fb46790c5025cf1174f59217ba0c.png",
+          "status": 200,
+          "bytes": 1130918,
+          "contentLength": "1130918",
+          "contentEncoding": null,
+          "sha256": "3a95a56dd055a087b12d2c2ce417aa90a226fb46790c5025cf1174f59217ba0c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/3dc40bea16c284d6008eac58c13661e3f0f6afae6e2ea1f91aa1996241372193.png",
+          "status": 200,
+          "bytes": 1144690,
+          "contentLength": "1144690",
+          "contentEncoding": null,
+          "sha256": "3dc40bea16c284d6008eac58c13661e3f0f6afae6e2ea1f91aa1996241372193",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/43db28a6f42aa9973f83a718d3d97cc47019ff676b77054794ead3457a48c9a2.png",
+          "status": 200,
+          "bytes": 60931,
+          "contentLength": "60931",
+          "contentEncoding": null,
+          "sha256": "43db28a6f42aa9973f83a718d3d97cc47019ff676b77054794ead3457a48c9a2",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/4414a1f690a22c106610d6d9e765ea22fb191df5145700e9dda13132c3a01b0d.png",
+          "status": 200,
+          "bytes": 522289,
+          "contentLength": "522289",
+          "contentEncoding": null,
+          "sha256": "4414a1f690a22c106610d6d9e765ea22fb191df5145700e9dda13132c3a01b0d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/48ac5e89da4052dc5e69a3a77137764f0a3c154e1630dc1a64b32aec51dca6c4.png",
+          "status": 200,
+          "bytes": 558341,
+          "contentLength": "558341",
+          "contentEncoding": null,
+          "sha256": "48ac5e89da4052dc5e69a3a77137764f0a3c154e1630dc1a64b32aec51dca6c4",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/48ea714b91e05cc8f4da4fd30fb0cbd0abab7c273796407dcb6f69d17ca5f0c2.png",
+          "status": 200,
+          "bytes": 1308751,
+          "contentLength": "1308751",
+          "contentEncoding": null,
+          "sha256": "48ea714b91e05cc8f4da4fd30fb0cbd0abab7c273796407dcb6f69d17ca5f0c2",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/4968657e1dd0887f62ff394647bb23c6a6bcfeb980eda822bea0ff95a71d7781.png",
+          "status": 200,
+          "bytes": 2142861,
+          "contentLength": "2142861",
+          "contentEncoding": null,
+          "sha256": "4968657e1dd0887f62ff394647bb23c6a6bcfeb980eda822bea0ff95a71d7781",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/4bd8f76c3a0d933496c269c27d6a96dfb0eabcc0d36bef04b875d71f35a1f2eb.png",
+          "status": 200,
+          "bytes": 268269,
+          "contentLength": "268269",
+          "contentEncoding": null,
+          "sha256": "4bd8f76c3a0d933496c269c27d6a96dfb0eabcc0d36bef04b875d71f35a1f2eb",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/4dde74cd721a6f1c738aa19069f3716e48fe97d6f786282347857a935befdf8a.png",
+          "status": 200,
+          "bytes": 69487,
+          "contentLength": "69487",
+          "contentEncoding": null,
+          "sha256": "4dde74cd721a6f1c738aa19069f3716e48fe97d6f786282347857a935befdf8a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/5314fb6b0fcc8685422979114b59d9ecb9c28b5bf985b7c7b8457b9ada42fef2.png",
+          "status": 200,
+          "bytes": 58568,
+          "contentLength": "58568",
+          "contentEncoding": null,
+          "sha256": "5314fb6b0fcc8685422979114b59d9ecb9c28b5bf985b7c7b8457b9ada42fef2",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/53dd1935a5b9208d904724e2dbd35fdf6b705c5bf80385ae1d15e662292af838.png",
+          "status": 200,
+          "bytes": 61871,
+          "contentLength": "61871",
+          "contentEncoding": null,
+          "sha256": "53dd1935a5b9208d904724e2dbd35fdf6b705c5bf80385ae1d15e662292af838",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/5508ad7cc15fb80aa60ae1eb45525a0a054f6e6f0384a077f393348489014055.png",
+          "status": 200,
+          "bytes": 573931,
+          "contentLength": "573931",
+          "contentEncoding": null,
+          "sha256": "5508ad7cc15fb80aa60ae1eb45525a0a054f6e6f0384a077f393348489014055",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/58a300713cf75eb7e6fbaeddf2450fee92f6f8e52fee217cd7d99d5a8e4e45a0.png",
+          "status": 200,
+          "bytes": 47081,
+          "contentLength": "47081",
+          "contentEncoding": null,
+          "sha256": "58a300713cf75eb7e6fbaeddf2450fee92f6f8e52fee217cd7d99d5a8e4e45a0",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/59301a0ccaf52dc88f77648e7a3888d299a8dac83a5a431945a31dd9fa55f3ec.png",
+          "status": 200,
+          "bytes": 595903,
+          "contentLength": "595903",
+          "contentEncoding": null,
+          "sha256": "59301a0ccaf52dc88f77648e7a3888d299a8dac83a5a431945a31dd9fa55f3ec",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/5a593b087935ed58c4b2259da3956e636ccffc98f4ca08d791987047d5a87d90.png",
+          "status": 200,
+          "bytes": 553711,
+          "contentLength": "553711",
+          "contentEncoding": null,
+          "sha256": "5a593b087935ed58c4b2259da3956e636ccffc98f4ca08d791987047d5a87d90",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/5cdf7f21061e8e80d8ef61429dcd117dc9315e2a252c6edee3db093afa59479a.png",
+          "status": 200,
+          "bytes": 61416,
+          "contentLength": "61416",
+          "contentEncoding": null,
+          "sha256": "5cdf7f21061e8e80d8ef61429dcd117dc9315e2a252c6edee3db093afa59479a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/62cabd6588917b17192fb99c8855a455031e9ab5fbe29189e619c7bb989285cd.png",
+          "status": 200,
+          "bytes": 63519,
+          "contentLength": "63519",
+          "contentEncoding": null,
+          "sha256": "62cabd6588917b17192fb99c8855a455031e9ab5fbe29189e619c7bb989285cd",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/650d330f000d6a02aae02ea4db8ba77af49ffe4272adee809bc383130ce510bc.png",
+          "status": 200,
+          "bytes": 681749,
+          "contentLength": "681749",
+          "contentEncoding": null,
+          "sha256": "650d330f000d6a02aae02ea4db8ba77af49ffe4272adee809bc383130ce510bc",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/666f933d6a01e1dff73ca3051f8e4b0a33b98e1cae1d5e86224a89a76305d6d3.png",
+          "status": 200,
+          "bytes": 446765,
+          "contentLength": "446765",
+          "contentEncoding": null,
+          "sha256": "666f933d6a01e1dff73ca3051f8e4b0a33b98e1cae1d5e86224a89a76305d6d3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/67059f652aeebe7b65f119c484af2ad299dedad29a1528b55c88cbc0972abd9d.png",
+          "status": 200,
+          "bytes": 1529632,
+          "contentLength": "1529632",
+          "contentEncoding": null,
+          "sha256": "67059f652aeebe7b65f119c484af2ad299dedad29a1528b55c88cbc0972abd9d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/67e88622cd53d6220c18164078a1bfc42f64541567a23372e95bb32087495337.png",
+          "status": 200,
+          "bytes": 102064,
+          "contentLength": "102064",
+          "contentEncoding": null,
+          "sha256": "67e88622cd53d6220c18164078a1bfc42f64541567a23372e95bb32087495337",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/6815e0a2ce3fd73d1c3568809169ca5e37d581a32de04ca0de667c87ecae4f3c.png",
+          "status": 200,
+          "bytes": 163195,
+          "contentLength": "163195",
+          "contentEncoding": null,
+          "sha256": "6815e0a2ce3fd73d1c3568809169ca5e37d581a32de04ca0de667c87ecae4f3c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/6afc5fde67e829cf919ed8e39d573acc773cf971e1a6fdae3058cd8e2fc3852d.png",
+          "status": 200,
+          "bytes": 608005,
+          "contentLength": "608005",
+          "contentEncoding": null,
+          "sha256": "6afc5fde67e829cf919ed8e39d573acc773cf971e1a6fdae3058cd8e2fc3852d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/710eccea5b0c5ca5ed85ef3849ca921075461529ad59c7242bb50a6ba2e302b6.png",
+          "status": 200,
+          "bytes": 107623,
+          "contentLength": "107623",
+          "contentEncoding": null,
+          "sha256": "710eccea5b0c5ca5ed85ef3849ca921075461529ad59c7242bb50a6ba2e302b6",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/71f500285cc16c9155a27a5d88fb849fa21ce14ca409fb3817a2c3a5ce8bc4bf.png",
+          "status": 200,
+          "bytes": 473743,
+          "contentLength": "473743",
+          "contentEncoding": null,
+          "sha256": "71f500285cc16c9155a27a5d88fb849fa21ce14ca409fb3817a2c3a5ce8bc4bf",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/75574ebfff2ce947ebbf253ff70b85dff403d085098c59b23d48dcc0493387bd.png",
+          "status": 200,
+          "bytes": 220586,
+          "contentLength": "220586",
+          "contentEncoding": null,
+          "sha256": "75574ebfff2ce947ebbf253ff70b85dff403d085098c59b23d48dcc0493387bd",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/75977d715f13243f86c8b80b54639eefffe6e31407b62a1e388cf01dc6ed17ee.png",
+          "status": 200,
+          "bytes": 34470,
+          "contentLength": "34470",
+          "contentEncoding": null,
+          "sha256": "75977d715f13243f86c8b80b54639eefffe6e31407b62a1e388cf01dc6ed17ee",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/762d5bc47b47d006f05b6608c646a9341955be7422807cff6851b452f9c8786a.png",
+          "status": 200,
+          "bytes": 506040,
+          "contentLength": "506040",
+          "contentEncoding": null,
+          "sha256": "762d5bc47b47d006f05b6608c646a9341955be7422807cff6851b452f9c8786a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/76efbb0a053783d3a1997e0cef100dc6cf077414209b91f41d3a589aa67b304b.png",
+          "status": 200,
+          "bytes": 58898,
+          "contentLength": "58898",
+          "contentEncoding": null,
+          "sha256": "76efbb0a053783d3a1997e0cef100dc6cf077414209b91f41d3a589aa67b304b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/79010df0c819894d65d6be640d8064c0fe20adbc1be7664ed709e5aafe85b66c.png",
+          "status": 200,
+          "bytes": 1158434,
+          "contentLength": "1158434",
+          "contentEncoding": null,
+          "sha256": "79010df0c819894d65d6be640d8064c0fe20adbc1be7664ed709e5aafe85b66c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/796b20f56818b1e31281710848026e3a8229b340403993b6c81dcde507eb9e60.png",
+          "status": 200,
+          "bytes": 2142563,
+          "contentLength": "2142563",
+          "contentEncoding": null,
+          "sha256": "796b20f56818b1e31281710848026e3a8229b340403993b6c81dcde507eb9e60",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7a895bcc15eaad324576bbc74b8d927f91004fa4d231aaa90548985035754a8b.png",
+          "status": 200,
+          "bytes": 430586,
+          "contentLength": "430586",
+          "contentEncoding": null,
+          "sha256": "7a895bcc15eaad324576bbc74b8d927f91004fa4d231aaa90548985035754a8b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7aa083b679b60a5b1969fdf8b281912ea93217e8678a4a866d49874fb9b1142a.png",
+          "status": 200,
+          "bytes": 166800,
+          "contentLength": "166800",
+          "contentEncoding": null,
+          "sha256": "7aa083b679b60a5b1969fdf8b281912ea93217e8678a4a866d49874fb9b1142a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7bb2ada242642742e7f0268353f7a0702229f0ae4069b116ec679f6c60eae339.png",
+          "status": 200,
+          "bytes": 2414499,
+          "contentLength": "2414499",
+          "contentEncoding": null,
+          "sha256": "7bb2ada242642742e7f0268353f7a0702229f0ae4069b116ec679f6c60eae339",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7c65c9318ba8cceb44f117671f7370ce87b422c1ac9138453d4a0b4e534ec39e.png",
+          "status": 200,
+          "bytes": 597696,
+          "contentLength": "597696",
+          "contentEncoding": null,
+          "sha256": "7c65c9318ba8cceb44f117671f7370ce87b422c1ac9138453d4a0b4e534ec39e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7c7b1b931761e628284180315a1d3d4696af08ca13adbeb5202c5bb396dd0482.png",
+          "status": 200,
+          "bytes": 150265,
+          "contentLength": "150265",
+          "contentEncoding": null,
+          "sha256": "7c7b1b931761e628284180315a1d3d4696af08ca13adbeb5202c5bb396dd0482",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7e0e9bfbb09c114adcaf8e820b9d3802d5538aad1f65fdf7d49f69df27a78d5d.png",
+          "status": 200,
+          "bytes": 38655,
+          "contentLength": "38655",
+          "contentEncoding": null,
+          "sha256": "7e0e9bfbb09c114adcaf8e820b9d3802d5538aad1f65fdf7d49f69df27a78d5d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7ec581b984854d70ca5a042d23881b423cfae7d61f06ec2f1d12e8e6f338f68b.png",
+          "status": 200,
+          "bytes": 682356,
+          "contentLength": "682356",
+          "contentEncoding": null,
+          "sha256": "7ec581b984854d70ca5a042d23881b423cfae7d61f06ec2f1d12e8e6f338f68b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/7f819ca8292945d71a31261fe71265c79e0a31d989f97d5a1c070704133c9fd8.png",
+          "status": 200,
+          "bytes": 1063675,
+          "contentLength": "1063675",
+          "contentEncoding": null,
+          "sha256": "7f819ca8292945d71a31261fe71265c79e0a31d989f97d5a1c070704133c9fd8",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9.png",
+          "status": 200,
+          "bytes": 117901,
+          "contentLength": "117901",
+          "contentEncoding": null,
+          "sha256": "82bcaa2cd972d74c925ccb81a11e26bb83ab7c2c85f2c532aaa1d698713363f9",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/830b8b1184ea2f388da100af7ad0bad1164e67232900932406f166b8b22cdc85.png",
+          "status": 200,
+          "bytes": 498690,
+          "contentLength": "498690",
+          "contentEncoding": null,
+          "sha256": "830b8b1184ea2f388da100af7ad0bad1164e67232900932406f166b8b22cdc85",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/86295033f6a749c49e12fd0ffecf46d7c4024532ffabf8a636bbb0349638740e.png",
+          "status": 200,
+          "bytes": 1062597,
+          "contentLength": "1062597",
+          "contentEncoding": null,
+          "sha256": "86295033f6a749c49e12fd0ffecf46d7c4024532ffabf8a636bbb0349638740e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/875fdc988ad6671301b8a23607d99291ac4a9bd073cfa89b80ed50d021b3b2a8.png",
+          "status": 200,
+          "bytes": 1943439,
+          "contentLength": "1943439",
+          "contentEncoding": null,
+          "sha256": "875fdc988ad6671301b8a23607d99291ac4a9bd073cfa89b80ed50d021b3b2a8",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/8a6344959f666546eef0bafdab81fce2d91a2a351a471eedc9846c58a964c546.png",
+          "status": 200,
+          "bytes": 442996,
+          "contentLength": "442996",
+          "contentEncoding": null,
+          "sha256": "8a6344959f666546eef0bafdab81fce2d91a2a351a471eedc9846c58a964c546",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/8d6d9c427b22425a65d0c53831018115bc575928f901411039cc94d91bd58706.png",
+          "status": 200,
+          "bytes": 283998,
+          "contentLength": "283998",
+          "contentEncoding": null,
+          "sha256": "8d6d9c427b22425a65d0c53831018115bc575928f901411039cc94d91bd58706",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/8eece7f29190a372876784d6658119efbaaa40cb3ad496f512582d2f7276a019.png",
+          "status": 200,
+          "bytes": 222552,
+          "contentLength": "222552",
+          "contentEncoding": null,
+          "sha256": "8eece7f29190a372876784d6658119efbaaa40cb3ad496f512582d2f7276a019",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/91b4ef65cad96e71432eec12631cbd9fab71eeb9af04550321fdc57104febd30.png",
+          "status": 200,
+          "bytes": 1496562,
+          "contentLength": "1496562",
+          "contentEncoding": null,
+          "sha256": "91b4ef65cad96e71432eec12631cbd9fab71eeb9af04550321fdc57104febd30",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/92250018416abe635a2c9ecc2f984fe8b0b03eec377919cae88c15be4f3ef7e3.png",
+          "status": 200,
+          "bytes": 40290,
+          "contentLength": "40290",
+          "contentEncoding": null,
+          "sha256": "92250018416abe635a2c9ecc2f984fe8b0b03eec377919cae88c15be4f3ef7e3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/92362f6d6a107a289deee5f5c15379f5f6471e86a16869ee16f63b83c1a524a9.png",
+          "status": 200,
+          "bytes": 596020,
+          "contentLength": "596020",
+          "contentEncoding": null,
+          "sha256": "92362f6d6a107a289deee5f5c15379f5f6471e86a16869ee16f63b83c1a524a9",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/92d03dd52e86dc6bdd5c366d07e10a7c8217f465322505992f642c6540f4303d.png",
+          "status": 200,
+          "bytes": 108613,
+          "contentLength": "108613",
+          "contentEncoding": null,
+          "sha256": "92d03dd52e86dc6bdd5c366d07e10a7c8217f465322505992f642c6540f4303d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/94e3f16e94448ec31310a8d429c14dfd717da87061cf48fe4ff236013a34d04c.png",
+          "status": 200,
+          "bytes": 1686762,
+          "contentLength": "1686762",
+          "contentEncoding": null,
+          "sha256": "94e3f16e94448ec31310a8d429c14dfd717da87061cf48fe4ff236013a34d04c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/9867a4e83da48b41e04d7b86bb03fe9bbb984936a75e1a39a85f0a544fd87176.png",
+          "status": 200,
+          "bytes": 170488,
+          "contentLength": "170488",
+          "contentEncoding": null,
+          "sha256": "9867a4e83da48b41e04d7b86bb03fe9bbb984936a75e1a39a85f0a544fd87176",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/98e994cd177fd4640aac3085a0cf5e02de3c62d6cb1efd97fc19fa203a491909.png",
+          "status": 200,
+          "bytes": 109766,
+          "contentLength": "109766",
+          "contentEncoding": null,
+          "sha256": "98e994cd177fd4640aac3085a0cf5e02de3c62d6cb1efd97fc19fa203a491909",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/9aa653f7b0d7db4cca630502e91fe792cf924b7fe0719e7c281b32f7af69d34e.png",
+          "status": 200,
+          "bytes": 386648,
+          "contentLength": "386648",
+          "contentEncoding": null,
+          "sha256": "9aa653f7b0d7db4cca630502e91fe792cf924b7fe0719e7c281b32f7af69d34e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/9af542b76653e3d7366ce9249ae77656be26a858c2241a7fd7ff65877b5f88e1.png",
+          "status": 200,
+          "bytes": 89979,
+          "contentLength": "89979",
+          "contentEncoding": null,
+          "sha256": "9af542b76653e3d7366ce9249ae77656be26a858c2241a7fd7ff65877b5f88e1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/9bd2eff07af3c2e955c7f783cef1bd73d65645ba4c91a7728bae30015df7b467.png",
+          "status": 200,
+          "bytes": 1551615,
+          "contentLength": "1551615",
+          "contentEncoding": null,
+          "sha256": "9bd2eff07af3c2e955c7f783cef1bd73d65645ba4c91a7728bae30015df7b467",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/9cee41de848eeca870db9c47ee5e0d8b5050230b84374301c2708f777605a7d2.png",
+          "status": 200,
+          "bytes": 164388,
+          "contentLength": "164388",
+          "contentEncoding": null,
+          "sha256": "9cee41de848eeca870db9c47ee5e0d8b5050230b84374301c2708f777605a7d2",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/9ebfc8fae26b9bec3d7f0e20c6edbd7fcd2ff2810d6b0f3f9b7cd5ed9317393d.png",
+          "status": 200,
+          "bytes": 985844,
+          "contentLength": "985844",
+          "contentEncoding": null,
+          "sha256": "9ebfc8fae26b9bec3d7f0e20c6edbd7fcd2ff2810d6b0f3f9b7cd5ed9317393d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/a1cb31887b2b37d73133c42abf48156af2d21374364d4e66e1a7568515c5c91b.png",
+          "status": 200,
+          "bytes": 679670,
+          "contentLength": "679670",
+          "contentEncoding": null,
+          "sha256": "a1cb31887b2b37d73133c42abf48156af2d21374364d4e66e1a7568515c5c91b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/a5b36e7c31ba4cbc8188c41b243bf301138b7a01db190cb5e94ce0b566686030.png",
+          "status": 200,
+          "bytes": 1559136,
+          "contentLength": "1559136",
+          "contentEncoding": null,
+          "sha256": "a5b36e7c31ba4cbc8188c41b243bf301138b7a01db190cb5e94ce0b566686030",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/a612e9a1a478d1cb399eedcae8081669af59c2a846fb75b077bc69967a8fdd52.png",
+          "status": 200,
+          "bytes": 45617,
+          "contentLength": "45617",
+          "contentEncoding": null,
+          "sha256": "a612e9a1a478d1cb399eedcae8081669af59c2a846fb75b077bc69967a8fdd52",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/a8cf7bea5bfe574f83fb883122a38fdb62c7f71eb1120516d1e2410ddf6528a1.png",
+          "status": 200,
+          "bytes": 132863,
+          "contentLength": "132863",
+          "contentEncoding": null,
+          "sha256": "a8cf7bea5bfe574f83fb883122a38fdb62c7f71eb1120516d1e2410ddf6528a1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/ab212ba41f7e916551dcc9c6dfde757e5465b18990ec5392fd19612a3eb8d879.png",
+          "status": 200,
+          "bytes": 38793,
+          "contentLength": "38793",
+          "contentEncoding": null,
+          "sha256": "ab212ba41f7e916551dcc9c6dfde757e5465b18990ec5392fd19612a3eb8d879",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/ac5c21184347a153ebf2fc55d97a1132d202b518aeb7a8c5eb569194388faa64.png",
+          "status": 200,
+          "bytes": 1706466,
+          "contentLength": "1706466",
+          "contentEncoding": null,
+          "sha256": "ac5c21184347a153ebf2fc55d97a1132d202b518aeb7a8c5eb569194388faa64",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/acdf35404a6459e7fbfeb63e27b26b57e2783d5245ca548d3977ab380fc3c9f7.png",
+          "status": 200,
+          "bytes": 147387,
+          "contentLength": "147387",
+          "contentEncoding": null,
+          "sha256": "acdf35404a6459e7fbfeb63e27b26b57e2783d5245ca548d3977ab380fc3c9f7",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/adf3572124546da7dda3c05bde6409dfe925743fd09eea0ee948a4e2d1b7fee0.png",
+          "status": 200,
+          "bytes": 5595937,
+          "contentLength": "5595937",
+          "contentEncoding": null,
+          "sha256": "adf3572124546da7dda3c05bde6409dfe925743fd09eea0ee948a4e2d1b7fee0",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/aeb228400b1b2dd31ae6a7ad89c77bbd460dda0fcd87aa1ddfc1aa49e30cb362.png",
+          "status": 200,
+          "bytes": 83420,
+          "contentLength": "83420",
+          "contentEncoding": null,
+          "sha256": "aeb228400b1b2dd31ae6a7ad89c77bbd460dda0fcd87aa1ddfc1aa49e30cb362",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/afbc47e3f5271a05071c2022285df64a6ef31b9d9a104facc04e4c11bcf054da.png",
+          "status": 200,
+          "bytes": 955788,
+          "contentLength": "955788",
+          "contentEncoding": null,
+          "sha256": "afbc47e3f5271a05071c2022285df64a6ef31b9d9a104facc04e4c11bcf054da",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/b51acedcd3658140a54175130a9d34ac687cd17245643016fca43c195b9c02eb.png",
+          "status": 200,
+          "bytes": 1585494,
+          "contentLength": "1585494",
+          "contentEncoding": null,
+          "sha256": "b51acedcd3658140a54175130a9d34ac687cd17245643016fca43c195b9c02eb",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/b6b4093d484df78ca83204b359a7a9357575c861cd262cba816d9cc7e3e4df3b.png",
+          "status": 200,
+          "bytes": 119051,
+          "contentLength": "119051",
+          "contentEncoding": null,
+          "sha256": "b6b4093d484df78ca83204b359a7a9357575c861cd262cba816d9cc7e3e4df3b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/b7630d3d83daa6467231510563775868b60442641da1ac57b2604481e986195e.png",
+          "status": 200,
+          "bytes": 474810,
+          "contentLength": "474810",
+          "contentEncoding": null,
+          "sha256": "b7630d3d83daa6467231510563775868b60442641da1ac57b2604481e986195e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/b83cd1ab79c557c4d50a1021995514966bc3e14a36ee99a8ad1cd137823ea4b1.png",
+          "status": 200,
+          "bytes": 38701,
+          "contentLength": "38701",
+          "contentEncoding": null,
+          "sha256": "b83cd1ab79c557c4d50a1021995514966bc3e14a36ee99a8ad1cd137823ea4b1",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/b913f6de6f65e5c608977b1caea10c429586e77d7132558ec9613804f0b0baad.png",
+          "status": 200,
+          "bytes": 492953,
+          "contentLength": "492953",
+          "contentEncoding": null,
+          "sha256": "b913f6de6f65e5c608977b1caea10c429586e77d7132558ec9613804f0b0baad",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/bb922dd28b0ffc6cde60842ed98d7491ce7f572d95ded4e9428a8786817ec68b.png",
+          "status": 200,
+          "bytes": 506857,
+          "contentLength": "506857",
+          "contentEncoding": null,
+          "sha256": "bb922dd28b0ffc6cde60842ed98d7491ce7f572d95ded4e9428a8786817ec68b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/c096f12a379970f851e81138c21b2b5ab0079a953e12c483941744e7cb77d002.png",
+          "status": 200,
+          "bytes": 104124,
+          "contentLength": "104124",
+          "contentEncoding": null,
+          "sha256": "c096f12a379970f851e81138c21b2b5ab0079a953e12c483941744e7cb77d002",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/c0d71026bf2d382cc20a9e7ed97e373a1ce373289560bb8df59beaafb44154f3.png",
+          "status": 200,
+          "bytes": 87289,
+          "contentLength": "87289",
+          "contentEncoding": null,
+          "sha256": "c0d71026bf2d382cc20a9e7ed97e373a1ce373289560bb8df59beaafb44154f3",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/c1a4b338f6cf2b445b080898401157d9663ee2400d5f883467de672f62f416cb.png",
+          "status": 200,
+          "bytes": 679798,
+          "contentLength": "679798",
+          "contentEncoding": null,
+          "sha256": "c1a4b338f6cf2b445b080898401157d9663ee2400d5f883467de672f62f416cb",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/c29e6da8c48acfc68cad8e1cd86aa9362bd11c8bea0ebb9deebe5853a610df5b.png",
+          "status": 200,
+          "bytes": 506857,
+          "contentLength": "506857",
+          "contentEncoding": null,
+          "sha256": "c29e6da8c48acfc68cad8e1cd86aa9362bd11c8bea0ebb9deebe5853a610df5b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/c32fa1d4a880ae1bf3635aab261dd1e88ac969f577413de9c8cb576255ccee5a.png",
+          "status": 200,
+          "bytes": 40704,
+          "contentLength": "40704",
+          "contentEncoding": null,
+          "sha256": "c32fa1d4a880ae1bf3635aab261dd1e88ac969f577413de9c8cb576255ccee5a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/c5a3fe36aa09c1c509ee7eb2a34a5387471650873f8b906a2790eed23d8f50a7.png",
+          "status": 200,
+          "bytes": 170205,
+          "contentLength": "170205",
+          "contentEncoding": null,
+          "sha256": "c5a3fe36aa09c1c509ee7eb2a34a5387471650873f8b906a2790eed23d8f50a7",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/c61ae0579436eaa167a7c685fed69f33dbf850ee6f8f4b1f0bf90b05475956c4.png",
+          "status": 200,
+          "bytes": 1021646,
+          "contentLength": "1021646",
+          "contentEncoding": null,
+          "sha256": "c61ae0579436eaa167a7c685fed69f33dbf850ee6f8f4b1f0bf90b05475956c4",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/c6fddb2fd30692603c1199747bc9ed99f0cddbcff6b61115e4b350a878b7a077.png",
+          "status": 200,
+          "bytes": 1525003,
+          "contentLength": "1525003",
+          "contentEncoding": null,
+          "sha256": "c6fddb2fd30692603c1199747bc9ed99f0cddbcff6b61115e4b350a878b7a077",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/ca25e912313ce60b3cbcd504a585d46157f17752ea9c0e24bf1c20bd1f819b7e.png",
+          "status": 200,
+          "bytes": 1814880,
+          "contentLength": "1814880",
+          "contentEncoding": null,
+          "sha256": "ca25e912313ce60b3cbcd504a585d46157f17752ea9c0e24bf1c20bd1f819b7e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/cb568e79db4bb3be409e94efea15b427015b4597480f65489f9134889441301b.png",
+          "status": 200,
+          "bytes": 104949,
+          "contentLength": "104949",
+          "contentEncoding": null,
+          "sha256": "cb568e79db4bb3be409e94efea15b427015b4597480f65489f9134889441301b",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/cd476a70f12900cbcf3d83055e385798ea2d0a8f869f913be9f5e7461b126354.png",
+          "status": 200,
+          "bytes": 76404,
+          "contentLength": "76404",
+          "contentEncoding": null,
+          "sha256": "cd476a70f12900cbcf3d83055e385798ea2d0a8f869f913be9f5e7461b126354",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/ce764ed7c594aeec38df824630961e04e9383197f5604faf5830ba1510f0c3a7.png",
+          "status": 200,
+          "bytes": 56547,
+          "contentLength": "56547",
+          "contentEncoding": null,
+          "sha256": "ce764ed7c594aeec38df824630961e04e9383197f5604faf5830ba1510f0c3a7",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/d325355df400453cecce415eda82ef38bbe45ab2701688c660904cedc975abfb.png",
+          "status": 200,
+          "bytes": 132392,
+          "contentLength": "132392",
+          "contentEncoding": null,
+          "sha256": "d325355df400453cecce415eda82ef38bbe45ab2701688c660904cedc975abfb",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/d33e146f611ea6df082500a06dbd79d344cc1c7839c9a1ffa132d8d037865c97.png",
+          "status": 200,
+          "bytes": 623726,
+          "contentLength": "623726",
+          "contentEncoding": null,
+          "sha256": "d33e146f611ea6df082500a06dbd79d344cc1c7839c9a1ffa132d8d037865c97",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/d53401ddffc33573aa1e3f2f3cbcc51006c3fe53050f4aa9f6df4d44aee99e28.png",
+          "status": 200,
+          "bytes": 679812,
+          "contentLength": "679812",
+          "contentEncoding": null,
+          "sha256": "d53401ddffc33573aa1e3f2f3cbcc51006c3fe53050f4aa9f6df4d44aee99e28",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/d6f7f22304231319c8a5150a76a971796ce04ebd000eaa59781ce1698e2b83ec.png",
+          "status": 200,
+          "bytes": 29614,
+          "contentLength": "29614",
+          "contentEncoding": null,
+          "sha256": "d6f7f22304231319c8a5150a76a971796ce04ebd000eaa59781ce1698e2b83ec",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/d8dc04e051981e53a6a8e3dc7cf680b1dfd2ed34b70f54a73820b417c373f16f.png",
+          "status": 200,
+          "bytes": 364508,
+          "contentLength": "364508",
+          "contentEncoding": null,
+          "sha256": "d8dc04e051981e53a6a8e3dc7cf680b1dfd2ed34b70f54a73820b417c373f16f",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/dad65cc30a9b513be906db27241b5056cc35573b885ca83bb6b816cf19e4bfe7.png",
+          "status": 200,
+          "bytes": 1463921,
+          "contentLength": "1463921",
+          "contentEncoding": null,
+          "sha256": "dad65cc30a9b513be906db27241b5056cc35573b885ca83bb6b816cf19e4bfe7",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/dc3d50cd4f4412119d01cd517db537244e9325080832af421732c7ba9bc56860.png",
+          "status": 200,
+          "bytes": 2045592,
+          "contentLength": "2045592",
+          "contentEncoding": null,
+          "sha256": "dc3d50cd4f4412119d01cd517db537244e9325080832af421732c7ba9bc56860",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/dde1ebf16028e546d0ef3bd6b07eaad870843e8e3fb8312613eb83745491c34c.png",
+          "status": 200,
+          "bytes": 6585,
+          "contentLength": "6585",
+          "contentEncoding": null,
+          "sha256": "dde1ebf16028e546d0ef3bd6b07eaad870843e8e3fb8312613eb83745491c34c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/df723de40815e96d865d95d8e58c9b843ae3fc6741f5be5054b412e347cb0242.png",
+          "status": 200,
+          "bytes": 101871,
+          "contentLength": "101871",
+          "contentEncoding": null,
+          "sha256": "df723de40815e96d865d95d8e58c9b843ae3fc6741f5be5054b412e347cb0242",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/e0116ad229d9e1a962150ac154b97e1b321b000f258e5566125776ed758673de.png",
+          "status": 200,
+          "bytes": 70610,
+          "contentLength": "70610",
+          "contentEncoding": null,
+          "sha256": "e0116ad229d9e1a962150ac154b97e1b321b000f258e5566125776ed758673de",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/e1918ddb7b56af3c71fd4405cc2d0c7fa3658bd4e310b0cffb511a0996245f82.png",
+          "status": 200,
+          "bytes": 92452,
+          "contentLength": "92452",
+          "contentEncoding": null,
+          "sha256": "e1918ddb7b56af3c71fd4405cc2d0c7fa3658bd4e310b0cffb511a0996245f82",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/e1e04afc022870cc1056522b892a4a63a46cad2801a34d48a9a740c91f26b286.png",
+          "status": 200,
+          "bytes": 1084032,
+          "contentLength": "1084032",
+          "contentEncoding": null,
+          "sha256": "e1e04afc022870cc1056522b892a4a63a46cad2801a34d48a9a740c91f26b286",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/e3f876a375696e69ce680acb65810b4252ebb8cd32b4b4c2fa8af05383daa56e.png",
+          "status": 200,
+          "bytes": 77688,
+          "contentLength": "77688",
+          "contentEncoding": null,
+          "sha256": "e3f876a375696e69ce680acb65810b4252ebb8cd32b4b4c2fa8af05383daa56e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/e67745f1ed10832bed751cb94cb72705fab86fdc10cad9cc7515238fde5a4655.png",
+          "status": 200,
+          "bytes": 154489,
+          "contentLength": "154489",
+          "contentEncoding": null,
+          "sha256": "e67745f1ed10832bed751cb94cb72705fab86fdc10cad9cc7515238fde5a4655",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/e6e110fe0dc871f5d95830644bd44643a6a31648a4b4c54cba442b3f4204963e.png",
+          "status": 200,
+          "bytes": 1036364,
+          "contentLength": "1036364",
+          "contentEncoding": null,
+          "sha256": "e6e110fe0dc871f5d95830644bd44643a6a31648a4b4c54cba442b3f4204963e",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/ec60633ef29fbd12dbf056600dcc72a72a43b64f7b19d187045ba09685913174.png",
+          "status": 200,
+          "bytes": 417364,
+          "contentLength": "417364",
+          "contentEncoding": null,
+          "sha256": "ec60633ef29fbd12dbf056600dcc72a72a43b64f7b19d187045ba09685913174",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/ed2c71c6023dddcc0db6867b598eaf5946837088294fe4ae8b63f4c22e816142.png",
+          "status": 200,
+          "bytes": 6664,
+          "contentLength": "6664",
+          "contentEncoding": null,
+          "sha256": "ed2c71c6023dddcc0db6867b598eaf5946837088294fe4ae8b63f4c22e816142",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/ef516dbec07faebed2c2af2d9b5900dca9ff7130d6c9fddb788bc7a1e3329e6a.png",
+          "status": 200,
+          "bytes": 270931,
+          "contentLength": "270931",
+          "contentEncoding": null,
+          "sha256": "ef516dbec07faebed2c2af2d9b5900dca9ff7130d6c9fddb788bc7a1e3329e6a",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f01df85f8ee9941fc83df87d608b7fcb554f65c59e55ee3a3fbe7fdc349207f0.png",
+          "status": 200,
+          "bytes": 290591,
+          "contentLength": "290591",
+          "contentEncoding": null,
+          "sha256": "f01df85f8ee9941fc83df87d608b7fcb554f65c59e55ee3a3fbe7fdc349207f0",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f042e54493a697e556b3c5e7cad89cc3442e2d1b2d86c7210970596967b6a9fa.png",
+          "status": 200,
+          "bytes": 315309,
+          "contentLength": "315309",
+          "contentEncoding": null,
+          "sha256": "f042e54493a697e556b3c5e7cad89cc3442e2d1b2d86c7210970596967b6a9fa",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f0eea8a8ba96f81d624216ed884d0c3f39997d9c3a1a9ae2b159b32db71d7ebf.png",
+          "status": 200,
+          "bytes": 225002,
+          "contentLength": "225002",
+          "contentEncoding": null,
+          "sha256": "f0eea8a8ba96f81d624216ed884d0c3f39997d9c3a1a9ae2b159b32db71d7ebf",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f1683f63eb4dba30d7ffbd0afb151172caa3d48752576e730a689fdea0ae413c.png",
+          "status": 200,
+          "bytes": 131077,
+          "contentLength": "131077",
+          "contentEncoding": null,
+          "sha256": "f1683f63eb4dba30d7ffbd0afb151172caa3d48752576e730a689fdea0ae413c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f3030f5807640130fa13dcade871b34be1f6c80ae22c0c82d69db4d182ac1e3c.png",
+          "status": 200,
+          "bytes": 2518881,
+          "contentLength": "2518881",
+          "contentEncoding": null,
+          "sha256": "f3030f5807640130fa13dcade871b34be1f6c80ae22c0c82d69db4d182ac1e3c",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f51271f9ea3e18d9100352a70944d524f57ca5a7bbf8652376904d64129a0542.png",
+          "status": 200,
+          "bytes": 152474,
+          "contentLength": "152474",
+          "contentEncoding": null,
+          "sha256": "f51271f9ea3e18d9100352a70944d524f57ca5a7bbf8652376904d64129a0542",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f7c63c165a853f9b6d43c3a51d3ec2a9a3d65ed9344288c3d2071eaf3430cf29.png",
+          "status": 200,
+          "bytes": 3267,
+          "contentLength": "3267",
+          "contentEncoding": null,
+          "sha256": "f7c63c165a853f9b6d43c3a51d3ec2a9a3d65ed9344288c3d2071eaf3430cf29",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524.png",
+          "status": 200,
+          "bytes": 107033,
+          "contentLength": "107033",
+          "contentEncoding": null,
+          "sha256": "f89078cbf47a0f16b15acac7eef374719b4ead84060217307112c64f5aeb3524",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/fa81cb460f5dff3ecfaba4fae48efa90b832f26a7d9f238ba2d74d6cd8f2c519.png",
+          "status": 200,
+          "bytes": 573931,
+          "contentLength": "573931",
+          "contentEncoding": null,
+          "sha256": "fa81cb460f5dff3ecfaba4fae48efa90b832f26a7d9f238ba2d74d6cd8f2c519",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        },
+        {
+          "file": "assets/world-v1/shared-h-01/fb66dfce7b549e8c0dd74dfc9b568943f2d629b0ad831e382b6b55df01f2138d.png",
+          "status": 200,
+          "bytes": 64751,
+          "contentLength": "64751",
+          "contentEncoding": null,
+          "sha256": "fb66dfce7b549e8c0dd74dfc9b568943f2d629b0ad831e382b6b55df01f2138d",
+          "passed": true,
+          "error": null,
+          "streamCode": 0
+        }
+      ]
+    }
+  },
+  "publication": {
+    "stage": "published",
+    "build": "20261119S2",
+    "url": "https://denghaonan.cn/",
+    "certificate": "subject=CN = denghaonan.cn\nissuer=C = US, O = Let's Encrypt, CN = YR1\nnotBefore=Nov 24 02:05:03 2026 GMT\nnotAfter=Feb 22 02:05:02 2027 GMT\n",
+    "configuration": {
+      "backup": "/srv/twilight-park/backups/domain-20261124-110624",
+      "siteSha256": "cc3d6aa1d651ca74cdde3e39c7b3e90fcef319ed2b47edfb06db856016a59d66",
+      "extensionSha256": "993b0be7ad56c2a37b41c722e84246c1719d153226c648dfba85d08ba9c28767"
+    },
+    "renewal": "enabled",
+    "services": "active\nactive"
+  },
+  "browser": {
+    "observedEntered": true,
+    "observedRoom": "CLASS507",
+    "observedPlayers": 1,
+    "observedRole": "host",
+    "initialAttemptHadHttp2Errors": true,
+    "reloadedAfterProxyCorrection": true,
+    "sevenIndependentDevicesTested": false
+  },
+  "githubAutomaticDeploymentEnabled": false,
+  "formalGameRelease": false,
+  "artApprovedByDeployment": false
+}
