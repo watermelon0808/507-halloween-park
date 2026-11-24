@@ -6,6 +6,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -37,18 +38,53 @@ FAST_MAX_OBJECTS = 64
 FAST_MAX_OBJECT_BYTES = 64 * 1024 * 1024
 FAST_MAX_RAW = 128 * 1024 * 1024
 FAST_MAX_COMPRESSED = 32 * 1024 * 1024
+GIT_NETWORK_TIMEOUT = 120
+LFS_FETCH_BUDGET = 420
 
 
 def command(args, **options):
     return subprocess.check_output([str(arg) for arg in args], **options)
 
 
-def git(*args):
+def git_transport(args, env, timeout):
+    argv = [str(arg) for arg in args]
+    if os.name != 'posix':
+        return command(argv, env=env, timeout=timeout)
+    with subprocess.Popen(argv, env=env, stdout=subprocess.PIPE, start_new_session=True) as process:
+        try:
+            output, _ = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired as error:
+            try:
+                os.killpg(process.pid, signal.SIGTERM)
+            except ProcessLookupError:
+                pass
+            try:
+                process.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                try:
+                    os.killpg(process.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+                process.communicate()
+            raise RuntimeError('Git transfer reached its time limit. The current release is retained.') from error
+        if process.returncode:
+            raise subprocess.CalledProcessError(process.returncode, argv, output=output)
+        return output
+
+
+def git(*args, timeout=None):
     env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GIT_LFS_SKIP_SMUDGE='1',
-               GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes '
+               GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=15 '
+               '-o ServerAliveInterval=15 -o ServerAliveCountMax=2 -o IdentitiesOnly=yes '
                '-o StrictHostKeyChecking=yes -o HostKeyAlgorithms=ssh-ed25519 '
                '-o UserKnownHostsFile={} -i {}'.format(OPS / 'known_hosts', OPS / 'deploy-key'))
-    return command(['git', '-C', REPO, '-c', 'core.hooksPath=/dev/null', *args], env=env, timeout=1800)
+    argv = ['git', '-C', REPO, '-c', 'core.hooksPath=/dev/null']
+    if args[:2] == ('lfs', 'fetch'):
+        argv.extend(['-c', 'lfs.activitytimeout=45', '-c', 'lfs.transfer.maxretries=2'])
+        return git_transport(argv + list(args), env, timeout or LFS_FETCH_BUDGET)
+    if args[0] in ('fetch', 'ls-remote'):
+        return git_transport(argv + list(args), env, GIT_NETWORK_TIMEOUT)
+    return command(argv + list(args), env=env, timeout=30)
 
 
 def require(condition, message):
@@ -191,9 +227,13 @@ def fetch_missing(commit, missing):
     pending = {key: row for key, row in missing.items() if not compare_file(cache_paths[key], row)}
     fast = seed_fast_git(commit, pending, cache_paths)
     keys = [key for key in pending if key not in fast]
+    lfs_deadline = time.monotonic() + LFS_FETCH_BUDGET
     for offset in range(0, len(keys), 40):
         include = ','.join('objects/' + key for key in keys[offset:offset + 40])
-        sys.stdout.write(git('lfs', 'fetch', '--include=' + include, '--exclude=', 'origin', commit).decode('utf-8', 'replace'))
+        remaining = lfs_deadline - time.monotonic()
+        require(remaining > 0, 'Git LFS transfer reached its time limit. The current release is retained.')
+        output = git('lfs', 'fetch', '--include=' + include, '--exclude=', 'origin', commit, timeout=remaining)
+        sys.stdout.write(output.decode('utf-8', 'replace'))
     return cache_paths, keys, len(fast), len(missing) - len(pending)
 
 
@@ -377,6 +417,12 @@ def update(state, expected_commit=None):
             target = prepare(commit, data)
     for row in rows:
         require(compare_file(target / row['file'], row), 'Candidate payload differs: ' + row['file'])
+    upstream = git('ls-remote', '--exit-code', 'origin', 'refs/heads/production').decode('ascii').split('\t', 1)[0]
+    require(COMMIT.fullmatch(upstream), 'Invalid current production commit')
+    if upstream != commit:
+        print('A newer production commit arrived. Retained the validated candidate without switching.', flush=True)
+        require(expected_commit is None, 'Production branch changed during activation')
+        return
     try:
         switch(target, state, commit)
     except Exception:

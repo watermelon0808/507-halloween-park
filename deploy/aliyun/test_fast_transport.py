@@ -4,7 +4,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, call, patch
 
 import production
 
@@ -25,8 +25,10 @@ class FastTransportTests(unittest.TestCase):
         return subprocess.check_output(['git', '-C', str(self.repo), '-c', 'core.autocrlf=false',
                                         '-c', 'core.hooksPath=/dev/null', *args])
 
-    def fetching_git(self, *args):
+    def fetching_git(self, *args, **options):
         if args[:2] == ('lfs', 'fetch'):
+            self.assertGreater(options['timeout'], 0)
+            self.assertLessEqual(options['timeout'], production.LFS_FETCH_BUDGET)
             for entry in args[2].removeprefix('--include=').split(','):
                 key = entry.split('/')[-1]
                 self.requests.append(key)
@@ -95,6 +97,32 @@ class FastTransportTests(unittest.TestCase):
             production.fetch_missing(self.commit(), {key: row})
         self.assertFalse(self.cache(key).exists())
         self.assertEqual(self.requests, [])
+
+    def test_lfs_batches_share_one_deadline(self):
+        rows = dict(self.add_object('fallback {}'.format(index).encode()) for index in range(41))
+        revision = self.commit()
+        with patch.object(production.time, 'monotonic', side_effect=[0, 5, production.LFS_FETCH_BUDGET + 1]):
+            with self.assertRaisesRegex(RuntimeError, 'Git LFS transfer reached its time limit'):
+                production.fetch_missing(revision, rows)
+        self.assertEqual(len(self.requests), 40)
+
+    def test_network_timeout_cleans_up_the_own_process_group(self):
+        process = MagicMock(pid=12456)
+        process.communicate.side_effect = [subprocess.TimeoutExpired(['git'], 1),
+                                           subprocess.TimeoutExpired(['git'], 10), (b'', None)]
+        child = MagicMock()
+        child.__enter__.return_value = process
+        kill_signal = 9
+        with patch.object(production.os, 'name', 'posix'), \
+                patch.object(production.signal, 'SIGKILL', kill_signal, create=True), \
+                patch.object(production.os, 'killpg', create=True) as terminate, \
+                patch.object(production.subprocess, 'Popen', return_value=child) as launch:
+            with self.assertRaisesRegex(RuntimeError, 'current release is retained'):
+                production.git_transport(['git', 'fetch'], {}, 1)
+        self.assertTrue(launch.call_args.kwargs['start_new_session'])
+        self.assertEqual(terminate.call_args_list, [call(process.pid, production.signal.SIGTERM),
+                                                    call(process.pid, kill_signal)])
+        self.assertEqual(process.communicate.call_count, 3)
 
 
 if __name__ == '__main__':

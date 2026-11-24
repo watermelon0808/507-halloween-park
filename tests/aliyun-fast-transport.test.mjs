@@ -6,6 +6,20 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { gunzipSync } from 'node:zlib';
 import { planFastGitObjects } from '../deploy/aliyun/fast-git-objects.mjs';
+import { parseStageArgs } from '../deploy/aliyun/stage-production.mjs';
+
+test('ordinary staging and pushing include fast transport by default', () => {
+  assert.equal(parseStageArgs(['candidate']).fastTransport, true);
+  assert.equal(parseStageArgs(['candidate', '--push']).fastTransport, true);
+  assert.deepEqual(parseStageArgs(['candidate', '--push', '--fast-transport']), parseStageArgs(['candidate', '--push']));
+});
+
+test('rollback and plain verification leave fast transport disabled', () => {
+  assert.equal(parseStageArgs(['--rollback', '1234567', '--push']).fastTransport, false);
+  assert.equal(parseStageArgs(['candidate', '--verify-only']).fastTransport, false);
+  assert.equal(parseStageArgs(['candidate', '--verify-only', '--fast-transport']).fastTransport, true);
+  assert.throws(() => parseStageArgs(['--rollback', '1234567', '--fast-transport']), /Usage/);
+});
 
 test('fast transport includes one verified ordinary gzip object per non-baseline payload', async t => {
   const directory = await mkdtemp(path.join(tmpdir(), 'park-fast-transport-'));

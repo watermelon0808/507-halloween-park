@@ -114,7 +114,7 @@ verify-internal-k2.mjs供安装后的云端内部检查使用，不启动或修�
 
 ## 9. 正式服自动发布
 
-正式服从私有仓库的 `production` 分支读取已冻结的游戏包清单。向 `main` 推送开发代码和美术稿可以继续照常备份。`production` 已推送 S2 基线，清单包含 850 个文件。阿里云定时器启用后，每分钟检查分支，逐文件验证哈希，向 Git LFS 请求服务器缺少的文件。每个通过校验的候选版本放在独立目录。
+正式服从私有仓库的 `production` 分支读取已冻结的游戏包清单。向 `main` 推送开发代码和美术稿可以继续照常备份。`production` 保留 S2 基线，清单包含 850 个文件。阿里云定时器在上一轮结束后间隔一分钟检查分支。更新后的控制器逐文件验证哈希，优先复用本机文件与普通 Git 快传对象，其余文件从 Git LFS 获取。每个通过校验的候选版本放在独立目录。
 
 上线前在服务器内部测试入口、静态资源、模型下载和七人房间。检查通过后，切换 `current` 并重启游戏进程，再验证正式 HTTPS 和 WSS。公网验证失败会尝试恢复旧版本并复验。换版或回滚会让正在游玩的连接短暂中断。旧版文件保留在服务器上。
 
@@ -128,16 +128,17 @@ node deploy/aliyun/stage-production.mjs .runtime/world-v1-cloud/<BUILD> --push
 
 ### 私有生产分支快传
 
-Git LFS 从云主机下载较慢时，可以为候选包附带普通 Git gzip 对象。压缩对象与 LFS 指针都留在现有私有 `production` 分支，共用已配置的 GitHub SSH 访问。对象以内容 SHA256 命名，同一文件随多个版本发布时可复用 Git 对象。按需启用即可。
+正常发布默认附带普通 Git gzip 对象。压缩对象与 LFS 指针都留在现有私有 `production` 分支，共用已配置的 GitHub SSH 访问。对象以内容 SHA256 命名，同一文件随多个版本发布时可复用 Git 对象。旧命令中的 `--fast-transport` 仍可使用。
 
 ```powershell
 node deploy/aliyun/stage-production.mjs .runtime/world-v1-cloud/<BUILD> --verify-only --fast-transport
-node deploy/aliyun/stage-production.mjs .runtime/world-v1-cloud/<BUILD> --push --fast-transport
 ```
 
-第一条命令核对冻结包并报告压缩字节数，不写生产工作树。快传最多带 64 个对象，单个原始对象最多 64 MiB，总原始体积最多 128 MiB，压缩体积最多 32 MiB。超出预算的载荷仍通过 LFS 获取。
+上面的只读预检核对冻结包并报告压缩字节数。省略 `--fast-transport` 时，仅校验冻结包。回滚沿用旧版本清单。快传最多带 64 个对象，单个原始对象最多 64 MiB，总原始体积最多 128 MiB，压缩体积最多 32 MiB。超出预算的载荷仍通过 LFS 获取。
 
-启用前需将更新后的 `production.py` 通过现有授权通道安装到云主机的 `/srv/twilight-park/ops/production/`，并在发布任务空闲时替换。新控制器先校验 LFS 指针，再读取已认证提交中的 gzip 对象。解压长度和 SHA256 一致才写入原 LFS 缓存。缺失或损坏的快传对象走原 LFS 路径，候选验收和回滚继续使用现有流程。旧控制器可继续从同一个提交通过 LFS 部署。
+云端需要通过现有授权通道更新一次 `/srv/twilight-park/ops/production/production.py`，替换安排在发布任务空闲时。更新后，控制器先校验 LFS 指针，再读取已认证提交中的 gzip 对象。解压长度和 SHA256 一致才写入原 LFS 缓存。缺失或损坏的快传对象走原 LFS 路径，候选验收和回滚继续使用现有流程。旧控制器可继续从同一个提交通过 LFS 部署。
+
+常规 Git 网络操作每次限时两分钟，单次检查中的 Git LFS 下载合计限时七分钟。超时会结束本次传输，保留现网版本和已经校验的缓存，定时器下轮重新读取最新提交。候选准备好后会再核对生产分支，分支已更新时保留候选文件并等待下一轮。
 
 要通过 GitHub 恢复指定版本，将旧 `production` 提交的清单重新发布。历史提交会保留。
 

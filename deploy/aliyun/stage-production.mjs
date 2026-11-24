@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import { createReadStream } from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { cloudPayloadPath } from '../../tools/package-world-v1-cloud.mjs';
@@ -205,7 +205,7 @@ function rollbackRelease(revision) {
   return release;
 }
 
-function parseArgs(argv) {
+export function parseStageArgs(argv) {
   const options = { push: false, verifyOnly: false };
   for (let index = 0; index < argv.length; index += 1) {
     const value = argv[index];
@@ -224,7 +224,9 @@ function parseArgs(argv) {
     throw new Error('Usage: node deploy/aliyun/stage-production.mjs <cloud-package-directory> [--push | --verify-only] [--fast-transport]\n' +
       '   or: node deploy/aliyun/stage-production.mjs --rollback <production-commit> [--push]');
   }
-  return options;
+  // Existing read-only checks need no baseline checkout unless the caller
+  // asks for a fast transport estimate. Normal releases always include it.
+  return { ...options, fastTransport: options.fastTransport === true || (!options.rollback && !options.verifyOnly) };
 }
 
 function releaseReport(release, manifest) {
@@ -358,10 +360,12 @@ async function stage({ packagePath, rollback, push, verifyOnly, fastTransport })
   }
 }
 
-try {
-  const report = await stage(parseArgs(process.argv.slice(2)));
-  console.log(JSON.stringify(report, null, 2));
-} catch (error) {
-  console.error(error.message);
-  process.exitCode = 1;
+if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
+  try {
+    const report = await stage(parseStageArgs(process.argv.slice(2)));
+    console.log(JSON.stringify(report, null, 2));
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
 }
