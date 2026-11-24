@@ -10,7 +10,7 @@ const source=fs.readFileSync(new URL('../src/world-v1/client.js',import.meta.url
 const start=source.indexOf('  lakeView=api.world.lakeLife?'),end=source.indexOf('  buildMap();',start);
 assert.ok(start>=0&&end>start,'The final boot sequence changed; review this focused integration harness');
 const AsyncFunction=Object.getPrototypeOf(async()=>{}).constructor;
-const bootTail=new AsyncFunction('ctx',`const {api,stage,effects,npcActors,firstHands,playerArt,createLakeShowView,loadFishingView,$,self,now,buildMap}=ctx;let lakeView,fishingView,ready=false;\n${source.slice(start,end)+'  buildMap();'}\nreturn{ready,lakeView,fishingView};`);
+const bootTail=new AsyncFunction('ctx',`const {api,stage,effects,npcActors,firstHands,playerArt,createLakeShowView,loadFishingView,$,self,now,buildMap,mainParkOnly=false}=ctx;let lakeView,fishingView,ready=false;\n${source.slice(start,end)+'  buildMap();'}\nreturn{ready,lakeView,fishingView};`);
 const deferred=()=>{let resolve,reject;const promise=new Promise((a,b)=>{resolve=a;reject=b;});return{promise,resolve,reject};};
 function fixture(t,{character=true,lake=true,rejectPlayer=false}={}){
  const fish=deferred(),globalCompile=deferred(),enteredGlobal=deferred(),scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(),hidden=new THREE.Group();hidden.visible=false;
@@ -46,4 +46,11 @@ test('the player and final scene compile still run when optional lake/NPC system
 test('a failed required player compile keeps entry closed before hands and fishing are prepared',async t=>{
  const f=fixture(t,{rejectPlayer:true});await assert.rejects(bootTail(f.ctx),/controlled player compile rejection/);
  assert.equal(f.elements.get('#enter').disabled,true);assert.equal(f.order.includes('hands-compile'),false);assert.equal(f.order.includes('fishing-attached'),false);assert.equal(f.order.includes('map'),false);
+});
+
+test('main park entry opens after the player and greeter compile while distant activities are pending',async t=>{
+ const f=fixture(t);f.ctx.mainParkOnly=true;
+ const state=await bootTail(f.ctx);
+ assert.equal(state.ready,true);assert.equal(f.elements.get('#enter').disabled,false);
+ assert.deepEqual(f.order,['actor-compile','player-compile','hands-compile','map']);
 });

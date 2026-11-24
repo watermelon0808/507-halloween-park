@@ -3,6 +3,9 @@ import { constants, createReadStream } from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
+import { Writable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import { createGunzip } from 'node:zlib';
 import QRCode from 'qrcode';
 import { applyMainParkScope } from '../../src/world-v1/main-park-scope.js';
 import { cloudPayloadPath } from '../../tools/package-world-v1-cloud.mjs';
@@ -16,6 +19,7 @@ const qrFile = 'assets/world-v1/preview/join.png';
 const pageFile = 'public/world-v1.html';
 const staticOrigin = 'https://game.invalid';
 const baseline = path.join(root, '.runtime/world-v1-cloud/20261119S2-domain-20261124/cloud-deployment.json');
+const baselineRoot = path.dirname(baseline);
 const baselineDigest = '616430fb2c35702d4a43cf100b0d27856dc891d67367ca2754f2ed3fa65b36b4';
 const regions = ['common', 'sky', 'forest', 'underground', 'ocean', 'academy', 'ancient', 'anime'];
 const checksum = buffer => createHash('sha256').update(buffer).digest('hex');
@@ -37,9 +41,9 @@ function runtimePath(relative) {
   return relative;
 }
 
-async function runtimeFile(relative) {
+async function runtimeFile(relative, sourceRoot = root) {
   runtimePath(relative);
-  let current = root;
+  let current = sourceRoot;
   const parts = relative.split('/');
   for (const [index, part] of parts.entries()) {
     current = path.join(current, part);
@@ -49,6 +53,47 @@ async function runtimeFile(relative) {
     }
   }
   return current;
+}
+
+async function reuseModelGzip(model, output, baseByPath) {
+  const original = baseByPath.get(model.file);
+  const compressed = baseByPath.get(model.file + '.gz');
+  if (!compressed || !original || original.sha256 !== model.sha256 ||
+      original.bytes !== model.bytes || compressed.bytes >= model.bytes) return null;
+  let source;
+  try { source = await runtimeFile(compressed.file, baselineRoot); }
+  catch (error) {
+    if (error.code === 'ENOENT') return null;
+    throw error;
+  }
+  const destination = path.join(output, compressed.file);
+  await fs.copyFile(source, destination, constants.COPYFILE_EXCL);
+  if ((await fs.stat(destination)).size !== compressed.bytes || await digest(destination) !== compressed.sha256) {
+    throw new Error('Baseline gzip bytes differ from the pinned manifest: ' + compressed.file);
+  }
+  const hash = createHash('sha256');
+  let decodedBytes = 0;
+  const checkDecoded = new Writable({
+    write(chunk, _encoding, callback) {
+      decodedBytes += chunk.length;
+      if (decodedBytes > model.bytes) return callback(new Error('Baseline gzip exceeds the original model size'));
+      hash.update(chunk);
+      callback();
+    },
+  });
+  await pipeline(createReadStream(destination), createGunzip(), checkDecoded);
+  if (decodedBytes !== model.bytes || hash.digest('hex') !== model.sha256) {
+    throw new Error('Baseline gzip does not decode to the original model: ' + compressed.file);
+  }
+  // A package copy gives the uncompressed model a new timestamp. HTTP serves
+  // a sidecar only when its timestamp is at least as recent as the model.
+  const modelTime = (await fs.stat(path.join(output, model.file))).mtimeMs;
+  const stamp = Math.ceil(modelTime / 1000) + 1;
+  await fs.utimes(destination, stamp, stamp);
+  if ((await fs.stat(destination)).mtimeMs < modelTime) {
+    throw new Error('Baseline gzip is older than the packaged original: ' + compressed.file);
+  }
+  return { file: compressed.file, bytes: compressed.bytes, sha256: compressed.sha256 };
 }
 
 function assetPath(uri, relativeTo = '/') {
@@ -109,10 +154,12 @@ async function buildPackage(build, extras) {
     if (!(await fs.lstat(directory)).isDirectory()) throw new Error('Release directory must be real: ' + directory);
   }
   const output = path.join(outputParent, build);
+  if (!(await fs.lstat(baselineRoot)).isDirectory()) throw new Error('Pinned baseline directory must be real');
   const baseContents = await fs.readFile(baseline);
   if (checksum(baseContents) !== baselineDigest) throw new Error('Pinned production baseline manifest differs');
   const base = JSON.parse(baseContents);
   const retainedHashes = new Set(base.payloads.map(entry => entry.sha256));
+  const baseByPath = new Map(base.payloads.map(entry => [entry.file, entry]));
   const world = await readJson(await runtimeFile(worldFile));
   const ridesPath = 'assets/world-v1/rides/layout.json';
   const { rides: rideDefs } = await readJson(await runtimeFile(ridesPath));
@@ -167,6 +214,7 @@ async function buildPackage(build, extras) {
   ]);
   const registeredAssets = new Map([...world.assets, ...world.externalTextures].map(entry => [assetPath(entry.url), entry]));
   const rows = [];
+  const reusedModelGzip = { files: 0, bytes: 0, originalBytes: 0 };
   await fs.mkdir(output);
   for (const file of [...files, ...replacementFiles.keys()].sort()) {
     const destination = path.join(output, file);
@@ -186,7 +234,17 @@ async function buildPackage(build, extras) {
     }
     await fs.copyFile(source, destination, constants.COPYFILE_EXCL);
     if (await digest(destination) !== sha256) throw new Error('Asset changed during packaging: ' + file);
-    rows.push({ file, bytes, sha256 });
+    const model = { file, bytes, sha256 };
+    rows.push(model);
+    if (file.endsWith('.glb')) {
+      const compressed = await reuseModelGzip(model, output, baseByPath);
+      if (compressed) {
+        rows.push(compressed);
+        reusedModelGzip.files++;
+        reusedModelGzip.bytes += compressed.bytes;
+        reusedModelGzip.originalBytes += bytes;
+      }
+    }
   }
   const reportFile = path.join(output, 'cloud-deployment.json');
   const report = {
@@ -194,6 +252,7 @@ async function buildPackage(build, extras) {
     bytes: rows.reduce((total, row) => total + row.bytes, 0), payloads: rows,
     sourceCatalogAssets: openAssetIds.size + world.mainParkArchivedAssetIds.length,
     packagedCatalogAssets: openAssetIds.size, packagedSupportingAssets: supportingAssets.size,
+    reusedModelGzip,
   };
   await fs.writeFile(reportFile, encodedJson(report), { flag: 'wx' });
   try {
@@ -210,6 +269,7 @@ async function buildPackage(build, extras) {
     baselineBuild: base.build, baselineBytes: base.bytes,
     newObjects: newPayloads.size, newObjectBytes: [...newPayloads.values()].reduce((total, bytes) => total + bytes, 0),
     packagedCatalogAssets: openAssetIds.size, packagedSupportingAssets: supportingAssets.size,
+    reusedModelGzip,
   }, null, 2));
 }
 

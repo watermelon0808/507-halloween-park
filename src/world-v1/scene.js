@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {bootstrapAssetIds,arrivalAssetIds,shouldStreamRegion} from './load-plan.js';
+import {bootstrapAssetIds,mainParkBackgroundAssetIds,arrivalAssetIds,shouldStreamRegion} from './load-plan.js';
 import { Water } from 'three/addons/objects/Water.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { createSky } from '../sky.js';
@@ -201,11 +201,18 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   const sportsWashes=(world.quidditch?.art?.authoredWashes||[]).map(m=>({...m,position:m.game,mode:'night',candela:m.runtimeCandela,dayCandela:0,range:m.runtimeRange,landmark:true}));
   const candidates=[...(world.corrections?.lightMarkers||world.practicals?.lightMarkers||world.regions.flatMap(r=>r.lightMarkers||[])),...styleLights.map(l=>l.id?.startsWith('icon-')?{...l,landmark:true,candela:Math.min(220,l.candela*.05),dayCandela:l.dayCandela*.05}:l),...architectureLights,...sportsWashes,...(world.parkMarket?.lights||[])];
   for(const candidate of candidates){if(mainParkOnly&&(candidate.region==='sky'||candidate.id?.startsWith('icon-sky-')))continue;const l=calibrateOrdinaryLampMarker(candidate),p=l.game||l.position,mode=l.mode||'shared';lights.push({position:Array.isArray(p)?new THREE.Vector3(...p):new THREE.Vector3(p.x,p.y,p.z),color:l.color||'#e6ab65',intensity:mode==='day'?0:l.candela??140,day:mode==='night'?0:l.dayCandela??0,range:l.range||20,binding:l.binding,landmark:!!l.landmark,mode,ordinaryLamp:!!l.ordinaryLamp});}
-  const additions=world.seasonal?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons'];
   await Promise.all(bootstrapAssetIds(world).filter(id=>id!=='terrain-water').map(load));installWater(await waterPromise);spirits.setReducedMotion(reducedMotion);initialized=true;
   // A distant floating landmass needs its skyline as well as its underside.
   // These are Blender-derived LODs; nearby architecture keeps the full model.
   await Promise.all((world.distantLandmarks||[]).map(d=>load(d.assetId)));
+ }
+ async function loadBackgroundDetails(){
+  for(const id of mainParkBackgroundAssetIds(world)){
+   if(disposed)return;
+   try{await load(id);}catch(error){console.warn('Background model could not be prepared',id,error);}
+   // Give the browser a paint opportunity between background preparations.
+   await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));
+  }
  }
  async function loadArrival(region,extra=[]){await Promise.all(arrivalAssetIds(world,region,extra).map(load));}
  function getRegion(position){
@@ -296,5 +303,5 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  function stats(){return {postprocessing:post.stats(),refraction:refractions.stats(),streetLighting:streetLight.stats(),activeWashLights:washLights.filter(l=>l.visible&&l.intensity>0).length,spirits:spirits.stats(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],resourceMemory:{...modelMemory,textureSharing:templateTextures.stats(),scope:'Source BIN references detached after preparation; not measured process RSS or GPU memory freed.'},practicalsBound:boundFixtures.size,lightCandidates:lights.length,ordinaryLampLightCandidates:lights.filter(l=>l.ordinaryLamp).length,nightBlend,visibleLightSlots:lightPoolStats.slots,activePointLights:lightPoolStats.active,activeLandmarkLights:lightPoolStats.landmarks,ordinaryLampMaterials:ordinaryLampMaterials.size,shadowAnchorGame:sun.target.position.toArray(),shadowTexelMetres:[shadowGrid.texelX,shadowGrid.texelY],renderWork:{cameraRaycast:cameraRaycasts.stats(),reflection:reflectionUpdate?.stats(),ridePoseSamples,ridePoseSkips,spatialInstances:Object.fromEntries(spatialInstances),staticBatches:Object.fromEntries([...staticBatches].map(([id,b])=>[id,b.stats])),staticTransforms:Object.fromEntries(staticTransforms)},photoProps:{...photoVisibility,cameraProxies:Object.fromEntries([...photoCameraProxies].map(([id,p])=>[id,p.stats]))},atmosphere:Object.fromEntries([...atmospheres].map(([id,c])=>[id,c.stats()]))};}
  function lerpColor(a,b,t){return new THREE.Color(a).lerp(new THREE.Color(b),t);}
  function dispose(){if(disposed)return;disposed=true;cameraRaycasts.dispose();spirits.dispose();streetLight.dispose();refractions.dispose();for(const c of atmospheres.values())c.dispose();for(const b of staticBatches.values())b.dispose();for(const p of photoCameraProxies.values())p.dispose();post.dispose();sky.dispose();renderer.dispose();}
- return{sharedLightPool:true,renderer,compileAsync:post.compileAsync,scene,camera,init,load,loadArrival,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks,registerParadeLeader:spirits.registerLeader,setGuideTarget:spirits.setGuideTarget};
+ return{sharedLightPool:true,renderer,compileAsync:post.compileAsync,scene,camera,init,load,loadArrival,loadBackgroundDetails,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks,registerParadeLeader:spirits.registerLeader,setGuideTarget:spirits.setGuideTarget};
 }

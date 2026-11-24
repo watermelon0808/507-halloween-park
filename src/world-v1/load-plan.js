@@ -1,8 +1,16 @@
+// These models are still loaded in the main park, after the gate is usable.
+const mainParkBackground = new Set(['seasonal','ride-carousel','life-common','spirits','ambient-spirits-f']);
+
 // First entry keeps the actual entrance, operating scenery and skyline.
 // Remote activities are loaded when a visitor chooses or reaches that region.
-export function bootstrapAssetIds(world){
+export function bootstrapAssetIds(world,{includeBackground=false}={}){
  const ids=['terrain-base','terrain-structures','terrain-water','common','ride-carousel','landscape',...(world.seasonal?['practicals','corrections','seasonal']:['practicals','corrections','festival','icons']),...(world.life?.components?.includes('life-common')?['life-common']:[]),...(world.streets?.components?.includes('street-common')?['street-common']:[]),...(world.spirits?['spirits']:[]),...(world.park?.components?.includes('arrival-landmarks')?['arrival-landmarks']:[]),...(world['ambient-spirits-f']?['ambient-spirits-f']:[]),...(world.distantLandmarks||[]).map(d=>d.assetId),...(world.skyWorld?.bootstrapAssets||[])];
- const known=new Set(world.assets.map(a=>a.id));return[...new Set(ids)].filter(id=>known.has(id));
+ const known=new Set(world.assets.map(a=>a.id));return[...new Set(ids)].filter(id=>known.has(id)&&(includeBackground||world.parkScope?.id!=='main'||!mainParkBackground.has(id)));
+}
+export function mainParkBackgroundAssetIds(world){
+ if(world.parkScope?.id!=='main')return [];
+ const active = new Set(bootstrapAssetIds(world,{includeBackground:true}));
+ return [...mainParkBackground].filter(id=>active.has(id));
 }
 export function arrivalAssetIds(world,region,extra=[]){
  const known=new Set(world.assets.map(a=>a.id));

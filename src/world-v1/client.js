@@ -16,8 +16,6 @@ import {queuedRideFor} from './ride-display.js';
 import {createChaseCameraProbe} from './chase-camera.js';
 import { createSkeleton } from '../avatar.js';
 import { loadPlayerArt } from './player-art.js';
-import { loadSkeletonArt } from '../skeleton-art.js';
-import { loadBroomArt } from '../broom-model.js';
 import { loadFishingView, getFishingPose } from '../fishing-view.js';
 import { createRideAudio } from '../ride-audio.js';
 import { WORLD_V1_DATA } from './terrain-data.js';
@@ -509,6 +507,10 @@ function updateNPCs(dt,time){
 }
 function frame(t){
  if(!$('#notice').hidden&&t>=noticeExpiresAt)$('#notice').hidden=true;
+ if(!ready&&(!api||api.world.parkScope?.id==='main')){
+  // Keep the loader responsive while model decoding, uploads and shader work run.
+  frameTimer.update(t);frameAt=t;requestAnimationFrame(frame);return;
+ }
  const frameStart=cpu.start();cpu.record('frameInterval',Math.max(0,t-frameAt));let segment=frameStart;
  frameTimer.update(t);const dt=Math.max(0,frameTimer.getDelta());frameDelta=dt;frameAt=t;const time=now();frameCount++;if(t-fpsAt>1000){fps=Math.round(frameCount*1000/(t-fpsAt));fpsAt=t;frameCount=0;}
  // Full self snapshots can arrive in a burst. Reconcile the newest once per
@@ -560,7 +562,8 @@ async function boot(){
  try{
   const response=await fetch('/api/world');if(!response.ok)throw new Error('场景目录不可用');api=await response.json();if(!api.world?.regions?.length)throw new Error('场景清单不完整');api.npcs||=[];
   if(api.rideDefs)api.world.rides=api.rideDefs;
-  if(api.world.parkScope?.id==='main'){
+  const mainParkOnly=api.world.parkScope?.id==='main';
+  if(mainParkOnly){
    $('#park-build').textContent='TWILIGHT PARK / 主院区试玩 · '+api.world.build;
    $('#park-entry-scope').textContent='月蚀之夜 · 主院区';
    $('#map-title').textContent='主院区导览';
@@ -573,21 +576,32 @@ async function boot(){
    const playerReady=loadPlayerArt({renderer:stage.renderer}).then(art=>{playerArt=art;firstHands=art.createFirstPerson(stage.camera);broomView=firstHands.broomView;});
    const sceneryReady=stage.init(api.world);castView=await loadParkCastView({stage,world:api.world,npcs:api.npcs});namedArt={createActor:n=>namedFactories.get(n.characterId||n.id)?.createActor(n)||null,cloneProp:(id,kind)=>namedFactories.get(id)?.cloneProp(id,kind)||null};
   const interactionReady=Promise.all([api.world.parkMarket&&loadParkMarketView(stage.scene,api.world.parkMarket).then(view=>marketView=view),loadElementCombatView({stage,world:api.world}).then(v=>combatView=v),loadIndoorGamesGView({stage,world:api.world,deferInitial:true}).then(v=>indoorGView=v)]);
-   await Promise.all([playerReady,sceneryReady,interactionReady,loadSkeletonArt({renderer:stage.renderer}),loadBroomArt({renderer:stage.renderer}),effects.loadArt(),castView?.loadServices(entranceStaff(api.npcs,api.world.park?.arrivalSpawn))]);stage.spiritsLayout=api.world.spirits;createNPCs();activityView=createVisitorActivitiesView({stage,art:namedArt,getNPC:id=>npcActors.get(id)?.avatar,getPlayerHand:id=>{const avatar=id===self?.id&&firstPerson&&!photographCamera?firstHands:actors.get(id)?.avatar;return avatar?{position:avatar.getHandPosition('right',new THREE.Vector3()),quaternion:avatar.getHandQuaternion('right',new THREE.Quaternion())}:null;}});
+   await Promise.all([playerReady,sceneryReady,interactionReady,effects.loadArt(),castView?.loadServices(entranceStaff(api.npcs,api.world.park?.arrivalSpawn))]);stage.spiritsLayout=api.world.spirits;createNPCs();activityView=createVisitorActivitiesView({stage,art:namedArt,getNPC:id=>npcActors.get(id)?.avatar,getPlayerHand:id=>{const avatar=id===self?.id&&firstPerson&&!photographCamera?firstHands:actors.get(id)?.avatar;return avatar?{position:avatar.getHandPosition('right',new THREE.Vector3()),quaternion:avatar.getHandQuaternion('right',new THREE.Quaternion())}:null;}});
   indoorGView?.setMuted($('#mute').checked);
-  lakeView=api.world.lakeLife?createLakeShowView(stage.scene):null;await lakeView?.prewarm(stage,stage.camera,stage.scene);
-  await effects.prewarm(stage,stage.camera);
+  lakeView=api.world.lakeLife?createLakeShowView(stage.scene):null;
+  const prepareShows=async()=>{
+   await lakeView?.prewarm(stage,stage.camera,stage.scene);
+   await effects.prewarm(stage,stage.camera);
+  };
+  const prepareFishing=async()=>{
+   fishingView=await loadFishingView({scene:stage.scene,renderer:stage.renderer,getState:()=>({myId:self?.id,time:now()})});
+  };
+  if(!mainParkOnly)await prepareShows();
   const character=[...npcActors.values()].find(n=>n.avatar)?.avatar.group;
   if(character)await stage.compileAsync(character,stage.camera,stage.scene);
    await stage.compileAsync(playerArt.prototype,stage.camera,stage.scene);
    await stage.compileAsync(firstHands.group,stage.camera,stage.scene);
-  fishingView=await loadFishingView({scene:stage.scene,renderer:stage.renderer,getState:()=>({myId:self?.id,time:now()})});
   // Include live derived ghosts and hidden night-light pools, which are outside
   // individual glTF warmup scopes. Compilation also visits hidden scene nodes.
-  await stage.compileAsync(stage.scene,stage.camera);
+  if(!mainParkOnly){await prepareFishing();await stage.compileAsync(stage.scene,stage.camera);}
   $('.load-bar i').style.width='100%';$('#load-text').textContent='场景与人物已准备好';$('#enter').disabled=false;$('#enter').textContent='进入乐园';ready=true;
   buildMap();
   $('#enter').onclick=async()=>{if(!ready)return;const request=++entryRequest;audio.unlock();fireworksAudio.unlock();indoorView?.unlock();indoorGView?.unlock();$('#enter').disabled=true;$('#enter').textContent='正在入园';try{const connection=await connect();if(request!==entryRequest||!sessionIdentity.isCurrent(connection)||self?.id!==connection.ownId)return;playing=true;$('#loading').hidden=true;document.body.classList.add('playing');stage.stream(new THREE.Vector3(self.position.x,self.position.y,self.position.z)).catch(console.error);$('#game').focus();}catch(error){if(request!==entryRequest||error.code==='SESSION_SUPERSEDED')return;notify(error.message,8000);$('#load-text').textContent=error.message;$('#enter').disabled=false;$('#enter').textContent='重新连接';}};
+  if(mainParkOnly)requestAnimationFrame(()=>setTimeout(()=>{
+   stage.loadBackgroundDetails().catch(error=>console.warn('Background scenery preparation failed',error));
+   prepareShows().catch(error=>console.warn('Show preparation failed',error));
+   prepareFishing().catch(error=>console.warn('Fishing preparation failed',error));
+  },0));
   if(params.has('review')){
    window.worldV1Review={cpu,cameraStats:()=>({time:cameraSampleTime,firstPerson,position:stage.camera.position.toArray(),rotation:stage.camera.quaternion.toArray(),seat:cameraSampleSeat,ride:cameraSampleRide,look:rideCamera.stats(),ignoredVehicle:rideVehicle?.name||null,collision:chaseCamera.stats(),cameraSide,followDistance,recallOpacity:recallOpacityDrawn,action:predicted?.action}),async loadAll(){await stage.stream(new THREE.Vector3(0,4,-400),true);return stage.stats();},setCamera(position,target){reviewCamera={position:new THREE.Vector3(...position),target:new THREE.Vector3(...target)};},clearCamera(){reviewCamera=null;lastCamera=false;},setDay(mode){dayMode=mode;},stats:()=>({...stage.stats(),parkCast:castView?.stats(),combat:network?.combat,quidditch:network?.quidditch,indoor:predicted?.indoorGames,indoorG:predicted?.indoorGamesG,lake:lakeView?.stats(),namedNPCs:network?.namedNPCs,activities:network?.activities,effects:effects.getStats(),cpu:cpu.stats(),fps,ready,playing,session:sessionIdentity.stats(),self:predicted,npcs:api.npcs.length,presentation:{position:prediction.presentation(),bodyYaw:actors.get(self?.id)?.yaw,camera:stage.camera.position.toArray(),prediction:prediction.stats(),clock:worldClock.stats()},controls:{yaw,pitch,firstPerson,pointerLocked:document.pointerLockElement===$('#game'),dragging:!!lookDrag,pointerLockFailed}}),stage,effects,send,enter:()=>$('#enter').click()};
    window.worldV1Review.motionSample=()=>({sampleAt:performance.now(),position:predicted?.position?{...predicted.position}:null,velocity:predicted?.velocity?{...predicted.velocity}:null,updatedAt:predicted?.updatedAt,grounded:predicted?.grounded,blocked:predicted?.blocked,action:predicted?.action?{id:predicted.action.id,kind:predicted.action.kind,requestId:predicted.action.requestId,startAt:predicted.action.startAt,effectAt:predicted.action.effectAt,endAt:predicted.action.endAt}:null,prediction:prediction.stats(),clock:worldClock.stats(),presentation:{...prediction.presentation()},cameraCollision:chaseCamera.stats(),cameraOcclusion:cameraSoftFade.stats()});
