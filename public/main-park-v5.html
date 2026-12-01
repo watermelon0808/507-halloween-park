@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172338">
+  <title>暮光乐园 · 主园区昼夜漫游</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/src/main-park-v5/map.css">
+  <script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <canvas id="park" aria-label="主园区三维地图，拖动查看，WASD 移动" tabindex="0"></canvas>
+  <nav aria-label="地图视角">
+    <strong>暮光乐园</strong>
+    <select id="view" aria-label="观景位置">
+      <option value="entrance">入口广场</option><option value="parterre">入口花坛</option>
+      <option value="street">暮光大街</option><option value="plaza">湖前广场</option>
+      <option value="tables">擂台近景</option><option value="lake">环湖栈道</option>
+      <option value="hoop">飞行环</option><option value="rides">西游乐区</option>
+      <option value="highland">高地区方向</option><option value="coaster">过山车</option>
+      <option value="wardrobe">月影换装室</option><option value="fitting">换装室内景</option>
+      <option value="fireworks">湖岸夜秀</option><option value="aerial">全园俯视</option>
+    </select>
+    <button id="day" type="button">白昼</button><button id="night" type="button">万圣夜</button>
+  </nav>
+  <p id="help">拖动环顾 · WASD 移动 · R / F 升降</p>
+  <output id="loading" role="status">正在打开主园区…</output>
+  <script type="module" src="/src/main-park-v5/map.js"></script>
+</body>
+</html>

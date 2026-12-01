@@ -1,0 +1,303 @@
+{
+  "coordinateSource": "output/main-park-v5/ride-scale-review/s13-grid-measurements.json",
+  "scope": "Independent attraction and sky assets from this V5 workshop. Earlier park geometry is excluded.",
+  "assets": {
+    "ferris-v04.glb": {
+      "source": "output/main-park-v5/production-art/ferris/workshop/ferris-study-v04.glb",
+      "url": "/assets/world-v1/main-park-v5/attractions/ferris-v04.glb",
+      "sha256": "bc7092af89f62ba74aa454e572af9d7d6055ed5dd23ebc65aa79be6ffaf4c777",
+      "bytes": 10657428
+    },
+    "carousel.glb": {
+      "source": "output/main-park-v5/asset-generation/carousel/workshop/carousel-mechanical.glb",
+      "url": "/assets/world-v1/main-park-v5/attractions/carousel.glb",
+      "sha256": "40d081f41786ca3e56a19f2333505a7dc41759c12f8fc807781cc1319d8a9fa2",
+      "bytes": 8832764
+    },
+    "pirate.glb": {
+      "source": "output/main-park-v5/asset-generation/pirate/workshop/pirate-cross-axle-study.glb",
+      "url": "/assets/world-v1/main-park-v5/attractions/pirate.glb",
+      "sha256": "b8bb846428509e7572b3c590abe233fe1747d67f07e5eb69936a884d5813fd02",
+      "bytes": 7034368
+    },
+    "drop-tower.glb": {
+      "source": "output/main-park-v5/asset-generation/drop-tower/workshop/drop-tower-mechanical.glb",
+      "url": "/assets/world-v1/main-park-v5/attractions/drop-tower.glb",
+      "sha256": "e1c662e8b619d63e710088182acda08ec724fed37a9c6cb2a378046bbfb3ccc8",
+      "bytes": 6330260
+    },
+    "flight-ring-v02.glb": {
+      "source": "output/main-park-v5/asset-generation/flight-ring/blender-refined-v02-precise/flight-ring-refined.glb",
+      "url": "/assets/world-v1/main-park-v5/attractions/flight-ring-v02.glb",
+      "sha256": "0b3e98d7893f37631dbe18b83c7d2a6c7739ab85e7a49009c9c73c8cc21706d3",
+      "bytes": 1293740
+    },
+    "sky-v01.glb": {
+      "source": "output/main-park-v5/asset-generation/floating-island/v5-background-preview-v01/isles-and-dragon-tripo.glb",
+      "url": "/assets/world-v1/main-park-v5/attractions/sky-v01.glb",
+      "sha256": "913623b74e806f5b7127eb66494c879307b7a6c0b4539281385efdedec1f3dbf",
+      "bytes": 2516860
+    },
+    "coaster-v04.glb": {
+      "source": "assets/production/main-park-v5/attractions/coaster/coaster-editable-v04.blend",
+      "generator": "assets/production/main-park-v5/attractions/coaster/build-coaster.py",
+      "selectedArt": "output/main-park-v5/concepts/s10-night.png",
+      "sha256": "0d1937921dc4521a6ce7cefb7be176b012653104d431e3cb648ebb25c2661ec5",
+      "bytes": 720084,
+      "url": "/assets/world-v1/main-park-v5/attractions/coaster-v04.glb"
+    }
+  },
+  "reserved": "Eight S13 survey markers with new queue lanes only",
+  "ferrisLightMounts": {
+    "url": "/assets/world-v1/main-park-v5/attractions/ferris-light-mounts.json",
+    "sha256": "f062c6c035044018900b7268bb7d3371496672865fabe338c9dfef8d4b22ef81",
+    "bytes": 20196,
+    "sourceModelSha256": "bc7092af89f62ba74aa454e572af9d7d6055ed5dd23ebc65aa79be6ffaf4c777",
+    "generator": "assets/production/main-park-v5/attractions/ferris/sample-workshop-light-mounts.mjs"
+  },
+  "placements": [
+    {
+      "id": "carousel",
+      "title": "旋转木马",
+      "centerGameMetres": [
+        -27,
+        4.064,
+        -19
+      ],
+      "status": "installed-new-ride",
+      "model": "carousel.glb",
+      "dimensions": {
+        "eaveDiameterM": 27.71,
+        "maxHeightM": 18.38
+      }
+    },
+    {
+      "id": "pirate",
+      "title": "海盗船",
+      "centerGameMetres": [
+        -84,
+        4.064,
+        -58
+      ],
+      "status": "installed-new-ride",
+      "model": "pirate.glb",
+      "dimensions": {
+        "spanX": 20.981,
+        "topM": 17.32,
+        "spanZ": 19.65
+      }
+    },
+    {
+      "id": "drop",
+      "title": "跳楼机",
+      "centerGameMetres": [
+        -108,
+        4.064,
+        -95
+      ],
+      "status": "installed-new-ride",
+      "model": "drop-tower.glb",
+      "dimensions": {
+        "towerHeightM": 46.65,
+        "strokeM": 36.2291
+      }
+    },
+    {
+      "id": "coaster",
+      "title": "过山车",
+      "centerGameMetres": [
+        -171,
+        4.064,
+        -183
+      ],
+      "status": "installed-new-ride",
+      "model": "coaster-v04.glb",
+      "dimensions": {
+        "liftCrestM": 48,
+        "actualRailLengthM": 760.026,
+        "inversionTiltsDeg": [
+          0,
+          0,
+          42
+        ],
+        "supports": 51
+      }
+    },
+    {
+      "id": "ferris",
+      "title": "摩天轮",
+      "centerGameMetres": [
+        89,
+        4.064,
+        -460
+      ],
+      "status": "installed-new-ride",
+      "model": "ferris-v04.glb",
+      "dimensions": {
+        "maxModelHeightM": 98.526,
+        "wheelDiameterM": 87.0375
+      }
+    },
+    {
+      "id": "pendulum",
+      "title": "夜魇大摆锤",
+      "centerGameMetres": [
+        -81,
+        4.064,
+        -144
+      ],
+      "status": "reserved-plot-and-boarding-queue",
+      "model": null,
+      "dimensions": {
+        "queueLaneWidthM": 1.84,
+        "boardingWidthM": 10.1,
+        "boardingDepthM": 3.5
+      }
+    },
+    {
+      "id": "carpet",
+      "title": "星纹魔毯",
+      "centerGameMetres": [
+        -28,
+        4.064,
+        -144
+      ],
+      "status": "reserved-plot-and-boarding-queue",
+      "model": null,
+      "dimensions": {
+        "queueLaneWidthM": 1.84,
+        "boardingWidthM": 10.1,
+        "boardingDepthM": 3.5
+      }
+    },
+    {
+      "id": "octopus",
+      "title": "深海章鱼",
+      "centerGameMetres": [
+        28,
+        4.064,
+        -144
+      ],
+      "status": "reserved-plot-and-boarding-queue",
+      "model": null,
+      "dimensions": {
+        "queueLaneWidthM": 1.84,
+        "boardingWidthM": 10.1,
+        "boardingDepthM": 3.5
+      }
+    },
+    {
+      "id": "jets",
+      "title": "幽灵喷气机",
+      "centerGameMetres": [
+        81,
+        4.064,
+        -144
+      ],
+      "status": "reserved-plot-and-boarding-queue",
+      "model": null,
+      "dimensions": {
+        "queueLaneWidthM": 1.84,
+        "boardingWidthM": 10.1,
+        "boardingDepthM": 3.5
+      }
+    },
+    {
+      "id": "tower",
+      "title": "星雾观景塔",
+      "centerGameMetres": [
+        -81,
+        4.064,
+        -196
+      ],
+      "status": "reserved-plot-and-boarding-queue",
+      "model": null,
+      "dimensions": {
+        "queueLaneWidthM": 1.84,
+        "boardingWidthM": 10.1,
+        "boardingDepthM": 3.5
+      }
+    },
+    {
+      "id": "balloon",
+      "title": "月光热气球",
+      "centerGameMetres": [
+        -28,
+        4.064,
+        -196
+      ],
+      "status": "reserved-plot-and-boarding-queue",
+      "model": null,
+      "dimensions": {
+        "queueLaneWidthM": 1.84,
+        "boardingWidthM": 10.1,
+        "boardingDepthM": 3.5
+      }
+    },
+    {
+      "id": "ghostcar",
+      "title": "幽灵探险车",
+      "centerGameMetres": [
+        28,
+        4.064,
+        -196
+      ],
+      "status": "reserved-plot-and-boarding-queue",
+      "model": null,
+      "dimensions": {
+        "queueLaneWidthM": 1.84,
+        "boardingWidthM": 10.1,
+        "boardingDepthM": 3.5
+      }
+    },
+    {
+      "id": "glider",
+      "title": "夜翼滑翔",
+      "centerGameMetres": [
+        81,
+        4.064,
+        -196
+      ],
+      "status": "reserved-plot-and-boarding-queue",
+      "model": null,
+      "dimensions": {
+        "queueLaneWidthM": 1.84,
+        "boardingWidthM": 10.1,
+        "boardingDepthM": 3.5
+      }
+    }
+  ],
+  "flightRing": {
+    "model": "flight-ring-v02.glb",
+    "centerGameMetres": [
+      0,
+      16.064,
+      -56
+    ]
+  },
+  "sky": {
+    "model": "sky-v01.glb",
+    "centersGameMetres": [
+      [
+        -147,
+        120,
+        -243
+      ],
+      [
+        148,
+        160,
+        -275
+      ],
+      [
+        -200,
+        210,
+        -349
+      ],
+      [
+        91,
+        260,
+        -470
+      ]
+    ]
+  }
+}
