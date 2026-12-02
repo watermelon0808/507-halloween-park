@@ -67,5 +67,6 @@
 4. **保护项回归**：两浏览器同房、独立移动、换装互见、刷新重进在 B1 通过（`output/507-004/regression-B1-two/result.json`）。五项乘坐购票—运行—下车在 B1 全通过（`output/507-004/regression-B1-rides3/ride-flow.json`：木马 100→97、海盗船 97→91、跳楼机 91→85、过山车与摩天轮同样完成下车）。两次失败经历均为我在测试中途重启 8944，不是玩法缺陷，已在交付说明中区分。
 5. **围墙材质与夜间补光**：墙身改 1024² 可平铺石材三件套（albedo/roughness/normal，2 m 平铺，世界盒式投影），近景不再是平色；门廊加两盏冷色低强度补光，出生点夜间前景可读。实拍 `output/507-004/wall/wall-views/wall-east-close-{day,night}.png`、`gate-from-spawn-night.png`。
 6. **接合核对报告**：`output/507-004/INTEGRATION-B1.md`。13 台设施位置与台面高度与 S13 一致；未发现第二套外壳；最差机位广场南 4,285 draw call / 2,225 万三角形 / 19 FPS。
+7. **门内「泥地」修正**：门西 10.7×6.3 m 抬升步道几何与走面都对，问题在材质——包内 `Channelled limestone` 用的是 96 px 深棕贴图。改为借用墙体石材三件套（克隆贴图、2 m 一块、底色 #b3ab9d），资产包未动。[前后实拍](../output/507-004/integration/patch-a.jpg) · 测试 `tests/world-v1-main-park-paths-view.test.mjs`。
 
 
