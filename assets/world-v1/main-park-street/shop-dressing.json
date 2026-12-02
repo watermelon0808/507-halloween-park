@@ -12,12 +12,19 @@
    "top": 8.42,
    "thickness": 0.34
   },
+  "stringCourse": {
+   "height": 0.22,
+   "thickness": 0.22
+  },
+  "roofCornice": {
+   "height": 0.55,
+   "thickness": 0.45
+  },
   "pilaster": {
    "width": 0.44,
-   "thickness": 0.2,
-   "top": 8.42
+   "thickness": 0.2
   },
-  "note": "Plinth, shopfront cornice and corner pilasters only: the shop shells are authored blocks and their upper floors stay as modelled."
+  "note": "Stone bands and pilasters only, derived from the measured shop bounds; the authored shells keep their own windows and roof."
  },
  "shops": [
   {
@@ -27,7 +34,26 @@
    "zFrom": -86.1,
    "zTo": -69.9,
    "heightTop": 20.6,
-   "groundY": 4.06
+   "groundY": 4.06,
+   "bands": [
+    {
+     "kind": "plinth",
+     "y0": 4.06,
+     "y1": 4.98,
+     "thickness": 0.16
+    },
+    {
+     "kind": "shopfront-cornice",
+     "y0": 7.95,
+     "y1": 8.42,
+     "thickness": 0.34
+    }
+   ],
+   "pilaster": {
+    "width": 0.44,
+    "thickness": 0.2,
+    "top": 18.6
+   }
   },
   {
    "id": "shop-tailor-h2",
@@ -36,7 +62,26 @@
    "zFrom": -111,
    "zTo": -95,
    "heightTop": 13.8,
-   "groundY": 4.06
+   "groundY": 4.06,
+   "bands": [
+    {
+     "kind": "plinth",
+     "y0": 4.06,
+     "y1": 4.98,
+     "thickness": 0.16
+    },
+    {
+     "kind": "shopfront-cornice",
+     "y0": 7.95,
+     "y1": 8.42,
+     "thickness": 0.34
+    }
+   ],
+   "pilaster": {
+    "width": 0.44,
+    "thickness": 0.2,
+    "top": 11.8
+   }
   },
   {
    "id": "shop-apothecary-h2",
@@ -45,7 +90,26 @@
    "zFrom": -61.1,
    "zTo": -44.9,
    "heightTop": 14.1,
-   "groundY": 4.06
+   "groundY": 4.06,
+   "bands": [
+    {
+     "kind": "plinth",
+     "y0": 4.06,
+     "y1": 4.98,
+     "thickness": 0.16
+    },
+    {
+     "kind": "shopfront-cornice",
+     "y0": 7.95,
+     "y1": 8.42,
+     "thickness": 0.34
+    }
+   ],
+   "pilaster": {
+    "width": 0.44,
+    "thickness": 0.2,
+    "top": 12.1
+   }
   },
   {
    "id": "shop-books-h2",
@@ -54,7 +118,26 @@
    "zFrom": -85.8,
    "zTo": -70.2,
    "heightTop": 17.3,
-   "groundY": 4.06
+   "groundY": 4.06,
+   "bands": [
+    {
+     "kind": "plinth",
+     "y0": 4.06,
+     "y1": 4.98,
+     "thickness": 0.16
+    },
+    {
+     "kind": "shopfront-cornice",
+     "y0": 7.95,
+     "y1": 8.42,
+     "thickness": 0.34
+    }
+   ],
+   "pilaster": {
+    "width": 0.44,
+    "thickness": 0.2,
+    "top": 15.3
+   }
   },
   {
    "id": "shop-curios-h2",
@@ -63,7 +146,26 @@
    "zFrom": -61.1,
    "zTo": -45.2,
    "heightTop": 13.9,
-   "groundY": 4.06
+   "groundY": 4.06,
+   "bands": [
+    {
+     "kind": "plinth",
+     "y0": 4.06,
+     "y1": 4.98,
+     "thickness": 0.16
+    },
+    {
+     "kind": "shopfront-cornice",
+     "y0": 7.95,
+     "y1": 8.42,
+     "thickness": 0.34
+    }
+   ],
+   "pilaster": {
+    "width": 0.44,
+    "thickness": 0.2,
+    "top": 11.9
+   }
   },
   {
    "id": "shop-lanterns-h2",
@@ -72,24 +174,30 @@
    "zFrom": -111.1,
    "zTo": -94.9,
    "heightTop": 13.7,
-   "groundY": 4.06
+   "groundY": 4.06,
+   "bands": [
+    {
+     "kind": "plinth",
+     "y0": 4.06,
+     "y1": 4.98,
+     "thickness": 0.16
+    },
+    {
+     "kind": "shopfront-cornice",
+     "y0": 7.95,
+     "y1": 8.42,
+     "thickness": 0.34
+    }
+   ],
+   "pilaster": {
+    "width": 0.44,
+    "thickness": 0.2,
+    "top": 11.7
+   }
   }
  ],
  "summary": {
   "shops": 6,
-  "plinth": {
-   "height": 0.92,
-   "thickness": 0.16
-  },
-  "cornice": {
-   "bottom": 7.95,
-   "top": 8.42,
-   "thickness": 0.34
-  },
-  "pilaster": {
-   "width": 0.44,
-   "thickness": 0.2,
-   "top": 8.42
-  }
+  "bands": 12
  }
 }

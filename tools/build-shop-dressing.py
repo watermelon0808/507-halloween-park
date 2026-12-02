@@ -99,23 +99,23 @@ for shop in plan['shops']:
         box(min(x_from, x_to), max(x_from, x_to), z_from, z_to, y_from, y_to)
 
     face_out = face + (-0.001 * side)
-    # Plinth: proud of the wall, from the pavement into the wall.
-    if side == 1:
-        band(face, face + PLINTH['thickness'], GROUND, GROUND + PLINTH['height'], z0, z1)
-    else:
-        band(face, face - PLINTH['thickness'], GROUND, GROUND + PLINTH['height'], z0, z1)
-    # Shopfront cornice, above the signage.
-    if side == 1:
-        band(face, face + CORNICE['thickness'], CORNICE['bottom'], CORNICE['top'], z0 - 0.12, z1 + 0.12)
-    else:
-        band(face, face - CORNICE['thickness'], CORNICE['bottom'], CORNICE['top'], z0 - 0.12, z1 + 0.12)
-    # Corner pilasters, drawn from the pavement to the cornice top.
+    # Bands come from the plan, so the number of courses is data, not code. The
+    # plinth is flush at its ends; the courses above it overhang the corners a bit.
+    for course in shop['bands']:
+        thickness = course['thickness']
+        overhang = 0.0 if course['kind'] == 'plinth' else 0.12
+        if side == 1:
+            band(face, face + thickness, course['y0'], course['y1'], z0 - overhang, z1 + overhang)
+        else:
+            band(face, face - thickness, course['y0'], course['y1'], z0 - overhang, z1 + overhang)
+    # Corner pilasters, from the pavement to their own top (just under the roof).
     for edge_z in (z0 + PILASTER['width'] / 2, z1 - PILASTER['width'] / 2):
         za, zb = edge_z - PILASTER['width'] / 2, edge_z + PILASTER['width'] / 2
+        top = shop['pilaster']['top']
         if side == 1:
-            band(face, face + PILASTER['thickness'], GROUND, CORNICE['top'], za, zb)
+            band(face, face + PILASTER['thickness'], GROUND, top, za, zb)
         else:
-            band(face, face - PILASTER['thickness'], GROUND, CORNICE['top'], za, zb)
+            band(face, face - PILASTER['thickness'], GROUND, top, za, zb)
 
 bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
 bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
