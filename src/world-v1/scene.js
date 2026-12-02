@@ -449,7 +449,12 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   spirits.update(time,nightBlend,camera.position,parade,mainPark?(player.parkPickups??[]):null);
   streetLight.update(nightBlend,camera.position);
   for(const n of waterFallbacks)n.visible=wet||quality==='low';
-  if(water){water.visible=!wet&&quality!=='low';water.material.uniforms.time.value=((time%10000)+10000)%10000*.38;water.material.uniforms.sunColor.value.copy(sun.color).multiplyScalar(lerp(1,.95,nightBlend));water.material.uniforms.waterColor.value.set(lerpColor('#17343a','#25465c',nightBlend));}
+  if(water){water.visible=!wet&&quality!=='low';water.material.uniforms.time.value=((time%10000)+10000)%10000*.38;
+   // Three's Water takes its base colour from sunColor rather than waterColor, and the
+   // day sun here is warm (#ffe9cd) - which is why the lake read muddy brown over the
+   // shallow basin. Feed it a cool sky tint instead, and keep a teal body colour.
+   water.material.uniforms.sunColor.value.set(lerpColor('#9dc4e6','#41608c',nightBlend)).multiplyScalar(lerp(1,.95,nightBlend));
+   water.material.uniforms.waterColor.value.set(lerpColor('#22525e','#25465c',nightBlend));}
   sampleRides(time,rideStates);
   for(const l of lights)if(l.binding){const pack=ridePacks.get(l.binding.ride);l.node||=pack&&nodeNamed(pack.gltf.scene,l.binding.node);if(l.node){const p=l.binding.localPosition;l.position.set(p.x,p.y,p.z);l.node.localToWorld(l.position);}}
   const distance=l=>l.position.distanceToSquared(camera.position),byDistance=(a,b)=>distance(a)-distance(b);
