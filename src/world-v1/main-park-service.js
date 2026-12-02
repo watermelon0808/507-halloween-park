@@ -47,9 +47,28 @@ export function installMainParkMarket(data,layout){
 // The park wall is the visible boundary the producer asked for. Its survey and
 // collision come from one record (assets/world-v1/main-park-wall/layout.json),
 // so what the player sees and what stops them are the same wall.
+// The brief asks that nothing leaks at 12 m or below: the stone is only 2.6 m high,
+// so every wall collider also gets an invisible air barrier above it. Flying over
+// the wall is not a route out of the park.
+export const MAIN_PARK_WALL_AIR_CEILING = 12;
+function withAirBarrier(colliders){
+ return colliders.flatMap(collider=>{
+  const b=collider.gameBounds;
+  if(!b)return [collider];
+  return [collider,{
+   ...collider,
+   id:`${collider.id}:air`,
+   // From the wall's own base to the ceiling: on a hillside the stone top can be
+   // well above 12 m, and a barrier hung above it would leave a gap underneath.
+   gameBounds:{...b,minY:b.minY,maxY:MAIN_PARK_WALL_AIR_CEILING},
+   air:true,
+  }];
+ });
+}
+
 export function installMainParkWall(data,wall){
  const colliders=Array.isArray(wall?.colliders)?wall.colliders:[];
- data.environment.colliders.push(...colliders);
+ data.environment.colliders.push(...withAirBarrier(colliders));
  // Lanterns share the park's existing pooled lighting instead of adding a
  // second lighting system; the layout records where each luminaire is.
  const lights=Array.isArray(wall?.lights)?wall.lights:[];
@@ -119,7 +138,7 @@ export function installMainParkRideGlow(data,glow){
 export function installMainParkWallRun(data,run){
  const colliders=Array.isArray(run?.colliders)?run.colliders:[];
  const lights=Array.isArray(run?.lights)?run.lights:[];
- data.environment.colliders.push(...colliders);
+ data.environment.colliders.push(...withAirBarrier(colliders));
  if(lights.length){
   data.world.parkMarket??={};
   data.world.parkMarket.lights=[...(data.world.parkMarket.lights??[]),...lights];

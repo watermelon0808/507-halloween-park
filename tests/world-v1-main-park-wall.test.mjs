@@ -78,12 +78,12 @@ test('the west run closes the flank from the gate corner to the coaster', () => 
   const run = data.world.mainParkWall.runs[0];
   assert.equal(run.id, 'west-1');
   assert.equal(run.url, '/assets/world-v1/main-park-wall/perimeter-west.glb');
-  assert.ok(Math.abs(run.lengthM - 170.5) < 0.1);
-  assert.equal(run.colliders, 15);
+  assert.ok(Math.abs(run.lengthM - 160.5) < 0.1, 'the run now stops at z=-135 to clear the coaster');
+  assert.equal(run.colliders, 14, '160.5 m at 12 m a collider');
   assert.equal(run.lights, 7);
   assert.equal(data.world.parkMarket.lights.length, layout.lights.length + 7, 'its lamps join the pool the front already filled');
   // Walking into it from inside is blocked anywhere along the run.
-  for (const z of [20, 0, -40, -90, -140]) {
+  for (const z of [20, 0, -40, -90, -130]) {
     const blocked = resolveWorldStep({x: -176, y: 4.0, z}, {x: -180, y: 4.0, z}, env).blocked;
     assert.equal(blocked, true, `west wall stops a walk at z=${z}`);
   }
@@ -96,7 +96,7 @@ test('the west run is continuous and its colliders meet the south front', () => 
   const north = sorted[0].gameBounds.maxZ;
   assert.ok(Math.abs(north - 25.5) < 1.0, 'the run starts at the entrance corner');
   const south = sorted.at(-1).gameBounds.minZ;
-  assert.ok(Math.abs(south + 145) < 12, 'the run ends where the coaster footprint begins');
+  assert.ok(Math.abs(south + 135) < 12, 'the run ends where the coaster track first reaches past the wall');
   for (let i = 1; i < sorted.length; i++) {
     const gap = sorted[i - 1].gameBounds.minZ - sorted[i].gameBounds.maxZ;
     assert.ok(gap <= 0.05, 'no gap between wall colliders');

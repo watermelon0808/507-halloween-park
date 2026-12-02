@@ -20,7 +20,7 @@ function enclosed() {
 
 // The wall line the five records draw, in order, walking the loop.
 const RING = [
-  [-178, 25.5], [178, 25.5], [178, -480], [-222, -480], [-222, -145], [-178, -145],
+  [-178, 25.5], [178, 25.5], [178, -480], [-222, -480], [-222, -135], [-178, -135],
 ];
 
 function outwardSample(a, b, f) {
