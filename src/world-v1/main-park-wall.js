@@ -25,3 +25,9 @@ export function loadMainParkWall(scene, wall, stage) {
 export function loadMainParkForum(scene, forum, stage) {
   return loadAuthored(scene, forum, stage, 'main-park-forum');
 }
+
+// The shore revetment is a thin stone skin over the lake bank; it carries no
+// collision, so it only needs to be drawn.
+export function loadMainParkShore(scene, shore, stage) {
+  return loadAuthored(scene, shore, stage, 'main-park-shore');
+}

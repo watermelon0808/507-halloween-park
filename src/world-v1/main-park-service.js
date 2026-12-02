@@ -92,6 +92,17 @@ export function installMainParkForum(data,forum){
  };
 }
 
+// The lake bank in front of the boardwalk is a bare mud slope; this lays a stone
+// waterline over it. It is a visual skin only - the terrain stays the walk surface
+// and nothing is added to collision.
+export function installMainParkShore(data,shore){
+ data.world.mainParkShore={
+  url:'/assets/world-v1/main-park-shore/revetment.glb',
+  cells:shore?.cells?.length??0,
+  bandY:[shore?.band?.low??null,shore?.band?.high??null],
+ };
+}
+
 export function createMainParkRoom(walletBook={balances:new Map(),receipts:new Map(),transaction:fn=>fn()}){
  return {economy:createParkEconomy({wallets:walletBook.balances}),walletBook,walletSeats:new Map(),boss:createParkBoss()};
 }
