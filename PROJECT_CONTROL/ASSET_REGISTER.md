@@ -4,6 +4,10 @@
 
 ## 507-ART-001　月蚀双塔门楼候选
 
+外部资产逐件使用稳定编号。拟选、已取得、Blender 派生、实机验证和获准使用各自记实。[第三方资产登记与候选](../THIRD_PARTY_ASSETS.md) 集中维护作者、商品和许可链接、AI 限制、获取日期、原始规格、优化版本、实际使用位置及审核状态。下方首轮门楼候选的来源和哈希继续对应原交付件。
+
+G01 是首次取得的第三方试片材料。Rob Tuytel 的 White Sandstone Blocks 02（Poly Haven，CC0）于 2026-12-02 用于独立两塔外墙试片；已在 Blender 和 Three.js 对版，执行方建议保留首轮石灰岩。其他分区素材仍在选型。 [G01 昼夜对照](../output/507-ART-001-material-study/runtime/gate-stone-comparison.jpg)
+
 来源为 S01／S02 定稿、冻结 Tripo V03 的轮廓控制和本轮 Blender 实体重建。运行 GLB 为 19,065,580 字节，SHA-256 为 `56eb467948f27e54e45a5c645a447cdf054e72496c6755742a0d226a1ffbbda3`。23 个网格节点、20 种材质、15 张嵌入式 1024 像素 PBR 图。GLB 与原母本分开登记，已完成独立预览、自检，待总监和制作人审核。[候选母本与来源](../output/507-ART-001/model/model-notes.md) · [模型规格及校验值](../output/507-ART-001/model/model-statistics.json)
 
 ## 文件索引与既有台账

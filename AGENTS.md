@@ -10,7 +10,15 @@
 - 单独记录方案、占位或候选、已导出、已接入、已实测、总监审核和制作人验收。临时模型始终按占位或候选管理。功能通过、资产通过和制作人验收各自登记。
 - 每阶段依次完成任务下达、范围核对、开发、执行团队自检、总监审核和制作人验收。验收回填 [REVIEW_LOG](PROJECT_CONTROL/REVIEW_LOG.md) 后才可开下一阶段。修改要求返回当前阶段，交付复查证据后重新送审。
 - 若总监方案有技术问题，向总监提交可复现现象、测量或代码证据、对原目标影响、可达成相同标准的替代方案和回退路径。关键取舍等制作人决定。
-- 当前只授权现状盘点、只读实机截图和交接文件。新功能、资产制作、场景与模型修改全部暂停。交接完成后等待 ChatGPT 项目总监下达第一阶段任务，阶段授权以项目控制记录为准。
+- 首轮交接已通过。目前授权精修 507-ART-001 门楼独立候选。入口广场、暮光大街和环湖区域可研究和登记资产，场景施工仍按后续阶段任务执行。
+
+### 第三方美术资产
+
+开工时同时读取根目录的 [第三方资产规范与候选清单](THIRD_PARTY_ASSETS.md)。优先复用能够达到定稿质量的成熟资产，在 Blender 作专业二次加工；承担项目识别度的核心造型按定稿定制。该规则取代一律从零建模或一律经过即梦／Tripo 的制作要求。
+
+- 获取前逐件核实具体商品的价格、作者、许可证、AI 输入限制、交付格式、复杂度和风格。需要登录、手动领取或付款时，将准确商品页交制作人操作。禁止自行购买。带 NoAI 或其他禁止生成式输入条款的文件及受限图像不得送入相应生成工具。
+- 优先采用 GLB、glTF、Blender、FBX 和可转为实时材质的完整 PBR 通道。在独立副本校准比例、材质、LOD、实例和纹理开销。UE 专用文件须先核实跨引擎授权及可转换数据，再在 Three.js 验证。
+- 第三方素材取得后登记来源、作者、许可凭证、取得日期、原格式、优化版本、使用位置和署名要求。推进至接入须提交昼夜同机位实拍与性能证据；批量替换、覆盖冻结版和正式发布按制作人授权执行。
 
 用户于 2026-11-30 明确调整发布流程。日常修改、修复、打包和试玩默认在本地进行。只有用户明确要求“发布”“上线”或“同步到网站”时，才推送 production 分支或切换 denghaonan.cn 的正式版本。问网址、反馈问题、完成本地验收及 GitHub 开发备份均不触发上线。
 
@@ -28,7 +36,7 @@ The user's approved direction is a dark, eerie Halloween park with seven distinc
 
 For game UI work, also read the project `DESIGN.md`, which applies selected awesome-design reference principles to the park's own visual identity. It is a UI guide, not a replacement for Blender asset production or the pending overall scene review.
 
-- Author and refine every new or replacement visible 3D asset in Blender before integrating it: architecture, rides, terrain, plants, characters, furniture and props. Preserve editable `.blend` sources and export game-ready GLB. Reusable assets may be instanced throughout the park.
+- Prepare every new or replacement visible 3D asset in Blender before integration, whether licensed or custom-built. Preserve editable derivatives and export game-ready GLB within the asset's license. Reusable assets may be instanced throughout the park.
 - Existing runtime-generated art is legacy prototype content. Keep the playable prototype working during replacement; do not label it final Blender-authored art. Exporting an unchanged placeholder through Blender does not satisfy the requested art improvement.
 - Blender scripts may automate modeling and repetitive operations. Inspect actual geometry, UVs, materials and rendered views, then revise the result. A successful script, export or test is not visual approval.
 - Distinguish an authored draft, style review, visual approval, verified export and integrated runtime asset in the manifest. `integrated-legacy` assets need review against the new direction. Never mark an unreviewed item approved.
