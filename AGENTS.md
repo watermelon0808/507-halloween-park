@@ -1,5 +1,19 @@
 # Game art production rules
 
+## 三方协同与阶段冻结
+
+自 2026 年 12 月 2 日起，项目采用三方协同。用户为项目制作人，作最终创意决策、批准范围及变更、验收成果。ChatGPT 为项目总监，负责整体策划、美术指导、技术路线、任务拆解与质量审核。Codex 为开发执行团队，负责技术实现、资产制作、实机自检与提交证据。
+
+开工前先读 [PROJECT_CONTROL](PROJECT_CONTROL/PROJECT_VISION.md) 下的七份控制文件。阶段任务、范围、验收标准和接棒人以 [TASK_LIST](PROJECT_CONTROL/TASK_LIST.md) 与 [HANDOFF](PROJECT_CONTROL/HANDOFF.md) 的有效记录为准。美术以 [ART_DIRECTION](PROJECT_CONTROL/ART_DIRECTION.md) 登记的最新确认基线为准。发生冲突时，保留旧记录，按制作人最新明确决定执行。其余适用的源文件、版权、测试、版本备份和正式发布规则继续适用。
+
+- 按制作人确认的美术方向和已授权的任务范围执行。改变美术方向、扩大范围或修改已验收成果前，提交影响与回退说明，经总监审核及制作人批准后再做。
+- 单独记录方案、占位或候选、已导出、已接入、已实测、总监审核和制作人验收。临时模型始终按占位或候选管理。功能通过、资产通过和制作人验收各自登记。
+- 每阶段依次完成任务下达、范围核对、开发、执行团队自检、总监审核和制作人验收。验收回填 [REVIEW_LOG](PROJECT_CONTROL/REVIEW_LOG.md) 后才可开下一阶段。修改要求返回当前阶段，交付复查证据后重新送审。
+- 若总监方案有技术问题，向总监提交可复现现象、测量或代码证据、对原目标影响、可达成相同标准的替代方案和回退路径。关键取舍等制作人决定。
+- 当前只授权现状盘点、只读实机截图和交接文件。新功能、资产制作、场景与模型修改全部暂停。交接完成后等待 ChatGPT 项目总监下达第一阶段任务，阶段授权以项目控制记录为准。
+
+用户于 2026-11-30 明确调整发布流程。日常修改、修复、打包和试玩默认在本地进行。只有用户明确要求“发布”“上线”或“同步到网站”时，才推送 production 分支或切换 denghaonan.cn 的正式版本。问网址、反馈问题、完成本地验收及 GitHub 开发备份均不触发上线。
+
 The current asset review begins with first-year Harry in his Gryffindor uniform. Work on one asset through visual approval before the next. The user’s five production categories are characters, world environment assets, architecture, interactive models and effects. Keep network, server and district work for separate requests. Use the existing Nimbus only to fit Harry’s hands, legs and gown. Nimbus is second in the review queue. For each subject inspect two or three relevant works from threejs.cc, retain the agreed film reference, and deliver editable Blender work, textures, a tested runtime derivative, neutral and project-light views, and motion evidence where applicable. See the independent [Harry review](assets/production/player-harry-nimbus-k/harry-01/attempt20/README.md).
 
 On 2026-11-19 the user explicitly requested installing the Blender Lab MCP from https://www.blender.org/lab/mcp-server/ and using the connected live Blender for model refinement. The configured `blender` MCP is the official Lab v1.0.3 (`blmcp`), not the similarly named ahujasid community project. Its runtime is `C:/Users/ROG/Desktop/GPT SKILL LIST/_runtimes/blender-lab-mcp`, with standard MCP SDK caller `mcp_call.py` and root `Blender-MCP.ps1` start/status entry. Live authoring is authorized on new collections/scenes and saved working copies; preserve the user's open data and existing production masters. Keep the add-on on 127.0.0.1:9876. Use the installed Blender core/material/rig/QA skills, actual geometry and day/night views; a connected MCP is not art approval. Heavy independent checks may still use headless Blender. Preserve the current T3 skeleton player and public service unless a separately verified gameplay/asset update is requested.
