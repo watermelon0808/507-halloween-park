@@ -64,6 +64,8 @@
 1. **围墙夜间**：塔侧墩与每 24 m 一墩加铸铁灯 15 盏，发光玻璃 + 共用灯光池点光（塔侧 55 cd/12 m，其余 42 cd/10 m），灯位与碰撞同在 wall layout。实拍 `output/507-004/wall/wall-views/gate-from-spawn-night.png`。墙仍为 11,982 三角形。
 2. **接合核对**：13 台设施与主要地标位置、台面高度与 S13 一致；未发现第二套完整外壳。最差机位为广场南望 BOSS，4,285 draw call / 2,225 万三角形 / 19 FPS；主街北 4,957 call。[核对记录](../output/507-004/INTEGRATION-B1.md)
 3. **「牌楼错别字」澄清**：`court.glb` 字母网格 16,296 三角形，与「中央 BOSS 擂台」逐数吻合（「播台」为 18,384）；重跑母本工具输出 SHA256 与线上完全一致；单件渲染对照字形上部为「雨」。判定为低分辨率误读，不改资产。[对照图](../output/507-004/boss-fix/sign-lettering.png)
-4. **保护项回归**：两浏览器同房、独立移动、换装互见、刷新重进在 B1 通过（`output/507-004/regression-B1-two/result.json`）。
+4. **保护项回归**：两浏览器同房、独立移动、换装互见、刷新重进在 B1 通过（`output/507-004/regression-B1-two/result.json`）。五项乘坐购票—运行—下车在 B1 全通过（`output/507-004/regression-B1-rides3/ride-flow.json`：木马 100→97、海盗船 97→91、跳楼机 91→85、过山车与摩天轮同样完成下车）。两次失败经历均为我在测试中途重启 8944，不是玩法缺陷，已在交付说明中区分。
+5. **围墙材质与夜间补光**：墙身改 1024² 可平铺石材三件套（albedo/roughness/normal，2 m 平铺，世界盒式投影），近景不再是平色；门廊加两盏冷色低强度补光，出生点夜间前景可读。实拍 `output/507-004/wall/wall-views/wall-east-close-{day,night}.png`、`gate-from-spawn-night.png`。
+6. **接合核对报告**：`output/507-004/INTEGRATION-B1.md`。13 台设施位置与台面高度与 S13 一致；未发现第二套外壳；最差机位广场南 4,285 draw call / 2,225 万三角形 / 19 FPS。
 
 
