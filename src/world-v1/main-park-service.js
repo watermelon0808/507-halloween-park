@@ -50,9 +50,17 @@ export function installMainParkMarket(data,layout){
 export function installMainParkWall(data,wall){
  const colliders=Array.isArray(wall?.colliders)?wall.colliders:[];
  data.environment.colliders.push(...colliders);
+ // Lanterns share the park's existing pooled lighting instead of adding a
+ // second lighting system; the layout records where each luminaire is.
+ const lights=Array.isArray(wall?.lights)?wall.lights:[];
+ if(lights.length){
+  data.world.parkMarket??={};
+  data.world.parkMarket.lights=[...(data.world.parkMarket.lights??[]),...lights];
+ }
  data.world.mainParkWall={
   url:'/assets/world-v1/main-park-wall/wall-front.glb',
   colliders:colliders.length,
+  lights:lights.length,
   openingMeters:wall?.design?.openingM||14,
   lengthMeters:wall?.summary?.lengthM??null,
   closed:false,
