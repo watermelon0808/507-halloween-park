@@ -67,6 +67,23 @@ export function installMainParkWall(data,wall){
  };
 }
 
+// The forum is the Ø28 m paving the S13 plan asks for, with the six card tables
+// at r=8 m. Its walk surface and table colliders come from the same plan file as
+// the mesh, so what the player stands on and what stops them do not drift apart.
+export function installMainParkForum(data,forum){
+ const colliders=Array.isArray(forum?.colliders)?forum.colliders:[];
+ const walkSurfaces=Array.isArray(forum?.walkSurfaces)?forum.walkSurfaces:[];
+ data.environment.colliders.push(...colliders);
+ data.environment.walkSurfaces.push(...walkSurfaces);
+ data.world.mainParkForum={
+  url:'/assets/world-v1/main-park-boss/forum.glb',
+  colliders:colliders.length,
+  walkSurfaces:walkSurfaces.length,
+  tables:forum?.tables?.length??0,
+  radiusMeters:forum?.design?.radiusM??null,
+ };
+}
+
 export function createMainParkRoom(walletBook={balances:new Map(),receipts:new Map(),transaction:fn=>fn()}){
  return {economy:createParkEconomy({wallets:walletBook.balances}),walletBook,walletSeats:new Map(),boss:createParkBoss()};
 }

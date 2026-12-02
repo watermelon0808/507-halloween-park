@@ -1,18 +1,27 @@
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 
-// The park wall is surveyed stone: its GLB is authored in game metres, so the
-// scene places it at the origin and relies on the collider record from
-// assets/world-v1/main-park-wall/layout.json for everything the player touches.
-export async function loadMainParkWall(scene,wall,stage){
- const gltf=await new GLTFLoader().loadAsync(wall.url);
- const root=gltf.scene;
- root.name='main-park-wall';
- root.traverse(node=>{
-  if(!node.isMesh)return;
-  node.castShadow=true;
-  node.receiveShadow=true;
- });
- await stage?.compileAsync?.(root,stage.camera,scene);
- scene.add(root);
- return root;
+// Surveyed, metre-space assets: the GLB is authored in game coordinates, so the
+// scene places it at the origin and relies on the layout record for everything
+// the player stands on or bumps into.
+async function loadAuthored(scene, asset, stage, name) {
+  const gltf = await new GLTFLoader().loadAsync(asset.url);
+  const root = gltf.scene;
+  root.name = name;
+  root.traverse(node => {
+    if (!node.isMesh) return;
+    node.castShadow = true;
+    node.receiveShadow = true;
+  });
+  await stage?.compileAsync?.(root, stage.camera, scene);
+  scene.add(root);
+  return root;
+}
+
+export function loadMainParkWall(scene, wall, stage) {
+  return loadAuthored(scene, wall, stage, 'main-park-wall');
+}
+
+// The forum is the paved circle and the six card tables around the throne.
+export function loadMainParkForum(scene, forum, stage) {
+  return loadAuthored(scene, forum, stage, 'main-park-forum');
 }
