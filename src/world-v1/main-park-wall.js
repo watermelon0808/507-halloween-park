@@ -18,7 +18,9 @@ async function loadAuthored(scene, asset, stage, name) {
 }
 
 export function loadMainParkWall(scene, wall, stage) {
-  return loadAuthored(scene, wall, stage, 'main-park-wall');
+  // The entrance front plus any plain perimeter runs recorded alongside it.
+  const runs = (wall.runs || []).map(run => loadAuthored(scene, run, stage, `main-park-wall-${run.id}`));
+  return Promise.all([loadAuthored(scene, wall, stage, 'main-park-wall'), ...runs]);
 }
 
 // The forum is the paved circle and the six card tables around the throne.

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {resolveWorldStep} from '../src/world-v1/game-rules.js';
-import {installMainParkWall} from '../src/world-v1/main-park-service.js';
+import {installMainParkWall,installMainParkWallRun} from '../src/world-v1/main-park-service.js';
 
 const asset = name => new URL(`../assets/world-v1/main-park-wall/${name}`, import.meta.url);
 const layout = JSON.parse(readFileSync(asset('layout.json'), 'utf8'));
@@ -65,4 +65,41 @@ test('the wall does not cross the gate structure or the street', () => {
     const b = collider.gameBounds;
     assert.ok(b.minX >= 24.5 || b.maxX <= -24.5, `collider ${collider.id} intrudes into the gate opening`);
   }
+});
+
+const west = JSON.parse(readFileSync(asset('perimeter-west.json'), 'utf8'));
+
+test('the west run closes the flank from the gate corner to the coaster', () => {
+  const data = world();
+  installMainParkWall(data, layout);
+  installMainParkWallRun(data, west);
+  const env = data.environment;
+  assert.equal(data.world.mainParkWall.runs.length, 1);
+  const run = data.world.mainParkWall.runs[0];
+  assert.equal(run.id, 'west-1');
+  assert.equal(run.url, '/assets/world-v1/main-park-wall/perimeter-west.glb');
+  assert.ok(Math.abs(run.lengthM - 170.5) < 0.1);
+  assert.equal(run.colliders, 15);
+  assert.equal(run.lights, 7);
+  assert.equal(data.world.parkMarket.lights.length, layout.lights.length + 7, 'its lamps join the pool the front already filled');
+  // Walking into it from inside is blocked anywhere along the run.
+  for (const z of [20, 0, -40, -90, -140]) {
+    const blocked = resolveWorldStep({x: -176, y: 4.0, z}, {x: -180, y: 4.0, z}, env).blocked;
+    assert.equal(blocked, true, `west wall stops a walk at z=${z}`);
+  }
+  // Walking along it inside stays free.
+  assert.equal(resolveWorldStep({x: -176, y: 4.0, z: -20}, {x: -176, y: 4.0, z: -60}, env).blocked, false);
+});
+
+test('the west run is continuous and its colliders meet the south front', () => {
+  const sorted = [...west.colliders].sort((a, b) => b.gameBounds.maxZ - a.gameBounds.maxZ);
+  const north = sorted[0].gameBounds.maxZ;
+  assert.ok(Math.abs(north - 25.5) < 1.0, 'the run starts at the entrance corner');
+  const south = sorted.at(-1).gameBounds.minZ;
+  assert.ok(Math.abs(south + 145) < 12, 'the run ends where the coaster footprint begins');
+  for (let i = 1; i < sorted.length; i++) {
+    const gap = sorted[i - 1].gameBounds.minZ - sorted[i].gameBounds.maxZ;
+    assert.ok(gap <= 0.05, 'no gap between wall colliders');
+  }
+  assert.equal(qa.triangles > 0, true);
 });

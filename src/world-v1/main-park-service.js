@@ -113,6 +113,28 @@ export function installMainParkRideGlow(data,glow){
  data.world.mainParkRideGlow={lights:lights.length};
 }
 
+// Plain perimeter runs (the flanks that are not the bespoke entrance front).
+// A run carries its own colliders, lights and mesh URL, so a new flank is one
+// record and one file, and the loop record tracks what is still open.
+export function installMainParkWallRun(data,run){
+ const colliders=Array.isArray(run?.colliders)?run.colliders:[];
+ const lights=Array.isArray(run?.lights)?run.lights:[];
+ data.environment.colliders.push(...colliders);
+ if(lights.length){
+  data.world.parkMarket??={};
+  data.world.parkMarket.lights=[...(data.world.parkMarket.lights??[]),...lights];
+ }
+ data.world.mainParkWall??={url:'/assets/world-v1/main-park-wall/wall-front.glb',colliders:0,lights:0,closed:false};
+ const id=run?.segments?.[0]?.id??'run';
+ const url=`/assets/world-v1/main-park-wall/${id==='west-1'?'perimeter-west':id}.glb`;
+ data.world.mainParkWall.runs=[...(data.world.mainParkWall.runs??[]),{
+  id,url,lengthM:run?.design?.lengthM??null,colliders:colliders.length,lights:lights.length,
+  remainingRuns:run?.summary?.remainingRuns??[],
+ }];
+ data.world.mainParkWall.closed=!!run?.summary?.closedLoop;
+ return data.world.mainParkWall;
+}
+
 export function createMainParkRoom(walletBook={balances:new Map(),receipts:new Map(),transaction:fn=>fn()}){
  return {economy:createParkEconomy({wallets:walletBook.balances}),walletBook,walletSeats:new Map(),boss:createParkBoss()};
 }
