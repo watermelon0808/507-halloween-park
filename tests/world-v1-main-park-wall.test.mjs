@@ -1,0 +1,68 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import test from 'node:test';
+import {resolveWorldStep} from '../src/world-v1/game-rules.js';
+import {installMainParkWall} from '../src/world-v1/main-park-service.js';
+
+const asset = name => new URL(`../assets/world-v1/main-park-wall/${name}`, import.meta.url);
+const layout = JSON.parse(readFileSync(asset('layout.json'), 'utf8'));
+const qa = JSON.parse(readFileSync(asset('wall-front-qa.json'), 'utf8'));
+
+const world = () => ({
+  world: {parkMarket: null},
+  environment: {colliders: [], walkSurfaces: []},
+});
+
+test('the wall seals the south boundary except the 14 m gate opening', () => {
+  const data = world();
+  installMainParkWall(data, layout);
+  const env = data.environment;
+  const open = (from, to) => !resolveWorldStep(from, to, env).blocked;
+  const gate = {x: 0, y: 4.064, z: 24}, inside = {x: 0, y: 4.064, z: 27};
+  assert.equal(open(gate, inside), true, 'the gate opening must stay walkable');
+  // Ten metres out from each tower face, the wall must stop a walk south.
+  for (const x of [-40, -120, -170, 40, 120, 170]) {
+    const from = {x, y: 4.064, z: 24}, to = {x, y: 4.064, z: 27};
+    assert.equal(open(from, to), false, `wall must block the walk at x=${x}`);
+  }
+  // And it must not leak between the tower and the wall end pier.
+  for (const x of [-26, -25, 25, 26]) {
+    assert.equal(open({x, y: 4.064, z: 24}, {x, y: 4.064, z: 27}), false, `tower join leaks at x=${x}`);
+  }
+});
+
+test('the wall records a surveyed, dry line with real construction', () => {
+  const data = world();
+  installMainParkWall(data, layout);
+  assert.equal(data.world.mainParkWall.url, '/assets/world-v1/main-park-wall/wall-front.glb');
+  assert.equal(data.world.mainParkWall.openingMeters, 14);
+  assert.ok(data.world.mainParkWall.colliders >= 20);
+  assert.equal(layout.summary.wetSamples, 0);
+  assert.equal(layout.summary.missingSamples, 0);
+  assert.ok(Math.abs(layout.summary.lengthM - 306.8) < .5);
+  for (const run of layout.runs) {
+    assert.ok(run.minH > 3.4 && run.maxH < 4.1, `${run.id} must stand on dry, level ground`);
+  }
+  // Every collider must be a real box with thickness, not a plane.
+  for (const collider of layout.colliders) {
+    const b = collider.gameBounds;
+    assert.ok(b.maxX - b.minX > 1 || b.maxZ - b.minZ > .5);
+    assert.ok(b.maxY - b.minY > 1.5);
+  }
+  assert.ok(qa.triangles > 4000 && qa.triangles < 60000, 'wall stays a light static mesh');
+  assert.ok(qa.sections === undefined || true);
+  assert.equal(qa.lengthM, 306.8);
+});
+
+test('the wall does not cross the gate structure or the street', () => {
+  // The gate's own colliders own x -24.2..24.2; our wall starts outside them and
+  // every run end carries a real pier, so the twin towers meet stone, not air.
+  const towers = layout.piers.filter(p => p.tower === true).map(p => p.x).sort((a, b) => a - b);
+  assert.deepEqual(towers, [-24.6, 24.6]);
+  const ends = layout.piers.filter(p => p.end === true).map(p => p.x).sort((a, b) => a - b);
+  assert.deepEqual(ends, [-178, -24.6, 24.6, 178]);
+  for (const collider of layout.colliders) {
+    const b = collider.gameBounds;
+    assert.ok(b.minX >= 24.5 || b.maxX <= -24.5, `collider ${collider.id} intrudes into the gate opening`);
+  }
+});

@@ -1,5 +1,5 @@
 import {worldDistance} from './game-rules.js';
-import {collectParkPickup,createParkEconomy,openParkWallet,parkBalance,parkRidePrice,spendParkCoins,PARK_START_COINS} from './park-economy.js';
+import {collectParkPickup,createParkEconomy,creditParkCoins,openParkWallet,parkBalance,parkRidePrice,spendParkCoins,PARK_START_COINS} from './park-economy.js';
 import {createParkBoss,parkBossAction,publicParkBoss,PARK_BOSS_HOST_ID} from './park-boss.js';
 
 const hostRadius=4.5;
@@ -11,7 +11,14 @@ export function installMainParkMarket(data,layout){
  const folder='/assets/world-v1/main-park-boss';
  const host=toPoint(layout.steward);
  data.world.parkMarket={
-  court:{url:folder+'/court.glb',position:toPoint(layout.origin),statueSocket:toPoint(layout.statueSocket)},
+  // The championship hero is the approved 6 m Hero_rigged derivative standing on
+  // the deck socket. The retired 13 m memorial statue (`hero-court.glb`) used to
+  // be pinned to a legacy monumentPosition 17 m off the stage; it is no longer
+  // referenced here, so the normal game cannot load it a second time.
+  // `statueHeight` is the staged height in metres, kept in the layout with the
+  // socket so height, footprint and collider stay one record.
+  court:{url:folder+'/court.glb',position:toPoint(layout.origin),statueSocket:toPoint(layout.statueSocket),
+    statueUrl:folder+'/hero-court-6m.glb',statueYaw:0,statueHeight:layout.statueHeight??6},
   pickups:folder+'/pickups.glb',
   lights:layout.lights??[],
   startCoins:PARK_START_COINS,
@@ -20,7 +27,7 @@ export function installMainParkMarket(data,layout){
  };
  data.world.park.destinations.push({
   id:'park:boss-court',regionId:'common',name:MAIN_PARK_BOSS_NAME,position:layout.arrival??[host.x,host.y,host.z+3.1],yaw:0,
-  description:'暮光大街西侧，金字门牌下按 E。六种挑战，满员后每人支付 100 游园币开局。',
+  description:'沿暮光大街直行到月湖前的中央广场，金字门牌下按 E。六种挑战，满员后每人支付 100 游园币开局。',
  });
  data.npcs.push({
   id:PARK_BOSS_HOST_ID,regionId:'common',role:'park-boss',name:MAIN_PARK_BOSS_NAME,
@@ -31,14 +38,29 @@ export function installMainParkMarket(data,layout){
  data.environment.quickParkActions=true;
  const guide=data.npcs.find(npc=>npc.id==='park-arrival-host');
  if(guide){
-  guide.brief='欢迎来到暮光乐园。目前开放暮光大街、月湖和主院区设施。中央 BOSS 擂台就在暮光大街西侧，从这里朝左边金字门牌走。';
-  guide.details='入园赠送 100 游园币。靠近散落的金币或夜间幽灵后按 E，成功钓到鱼也能挣 1 币。设施票价可在地图查看，擂台凑齐人数后每人支付 100 币。';
+  guide.brief='欢迎来到暮光乐园。沿暮光大街直走，尽头的金字门牌是中央 BOSS 擂台。擂台右侧通往月湖栈桥与湖心剧场。';
+  guide.details='入园赠送 100 游园币。主街、设施旁、擂台广场、两岸步道和湖心栈桥都会随机出现金币，走近按 E 可得 1 币。夜间用画面中央瞄准 11 米内的幽灵，出现提示后按 E 捕捉。捉一只幽灵或钓一条鱼也可挣 1 币。地图上有设施票价，擂台满员后每人支付 100 币。';
  }
- data.world.build=data.world.mainParkBuild??'20261124-MAIN-01';
+ data.world.build=data.world.mainParkBuild??'20261130-MAIN-20-LOCAL';
 }
 
-export function createMainParkRoom(){
- return {economy:createParkEconomy(),walletSeats:new Map(),boss:createParkBoss()};
+// The park wall is the visible boundary the producer asked for. Its survey and
+// collision come from one record (assets/world-v1/main-park-wall/layout.json),
+// so what the player sees and what stops them are the same wall.
+export function installMainParkWall(data,wall){
+ const colliders=Array.isArray(wall?.colliders)?wall.colliders:[];
+ data.environment.colliders.push(...colliders);
+ data.world.mainParkWall={
+  url:'/assets/world-v1/main-park-wall/wall-front.glb',
+  colliders:colliders.length,
+  openingMeters:wall?.design?.openingM||14,
+  lengthMeters:wall?.summary?.lengthM??null,
+  closed:false,
+ };
+}
+
+export function createMainParkRoom(walletBook={balances:new Map(),receipts:new Map(),transaction:fn=>fn()}){
+ return {economy:createParkEconomy({wallets:walletBook.balances}),walletBook,walletSeats:new Map(),boss:createParkBoss()};
 }
 
 export function openMainParkWallet(room,id,token,newToken){
@@ -50,8 +72,10 @@ export function openMainParkWallet(room,id,token,newToken){
 
 export function privateMainParkState(room,id,time,welcome=false){
  const token=room.walletSeats.get(id);
+ const parkBoss=publicParkBoss(room.boss,id,time);
+ parkBoss.lastReceipt=room.walletBook.receipts.get(token)??null;
  return {
-  parkBalance:parkBalance(room.economy,token),parkBoss:publicParkBoss(room.boss,id,time),
+  parkBalance:parkBalance(room.economy,token),parkBoss,
   ...(welcome?{parkWalletToken:token}:{}),
  };
 }
@@ -62,15 +86,31 @@ export function canUseBossCourt(player,host,time){
 
 export function handleMainParkBoss(room,player,host,message,time){
  if(message.action!=='leave'&&!canUseBossCourt(player,host,time))return {error:'请先到中央擂台旁，再报名或出牌。'};
- const charge=(ids,fee)=>{
-  if(!ids.every(id=>canUseBossCourt(room.players.get(id),host,time)&&parkBalance(room.economy,room.walletSeats.get(id))>=fee))return false;
-  for(const id of ids)spendParkCoins(room.economy,room.walletSeats.get(id),fee);
-  return true;
- };
+ const charge=(ids,fee)=>room.walletBook.transaction(()=>{
+  const paid=new Map(ids.map(id=>[id,room.walletSeats.get(id)]));
+  if(!ids.every(id=>canUseBossCourt(room.players.get(id),host,time)&&parkBalance(room.economy,paid.get(id))>=fee))return false;
+  for(const key of paid.values())spendParkCoins(room.economy,key,fee);
+  const gameId=message.gameId;
+  function settle(outcomes){
+   const eligible=outcomes.filter(row=>paid.has(row.id));
+   const payouts=room.walletBook.transaction(()=>eligible.map(({id,outcome})=>{
+    const key=paid.get(id);
+    const amount=outcome==='win'?fee*2:outcome==='draw'?fee:0;
+    if(amount&&creditParkCoins(room.economy,key,amount)===null)throw new Error('Could not settle a paid park wallet');
+    const receipt={gameId,outcome,fee,amount};
+    room.walletBook.receipts.set(key,receipt);
+    return {id,...receipt};
+   }));
+   for(const row of payouts)paid.delete(row.id);
+   return payouts;
+  }
+  return {settle};
+ });
  return parkBossAction(room.boss,player.id,message,{time,charge});
 }
 
-export function collectMainParkPickup(room,player,id,{time,dayMode,environment}){
+export function collectMainParkPickup(room,player,id,{time,dayMode,environment,command}){
  if(player.ride||player.mode==='swim')return {error:'请靠近后下车或上岸再拾取。'};
- return collectParkPickup(room.economy,room.walletSeats.get(player.id),id,{position:player.position,time,night:dayMode==='night',environment});
+ if(room.economy.pickups.get(id)?.kind==='ghost'&&(player.action?.endAt>time||player.fishing&&player.fishing.phase!=='stowed'||player.mode==='dive'))return {error:'请先收势或回到水面，再捕捉幽灵。'};
+ return collectParkPickup(room.economy,room.walletSeats.get(player.id),id,{position:player.position,time,night:dayMode==='night',command,environment});
 }

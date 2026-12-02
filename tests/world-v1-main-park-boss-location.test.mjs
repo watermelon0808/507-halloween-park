@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import test from 'node:test';
 import {getWorldSurface, resolveWorldStep, worldDistance} from '../src/world-v1/game-rules.js';
@@ -10,7 +11,7 @@ const asset = name => new URL(`../assets/world-v1/main-park-boss/${name}`, impor
 const layout = JSON.parse(readFileSync(asset('layout.json'), 'utf8'));
 const point = ([x, y, z]) => ({x, y, z});
 
-test('central boss map arrival and approach reach a working interaction west of the avenue', () => {
+test('central boss plaza faces the main avenue and has a clear direct approach', () => {
   const data = {world: {park: {destinations: []}}, environment: {colliders: [], walkSurfaces: []}, rideDefs: {}, npcs: []};
   installMainParkMarket(data, layout);
   const [arrival] = data.world.park.destinations;
@@ -18,7 +19,9 @@ test('central boss map arrival and approach reach a working interaction west of 
   const at = point(arrival.position);
   assert.equal(arrival.id, 'park:boss-court');
   assert.equal(arrival.name, MAIN_PARK_BOSS_NAME);
-  assert.ok(at.x < 0 && at.x > -30 && at.z < -75 && at.z > -115);
+  assert.equal(at.x,0);
+  assert.deepEqual(layout.origin,[0,4,-197]);
+  assert.ok(at.z>layout.origin[2]+8&&at.z< -182);
   assert.ok(worldDistance(at, actor.position) < actor.interactionRadius - .5);
   assert.ok(!getWaterVolume(at));
   assert.ok(Math.abs(getWorldSurface(at, data.environment).height - at.y) < .01);
@@ -37,4 +40,31 @@ test('the authored boss sign exports visible gold lettering and collision withou
     .map(id => layout.colliders.find(collider => collider.id === id));
   assert.ok(right.minX-left.maxX > 5);
   assert.ok(header.minY-layout.origin[1] > 2.5);
+});
+
+test('the central boss is the approved 6 m hero standing on the deck socket', () => {
+  const data = {world: {park: {destinations: []}}, environment: {colliders: [], walkSurfaces: []}, rideDefs: {}, npcs: []};
+  installMainParkMarket(data, layout);
+  const court = data.world.parkMarket.court;
+  // The retired 13 m memorial statue and its off-stage monumentPosition must not
+  // be reachable from the normal game any more.
+  assert.equal(court.statueUrl, '/assets/world-v1/main-park-boss/hero-court-6m.glb');
+  assert.equal(court.monumentPosition, undefined);
+  assert.equal(court.statueYaw, 0);
+  // Height is a layout record, so the runtime staging, the footprint and any
+  // future collider stay in step instead of a number hidden in the loader.
+  assert.equal(layout.statueHeight, 6);
+  assert.equal(court.statueHeight, 6);
+  assert.deepEqual(court.statueSocket, point(layout.statueSocket));
+
+  const record = JSON.parse(readFileSync(asset('hero-court-6m-qa.json'), 'utf8'));
+  const bytes = readFileSync(asset('hero-court-6m.glb'));
+  assert.equal(createHash('sha256').update(bytes).digest('hex'), record.sha256);
+  assert.equal(record.sha256, 'e40c64626f0380b649be4186e40cf3e5847b263258d4743e13a866def0c483b6');
+  assert.equal(record.measured.triangles, 38797);
+  // Skinned height stays 6 m with the feet bound at local 0, so placing it at the
+  // socket puts the soles exactly on the deck top face.
+  assert.ok(Math.abs(record.measured.size[2] - 6) < 1e-3);
+  assert.ok(Math.abs(record.measured.min[2]) < 1e-3);
+  assert.ok(/\+Z/.test(record.facing));
 });
