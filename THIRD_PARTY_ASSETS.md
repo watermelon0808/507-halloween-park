@@ -1,5 +1,20 @@
 # 暮光乐园第三方美术资产规范与登记
 
+## 507-ART-002　入口第一批选材
+
+[离线商品及预览册](output/507-ART-002/catalog.html)收录铺装、路缘台阶、草坪草丛、树木、花卉灌木和花坛园林构件。台账按任务区分编号。六件试样于 2026-12-02 匿名取得，均为 CC0，只用于独立选材场景。申请使用须关联合格的具体版本及定稿位置。
+
+| 本批编号 | 作者及实物 | 获取、原件及派生凭证 |
+| --- | --- | --- |
+| 002-P01 | Charlotte Baglioni，方石铺装。采用三张原版 1K 图，实尺每 2.5 m 一次平铺。 | [原始通道、尺寸和 SHA-256](output/507-ART-002/samples/paving/source.json) |
+| 002-K02 | tevy，Stone Vault Stairs。使用原版 LOD1 GLB，5,030 三角面。 | [许可、发布者校验及文件规格](output/507-ART-002/samples/paving/stone-stairs-source.json) |
+| 002-G01 | Charlotte Baglioni，Leafy Grass。采用三张原版 1K 图，实尺 2 × 2 m。 | [原始通道与校验](output/507-ART-002/samples/lawn/source.json) |
+| 002-G02 | Poly Haven，Grass Medium 01。将一个草形和原厂叶缘遮罩打包成可实例化 GLB。 | [作者、许可与源文件](output/507-ART-002/samples/plant/source-manifest.json) · [Blender 检查](output/507-ART-002/samples/plant/blender-qa.json) |
+| 002-F01 | James Ray Cock、Jenelle van Heerden，勋章菊。八个原始花形共用一个带叶缘遮罩的材质。 | [作者、原件、派生及 SHA-256](output/507-ART-002/samples/garden/source.json) |
+| 002-T01 | Rico Cilliers、Rob Tuytel，冷杉树苗 B。按字节范围取得这一株的完整原始几何和一套 1K 通道，复核主干、枯枝和针叶。 | [源文件字节范围、单株规格与派生记录](output/507-ART-002/samples/tree/source.json) |
+
+[试样实拍与性能](output/507-ART-002/试样记录.md)记录可用位置与现阶段局限。其余拟选项均留作商品调研。
+
 2026 年 12 月 2 日起执行。优先复用成熟资产，把制作时间用在专业二次加工、核心造型定制和昼夜实机对版。当前可做 507-ART-001 门楼试片；入口广场、暮光大街和环湖区域先保留候选。验收职责与冻结范围见[开发规则](AGENTS.md)和[任务清单](PROJECT_CONTROL/TASK_LIST.md)。
 
 ## 从选材到接入

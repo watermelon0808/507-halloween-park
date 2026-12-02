@@ -1,0 +1,47 @@
+{
+  "ok": true,
+  "pass": true,
+  "errors": [],
+  "warnings": [
+    "grass_medium_01_small_a_LOD0: ~26.72% UV overlap (ok only if mirrored/stacked on purpose; bakes break)"
+  ],
+  "ground_z": 0.0,
+  "zfighting": [],
+  "floating": [],
+  "back_to_back": [],
+  "enclosed": [],
+  "objects": {
+    "grass_medium_01_small_a_LOD0": {
+      "verts": 888,
+      "faces": 833,
+      "tris": 833,
+      "ngons": 0,
+      "boundary_edges": 883,
+      "nonmanifold_edges": 0,
+      "wire_edges": 0,
+      "loose_verts": 0,
+      "degenerate_faces": 0,
+      "zero_length_edges": 0,
+      "inconsistent_normals_edges": 0,
+      "duplicate_verts": 0,
+      "islands": 30,
+      "inside_out_islands": 0,
+      "scale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "materials": 1,
+      "uv_maps": 1,
+      "uv_oob_pct": 0.0,
+      "uv_zero_area_faces": 0,
+      "uv_overlap_pct": 26.72,
+      "uv_coverage_pct": 5.0
+    }
+  },
+  "checkParameters": {
+    "contactToleranceMetres": 0.002,
+    "coplanarToleranceMetres": 2e-05
+  },
+  "warningReview": "UV overlap is intentional. Separate blades reuse the same photographed atlas. Do not bake per-instance light into this UV layout."
+}
