@@ -147,6 +147,15 @@ function loadWorld(mainParkOnly,constructionPreview){
       json('assets/world-v1/main-park-construction/highland/layout.json'),json('assets/world-v1/highland-access-004/layout.json'));
     worldColliders.push(...(world.mainParkPaths?.colliders??[]),...(world.mainParkLandscape?.colliders??[]));
     walkSurfaces.push(...(world.mainParkPaths?.walkSurfaces??[]));
+    // The lake boardwalk is the darkest walking route after dusk: its rail lanterns
+    // were authored at 12 cd over 6.5 m, which leaves lit posts with a black deck
+    // between them. Lift those lanterns only, and only at night, rather than adding
+    // more luminaires to the pool.
+    for(const light of world.mainParkPaths?.lights??[]){
+      if(!/^moon-walk-lantern/.test(light.id??''))continue;
+      light.candela=Math.round((light.candela??12)*1.45);
+      light.range=+((light.range??6.5)*1.28).toFixed(1);
+    }
     const constructionRoutes=constructionPreview&&json('assets/world-v1/main-park-construction/routes/layout.json');
     if(constructionRoutes){
       const {colliders,walkSurfaces:surfaces,lightMarkers,eastDining,waterOutlook}=constructionRoutes;
