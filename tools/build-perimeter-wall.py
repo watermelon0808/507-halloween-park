@@ -106,28 +106,24 @@ def box(mat, x0, x1, z0, z1, y0, y1):
 for segment in plan['segments']:
     (x0, z0), (x1, z1) = segment['from'], segment['to']
     ground = segment['groundY']
+    # Causeway sections carry their own bottom and top (through water); land
+    # sections fall back to the ground-based numbers.
+    top = segment.get('topY', ground + WALL_H)
+    base = segment.get('bottomY', ground - FOOTING_H)
     along_x = abs(x1 - x0) > 1e-6
     if along_x:
         lo, hi = sorted((x0, x1))
         zc = z0
         # Footing, body, coping as three stacked boxes along X.
-        box(stone, lo - 0.45, hi + 0.45, zc - 0.45, zc + 0.45, ground - FOOTING_H, ground + 0.06)
-        box(stone, lo, hi, zc - HALF, zc + HALF, ground + 0.06, ground + WALL_H - COPING_H)
-        box(coping, lo - 0.5, hi + 0.5, zc - HALF - 0.14, zc + HALF + 0.14, ground + WALL_H - COPING_H, ground + WALL_H)
-        for pier in plan['piers']:
-            px = pier['at'][0]
-            box(stone, px - 0.48, px + 0.48, zc - HALF - 0.22, zc + HALF + 0.22, ground - 0.3, ground + PIER_H)
-            box(coping, px - 0.56, px + 0.56, zc - HALF - 0.2, zc + HALF + 0.2, ground + PIER_H, ground + PIER_H + 0.12)
+        box(stone, lo - 0.45, hi + 0.45, zc - 0.45, zc + 0.45, base, min(ground + 0.06, ground - FOOTING_H + 0.5))
+        box(stone, lo, hi, zc - HALF, zc + HALF, base, top - COPING_H)
+        box(coping, lo - 0.5, hi + 0.5, zc - HALF - 0.14, zc + HALF + 0.14, top - COPING_H, top)
     else:
         lo, hi = sorted((z0, z1))
         xc = x0
-        box(stone, xc - 0.45, xc + 0.45, lo - 0.45, hi + 0.45, ground - FOOTING_H, ground + 0.06)
-        box(stone, xc - HALF, xc + HALF, lo, hi, ground + 0.06, ground + WALL_H - COPING_H)
-        box(coping, xc - HALF - 0.14, xc + HALF + 0.14, lo - 0.5, hi + 0.5, ground + WALL_H - COPING_H, ground + WALL_H)
-        for pier in plan['piers']:
-            pz = pier['at'][1]
-            box(stone, xc - HALF - 0.22, xc + HALF + 0.22, pz - 0.48, pz + 0.48, ground - 0.3, ground + PIER_H)
-            box(coping, xc - HALF - 0.2, xc + HALF + 0.2, pz - 0.56, pz + 0.56, ground + PIER_H, ground + PIER_H + 0.12)
+        box(stone, xc - 0.45, xc + 0.45, lo - 0.45, hi + 0.45, base, min(ground + 0.06, ground - FOOTING_H + 0.5))
+        box(stone, xc - HALF, xc + HALF, lo, hi, base, top - COPING_H)
+        box(coping, xc - HALF - 0.14, xc + HALF + 0.14, lo - 0.5, hi + 0.5, top - COPING_H, top)
 
 objects = []
 for name, bm in buckets.items():
@@ -159,7 +155,7 @@ record = {
     'plan': str(plan_path.relative_to(ROOT)).replace('\\', '/'),
     'output': str(out_path.relative_to(ROOT)).replace('\\', '/'),
     'triangles': len(wall.data.loop_triangles),
-    'lengthM': design['lengthM'],
+    'lengthM': plan.get('summary', {}).get('lengthM'),
     'piers': len(plan['piers']),
     'colliders': len(plan['colliders']),
     'lights': len(plan['lights']),

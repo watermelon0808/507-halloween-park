@@ -125,10 +125,10 @@ export function installMainParkWallRun(data,run){
   data.world.parkMarket.lights=[...(data.world.parkMarket.lights??[]),...lights];
  }
  data.world.mainParkWall??={url:'/assets/world-v1/main-park-wall/wall-front.glb',colliders:0,lights:0,closed:false};
- const id=run?.segments?.[0]?.id??'run';
- const url=`/assets/world-v1/main-park-wall/${id==='west-1'?'perimeter-west':id}.glb`;
+ const id=run?.design?.id??run?.segments?.[0]?.id??'run';
+ const url=run?.asset??`/assets/world-v1/main-park-wall/${id==='west-1'?'perimeter-west':id}.glb`;
  data.world.mainParkWall.runs=[...(data.world.mainParkWall.runs??[]),{
-  id,url,lengthM:run?.design?.lengthM??null,colliders:colliders.length,lights:lights.length,
+  id,url,lengthM:run?.design?.lengthM??run?.summary?.lengthM??null,colliders:colliders.length,lights:lights.length,
   remainingRuns:run?.summary?.remainingRuns??[],
  }];
  data.world.mainParkWall.closed=!!run?.summary?.closedLoop;

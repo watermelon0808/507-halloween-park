@@ -103,3 +103,37 @@ test('the west run is continuous and its colliders meet the south front', () => 
   }
   assert.equal(qa.triangles > 0, true);
 });
+
+const north = JSON.parse(readFileSync(asset('perimeter-north.json'), 'utf8'));
+
+test('the north run seals the back edge, including where it crosses the pond', () => {
+  const data = world();
+  installMainParkWall(data, layout);
+  installMainParkWallRun(data, north);
+  const env = data.environment;
+  const run = data.world.mainParkWall.runs.at(-1);
+  assert.equal(run.id, 'north');
+  assert.equal(run.url, '/assets/world-v1/main-park-wall/perimeter-north.glb');
+  assert.ok(Math.abs(run.lengthM - 356) < 1);
+  assert.equal(run.colliders, 30);
+  // Blocked anywhere along the back edge, on land and over the pond.
+  for (const x of [-140, -40, 0, 60, 140]) {
+    const blocked = resolveWorldStep({x, y: 4.2, z: -476}, {x, y: 4.2, z: -484}, env).blocked;
+    assert.equal(blocked, true, `north wall stops a walk at x=${x}`);
+  }
+  // And it is a solid foundation across the water: the causeway record reaches below zero.
+  const wet = north.segments.filter(s => s.water);
+  assert.ok(wet.length >= 5, 'the pond crossing is recorded');
+  for (const s of wet) assert.ok(s.bottomY <= -2, 'causeway reaches below the waterline');
+  assert.ok(Math.abs(north.summary.wetMeters.north - 28) < 6);
+});
+
+test('the north run has no gaps and meets the west corner', () => {
+  const sorted = [...north.colliders].sort((a, b) => a.gameBounds.minX - b.gameBounds.minX);
+  assert.ok(Math.abs(sorted[0].gameBounds.minX + 178.36) < 0.5, 'starts at the west corner');
+  assert.ok(Math.abs(sorted.at(-1).gameBounds.maxX - 178.36) < 0.5, 'ends at the east corner');
+  for (let i = 1; i < sorted.length; i++) {
+    const gap = sorted[i].gameBounds.minX - sorted[i - 1].gameBounds.maxX;
+    assert.ok(gap <= 0.05, 'no gap between north wall colliders');
+  }
+});
