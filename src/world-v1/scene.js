@@ -50,7 +50,7 @@ const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
 const qident=new THREE.Quaternion();
 const hingeRotation=new THREE.Quaternion(),hingeAxis=new THREE.Vector3();
 
-export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fixtureBatchLimit=4096,fixtureCellSize=64,refractionLOD=true,seasonalCull=true,prepareCameraMaterials=()=>{},onProgress=()=>{},onError=()=>{}}={}) {
+export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fixtureBatchLimit=4096,fixtureCellSize=64,refractionLOD=true,seasonalCull=true,mirrorRefreshHz=28,prepareCameraMaterials=()=>{},onProgress=()=>{},onError=()=>{}}={}) {
  const renderer=new THREE.WebGLRenderer({canvas,antialias:quality!=='low',powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,quality==='high'?1.5:quality==='low'?1:1.25));
  renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -74,7 +74,10 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  const modeOccluders={day:[],night:[]};let cameraOccluderCache=[],cameraOccluderKey='';
  let initialized=false,streamClock=0,lastStreamPoint=new THREE.Vector3(Infinity,Infinity,Infinity),currentRegion='common';
  let viewRefreshTime=0,auxiliaryFrame=0,shadowNeedsRefresh=true;
- const refreshMirror=createViewRefresh({seconds:1/28,move:.65,turn:.045});
+ // Mirror cadence: 28 Hz by default. Loosening it trades reflection freshness for
+ // frame time; the value is an option so it can be measured without a rebuild.
+ const mirrorHz=Math.max(2,Math.min(60,Number(mirrorRefreshHz)||28));
+ const refreshMirror=createViewRefresh({seconds:1/mirrorHz,move:.65,turn:.045});
  const refreshCrowdMirror=createViewRefresh({seconds:1/10,move:3.5,turn:.25});
  const refreshShadows=createViewRefresh({seconds:1/33,move:1.3,turn:.12});
  const refreshCrowdShadows=createViewRefresh({seconds:1/14,move:3.2,turn:.23});
