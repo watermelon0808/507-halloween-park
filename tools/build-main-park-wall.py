@@ -1,4 +1,4 @@
-﻿"""Build the park wall's entrance front from the surveyed layout.
+"""Build the park wall's entrance front from the surveyed layout.
 
 Real stone construction, not a textured box: footing, plinth course, wall body,
 string course, coping, and piers on a 6 m rhythm with end piers that the twin
@@ -48,6 +48,69 @@ basalt = material('Basalt footing', (0.150, 0.148, 0.146), 0.90)
 brass = material('Aged brass', (0.62, 0.47, 0.24), 0.42, metal=1.0)
 iron = material('Wrought iron', (0.075, 0.072, 0.070), 0.55, metal=0.85)
 shadow = material('Joint shadow', (0.235, 0.222, 0.205), 0.94)
+
+
+def textured_stone(name, tint, roughness_mul=1.0):
+    """Dressed stone with the tiling set from tools/make-wall-textures.py."""
+    tex_dir = ROOT / 'assets/world-v1/main-park-wall/textures'
+    albedo = bpy.data.images.load(str(tex_dir / 'wall-stone-albedo.png'), check_existing=True)
+    rough = bpy.data.images.load(str(tex_dir / 'wall-stone-roughness.png'), check_existing=True)
+    normal = bpy.data.images.load(str(tex_dir / 'wall-stone-normal.png'), check_existing=True)
+    rough.colorspace_settings.name = 'Non-Color'
+    normal.colorspace_settings.name = 'Non-Color'
+    mat = bpy.data.materials.new(name)
+    mat.use_nodes = True
+    nodes = mat.node_tree.nodes
+    links = mat.node_tree.links
+    shader = next(n for n in nodes if n.type == 'BSDF_PRINCIPLED')
+    shader.inputs['Roughness'].default_value = 0.82
+    shader.inputs['Metallic'].default_value = 0.0
+    # Base colour: texture multiplied by the material tint.
+    uv = nodes.new('ShaderNodeTexCoord')
+    mapping = nodes.new('ShaderNodeMapping')
+    mapping.inputs['Scale'].default_value = (1, 1, 1)
+    links.new(uv.outputs['UV'], mapping.inputs['Vector'])
+    col = nodes.new('ShaderNodeTexImage')
+    col.image = albedo
+    col.interpolation = 'Smart'
+    links.new(mapping.outputs['Vector'], col.inputs['Vector'])
+    tint_node = nodes.new('ShaderNodeMix')
+    tint_node.data_type = 'RGBA'
+    tint_node.blend_type = 'MULTIPLY'
+    tint_node.inputs['Factor'].default_value = 1.0
+    tint_node.inputs[6].default_value = (1, 1, 1, 1)
+    tint_node.inputs[7].default_value = (*tint, 1)
+    links.new(col.outputs['Color'], tint_node.inputs[6])
+    links.new(tint_node.outputs[2], shader.inputs['Base Color'])
+    # Roughness map straight in.
+    rnode = nodes.new('ShaderNodeTexImage')
+    rnode.image = rough
+    links.new(mapping.outputs['Vector'], rnode.inputs['Vector'])
+    links.new(rnode.outputs['Color'], shader.inputs['Roughness'])
+    # Tangent-space normal.
+    nnode = nodes.new('ShaderNodeTexImage')
+    nnode.image = normal
+    links.new(mapping.outputs['Vector'], nnode.inputs['Vector'])
+    nmap = nodes.new('ShaderNodeNormalMap')
+    nmap.inputs['Strength'].default_value = 1.15
+    links.new(nnode.outputs['Color'], nmap.inputs['Color'])
+    links.new(nmap.outputs['Normal'], shader.inputs['Normal'])
+    return mat
+
+
+stone = textured_stone('Limestone warm grey', (0.92, 0.90, 0.86))
+ashlar = textured_stone('Limestone dressed face', (1.0, 0.98, 0.94))
+
+
+def lantern_glass():
+    mat = material('Lantern glass', (0.92, 0.68, 0.36), 0.30)
+    shader = next(n for n in mat.node_tree.nodes if n.type == 'BSDF_PRINCIPLED')
+    shader.inputs['Emission Color'].default_value = (1.0, 0.71, 0.38, 1)
+    shader.inputs['Emission Strength'].default_value = 3.2
+    return mat
+
+
+glass = lantern_glass()
 
 buckets = {}
 
@@ -166,6 +229,15 @@ for pier in data['piers']:
         # Iron lamp bracket over the walk toward the gate.
         box(iron, x - s / 2 - .02, x + s / 2 + .02, h + 2.55, h + 2.62, z + .50, z + .56)
         box(brass, x - s / 2 - .02, x + s / 2 + .02, h + top, h + top + .04, z - .58, z + .58)
+    if pier.get('lamp') is True:
+        # Cast-iron lantern on the pier cap; the glass is the night read and the
+        # matching point light comes from the layout record, not from geometry.
+        post_base = h + top
+        box(iron, x - .045, x + .045, post_base, post_base + .52, z - .045, z + .045)
+        box(brass, x - .16, x + .16, post_base + .48, post_base + .54, z - .16, z + .16)
+        box(glass, x - .115, x + .115, post_base + .54, post_base + .84, z - .115, z + .115)
+        box(brass, x - .155, x + .155, post_base + .84, post_base + .90, z - .155, z + .155)
+        box(brass, x - .03, x + .03, post_base + .90, post_base + 1.02, z - .03, z + .03)
     built['piers'] += 1
 
 # --- finish ----------------------------------------------------------------
@@ -173,6 +245,22 @@ objects = []
 for name, bm in buckets.items():
     bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
     bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
+    bm.normal_update()
+    # World-space box projection at the 2 m texture tile: vertical faces run the
+    # courses along the wall, horizontal faces stay continuous on the coping.
+    uv_layer = bm.loops.layers.uv.new('UVMap')
+    for face in bm.faces:
+        normal = face.normal
+        axis = max(range(3), key=lambda i: abs(normal[i]))
+        for loop in face.loops:
+            co = loop.vert.co
+            if axis == 0:
+                u, v = co.y, co.z
+            elif axis == 1:
+                u, v = co.x, co.z
+            else:
+                u, v = co.x, co.y
+            loop[uv_layer].uv = (u / 2.0, v / 2.0)
     mesh = bpy.data.meshes.new(name)
     bm.to_mesh(mesh)
     bm.free()
@@ -210,6 +298,13 @@ record = {
     'piers': built['piers'],
     'triangles': triangles,
     'materials': sorted(buckets),
+    'textures': {
+        'set': 'assets/world-v1/main-park-wall/textures/wall-stone-{albedo,roughness,normal}.png',
+        'tool': 'tools/make-wall-textures.py',
+        'tileMeters': 2.0,
+        'uv': 'world-space box projection, 2 m per tile, courses run along the wall',
+    },
+    'lights': len(data.get('lights', [])),
     'section': {'footing': [FOOT_W, FOOT_UP, FOOT_DOWN], 'body': BODY_W, 'coping': COPING_W,
                 'bodyTop': BODY_TOP, 'copingTop': COPING_TOP, 'pier': PIER, 'pierTop': PIER_TOP,
                 'endPier': END_PIER, 'endPierTop': END_PIER_TOP, 'module': MODULE},
