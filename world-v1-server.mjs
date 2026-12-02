@@ -231,6 +231,8 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(northRun)installMainParkWallRun(data,northRun);
     const eastRun=json('assets/world-v1/main-park-wall/perimeter-east.json');
     if(eastRun)installMainParkWallRun(data,eastRun);
+    const west2Run=json('assets/world-v1/main-park-wall/perimeter-west2.json');
+    if(west2Run)installMainParkWallRun(data,west2Run);
     const forum=json('assets/world-v1/main-park-boss/forum.json');
     if(forum)installMainParkForum(data,forum);
     const shore=json('assets/world-v1/main-park-shore/revetment.json');
