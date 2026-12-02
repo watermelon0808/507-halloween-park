@@ -122,6 +122,11 @@ export function installMainParkShore(data,shore){
  };
 }
 
+// Shop dressing: plinth, cornice and pilasters, drawn only.
+export function installMainParkShopDressing(data,dressing){
+ data.world.mainParkShopDressing={url:dressing?.asset??'/assets/world-v1/main-park-street/shop-dressing.glb',shops:dressing?.shops?.length??0};
+}
+
 // Main Street kerbs: a visual edge, no collision - the player steps over them.
 export function installMainParkStreetKerbs(data,kerbs){
  data.world.mainParkStreet={url:kerbs?.asset??'/assets/world-v1/main-park-street/kerbs.glb',lengthM:kerbs?.summary?.lengthM??null};

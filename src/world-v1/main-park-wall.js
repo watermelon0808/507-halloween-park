@@ -29,6 +29,10 @@ export function loadMainParkForum(scene, forum, stage) {
 }
 
 // Main Street kerbs, likewise drawn only.
+export function loadMainParkShopDressing(scene, dressing, stage) {
+  return loadAuthored(scene, dressing, stage, 'main-park-shop-dressing');
+}
+
 export function loadMainParkStreet(scene, street, stage) {
   return loadAuthored(scene, street, stage, 'main-park-street');
 }
