@@ -30,6 +30,7 @@ import {createMainParkRideLighting,RIDE_LIGHT_FIXTURE_ASSET,usesRideLightFixture
 import {visitorRegion} from './region-location.js';
 import {loadModelWithRetry} from './asset-retry.js';
 import { partitionStaticInstances } from './spatial-instances.js';
+import { cullSeasonal, SEASONAL_CULL } from './seasonal-cull.js';
 import { mergeStaticFixtures } from './static-batches.js';
 import {PHOTO_PROP_IDS,validatePhotoProps,placePhotoProp,nearbyPhotoPropIds,syncPhotoPropVisibility} from './photo-props.js';
 import {createPhotoCameraProxy} from './photo-camera-proxy.js';
@@ -49,7 +50,7 @@ const box=new THREE.Box3(),center=new THREE.Vector3(),size=new THREE.Vector3();
 const qident=new THREE.Quaternion();
 const hingeRotation=new THREE.Quaternion(),hingeAxis=new THREE.Vector3();
 
-export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fixtureBatchLimit=4096,fixtureCellSize=64,refractionLOD=true,prepareCameraMaterials=()=>{},onProgress=()=>{},onError=()=>{}}={}) {
+export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fixtureBatchLimit=4096,fixtureCellSize=64,refractionLOD=true,seasonalCull=true,prepareCameraMaterials=()=>{},onProgress=()=>{},onError=()=>{}}={}) {
  const renderer=new THREE.WebGLRenderer({canvas,antialias:quality!=='low',powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,quality==='high'?1.5:quality==='low'?1:1.25));
  renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;
@@ -360,8 +361,33 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
    p.gltf.scene.updateMatrixWorld(true);
   }
  }
+ // Seasonal distance cull: the festival packs are collected once (their chunk bounds
+ // are already tight from the instance partition) and their visibility then follows
+ // the camera with hysteresis, so nothing flaps at the boundary.
+ let seasonalChunks=null, seasonalCullClock=-1e9;
+ const seasonalHidden=new Set(), seasonalLastCamera=new THREE.Vector3(1e9,1e9,1e9);
+ function ensureSeasonalChunks(){
+  if(seasonalChunks)return seasonalChunks;
+  const pack=packs.get('seasonal');if(!pack?.scene)return null;
+  const chunks=[];pack.scene.updateMatrixWorld(true);
+  pack.scene.traverse(o=>{
+   if(!o.isMesh)return;
+   o.geometry.computeBoundingSphere?.();
+   const sphere=o.geometry.boundingSphere;if(!sphere)return;
+   chunks.push({object:o,center:sphere.center.clone().applyMatrix4(o.matrixWorld)});
+  });
+  seasonalChunks=chunks;
+  return chunks;
+ }
  function update(dt,time,dayMode,player,rideStates={},parade=null){
   clock=time;const night=dayMode==='night'?1:0;nightBlend=lerp(nightBlend,night,1-Math.exp(-dt*1.6));
+  // Festival decorations fade out past 130 m and back in under 110 m: at that range
+  // a pumpkin is a few pixels, and the cull measured +29% at the forum camera.
+  if(seasonalCull&&(time-seasonalCullClock>0.4||camera.position.distanceToSquared(seasonalLastCamera)>4)){
+   seasonalCullClock=time;seasonalLastCamera.copy(camera.position);
+   const chunks=ensureSeasonalChunks();
+   if(chunks)cullSeasonal(chunks,camera.position,seasonalHidden);
+  }
   for(const d of world?.distantLandmarks||[]){const far=packs.get(d.assetId);if(far){if(d.parts?.length){let any=false;for(const p of d.parts){const n=nodeNamed(far.scene,p.node);if(n){n.visible=!packs.has(p.nearAssetId);any||=n.visible;}}far.scene.visible=any;}else far.scene.visible=!packs.has(d.nearAssetId);}}
   updateSkyVisibilityH(packs,world?.skyWorld,camera.position);
   photoPlayerPosition=player.position;if(world?.photoProps)syncPhotoPropVisibility(packs,world,photoPlayerPosition,photoVisibility);
