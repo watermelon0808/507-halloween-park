@@ -15,7 +15,7 @@ EDIT = ROOT / 'assets/production/main-park-boss-court'
 GAME = ROOT / 'assets/world-v1/main-park-boss'
 TAU = math.tau
 SCENE = bpy.context.scene
-COURT_ORIGIN = (-22, 4, -104)
+COURT_ORIGIN = (0, 4, -197)
 SIGN_DEPTH = 10.0
 SIGN_POSTS = (-3.16, 3.16)
 
@@ -468,6 +468,7 @@ def publish_layout(piers,lamp_points,approach,bollards):
             for label,markers in [('court',lamp_points),('approach',bollards)]
             for i,(x,y,z) in enumerate(markers)]
     layout={'units':'metres','coordinates':'game X/Y-up/Z','origin':point(0,0,0),'statueSocket':point(0,1.658,0),
+            'statueHeight':6,
             'steward':point(0,.064,9.5),'arrival':point(0,.064,12.6),'reservedDeckRadius':7.62,
             'lights':lights,
             'walkSurfaces':[{'id':name,'gameVertices':vertices} for name,vertices in outlines],'colliders':blocks}
