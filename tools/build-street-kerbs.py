@@ -91,6 +91,21 @@ for run in plan['runs']:
         quad([(lo, za, BOTTOM), (hi, za, BOTTOM), (hi, za, TOP), (lo, za, TOP)], 'xy')
         quad([(hi, zb, BOTTOM), (lo, zb, BOTTOM), (lo, zb, TOP), (hi, zb, TOP)], 'xy')
 
+# Thresholds: a stone band across the street where a different paving begins, so
+# the change reads as a joint instead of a cut.
+def slab(x0, x1, z0, z1, y0, y1):
+    quad([(x0, z0, y1), (x1, z0, y1), (x1, z1, y1), (x0, z1, y1)], 'xz')   # top
+    quad([(x0, z1, y0), (x0, z0, y0), (x1, z0, y0), (x1, z1, y0)], 'xz')   # bottom
+    quad([(x0, z0, y0), (x1, z0, y0), (x1, z0, y1), (x0, z0, y1)], 'xy')   # -z
+    quad([(x1, z1, y0), (x0, z1, y0), (x0, z1, y1), (x1, z1, y1)], 'xy')   # +z
+    quad([(x0, z1, y0), (x0, z0, y0), (x0, z0, y1), (x0, z1, y1)], 'zy')   # -x
+    quad([(x1, z0, y0), (x1, z1, y0), (x1, z1, y1), (x1, z0, y1)], 'zy')   # +x
+
+
+for threshold in plan.get('thresholds', []):
+    slab(threshold['x0'], threshold['x1'], min(threshold['z0'], threshold['z1']),
+         max(threshold['z0'], threshold['z1']), threshold['y0'], threshold['y1'])
+
 bmesh.ops.remove_doubles(bm, verts=list(bm.verts), dist=1e-4)
 bmesh.ops.recalc_face_normals(bm, faces=list(bm.faces))
 bm.to_mesh(mesh)
@@ -113,6 +128,7 @@ record = {
     'triangles': len(mesh.loop_triangles),
     'lengthM': plan['summary']['lengthM'],
     'topY': TOP, 'bottomY': BOTTOM, 'widthM': WIDTH,
+    'thresholds': len(plan.get('thresholds', [])),
 }
 QA.write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 print('KERB_QA ' + json.dumps(record, ensure_ascii=False))

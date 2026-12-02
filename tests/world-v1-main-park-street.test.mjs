@@ -30,3 +30,14 @@ test('the kerb runs both street edges at a real height', () => {
   assert.ok(plan.design.topY - 4.06 > 0.1 && plan.design.topY - 4.06 < 0.2, 'a step, not a wall');
   assert.equal(qa.triangles > 400, true);
 });
+
+test('a threshold band marks where the court forecourt begins', () => {
+  const thresholds = plan.thresholds ?? [];
+  assert.equal(thresholds.length, 1);
+  const t = thresholds[0];
+  assert.ok(Math.abs(t.z0 + 182.2) < 0.05 && Math.abs(t.z1 + 181.4) < 0.05,
+    'sits on the forecourt apron edge at z=-181.5');
+  assert.ok(t.x0 <= -7 && t.x1 >= 7, 'spans the full forecourt width, wider than the street');
+  assert.ok(t.y1 > 4.06 && t.y1 - t.y0 < 0.15, 'a few centimetres proud, so it reads as a joint');
+  assert.equal(qa.thresholds, 1);
+});
