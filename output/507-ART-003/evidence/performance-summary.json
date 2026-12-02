@@ -1,0 +1,73 @@
+{
+  "traversal": {
+    "before": {
+      "day": {
+        "fps": 236.2879442448997,
+        "p50": 4.2,
+        "p95": 4.3,
+        "p99": 8.3,
+        "over20ms": 0,
+        "gpuP95": 3.968576,
+        "callsP50": 974,
+        "callsMax": 1345,
+        "trisP50": 1955877,
+        "trisMax": 2680595
+      },
+      "night": {
+        "fps": 235.00428449014566,
+        "p50": 4.2,
+        "p95": 4.3,
+        "p99": 8.3,
+        "over20ms": 0,
+        "gpuP95": 4.189696,
+        "callsP50": 929,
+        "callsMax": 1220,
+        "trisP50": 2017219,
+        "trisMax": 2685905
+      }
+    },
+    "after": {
+      "day": {
+        "fps": 239.78863181948014,
+        "p50": 4.2,
+        "p95": 4.3,
+        "p99": 4.3,
+        "over20ms": 0,
+        "gpuP95": 3.864768,
+        "callsP50": 976,
+        "callsMax": 1364,
+        "trisP50": 1960037,
+        "trisMax": 4587894
+      },
+      "night": {
+        "fps": 239.5744073121965,
+        "p50": 4.2,
+        "p95": 4.3,
+        "p99": 4.3,
+        "over20ms": 0,
+        "gpuP95": 4.0288,
+        "callsP50": 931,
+        "callsMax": 1257,
+        "trisP50": 2033993,
+        "trisMax": 3555966
+      }
+    }
+  },
+  "summerParterreMask": {
+    "pixels": 129600,
+    "cardCoveredPixels": 18340,
+    "keptCoveredPixels": 17551,
+    "cardFragments": 136517,
+    "maskPassedFragments": 99730,
+    "rejectedFraction": 0.2694682713508208,
+    "meanKeptLayersOnFoliagePixels": 5.682297304996866,
+    "foliagePixelsWithFourLayersOrMore": 10749,
+    "saturatedPixels": 51,
+    "method": "480x270 isolated visible masked meshes; no occlusion by opaque scene, clipping before bending; card / accepted fragments, saturates at 32. Camera-matched diagnostic proxy, not hardware fragment counter."
+  },
+  "dayParterreForcedShadowRefreshIncrementMs": -0.421376,
+  "allocatedTextureEstimateBytes": 139460532,
+  "geometryBytes": 31637578,
+  "instanceBytes": 181120,
+  "notes": "单机独立场景，性能来自自由镜头穿行；遮罩估算忽略不透明物体遮挡与叶片微风，饱和像素只计至32层。显存按驻留资源估算，不包含驱动开销。"
+}

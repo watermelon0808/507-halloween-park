@@ -1,5 +1,18 @@
 # 暮光乐园第三方美术资产规范与登记
 
+## 2026-12-02　003 入口园林
+
+使用以下八组免费 CC0 资产，均在本地调整和派生。商业使用和改编依据[Poly Haven 许可](https://polyhaven.com/license)及[ambientCG 许可](https://docs.ambientcg.com/license/)。
+
+| 类别 | 作者与原件 | 派生用途 |
+| --- | --- | --- |
+| 三种阔叶树 | Rico Cilliers，[Tree Small 02](https://polyhaven.com/a/tree_small_02)；Rico Cilliers 与 Rob Tuytel，[Jacaranda Tree](https://polyhaven.com/a/jacaranda_tree)、[Island Tree 02](https://polyhaven.com/a/island_tree_02) | Blender 母本、双级网格、枝叶遮罩和近景微风 |
+| 灌木及地被 | Rico Cilliers，[Shrub 02](https://polyhaven.com/a/shrub_02)、[Shrub Sorrel 01](https://polyhaven.com/a/shrub_sorrel_01) | 侧翼草缘、花坛边及花箱内的低层种植 |
+| 花卉与草丛 | James Ray Cock、Jenelle van Heerden，[Flower Gazania](https://polyhaven.com/a/flower_gazania)；Rico Cilliers、Rob Tuytel，[Grass Medium 01](https://polyhaven.com/a/grass_medium_01) | 复用 002 选材，按开花状态选株和整理叶丛，用实例组合 |
+| 草坪地表 | Lennart Demes / ambientCG，[Grass005](https://ambientcg.com/view?id=Grass005) | 三张 1024 方形纹理，保留源 XMP，压缩为 2,592,462 字节 |
+
+[乔木源格式、日期、逐件哈希及派生记录](output/507-ART-003/trees/sources.json) · [花草原件、授权与派生](output/507-ART-003/gardens/sources.json) · [最终运行件](output/507-ART-003/evidence/run-assets.json)
+
 ## 2026-12-02　门楼收尾与入口铺装
 
 本轮使用 Poly Haven 的三套 CC0 1.0 材质，可商用及二次加工。原件和下方记录的派生图在本地处理。归档只含材质文件及项目实拍。门楼自制蓝瓦和日间黄铜环的制作记录随 Blender 母本保存。[平台资产许可](https://polyhaven.com/license)

@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮光乐园 · 园艺样本</title><style>html,body,canvas{margin:0;width:100%;height:100%;display:block}body{font:16px system-ui;background:#aab4a5}aside{position:fixed;left:22px;bottom:18px;display:flex;gap:8px}button{border:0;border-radius:6px;padding:9px 16px;background:#fffcf1;color:#25362d}button[aria-pressed=true]{background:#284738;color:white}</style>
+<script type="importmap">{"imports":{"three":"/vendor/three/build/three.module.js","three/addons/":"/vendor/three/examples/jsm/"}}</script><aside></aside>
+<script type="module">
+import * as T from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {loadGardenLibrary,samplePlants} from './entry.js';
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(37,1,.015,20),renderer=new T.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFShadowMap;renderer.toneMapping=T.ACESFilmicToneMapping;
+document.body.prepend(renderer.domElement);scene.background=new T.Color('#bac3b5');scene.fog=new T.Fog('#bac3b5',3,6);
+const orbit=new OrbitControls(camera,renderer.domElement); orbit.enableDamping=false;orbit.maxPolarAngle=Math.PI*.485;
+const sun=new T.DirectionalLight(0xffecd1,2.15);sun.position.set(-2.5,3.6,2.0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-1.4,right:1.4,bottom:-1.3,top:1.3,near:.1,far:8});sun.shadow.camera.updateProjectionMatrix();sun.shadow.normalBias=.0015;
+scene.add(sun,new T.HemisphereLight(0xe4eeff,0xa39476,1.4));
+const loader=new GLTFLoader(),updates=[];const ctx={THREE:T,scene,camera,load:u=>loader.loadAsync(u),registerUpdate:fn=>updates.push(fn)};
+const lib=await loadGardenLibrary(ctx),floor=new T.Mesh(new T.PlaneGeometry(12,12),new T.MeshStandardMaterial({color:'#a99d87',roughness:1}));
+floor.rotation.x=-Math.PI/2;floor.position.y=-.002;floor.receiveShadow=true;scene.add(floor);
+const soil=floor.material,lawn=lib.lawn.clone();lawn.map=lib.lawn.map.clone();lawn.map.repeat.set(6,6);lawn.normalMap=lib.lawn.normalMap.clone();lawn.normalMap.repeat.set(6,6);lawn.roughnessMap=lib.lawn.roughnessMap.clone();lawn.roughnessMap.repeat.set(6,6);
+const plants={},names={gazania:'花冠与叶簇',sorrel:'粉花酢浆草',shrub:'窄叶灌木',tuft:'草坪与草叶'};
+for(const key of Object.keys(names)){plants[key]=samplePlants(ctx,lib,key);scene.add(plants[key]);const btn=document.createElement('button');btn.innerText=names[key];btn.dataset.id=key;btn.onclick=()=>choose(key);document.querySelector('aside').append(btn);}
+function choose(key){for(const [k,n] of Object.entries(plants))n.visible=k===key;floor.material=key==='tuft'?lawn:soil;
+  const framing={gazania:[1.42,.97,1.57,.13],sorrel:[.51,.37,.59,.075],tuft:[.87,.56,.94,.06],shrub:[1.88,1.32,1.90,.61]}[key];
+  camera.position.set(...framing.slice(0,3));orbit.target.set(0,framing[3],0);orbit.update();
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===key));updates.forEach(fn=>fn(0,false));
+  window.shown=key;renderer.render(scene,camera);}
+function resize(){renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();}
+addEventListener('resize',resize);resize();choose('gazania');orbit.addEventListener('change',()=>renderer.render(scene,camera));renderer.setAnimationLoop(()=>renderer.render(scene,camera));
+window.sampleShow=choose;</script></html>
