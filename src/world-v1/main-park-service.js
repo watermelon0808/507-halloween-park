@@ -122,6 +122,11 @@ export function installMainParkShore(data,shore){
  };
 }
 
+// Main Street kerbs: a visual edge, no collision - the player steps over them.
+export function installMainParkStreetKerbs(data,kerbs){
+ data.world.mainParkStreet={url:kerbs?.asset??'/assets/world-v1/main-park-street/kerbs.glb',lengthM:kerbs?.summary?.lengthM??null};
+}
+
 // Ride fill lights join the same pool as the wall lanterns and braziers: they are
 // candidates only, so the nearest few light up and nothing new is allocated.
 export function installMainParkRideGlow(data,glow){

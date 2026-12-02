@@ -39,7 +39,7 @@ import {publicInviteOrigin} from './src/world-v1/invite.js';
 
 import {advanceParkEconomy,parkPickupSnapshot,parkBalance,parkRidePrice,spendParkCoins,creditParkCoins} from './src/world-v1/park-economy.js';
 import {advanceParkBoss,removeParkBossPlayer,PARK_BOSS_HOST_ID} from './src/world-v1/park-boss.js';
-import {installMainParkMarket,installMainParkWall,installMainParkForum,installMainParkShore,installMainParkRideGlow,installMainParkWallRun,createMainParkRoom,openMainParkWallet,privateMainParkState,canUseBossCourt,handleMainParkBoss,collectMainParkPickup,MAIN_PARK_INDOOR_PRICE} from './src/world-v1/main-park-service.js';
+import {installMainParkMarket,installMainParkWall,installMainParkForum,installMainParkShore,installMainParkRideGlow,installMainParkStreetKerbs,installMainParkWallRun,createMainParkRoom,openMainParkWallet,privateMainParkState,canUseBossCourt,handleMainParkBoss,collectMainParkPickup,MAIN_PARK_INDOOR_PRICE} from './src/world-v1/main-park-service.js';
 
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const gatePreviewDirectory='assets/world-v1/main-park-construction/entrance/';
@@ -233,6 +233,8 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(eastRun)installMainParkWallRun(data,eastRun);
     const west2Run=json('assets/world-v1/main-park-wall/perimeter-west2.json');
     if(west2Run)installMainParkWallRun(data,west2Run);
+    const streetKerbs=json('assets/world-v1/main-park-street/kerbs.json');
+    if(streetKerbs)installMainParkStreetKerbs(data,streetKerbs);
     const forum=json('assets/world-v1/main-park-boss/forum.json');
     if(forum)installMainParkForum(data,forum);
     const shore=json('assets/world-v1/main-park-shore/revetment.json');

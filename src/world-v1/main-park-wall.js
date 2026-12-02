@@ -28,6 +28,11 @@ export function loadMainParkForum(scene, forum, stage) {
   return loadAuthored(scene, forum, stage, 'main-park-forum');
 }
 
+// Main Street kerbs, likewise drawn only.
+export function loadMainParkStreet(scene, street, stage) {
+  return loadAuthored(scene, street, stage, 'main-park-street');
+}
+
 // The shore revetment is a thin stone skin over the lake bank; it carries no
 // collision, so it only needs to be drawn.
 export function loadMainParkShore(scene, shore, stage) {
