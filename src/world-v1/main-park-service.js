@@ -103,6 +103,16 @@ export function installMainParkShore(data,shore){
  };
 }
 
+// Ride fill lights join the same pool as the wall lanterns and braziers: they are
+// candidates only, so the nearest few light up and nothing new is allocated.
+export function installMainParkRideGlow(data,glow){
+ const lights=Array.isArray(glow?.lights)?glow.lights:[];
+ if(!lights.length)return;
+ data.world.parkMarket??={};
+ data.world.parkMarket.lights=[...(data.world.parkMarket.lights??[]),...lights];
+ data.world.mainParkRideGlow={lights:lights.length};
+}
+
 export function createMainParkRoom(walletBook={balances:new Map(),receipts:new Map(),transaction:fn=>fn()}){
  return {economy:createParkEconomy({wallets:walletBook.balances}),walletBook,walletSeats:new Map(),boss:createParkBoss()};
 }

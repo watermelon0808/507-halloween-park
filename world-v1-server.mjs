@@ -39,7 +39,7 @@ import {publicInviteOrigin} from './src/world-v1/invite.js';
 
 import {advanceParkEconomy,parkPickupSnapshot,parkBalance,parkRidePrice,spendParkCoins,creditParkCoins} from './src/world-v1/park-economy.js';
 import {advanceParkBoss,removeParkBossPlayer,PARK_BOSS_HOST_ID} from './src/world-v1/park-boss.js';
-import {installMainParkMarket,installMainParkWall,installMainParkForum,installMainParkShore,createMainParkRoom,openMainParkWallet,privateMainParkState,canUseBossCourt,handleMainParkBoss,collectMainParkPickup,MAIN_PARK_INDOOR_PRICE} from './src/world-v1/main-park-service.js';
+import {installMainParkMarket,installMainParkWall,installMainParkForum,installMainParkShore,installMainParkRideGlow,createMainParkRoom,openMainParkWallet,privateMainParkState,canUseBossCourt,handleMainParkBoss,collectMainParkPickup,MAIN_PARK_INDOOR_PRICE} from './src/world-v1/main-park-service.js';
 
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
 const gatePreviewDirectory='assets/world-v1/main-park-construction/entrance/';
@@ -229,6 +229,8 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(forum)installMainParkForum(data,forum);
     const shore=json('assets/world-v1/main-park-shore/revetment.json');
     if(shore)installMainParkShore(data,shore);
+    const rideGlow=json('assets/world-v1/main-park-ride-glow/layout.json');
+    if(rideGlow)installMainParkRideGlow(data,rideGlow);
     for(const [id,def] of Object.entries(data.rideDefs)){
       const playback=id==='coaster'?withCoasterPlayback(def):withMainParkRidePlayback(id,def);
       data.rideDefs[id]={...playback,idleAtStation:true,emptyShow:id};
