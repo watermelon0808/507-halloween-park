@@ -89,6 +89,7 @@ basalt = material('Forum basalt', (0.14, 0.14, 0.145), 0.9)
 brass = material('Forum brass', (0.62, 0.47, 0.24), 0.4, metal=1.0)
 iron = material('Forum iron', (0.07, 0.068, 0.066), 0.55, metal=0.85)
 felt = material('Card table felt', (0.055, 0.115, 0.075), 0.95)
+embers = material('Brazier embers', (0.55, 0.16, 0.04), 0.75, emission=((1.0, 0.26, 0.04), 0.28))
 
 buckets = {}
 
@@ -199,6 +200,21 @@ for table in plan['tables']:
     face = bm.faces.new(v)
     for loop in face.loops:
         loop[uv].uv = (0.0, 0.0)
+
+# --- eight braziers on the 12 m ring --------------------------------------
+for brazier in plan.get('braziers', []):
+    x, z = brazier['x'], brazier['z']
+    base = brazier['y']
+    # Foot, three vertical legs, a deep fire bowl and a small ember bed.
+    cylinder(basalt, x, z, 0.34, base, base + 0.06, segments=20)
+    for leg in range(3):
+        a = leg / 3 * TAU + 0.4
+        cylinder(iron, x + math.sin(a) * 0.24, z + math.cos(a) * 0.24, 0.035, base + 0.06, base + 0.58, segments=8)
+    cylinder(iron, x, z, 0.30, base + 0.56, base + 0.62, segments=20)
+    cylinder(iron, x, z, 0.22, base + 0.62, base + 0.76, segments=20)
+    cylinder(iron, x, z, 0.36, base + 0.76, base + 0.95, segments=24)
+    cylinder(brass, x, z, 0.40, base + 0.95, base + 1.00, segments=24)
+    cylinder(embers, x, z, 0.29, base + 0.90, base + 0.965, segments=20)
 
 # --- finish ---------------------------------------------------------------
 objects = []

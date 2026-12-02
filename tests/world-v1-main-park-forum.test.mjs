@@ -31,6 +31,25 @@ test('the forum is a Ø28 m plaza with six tables clear of the walking corridors
   assert.ok(qa.triangles > 2000 && qa.triangles < 20000);
 });
 
+test('eight braziers ring the plaza on a 12 m circle and carry pooled lights', () => {
+  const data = env();
+  assert.equal(data.world.mainParkForum.braziers, 8);
+  assert.equal(plan.braziers.length, 8);
+  assert.equal(data.world.parkMarket.lights.length, 8, 'one light per brazier joins the pool');
+  for (const brazier of plan.braziers) {
+    const distance = Math.hypot(brazier.x, brazier.z + 197);
+    assert.ok(Math.abs(distance - 12) < 0.05, `brazier ${brazier.index} sits on the 12 m ring`);
+  }
+  // A brazier is solid: walking through its post is blocked.
+  const brazier = plan.braziers[0];
+  const blocked = resolveWorldStep(
+    {x: brazier.x, y: 4.06, z: brazier.z - 2},
+    {x: brazier.x, y: 4.06, z: brazier.z + 2},
+    data.environment,
+  );
+  assert.equal(blocked.blocked, true);
+});
+
 test('the plaza is a walkable surface at 4.06 and the tables stop a walk', () => {
   const data = env();
   const east = getWorldSurface({x: 10, y: 4.2, z: -197}, data.environment);

@@ -75,11 +75,19 @@ export function installMainParkForum(data,forum){
  const walkSurfaces=Array.isArray(forum?.walkSurfaces)?forum.walkSurfaces:[];
  data.environment.colliders.push(...colliders);
  data.environment.walkSurfaces.push(...walkSurfaces);
+ // Each brazier carries one pooled light so the plaza rim reads at night.
+ const lights=Array.isArray(forum?.lights)?forum.lights:[];
+ if(lights.length){
+  data.world.parkMarket??={};
+  data.world.parkMarket.lights=[...(data.world.parkMarket.lights??[]),...lights];
+ }
  data.world.mainParkForum={
   url:'/assets/world-v1/main-park-boss/forum.glb',
   colliders:colliders.length,
   walkSurfaces:walkSurfaces.length,
   tables:forum?.tables?.length??0,
+  braziers:forum?.braziers?.length??0,
+  lights:lights.length,
   radiusMeters:forum?.design?.radiusM??null,
  };
 }
