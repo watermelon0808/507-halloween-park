@@ -89,6 +89,7 @@ basalt = material('Forum basalt', (0.14, 0.14, 0.145), 0.9)
 brass = material('Forum brass', (0.62, 0.47, 0.24), 0.4, metal=1.0)
 iron = material('Forum iron', (0.07, 0.068, 0.066), 0.55, metal=0.85)
 felt = material('Card table felt', (0.055, 0.115, 0.075), 0.95)
+card_stock = material('Card stock', (0.93, 0.90, 0.84), 0.72)
 embers = material('Brazier embers', (0.55, 0.16, 0.04), 0.75, emission=((1.0, 0.26, 0.04), 0.28))
 
 buckets = {}
@@ -200,6 +201,30 @@ for table in plan['tables']:
     face = bm.faces.new(v)
     for loop in face.loops:
         loop[uv].uv = (0.0, 0.0)
+
+    # Three stools on the plaza side, each turned to face its table.
+    for seat in range(3):
+        seat_angle = table['angleDeg'] * math.pi / 180 + (seat - 1) * 0.62
+        sx = x + math.sin(seat_angle) * 1.75
+        sz = z + math.cos(seat_angle) * 1.75
+        cylinder(basalt, sx, sz, 0.22, base, base + 0.04, segments=16)
+        cylinder(iron, sx, sz, 0.055, base + 0.04, base + 0.42, segments=10)
+        cylinder(felt, sx, sz, 0.21, base + 0.42, base + 0.47, segments=16)
+
+    # A dealt hand, a deck and a chip stack, so the felt reads as a card table.
+    cylinder(card_stock, x + 0.55, z - 0.35, 0.055, base + TABLE_H + 0.012, base + TABLE_H + 0.05, segments=10)
+    for chip in range(3):
+        cylinder(stone_dark if chip % 2 else brass, x - 0.5, z + 0.42, 0.075,
+                 base + TABLE_H + 0.012 + chip * 0.014, base + TABLE_H + 0.026 + chip * 0.014, segments=12)
+    for card in range(4):
+        bmc = bucket(card_stock)
+        uvc = bmc.loops.layers.uv.verify()
+        cx0, cz0 = x - 0.25 + card * 0.09, z - 0.1 + card * 0.05
+        pts = [(cx0, cz0), (cx0 + 0.063, cz0 - 0.045), (cx0 + 0.063, cz0 + 0.043), (cx0, cz0 + 0.088)]
+        vs = [bmc.verts.new(world(qx, qz, base + TABLE_H + 0.013 + card * 0.002)) for qx, qz in pts]
+        f = bmc.faces.new(vs)
+        for loop in f.loops:
+            loop[uvc].uv = (0.2, 0.3)
 
 # --- eight braziers on the 12 m ring --------------------------------------
 for brazier in plan.get('braziers', []):
