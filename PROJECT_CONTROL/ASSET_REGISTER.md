@@ -1,5 +1,12 @@
 # 美术资产台账
 
+## 门楼 R1 与广场铺装候选
+
+| 资产 | 版本与状态 | 可编辑母本、运行件及检查 |
+| --- | --- | --- |
+| 月蚀双塔门楼 | 001 已有条件通过；R1 为一次收尾候选，待制作人确认 | [Blender 与 GLB](../output/507-ART-001-R1/model/) · [原模型与新增构件的几何对照](../output/507-ART-001-R1/model/geometry-integrity.json) · [复杂度与材质](../output/507-ART-001-R1/model/model-statistics.json) |
+| 入口广场、花坛环铺、路缘与侧阶 | 002 独立试场，A/B 共用铺法及米制坐标 | [Blender、两套运行件与制作脚本](../output/507-ART-002-paving/model/) · [尺寸及批次](../output/507-ART-002-paving/model/geometry.json) · [覆盖和台阶落点](../output/507-ART-002-paving/model/walking-surface.json) · [第三方登记](../THIRD_PARTY_ASSETS.md) |
+
 ## 507-ART-002　入口环境独立试样
 
 本批编号带任务前缀，例如 `002-G01` 指草地，`001/G01` 指上一轮砂岩。正式资产清单以 v5 的冻结库存为准。方石材质、石阶、草地材质、单簇立体草、勋章菊和冷杉单株已在独立环境按米制实拍。作者、许可、纹理、三角数、样本文件与原始来源见[第三方登记](../THIRD_PARTY_ASSETS.md)和[选材册](../output/507-ART-002/catalog.html)。正式接入须另行取得美术验收。

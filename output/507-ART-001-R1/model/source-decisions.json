@@ -1,0 +1,55 @@
+{
+  "assetId": "507-ART-001-R1",
+  "status": "独立候选，待制作人确认",
+  "selectionDate": "2026-12-02",
+  "frozenParent": "output/507-ART-001/model/eclipse-gate-art001.blend",
+  "sourceRecords": [
+    {
+      "asset": "White Sandstone Blocks 02",
+      "author": "Rob Tuytel",
+      "url": "https://polyhaven.com/a/white_sandstone_blocks_02",
+      "license": "CC0-1.0",
+      "licencePage": "https://polyhaven.com/license",
+      "originalChannels": "已有 1024² PNG，RGB 漫反射、切线空间 OpenGL 法线、粗糙度。原下载链接和 SHA-256 详见 model-statistics.json 的 thirdParty。",
+      "use": "选用。避开原图深砌缝，只采完整石面。将石粒、浅层风化及粗糙度用于平石和线脚，再给墙面重排十二层石料、收小勾缝宽度。R1 内嵌派生材质；原纹理没有发送至生成式服务。"
+    },
+    {
+      "asset": "Old Limestone Wall – Photogrammetry PBR Material",
+      "author": "pshkrum",
+      "url": "https://www.fab.com/listings/9f6210ee-32af-4b8f-ab69-f2503431128f",
+      "use": "仅核对商店上架说明。商店说明为剥蚀明显的旧墙，标注 Allows usage with AI 为 No，未领取，未下载，未输入任何生成服务。"
+    },
+    {
+      "asset": "Marble 006",
+      "url": "https://ambientcg.com/view?id=Marble006",
+      "license": "CC0-1.0",
+      "use": "仅核对条目。黑灰色大理石与已定稿的浅暖色建筑石材不符，未取用。"
+    },
+    {
+      "asset": "Blue slate roof and chased sun-brass",
+      "author": "507 项目",
+      "use": "沿既有屋面筒身及收顶轮廓重新按坡向排瓦，改两组蓝瓦图集与昼态金属截面。无外部屋瓦或金属纹理。"
+    }
+  ],
+  "comparison": {
+    "reference": "S01、S02 昼夜原图与冻结 v5 / ART-001，既有砂岩直接套用对照。保留基线的干净石色与门洞，恢复可在檐下读出的阴影和屋瓦尺度。",
+    "surface": "8m 方形循环的墙石以十二道高低不同的砌层排列。修整过的石柱石质更细，瓦片按独立瓦口和轻微顺坡矿物沉积着色。",
+    "shaping": "新石构件网格包括双塔环檐、中央檐口滴水线、两翼收边和四组内外柱头。新增日间月蚀环黄铜饰面有圆唇和内凹斜面，前后深度 0.284m。"
+  },
+  "limitations": [
+    "整体石灰岩色相参照定稿，微观纹理采自砂岩，不能用于地质材种鉴定。",
+    "屋瓦为可独立验证坡向的 PBR 铺贴，毫米级瓦片侧边依靠法线，双塔及檐口、有厚度的月环为实体网格。",
+    "可见轮廓据既有造型，未扩大建筑外廓与服务范围。八米石面纹理仍然循环；近距离检查须和实机截图一起评审。",
+    "日间黄铜凹面高光依赖查看器的环境反射；基础 GLB 在未设置环境照明的查看器中会变暗。"
+  ],
+  "QA": {
+    "files": [
+      "geometry-integrity.json",
+      "model-statistics.json",
+      "qa-day.json",
+      "qa-night.json",
+      "candidate-clearance.json"
+    ],
+    "audit": "面数按 GLB triangle index 计。贴图重复导致局部 UV 堆叠提示；不作烘焙光照第二 UV。清理了两处经缩放后退化的 UV 并错开月环端面；最终昼夜场景均通过 Blender 游戏资产预检。"
+  }
+}

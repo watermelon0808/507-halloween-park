@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>暮光乐园 · 门楼与铺装审核</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1240px;padding:34px clamp(16px,4vw,64px) 70px;font:16px/1.65 "Microsoft YaHei",sans-serif;color:#252e2b;background:#f4f1e9}h1,h2{font-family:"STZhongsong","SimSun",serif;line-height:1.35}h1{font-size:clamp(28px,4vw,46px);margin:.25em 0}h2{margin:0 0 .4em;font-size:29px}p{max-width:60em;margin:10px 0}section{border-top:1px solid #bdb3a2;margin-top:30px;padding-top:20px}a{color:#27544d;text-underline-offset:3px}img{display:block;width:100%;height:auto}figure{margin:17px 0 23px}figcaption,small{color:#515c56;font-size:14px}summary{cursor:pointer;color:#27544d}table{border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}th,td{border-bottom:1px solid #ccc4b6;padding:.4em .9em .4em 0}code{overflow-wrap:anywhere}nav{margin:12px 0}details{margin:12px 0}
+</style>
+<main>
+<small>暮光乐园 507　｜　2026 年 12 月 2 日　｜　制作人审阅</small>
+<h1>月蚀门楼与入口铺装</h1>
+<p>门楼 R1 等待锁版。地面 A、B 放在独立试场，两套候选可以分别审。点击实拍可打开原图。</p>
+<nav><a href="#gate">门楼昼夜</a>　<a href="#paving">铺装选材</a>　<a href="#performance">性能与复现</a>　<a href="../507-ART-001/technical/s01-art-reference.jpg">S01 定稿对照</a>　<a href="../507-ART-001/technical/s02-art-reference.jpg">S02 定稿对照</a></nav>
+<section id="gate"><h2>门楼收尾</h2>
+<p>左列为已获有条件通过的 001，右列为 R1。日景看月环内缘的黄铜斜面、柱头叠线与砌石色差，夜景看月牙和塔身灯光。两列使用相同相机、焦距、曝光和昼夜时刻。</p>
+<figure><a href="../507-ART-001-R1/runtime/entrance-day-night.jpg"><img src="../507-ART-001-R1/runtime/entrance-day-night.jpg" alt="同机位门楼对比，上排日间，下排夜间"></a></figure>
+<details open><summary>关键局部与尚待判断的观感</summary>
+<figure><a href="../507-ART-001-R1/runtime/gate-details.jpg"><img loading="lazy" src="../507-ART-001-R1/runtime/gate-details.jpg" alt="日间黄铜、柱头砌面、蓝屋瓦及夜间月环的前后对照"></a></figure>
+<p>日间黄铜凹面深 0.284 米，采用本地环境反射。塔檐、檐下线脚和柱头为新增实体。局部墙石的斜纹仍偏抢眼，塔身上部夜间侧光弱于 S01。屋瓦的细边由法线表现。</p></details>
+<p><a href="../507-ART-001-R1/runtime/实机复核.md">门楼实拍记录</a>　<a href="../507-ART-001-R1/model/eclipse-gate-art001-r1.blend">可编辑母本</a>　<a href="../507-ART-001-R1/model/eclipse-gate-art001-r1.glb">运行 GLB</a></p></section>
+<section id="paving"><h2>铺装选材</h2>
+<p>建议选 A 暖灰花岗岩。入口白天的浅石和暗色嵌边能接上 S02，夜间同一盏灯的反光会随石面湿度断开。B 青灰石的环带更醒目，夜里大片底色更暗。</p>
+<figure><a href="runtime/stone-comparison.jpg"><img loading="lazy" src="runtime/stone-comparison.jpg" alt="铺装两种石材，日光和局部湿润暖灯对照"></a><figcaption>眼高 1.65 米。原始 1920 × 1080 截图见 <a href="runtime/a-day-dry-eye.jpg">A 白天</a>、<a href="runtime/a-night-wet-eye.jpg">A 夜间</a>、<a href="runtime/b-day-dry-eye.jpg">B 白天</a>、<a href="runtime/b-night-wet-eye.jpg">B 夜间</a>。</figcaption></figure>
+<figure><a href="runtime/construction.jpg"><img loading="lazy" src="runtime/construction.jpg" alt="全貌、台阶与固定灯位下的环铺干湿对比"></a><figcaption>中央圆孔为已有花坛预留。右上是西侧两级踏步，每级 12 厘米。下排固定灯位，仅切换石面干湿。</figcaption></figure>
+<p>场地按 40 × 30 米、标高 4.064 米制作。中央留空 Ø12 米，放射拼花外径 18 米，南北轴线出入口宽 14 米。拼缝宽约 6.4 毫米，石缘宽 15 厘米、高 6 厘米。模型包含真实踏面、踢面与石材倒角。</p>
+<p>两版各有 87,200 个三角形、6 个材质，使用逐石 UV、毫米级高低变化与 Meshopt 压缩。两版的主石与边带均采用免费 CC0 扫描通道。试场呈现暖灯反光，门楼、花坛与周边真实遮挡带来的光影关系留待获准整合后复查。</p>
+<p><a href="model/paving.blend">铺装母本</a>　<a href="model/paving.glb">A 运行件</a>　<a href="model/paving-b.glb">B 运行件</a>　<a href="sources/选材与复现.md">原料许可与制作方法</a>　<a href="model/walking-surface.json">地表抽检</a></p></section>
+<section id="performance"><h2>性能与复现</h2>
+<p>开发机 RTX 5080，Edge / WebGL2，1920 × 1080，设备像素比 1。门楼在原场景中按相同的 55.6 米自由镜头路线移动，每个版本昼夜各测 14 秒。绘制取每帧中位值，包含场景的渲染开销。</p>
+<table><thead><tr><th>门楼场景</th><th>平均 FPS</th><th>帧间隔 P95</th><th>GPU P95</th><th>每帧绘制中位</th></tr></thead><tbody>
+<tr><td>001 白天</td><td>198.3</td><td>8.4 ms</td><td>3.88 ms</td><td>972</td></tr><tr><td>R1 白天</td><td>239.8</td><td>4.3 ms</td><td>3.16 ms</td><td>975</td></tr>
+<tr><td>001 夜间</td><td>189.2</td><td>8.4 ms</td><td>4.77 ms</td><td>923</td></tr><tr><td>R1 夜间</td><td>239.5</td><td>4.3 ms</td><td>3.96 ms</td><td>929</td></tr></tbody></table>
+<p>单趟采样有浏览器调度波动，只用于核对本机 60 FPS 目标。铺装独立场景每个工况预热 240 帧再移动采 240 帧，A/B 昼夜四组帧间隔 P95 均为 4.3 ms，GPU P95 为 3.44–3.79 ms。眼高机位每帧 12 次绘制，含阴影与承托面。整合后的帧耗、人物碰撞及多人表现仍待测试。</p>
+<p><a href="../507-ART-001-R1/runtime/summary.json">门楼性能和同机位核对</a>　<a href="runtime/performance.json">铺装性能及运行件哈希</a>　<a href="model/asset-record.json">铺装导出数据</a></p>
+<details><summary>在解压目录启动交互预览</summary><p>有 Node.js 的 Windows 电脑可在解压根目录分别运行下列命令，在支持 WebGL2 的浏览器打开相应地址。</p>
+<p><code>node output/507-ART-001-R1/preview/serve.mjs</code>　<a href="http://127.0.0.1:8931/">打开门楼预览</a></p>
+<p><code>node output/507-ART-002-paving/serve.mjs</code>　<a href="http://127.0.0.1:8932/">打开铺装试场</a></p></details></section>
+</main></html>

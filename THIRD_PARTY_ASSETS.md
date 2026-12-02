@@ -1,5 +1,15 @@
 # 暮光乐园第三方美术资产规范与登记
 
+## 2026-12-02　门楼收尾与入口铺装
+
+本轮使用 Poly Haven 的三套 CC0 1.0 材质，可商用及二次加工。原件和下方记录的派生图在本地处理。归档只含材质文件及项目实拍。门楼自制蓝瓦和日间黄铜环的制作记录随 Blender 母本保存。[平台资产许可](https://polyhaven.com/license)
+
+| 使用位置 | 作者及来源 | 实际获取和处理 |
+| --- | --- | --- |
+| 门楼立面、檐口和柱头 | Rob Tuytel，[White Sandstone Blocks 02](https://polyhaven.com/a/white_sandstone_blocks_02) | 复用已取得的 1K 砂岩，从完整石面取色、粗糙度与法线，保留模型各自的砌缝。[选材及派生记录](output/507-ART-001-R1/model/source-decisions.json) |
+| 铺装 A 主石、边带与石缘 | Charlotte Baglioni，[Granite Tile 03](https://polyhaven.com/a/granite_tile_03) | 免费取得 2K 三通道，经裁选、重排 UV 和打包进入独立铺装场景。[原件、实尺与哈希](output/507-ART-002-paving/sources/granite_tile_03/source.json) |
+| 铺装 B 主石 | Dimitrios Savva 摄影、Dario Barresi 处理，[Slab Tiles](https://polyhaven.com/a/slab_tiles) | 免费取得 2K 三通道，放在同一组实体石块上对照。[原件、实尺与哈希](output/507-ART-002-paving/sources/slab_tiles/source.json) |
+
 ## 507-ART-002　入口第一批选材
 
 [离线商品及预览册](output/507-ART-002/catalog.html)收录铺装、路缘台阶、草坪草丛、树木、花卉灌木和花坛园林构件。台账按任务区分编号。六件试样于 2026-12-02 匿名取得，均为 CC0，只用于独立选材场景。申请使用须关联合格的具体版本及定稿位置。
