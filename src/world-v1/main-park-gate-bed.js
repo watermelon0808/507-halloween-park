@@ -128,6 +128,91 @@ export function calmForecourtStone(scene) {
 // P0-B: the forecourt's large slabs meet the street's small setts under the arch with no
 // transition. A 30 cm gravel band faces the visitor and a 15 cm soldier course closes it
 // on the street side, so the change of scale reads as a threshold rather than a seam.
+// The apron around the bed renders as one smooth disc of paving with no seams, so it
+// reads as a different material inside a circle. Draw the field's joint grid over it.
+// The roundabout apron renders as one smooth panel inside the slabbed field, so it reads
+// as a different material in a circle. Skinning it with the field's own stone - and the
+// joint grid drawn on top - makes the whole apron read as part of the forecourt.
+export function installGateBedApronSkin(scene) {
+  if (scene.getObjectByName('gate-bed-apron-skin')) return {built: false};
+  const centreZ = BED.centre[1] + BED.shiftZ;
+  let fieldMaterial = null;
+  scene.traverse(node => {
+    if (fieldMaterial || !node.isMesh) return;
+    if (/^Pave_Field$/.test((Array.isArray(node.material) ? node.material[0] : node.material)?.name || '')) {
+      fieldMaterial = node.material;
+    }
+  });
+  const material = fieldMaterial ? fieldMaterial.clone() : new MeshStandardMaterial({color: new Color('#e7e2d8'), roughness: 0.92, metalness: 0});
+  if (material.color) material.color.multiplyScalar(0.79);
+  const ring = new Mesh(new RingGeometry(6.2, 13.2, 96, 1), material);
+  ring.name = 'gate-bed-apron-skin';
+  ring.rotation.x = -Math.PI / 2;
+  ring.position.set(BED.centre[0], 4.09, centreZ);
+  ring.receiveShadow = true;
+  scene.add(ring);
+  return {built: true, inner: 6.2, outer: 13.2};
+}
+
+export function installGateBedApronJoints(scene) {
+  if (scene.getObjectByName('gate-bed-apron-joints')) return {segments: 0, reason: 'already built'};
+  const SPACING = 1.15;
+  const RADIUS = 13.2;
+  const WIDTH = 0.05;
+  const centreZ = BED.centre[1] + BED.shiftZ;
+  const group = new Group();
+  group.name = 'gate-bed-apron-joints';
+  let jointMaterial = null;
+  scene.traverse(node => {
+    if (jointMaterial || !node.isMesh) return;
+    if (/^Pave_Joint$/.test((Array.isArray(node.material) ? node.material[0] : node.material)?.name || '')) {
+      jointMaterial = node.material;
+    }
+  });
+  const material = jointMaterial ? jointMaterial.clone() : new MeshStandardMaterial({color: new Color('#ada598'), roughness: 0.95, metalness: 0});
+  let segments = 0;
+  const step = 0.4;
+  const addStrip = (x0, z0, x1, z1) => {
+    const length = Math.hypot(x1 - x0, z1 - z0);
+    if (length < 0.08) return;
+    const geometry = new PlaneGeometry(WIDTH, length);
+    const mesh = new Mesh(geometry, material);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.rotation.z = Math.atan2(x1 - x0, z1 - z0);
+    mesh.position.set((x0 + x1) / 2, 4.112, (z0 + z1) / 2);
+    group.add(mesh);
+    segments++;
+  };
+  const inside = (x, z) => Math.hypot(x - BED.centre[0], z - centreZ) <= RADIUS;
+  // Lines of constant x (running along z) and constant z (running along x).
+  for (let k = -Math.ceil(RADIUS / SPACING); k <= Math.ceil(RADIUS / SPACING); k++) {
+    const x = k * SPACING;
+    let startZ = null;
+    for (let z = centreZ - RADIUS; z <= centreZ + RADIUS; z += step) {
+      if (inside(x, z)) {
+        if (startZ === null) startZ = z;
+      } else if (startZ !== null) {
+        addStrip(x, startZ, x, z - step);
+        startZ = null;
+      }
+    }
+    if (startZ !== null) addStrip(x, startZ, x, centreZ + RADIUS);
+    const z = k * SPACING + centreZ;
+    let startX = null;
+    for (let x2 = BED.centre[0] - RADIUS; x2 <= BED.centre[0] + RADIUS; x2 += step) {
+      if (inside(x2, z)) {
+        if (startX === null) startX = x2;
+      } else if (startX !== null) {
+        addStrip(startX, z, x2 - step, z);
+        startX = null;
+      }
+    }
+    if (startX !== null) addStrip(startX, z, BED.centre[0] + RADIUS, z);
+  }
+  scene.add(group);
+  return {segments, spacing: SPACING, radius: RADIUS};
+}
+
 export function installGateJunction(scene) {
   if (scene.getObjectByName('gate-junction')) return {built: false, reason: 'already built'};
   const group = new Group();

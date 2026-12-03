@@ -52,7 +52,7 @@ import {loadMainParkWall, loadMainParkForum, loadMainParkShore, loadMainParkStre
 import {installMainParkPlanting} from './main-park-planting.js';
 import {installMainParkGround, hideLegacyEntranceDressing} from './main-park-ground.js';
 import {installMainParkPalette} from './main-park-palette.js';
-import {installGateBedOffset, installGateGravelShoulders, warmGateBedPlinth, calmForecourtStone, installGateJunction} from './main-park-gate-bed.js';
+import {installGateBedOffset, installGateGravelShoulders, warmGateBedPlinth, calmForecourtStone, installGateJunction, installGateBedApronJoints} from './main-park-gate-bed.js';
 import {retunePathMaterials} from './main-park-paths-view.js';
 import {findGhostInSight,GHOST_CAPTURE_RANGE} from './ghost-capture.js';
 import {DENSE_CROWD_PEERS} from './render-work.js';
@@ -891,6 +891,7 @@ async function boot(){
          // The planter arrives with the same pack, so warm its base on the same retry.
          stage.gatePlinth=warmGateBedPlinth(stage.scene);
          stage.forecourtStone=calmForecourtStone(stage.scene);
+         stage.apronJoints=installGateBedApronJoints(stage.scene);
          const settled=result.moved>0&&result.walkway&&(stage.gatePlinth?.tinted>0);
          if(!settled&&bedTries++<60)setTimeout(sweepBed,300);
        };
