@@ -52,7 +52,7 @@ import {loadMainParkWall, loadMainParkForum, loadMainParkShore, loadMainParkStre
 import {installMainParkPlanting} from './main-park-planting.js';
 import {installMainParkGround, hideLegacyEntranceDressing} from './main-park-ground.js';
 import {installMainParkPalette} from './main-park-palette.js';
-import {installGateBedOffset, installGateGravelShoulders, warmGateBedPlinth} from './main-park-gate-bed.js';
+import {installGateBedOffset, installGateGravelShoulders, warmGateBedPlinth, calmForecourtStone, installGateJunction} from './main-park-gate-bed.js';
 import {retunePathMaterials} from './main-park-paths-view.js';
 import {findGhostInSight,GHOST_CAPTURE_RANGE} from './ghost-capture.js';
 import {DENSE_CROWD_PEERS} from './render-work.js';
@@ -882,13 +882,17 @@ async function boot(){
        const ready=(stage.scene.getObjectByName('authored:landscape')&&stage.scene.getObjectByName('authored:terrain-base'))||++attempts>120;
        if(!ready)return void setTimeout(plantWhenReady,250);
        stage.gateShoulders=installGateGravelShoulders(stage.scene);
-       stage.gatePlinth=warmGateBedPlinth(stage.scene);
+       stage.gateJunction=installGateJunction(stage.scene);
        // The bed belongs to the entrance pack, which lands later than this point.
        let bedTries=0;
        const sweepBed=()=>{
          const result=installGateBedOffset(stage.scene);
          stage.gateBed=result;
-         if((!result.moved||!result.walkway)&&bedTries++<60)setTimeout(sweepBed,300);
+         // The planter arrives with the same pack, so warm its base on the same retry.
+         stage.gatePlinth=warmGateBedPlinth(stage.scene);
+         stage.forecourtStone=calmForecourtStone(stage.scene);
+         const settled=result.moved>0&&result.walkway&&(stage.gatePlinth?.tinted>0);
+         if(!settled&&bedTries++<60)setTimeout(sweepBed,300);
        };
        sweepBed();
        stage.groundStats=installMainParkGround(stage.scene);

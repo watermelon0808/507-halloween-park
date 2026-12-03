@@ -1,4 +1,4 @@
-import {Box3, Color, Mesh, MeshStandardMaterial, PlaneGeometry, RingGeometry, Vector3} from 'three';
+import {Box3, Color, Group, Mesh, MeshStandardMaterial, PlaneGeometry, RingGeometry, Vector3} from 'three';
 
 // The double-ring bed sits on the gate axis and closes the sightline from the south
 // approach. Per the art call it moves 4 m back (away from the gate) and gains a 1.5 m
@@ -48,6 +48,17 @@ export function installGateBedOffset(scene) {
     walkway.position.set(BED.centre[0], 4.02, BED.centre[1] + BED.shiftZ);
     walkway.receiveShadow = true;
     scene.add(walkway);
+    // 10 cm joint lines at both edges: without them the walkway reads as a white ring
+    // butted against the dark base.
+    for (const radius of [BED.walkInner + 0.05, BED.walkOuter - 0.05]) {
+      const joint = new Mesh(new RingGeometry(radius - 0.05, radius + 0.05, 72, 1),
+        new MeshStandardMaterial({color: new Color('#8a8378'), roughness: 0.95, metalness: 0}));
+      joint.name = 'gate-bed-walkway-joint';
+      joint.rotation.x = -Math.PI / 2;
+      joint.position.set(BED.centre[0], 4.03, BED.centre[1] + BED.shiftZ);
+      joint.receiveShadow = true;
+      scene.add(joint);
+    }
   }
   const existing = scene.getObjectByName('gate-bed-walkway');
   return {moved: moved.length, walkway: !!(walkway || existing), shiftZ: BED.shiftZ};
@@ -57,16 +68,83 @@ export function installGateBedOffset(scene) {
 // top-down view shows between the towers and the lawn.
 // The bed's plinth is basalt and reads almost black under the gate light; lift it to a
 // warm dark grey so it belongs to the same stone family as the paving.
+const BED_BASE_TINT = '#8a8378';   // never more than one shade under the paving
+
 export function warmGateBedPlinth(scene) {
-  let tinted = 0;
+  const box = new Box3();
+  const centre = new Vector3();
+  const tinted = new Set();
   scene.traverse(node => {
     if (!node.isMesh) return;
     const material = materialOf(node);
-    if (!/^basalt$/i.test(material?.name || '')) return;
-    material.color = new Color('#7c756b');
-    tinted++;
+    const name = material?.name || '';
+    // The ring the visitor sees is the planter's living soil (an untextured #3b322d
+    // disc), not the basalt footing this pass was first written for.
+    const isBase = /^basalt$/i.test(name) || /^(soil|planter loam)$/i.test(name);
+    if (!isBase) return;
+    box.setFromObject(node);
+    if (!isFinite(box.min.x)) return;
+    box.getCenter(centre);
+    if (Math.hypot(centre.x - BED.centre[0], centre.z - (BED.centre[1] + BED.shiftZ)) > 16) return;
+    if (tinted.has(material)) return;
+    material.color = new Color(BED_BASE_TINT);
+    tinted.add(material);
   });
-  return {tinted};
+  return {tinted: tinted.size, tint: BED_BASE_TINT};
+}
+
+// REVIEW-096: the forecourt's field stone came in as pure white metal (metalness 1,
+// no map) with near-black joint strips, so the paving read as a flat sheet crossed by
+// short black ticks. Give it a matte warm stone and lift the joints to grout grey, so
+// nothing is more than one shade under the slabs.
+const FORECOURT_STONE = '#e7e2d8';
+const FORECOURT_JOINT = '#ada598';
+
+export function calmForecourtStone(scene) {
+  let stone = 0;
+  let joints = 0;
+  const seen = new Set();
+  scene.traverse(node => {
+    if (!node.isMesh) return;
+    const material = materialOf(node);
+    const name = material?.name || '';
+    if (!/^Pave_/.test(name) || seen.has(material)) return;
+    seen.add(material);
+    if (/joint/i.test(name)) {
+      material.color = new Color(FORECOURT_JOINT);
+      material.roughness = 0.95;
+      material.metalness = 0;
+      joints++;
+      return;
+    }
+    material.color = new Color(FORECOURT_STONE);
+    material.roughness = 0.92;
+    material.metalness = 0;
+    stone++;
+  });
+  return {stone, joints, stoneTint: FORECOURT_STONE, jointTint: FORECOURT_JOINT};
+}
+
+// P0-B: the forecourt's large slabs meet the street's small setts under the arch with no
+// transition. A 30 cm gravel band faces the visitor and a 15 cm soldier course closes it
+// on the street side, so the change of scale reads as a threshold rather than a seam.
+export function installGateJunction(scene) {
+  if (scene.getObjectByName('gate-junction')) return {built: false, reason: 'already built'};
+  const group = new Group();
+  group.name = 'gate-junction';
+  const gravel = new Mesh(new PlaneGeometry(14, 0.3),
+    new MeshStandardMaterial({color: new Color('#b3ab9e'), roughness: 1, metalness: 0}));
+  gravel.name = 'gate-junction-gravel';
+  gravel.rotation.x = -Math.PI / 2;
+  gravel.position.set(0, 4.05, 25.35);
+  const soldier = new Mesh(new PlaneGeometry(14, 0.15),
+    new MeshStandardMaterial({color: new Color('#857e74'), roughness: 0.95, metalness: 0}));
+  soldier.name = 'gate-junction-soldier';
+  soldier.rotation.x = -Math.PI / 2;
+  soldier.position.set(0, 4.06, 25.08);
+  for (const mesh of [gravel, soldier]) { mesh.receiveShadow = true; group.add(mesh); }
+  scene.add(group);
+  return {built: true, gravel: '30 cm', soldier: '15 cm'};
 }
 
 export function installGateGravelShoulders(scene) {
