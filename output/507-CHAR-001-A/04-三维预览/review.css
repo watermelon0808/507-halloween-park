@@ -1,0 +1,14 @@
+:root{color-scheme:dark;font-family:'Microsoft YaHei',system-ui,sans-serif;background:#141b22;color:#f0ede7}
+*{box-sizing:border-box}body{margin:0}main{max-width:1490px;padding:24px;margin:auto}
+header{display:flex;gap:20px;justify-content:space-between;align-items:end;margin-bottom:18px}
+header p{color:#bfc8d0;margin:0 0 6px;font-size:13px}h1{font-size:27px;margin:0;font-weight:650}a{color:#c2d4e2}
+.workbench{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:12px}
+#stage{height:clamp(450px,76vh,830px);position:relative;overflow:hidden;border:1px solid #58626a;border-radius:8px;background:#4c5661}
+#stage canvas{width:100%;height:100%;display:block}#stage span{position:absolute;bottom:12px;left:13px;color:#edf0f0;background:#232b36b3;padding:5px 8px;border-radius:4px;font-size:13px;pointer-events:none}
+aside{background:#1c252e;border:1px solid #40505a;border-radius:8px;padding:17px}fieldset{padding:0;border:0;margin:0 0 17px;min-width:0}legend{color:#d8dde1;font-size:13px;margin-bottom:7px}button{font:inherit;font-size:13px;background:#283441;color:#e7ebec;border:1px solid #545f6b;min-height:37px;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:#4c4337;color:#f6e3bf;border-color:#bfa474}button:focus-visible,a:focus-visible{outline:2px solid #b5d7ed;outline-offset:2px}
+.controls{display:grid;gap:5px}.two{grid-template-columns:repeat(2,1fr)}.three{grid-template-columns:repeat(3,1fr)}
+.morph-option{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px;margin-bottom:7px}.morph-option select{min-height:34px;background:#283441;border:1px solid #545f6b;border-radius:5px;color:#e7ebec}
+#morph{width:100%;margin:6px 0;accent-color:#c9a971}#status{font-size:13px;margin:0 0 10px;color:#f0dbc1}.note{font-size:12px;color:#b8c4cb;line-height:1.6;margin:0}
+dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px;margin:0 0 16px}dt{color:#b1bdc5}dd{margin:0;font-variant-numeric:tabular-nums}
+@media(max-width:780px){main{padding:12px}header{align-items:start;flex-wrap:wrap}h1{font-size:22px}.workbench{grid-template-columns:1fr}#stage{height:60vh;min-height:360px}}

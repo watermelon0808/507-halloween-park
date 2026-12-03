@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>暮光乐园 · 人体底模技术预览</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./review.css">
+  <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p>暮光乐园 · 507-CHAR-001</p><h1>人体底模技术预览</h1></div>
+      <a href="../03-概念参考/index.html">查看六套概念参考</a>
+    </header>
+    <section class="workbench">
+      <div id="stage" aria-label="交互式三维模型"><span>拖动旋转，滚轮拉近</span></div>
+      <aside>
+        <fieldset><legend>技术候选</legend><div class="controls two" data-models>
+          <button data-model="male" aria-pressed="true">男性</button><button data-model="female" aria-pressed="false">女性</button>
+        </div></fieldset>
+        <fieldset><legend>观察位置</legend><div class="controls three">
+          <button data-view="front">正面</button><button data-view="side">侧面</button><button data-view="back">背面</button>
+          <button data-view="quarter" aria-pressed="true">斜前方</button><button data-view="head">头脸近景</button><button data-view="hands">手与躯干</button>
+        </div></fieldset>
+        <fieldset><legend>材质和拓扑</legend><div class="controls three">
+          <button data-surface="color" aria-pressed="true">中性上色</button><button data-surface="clay" aria-pressed="false">白模</button><button data-surface="wire" aria-pressed="false">线框</button>
+        </div></fieldset>
+        <fieldset id="morph-panel" hidden><legend>原生变形验证</legend><label class="morph-option">形态键<select id="morph-key"></select></label><label>形态幅度<input type="range" id="morph" min="0" max="1" step=".02" value="0"></label></fieldset>
+        <p id="status" role="status">正在加载底模…</p>
+        <dl id="stats"></dl>
+        <p class="note">此场景用于检查人体比例、拓扑与 glTF 导入。定妆方向见独立概念参考。</p>
+      </aside>
+    </section>
+  </main>
+  <script type="module" src="./review.js"></script>
+</body>
+</html>
