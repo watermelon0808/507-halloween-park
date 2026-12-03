@@ -1,0 +1,160 @@
+{
+  "stage": "B/C neutral art candidate",
+  "source": {
+    "file": "male.glb",
+    "size": 16864304,
+    "sha256": "5de359a45b366aec26bfc2eb828c9edd1253cf413b86a06e345dc0d14dd62a6a"
+  },
+  "independent": true,
+  "concept": "M01",
+  "passes": {
+    "eyes": {
+      "variant": "male",
+      "rig": "Male game-engine rig",
+      "boneCount": 55,
+      "eyeMesh": "Eyes low-poly",
+      "browMesh": "Eyebrows eyebrow004",
+      "lashMesh": "Eyelashes eyelashes02",
+      "safeGaze": {
+        "yawDeg": 12,
+        "pitchDeg": 7
+      },
+      "axis": {
+        "forward": "bone +Y",
+        "pitch": "bone local X",
+        "yaw": "bone local Z"
+      },
+      "retainedGlobeVertices": 96,
+      "restVertexErrorMetres": 2.54658403407225e-07,
+      "eyelids": "Retained original anatomy and morphs; eye rotation isolated from eyelid weights.",
+      "fitsBlenderWorldAxesMetres": {
+        "eye_l": {
+          "pivot": [
+            0.030206451192498207,
+            -0.12340833246707916,
+            1.6244983673095703
+          ],
+          "measuredRadius": 0.015853227551661013,
+          "surfaceMin": [
+            0.015213239938020706,
+            -0.1391564905643463,
+            1.610271692276001
+          ],
+          "surfaceMax": [
+            0.045305732637643814,
+            -0.11636915802955627,
+            1.6386584043502808
+          ],
+          "vertexCount": 48
+        },
+        "eye_r": {
+          "pivot": [
+            -0.030206451192498207,
+            -0.12340833246707916,
+            1.6244983673095703
+          ],
+          "measuredRadius": 0.015853227551661013,
+          "surfaceMin": [
+            -0.045305732637643814,
+            -0.1391564905643463,
+            1.610271692276001
+          ],
+          "surfaceMax": [
+            -0.015213239938020706,
+            -0.11636915802955627,
+            1.6386584043502808
+          ],
+          "vertexCount": 48
+        }
+      }
+    },
+    "hairRefinement": {
+      "hairObject": "Hair short01",
+      "nativeAtlas": "short01_diffuse",
+      "movedCardVertices": 10,
+      "removedRaisedFragments": 24,
+      "removedRaisedFaces": 170,
+      "alphaCutoff": 0.32,
+      "rawTriangles": 3508
+    },
+    "lipEdge": {
+      "bodyObject": "Male body",
+      "atlasSource": "young_lightskinned_male_diffuse3",
+      "newAtlas": "male-stageA-lip-edge",
+      "pixelsAboveThreshold": 8355,
+      "bounds": [
+        1.5518,
+        -0.132,
+        0.026
+      ],
+      "maxRedChannelDelta": 0.019999999552965164,
+      "meshOrMorphEdits": false
+    },
+    "skinPbr": {
+      "body": "Male body",
+      "sourceCC0Skin": "male-stageA-lip-edge",
+      "authoredAlbedo": "male-natural-skin-albedo",
+      "normal": "male-skin-pore-normal",
+      "roughness": "male-skin-micro-roughness",
+      "mapsShape": [
+        512,
+        512
+      ]
+    },
+    "clothing": {
+      "garment": "Clothes male_casualsuit01",
+      "CC0FabricSource": "male_casualsuit01_diffuse",
+      "tint": "charcoal knit and dark chinos",
+      "albedo": "male-M01-F01-knit-albedo",
+      "roughness": "male-knit-fiber-roughness",
+      "originalFoldNormal": true
+    },
+    "groom": {
+      "nativeHair": "Hair short01",
+      "bakedHairAtlas": "male-native-card-dark-hair",
+      "tailVerticesReprofiled": 0,
+      "framingStrands": 3,
+      "framingVertices": 555,
+      "sourceAnchorGapMmBeforeFitting": [
+        0.312,
+        0.897,
+        0.658
+      ],
+      "headRig": "Male game-engine rig"
+    }
+  },
+  "master": {
+    "file": "male-master.blend",
+    "size": 17622861,
+    "sha256": "87445de6c9510509f169d3a97afa0e3b4b6a36a6d91ae53ff0785bede310c6ee"
+  },
+  "runtimeDerivative": {
+    "file": "male-base.glb",
+    "size": 16419700,
+    "sha256": "37e220df327a6963a99e19831816432524a9e8ab6d9fa0725b12c7d7ac557005"
+  },
+  "gltf": {
+    "morphs": [
+      "ChinWidth",
+      "WaistGirth"
+    ],
+    "rigJoints": [
+      55
+    ],
+    "materials": 8,
+    "textures": 11,
+    "embeddedImages": [
+      "male_casualsuit01_normal",
+      "male-M01-F01-knit-albedo",
+      "male-knit-fiber-roughness",
+      "shoes02_diffuse",
+      "eyebrow004",
+      "eyelashes02",
+      "Male CC0 iris grade",
+      "male-native-card-dark-hair",
+      "male-skin-pore-normal",
+      "male-natural-skin-albedo",
+      "male-skin-micro-roughness"
+    ]
+  }
+}

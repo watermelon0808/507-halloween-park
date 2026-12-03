@@ -1,0 +1,163 @@
+{
+  "stage": "B/C neutral art candidate",
+  "source": {
+    "file": "female.glb",
+    "size": 19857952,
+    "sha256": "1de51cd1074417ca8a9ba6c3253503cf7957d61ae9bdd71f36ccffff54371605"
+  },
+  "independent": true,
+  "concept": "F01",
+  "passes": {
+    "eyes": {
+      "variant": "female",
+      "rig": "Female game-engine rig",
+      "boneCount": 55,
+      "eyeMesh": "Eyes low-poly",
+      "browMesh": "Eyebrows eyebrow004",
+      "lashMesh": "Eyelashes eyelashes02",
+      "safeGaze": {
+        "yawDeg": 12,
+        "pitchDeg": 7
+      },
+      "axis": {
+        "forward": "bone +Y",
+        "pitch": "bone local X",
+        "yaw": "bone local Z"
+      },
+      "retainedGlobeVertices": 96,
+      "restVertexErrorMetres": 8.33000234328132e-09,
+      "eyelids": "Retained original anatomy and morphs; eye rotation isolated from eyelid weights.",
+      "fitsBlenderWorldAxesMetres": {
+        "eye_l": {
+          "pivot": [
+            0.027805645018815994,
+            -0.1110653504729271,
+            1.424628496170044
+          ],
+          "measuredRadius": 0.014206468344426187,
+          "surfaceMin": [
+            0.014100090600550175,
+            -0.12488297373056412,
+            1.4119510650634766
+          ],
+          "surfaceMax": [
+            0.041636332869529724,
+            -0.10587143898010254,
+            1.4371790885925293
+          ],
+          "vertexCount": 48
+        },
+        "eye_r": {
+          "pivot": [
+            -0.027805645018815994,
+            -0.1110653504729271,
+            1.424628496170044
+          ],
+          "measuredRadius": 0.014206468344426187,
+          "surfaceMin": [
+            -0.041636332869529724,
+            -0.12488297373056412,
+            1.4119510650634766
+          ],
+          "surfaceMax": [
+            -0.014100090600550175,
+            -0.10587143898010254,
+            1.4371790885925293
+          ],
+          "vertexCount": 48
+        }
+      }
+    },
+    "hairRefinement": {
+      "hairObject": "Hair ponytail01",
+      "nativeAtlas": "ponytail01_diffuse",
+      "movedCardVertices": 0,
+      "removedRaisedFragments": 0,
+      "removedRaisedFaces": 0,
+      "alphaCutoff": 0.311,
+      "rawTriangles": 5352
+    },
+    "lipEdge": {
+      "bodyObject": "Female body",
+      "atlasSource": "young_lightskinned_female_diffuse3",
+      "newAtlas": "female-stageA-lip-edge",
+      "pixelsAboveThreshold": 9819,
+      "bounds": [
+        1.3622,
+        -0.114,
+        0.024
+      ],
+      "maxRedChannelDelta": 0.019999999552965164,
+      "meshOrMorphEdits": false
+    },
+    "skinPbr": {
+      "body": "Female body",
+      "sourceCC0Skin": "female-stageA-lip-edge",
+      "authoredAlbedo": "female-natural-skin-albedo",
+      "normal": "female-skin-pore-normal",
+      "roughness": "female-skin-micro-roughness",
+      "mapsShape": [
+        512,
+        512
+      ]
+    },
+    "clothing": {
+      "garment": "Clothes female_casualsuit01",
+      "CC0FabricSource": "female_casualsuit01_diffuse",
+      "tint": "petrol knit and slate pants",
+      "albedo": "female-M01-F01-knit-albedo",
+      "roughness": "female-knit-fiber-roughness",
+      "originalFoldNormal": true
+    },
+    "groom": {
+      "nativeHair": "Hair ponytail01",
+      "bakedHairAtlas": "female-native-card-dark-hair",
+      "tailVerticesReprofiled": 2944,
+      "framingStrands": 6,
+      "framingVertices": 1110,
+      "sourceAnchorGapMmBeforeFitting": [
+        3.534,
+        2.05,
+        0.545,
+        3.731,
+        2.155,
+        0.523
+      ],
+      "headRig": "Female game-engine rig"
+    }
+  },
+  "master": {
+    "file": "female-master.blend",
+    "size": 23721025,
+    "sha256": "bd8991c7d448a8ea411a0f7edcc426c57390d7a6dfd43e187f59a9433841caa5"
+  },
+  "runtimeDerivative": {
+    "file": "female-base.glb",
+    "size": 22717620,
+    "sha256": "ab12c4680aa26e307fa94af81be6ae2c5eb50cca07badeecfa6b1fb0bbbceb38"
+  },
+  "gltf": {
+    "morphs": [
+      "ChinWidth",
+      "WaistGirth"
+    ],
+    "rigJoints": [
+      55
+    ],
+    "materials": 8,
+    "textures": 11,
+    "embeddedImages": [
+      "female-native-plain-knit-fold-normal",
+      "female-M01-F01-knit-albedo",
+      "female-knit-fiber-roughness",
+      "shoes02_diffuse",
+      "eyebrow004",
+      "eyelashes02",
+      "Female CC0 iris grade",
+      "female-skin-pore-normal",
+      "female-natural-skin-albedo",
+      "female-skin-micro-roughness",
+      "female-native-card-dark-hair"
+    ]
+  }
+}

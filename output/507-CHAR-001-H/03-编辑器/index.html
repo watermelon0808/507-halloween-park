@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="editor.css">
+  <title>暮光乐园 · 游园人物定制</title>
+  <script type="importmap">{"imports":{"three":"./vendor/build/three.module.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p>暮光乐园 · 人物系统候选</p><h1>游园人物定制</h1></div>
+      <div class="header-controls"><button id="undo" type="button" disabled>撤销</button><button id="redo" type="button" disabled>重做</button><button id="import" type="button">载入造型</button><button id="export" type="button">导出造型</button></div>
+    </header>
+    <div class="workbench">
+      <section class="preview" aria-label="人物三维预览">
+        <div id="stage"><p id="stage-status" role="status">正在打开模型…</p></div>
+        <div class="viewport-controls">
+          <div class="row" aria-label="选择视角">
+            <button type="button" data-view="full" aria-pressed="true">全身</button>
+            <button type="button" data-view="head" aria-pressed="false">脸部</button>
+            <button type="button" data-view="torso" aria-pressed="false">躯干</button>
+            <button type="button" data-view="legs" aria-pressed="false">腿部</button>
+            <button type="button" data-view="hands" aria-pressed="false">手部</button>
+            <button type="button" id="base-view" aria-pressed="false">对照默认</button>
+          </div>
+          <div class="row">
+            <label>查看光线<select id="lighting"><option value="studio">中性棚光</option><option value="day">园区昼景</option><option value="night">园区夜景</option></select></label>
+            <label>演示动作<select id="motion"><option value="idle">站立</option><option value="walk">行走</option><option value="run">奔跑</option><option value="jump">起跳</option><option value="turn">转身</option><option value="crouch">蹲下</option><option value="wave">挥手</option><option value="hold">握持</option><option value="broom">扫帚骑乘</option><option value="ride">坐姿</option><option value="cast">施法</option><option value="hit">受击</option></select></label>
+            <label>表情<select id="expression"><option value="neutral">中立</option><option value="blink">眨眼</option><option value="smile">微笑</option><option value="open">张嘴</option></select></label>
+          </div>
+        </div>
+      </section>
+      <aside class="controls" aria-label="人物定制选项">
+        <div class="row sex" aria-label="角色基础体型"><button type="button" data-base="male" aria-pressed="true">男生</button><button type="button" data-base="female" aria-pressed="false">女生</button></div>
+        <div class="row switch" aria-label="编辑分类">
+          <button type="button" data-tab="presets" aria-pressed="true">预设</button>
+          <button type="button" data-tab="face" aria-pressed="false">头脸</button>
+          <button type="button" data-tab="body" aria-pressed="false">全身</button>
+          <button type="button" data-tab="style" aria-pressed="false">上装与配饰</button>
+          <button type="button" data-tab="photo" aria-pressed="false">照片生成</button>
+        </div>
+        <section data-page="presets">
+          <div class="subhead"><h2>成年角色预设</h2><button id="shuffle-all" type="button">随机人物</button></div>
+          <div id="preset-list"></div>
+        </section>
+        <section data-page="face" hidden>
+          <div class="subhead"><h2>面部塑形</h2><button type="button" data-shuffle="face">随机脸部</button></div>
+          <div id="face-sliders"></div>
+          <button type="button" data-reset="face">还原面部</button>
+        </section>
+        <section data-page="body" hidden>
+          <div class="subhead"><h2>全身塑形</h2><button type="button" data-shuffle="body">随机体型</button></div>
+          <div id="body-sliders"></div>
+          <button type="button" data-reset="body">还原体型</button>
+        </section>
+        <section data-page="style" hidden>
+          <div class="subhead"><h2>配色与服饰</h2><button type="button" data-shuffle="style">随机装扮</button></div>
+          <div class="pickers">
+            <label>肤色<select id="tone"></select></label><label>瞳色<select id="eyes"></select></label>
+            <label>发色<select id="hair"></select></label><label>上装<select id="outfit"></select></label>
+            <label>搭配<select id="style"><option value="base">常规搭配</option><option value="evening">夜游深色搭配</option></select></label>
+            <label>头饰<select id="accessory"><option value="none">无</option><option value="raven-mask">乌鸦眼罩</option><option value="foam-blade">泡沫刀头箍</option></select></label>
+          </div>
+          <label class="slider">腮红<input id="makeup" type="range" min="0" max="1" step=".02"></label>
+        </section>
+        <section id="photo-tools" data-page="photo" hidden>
+          <h2>用正面照生成五官</h2>
+          <p>先选男生或女生，再拍照或选照片。照片只在当前浏览器分析，生成的五官可以继续修改。</p>
+          <div class="row"><button type="button" data-camera>打开相机</button><button type="button" data-choose-photo>选择照片</button></div>
+          <input data-photo-file hidden type="file" accept="image/*">
+          <div data-camera-panel hidden><video data-camera-preview muted playsinline></video><div class="row"><button type="button" data-capture disabled>拍照</button><button type="button" data-camera-close>关闭相机</button></div></div>
+          <p data-photo-status role="status"></p>
+        </section>
+        <div class="footer">
+          <p id="editor-status" role="status"></p>
+          <div class="row">
+            <button id="reset-all" type="button">还原全部</button>
+            <button id="save" type="button">保存造型</button>
+            <button id="enter" class="primary" type="button">进入独立试玩</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <input id="import-file" hidden type="file" accept="application/json,.json">
+  </main>
+  <script type="module" src="editor.js"></script>
+</body>
+</html>
