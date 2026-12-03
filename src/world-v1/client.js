@@ -49,6 +49,8 @@ import {isInQuidditchF} from './quidditch-f.js';
 import {entranceStaff} from './load-plan.js';
 import {createBossTableView,loadParkMarketView} from './park-market-view.js';
 import {loadMainParkWall, loadMainParkForum, loadMainParkShore, loadMainParkStreet, loadMainParkShopDressing} from './main-park-wall.js';
+import {installMainParkPlanting} from './main-park-planting.js';
+import {installMainParkGround} from './main-park-ground.js';
 import {retunePathMaterials} from './main-park-paths-view.js';
 import {findGhostInSight,GHOST_CAPTURE_RANGE} from './ghost-capture.js';
 import {DENSE_CROWD_PEERS} from './render-work.js';
@@ -869,7 +871,21 @@ async function boot(){
   if(api.world.park?.arrivalSpawn){const[x,y,z]=api.world.park.arrivalSpawn;stage.camera.position.set(x,y+12,z+25);stage.camera.lookAt(0,19,18);}else{stage.camera.position.set(0,9,17);stage.camera.lookAt(0,8,-35);}
    const playerReady=loadPlayerArt({renderer:stage.renderer,dayVisitorActionProfile:api.world.dayVisitorActionProfile}).then(art=>{playerArt=art;firstHands=art.createFirstPerson(stage.camera,savedAppearance);broomView=firstHands.broomView;});
    const sceneryReady=stage.init(api.world);castView=await loadParkCastView({stage,world:api.world,npcs:api.npcs});namedArt={createActor:n=>namedFactories.get(n.characterId||n.id)?.createActor(n)||null,cloneProp:(id,kind)=>namedFactories.get(id)?.cloneProp(id,kind)||null};
-  const interactionReady=Promise.all([api.world.parkMarket&&loadParkMarketView(stage.scene,api.world.parkMarket,stage).then(view=>marketView=view),api.world.mainParkWall&&loadMainParkWall(stage.scene,api.world.mainParkWall,stage),api.world.mainParkForum&&loadMainParkForum(stage.scene,api.world.mainParkForum,stage),api.world.mainParkShore&&loadMainParkShore(stage.scene,api.world.mainParkShore,stage),api.world.mainParkStreet&&loadMainParkStreet(stage.scene,api.world.mainParkStreet,stage),api.world.mainParkShopDressing&&loadMainParkShopDressing(stage.scene,api.world.mainParkShopDressing,stage),loadElementCombatView({stage,world:api.world,getCastOrigin:effects.getCastOrigin}).then(v=>{combatView=v;v?.setReducedMotion($('#reduced-motion').checked);}),loadIndoorGamesGView({stage,world:api.world,deferInitial:true}).then(v=>indoorGView=v)]);
+  const interactionReady=Promise.all([api.world.parkMarket&&loadParkMarketView(stage.scene,api.world.parkMarket,stage).then(view=>marketView=view),api.world.mainParkWall&&loadMainParkWall(stage.scene,api.world.mainParkWall,stage),api.world.mainParkForum&&loadMainParkForum(stage.scene,api.world.mainParkForum,stage),api.world.mainParkShore&&loadMainParkShore(stage.scene,api.world.mainParkShore,stage),api.world.mainParkStreet&&loadMainParkStreet(stage.scene,api.world.mainParkStreet,stage),api.world.mainParkShopDressing&&loadMainParkShopDressing(stage.scene,api.world.mainParkShopDressing,stage),loadElementCombatView({stage,world:api.world,getCastOrigin:effects.getCastOrigin}).then(v=>{combatView=v;v?.setReducedMotion($('#reduced-motion').checked);}),loadIndoorGamesGView({stage,world:api.world,deferInitial:true}).then(v=>indoorGView=v)]).then(result=>{
+   // The landscape pack arrives with the base world, after the interaction packs, so the
+   // planting pass waits for it: raycasting before it lands finds no ground to plant on.
+   if(api.world.parkScope?.id==='main'){
+     let attempts=0;
+     const plantWhenReady=()=>{
+       const ready=(stage.scene.getObjectByName('authored:landscape')&&stage.scene.getObjectByName('authored:terrain-base'))||++attempts>120;
+       if(!ready)return void setTimeout(plantWhenReady,250);
+       stage.groundStats=installMainParkGround(stage.scene);
+       stage.plantingStats=installMainParkPlanting(stage.scene);
+     };
+     plantWhenReady();
+   }
+   return result;
+ });
    await Promise.all([playerReady,sceneryReady,interactionReady,effects.loadArt(),castView?.loadServices(entranceStaff(api.npcs,api.world.park?.arrivalSpawn))]);
  if(api.world.mainParkPaths)retunePathMaterials(stage.scene);stage.spiritsLayout=api.world.spirits;createNPCs();activityView=createVisitorActivitiesView({stage,art:namedArt,getNPC:id=>npcActors.get(id)?.avatar,getPlayerHand:id=>{const avatar=id===self?.id&&firstPerson&&!photographCamera?firstHands:actors.get(id)?.avatar;return avatar?{position:avatar.getHandPosition('right',new THREE.Vector3()),quaternion:avatar.getHandQuaternion('right',new THREE.Quaternion())}:null;}});
   indoorGView?.setMuted($('#mute').checked);
