@@ -6,7 +6,7 @@ import {InstancedMesh, Matrix4, Quaternion, Raycaster, Vector3} from 'three';
 // one draw call per source, and only where the ground underneath is actually planting
 // ground (soil or turf), never on paving or cobbles.
 const GROUND_NO_PLANT = /pave|cobble|kerb|granite|slate|chalk|brass|water|marble|chalk|trim|step|sill|rim/i;
-const PLANTABLE = /soil/i;   // bare beds only: the lawns are already grass
+const PLANTABLE = /soil|meadow|turf/i;   // the bed strips are lawn after the ground pass
 
 // The bare ground outside the gate is one big soil sheet (measured from the served
 // scene: z 88..100 across the full width, plus the strips beside the forecourt). This

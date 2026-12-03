@@ -50,7 +50,7 @@ import {entranceStaff} from './load-plan.js';
 import {createBossTableView,loadParkMarketView} from './park-market-view.js';
 import {loadMainParkWall, loadMainParkForum, loadMainParkShore, loadMainParkStreet, loadMainParkShopDressing} from './main-park-wall.js';
 import {installMainParkPlanting} from './main-park-planting.js';
-import {installMainParkGround} from './main-park-ground.js';
+import {installMainParkGround, hideLegacyEntranceDressing} from './main-park-ground.js';
 import {retunePathMaterials} from './main-park-paths-view.js';
 import {findGhostInSight,GHOST_CAPTURE_RANGE} from './ghost-capture.js';
 import {DENSE_CROWD_PEERS} from './render-work.js';
@@ -881,6 +881,15 @@ async function boot(){
        if(!ready)return void setTimeout(plantWhenReady,250);
        stage.groundStats=installMainParkGround(stage.scene);
        stage.plantingStats=installMainParkPlanting(stage.scene);
+       // The retired costume-atelier room belongs to the deferred indoor-games view, so
+       // its props appear after this point; sweep for them until they do.
+       let legacyTries=0;
+       const sweepLegacy=()=>{
+         const hidden=hideLegacyEntranceDressing(stage.scene);
+         stage.legacyHidden=(stage.legacyHidden||0)+hidden;
+         if(!hidden&&legacyTries++<40)setTimeout(sweepLegacy,250);
+       };
+       sweepLegacy();
      };
      plantWhenReady();
    }
