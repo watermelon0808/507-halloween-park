@@ -28,6 +28,8 @@ for (const file of ['controls.json','male.glb','female.glb','male-morph-report.j
   if (fs.existsSync(source)) fs.copyFileSync(source, path.join(runtimeModels, file));
 }
 fs.cpSync(path.join(candidate, '02-角色', '配饰'), path.join(runtimeModels, '配饰'), {recursive:true});
+fs.cpSync(path.join(candidate, '02-角色', '发型'), path.join(runtimeModels, '发型'), {recursive:true,
+  filter: source => !/\.(blend|py|log|md)$/i.test(source) && !source.includes('__pycache__')});
 if(process.argv.includes('--assets-only'))process.exit(0);
 const runtimeImport = '../../public/char001/03-编辑器/';
 replace('world-v1-server.mjs', [['20261204-507-006-R1', '20261204-507-CHAR001-H']]);

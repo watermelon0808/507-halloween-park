@@ -2,13 +2,16 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {clone} from 'three/addons/utils/SkeletonUtils.js';
-import {controls,costumes,defaultProfile,eyes,fromPreset,hair,normalizeProfile,presets,readProfile,skin,stagingStorage} from './character-profile.js';
+import {controls,costumes,eyes,fromPreset,hair,normalizeProfile,presets,readProfile,skin,stagingStorage} from './character-profile.js';
 import {prepareLook} from './character-look.js';
 import {createFittings} from './character-fittings.js';
 import {characterMotion,loadCharacterMotion} from './character-motion.js';
 import {offsetsForShape} from './rig-fit.js';
 import {createWardrobePhotoInput} from '../src/world-v1/wardrobe-photo-input.js';
 import {prepareNeutralBrows} from './neutral-portrait.js';
+import {createCharacterHair} from './character-hair.js';
+import {createHairPanel} from './hair-panel.js';
+import {hairStyleById} from './hair-library.js';
 
 const $=selector=>document.querySelector(selector),stage=$('#stage'),loader=new GLTFLoader();
 const renderer=new THREE.WebGLRenderer({antialias:true});
@@ -42,7 +45,7 @@ try{
   if(submitted?.length<10000&&submitted)profile=normalizeProfile(JSON.parse(submitted));
 }catch{}
 if(here.searchParams.has('profile')){here.searchParams.delete('profile');window.history.replaceState(null,'',here);}
-let model,look,motion,fittings,portrait,baseLoaded,assetTicket=0,actionClock=0,profileSignature='';
+let model,modelBase,look,motion,fittings,portrait,hairstyle,baseLoaded,assetTicket=0,actionClock=0,profileSignature='';
 let rigSignature='';
 const info={preset:null,asset:null,errors:[]};
 
@@ -56,19 +59,27 @@ function lightMode(){
   lights.key.color.setHex(key);lights.key.intensity=intensity;lights.rim.color.setHex(rim);lights.rim.intensity=rimIntensity;
   scene.environmentIntensity={studio:.48,day:.35,night:.16}[selected];
 }
-function frame(part){
+function frame(part,keepAngle=false){
   view=part;activeButtons('view',part);
   const height=baseLoaded?.height??1.76,wide=Math.min(camera.aspect,1.0);
-  const proportions={full:[.51,3.37],head:[.915,.79],torso:[.68,1.37],legs:[.29,1.79],hands:[.57,1.75]};
+  const proportions={full:[.52,3.89],head:[.915,.79],hair:[.83,1.72],torso:[.68,1.37],legs:[.29,1.79],hands:[.57,1.75]};
   const [fraction,distance]=proportions[part]??proportions.full;
-  const y=height*fraction;
-  orbit.target.set(0,y,0);camera.position.set(part==='hands'?height*.12:0,y+.026,distance*height/1.76/wide);
+  let y=height*fraction,r=distance*height/1.76/wide;
+  const hair=part==='hair'&&hairStyleById(current().hairStyle);
+  if(hair?.minWorldGltf&&hair?.maxWorldGltf){
+    const lower=Math.min(hair.minWorldGltf[1]-.075,height*.78),upper=hair.maxWorldGltf[1]+.09;
+    y=(lower+upper)/2;
+    r=Math.max(.9,(upper-lower)/(2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2)))+.13)/wide;
+  }
+  const direction=keepAngle?camera.position.clone().sub(orbit.target).normalize():new THREE.Vector3(part==='hands'?height*.12:0,.026,r).normalize();
+  orbit.target.set(0,y,0);camera.position.copy(orbit.target).addScaledVector(direction,r);
   orbit.update();
 }
-function current(){return comparison?normalizeProfile({...defaultProfile,base:profile.base}):profile;}
+function current(){return comparison?normalizeProfile({base:profile.base}):profile;}
 function updatePreview(){
   if(!model)return;
   const value=current(),signature=JSON.stringify(value);
+  if(modelBase!==value.base)return;
   if(look&&signature!==profileSignature){
     look.apply(value);
     const shape=JSON.stringify(value.shape);
@@ -76,6 +87,7 @@ function updatePreview(){
       rigSignature=shape;
       motion.setRigOffsets?.(offsetsForShape(value.shape,baseLoaded.offsets));
     }
+    void hairstyle?.select(value);
     void fittings.set(value.accessory);profileSignature=signature;
   }
 }
@@ -93,9 +105,10 @@ async function loadModel(base){
   try{
     const [asset,driver]=await Promise.all([modelAsset(base),loadCharacterMotion()]);
     if(id!==assetTicket)return;
-    fittings?.dispose();portrait?.dispose();look?.dispose();motion?.dispose?.();
+    fittings?.dispose();portrait?.dispose();hairstyle?.dispose();look?.dispose();motion?.dispose?.();
     if(model){const skins=new Set();model.traverse(node=>{if(node.isSkinnedMesh)skins.add(node.skeleton);});for(const skin of skins)skin.dispose();scene.remove(model);}
-    baseLoaded=asset;model=clone(asset.scene);scene.add(model);model.updateMatrixWorld(true);
+    baseLoaded=asset;modelBase=base;model=clone(asset.scene);scene.add(model);model.updateMatrixWorld(true);
+    hairstyle=createCharacterHair(model,{onStatus:event=>hairPanel.status(event)});
     look=prepareLook(model);portrait=prepareNeutralBrows(model);fittings=createFittings(model);motion=characterMotion(model,driver);actionClock=0;
     profileSignature='';rigSignature='';updatePreview();frame(view);
     const jawOption=$('#expression option[value=open]');
@@ -124,10 +137,15 @@ function jumpHistory(from,to){
   if(!from.length)return;
   to.push(profile);const target=from.pop();newState(target,false);syncHistory();
 }
+const hairPanel=createHairPanel({onStyle:id=>{
+  newState({...profile,hairStyle:id});
+  if(view==='hair')frame('hair',true);
+},onTint:hex=>newState({...profile,hairTint:hex})});
 function syncControls(){
   activeButtons('base',profile.base);
   for(const [id,{range,number}] of editItems){const n=profile.shape[id]??0;range.value=n;number.value=n;}
   for(const key of ['tone','eyes','hair','outfit','style','accessory','makeup'])$('#'+key).value=profile[key];
+  hairPanel.sync(profile);
 }
 function renderPresets(){
   $('#preset-list').replaceChildren(...presets[profile.base].map(([id,name],index)=>{
@@ -162,12 +180,12 @@ function sliders(){
 function tab(name){
   activeTab=name;activeButtons('tab',activeTab);
   document.querySelectorAll('[data-page]').forEach(section=>{section.hidden=section.dataset.page!==activeTab;});
-  if(name==='face'||name==='body')frame(name==='face'?'head':'full');
+  if(name==='face'||name==='body'||name==='hair')frame({face:'head',body:'full',hair:'hair'}[name]);
 }
 function random(scope){
   const n=presets[profile.base].length,chosen=fromPreset(profile.base,Math.floor(Math.random()*n));
   if(scope==='all'){newState(chosen);return;}
-  if(scope==='style'){newState({...profile,tone:chosen.tone,hair:chosen.hair,outfit:chosen.outfit,eyes:chosen.eyes});return;}
+  if(scope==='style'){newState({...profile,tone:chosen.tone,hair:chosen.hair,hairTint:null,hairStyle:chosen.hairStyle,outfit:chosen.outfit,eyes:chosen.eyes});return;}
   const shape={...profile.shape};
   for(const control of controls)if(shapeScope(control)===scope)shape[control.id]=(chosen.shape[control.id]??0)+(Math.random()-.5)*.18;
   newState({...profile,shape});
@@ -189,7 +207,7 @@ function timeOptions(){
 for(const [id,items] of Object.entries({tone:skin,eyes,hair,outfit:costumes}))
   $('#'+id).replaceChildren(...Object.entries(items).map(([key,{label}])=>new Option(label,key)));
 for(const id of ['tone','eyes','hair','outfit','style','accessory','makeup']){
-  const input=$('#'+id);input.onchange=()=>newState({...profile,[id]:id==='makeup'?input.valueAsNumber:input.value});
+  const input=$('#'+id);input.onchange=()=>newState({...profile,...(id==='hair'?{hairTint:null}:{}),[id]:id==='makeup'?input.valueAsNumber:input.value});
 }
 document.querySelectorAll('[data-base]').forEach(button=>button.onclick=()=>{
   if(button.dataset.base!==profile.base)newState(normalizeProfile({base:button.dataset.base}));
@@ -198,7 +216,7 @@ const photo=createWardrobePhotoInput($('#photo-tools'),suggestion=>{
   const {jaw,cheeks,eyeSize,eyeSpacing,noseWidth,noseLength,mouthWidth,skin,hair}=suggestion;
   const tone={ivory:'fair',warm:'peach',amber:'honey',deep:'brown'}[skin]??profile.tone;
   const hairColor={ink:'coal',brown:'chestnut',silver:'ash',plum:'plum'}[hair]??profile.hair;
-  newState({...profile,tone,hair:hairColor,shape:{...profile.shape,jawWidth:jaw,headWidth:cheeks,eyeSize,eyeSpacing,noseWidth,noseLength,mouthWidth}});
+  newState({...profile,tone,hair:hairColor,hairTint:hairColor===profile.hair?profile.hairTint:null,shape:{...profile.shape,jawWidth:jaw,headWidth:cheeks,eyeSize,eyeSpacing,noseWidth,noseLength,mouthWidth}});
   $('[data-photo-status]').textContent='五官已生成，可以到头脸页微调。';
 });
 document.querySelectorAll('[data-tab]').forEach(button=>button.onclick=()=>{if(button.dataset.tab!=='photo')photo.close();tab(button.dataset.tab);});

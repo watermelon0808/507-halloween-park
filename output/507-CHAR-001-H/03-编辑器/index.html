@@ -22,6 +22,7 @@
           <div class="row" aria-label="选择视角">
             <button type="button" data-view="full" aria-pressed="true">全身</button>
             <button type="button" data-view="head" aria-pressed="false">脸部</button>
+            <button type="button" data-view="hair" aria-pressed="false">头肩</button>
             <button type="button" data-view="torso" aria-pressed="false">躯干</button>
             <button type="button" data-view="legs" aria-pressed="false">腿部</button>
             <button type="button" data-view="hands" aria-pressed="false">手部</button>
@@ -39,6 +40,7 @@
         <div class="row switch" aria-label="编辑分类">
           <button type="button" data-tab="presets" aria-pressed="true">预设</button>
           <button type="button" data-tab="face" aria-pressed="false">头脸</button>
+          <button type="button" data-tab="hair" aria-controls="hair-panel" aria-pressed="false">发型</button>
           <button type="button" data-tab="body" aria-pressed="false">全身</button>
           <button type="button" data-tab="style" aria-pressed="false">上装与配饰</button>
           <button type="button" data-tab="photo" aria-pressed="false">照片生成</button>
@@ -52,6 +54,18 @@
           <div id="face-sliders"></div>
           <button type="button" data-reset="face">还原面部</button>
         </section>
+        <section id="hair-panel" data-page="hair" aria-labelledby="hair-heading" hidden>
+          <div class="subhead"><h2 id="hair-heading">发型</h2></div>
+          <div class="hair-color">
+            <label>预设发色<select id="hair"></select></label>
+            <label>自定义发色<input id="hair-tint" type="color" value="#31251e"></label>
+            <button id="hair-tint-reset" type="button" disabled>恢复预设色</button>
+          </div>
+          <div id="hair-categories" class="row" role="group" aria-label="发型分类" hidden></div>
+          <div id="hair-options" role="group" aria-label="可用发型"></div>
+          <p id="hair-empty" hidden>当前体型暂无可用发型。</p>
+          <p id="hair-status" role="status"></p>
+        </section>
         <section data-page="body" hidden>
           <div class="subhead"><h2>全身塑形</h2><button type="button" data-shuffle="body">随机体型</button></div>
           <div id="body-sliders"></div>
@@ -61,7 +75,7 @@
           <div class="subhead"><h2>配色与服饰</h2><button type="button" data-shuffle="style">随机装扮</button></div>
           <div class="pickers">
             <label>肤色<select id="tone"></select></label><label>瞳色<select id="eyes"></select></label>
-            <label>发色<select id="hair"></select></label><label>上装<select id="outfit"></select></label>
+            <label>上装<select id="outfit"></select></label>
             <label>搭配<select id="style"><option value="base">常规搭配</option><option value="evening">夜游深色搭配</option></select></label>
             <label>头饰<select id="accessory"><option value="none">无</option><option value="raven-mask">乌鸦眼罩</option><option value="foam-blade">泡沫刀头箍</option></select></label>
           </div>

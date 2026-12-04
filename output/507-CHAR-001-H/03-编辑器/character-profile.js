@@ -1,4 +1,5 @@
 import manifest from '../02-角色/controls.json' with {type:'json'};
+import {hairChoices,validHairStyle} from './hair-library.js';
 
 export const controls=manifest.controls;
 export const profileId='twilight.char001.h1';
@@ -22,6 +23,7 @@ export function normalizeProfile(input){
     if(value)shape[channel.id]=value;
   }
   return {schema:1,base,shape,tone:valueIn(raw.tone,skin,defaultProfile.tone),hair:valueIn(raw.hair,hair,base==='female'?'chestnut':defaultProfile.hair),
+    hairStyle:validHairStyle(base,raw.hairStyle),hairTint:typeof raw.hairTint==='string'&&/^#[0-9a-f]{6}$/i.test(raw.hairTint)?raw.hairTint.toLowerCase():null,
     eyes:valueIn(raw.eyes,eyes,defaultProfile.eyes),outfit:valueIn(raw.outfit,costumes,base==='female'?'petrol':defaultProfile.outfit),
     style:looks.includes(raw.style)?raw.style:'base',accessory:decorations.includes(raw.accessory)?raw.accessory:'none',makeup:unit(raw.makeup,0,1)};
 }
@@ -53,5 +55,6 @@ const female=[
 export const presets=Object.freeze({male,female});
 export function fromPreset(base,index){
   const [,,shape,tone,hair,outfit]=presets[base][index];
-  return normalizeProfile({base,shape,tone,hair,outfit});
+  const styles=hairChoices(base),hairStyle=styles[index%styles.length]?.id;
+  return normalizeProfile({base,shape,tone,hair,hairStyle,outfit});
 }
