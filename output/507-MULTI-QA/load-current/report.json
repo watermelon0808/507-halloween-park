@@ -1,0 +1,289 @@
+{
+  "startedAt": "2026-12-04T05:23:11.776Z",
+  "targetSeats": 50,
+  "secondsRequested": 60,
+  "host": {
+    "logicalCpu": 24,
+    "cpu": "Intel(R) Core(TM) Ultra 9 285K",
+    "ramGiB": 63
+  },
+  "methodology": "Isolated loopback server, in-memory wallet, one room. Socket bytes include WebSocket frames and compression, excluding TCP/TLS; decoded payload is separate. GPU samples use one real game client alongside 49 bots; 600-second transport samples use 50 bots.",
+  "overflowRejected": true,
+  "wire": {
+    "seconds": 60.003749899999995,
+    "phases": [
+      {
+        "phase": "close",
+        "seconds": 20.0862451,
+        "downloadPerClientKiBs": {
+          "samples": 50,
+          "p05": 142.167,
+          "p50": 143.395,
+          "p95": 144.507,
+          "p99": 146.404,
+          "max": 146.404
+        },
+        "uploadPerClientKiBs": {
+          "samples": 50,
+          "p05": 1.015,
+          "p50": 1.024,
+          "p95": 1.05,
+          "p99": 1.052,
+          "max": 1.052
+        },
+        "decodedDownloadPerClientKiBs": {
+          "samples": 50,
+          "p05": 644.955,
+          "p50": 644.955,
+          "p95": 646.035,
+          "p99": 647.103,
+          "max": 647.103
+        },
+        "wsFramesPerClientSecond": {
+          "samples": 50,
+          "p05": 24.494,
+          "p50": 24.494,
+          "p95": 25.44,
+          "p99": 25.44,
+          "max": 25.44
+        },
+        "roomDownloadMbit": 58.73208706389827,
+        "roomUploadMbit": 0.42028880748846387
+      },
+      {
+        "phase": "spread",
+        "seconds": 19.970106999999995,
+        "downloadPerClientKiBs": {
+          "samples": 50,
+          "p05": 36.143,
+          "p50": 44.735,
+          "p95": 49.846,
+          "p99": 50.527,
+          "max": 50.527
+        },
+        "uploadPerClientKiBs": {
+          "samples": 50,
+          "p05": 0.952,
+          "p50": 0.959,
+          "p95": 0.983,
+          "p99": 0.989,
+          "max": 0.989
+        },
+        "decodedDownloadPerClientKiBs": {
+          "samples": 50,
+          "p05": 365.597,
+          "p50": 402.224,
+          "p95": 416.846,
+          "p99": 417.669,
+          "max": 417.669
+        },
+        "wsFramesPerClientSecond": {
+          "samples": 50,
+          "p05": 27.09,
+          "p50": 27.09,
+          "p95": 27.942,
+          "p99": 27.942,
+          "max": 27.942
+        },
+        "roomDownloadMbit": 17.238509137682644,
+        "roomUploadMbit": 0.39334992045861356
+      },
+      {
+        "phase": "mixed",
+        "seconds": 19.947397799999997,
+        "downloadPerClientKiBs": {
+          "samples": 50,
+          "p05": 194.387,
+          "p50": 196.038,
+          "p95": 197.47,
+          "p99": 197.877,
+          "max": 197.877
+        },
+        "uploadPerClientKiBs": {
+          "samples": 50,
+          "p05": 0.977,
+          "p50": 0.996,
+          "p95": 1.02,
+          "p99": 1.028,
+          "max": 1.028
+        },
+        "decodedDownloadPerClientKiBs": {
+          "samples": 50,
+          "p05": 880.65,
+          "p50": 886.248,
+          "p95": 888.107,
+          "p99": 888.166,
+          "max": 888.166
+        },
+        "wsFramesPerClientSecond": {
+          "samples": 50,
+          "p05": 35.393,
+          "p50": 36.095,
+          "p95": 36.997,
+          "p99": 37.047,
+          "max": 37.047
+        },
+        "roomDownloadMbit": 80.26876407909207,
+        "roomUploadMbit": 0.407018102381254
+      }
+    ],
+    "total": {
+      "downloadPerClientKiBs": {
+        "samples": 50,
+        "p05": 124.557,
+        "p50": 127.941,
+        "p95": 130.209,
+        "p99": 130.233,
+        "max": 130.233
+      },
+      "uploadPerClientKiBs": {
+        "samples": 50,
+        "p05": 0.984,
+        "p50": 0.993,
+        "p95": 1.018,
+        "p99": 1.021,
+        "max": 1.021
+      },
+      "decodedDownloadPerClientKiBs": {
+        "samples": 50,
+        "p05": 630.354,
+        "p50": 644.385,
+        "p95": 649.78,
+        "p99": 650.016,
+        "max": 650.016
+      },
+      "wsFramesPerClientSecond": {
+        "samples": 50,
+        "p05": 28.982,
+        "p50": 29.215,
+        "p95": 30.115,
+        "p99": 30.131,
+        "max": 30.131
+      },
+      "roomDownloadMbit": 52.08199389551819,
+      "roomUploadMbit": 0.40691150204264154
+    },
+    "opened": 50,
+    "negotiatedExtensions": [
+      "permessage-deflate"
+    ],
+    "loopbackRttMs": {
+      "samples": 54,
+      "p05": 0.734,
+      "p50": 3.449,
+      "p95": 23.016,
+      "p99": 26.245,
+      "max": 88.942
+    },
+    "errors": [],
+    "minimumMovement": 4.066622704942331,
+    "casts": 238,
+    "sampledCastStarts": 150,
+    "playerRowsPerSample": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+    ],
+    "observedRosterMax": 50
+  },
+  "server": {
+    "elapsedMs": 60005.6205,
+    "tickCount": 1199,
+    "atCapacityTicks": 1199,
+    "tickHz": 19.98146156992077,
+    "tickMs": {
+      "samples": 1199,
+      "p05": 9.518,
+      "p50": 12.805,
+      "p95": 22.85,
+      "p99": 29.033,
+      "max": 87.14
+    },
+    "intervalMs": {
+      "samples": 1198,
+      "p05": 45.597,
+      "p50": 46.998,
+      "p95": 62.646,
+      "p99": 63.44,
+      "max": 89.601
+    },
+    "ticksOverBudget": 2,
+    "byPhase": {
+      "close": {
+        "samples": 402,
+        "p05": 10.288,
+        "p50": 12.081,
+        "p95": 13.805,
+        "p99": 15.998,
+        "max": 20.176
+      },
+      "spread": {
+        "samples": 400,
+        "p05": 9.063,
+        "p50": 12.051,
+        "p95": 17.686,
+        "p99": 25.124,
+        "max": 38.238
+      },
+      "mixed": {
+        "samples": 397,
+        "p05": 13.55,
+        "p50": 19.017,
+        "p95": 25.608,
+        "p99": 32.81,
+        "max": 87.14
+      }
+    },
+    "cpuEquivalentCores": 0.6436897023671307,
+    "eventLoopUtilization": 0.38175025866716505,
+    "peakRssMiB": 422
+  },
+  "endAt": "2026-12-04T05:24:15.261Z"
+}

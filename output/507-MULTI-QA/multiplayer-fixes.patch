@@ -1,0 +1,217 @@
+--- a/src/world-v1/client.js
++++ b/src/world-v1/client.js
+@@ -91,6 +91,7 @@
+ let posedPlayers=0,posedNPCs=0,nearbyNPCs=0,frameDelta=0;
+ let yaw=0,pitch=-.12,firstPerson=false,playing=false,ready=false,ws=null,network=null,self=null,predicted=null,api=null,pendingAuthorityPlayer=null;
+ let dayMode='day',inputSeq=0,sendAt=0,pingAt=0,nearest=null,noticeTimer=null,hostId=null,frameAt=performance.now(),fps=0,frameCount=0,fpsAt=0;
++const movementHeartbeatMs=50,linkStallMs=15000;
+ let reviewCamera=null,lastCamera=false,previousSelfPosition=null,fireworkRacks=[],fishingView=null,rideVehicle=null,rideVehicleKey=null;
+ let cameraSampleTime=0,cameraSampleSeat=null,cameraSampleRide=null;
+ let recallCoverFrame=false,recallOpacityDrawn=0,lastArrivalAction=null;
+@@ -212,8 +213,9 @@
+  if(kind==='jump'){bufferedAction=null;return;}
+  bufferedAction=null;action(kind,element,true);
+ }
+-for(const b of document.querySelectorAll('[data-element]'))b.onclick=()=>action('cast',b.dataset.element);
+-for(const b of document.querySelectorAll('[data-action]'))b.onclick=()=>action(b.dataset.action);
++function returnPointerFocus(event){if(event.detail>0&&playing&&!anyDialog())$('#game').focus({preventScroll:true});}
++for(const b of document.querySelectorAll('[data-element]'))b.onclick=event=>{action('cast',b.dataset.element);returnPointerFocus(event);};
++for(const b of document.querySelectorAll('[data-action]'))b.onclick=event=>{action(b.dataset.action);returnPointerFocus(event);};
+ for(const b of document.querySelectorAll('[data-host]'))b.onclick=()=>send({type:'host',action:b.dataset.host});
+ function toggleView(){firstPerson=!firstPerson;rideCamera.manualView(predicted?.ride);lastCamera=false;}
+ function endRide(){
+@@ -224,7 +226,7 @@
+  send({type:'interact',npcId:'ride:'+ride.id,choice:predicted?.ride?'ride-leave':'ride-queue-cancel'});
+ }
+ $('#passport-button').onclick=()=>openDialog('#passport');
+-$('#map-button').onclick=()=>openDialog('#map');$('#settings-button').onclick=()=>openDialog('#settings');$('#view-button').onclick=toggleView;$('#ride-exit').onclick=endRide;
++$('#map-button').onclick=()=>openDialog('#map');$('#settings-button').onclick=()=>openDialog('#settings');$('#view-button').onclick=event=>{toggleView();returnPointerFocus(event);};$('#ride-exit').onclick=event=>{endRide();returnPointerFocus(event);};
+ $('#invite-button').onclick=async()=>{
+  openDialog('#invite');writeText($('#invite-room'),room);$('#invite-link').value='';$('#invite-copy').disabled=true;$('#invite-qr-box').hidden=true;$('#invite-qr').removeAttribute('src');writeText($('#invite-status'),'正在读取同学加入入口……');
+  const inviteConfigUrl=api?.world?.inviteConfigUrl;
+@@ -249,7 +251,7 @@
+  if(nearest.canInteract===false){notify(nearest.prompt,2500);return;}
+  send({type:'interact',npcId:nearest.id});
+ }
+-$('#interact').onclick=requestInteraction;
++$('#interact').onclick=event=>{requestInteraction();returnPointerFocus(event);};
+ $('#quality').onchange=e=>{stage.setQuality(e.target.value);localStorage.setItem('world-v1-quality',e.target.value);notify('画质已调整；特效密度在下次进入时应用。');};
+ $('#aim-mode').onchange=e=>{aimMode=e.target.value;localStorage.setItem(castAimPreferenceKey(mainParkAim),aimMode);};
+ const reducedMotionControl=$('#reduced-motion');
+@@ -257,7 +259,7 @@
+ reducedMotionControl.onchange=e=>{stage.setReducedMotion(e.target.checked);effects.setReducedMotion(e.target.checked);combatView?.setReducedMotion(e.target.checked);};
+ $('#mute').checked=localStorage.getItem('world-v1-muted')==='true';audio.setMuted($('#mute').checked);fireworksAudio.setMuted($('#mute').checked);parkAmbience.setMuted($('#mute').checked);$('#mute').onchange=e=>{audio.setMuted(e.target.checked);fireworksAudio.setMuted(e.target.checked);parkAmbience.setMuted(e.target.checked);if(!e.target.checked&&playing&&mainParkAim)parkAmbience.unlock();indoorView?.setMuted(e.target.checked);indoorGView?.setMuted(e.target.checked);localStorage.setItem('world-v1-muted',e.target.checked);};
+ $('#enter').addEventListener('click',()=>{if(ready&&mainParkAim&&!$('#mute').checked)void parkAmbience.unlock();});
+-function turnLook(dx,dy){if(Math.abs(dx)+Math.abs(dy)<=.001)return;if(rideCamera.turn(-dx*.002,-dy*.002))return;lookAim=true;yaw=Math.atan2(Math.sin(yaw-dx*.002),Math.cos(yaw-dx*.002));pitch=THREE.MathUtils.clamp(pitch-dy*.002,-1.35,1.25);if(playing&&predicted){const packet=input();prediction.setInputAt(packet,now());if(performance.now()-sendAt>=16){send(packet);sendAt=performance.now();}}}
++function turnLook(dx,dy){if(Math.abs(dx)+Math.abs(dy)<=.001)return;if(rideCamera.turn(-dx*.002,-dy*.002))return;lookAim=true;yaw=Math.atan2(Math.sin(yaw-dx*.002),Math.cos(yaw-dx*.002));pitch=THREE.MathUtils.clamp(pitch-dy*.002,-1.35,1.25);if(playing&&predicted)prediction.setInputAt(input(),now());}
+ function updateLookHint(){const locked=document.pointerLockElement===$('#game');$('#look-button').textContent=locked?'释放鼠标':'鼠标跟随';$('#look-button').setAttribute('aria-pressed',String(locked));$('#look-status').textContent=locked?'移动鼠标看向 · Esc 释放':'拖动场景看向 · 方向键转向 · 点击场景或“鼠标跟随”可隐藏光标';}
+ function pointerLockFallback(){pointerLockFailed=true;updateLookHint();notify('当前浏览器未开启鼠标跟随。按住鼠标拖动场景，或使用方向键，也可以自由转向。',6500);}
+ async function requestLookLock(){if(!playing||anyDialog())return;$('#game').focus();if(typeof $('#game').requestPointerLock!=='function'){pointerLockFallback();return;}try{await $('#game').requestPointerLock();}catch{pointerLockFallback();}}
+@@ -266,7 +268,7 @@
+ $('#game').addEventListener('pointerdown',e=>{if(!playing||anyDialog()||![0,2].includes(e.button))return;if(e.button===2)rightAim=true;if(document.pointerLockElement===$('#game'))return;lookDrag={id:e.pointerId,x:e.clientX,y:e.clientY,distance:0};suppressLookClick=false;$('#game').focus();$('#game').setPointerCapture?.(e.pointerId);$('#game').classList.add('looking');e.preventDefault();});
+ $('#game').addEventListener('pointermove',e=>{if(!lookDrag||lookDrag.id!==e.pointerId||document.pointerLockElement===$('#game'))return;if(!playing||anyDialog()){endLookDrag();return;}const dx=e.clientX-lookDrag.x,dy=e.clientY-lookDrag.y;lookDrag.distance+=Math.hypot(dx,dy);turnLook(dx,dy);lookDrag.x=e.clientX;lookDrag.y=e.clientY;e.preventDefault();});
+ addEventListener('pointerup',e=>{if(e.button===2)rightAim=false;if(lookDrag?.id!==e.pointerId)return;suppressLookClick=lookDrag.distance>4;endLookDrag();});
+-$('#game').addEventListener('pointercancel',endLookDrag);
++$('#game').addEventListener('pointercancel',()=>{rightAim=false;endLookDrag();});
+ $('#game').addEventListener('contextmenu',e=>e.preventDefault());
+ document.addEventListener('mousemove',e=>{if(document.pointerLockElement===$('#game')&&playing&&!anyDialog())turnLook(e.movementX,e.movementY);});
+ document.addEventListener('pointerlockchange',()=>{endLookDrag();if(document.pointerLockElement!==$('#game'))stopControls();updateLookHint();});
+@@ -284,7 +286,7 @@
+  if(!dialogOpen&&!activatesButton&&(e.code==='Space'||lookControlCodes.has(e.code)))e.preventDefault();
+  // Key repeats from a hold that began before blur or a dialog must not resume movement.
+  if(e.repeat)return;
+- if(e.code==='KeyM'){if($('#map').open)$('#map').close();else openDialog('#map');return;}
++ if(e.code==='KeyM'){if($('#map').open)$('#map').close();else if(!dialogOpen)openDialog('#map');return;}
+  if(e.code==='Escape'){if(predicted?.paradePhoto?.active){send({type:'interact',npcId:'parade-photo-cancel'});photoCameraUntil=0;}release();return;}
+  if(dialogOpen||activatesButton)return;
+  const movement=movementControlCodes.has(e.code);
+@@ -404,6 +406,7 @@
+    if(m.type==='pong'){worldClock.sample(m.time,m.echo,performance.now());return;}
+    if(m.type==='welcome'||m.type==='state'){
+     const identity=sessionIdentity.acceptSnapshot(connection,m);if(!identity.accepted){if(identity.fatal)stop(new Error('入园身份数据不一致，请重新连接'));return;}
++    connection.lastStateAt=performance.now();
+     if(identity.welcome){resetWorldSession();self={id:identity.ownId};}
+     const t=m.time??m.serverTime;if(m.type==='state'&&Number.isFinite(t)&&network&&t<network.time)return;
+     if(!welcomed&&Number.isFinite(t))worldClock.sample(t,joinSentAt,performance.now());
+@@ -628,6 +631,17 @@
+ function buildMap(){visitorMap=createVisitorMap({svg:$('#world-map'),list:$('#destinations'),status:$('#map-location'),api,onTravel:travel});}
+ async function travel(id){const request=++travelRequest;activeTravel={name:api.world.park?.destinations?.find(d=>d.id===id)?.name||api.world.indoorDestinations?.find(d=>d.id===id)?.name||label(id),done:new Set()};$('#map').close();notify('正在准备目的地与沿途场景……',30000);try{const park=[...(api.world.park?.destinations||[]),...(api.world.indoorDestinations||[])].find(d=>d.id===id);if(park){await prepareRegion(park.regionId||'common',[park.assetId]);}else if(id==='photo'){if(!api.world.photoProps?.models?.length)throw new Error('合照区尚未就绪');await Promise.all(api.world.photoProps.models.map(m=>stage.load(m.id)));}else if(id.startsWith('ride:'))await stage.load('ride-'+id.slice(5));else await prepareRegion(id);if(id.startsWith('room-g:')){const r=api.world.indoorGamesG?.rooms.find(r=>'room-g:'+r.id===id);if(r)stage.setGuideTarget(r.console,{waypoints:r.samples});}else if(id.startsWith('room:')){const r=api.world.indoorGames?.rooms.find(r=>'room:'+r.id===id);if(r)stage.setGuideTarget({...r.console,y:r.room.y},{waypoints:r.samples});}else if(park)stage.setGuideTarget({x:park.position[0],y:park.position[1],z:park.position[2]});if(request!==travelRequest)return;send({type:'travel',destination:id==='common'?'entry':id});}catch{if(request===travelRequest)notify('目的地载入失败，暂时无法传送。');}finally{if(request===travelRequest)activeTravel=null;}}
+ function input(a=currentAim()){return{type:'input',seq:++inputSeq,edgeSeq:movementEdgeSeq,controlAt:performance.now()/1000,...worldControlIntent(keys,predicted?.mode,anyDialog()||!playing),yaw,pitch,aimYaw:a.yaw,aimPitch:a.pitch};}
++function updateSessionTransport(){
++ if(!playing||!predicted)return;
++ const connection=sessionIdentity.current(),at=performance.now();
++ if(!connection?.welcomed)return;
++ if(!document.hidden&&document.hasFocus()&&at-connection.lastStateAt>=linkStallMs){
++  if(disconnectWorldSession(connection,'服务器暂未响应，操作已暂停；资源已保留，可重新连接'))try{connection.socket.close(1000,'Game state timeout');}catch{}
++  return;
++ }
++ if(at-sendAt>=movementHeartbeatMs-3){send(input());sendAt=at;}
++ if(at-pingAt>=5000){send({type:'ping',echo:at});pingAt=at;}
++}
+ function getSeat(p,time){if(!p.ride||['boarding','exiting'].includes(p.ride.phase))return null;const id=typeof p.ride==='string'?p.ride:p.ride.id||p.ride.rideId;const def=api.rideDefs?.[id]||api.world.rides?.[id];const state=network?.rides?.[id];return def&&getBoundedRideSeat(def,p.ride.seatIndex??p.ride.seat??0,time-(p.ride.startAt??state?.startAt??time));}
+ function updateRideView(dt,time){
+  const p=predicted,seat=getSeat(p,time),change=rideCamera.update(p.ride,seat,dt);
+@@ -895,7 +909,7 @@
+  // rendered frame; ordered actions, notices, peer state and effects above
+  // still run for every message, and welcome remains immediate.
+  if(playing&&pendingAuthorityPlayer){const start=cpu.start(),authority=pendingAuthorityPlayer;pendingAuthorityPlayer=null;predicted=prediction.receive(authority,environment());cpu.end('replay',start);}
+- if(playing&&predicted){if(!anyDialog())turnLook((Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*750*dt,(Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp')))*550*dt);const i=input();flushInputEdge(false,i);if(t-sendAt>50){send(i);sendAt=t;}if(t-pingAt>5000){send({type:'ping',echo:t});pingAt=t;}
++ if(playing&&predicted){if(!anyDialog())turnLook((Number(keys.has('ArrowRight'))-Number(keys.has('ArrowLeft')))*750*dt,(Number(keys.has('ArrowDown'))-Number(keys.has('ArrowUp')))*550*dt);const i=input();flushInputEdge(false,i);
+   frameInput=i;predicted=prediction.advance(i,time,dt,environment());flushBufferedAction(time);photographCamera=!!predicted.paradePhoto?.active||t<photoCameraUntil;document.body.classList.toggle('photographing',photographCamera);
+   skillHud.update({player:predicted,time,dayMode,mainParkOnly:api.world.parkScope?.id==='main',canCastByDay:canCastHere()});
+   cpu.end('prediction',segment);segment=cpu.start();stage.sampleRides(time,network?.rides||{});updateRideView(dt,time);cpu.end('rides',segment);segment=cpu.start();updateActorTransforms(dt,time);updateIndoorGView(dt,time);updateActors(dt,time);cpu.end('actors',segment);segment=cpu.start();updateCamera(dt,time);cpu.end('camera',segment);segment=cpu.start();updateNPCs(dt,time);cpu.end('npcs',segment);segment=cpu.start();
+@@ -1044,4 +1058,5 @@
+   }
+  }catch(error){console.error(error);$('#load-text').textContent='场景传输中断，请重新加载。';$('#enter').textContent='重新加载';$('#enter').disabled=false;$('#enter').onclick=()=>location.reload();notify(error.message,15000);}
+ }
++setInterval(updateSessionTransport,movementHeartbeatMs);
+ requestAnimationFrame(frame);boot();
+--- a/src/world-v1/player-wire.js
++++ b/src/world-v1/player-wire.js
+@@ -6,20 +6,28 @@
+ }
+
+ const NEAR_METRES=50,MID_METRES=100,MID_INTERVAL=.2;
++const CROWDED_ROOM_SIZE=20,CROWDED_NEAR_INTERVAL=.1;
+ const distanceSquared=(a,b)=>(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2;
+ export const withinWorldView=(a,b)=>!!a&&!!b&&distanceSquared(a,b)<=MID_METRES**2;
+
+ function visiblePlayerRows(players,time,viewerId,presence,remotePlayers){
+  const self=players.find(p=>p.id===viewerId),visible=new Set(),rows=[],removed=[];
++ const crowded=players.length>=CROWDED_ROOM_SIZE;
+  for(const p of players){
+   if(p===self){rows.push(p);continue;}
+   const distance=distanceSquared(self.position,p.position);
+   if(distance>MID_METRES**2)continue;
+   const near=distance<=NEAR_METRES**2,previous=presence.actors.get(p.id);
++  const interval=near?(crowded?CROWDED_NEAR_INTERVAL:0):MID_INTERVAL;
++  const changed=!previous||previous.near!==near||previous.travelEpoch!==p.travelEpoch||previous.appearance!==p.appearance||
++    previous.actionId!==p.action?.id||previous.mode!==p.mode||previous.rideId!==p.ride?.id||previous.ridePhase!==p.ride?.phase;
+   visible.add(p.id);
+-  if(!near&&previous?.near===false&&previous.travelEpoch===p.travelEpoch&&time-previous.at<MID_INTERVAL-1e-6)continue;
++  // Keep own acknowledgements at server tick rate. Smooth spectators from
++  // fewer samples when crowded, but publish action and pose changes at once.
++  if(!changed&&time-previous.at<interval-1e-6)continue;
+   rows.push(remotePlayers.get(p.id));
+-  presence.actors.set(p.id,{near,at:time,travelEpoch:p.travelEpoch});
++  presence.actors.set(p.id,{near,at:time,travelEpoch:p.travelEpoch,appearance:p.appearance,
++    actionId:p.action?.id,mode:p.mode,rideId:p.ride?.id,ridePhase:p.ride?.phase});
+  }
+  for(const id of presence.actors.keys())if(!visible.has(id)){presence.actors.delete(id);removed.push(id);}
+  return {rows,removed};
+--- a/world-v1-server.mjs
++++ b/world-v1-server.mjs
+@@ -52,6 +52,7 @@
+ const flightPreviewVisual='assets/world-v1/main-park-construction/dressing/tripo-flight-ring-v02.glb';
+ const constructionPreviewFiles=new Set([gatePreviewManifest,gatePreviewVisual,gatePreviewPhysics,flightPreviewManifest,flightPreviewVisual]);
+ const MAX_STATE_BACKLOG=256*1024;
++const TRANSPORT_LIVENESS_MS=15000;
+ const RIDE_TICKET_WINDOW=120;
+ const json=p=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8').replace(/^\uFEFF/,''));}catch{return null;}};
+ const sha256=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
+@@ -722,14 +723,16 @@
+   }
+   server.on('upgrade',(req,socket,head)=>{if(req.url!=='/ws'){socket.destroy();return;}wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));});
+   function probeTransport(s){
+-    const at=performance.now();if(s.ws.readyState!==WebSocket.OPEN||s.transportProbe&&at-s.transportProbe.at<5000)return;
++    const at=performance.now();if(s.ws.readyState!==WebSocket.OPEN)return;
++    if(at-s.transportSeenAt>=TRANSPORT_LIVENESS_MS){s.ws.terminate();return;}
++    if(s.transportProbe&&at-s.transportProbe.at<5000)return;
+     const probe={token:crypto.randomBytes(8),at};s.transportProbe=probe;
+     s.ws.ping(probe.token,false,error=>{if(error&&s.transportProbe===probe)s.transportProbe=null;});
+   }
+   wss.on('connection',ws=>{
+-    if(sessions.size>=640){ws.close(1013,'Server full');return;}const s={ws,room:null,id:null,tokens:80,tokenAt:clock(),lastSeq:-1};sessions.set(ws,s);s.joinTimer=setTimeout(()=>{if(!s.room)ws.close(1008,'Join required');},10000);s.joinTimer.unref();
+-    ws.on('message',(raw,binary)=>{const time=clock();s.tokens=Math.min(80,s.tokens+Math.max(0,time-s.tokenAt)*50);s.tokenAt=time;if(binary||raw.length>8192||s.tokens<1){ws.close(1008,'Message limit');return;}s.tokens--;let m;try{m=JSON.parse(raw.toString());}catch{notice(s,'消息格式错误。');return;}try{handle(s,m,time);}catch(error){notice(s,'请求未能执行。');console.error('World v1 request failed:',error.message);}});
+-    ws.on('pong',data=>{const probe=s.transportProbe;if(!probe||!data.equals(probe.token))return;const measured=Math.max(0,performance.now()-probe.at);s.transportRttMs=s.transportRttMs===undefined?measured:s.transportRttMs*.8+measured*.2;s.transportProbe=null;});
++    if(sessions.size>=640){ws.close(1013,'Server full');return;}const s={ws,room:null,id:null,tokens:80,tokenAt:clock(),lastSeq:-1,transportSeenAt:performance.now()};sessions.set(ws,s);s.joinTimer=setTimeout(()=>{if(!s.room)ws.close(1008,'Join required');},10000);s.joinTimer.unref();
++    ws.on('message',(raw,binary)=>{const time=clock();s.tokens=Math.min(80,s.tokens+Math.max(0,time-s.tokenAt)*50);s.tokenAt=time;if(binary||raw.length>8192||s.tokens<1){ws.close(1008,'Message limit');return;}s.tokens--;let m;try{m=JSON.parse(raw.toString());}catch{notice(s,'消息格式错误。');return;}s.transportSeenAt=performance.now();try{handle(s,m,time);}catch(error){notice(s,'请求未能执行。');console.error('World v1 request failed:',error.message);}});
++    ws.on('pong',data=>{const probe=s.transportProbe;if(!probe||!data.equals(probe.token))return;const at=performance.now(),measured=Math.max(0,at-probe.at);s.transportSeenAt=at;s.transportRttMs=s.transportRttMs===undefined?measured:s.transportRttMs*.8+measured*.2;s.transportProbe=null;});
+     ws.on('close',()=>{leave(s);sessions.delete(ws);});ws.on('error',()=>{});
+     probeTransport(s);
+   });
+--- /dev/null
++++ b/tests/world-v1-player-wire-crowd.test.mjs
+@@ -0,0 +1,42 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {playerStateForViewer} from '../src/world-v1/player-wire.js';
++
++function fixture(count){
++ const players=Array.from({length:count},(_,i)=>({id:`visitor-${i}`,name:`Visitor ${i}`,mode:'walk',travelEpoch:0,
++  position:{x:i/2,y:4,z:0},appearance:{character:'visitor'},lastSeq:0}));
++ const [self,peer]=players,presence={actors:new Map()},roster=players.map(({id,name})=>({id,name}));
++ const frame=time=>playerStateForViewer({type:'state',players,time,hostId:self.id},self.id,{presence,roster});
++ return {self,peer,frame};
++}
++
++test('a crowded room keeps self in every state and sends steady nearby peers at 10 Hz',()=>{
++ const {self,peer,frame}=fixture(50);
++ assert.equal(frame(100).players.length,50);
++ self.lastSeq=8;peer.position.x=2;
++ const next=frame(100.05);
++ assert.deepEqual(next.players,[self]);assert.equal(next.playerCount,50);assert.equal(next.players[0].lastSeq,8);
++ const remote=frame(100.1);
++ assert.equal(remote.players.length,50);assert.equal(remote.players.find(p=>p.id===peer.id).position.x,2);
++});
++
++test('appearance, actions, ride changes, and AOI movement bypass the crowded cadence',()=>{
++ const {self,peer,frame}=fixture(50);
++ const other=time=>frame(time).players.find(p=>p.id===peer.id);
++ const pose=frame(100);assert.equal(pose.players[0],self);
++ peer.appearance={character:'visitor-female'};assert.equal(other(100.01).appearance.character,'visitor-female');
++ peer.action={id:'jump-1',kind:'jump'};assert.equal(other(100.02).action.id,'jump-1');
++ peer.ride={id:'carousel',phase:'boarding'};assert.equal(other(100.03).ride.phase,'boarding');
++ peer.ride={...peer.ride,phase:'running'};assert.equal(other(100.04).ride.phase,'running');
++ peer.mode='fly';assert.equal(other(100.05).mode,'fly');
++ peer.travelEpoch=1;assert.equal(other(100.06).travelEpoch,1);
++ peer.position.x=60;assert.ok(other(100.07));assert.equal(other(100.08),undefined);
++ peer.position.x=101;assert.deepEqual(frame(100.09).aoi.removed,[peer.id]);
++ peer.position.x=5;assert.ok(other(100.095));
++});
++
++test('five nearby players retain their full-rate updates',()=>{
++ const {frame}=fixture(5);
++ assert.equal(frame(100).players.length,5);
++ assert.equal(frame(100.05).players.length,5);
++});
