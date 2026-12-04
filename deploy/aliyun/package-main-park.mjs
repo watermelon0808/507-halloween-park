@@ -26,6 +26,20 @@ const baseline = path.join(root, '.runtime/world-v1-cloud/20261119S2-domain-2026
 const baselineRoot = path.dirname(baseline);
 const baselineDigest = '616430fb2c35702d4a43cf100b0d27856dc891d67367ca2754f2ed3fa65b36b4';
 const regions = ['common', 'sky', 'forest', 'underground', 'ocean', 'academy', 'ancient', 'anime'];
+// These are loaded by server feature registrars rather than by loadWorld's
+// model catalogue. Without their layouts the server silently omits the feature.
+const mainParkSiteLayouts = [
+  'assets/world-v1/main-park-wall/layout.json',
+  'assets/world-v1/main-park-wall/perimeter-west.json',
+  'assets/world-v1/main-park-wall/perimeter-north.json',
+  'assets/world-v1/main-park-wall/perimeter-east.json',
+  'assets/world-v1/main-park-wall/perimeter-west2.json',
+  'assets/world-v1/main-park-ride-glow/layout.json',
+  'assets/world-v1/main-park-street/kerbs.json',
+  'assets/world-v1/main-park-street/shop-dressing.json',
+  'assets/world-v1/main-park-boss/forum.json',
+  'assets/world-v1/main-park-shore/revetment.json',
+];
 const checksum = buffer => createHash('sha256').update(buffer).digest('hex');
 const encodedJson = object => Buffer.from(JSON.stringify(object, null, 2) + '\n');
 const readJson = file => fs.readFile(file, 'utf8').then(text => JSON.parse(text.replace(/^\uFEFF/, '')));
@@ -195,7 +209,7 @@ async function buildPackage(build, extras) {
   // and ride registrations. Keep canonical indoor coordinates in the disk manifest:
   // the live process translates rooms, staff and colliders together on startup.
   const game=await createWorldV1Server({host:'127.0.0.1',port:0,parkScope:'main',walletDb:':memory:'});
-  let assets, highlandAccess, bossStatueUrl;
+  let assets, highlandAccess, bossStatueUrl, siteAssets;
   try{
     const response=await fetch('http://127.0.0.1:'+game.port+'/api/world');
     if(!response.ok)throw new Error('Main park catalogue could not be read');
@@ -203,6 +217,14 @@ async function buildPackage(build, extras) {
     assets=live.assets;
     highlandAccess=live.world.highlandExhibits?.access;
     bossStatueUrl=live.world.parkMarket.court.statueUrl;
+    const {mainParkWall,mainParkRideGlow,mainParkStreet,mainParkShopDressing,mainParkForum,mainParkShore}=live.world;
+    if(!mainParkWall?.closed||mainParkWall.runs?.length!==4||!mainParkRideGlow?.lights){
+      throw new Error('The live main park is missing its closed perimeter or ride fill lighting');
+    }
+    siteAssets=[mainParkWall,...mainParkWall.runs,mainParkStreet,mainParkShopDressing,mainParkForum,mainParkShore].map(part=>{
+      if(!part?.url)throw new Error('A main park site model was not registered');
+      return assetPath(part.url);
+    });
   }finally{await game.close();}
   const openAssetIds = new Set(assets.map(entry => entry.id));
   world.mainParkArchivedAssetIds = world.assets.filter(entry => !openAssetIds.has(entry.id)).map(entry => entry.id);
@@ -226,10 +248,13 @@ async function buildPackage(build, extras) {
     'assets/park/fishing-action-props.glb',
     world.dayVisitorActionProfile ? DAY_VISITOR_ACTION_ASSETS[world.dayVisitorActionProfile] : 'assets/world-v1/day-visitor/player.glb',
     femaleVisitorModel,
+    ...siteAssets,
   ]);
+  for (const file of siteAssets) newParkModels.add(file);
   const files = new Set([
     'package.json', 'package-lock.json', 'src/world-v1/world.css', ridesPath, ...packFiles,
     'assets/world-v1/terrain-extra-colliders.json', 'assets/world-v1/main-park-boss/layout.json',
+    ...mainParkSiteLayouts,
     'assets/world-v1/park-ambience/credits.json',
     'assets/world-v1/day-visitor/female-layout.json',
     ...['park-day-birds','park-night-insects','park-lakeshore'].flatMap(name=>

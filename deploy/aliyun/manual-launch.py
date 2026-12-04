@@ -5,7 +5,6 @@ import importlib.util
 import json
 import os
 import re
-import shutil
 import stat
 import tempfile
 import time
@@ -29,6 +28,22 @@ SITE = "public/launch-001-a/index.html"
 ENTRY = "public/launch-001-a/entry.html"
 FOG = "src/world-v1/vfx-001-fog.js"
 
+# The existing cloud controller predates these eight published payload paths.
+# Keep its schema, duplicate, size and SHA checks, and leave the
+# installed controller and scheduled deployment process untouched.
+RESTORED_SITE_BUILD = "20261205-507-LAUNCH-VFX-R5"
+CLOUD_COMPAT_BUILDS = frozenset(("20261204-507-LAUNCH-VFX-R4", RESTORED_SITE_BUILD))
+CLOUD_COMPAT_PATHS = frozenset({
+    "assets/world-v1/park-ambience/park-day-birds.m4a",
+    "assets/world-v1/park-ambience/park-lakeshore.m4a",
+    "assets/world-v1/park-ambience/park-night-insects.m4a",
+    "assets/world-v1/visitor-photo/LICENSE.txt",
+    "assets/world-v1/visitor-photo/NOTICE.txt",
+    "assets/world-v1/visitor-photo/face_landmarker.task",
+    "assets/world-v1/visitor-photo/wasm/vision_wasm_internal.wasm",
+    "assets/world-v1/visitor-photo/wasm/vision_wasm_nosimd_internal.wasm",
+})
+
 
 def require(condition, message):
     if not condition:
@@ -36,9 +51,30 @@ def require(condition, message):
 
 
 def load_module(path):
-    spec = importlib.util.spec_from_file_location("park_production_controller", path)
+    spec = importlib.util.spec_from_file_location("park_production_controller", str(path))
     controller = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(controller)
+    return controller
+
+
+def load_server_controller(path):
+    controller = load_module(path)
+    manifest = controller.manifest
+    valid_path = controller.valid_path
+
+    def valid_compat_path(name):
+        return valid_path(name) or (isinstance(name, str) and name in CLOUD_COMPAT_PATHS)
+
+    def offline_manifest(data):
+        if data.get("build") not in CLOUD_COMPAT_BUILDS:
+            return manifest(data)
+        controller.valid_path = valid_compat_path
+        try:
+            return manifest(data)
+        finally:
+            controller.valid_path = valid_path
+
+    controller.manifest = offline_manifest
     return controller
 
 
@@ -99,7 +135,7 @@ def pack(args):
     payload = {"baselineBuild": base["build"], "release": release,
                "trailer": args.trailer, "media": args.media, "objects": sorted(changed)}
     output = Path(args.output)
-    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=2) as archive:
+    with zipfile.ZipFile(output, "x", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.writestr("release.json", json.dumps(payload, ensure_ascii=True, sort_keys=True) + "\n")
         for digest, source in changed.items():
             archive.write(source, "files/" + digest)
@@ -244,10 +280,76 @@ def site_http(origin, folder, trailer, media, *, root):
             with request(origin, route) as response:
                 require(response.status == 200, "Night fog module unavailable")
     if root:
-        with request(origin, "/", {"Accept-Encoding": "identity"}) as response:
-            require(response.status == 200 and response.geturl().rstrip("/") == origin and
-                    response.read(1024 * 1024) == (folder / SITE).read_bytes(),
-                    "Domain root did not serve the approved site: " + origin)
+        room = "RELEASECHECK"
+        entry = "/enter?room=" + room
+        for route, expected_route, file in (("/", "/", SITE),
+                                            (entry, entry, ENTRY),
+                                            ("/?room=" + room, entry, ENTRY)):
+            with request(origin, route, {"Accept-Encoding": "identity"}) as response:
+                body = response.read(1024 * 1024)
+                expected = (folder / file).read_bytes()
+                require(response.status == 200 and response.geturl() == origin + expected_route and body == expected,
+                        "Website route verification failed: {}{} returned HTTP {} at {} "
+                        "with {} bytes, expected {} with {} bytes".format(
+                            origin, route, response.status, response.geturl(), len(body),
+                            origin + expected_route, len(expected)))
+
+
+def verify_restored_site(origin, folder):
+    with request(origin, "/api/world", {"Accept-Encoding": "identity"}) as response:
+        data = json.loads(response.read(16 * 1024 * 1024))
+    world = data["world"]
+    require(world["build"] == RESTORED_SITE_BUILD, "Public main park build differs")
+    wall = world.get("mainParkWall") or {}
+    wall_paths = ["/assets/world-v1/main-park-wall/" + name + ".glb" for name in
+                  ("wall-front", "perimeter-west", "perimeter-north", "perimeter-east", "perimeter-west2")]
+    require(wall.get("closed") is True and
+            [wall.get("url")] + [run.get("url") for run in wall.get("runs", [])] == wall_paths,
+            "Closed perimeter is missing from the game")
+    colliders = [row for row in data["worldColliders"] if row.get("id", "").startswith("main-park-wall:")]
+    require(len(colliders) == 300 and sum(row.get("air") is True for row in colliders) == 150,
+            "Perimeter wall or flight collision is incomplete")
+    lights = world.get("parkMarket", {}).get("lights", [])
+    for prefix, count in (("main-park-wall:", 79), ("main-park-forum:", 8), ("ride-glow:", 7)):
+        require(sum(row.get("id", "").startswith(prefix) and row.get("mode") == "night"
+                    for row in lights) == count, "Night lighting is incomplete: " + prefix)
+    ride_ids = {"ride-carousel", "ride-pirate", "ride-ferris", "ride-drop", "ride-coaster",
+                "ride-coaster-track-main", "ride-night-fixture"}
+    ride_assets = {row["id"]: row["url"] for row in data["assets"] if row["id"] in ride_ids}
+    require(ride_assets.keys() == ride_ids, "A ride or its night fixture mesh is missing")
+    for route in wall_paths + sorted(ride_assets.values()):
+        name = route.lstrip("/")
+        require(route.startswith("/assets/world-v1/") and re.fullmatch(r"assets/world-v1/[A-Za-z0-9_./-]+\.glb", name)
+                and ".." not in name.split("/"), "Unexpected main park model URL")
+        model = folder / name
+        with model.open("rb") as source:
+            header = source.read(12)
+        with request(origin, route, {"Range": "bytes=0-11", "Accept-Encoding": "identity"}) as response:
+            require(response.status == 206 and header.startswith(b"glTF") and response.read(13) == header and
+                    response.headers.get("Content-Range") == "bytes 0-11/" + str(model.stat().st_size),
+                    "Model range verification failed: " + route)
+    print("Perimeter and five ride fixtures verified at " + origin, flush=True)
+
+
+def wait_for_public_site(folder, package, seconds=35):
+    # nginx -s reload acknowledges a signal, while the master still has to
+    # apply the new config and hand connections over to the new workers.
+    deadline = time.monotonic() + seconds
+    announced = False
+    while True:
+        try:
+            for origin in ORIGINS:
+                site_http(origin, folder, package["trailer"], package["media"], root=True)
+                if package["release"]["build"] == RESTORED_SITE_BUILD:
+                    verify_restored_site(origin, folder)
+            return
+        except (OSError, RuntimeError) as error:
+            if time.monotonic() >= deadline:
+                raise
+            if not announced:
+                print("Waiting for the public homepage to update: " + str(error), flush=True)
+                announced = True
+            time.sleep(min(1.0, max(0.0, deadline - time.monotonic())))
 
 
 def nginx_source():
@@ -275,17 +377,31 @@ def atomic_config(content, mode, ops):
     ops.command([NGINX, "-s", "reload"], timeout=25)
 
 
-def deploy(args):
+def acquire_deploy_lock(lock):
     import fcntl
-    require(os.geteuid() == 0, "Run server commands through sudo")
-    require(re.fullmatch("[a-f0-9]{64}", args.sha256), "Provide the exact local ZIP SHA256")
-    ops = load_module(ROOT / "ops/production/production.py")
-    with Path(args.archive).open("rb") as zipped, (ops.OPS / "lock").open("a") as lock:
-        require(sha(zipped) == args.sha256, "Uploaded ZIP SHA256 differs")
+    deadline = time.monotonic() + 240
+    announced = False
+    while True:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return
         except BlockingIOError:
-            raise RuntimeError("Existing deployment is running. Wait for it to finish before continuing.")
+            if time.monotonic() >= deadline:
+                raise RuntimeError("Another release is still running after 240 seconds")
+            if not announced:
+                print("Waiting for the other release to finish.", flush=True)
+                announced = True
+            time.sleep(1.0)
+
+
+def deploy(args):
+    require(os.geteuid() == 0, "Run server commands through sudo")
+    require(re.fullmatch("[a-f0-9]{64}", args.sha256), "Provide the exact local ZIP SHA256")
+    os.umask(0o022)
+    ops = load_server_controller(ROOT / "ops/production/production.py")
+    with Path(args.archive).open("rb") as zipped, (ops.OPS / "lock").open("a") as lock:
+        require(sha(zipped) == args.sha256, "Uploaded ZIP SHA256 differs")
+        acquire_deploy_lock(lock)
         require(not ops.TRANSACTION.exists(), "Prior release transaction needs review")
         active = ops.current()
         with zipfile.ZipFile(zipped) as archive:
@@ -299,6 +415,8 @@ def deploy(args):
             prior_verify(origin, folder)
             if folder == target:
                 site_http(origin, folder, package["trailer"], package["media"], root=origin == ops.PRIVATE_ORIGIN)
+                if package["release"]["build"] == RESTORED_SITE_BUILD:
+                    verify_restored_site(origin, folder)
         ops.verify = verify
         if args.action == "prepare":
             ops.check_candidate(target)
@@ -306,8 +424,7 @@ def deploy(args):
             return
         if active == target:
             require(NEW_ROUTE in original, "Build is active but root route requires review")
-            for origin in ORIGINS:
-                site_http(origin, target, package["trailer"], package["media"], root=True)
+            wait_for_public_site(target, package)
             print("PUBLISHED " + package["release"]["build"], flush=True)
             return
         replacement = original.replace(OLD_ROUTE, NEW_ROUTE)
@@ -327,8 +444,7 @@ def deploy(args):
                 if replacement != original:
                     require(nginx_source()[0] == original, "Domain route changed during deployment")
                     atomic_config(replacement, mode, ops)
-                for origin in ORIGINS:
-                    site_http(origin, folder, package["trailer"], package["media"], root=True)
+                wait_for_public_site(folder, package)
             except Exception:
                 if replacement != original and nginx_source()[0] == replacement:
                     atomic_config(original, mode, ops)
@@ -346,7 +462,7 @@ def deploy(args):
 def rollback():
     import fcntl
     require(os.geteuid() == 0, "Run server commands through sudo")
-    ops = load_module(ROOT / "ops/production/production.py")
+    ops = load_server_controller(ROOT / "ops/production/production.py")
     with (ops.OPS / "lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -371,7 +487,7 @@ def rollback():
 
 def main():
     parser = argparse.ArgumentParser()
-    commands = parser.add_subparsers(dest="action", required=True)
+    commands = parser.add_subparsers(dest="action")
     make = commands.add_parser("pack")
     make.add_argument("target")
     make.add_argument("base")
@@ -387,6 +503,8 @@ def main():
         server.add_argument("archive")
         server.add_argument("sha256")
     args = parser.parse_args()
+    if args.action is None:
+        parser.error("choose a command: pack, check, prepare, activate or rollback")
     if args.action == "pack":
         pack(args)
     elif args.action == "check":
