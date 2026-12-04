@@ -97,7 +97,7 @@ export function createWorldPrediction(){
   while(to-p.updatedAt>1e-6){
    const end=Math.min(to,inputTimeline[cursor+1]?.at??Infinity),input=timedInputs?inputTimeline[cursor].input:lastInput??zero(p);
    if(end-p.updatedAt<=1e-6){cursor++;continue;}
-   if(record)history.push({from:p.updatedAt,to:end,input:{...input}});
+   if(record&&!timedInputs)history.push({from:p.updatedAt,to:end,input:{...input}});
    p=integrate(p,input,end,environment);
    if(end<to-1e-6){cursor++;inputBoundarySplits++;}
   }
@@ -105,9 +105,21 @@ export function createWorldPrediction(){
  }
  function presentation(){return state?{x:state.position.x+offset.x,y:state.position.y+offset.y,z:state.position.z+offset.z}:null;}
  function constrainPresentation(environment){
+  const action=state.action;
+  const landing=action?.authoredBroom&&action.kind==='broom-land';
+  if(landing){
+   // Keep the downward correction progressively smaller near the floor.
+   // Feet and camera reach the authored contact on the simulation's frame.
+   const margin=action.groundContact?0:Math.min(.18,Math.max(0,state.position.y-action.target.y)*.38);
+   offset.y=Math.max(-margin,Math.min(margin,offset.y));
+  }
   if(Math.hypot(offset.x,offset.y,offset.z)<.001||state.ride)return;
   const intended=presentation(),giant=state.giantUntil>state.updatedAt;
-  const options={...environment,mode:state.mode,airborne:state.mode!=='walk'||!state.grounded,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8};
+  // Both physical broom transitions use the walking sweep while airborne.
+  // The free-flight minimum height otherwise suspends the visual body above
+  // a legal contact, even after its presentation error has been reduced.
+  const lifting=action?.authoredBroom&&action.kind==='broom-takeoff'&&state.updatedAt>=action.effectAt&&state.updatedAt<action.recoverAt;
+  const options={...environment,mode:landing||lifting?'walk':state.mode,airborne:state.mode!=='walk'||!state.grounded,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8};
   // The displayed body has its own continuous collision path. Sweeping from
   // a freshly replayed authority position can cut across a column, discard
   // the whole smoothing offset, and throw an already legal runner backward.
@@ -191,7 +203,16 @@ export function createWorldPrediction(){
     timelineRebases++;if(edgeAnchored)edgeTimelineRebases++;
    }
   }
-  for(const frame of history){if(frame.to<=next.updatedAt||frame.from>=target)continue;const end=Math.min(frame.to,target);if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);next=integrate(next,frame.input,end,environment);}
+  // Snapshots can advance the local state between drawn frames. Those gaps
+  // are still held-input time. Once input events have timestamps, replay that
+  // timeline directly instead of treating missing rendered frames as stops.
+  const legacyEnd=timedInputs?Math.min(target,inputTimeline[0].at):target;
+  for(const frame of history){
+   if(frame.to<=next.updatedAt||frame.from>=legacyEnd)continue;
+   const end=Math.min(frame.to,legacyEnd);
+   if(frame.from>next.updatedAt)next=integrate(next,zero(next),frame.from,environment);
+   next=integrate(next,frame.input,end,environment);
+  }
   if(target>next.updatedAt)next=integrateLocal(next,target,environment);
   state=next;lastCorrection=shown?distance(shown,next.position):0;
   if(hard){offset={x:0,y:0,z:0};lastPresented=null;if(old)snaps++;}

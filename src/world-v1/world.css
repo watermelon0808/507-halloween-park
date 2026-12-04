@@ -20,7 +20,7 @@ body.photographing #npc-labels,body.photographing #interact{visibility:hidden}
 /* Readable, grouped visitor tools. The scene HUD stays behind modal surfaces. */
 dialog::backdrop{background:#050b14df}body:has(dialog[open]) #hud,body:has(dialog[open]) #objective,body:has(dialog[open]) #controls,body:has(dialog[open]) #npc-labels,body:has(dialog[open]) #interact,body:has(dialog[open]) #parade-status,body:has(dialog[open]) #notice{visibility:hidden}
 #map{width:min(1180px,95vw);max-height:94vh;overflow:auto;background:#171d26}#dialogue{background:#171d26;isolation:isolate}#npc-line{font-size:16px;color:#eee5d6;line-height:1.9}
-.map-layout{grid-template-columns:minmax(0,1fr) 310px;gap:20px}.map-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#c5bba9;margin-bottom:14px}#destinations{display:block;max-height:62vh;overflow:auto;padding-right:8px}#destinations details{border-bottom:1px solid #3c4653;padding:12px 0}#destinations summary{cursor:pointer;font-size:16px;color:var(--zone-color);padding:5px 0}#destinations details[data-current=true] summary:after{content:' · 你所在区';color:#f2ebdd;font-size:11px}#destinations details>p{font-size:12px;margin:8px 0}#destinations button{width:100%;margin:4px 0;display:grid;gap:5px;text-align:left;padding:10px 12px}#destinations button strong{font-size:13px;font-weight:500}#destinations button span{font-size:12px;color:#b7b3aa;line-height:1.6}#destinations button small{font-size:11px;letter-spacing:0;color:#b9d4dd}#world-map .map-area-label{font-size:20px;stroke-width:5px}#world-map .map-height-label{font-size:12px;fill:#b8c7d3}#world-map .map-here{font-size:19px;fill:#fff1bb;stroke-width:5px}.passport-title{font-size:18px;color:#ecd1a0}.passport-stamps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.passport-stamps .stamped{border-color:#8fb496;background:#253c34}#passport{width:min(620px,94vw);max-height:90vh;overflow:auto}#day-training{font-size:12px;padding:6px 10px;border-color:#9fbfe0}#day-training[hidden]{display:none}
+.map-layout{grid-template-columns:minmax(0,1fr) 310px;gap:20px}.map-legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:#c5bba9;margin-bottom:14px}#destinations{display:block;max-height:62vh;overflow:auto;padding-right:8px}#destinations details{border-bottom:1px solid #3c4653;padding:12px 0}#destinations summary{cursor:pointer;font-size:16px;color:var(--zone-color);padding:5px 0}#destinations details[data-current=true] summary:after{content:' · 你所在区';color:#f2ebdd;font-size:11px}#destinations details>p{font-size:12px;margin:8px 0}#destinations button{width:100%;margin:4px 0;display:grid;gap:5px;text-align:left;padding:10px 12px}#destinations button strong{font-size:13px;font-weight:500}#destinations button span{font-size:12px;color:#b7b3aa;line-height:1.6}#destinations button small{font-size:11px;letter-spacing:0;color:#b9d4dd}#world-map .map-area-label{font-size:20px;stroke-width:5px}#world-map .map-height-label{font-size:12px;fill:#b8c7d3}#world-map .map-here{font-size:19px;fill:#fff1bb;stroke-width:5px}.passport-title{font-size:18px;color:#ecd1a0}.passport-stamps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.passport-stamps .stamped{border-color:#8fb496;background:#253c34}#passport{width:min(620px,94vw);max-height:90vh;overflow:auto}#skills[hidden],#settings #aim-setting[hidden]{display:none}
 #destinations .map-place-picker{margin-bottom:12px;padding:12px;background:#10151d;border:1px solid #d6a45e;border-radius:6px}#destinations .map-place-picker[hidden]{display:none}#destinations .map-place-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}#destinations .map-place-heading h3{margin:0;font-size:15px;font-weight:500}#destinations .map-place-heading button{display:block;width:auto;margin:0;padding:7px 10px;font-size:12px}#destinations .map-place-picker button[data-destination]{border-color:#56606a}#world-map .map-cluster-count{fill:#10151d;stroke:none;text-anchor:middle;dominant-baseline:central;font-weight:700;pointer-events:none}#world-map .map-node:focus-visible{outline:none}#world-map .map-node:focus-visible .map-marker-disc,#world-map .map-node:hover .map-marker-disc{stroke:#9fbfe0;stroke-width:3px}
 @media(max-width:800px){.map-layout{grid-template-columns:1fr}#destinations{display:block;max-height:32vh}#world-map{height:34vh}#map{padding:22px}.map-legend{gap:8px}#hud nav{max-width:310px}}
 
@@ -57,7 +57,41 @@ dialog::backdrop{background:#050b14df}body:has(dialog[open]) #hud,body:has(dialo
 .boss-board button{min-width:0;padding:0;margin:0;border-radius:0;border:0;background:linear-gradient(90deg,transparent 48%,#58412a 48%,#58412a 52%,transparent 52%),linear-gradient(0deg,transparent 48%,#58412a 48%,#58412a 52%,transparent 52%);position:relative;opacity:1}
 .boss-board button[data-stone]::after{position:absolute;inset:13%;content:'';border-radius:50%;box-shadow:inset 1px 1px 2px #fff4,1px 2px 3px #0008;background:#202027}
 .boss-board button[data-stone="2"]::after{background:#f3e9d6}
+.boss-board button[data-power-mark]::before{content:'';position:absolute;inset:18%;border:2px dashed #f8ebbf;background:#78571d55;border-radius:50%;box-shadow:0 0 0 1px #553914}
 .boss-board button:focus-visible{outline:2px solid #fff1bb;z-index:1}
 #destinations .map-featured-destination{border-color:#d6a45e;background:#30261d;margin-bottom:12px}
 #destinations .map-featured-destination strong{color:#ffe0a8;font-size:15px}
 @media(max-width:700px){#boss-table{padding:20px}#boss-games{grid-template-columns:1fr}#park-wallet{margin-inline-start:4px}}
+.welcome-actions{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(126px,1fr);gap:10px}
+.welcome-actions>#entry-customize{border-color:#8b7960}
+#entry-appearance{margin:8px 0 0;color:#a9c9a4}
+#wardrobe{width:min(820px,94vw);max-height:min(90vh,96svh);overflow:auto;background:#171d26;color:#f2ebdd;padding:24px}
+#wardrobe-title{margin:4px 30px 20px 0;color:#f1dfba}
+.wardrobe-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(240px,1fr);gap:24px;align-items:start}
+.wardrobe-mirror {position:relative}
+#wardrobe [data-preview]{width:100%;height:clamp(260px,48vh,432px);overflow:hidden;border:1px solid #53525b;border-radius:8px;background:radial-gradient(ellipse at 48% 40%,#485668,#303a48 50%,#212a36 95%)}
+#wardrobe canvas {display:block;width:100%;height:100%}
+.wardrobe-mirror-controls{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
+.wardrobe-mirror-controls button{min-height:36px;white-space:nowrap}
+#wardrobe fieldset {border:0;padding:0;margin:0;display:grid;gap:10px;min-width:0}
+#wardrobe [hidden] {display:none}
+.wardrobe-modes{display:flex;gap:4px;flex-wrap:wrap;margin:0 0 12px;padding-bottom:10px;border-bottom:1px solid #39434f}
+.wardrobe-modes button{flex:1 0 auto;min-height:36px;padding:6px 9px;color:#d5cfc3}
+.wardrobe-modes button[aria-pressed="true"] {border-color:#d7be8b;color:#fce3b1;background:#403b30}
+#wardrobe label {margin:0;display:grid;gap:3px}
+#wardrobe select {max-width:100%;min-height:34px}
+.wardrobe-base{display:grid;grid-template-columns:64px 1fr 1fr;align-items:center;gap:8px;margin-bottom:10px}
+.wardrobe-base button{min-height:34px;padding:5px 8px}
+.wardrobe-base button[aria-pressed="true"]{border-color:#d7be8b;color:#fce3b1;background:#403b30}
+#wardrobe [data-wardrobe-status]{font-size:13px;margin:9px 0;min-height:16px}
+#wardrobe [data-wardrobe-status]:empty{min-height:0;margin:0 0 12px}
+#wardrobe [data-face-sliders]{display:grid;gap:4px}
+#wardrobe [data-face-sliders] label{grid-template-columns:64px minmax(0,1fr);align-items:center;gap:8px;min-height:27px}
+#wardrobe input[type=range]{width:100%;margin:0;accent-color:#d6a45e}
+.wardrobe-palette{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#wardrobe [data-reset-face]{justify-self:start;min-height:34px;font-size:12px;background:transparent;color:#d8c9ad}
+.wardrobe-photo-note,#wardrobe [data-photo-status]{margin:0;font-size:13px;line-height:1.58}
+.wardrobe-photo-actions{display:flex;gap:8px;flex-wrap:wrap}
+.wardrobe-photo-actions button{flex:1 0 auto}
+#wardrobe video{display:block;width:100%;max-height:200px;object-fit:contain;border-radius:6px;background:#10151d;margin-bottom:8px}
+@media(max-width:620px){#wardrobe{padding:18px;width:min(440px,94vw)}.wardrobe-layout{grid-template-columns:minmax(0,1fr);gap:12px}#wardrobe [data-preview]{height:clamp(175px,31svh,255px)}#wardrobe-title{margin-bottom:12px}}

@@ -1,16 +1,21 @@
+import {gameCourtSurface} from './entrance-004-site.js';
 import {WORLD_V1_DATA as D,getGroundSurface,getWaterVolume,isInDryCityAir,resolveTerrainStep} from './terrain-rules.js';
 import {getRideClipElapsed} from './ride-playback.js';
 import {getCoasterSeatPose} from './coaster-playback.js';
+import {isFairyAppearance} from './wardrobe-guests.js';
 
-export const WORLD_LIMITS=Object.freeze({roomCapacity:20,tickRate:20,radius:.35,bodyHeight:1.8,walkSpeed:3.8,sprintSpeed:8,flySpeed:10.4,flySprintSpeed:20,flyLiftSpeed:6.4,flySprintLiftSpeed:12,swimSpeed:2.6,swimSprintSpeed:5.6,swimLiftSpeed:1.9,swimSprintLiftSpeed:4,inputTimeout:.35});
+export const WORLD_LIMITS=Object.freeze({roomCapacity:50,tickRate:20,radius:.35,bodyHeight:1.8,walkSpeed:3.8,sprintSpeed:8,flySpeed:10.4,flySprintSpeed:20,flyLiftSpeed:6.4,flySprintLiftSpeed:12,swimSpeed:2.6,swimSprintSpeed:5.6,swimLiftSpeed:1.9,swimSprintLiftSpeed:4,inputTimeout:.35});
 export const WORLD_SPAWN=Object.freeze({...D.transportNodes.entry});
 export const WORLD_ELEMENTS=Object.freeze({fire:{windup:.55,active:1.5,recovery:.3},water:{windup:.75,active:1.5,recovery:.35},lightning:{windup:.9,active:.8,recovery:.4},ice:{windup:.8,active:1.25,recovery:.4},shadow:{windup:.9,active:1.4,recovery:.5}});
 export const WORLD_GIANT=Object.freeze({windup:.95,active:.25,recovery:.3,duration:15,cooldown:45});
 const PARK_CAST_WINDUP={fire:.35,water:.46,lightning:.5,ice:.48,shadow:.52};
 const PARK_LANDING_CONTACT=.12,PARK_LANDING_RECOVERY=.34;
+const AUTHORED_BROOM_TAKEOFF=Object.freeze({windup:.96,active:.52,recovery:.18});
+const AUTHORED_BROOM_LANDING=Object.freeze({active:.18,recovery:.50});
 export const WORLD_INPUT_GRACE=Object.freeze({warmup:.75,maximum:2});
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const CONTACT_SKIN=.012;
+const FAIRY_CLEARANCE=.52;
 const overlapsFootprint=(dx,dz,radius)=>dx*dx+dz*dz<radius*radius-1e-10;
 // Native server-measured RTT, plus bounded delivery/scheduling tolerance.
 export const getWorldInputLease=(rttMs,receiptGapSeconds=0)=>clamp(Math.max(Number.isFinite(rttMs)&&rttMs>=0?rttMs*.001*1.5+.25:WORLD_INPUT_GRACE.warmup,Number.isFinite(receiptGapSeconds)&&receiptGapSeconds>0?receiptGapSeconds+.15:0),WORLD_LIMITS.inputTimeout,WORLD_INPUT_GRACE.maximum);
@@ -60,7 +65,7 @@ function nearbyWalkSurfaces(surfaces,p){
  return index.cells.get(Math.floor(p.x/SURFACE_CELL)+','+Math.floor(p.z/SURFACE_CELL))??index.large;
 }
 export function getWorldSurface(p,{walkSurfaces=[],colliders=[],solidSupports=false,solidStepUp=.65,radius=.35,bodyHeight=1.8}={},maxStep=.65){
-  if(!isWorldPoint(p))return null;let best=getGroundSurface(p,{maxStep});const indexed=walkSurfaces.length>=32;for(const record of nearbyWalkSurfaces(walkSurfaces,p)){const w=indexed?record.surface:record,vs=indexed?record.vs:w.gameVertices??w.vertices;if(!vs)continue;const h=polygonHeight(p,vs);if(h!==null&&h<=p.y+maxStep&&(!best||h>best.height))best={id:w.id,height:h,layer:'authored',walkable:true};}
+  if(!isWorldPoint(p))return null;let best=gameCourtSurface(p,getGroundSurface(p,{maxStep}),walkSurfaces);const indexed=walkSurfaces.length>=32;for(const record of nearbyWalkSurfaces(walkSurfaces,p)){const w=indexed?record.surface:record,vs=indexed?record.vs:w.gameVertices??w.vertices;if(!vs)continue;const h=polygonHeight(p,vs);if(h!==null&&h<=p.y+maxStep&&(!best||h>best.height))best={id:w.id,height:h,layer:'authored',walkable:true};}
   // A low solid's real top must support landing/stepping. Otherwise the
   // terrain snap can lower feet inside that solid and pin every direction.
   if(solidSupports){const ceiling=p.y+Math.max(CONTACT_SKIN,Math.min(maxStep,solidStepUp)),nearby=getWorldCollidersInBounds(colliders,{minX:p.x-radius,maxX:p.x+radius,minY:best?.height??p.y-2,maxY:ceiling,minZ:p.z-radius,maxZ:p.z+radius});let obstructed=null;for(const c of nearby){const b=c.gameBounds??c,h=b.maxY;if(!Number.isFinite(h)||h>ceiling||best&&h<=best.height+.001||Math.min(b.maxX-b.minX,b.maxZ-b.minZ)<radius*2)continue;const dx=Math.max(b.minX-p.x,0,p.x-b.maxX),dz=Math.max(b.minZ-p.z,0,p.z-b.maxZ);if(!overlapsFootprint(dx,dz,radius))continue;
@@ -87,12 +92,39 @@ export function resolveWorldStep(current,next,{mode='walk',colliders=[],walkSurf
   const stepUp=mode==='walk'&&!airborne&&support?.layer==='solid'&&result.position.y>current.y+CONTACT_SKIN&&result.position.y-current.y<=.650001,raised={...current,y:result.position.y},segments=stepUp?[{from:current,to:raised,steppingSolid:support.id},{from:raised,to:result.position}]:[{from:current,to:result.position}];
   for(const segment of segments){if(stepUp){const clear=resolveTerrainStep(segment.from,segment.to,{mode,bodyHeight,radius,airborne:true});if(clear.blocked)return{...clear,position:{...current}};}const length=worldDistance(segment.from,segment.to),steps=Math.max(1,Math.ceil(length/.2));for(let i=1;i<=steps;i++){const t=i/steps,p={x:segment.from.x+(segment.to.x-segment.from.x)*t,y:segment.from.y+(segment.to.y-segment.from.y)*t,z:segment.from.z+(segment.to.z-segment.from.z)*t},hit=blockAt(p,colliders,radius,bodyHeight,mode==='walk'&&!airborne?.65:0,segment.steppingSolid,support?.layer==='authored');if(hit)return{position:{...current},mode,blocked:true,reason:hit,surface:null};}}return result;
 }
-export function traceWorldRay(origin,direction,range=22,environment={}){
+export function traceWorldRay(origin,direction,range=22,environment={},withContact=false){
   const d=normalizeWorldDirection(direction);if(!isWorldPoint(origin)||!d||!Number.isFinite(range)||range<=0||range>60)return null;let closest=range,hit=null;
   const end={x:origin.x+d.x*range,y:origin.y+d.y*range,z:origin.z+d.z*range},nearby=getWorldCollidersInBounds(environment.colliders??[],{minX:Math.min(origin.x,end.x),maxX:Math.max(origin.x,end.x),minY:Math.min(origin.y,end.y),maxY:Math.max(origin.y,end.y),minZ:Math.min(origin.z,end.z),maxZ:Math.max(origin.z,end.z)});
-  for(const c of nearby){const b=c.gameBounds??c;let near=0,far=closest;for(const axis of ['x','y','z']){const suffix=axis.toUpperCase(),lo=b['min'+suffix],hi=b['max'+suffix];if(Math.abs(d[axis])<1e-9){if(origin[axis]<lo||origin[axis]>hi){far=-1;break;}}else{const a=(lo-origin[axis])/d[axis],z=(hi-origin[axis])/d[axis];near=Math.max(near,Math.min(a,z));far=Math.min(far,Math.max(a,z));}}if(near<=far&&near>.05&&near<closest){closest=near;hit={id:c.id??'solid',distance:near};}}
-  for(let distance=.5;distance<closest;distance+=.5){const p={x:origin.x+d.x*distance,y:origin.y+d.y*distance,z:origin.z+d.z*distance},ground=getWorldSurface(p,environment,.65);if(ground&&p.y<=ground.height+.06){closest=distance;hit={id:ground.id,distance};break;}}
-  return hit?{...hit,position:{x:origin.x+d.x*closest,y:origin.y+d.y*closest,z:origin.z+d.z*closest},normal:{x:-d.x,y:-d.y,z:-d.z}}:null;
+  let faceAxis,land;
+  for(const c of nearby){
+    const b=c.gameBounds??c;let near=0,far=closest,axisAtEntry;
+    for(const axis of ['x','y','z']){
+      const suffix=axis.toUpperCase(),lo=b['min'+suffix],hi=b['max'+suffix];
+      if(Math.abs(d[axis])<1e-9){if(origin[axis]<lo||origin[axis]>hi){far=-1;break;}}
+      else{
+        const a=(lo-origin[axis])/d[axis],z=(hi-origin[axis])/d[axis],entry=Math.min(a,z);
+        if(entry>near){near=entry;axisAtEntry=axis;}far=Math.min(far,Math.max(a,z));
+      }
+    }
+    if(near<=far&&near>.05&&near<closest){closest=near;hit={id:c.id??'solid',distance:near};faceAxis=axisAtEntry;}
+  }
+  for(let distance=.5;distance<closest;distance+=.5){const p={x:origin.x+d.x*distance,y:origin.y+d.y*distance,z:origin.z+d.z*distance},ground=getWorldSurface(p,environment,.65);if(ground&&p.y<=ground.height+.06){closest=distance;hit={id:ground.id,distance};land=ground;break;}}
+  if(!hit)return null;
+  const position={x:origin.x+d.x*closest,y:origin.y+d.y*closest,z:origin.z+d.z*closest},normal={x:-d.x,y:-d.y,z:-d.z};
+  if(!withContact)return {...hit,position,normal};
+  if(!land){
+    const face={x:0,y:0,z:0};face[faceAxis]=-Math.sign(d[faceAxis]);
+    return {...hit,position,normal:face,contact:position};
+  }
+  const contact={...position,y:land.height},delta=.08;
+  const slope=axis=>{
+    for(const step of [delta,-delta]){
+      const sample=getWorldSurface({...contact,[axis]:contact[axis]+step},environment,.65);
+      if(sample?.id===land.id)return (sample.height-land.height)/step;
+    }
+    return 0;
+  };
+  return {...hit,position,contact,normal:normalizeWorldDirection({x:-slope('x'),y:1,z:-slope('z')})};
 }
 function actionBusy(p,time){return p.action&&time<p.action.endAt;}
 export function startWorldAction(state,message,time,environment={}){
@@ -101,6 +133,7 @@ export function startWorldAction(state,message,time,environment={}){
   if(correlated&&!isWorldJumpRequestId(message.requestId))return fail('无效动作请求。');
   if(p.ride||actionBusy(p,time))return fail('当前动作尚未结束。');
   if(!['jump','broom','cast','giant','dive'].includes(kind))return fail('未知动作。');
+  if((kind==='jump'||kind==='broom')&&isFairyAppearance(p.appearance))return fail('小精灵会自动悬浮，按 Space 上升，按 T 下降。');
   if((p.cooldowns[kind]??0)>time)return fail('技能仍在恢复。');
   let phases,actualKind=kind,details={id:`${p.id}:${kind}:${time}`,actorId:p.id,origin:{...p.position},position:{...p.position},...(correlated?{requestId:message.requestId}:{})};
   if(kind==='cast'){
@@ -121,12 +154,26 @@ export function startWorldAction(state,message,time,environment={}){
   }else if(p.mode==='fly'){
     const ground=getWorldSurface(p.position,environment);if(!ground||p.position.y-ground.height>12||getWaterVolume({...p.position,y:ground.height})||blockAt({...p.position,y:ground.height},environment.colliders??[],.35,1.8))return fail('先飞到安全陆地上方，按 T 降到离地十二米内，再按 F 降落。');
     const quick=environment.quickParkActions;
-    actualKind='broom-land';const duration=Math.max(quick?.48:.9,(p.position.y-ground.height)/(quick?4.8:3));phases={windup:duration,active:quick?PARK_LANDING_CONTACT:.15,recovery:quick?PARK_LANDING_RECOVERY:.75};details.target={...p.position,y:ground.height};details.landingSpeed=(p.position.y-ground.height)/duration;
+    actualKind='broom-land';
+    const duration=Math.max(environment.authoredBroom?.58:quick?.48:.9,(p.position.y-ground.height)/(quick?4.8:3));
+    phases={windup:duration,active:quick?PARK_LANDING_CONTACT:.15,recovery:quick?PARK_LANDING_RECOVERY:.75,
+      ...(environment.authoredBroom?AUTHORED_BROOM_LANDING:{})};
+    details.target={...p.position,y:ground.height};details.landingSpeed=(p.position.y-ground.height)/duration;
   }else{
-    if(p.mode!=='walk'||!p.grounded||isInDryCityAir(p.position)||p.giantUntil>time)return fail('这里无法骑上扫帚。');actualKind='broom-takeoff';phases=environment.quickParkActions?{windup:.55,active:.55,recovery:.14}:{windup:1.05,active:.8,recovery:.2};
+    if(p.mode!=='walk'||!p.grounded||isInDryCityAir(p.position)||p.giantUntil>time)return fail('这里无法骑上扫帚。');
+    actualKind='broom-takeoff';
+    phases=environment.authoredBroom?AUTHORED_BROOM_TAKEOFF:environment.quickParkActions?{windup:.55,active:.55,recovery:.14}:{windup:1.05,active:.8,recovery:.2};
     const probe=resolveWorldStep(p.position,{...p.position,y:p.position.y+1.6},{...environment,mode:'fly'});if(probe.blocked)return fail('上方空间不足。');
   }
+  if(kind==='broom'&&environment.authoredBroom)details.authoredBroom=true;
   p.action=createWorldAction(actualKind,time,phases,details);return{player:p,event:{type:'action',playerId:p.id,action:p.action}};
+}
+export function changeWorldAppearance(p,appearance){
+  if(p.mode==='fly'&&isFairyAppearance(p.appearance)!==isFairyAppearance(appearance)&&!p.ride){
+    // Changing species dismisses its flight. The walking solver lands safely.
+    p.mode='walk';p.grounded=false;p.action=null;p.velocity={x:0,y:0,z:0};
+  }
+  p.appearance=appearance;
 }
 export function forceWorldTravel(state,target,time){const p=copy(state);if(!isWorldPoint(target)||!Number.isFinite(time))return p;p.position={...target};p.mode='walk';p.action=null;p.ride=null;p.fishing=null;p.arena=null;p.velocity={x:0,y:0,z:0};p.grounded=true;p.updatedAt=time;return p;}
 const pointOf=p=>Array.isArray(p)?{x:p[0],y:p[1],z:p[2]}:p;
@@ -150,6 +197,13 @@ export function getRideSeatPose(rideDef,seatIndex,elapsedSeconds){
 }
 export function worldPathLength(path){let length=0;for(let i=1;i<path.length;i++)length+=worldDistance(pointOf(path[i-1]),pointOf(path[i]));return length;}
 export function sampleWorldPath(path,distance){if(!path?.length)return null;let left=Math.max(0,distance);for(let i=1;i<path.length;i++){const a=pointOf(path[i-1]),b=pointOf(path[i]),n=worldDistance(a,b);if(left<=n)return interpolatePoint(a,b,n?left/n:1);left-=n;}return{...pointOf(path.at(-1))};}
+// Integral of the landing speed curve over height. The 20 Hz room and a
+// 60 Hz client must brake over the same distance, including a partial last step.
+function landingTravel(height){
+  const rampHeight=1.1,u=clamp(height/rampHeight,0,1);
+  const ramp=.18*u+.82*u*u*u*(1-.5*u);
+  return rampHeight*ramp+Math.max(0,height-rampHeight);
+}
 export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurfaces=[],rides={},quickParkActions=false}={}){
   const p=copy(state);if(!Number.isFinite(dt)||dt<=0||dt>.25||!Number.isFinite(time)||time<=state.updatedAt)return p;
   const v=validateWorldInput(input)??{seq:p.lastSeq,forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,aimYaw:p.aimYaw,aimPitch:p.aimPitch,sprint:false},environment={colliders,walkSurfaces,solidSupports:true};
@@ -175,11 +229,31 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
     else{p.position={...pose.position};if(r.startAt!==null&&time>=r.startAt)r.phase='running';}
     const elapsed=Math.max(dt,time-state.updatedAt),vx=(p.position.x-state.position.x)/elapsed,vz=(p.position.z-state.position.z)/elapsed,walking=['boarding','exiting'].includes(r.phase);p.yaw=walking&&Math.hypot(vx,vz)>.01?Math.atan2(-vx,-vz):pose.yaw;p.velocity=walking?{x:vx,y:(p.position.y-state.position.y)/elapsed,z:vz}:{x:0,y:0,z:0};if(p.ride)p.ride.pose=pose;return p;
   }p.ride=null;}
+  const fairy=isFairyAppearance(p.appearance);
+  if(fairy&&p.mode==='walk'&&p.grounded&&!busy&&!giant){
+    const target={...p.position,y:p.position.y+FAIRY_CLEARANCE};
+    const rise=resolveWorldStep(p.position,target,{...environment,mode:'walk',airborne:true});
+    const hover=resolveWorldStep(target,target,{...environment,mode:'fly'});
+    if(!rise.blocked&&rise.mode==='walk'&&!hover.blocked){
+      p.mode='fly';p.position=rise.position;p.grounded=false;
+    }
+  }
   const locked=busy&&!a.element&&!['jump','broom-takeoff','broom-land'].includes(a.kind)||busy&&a.kind==='broom-land'&&a.groundContact,broomLocked=busy&&a.kind==='broom-takeoff'&&time<a.effectAt;
   let forward=locked||broomLocked?0:v.forward,strafe=locked||broomLocked?0:v.strafe,n=Math.hypot(forward,strafe);if(n>1){forward/=n;strafe/=n;}
-  const speed=p.mode==='fly'?(v.sprint?WORLD_LIMITS.flySprintSpeed:WORLD_LIMITS.flySpeed):p.mode==='swim'||p.mode==='dive'?(v.sprint?WORLD_LIMITS.swimSprintSpeed:WORLD_LIMITS.swimSpeed):v.sprint?WORLD_LIMITS.sprintSpeed:WORLD_LIMITS.walkSpeed;
+  let speed=p.mode==='fly'?(v.sprint?WORLD_LIMITS.flySprintSpeed:WORLD_LIMITS.flySpeed):p.mode==='swim'||p.mode==='dive'?(v.sprint?WORLD_LIMITS.swimSprintSpeed:WORLD_LIMITS.swimSpeed):v.sprint?WORLD_LIMITS.sprintSpeed:WORLD_LIMITS.walkSpeed;
+  if(a?.authoredBroom&&a.kind==='broom-land'&&!a.groundContact){
+    const clearance=p.position.y-a.target.y;
+    const descent=Math.max(.2,a.landingSpeed)*dt;
+    speed*=clamp((landingTravel(clearance)-landingTravel(clearance-descent))/descent,0,1);
+  }
   let next={x:p.position.x+(-Math.sin(p.yaw)*forward+Math.cos(p.yaw)*strafe)*speed*dt,y:p.position.y,z:p.position.z+(-Math.cos(p.yaw)*forward-Math.sin(p.yaw)*strafe)*speed*dt},airborne=false,walkIntent=null,walkPlan=null,landingIntent=null,landingPlan=null;
-  if(a?.kind==='broom-takeoff'&&time>=a.effectAt&&!a.liftCompleted){p.mode='fly';const progress=clamp((time-a.effectAt)/Math.max(.001,a.recoverAt-a.effectAt),0,1);next.y=Math.max(p.position.y,a.origin.y+1.6*progress);if(progress===1)a.liftCompleted=true;}
+  if(a?.kind==='broom-takeoff'&&time>=a.effectAt&&!a.liftCompleted){
+    p.mode='fly';
+    const progress=clamp((time-a.effectAt)/Math.max(.001,a.recoverAt-a.effectAt),0,1);
+    const rise=a.authoredBroom?progress*progress*(3-2*progress):progress;
+    next.y=Math.max(p.position.y,a.origin.y+1.6*rise);
+    if(progress===1)a.liftCompleted=true;
+  }
   else if(a?.kind==='broom-land'&&(!a.groundContact||busy)){
     if(a.groundContact){p.mode='walk';next={...p.position};}
     else{
@@ -206,6 +280,12 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
     };
     walkPlan=walkIntent(next);next=walkPlan.position;airborne=walkPlan.airborne;
   }
+  if(fairy&&p.mode==='fly'){
+    const floor=getWorldSurface({...next,y:p.position.y},environment,.12);
+    if(floor)next.y=Math.max(next.y,floor.height+FAIRY_CLEARANCE);
+    // Stop at the same world ceiling as broom flight.
+    next.y=Math.min(next.y,D.flight.max);
+  }
   const previous={...p.position},landing=p.action?.kind==='broom-land'&&!p.action.groundContact,takeoff=busy&&a?.kind==='broom-takeoff'&&time>=a.effectAt&&time<a.recoverAt,transition=landing||takeoff,stepMode=transition?'walk':p.mode;let result=resolveWorldStep(p.position,next,{...environment,mode:stepMode,radius,bodyHeight,airborne:airborne||takeoff});
   if(result.blocked){
     const slides=[];if(next.x!==p.position.x&&next.z!==p.position.z)slides.push({position:{...next,z:p.position.z},replan:true},{position:{...next,x:p.position.x},replan:true});
@@ -225,8 +305,8 @@ export function advanceWorldPlayer(state,input,dt,time,{colliders=[],walkSurface
    const height=landingPlan.floor.height,remaining=Math.max(0,p.position.y-height);
    a.target={...p.position,y:height};a.groundContact=remaining<=.005;
    a.effectAt=time+(a.groundContact?0:remaining/Math.max(.2,a.landingSpeed));
-   a.recoverAt=a.effectAt+(quickParkActions?PARK_LANDING_CONTACT:.15);
-   a.endAt=a.recoverAt+(quickParkActions?PARK_LANDING_RECOVERY:.75);
+   a.recoverAt=a.effectAt+(a.authoredBroom?AUTHORED_BROOM_LANDING.active:quickParkActions?PARK_LANDING_CONTACT:.15);
+   a.endAt=a.recoverAt+(a.authoredBroom?AUTHORED_BROOM_LANDING.recovery:quickParkActions?PARK_LANDING_RECOVERY:.75);
    if(a.groundContact)p.mode='walk';
   }else if(result.blocked&&(a?.kind==='broom-takeoff'||landing)){p.action=null;p.mode=landing?'fly':'walk';}
   const ground=getWorldSurface(p.position,environment);if(p.mode==='walk'&&ground&&Math.abs(p.position.y-ground.height)<=CONTACT_SKIN){p.grounded=true;p.velocity.y=0;}

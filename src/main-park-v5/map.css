@@ -1,0 +1,12 @@
+:root {color-scheme:dark;font-family:"Microsoft YaHei UI",sans-serif}
+* {box-sizing:border-box}
+body {margin:0;overflow:hidden;background:#35495e;color:#fff}
+#park {display:block;width:100vw;height:100dvh;touch-action:none;outline:none}
+nav,#help,#loading {position:fixed;background:rgba(18,26,37,.88);border:1px solid #ffffff40;box-shadow:0 4px 18px #0003;border-radius:8px}
+nav {top:15px;left:16px;display:flex;align-items:center;padding:5px;gap:3px;max-width:calc(100vw - 28px)}
+strong {font-size:14px;padding:0 9px;letter-spacing:.06em;white-space:nowrap}
+button,select {font:inherit;font-size:13px;border:0;color:#fff;background:#273444;border-radius:4px;padding:8px;cursor:pointer}
+button[aria-pressed=true] {background:#ead8ae;color:#292015}
+#help {bottom:9px;left:16px;padding:7px 11px;font-size:12px;pointer-events:none}
+#loading {left:50%;top:52%;transform:translate(-50%,-50%);padding:14px 22px;font-size:14px}
+[hidden],.capture nav,.capture #help {display:none}

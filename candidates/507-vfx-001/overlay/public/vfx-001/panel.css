@@ -1,0 +1,12 @@
+#vfx001-toggle,#vfx001-panel{position:fixed;z-index:35;color:#f3e9db;background:#18202b;box-sizing:border-box;font:14px/1.4 system-ui,sans-serif;letter-spacing:.01em}
+#vfx001-toggle{right:16px;bottom:20%;padding:7px 11px;border:1px solid #847762;border-radius:4px;display:none}
+body.playing #vfx001-toggle{display:block}
+#vfx001-panel{right:16px;bottom:calc(20% + 42px);width:min(324px,92vw);overflow:auto;max-height:65vh;padding:14px 16px;border:1px solid #847762;border-radius:4px}
+#vfx001-panel[hidden]{display:none}
+#vfx001-panel header{display:flex;align-items:center;justify-content:space-between;font-weight:600;margin-bottom:10px}
+#vfx001-panel label{display:grid;grid-template-columns:6.4em 1fr auto;gap:6px;align-items:center;min-height:29px}
+#vfx001-panel input{width:100%;min-width:0;accent-color:#d7b475}
+#vfx001-panel input[type=checkbox],#vfx001-panel input[type=color]{width:28px}
+#vfx001-panel output{min-width:32px;text-align:right;font-variant-numeric:tabular-nums}
+#vfx001-panel button,#vfx001-panel select{background:#29323c;color:#f3e9db;border:1px solid #83786a;border-radius:3px;padding:3px 7px;cursor:pointer}
+#vfx001-panel>button{margin-top:10px}

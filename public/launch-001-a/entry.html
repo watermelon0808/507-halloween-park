@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101621"><title>入园通行证 · 暮光乐园 507</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/public/launch-001-a/entry.css"></head>
+<body><header><a href="/" class="brand"><img src="/public/launch-001-a/emblem.svg" width="38" height="38" alt=""><span>暮光乐园<small>TWILIGHT PARK 507</small></span></a><a href="/" class="back">返回官网</a></header>
+<main><div id="characters"><p class="kicker">PARK ADMISSION</p><h1>选择入园角色</h1>
+<div class="characters" role="group" aria-label="选择游客体型"><button type="button" class="model" data-base="male" aria-pressed="true"><img src="/public/launch-001-a/media/male.webp" alt=""><span>男游客</span></button><button type="button" class="model" data-base="female" aria-pressed="false"><img src="/public/launch-001-a/media/female.webp" alt=""><span>女游客</span></button></div>
+<button id="studio" type="button" class="link">打开全身角色工坊 <span aria-hidden="true">↗</span></button>
+<div class="actions"><button class="gold" id="next" type="button">使用此角色 <span aria-hidden="true">→</span></button><button id="resume" type="button" class="outline" hidden>沿用上次造型</button></div></div>
+<div id="rooms" hidden><p class="kicker">MULTIPLAYER LOBBY</p><h1 tabindex="-1">和谁一起游园？</h1><p id="appearance"></p>
+<form><label>游客昵称<input name="name" id="nickname" autocomplete="nickname" maxlength="18" required placeholder="你的名字"></label>
+<label>房间号<input name="room" id="room" maxlength="32" pattern="[a-zA-Z0-9_\-]{1,32}" title="使用 1 至 32 位英文字母、数字、下划线或连字符" autocomplete="off" required value="CLASS507" spellcheck="false"></label>
+<p class="help">与朋友输入相同房间号即可相遇。使用新房间号，首位入园游客会创建房间。</p>
+<div class="actions"><button class="gold" type="submit">前往乐园 <span aria-hidden="true">→</span></button><button id="change" type="button" class="outline">重选角色</button></div></form></div>
+<p role="status" id="entry-status" aria-live="polite"></p><noscript>请启用 JavaScript 后入园。</noscript></main>
+<script type="module" src="/public/launch-001-a/entry.js"></script></body></html>

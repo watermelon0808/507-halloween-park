@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import * as THREE from 'three';
-import {createFrameReflectionUpdate,createViewRefresh,shouldSampleRidePose} from '../src/world-v1/render-work.js';
+import {Water} from 'three/addons/objects/Water.js';
+import {createFrameReflectionUpdate,createViewRefresh,denseLakeMirrorWeight,shouldSampleRidePose} from '../src/world-v1/render-work.js';
 import {partitionStaticInstances} from '../src/world-v1/spatial-instances.js';
+import {configureParkLakeWater,parkLakeMirrorWeight,PARK_LAKE_LOOK} from '../src/world-v1/lake-water-look.js';
 
 test('transmission and main draws share one reflection per camera within each frame',()=>{
  const calls=[],water={},a={},b={},render=createFrameReflectionUpdate(function(...args){calls.push({receiver:this,args});});
@@ -24,6 +26,47 @@ test('cached auxiliary passes age out and refresh immediately after a sharp turn
  camera.position.x=20;
  assert.equal(update(.06,camera),true);
  assert.equal(update(.03,camera),true);
+});
+
+test('dense lake mirror remains physical at the shore and for high views',()=>{
+ const lake={center:{x:0,z:-330},radii:{x:130,z:95}};
+ assert.equal(denseLakeMirrorWeight({x:0,y:6,z:-235},lake),1);
+ assert.ok(Math.abs(denseLakeMirrorWeight({x:0,y:6,z:-205},lake)-.5)<1e-8);
+ assert.equal(denseLakeMirrorWeight({x:0,y:6,z:-184.4},lake),0);
+ assert.equal(denseLakeMirrorWeight({x:0,y:22,z:-184.4},lake),1);
+ assert.equal(denseLakeMirrorWeight({x:0,y:6,z:-184.4}),1);
+});
+
+test('main park lake reflection fades by shoreline distance and keeps the authored shader controls',()=>{
+ const lake={center:{x:0,z:-330},radii:{x:130,z:95}};
+ assert.equal(parkLakeMirrorWeight({x:0,z:-330},lake),1);
+ assert.equal(parkLakeMirrorWeight({x:0,z:-165},lake),1);
+ assert.ok(Math.abs(parkLakeMirrorWeight({x:0,z:-160},lake)-.5)<1e-8);
+ assert.equal(parkLakeMirrorWeight({x:0,z:-155},lake),0);
+ assert.equal(parkLakeMirrorWeight({x:210,z:-330},lake),0);
+ const surface=new Water(new THREE.PlaneGeometry(1,1),{textureWidth:PARK_LAKE_LOOK.mirrorSize,textureHeight:PARK_LAKE_LOOK.mirrorSize});
+ const material=configureParkLakeWater(surface.material);
+ assert.equal(material.uniforms.mirrorSampler.value.image.width,512);
+ assert.equal(material.uniforms.mirrorSampler.value.image.height,512);
+ const skyCube=material.uniforms.parkWaterSkyCube.value;
+ assert.equal(skyCube.isCubeTexture,true);
+ assert.equal(skyCube.images.length,6);
+ assert.ok(skyCube.images.every(face=>face.isDataTexture&&face.image.width===32&&face.image.height===32));
+ const centerPixel=(16*32+16)*4;
+ assert.ok(skyCube.images[0].image.data[centerPixel]>skyCube.images[2].image.data[centerPixel]);
+ assert.ok(skyCube.images[2].image.data[centerPixel]>skyCube.images[3].image.data[centerPixel]);
+ assert.match(material.fragmentShader,/uniform samplerCube parkWaterSkyCube/);
+ assert.match(material.fragmentShader,/textureCube\(parkWaterSkyCube, skyRay\)/);
+ for(const [name,value] of Object.entries({parkLakeRoughness:.04,parkLakeReflectivity:.8,parkLakeRippleStrength:.15,parkLakeStreakAspect:7})){
+  assert.equal(material.uniforms[name].value,value);
+  assert.ok(material.fragmentShader.split(name).length>=3,name+' is declared and used');
+ }
+ assert.deepEqual(material.uniforms.parkLakeMirrorRange.value,[70,80]);
+ assert.match(material.fragmentShader,/mirrorWeight = parkMirrorStrength \* .*waterDistance/);
+ assert.match(material.fragmentShader,/mirrorColor \*= 1.0 - glint/);
+ assert.match(material.fragmentShader,/#include <tonemapping_fragment>[\s\S]+#include <colorspace_fragment>[\s\S]+#include <fog_fragment>/);
+ let disposed=false;skyCube.addEventListener('dispose',()=>{disposed=true;});
+ material.dispose();surface.geometry.dispose();assert.equal(disposed,true);
 });
 
 test('idle rides skip equal clip/gate poses while boarding, running and rewinds still sample',()=>{

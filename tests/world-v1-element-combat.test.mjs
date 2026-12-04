@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createElementCombat,advanceElementCombat,publicElementCombat,ELEMENT_PROJECTILES} from '../src/world-v1/element-combat.js';
-import {createWorldPlayer,startWorldAction,advanceWorldPlayerToTime,worldLookDirection} from '../src/world-v1/game-rules.js';
+import {createWorldPlayer,startWorldAction,advanceWorldPlayerToTime,worldLookDirection,traceWorldRay} from '../src/world-v1/game-rules.js';
 
 // The ray solver still uses the real park terrain. These projectile fixtures
 // are above it, so only an explicitly authored test wall blocks a shot.
@@ -12,6 +12,19 @@ function cast(p,element,time=0){const r=startWorldAction(p,{kind:'cast',element}
 function target(id,position={x:0,y:101.3,z:-9},extra={}){return{id,position,radius:.65,combattable:true,...extra};}
 function setup(p=player(),targets=[],environment={}){const state=createElementCombat(0),players=new Map([[p.id,p]]),hits=[],events=[];return{state,players,hits,events,tick(time){const r=advanceElementCombat(state,{time,players,targets,environment});hits.push(...r.hits);events.push(...r.events);return r;}};}
 function shoot(h,p,element,time=Math.max(h.state.time+.01,p.action?.endAt+.1||0)){const a=cast(p,element,time);h.tick(a.effectAt);h.tick(a.effectAt+.5);return a;}
+
+test('an oblique lightning hit preserves the ray distance while its surface glow lies flush against the wall or ramp',()=>{
+ const environment={colliders:[{id:'wall',minX:-30,maxX:30,minY:90,maxY:120,minZ:-8,maxZ:-7}]};
+ const direction={x:.7,y:0,z:-1},plain=traceWorldRay(BASE,direction,28,environment),wall=traceWorldRay(BASE,direction,28,environment,true);
+ assert.equal(wall.distance,plain.distance);near(wall.contact.z,-7);assert.deepEqual(wall.normal,{x:0,y:0,z:1});
+ const p=aim(player(),-.6),action=cast(p,'lightning'),h=setup(p,[],environment);h.tick(action.effectAt);
+ assert.equal(h.events.length,1);near(h.events[0].position.z,-7);assert.deepEqual(h.events[0].normal,wall.normal);
+ assert.deepEqual(publicElementCombat(h.state).flashes[0].contact,h.events[0].position);
+ const ramp={walkSurfaces:[{id:'ramp',vertices:[[-10,97,-10],[10,101,-10],[10,101,10],[-10,97,10]]}]};
+ const land=traceWorldRay({x:0,y:104,z:0},{x:.4,y:-1,z:.3},20,ramp,true);
+ assert.equal(land.id,'ramp');near(land.contact.y,99+.2*land.contact.x);
+ near(land.normal.x,-.2/Math.hypot(1,.2));near(land.normal.y,1/Math.hypot(1,.2));near(land.normal.z,0);
+});
 
 test('fire has actual windup and travels 24m/s instead of hitting its distant aim immediately',()=>{
  const p=aim(player()),a=cast(p,'fire'),h=setup(p,[target('far')]);

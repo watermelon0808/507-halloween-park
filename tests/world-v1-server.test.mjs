@@ -8,11 +8,11 @@ import {getWorldSurface,resolveWorldStep} from '../src/world-v1/game-rules.js';
 import {getRideSeatPose,worldPathLength,worldDistance} from '../src/world-v1/game-rules.js';
 import {getWorldEnvironment} from '../src/world-v1/environment.js';
 import fs from 'node:fs';
-async function connect(port,room,name){const ws=new WebSocket(`ws://127.0.0.1:${port}/ws`),messages=[];ws.on('message',b=>messages.push(JSON.parse(b)));await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject);});const wait=async predicate=>{const deadline=Date.now()+3000;while(Date.now()<deadline){const value=messages.find(predicate);if(value)return value;await new Promise(r=>setTimeout(r,10));}throw new Error('Timed out: '+JSON.stringify(messages.slice(-3)));};ws.send(JSON.stringify({type:'join',room,name}));return{ws,messages,wait,welcome:await wait(m=>m.type==='welcome'),send:m=>ws.send(JSON.stringify(m))};}
+async function connect(port,room,name,options={}){const ws=new WebSocket(`ws://127.0.0.1:${port}/ws`),messages=[];ws.on('message',b=>messages.push(JSON.parse(b)));await new Promise((resolve,reject)=>{ws.once('open',resolve);ws.once('error',reject);});const wait=async predicate=>{const deadline=Date.now()+3000;while(Date.now()<deadline){const value=messages.find(predicate);if(value)return value;await new Promise(r=>setTimeout(r,10));}throw new Error('Timed out: '+JSON.stringify(messages.slice(-3)));};ws.send(JSON.stringify({type:'join',room,name,...options}));return{ws,messages,wait,welcome:await wait(m=>m.type==='welcome'),send:m=>ws.send(JSON.stringify(m))};}
 test('two real WebSocket clients share authoritative clock/actions, host controls, room isolation and safe HTTP',async t=>{
   let time=1.79e9;const app=await createWorldV1Server({port:0,host:'127.0.0.1',now:()=>time});t.after(()=>app.close());const a=await connect(app.port,'test','Alice'),b=await connect(app.port,'test','Bob'),other=await connect(app.port,'other','Other');
   assert.equal(a.welcome.hostId,a.welcome.id);assert.equal(b.welcome.players.length,2);assert.equal(other.welcome.players.length,1);assert.equal(b.welcome.time,time);
-  const api=await(await fetch(`http://127.0.0.1:${app.port}/api/world`)).json();assert.ok(api.worldColliders.length>1000);assert.ok(api.walkSurfaces.length);assert.ok(api.npcs.some(n=>n.id==='sky-host'));assert.ok(api.limits.roomCapacity===20);
+  const api=await(await fetch(`http://127.0.0.1:${app.port}/api/world`)).json();assert.ok(api.worldColliders.length>1000);assert.ok(api.walkSurfaces.length);assert.ok(api.npcs.some(n=>n.id==='sky-host'));assert.ok(api.limits.roomCapacity===50);
   for(const url of ['/server.mjs','/AGENTS.md','/assets/park/crafted-entrance.glb','/node_modules/three/package.json','/src/%2e%2e/package.json','/vendor/three/build/%2e%2e/%2e%2e/package.json'])assert.equal((await fetch(`http://127.0.0.1:${app.port}${url}`)).status,404,url);
   assert.equal((await fetch(`http://127.0.0.1:${app.port}/src/world-v1/game-rules.js`)).status,200);assert.equal((await fetch(`http://127.0.0.1:${app.port}/vendor/three/build/three.module.js`)).status,200);
   b.send({type:'host',action:'night'});await b.wait(m=>m.type==='notice'&&m.message.includes('主持'));a.send({type:'host',action:'night'});await a.wait(m=>m.type==='state'&&m.dayMode==='night'&&m.timeMode==='night');
@@ -23,8 +23,27 @@ test('two real WebSocket clients share authoritative clock/actions, host control
   a.send({type:'input',seq:11,forward:1,strafe:0,lift:0,yaw:1,pitch:.3,sprint:false});await new Promise(r=>setTimeout(r,20));time+=.05;app.tick();const turned=await b.wait(m=>m.type==='state'&&m.time===time);assert.equal(turned.players.find(p=>p.id===a.welcome.id).yaw,1);
   a.ws.close();await b.wait(m=>m.type==='state'&&m.hostId===b.welcome.id);b.ws.close();other.ws.close();
 });
-test('room cap is twenty real sockets and invalid controls do not authorize movement',async t=>{
-  const app=await createWorldV1Server({port:0,host:'127.0.0.1'});t.after(()=>app.close());const clients=[];for(let i=0;i<20;i++)clients.push(await connect(app.port,'full','P'+i));const denied=new WebSocket(`ws://127.0.0.1:${app.port}/ws`);await new Promise(r=>denied.once('open',r));const rejection=new Promise(r=>denied.once('message',b=>r(JSON.parse(b))));denied.send(JSON.stringify({type:'join',room:'full',name:'Overflow'}));assert.ok((await rejection).message.includes('20'));
+test('main park room admits fifty real sockets and invalid controls do not authorize movement',async t=>{
+  const app=await createWorldV1Server({port:0,host:'127.0.0.1',parkScope:'main',walletDb:':memory:'});t.after(()=>app.close());const clients=[];for(let i=0;i<50;i++)clients.push(await connect(app.port,'full','P'+i,{aoi:1}));const denied=new WebSocket(`ws://127.0.0.1:${app.port}/ws`);await new Promise(r=>denied.once('open',r));const rejection=new Promise(r=>denied.once('message',b=>r(JSON.parse(b))));denied.send(JSON.stringify({type:'join',room:'full',name:'Overflow'}));assert.ok((await rejection).message.includes('50'));
+  const full=clients.at(-1);
+  assert.equal(full.welcome.playerCount,50);
+  assert.equal(full.welcome.roster.length,50);
+  assert.equal(full.welcome.players.length,50);
+  assert.deepEqual(full.welcome.aoi,{});
+  assert.match(full.ws.extensions,/permessage-deflate/);
+  const host=clients[0];
+  const distant=app.rooms.get('full').players.get(full.welcome.id);
+  distant.position={x:0,y:50,z:-170};
+  distant.mode='fly';
+  app.tick();
+  const removal=await host.wait(m=>m.type==='state'&&m.aoi?.removed?.includes(distant.id));
+  assert.equal(removal.playerCount,50);
+  assert.ok(!removal.players.some(p=>p.id===distant.id));
+  const far=await full.wait(m=>m.type==='state'&&m.aoi?.removed?.includes(host.welcome.id));
+  assert.equal(far.hostId,host.welcome.id);
+  assert.equal(far.selfId,distant.id);
+  assert.equal(far.isHost,false);
+  assert.equal(far.players.length,1);
   const c=clients[0];c.send({type:'input',seq:99,forward:999,strafe:0,lift:0,yaw:0,pitch:0,sprint:false,position:{x:500,y:140,z:-900}});await c.wait(m=>m.type==='notice'&&m.message.includes('输入'));assert.ok(app.rooms.get('full').players.get(c.welcome.id).position.x<10);for(const q of clients)q.ws.close();denied.close();
 });
 test('authoritative timed fishing settles success and map travel is trusted, delayed and cancellable',async t=>{

@@ -25,7 +25,7 @@ import {createFrameReflectionUpdate,createViewRefresh,denseLakeMirrorWeight,DENS
 import {configureParkLakeWater,parkLakeMirrorWeight,PARK_LAKE_LOOK} from './lake-water-look.js';
 import {rideDisplayPose} from './ride-display.js';
 import {ridePlacementTransform} from './main-park-layout.js';
-import {MAIN_COASTER_CARS,removeOriginalCoasterTrack,sampleCoasterCarPose} from './coaster-playback.js';
+import {MAIN_COASTER_CARS,extendCoasterStation,removeOriginalCoasterTrack,sampleCoasterCarPose} from './coaster-playback.js';
 import {createMainParkRideLighting,RIDE_LIGHT_FIXTURE_ASSET,usesRideLightFixture} from './main-park-ride-lights.js';
 import {visitorRegion} from './region-location.js';
 import {loadModelWithRetry} from './asset-retry.js';
@@ -137,6 +137,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   }
   const isNewCoaster=id==='ride-coaster'&&world.rides?.coaster?.coasterRoute;
   if(isNewCoaster)removeOriginalCoasterTrack(gltf.scene);
+  if(id===world.rides?.coaster?.trackAssetId)extendCoasterStation(gltf.scene);
   for(const [rideId,offset]of Object.entries(world?.parkScope?.rideOffsets??{})){
    const {scale,x,y,z}=ridePlacementTransform(offset);
    const shift=(node,dy=0)=>{
@@ -358,7 +359,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
    if(p.cars)p.cars.forEach((car,index)=>sampleCoasterCarPose(pose.clipTime,index,car.position,car.quaternion));
    else p.mixer.setTime(pose.clipTime);
    for(const [index,h]of(def?.hinges||def?.animation?.hinges||[]).entries()){
-    const n=nodeNamed(p.gltf.scene,h.name);if(!n)continue;const amount=(id==='ferris'||id==='coaster')&&index!==(pose.doorIndex??0)?0:open;
+    const n=nodeNamed(p.gltf.scene,h.name);if(!n)continue;const amount=(id==='ferris'||id==='coaster'&&!p.cars)&&index!==(pose.doorIndex??0)?0:open;
     n.quaternion.fromArray(h.closedRotation).multiply(hingeRotation.setFromAxisAngle(hingeAxis.fromArray(h.axis),h.openAngle*amount));
    }
    p.gltf.scene.updateMatrixWorld(true);
@@ -400,7 +401,12 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   shadowInput.copy(camera.position);shadowInput.y-=4;shadowGrid.snap(shadowInput,sun.target.position);sun.position.copy(sun.target.position).add(sunOffset);
   sun.intensity=(mainPark?lerp(3.60,1.35,nightBlend):lerp(3.25,.99,nightBlend))*(underground?.05:1);
   sun.color.set(lerpColor(mainPark?'#ffe9cd':'#fff0dc',mainPark?'#bfcef0':'#b8c8f2',nightBlend));
-  ambient.intensity=(mainPark?lerp(1.24,.89,nightBlend):lerp(1.46,.92,nightBlend))*(underground?.3:wet?.55:city?.65:1);
+  const avenueFill=mainPark&&!wet&&!city&&!underground
+    ? .13*(1-THREE.MathUtils.smoothstep(Math.abs(camera.position.x),6,13))
+      *THREE.MathUtils.smoothstep(camera.position.z,-178,-156)
+      *(1-THREE.MathUtils.smoothstep(camera.position.z,-52,-35))
+      *(1-THREE.MathUtils.smoothstep(camera.position.y,8,26)) : 0;
+  ambient.intensity=(mainPark?lerp(1.24,.89+avenueFill,nightBlend):lerp(1.46,.92,nightBlend))*(underground?.3:wet?.55:city?.65:1);
   ambient.color.set(wet||city?'#5598ae':lerpColor('#d7e7f5',mainPark?PARK_NIGHT_LOOK.sky:'#a4b4d6',nightBlend));
   ambient.groundColor.set(lerpColor(mainPark?'#746950':'#686151',mainPark?'#735b57':'#625566',nightBlend));
   skyBounce.intensity=!wet&&!city&&!underground&&camera.position.y<100&&camera.position.distanceToSquared(skyBounce.target.position)<1000**2?nightBlend*34000:0;
@@ -410,7 +416,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   contactShadow.update(player.visualPosition??player.position,mainPark&&player.active&&player.grounded&&player.mode==='walk'&&!player.ride,player.giant,nightBlend,dt);
   scene.fog.color.set(wet?'#0b4151':city?'#143844':underground?'#15141b':lerpColor('#9db3c3',mainPark?PARK_NIGHT_LOOK.fog:'#192238',nightBlend));
   scene.fog.density=wet?.013:city?.003:underground?.004:mainPark?lerp(.001,lerp(PARK_NIGHT_LOOK.streetFog,PARK_NIGHT_LOOK.lakeFog,lakeFog),nightBlend):.0007+nightBlend*.0019;
-  heightHaze.update(mainPark&&!wet&&!city&&!underground?lerp(.00055,lerp(.0008,.0044,lakeFog),nightBlend):0);
+  heightHaze.update(mainPark&&!wet&&!city&&!underground?lerp(lerp(.00055,.00135,lakeFog),lerp(.00115,.00495,lakeFog),nightBlend):0);
   parkMist.update({nightBlend,time,camera,quality,reducedMotion,enabled:mainPark&&!wet&&!city&&!underground});
   const far=Math.min(2400,4/scene.fog.density);if(Math.abs(camera.far-far)>.1){camera.far=far;camera.updateProjectionMatrix();}
   refractions.update(camera,{wet,city});
@@ -438,7 +444,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
    if(mainPark&&origin.z===16){
     // The two low bronze uplights at the gate look into the columns and vault.
     const side=index?-1:1;light.position.set(side*16,4.6,32);light.target.position.set(side*6.5,12.1,23.8);
-    light.angle=.86;light.penumbra=.94;light.color.set(PARK_NIGHT_LOOK.window);light.intensity=nightBlend*185;
+    light.angle=.42;light.penumbra=.45;light.color.set(PARK_NIGHT_LOOK.window);light.intensity=nightBlend*90;
    }else{
     light.angle=1.15;light.penumbra=1;light.color.set(mainPark?PARK_NIGHT_LOOK.lantern:REGION_NIGHT_STYLES[washRegion]?.wash||'#d48d48');
     light.position.set(origin.x+(index?-12:12),origin.y+9,origin.z+18);light.target.position.set(origin.x+(index?-38:38),origin.y+9,origin.z-8);light.intensity=nightBlend*420;
@@ -489,7 +495,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   lightPoolStats=updateFixedLightPool(lampPool,near,lightingBudget,nightBlend,nightBlend>.02||underground||wet||city);
   if(player.active!==false)stream(player.position).catch(e=>onError('stream',e));
  }
- function render(dt,photoSubjects=null,nearbyPeers=0){
+ function render(dt,photoSubjects=null,nearbyPeers=0,playerShadow=null){
   const paced=world?.parkScope?.id==='main';
   const dense=paced&&quality==='medium'&&nearbyPeers>=DENSE_CROWD_PEERS&&!photoSubjects?.length;
   const shadowTurn=(auxiliaryFrame++%2)===0;
@@ -511,6 +517,7 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
   }
   const autoUpdate=scene.matrixWorldAutoUpdate;
   if(autoUpdate===true)scene.updateMatrixWorld();
+  if(playerShadow&&renderer.shadowMap.enabled)playerShadow.update(renderer.shadowMap.autoUpdate||renderer.shadowMap.needsUpdate);
   // Main, transmission and water-mirror passes sample the same world pose.
   // Camera-specific model-view matrices and skeleton uploads still run in Three.
   scene.matrixWorldAutoUpdate=false;
@@ -522,7 +529,115 @@ export function createWorldScene(canvas,{quality='medium',instanceCellSize=96,fi
  function stats(){return {construction:construction?.stats(),postprocessing:post.stats(),refraction:refractions.stats(),streetLighting:streetLight.stats(),activeWashLights:washLights.filter(l=>l.visible&&l.intensity>0).length,spirits:spirits.stats(),calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,loaded:[...packs.keys()],loading:[...pending.keys()],resourceMemory:{...modelMemory,textureSharing:templateTextures.stats(),scope:'Source BIN references detached after preparation; not measured process RSS or GPU memory freed.'},practicalsBound:boundFixtures.size,lightCandidates:lights.length,ordinaryLampLightCandidates:lights.filter(l=>l.ordinaryLamp).length,nightBlend,visibleLightSlots:lightPoolStats.slots,activePointLights:lightPoolStats.active,activeLandmarkLights:lightPoolStats.landmarks,ordinaryLampMaterials:ordinaryLampMaterials.size,shadowAnchorGame:sun.target.position.toArray(),shadowTexelMetres:[shadowGrid.texelX,shadowGrid.texelY],renderWork:{cameraRaycast:cameraRaycasts.stats(),reflection:reflectionUpdate?.stats(),ridePoseSamples,ridePoseSkips,spatialInstances:Object.fromEntries(spatialInstances),staticBatches:Object.fromEntries([...staticBatches].map(([id,b])=>[id,b.stats])),staticTransforms:Object.fromEntries(staticTransforms)},photoProps:{...photoVisibility,cameraProxies:Object.fromEntries([...photoCameraProxies].map(([id,p])=>[id,p.stats]))},atmosphere:Object.fromEntries([...atmospheres].map(([id,c])=>[id,c.stats()]))};}
  function lerpColor(a,b,t){return new THREE.Color(a).lerp(new THREE.Color(b),t);}
  function dispose(){if(disposed)return;disposed=true;construction?.dispose();outdoorEnvironment?.dispose();contactShadow.dispose();cameraRaycasts.dispose();spirits.dispose();streetLight.dispose();rideLighting.dispose();refractions.dispose();parkStone.dispose();parkMist.dispose();for(const c of atmospheres.values())c.dispose();for(const b of staticBatches.values())b.dispose();for(const p of photoCameraProxies.values())p.dispose();water?.material.dispose();post.dispose();sky.dispose();renderer.dispose();}
- return{sharedLightPool:true,setFireHeat:(p,s,r)=>post.setFireHeat(p,s,r,reducedMotion),
+ // The court plaque floats at chest height in front of the colossus; drop it to a low marker.
+ (function lowerCourtPlaque(){
+  let tries=0;
+  const id=setInterval(()=>{
+   tries++;
+   const a=scene.getObjectByName('LUNAR_BOSS_COURT_·_Entrance_plaque_midnight_enamel');
+   const b2=scene.getObjectByName('LUNAR_BOSS_COURT_·_Entrance_plaque_enamel_gold_lettering');
+   if(a&&b2){
+    for(const m of [a,b2]){m.position.y-=2.35;m.position.z+=1.4;}
+    clearInterval(id);console.info('court plaque lowered');
+   } else if(tries>80)clearInterval(id);
+  },1500);
+ })();
+ // A cool front fill for the 12 m colossus so the chest emblem reads at night.
+ (function bossFrontFill(){
+  const spot=new THREE.SpotLight('#bcd2ff',0,40,.38,.65,2);
+  spot.position.set(0,10,-186);spot.target.position.set(0,8,-197);spot.castShadow=false;
+  scene.add(spot,spot.target);
+  const tick=()=>{const near=scene.getObjectByName('main-park-boss-hero');if(!near)return;spot.intensity=nightBlend*14;};
+  setInterval(tick,500);
+ })();
+ // Plaza floor stack: four overlapping 15 m basalt discs at y=4.30; keep the centred one.
+ (function flattenPlazaFloor(){
+  const keep='LUNAR_BOSS_COURT_·_Blasted_basalt_tone_3';
+  let tries=0;
+  const id=setInterval(()=>{
+   tries++;
+   const names=['LUNAR_BOSS_COURT_·_Blasted_basalt_tone_1','LUNAR_BOSS_COURT_·_Blasted_basalt_tone_2','LUNAR_BOSS_COURT_·_Blasted_basalt_tone_4'];
+   let found=0;
+   for(const n of names){const m=scene.getObjectByName(n);if(m){m.visible=false;found++;}}
+   if(found===names.length){clearInterval(id);console.info('plaza floor stack flattened');}
+   else if(tries>80)clearInterval(id);
+  },1500);
+ })();
+ // The wardrobe's timber plaque is unlit at night; give it a readable painted face.
+ (function paintWardrobeSign(){
+  const loader=new THREE.TextureLoader();
+  let tries=0;
+  const id=setInterval(()=>{
+   tries++;
+   const plaque=scene.getObjectByName('Wardrobe__Front_timber_doorway_plaque');
+   if(plaque){
+    const tex=loader.load('/assets/world-v1/lead-delivery/textures/wardrobe_sign.png?v='+Date.now());
+    tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=4;
+    plaque.material=new THREE.MeshStandardMaterial({map:tex,roughness:0.55,metalness:0.12,emissive:'#4a3518',emissiveIntensity:0.55});
+    clearInterval(id);console.info('wardrobe sign painted');
+   } else if(tries>80)clearInterval(id);
+  },1500);
+ })();
+ // The lake fireworks deck has an authored board standing in the sight line; hide it once.
+ (function clearFireworksSightline(){
+  let tries=0;
+  const id=setInterval(()=>{
+   tries++;
+   const a=scene.getObjectByName('LAKE_G_77_E2_wood');
+   const b2=scene.getObjectByName('LAKE_G_78_E2_ivory');
+   if(a)a.visible=false;
+   if(b2)b2.visible=false;
+   if(a&&b2){clearInterval(id);console.info('fireworks sightline cleared');}
+   else if(tries>80)clearInterval(id);
+  },1500);
+ })();
+ // Lead-delivery material overrides: apply the delivered PBR set by material name.
+ (function applyLeadMaterialOverrides(){
+  let doc=null;const seen=new WeakSet();const texCache=new Map();let tries=0;
+  const base='/assets/world-v1/lead-delivery/textures/';
+  const loader=new THREE.TextureLoader();
+  function tex(file,srgb,repeat){
+   const key=file+'|'+repeat;
+   if(texCache.has(key))return texCache.get(key).clone();
+   const t=loader.load(base+file);
+   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace;
+   t.anisotropy=4;t.repeat.set(repeat,repeat);texCache.set(key,t);return t.clone();
+  }
+  function tick(){
+   tries++;
+   if(!doc||tries>90)return;
+   scene.traverse(o=>{
+    if(!o.isMesh||!o.material)return;
+    const list=Array.isArray(o.material)?o.material:[o.material];
+    for(const m of list){
+     if(!m||seen.has(m))continue;
+     const rec=doc.byName.get(m.name||'');
+     if(!rec)continue;
+     const set=rec.set?doc.sets[rec.set]:null;
+     if(!set&&!rec.color)continue;
+     seen.add(m);
+     if(rec.albedo&&!set){m.map=tex(rec.albedo,true,rec.repeat||1);}
+     if(rec.noMap&&m.map){m.map=null;}
+     if(rec.color&&m.color)m.color.set(rec.color);
+     if(typeof rec.metalness==='number')m.metalness=rec.metalness;
+     if(typeof rec.roughness==='number')m.roughness=rec.roughness;
+     if(set&&!(m.map&&m.normalMap&&m.roughnessMap)){
+      m.map=tex(set.albedo,true,rec.repeat);
+      m.roughnessMap=tex(set.roughness,false,rec.repeat);
+      m.normalMap=tex(set.normal,false,rec.repeat);
+      m.normalScale=new THREE.Vector2(set.normalScale,set.normalScale);
+     }
+     m.needsUpdate=true;
+    }
+   });
+  }
+  fetch('/assets/world-v1/lead-delivery/material-overrides.json').then(r=>r.ok?r.json():null).then(d=>{
+   if(!d)return;
+   doc={sets:d.sets,byName:new Map(d.materials.map(m=>[m.material,m]))};
+   tick();const id=setInterval(tick,800);setTimeout(()=>clearInterval(id),60000);
+  }).catch(()=>{});
+ })();
+ return{sharedLightPool:true,get nightBlend(){return nightBlend;},setFireHeat:(p,s,r)=>post.setFireHeat(p,s,r,reducedMotion),
   flashFireImpact(p,at){if(at<impactLight.at)return;impactLight.position.copy(p);impactLight.at=at;},
   resetFireImpact(){impactLight.at=-Infinity;},ghostHunt:spirits.hunt,renderer,compileAsync:post.compileAsync,scene,camera,init,load,loadArrival,loadBackgroundDetails,stream,update,sampleRides,render,resize,setQuality,setReducedMotion,stats,dispose,getRegion,getCameraOccluders,events:mapEvents,occluders,packs,ridePacks,registerParadeLeader:spirits.registerLeader,setGuideTarget:spirits.setGuideTarget};
 }

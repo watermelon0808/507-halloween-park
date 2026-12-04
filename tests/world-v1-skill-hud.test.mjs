@@ -30,8 +30,21 @@ test('broom uses actual variable landing endpoints; HUD states do not falsely cl
  assert.ok(row({player:takeoff,time:takeoff.action.effectAt},'broom').status.includes('升空'));
  const land={...player,mode:'fly',action:{kind:'broom-land',startAt:epoch,effectAt:epoch+3.7,recoverAt:epoch+3.85,endAt:epoch+4.6}};
  assert.equal(row({player:land,time:epoch+1.2},'broom').status,'下降 2.5秒');assert.equal(row({player:land,time:epoch+3.85},'broom').status,'收起 0.8秒');
- assert.ok(row({player,time:epoch,dayMode:'day'},'fire').status.includes('白天限'));assert.equal(row({player,time:epoch,dayMode:'day',canCastByDay:true},'fire').status,'可释放');assert.equal(row({player:{...player,ride:{id:'coaster'}},time:epoch},'fire').status,'乘坐中');
+ assert.equal(row({player,time:epoch,dayMode:'day'},'fire').status,'夜晚开放');assert.equal(row({player,time:epoch,dayMode:'day',canCastByDay:true},'fire').status,'可释放');assert.equal(row({player:{...player,ride:{id:'coaster'}},time:epoch},'fire').status,'乘坐中');
  assert.deepEqual(getSkillHudState({player,time:NaN}),[]);
+});
+test('main park hides the entire skill UI on the first daytime frame, even during an active skill',()=>{
+ const controls=Object.fromEntries(['#skill-countdown','#aim-setting','#day-broom-hint'].map(id=>[id,{hidden:true,textContent:''}]));
+ const root={hidden:true,querySelectorAll:()=>[],ownerDocument:{querySelector:id=>controls[id]}},hud=createSkillHud(root);
+ const player=startWorldAction(createWorldPlayer('switch','Switch',epoch),{kind:'cast',element:'lightning'},epoch).player;
+ const state={mainParkOnly:true,player,time:epoch,canCastByDay:true};
+ const update=dayMode=>hud.update({...state,dayMode});
+ assert.ok(update('night'));assert.equal(root.hidden,false);assert.equal(controls['#skill-countdown'].hidden,false);assert.equal(controls['#aim-setting'].hidden,false);
+ assert.ok(update('day'));assert.equal(root.hidden,true);assert.equal(controls['#skill-countdown'].hidden,true);assert.equal(controls['#aim-setting'].hidden,true);assert.equal(controls['#day-broom-hint'].hidden,false);
+ assert.equal(getSkillCountdown({...state,dayMode:'day',player:{...player,giantUntil:epoch+10}}),'');
+ assert.ok(update('night'));assert.equal(root.hidden,false);assert.equal(controls['#day-broom-hint'].hidden,true);
+ const html=fs.readFileSync(new URL('../public/world-v1.html',import.meta.url),'utf8');
+ assert.match(html,/<div id="skills" hidden/);assert.doesNotMatch(html,/day-training|元素课程|前往魔法学院/);
 });
 test('DOM updates are capped at ten per second, dirty-only, and preserve clicks and movement controls',()=>{
  let writes=0;const timing={_text:'',get textContent(){return this._text;},set textContent(v){this._text=v;writes++;}},status={...timing},attrs=new Map(),button={dataset:{element:'fire'},title:'',disabled:false,onclick:()=>{},querySelector:s=>s==='.skill-timing'?timing:status,getAttribute:k=>attrs.get(k),setAttribute:(k,v)=>{attrs.set(k,v);writes++;}},onClick=button.onclick,hud=createSkillHud({querySelectorAll:()=>[button]}),player=createWorldPlayer('dom','HUD',epoch);

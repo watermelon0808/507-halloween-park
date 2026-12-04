@@ -4,7 +4,12 @@ import {Frustum,Matrix4,Sphere} from 'three';
 // A generous nearby band also keeps offscreen cast shadows moving normally.
 export function createActorPoseVisibility(camera,nearDistance=28){
  const frustum=new Frustum(),matrix=new Matrix4(),sphere=new Sphere();
- return {update(){camera.updateMatrixWorld();frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));},needsPose(position,scale=1){sphere.center.copy(position);sphere.center.y+=1.2*scale;sphere.radius=3.2*scale;return sphere.center.distanceToSquared(camera.position)<nearDistance*nearDistance||frustum.intersectsSphere(sphere);}};
+ function updateSphere(position,scale){sphere.center.copy(position);sphere.center.y+=1.2*scale;sphere.radius=3.2*scale;}
+ return {
+  update(){camera.updateMatrixWorld();frustum.setFromProjectionMatrix(matrix.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse));},
+  needsPose(position,scale=1){updateSphere(position,scale);return sphere.center.distanceToSquared(camera.position)<nearDistance*nearDistance||frustum.intersectsSphere(sphere);},
+  inView(position,scale=1){updateSphere(position,scale);return frustum.intersectsSphere(sphere);}
+ };
 }
 
 export function hasFishingPose(player,time){return !!player.fishing||!!(player.action?.kind?.startsWith('fishing-')&&time<player.action.endAt);}

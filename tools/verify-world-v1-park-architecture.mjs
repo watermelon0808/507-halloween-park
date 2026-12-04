@@ -13,6 +13,7 @@ import {createWorldPlayer,advanceWorldPlayer,getWorldSurface,resolveWorldStep,wo
 import {getWorldEnvironment} from '../src/world-v1/environment.js';
 import {getWaterVolume} from '../src/world-v1/terrain-rules.js';
 import {WORLD_REGION_TASKS} from '../src/world-v1/npcs.js';
+import {isInsideWardrobe, WARDROBE_TAILOR} from '../src/world-v1/wardrobe.js';
 import {verifyArchitectureKChain} from './verify-world-v1-k-provenance.mjs';
 
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
@@ -518,7 +519,7 @@ export async function checkArchitectureCatalog(f){
  const destinations=['arrival','wardrobe','landmark:lake',...REGIONS.map(r=>'landmark:'+r),...(world.namedNPCs?.characters??[]).map(d=>'npc:'+d.id),...(world.life?['activity:duet']:[]),...(lake?lakeIds.map(id=>'lake:'+id):[]),...(world.quidditch?['quidditch:mirror-lake']:[])];
  assert.deepEqual(park.destinations.map(d=>d.id).sort(),[...destinations].sort());assert.equal(new Set(park.destinations.map(d=>d.id)).size,destinations.length);
  assert.deepEqual(park.landmarks.map(d=>d.id).sort(),[...REGIONS.map(r=>'landmark:'+r),...(lake?['lake-life']:[])].sort());
- near(point(park.arrivalSpawn),{x:0,y:4.015,z:68},.003);assert.equal(park.wardrobe.customizationReady,false);near(point(park.entranceGuide.position),{x:7,y:4,z:40});near(WORLD_SPAWN,{x:0,y:4,z:-80});
+ near(point(park.arrivalSpawn),{x:0,y:4.015,z:68},.003);assert.equal(park.wardrobe.customizationReady,true);near(point(park.wardrobe.position),point(WARDROBE_TAILOR));near(point(park.entranceGuide.position),{x:7,y:4,z:40});near(WORLD_SPAWN,{x:0,y:4,z:-80});
  const patches=world.indoorGamesG?read('assets/production/world-v1/interiors-g/patches.json'):[],patchIds=['common','ancient','anime','landmark-academy','landmark-ancient','landmark-anime'],sourcePlan=world.indoorGamesG?read('assets/production/world-v1/interiors-g/plan.json').sources:[];
  if(world.indoorGamesG){assert.equal(sha('assets/production/world-v1/interiors-g/patches.json'),read('assets/production/world-v1/interiors-g/frozen.json').patchesSha256);assert.deepEqual(patches.map(p=>p.oldAssetId).sort(),[...patchIds].sort());assert.deepEqual(world.indoorGamesG.patches.map(p=>p.oldAssetId).sort(),[...patchIds].sort());}
  const patchById=new Map(patches.map(p=>[p.oldAssetId,p])),architectureAssets=world.assets.filter(a=>a.kind==='park-architecture');assert.deepEqual(architectureAssets.map(a=>a.id).sort(),[...COMPONENTS].sort());const evidence=[];
@@ -677,9 +678,14 @@ export async function checkNineNPCsAndOriginalTasks(f){
    after=c.messages.length;c.send({type:'interact',npcId:npc.id,choice:'start'});await c.wait(m=>m.type==='notice'&&m.message===WORLD_REGION_TASKS[region].brief,after);assert.equal(c.player.quest.active.regionId,region);assert.equal(c.player.quest.active.stage,0);assert.equal(c.player.quest.active.total,region==='sky'?6:WORLD_REGION_TASKS[region].sequence.length);
    after=c.messages.length;c.send({type:'interact',npcId:npc.id,choice:'finish',quest:{stage:99,total:1}});await c.wait(m=>m.type==='notice'&&m.message.includes('请先完成本区目标'),after);assert.deepEqual(c.player.quest.completed,[]);assert.equal(c.player.quest.active.stage,0);rows.push({region,newGuide:npc.id,originalHost:oldHost.id,originalCore:oldCore.id,originalCorePosition:oldCore.position,stage:0,forgedCompletionRejected:true});
   }
-  const wardrobe=added.find(n=>n.role==='wardrobe-host');setFixturePosition(c,nearbyNPC(wardrobe,env),f.time);let after=c.messages.length;c.send({type:'interact',npcId:wardrobe.id,choice:'park-info'});const information=await c.wait(m=>m.type==='dialogue'&&m.npcId===wardrobe.id,after);assert.match(information.line,/尚未开放|暂不提供/);assert.equal(information.choices.some(x=>/equip|custom|character/.test(x.id)),false);
+  const wardrobe=added.find(n=>n.role==='wardrobe-host');
+  assert.equal(isInsideWardrobe(wardrobe.position),true);
+  setFixturePosition(c,wardrobe.position,f.time);
+  let after=c.messages.length;c.send({type:'interact',npcId:wardrobe.id});
+  const clothing=await c.wait(m=>m.type==='wardrobe-open',after);
+  assert.equal(clothing.appearance.character,'visitor');
   const entrance=added.find(n=>n.role==='park-guide');setFixturePosition(c,nearbyNPC(entrance,env),f.time);after=c.messages.length;c.send({type:'interact',npcId:entrance.id,choice:'return'});const returning=await c.wait(m=>m.type==='action'&&m.action.kind==='zone-transit'&&m.action.zoneId==='entry',after);f.advance(returning.action.endAt-f.time+.02);near({x:c.player.position.x,y:0,z:c.player.position.z},{x:WORLD_SPAWN.x,y:0,z:WORLD_SPAWN.z},.01);assert.equal(c.player.mode,'walk');
-  return {visibleNewNPCs:9,landmarkGuides:rows,wardrobeCustomButtonsInvented:false,originalInteriorRecallPreserved:true};
+  return {visibleNewNPCs:9,landmarkGuides:rows,wardrobeOpensInside:true,originalInteriorRecallPreserved:true};
  }finally{await c.close();}
 }
 

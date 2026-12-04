@@ -1,12 +1,14 @@
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {openCarouselStreetKerb} from './main-park-paths-view.js';
 
 // Surveyed, metre-space assets: the GLB is authored in game coordinates, so the
 // scene places it at the origin and relies on the layout record for everything
 // the player stands on or bumps into.
-async function loadAuthored(scene, asset, stage, name) {
+async function loadAuthored(scene, asset, stage, name, prepare) {
   const gltf = await new GLTFLoader().loadAsync(asset.url);
   const root = gltf.scene;
   root.name = name;
+  prepare?.(root);
   root.traverse(node => {
     if (!node.isMesh) return;
     node.castShadow = true;
@@ -55,7 +57,7 @@ export function loadMainParkShopDressing(scene, dressing, stage) {
 }
 
 export function loadMainParkStreet(scene, street, stage) {
-  return loadAuthored(scene, street, stage, 'main-park-street');
+  return loadAuthored(scene, street, stage, 'main-park-street', street.openCarouselAccess ? openCarouselStreetKerb : undefined);
 }
 
 // The shore revetment is a thin stone skin over the lake bank; it carries no

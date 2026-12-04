@@ -90,7 +90,13 @@ export function createChaseCameraProbe(){
   }
   return sweep(slideStart,to);
  }
- function follow(anchor,dt,reset,scale){
+ let previousLookYaw=0,orbiting=false;
+ const signedAngle=angle=>Math.atan2(Math.sin(angle),Math.cos(angle));
+ function follow(anchor,dt,reset,scale,lookYaw){
+  const elapsed=Math.min(.05,Math.max(0,dt));
+  if(!following||reset)orbiting=false;
+  else if(Math.abs(signedAngle(lookYaw-previousLookYaw))>elapsed*2.5)orbiting=true;
+  previousLookYaw=lookYaw;
   ideal.copy(origin).addScaledVector(result.direction,result.allowed);
   if(!following||reset){anticipationTime=0;previousHeadMotion.set(0,0,0);result.position.copy(ideal);sweep(anchor,result.position);}
   else{
@@ -117,7 +123,26 @@ export function createChaseCameraProbe(){
    }
    if(anticipationTime>0){counts.anticipating=true;ideal.copy(anticipationGoal);anticipationTime=Math.max(0,anticipationTime-Math.max(0,dt));}
    previousHeadMotion.copy(headMotion);
-   toward.copy(ideal).sub(translated);const length=toward.length();if(length>step){toward.multiplyScalar(step/length);counts.trajectoryLimited=true;}
+   // Orbit around the player's head during a quick mouse turn. Following the
+   // chord to the opposite camera position passes through the player in open space.
+   if(orbiting){
+    const x=translated.x-anchor.x,z=translated.z-anchor.z,radius=Math.hypot(x,z);
+    const goalX=ideal.x-anchor.x,goalZ=ideal.z-anchor.z,goalRadius=Math.hypot(goalX,goalZ);
+    const yaw=Math.atan2(x,z),turn=signedAngle(Math.atan2(goalX,goalZ)-yaw);
+    if(counts.anticipating||radius<2.6*scale||goalRadius<2.6*scale||Math.abs(turn)<.03)orbiting=false;
+    else{
+     const nextYaw=yaw+Math.max(-elapsed*7,Math.min(elapsed*7,turn));
+     candidate.set(anchor.x+Math.sin(nextYaw)*radius,translated.y,anchor.z+Math.cos(nextYaw)*radius);
+     if(visible(anchor,candidate)&&clearance(previousPosition,candidate)>=previousPosition.distanceTo(candidate)-1e-6)translated.copy(candidate);
+     else orbiting=false;
+    }
+   }
+   toward.copy(ideal).sub(translated);
+   const length=toward.length();
+   if(length>step){
+    if(orbiting)toward.set(0,Math.max(-step,Math.min(step,toward.y)),0);
+    else{toward.multiplyScalar(step/length);counts.trajectoryLimited=true;}
+   }
    candidate.copy(translated).add(toward);slide(previousPosition,candidate);
    if(visible(anchor,candidate))result.position.copy(candidate);
    else{
@@ -197,7 +222,7 @@ export function createChaseCameraProbe(){
   // metres. Turn toward that choice, then test the actual intermediate ray.
   const turnStep=Math.min(.05,Math.max(0,dt))*1.8,delta=Math.max(-turnStep,Math.min(turnStep,best.angle-current)),angle=seated?0:current+delta;
   if(Math.abs(angle-best.angle)>.000001)probe(angle,result);else{result.angle=best.angle;result.allowed=best.allowed;result.direction.copy(best.direction);}
-  if(continuous&&!seated)follow(anchor||origin,dt,reset,scale);else{following=false;anticipationTime=0;previousHeadMotion.set(0,0,0);result.position.copy(origin).addScaledVector(result.direction,result.allowed);}
+  if(continuous&&!seated)follow(anchor||origin,dt,reset,scale,Math.atan2(direction.x,direction.z));else{following=false;anticipationTime=0;previousHeadMotion.set(0,0,0);result.position.copy(origin).addScaledVector(result.direction,result.allowed);}
   result.limited=counts.trajectoryLimited;hits.length=active.length=activeBounds.length=rayCandidates.length=0;return result;
  }
  return{sample,stats:()=>({...counts})};

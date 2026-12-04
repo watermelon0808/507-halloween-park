@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createWorldV1Server} from '../world-v1-server.mjs';
+import {readWorldCatalog} from './world-v1-api-fixture.mjs';
 import {planIndoorResidentRoutesG} from '../src/world-v1/npc-residents-g.js';
 import {buildParkCastConfig,checkedIndoorCastRoute} from '../src/world-v1/park-cast.js';
 import {worldDistance} from '../src/world-v1/game-rules.js';
 
 test('actual current world: fifty-four unique indoor actors receive full-envelope grounded routes; changed geometry requires proven safe replacements',async t=>{
  const app=await createWorldV1Server({port:0,host:'127.0.0.1'});t.after(()=>app.close());
- const api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json()),world=api.world;
+ const api=await readWorldCatalog(app.port),world=api.world;
  const environment={colliders:api.worldColliders,walkSurfaces:api.walkSurfaces,dayColliders:api.dayColliders,nightColliders:api.nightColliders,dayWalkSurfaces:api.dayWalkSurfaces,nightWalkSurfaces:api.nightWalkSurfaces};
  const result=planIndoorResidentRoutesG(world,environment);
  assert.equal(world.indoorGamesG.rooms.length,54);assert.equal(result.bindings.length,54);assert.deepEqual(result.unassigned,[]);assert.equal(new Set(result.bindings.map(b=>b.castId)).size,54);

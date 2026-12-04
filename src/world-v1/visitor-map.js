@@ -12,10 +12,14 @@ export const REGION_GUIDE={
  anime:{name:'结界之都',color:'#dc91ba',brief:'移动瞄准试炼与无脸男递票'},
 };
 const point=p=>Array.isArray(p)?{x:p[0],y:p[1],z:p[2]}:p;
+const mainRideBrief={
+ carousel:'入园左侧 · 迎宾广场的第一站',pirate:'西侧步道 · 往复高摆的幽灵船',
+ drop:'西侧步道 · 多轮升降与失重俯冲',coaster:'西侧步道 · 高速俯冲与翻环',ferris:'东北岸 · 高空环湖观景',
+};
 const mainParkStops={
- arrival:{name:'入园广场',color:'#d8b979',brief:'迎宾城堡与换装室'},
- avenue:{name:'暮光大街',color:'#edaa82',brief:'游乐设施、沿街店铺与中央 BOSS 擂台'},
- lake:{name:'月蚀湖',color:'#9fc2d3',brief:'码头、垂钓、合照与湖岸演出'},
+ arrival:{name:'入园广场',color:'#d8b979',brief:'迎宾城堡、换装室与旋转木马'},
+ avenue:{name:'暮光大街',color:'#edaa82',brief:'西侧游乐步道、沿街店铺与中央 BOSS 擂台'},
+ lake:{name:'月蚀湖',color:'#9fc2d3',brief:'码头、垂钓、湖岸演出与东北岸摩天轮'},
 };
 function mainParkMapStop(position){
  if(position.z>=-10)return 'arrival';
@@ -25,12 +29,12 @@ export function visitorDestinations(api){
  const result=[],scope=api.world.parkScope,ridePrices=api.world.parkMarket?.ridePrices??api.parkMarket?.ridePrices;
  for(const r of api.world.regions){const m=r.markers?.find(m=>m.role==='arrival');result.push({id:r.id,name:r.name||REGION_GUIDE[r.id].name,regionId:r.id,position:point(m?.game||[r.nativeOrigin[0],r.nativeOrigin[2],-r.nativeOrigin[1]]),brief:r.id==='common'?'抵达暮光大街，沿水岸开始游园':REGION_GUIDE[r.id].brief});}
  for(const[id,r]of Object.entries(api.rideDefs||{}))if(r.boarding?.entrance){
-  const brief=r.description??({ferris:'高空环湖观景',carousel:'旋转木马 · 轻松游玩',pirate:'往复高摆 · 可提前结束',coaster:'爬升与俯冲 · 自动第一视角'})[id]??'抵达后向售票员购票';
+  const brief=(scope?.id==='main'?mainRideBrief[id]:undefined)??r.description??({ferris:'高空环湖观景',carousel:'旋转木马 · 轻松游玩',pirate:'往复高摆 · 可提前结束',coaster:'爬升与俯冲 · 自动第一视角'})[id]??'抵达后向售票员购票';
   const price=ridePrices?.[id];
-  result.push({id:'ride:'+id,name:r.name||({ferris:'月蚀摩天轮',carousel:'幻夜旋转木马',pirate:'幽灵海盗船',coaster:'暗林过山车'})[id],regionId:'common',position:point(r.boarding.entrance),brief:brief+(Number.isSafeInteger(price)?` · ${price} 乐园币/次`:'')});
+  result.push({id:'ride:'+id,name:r.name||({ferris:'月蚀摩天轮',carousel:'幻夜旋转木马',pirate:'幽灵海盗船',coaster:'暗林过山车'})[id],regionId:'common',position:point(r.boarding.entrance),brief:(scope?.id==='main'?'可乘坐 · ':'')+brief+(Number.isSafeInteger(price)?` · ${price} 乐园币/次`:'')});
  }
  if(api.world.photoProps?.arrival)result.push({id:'photo',name:api.world.photoProps.name||'湖畔合照打卡区',regionId:'common',position:point(api.world.photoProps.arrival),brief:'和同学在湖边装置前合影'});
- for(const d of api.world.park?.destinations||[])result.push({...d,position:point(d.position),brief:d.brief||d.description||(d.id==='wardrobe'?'参观入口换装室 · 自定义角色尚未开放':d.id.startsWith('npc:')?'靠近按 E，与嘉宾实际互动':d.id==='landmark:lake'?'天象剧场、湖岸观景与大型合照':'区域标志建筑 · 前场探索与向导服务')});
+ for(const d of api.world.park?.destinations||[])result.push({...d,position:point(d.position),brief:d.brief||d.description||(d.id==='wardrobe'?'入口左侧室内更换人物、套装和配饰':d.id.startsWith('npc:')?'靠近按 E，与嘉宾实际互动':d.id==='landmark:lake'?'天象剧场、湖岸观景与大型合照':'区域标志建筑 · 前场探索与向导服务')});
  for(const d of api.world.indoorDestinations||[])result.push({...d,position:point(d.position)});
  return scope?.id==='main'?result.filter(d=>scope.openRegionIds.includes(d.regionId??'common')):result;
 }
@@ -73,8 +77,25 @@ export function createVisitorMap({svg,list,status,api,onTravel}){
   add('polyline',{points:r.points.map(p=>p.x+','+p.z).join(' '),fill:'none',stroke:r.layer==='sky'?'#92abc2':r.layer==='cave'?'#bc836b':'#c3ad85','stroke-width':r.layer==='ground'?7:4,'stroke-dasharray':r.layer==='ground'?'none':'9 6','stroke-linejoin':'round'},topography);
  }
  if(scope){
-  add('polyline',{points:'0,68 0,-211',fill:'none',stroke:'#dfc592','stroke-width':8,'stroke-linecap':'round'},topography);
-  for(const [name,x,z] of [['木马广场',56,-27],['主街游乐区',18,-147],['月蚀湖',0,-370]]){
+  add('polyline',{points:'0,68 0,-185',fill:'none',stroke:'#dfc592','stroke-width':8,'stroke-linecap':'round'},topography);
+  const promenade=api.world.mainParkPaths?.lakePromenade;
+  if(promenade?.length){
+   const points=['0,-178','8,-178','8,-205','22,-212',...promenade.map(([x,,z])=>x+','+z)].join(' ');
+   const bridge=add('polyline',{id:'map-lake-promenade',points,fill:'none',stroke:'#e2c399','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'},topography);
+   add('title',{},bridge).textContent='月湖栈桥 · 步行往湖心剧场';
+  }
+  const wheelWalk=api.world.mainParkPaths?.wheelPromenade;
+  if(wheelWalk?.length){
+   const ticket=api.rideDefs?.ferris?.boarding?.entrance;
+   const points=[...wheelWalk.map(([x,,z])=>x+','+z),...(ticket?[ticket.x+','+ticket.z]:[])].join(' ');
+   const bridge=add('polyline',{id:'map-wheel-promenade',points,fill:'none',stroke:'#e2c399','stroke-width':4,'stroke-linecap':'round','stroke-linejoin':'round'},topography);
+   add('title',{},bridge).textContent='北岸星轮栈桥 · 步行往摩天轮';
+  }
+  for(const [label,walk] of Object.entries(api.world.mainParkPaths?.westWalks??{})){
+   const road=add('polyline',{id:'map-west-walk-'+label,points:walk.map(([x,,z])=>x+','+z).join(' '),fill:'none',stroke:'#d4a06e','stroke-width':3.7,'stroke-linecap':'round','stroke-linejoin':'round'},topography);
+   add('title',{},road).textContent='迎宾木马广场与西侧游乐步道';
+  }
+  for(const [name,x,z] of [['木马广场',-29,-14],['西侧游乐区',-90,-70],['月蚀湖',0,-370]]){
    add('text',{x,y:z,'text-anchor':'middle',class:'map-area-label'},topography).textContent=name;
   }
  }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,validateWorldInput,startWorldAction,advanceWorldPlayer,getWorldActionState,getWorldSurface,getRideSeatPose,worldPathLength,getBeijingDayMode,getNightFireworkSlot,traceWorldRay,getWorldCollidersInBounds} from '../src/world-v1/game-rules.js';
+import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,changeWorldAppearance,validateWorldInput,startWorldAction,advanceWorldPlayer,getWorldActionState,getWorldSurface,getRideSeatPose,worldPathLength,getBeijingDayMode,getNightFireworkSlot,traceWorldRay,getWorldCollidersInBounds} from '../src/world-v1/game-rules.js';
 import {WORLD_REGION_TASKS,createWorldNPCs,interactWorldNPC,advanceWorldQuest,applyWorldTransit} from '../src/world-v1/npcs.js';
 const epoch=1.79e9,input=(seq=1,values={})=>({seq,forward:0,strafe:0,lift:0,yaw:0,pitch:0,sprint:false,...values});
 test('input accepts only bounded finite controls and safe monotonic sequence values',()=>{
@@ -19,6 +19,26 @@ test('jump has anticipation, a sampled arc, landing and recovery without locking
   let p=startWorldAction(createWorldPlayer('j','J',epoch),{kind:'jump'},epoch).player;
   p=advanceWorldPlayer(p,input(1,{strafe:1}),.05,epoch+.1);assert.equal(p.position.y,4);p=advanceWorldPlayer(p,input(2,{strafe:1}),.05,epoch+.32);assert.ok(p.position.y>4.8);assert.ok(Math.abs(p.position.x-WORLD_LIMITS.walkSpeed*.1)<1e-8);
   for(let i=1;i<=25;i++)p=advanceWorldPlayer(p,input(2+i),.05,epoch+.32+i*.05);assert.equal(p.position.y,4);assert.equal(p.action,null);assert.equal(p.grounded,true);
+});
+test('fairy appearance hovers by default, flies under shared collision rules and restores walking when removed',()=>{
+  const env={colliders:[{id:'wall',minX:1,maxX:2,minZ:-90,maxZ:90,minY:3,maxY:20}]};
+  let p=createWorldPlayer('fairy','Fairy',epoch);
+  changeWorldAppearance(p,{character:'class-fairy'});
+  assert.ok(startWorldAction(p,{kind:'broom'},epoch).error);
+  assert.ok(startWorldAction(p,{kind:'jump'},epoch).error);
+  const step=(seq,changes={})=>{p=advanceWorldPlayer(p,input(seq,changes),.05,epoch+seq*.05,env);};
+  step(1);
+  const hover=p.position.y;
+  assert.equal(p.mode,'fly');assert.ok(hover>4.4);assert.equal(p.grounded,false);
+  step(2);assert.equal(p.position.y,hover);
+  for(let i=3;i<13;i++)step(i,{lift:1,strafe:1});
+  assert.ok(p.position.y>hover+2);assert.ok(p.position.x<.66);
+  for(let i=13;i<45;i++)step(i,{lift:-1});
+  assert.ok(Math.abs(p.position.y-hover)<.01);
+  changeWorldAppearance(p,{character:'class-nana'});
+  for(let i=45;i<60;i++)step(i);
+  assert.equal(p.mode,'walk');assert.equal(p.grounded,true);assert.equal(p.position.y,4);
+  assert.ok(startWorldAction(p,{kind:'jump'},p.updatedAt).player.action);
 });
 test('region AABBs stop swept movement and a real authored deck supports feet',()=>{
   const env={colliders:[{id:'thin-wall',minX:-1,maxX:1,minZ:-81.1,maxZ:-81,minY:3,maxY:10}],walkSurfaces:[]};let p=createWorldPlayer('c','C',epoch);for(let i=1;i<=20;i++)p=advanceWorldPlayer(p,input(i,{forward:1}),.05,epoch+i*.05,env);assert.ok(p.position.z>-80.66);assert.equal(p.blocked,'thin-wall');
@@ -64,6 +84,45 @@ test('broom ground contact commits the safe slide against a wall and never resto
   assert.equal(player.mode,'walk');
   assert.ok(Math.abs(player.position.y-getWorldSurface(player.position,env).height)<.012);
   assert.equal(player.action,null);
+});
+test('authored broom stays grounded through mounting, eases upward, and completes dismount from actual contact',()=>{
+  const env={quickParkActions:true,authoredBroom:true};
+  const initial=createWorldPlayer('pilot','Pilot',epoch);
+  let player=startWorldAction(initial,{kind:'broom'},epoch,env).player;
+  const takeoff=player.action;
+  assert.equal(takeoff.authoredBroom,true);
+  assert.ok(Math.abs(takeoff.effectAt-epoch-.96)<1e-5);
+  let beforeRise=null,earlyRise=null;
+  for(let i=1;i<=84;i++){
+    const time=epoch+i*.02;
+    player=advanceWorldPlayer(player,input(i,{forward:1}),.02,time,env);
+    if(time<takeoff.effectAt)beforeRise=player;
+    if(i===50)earlyRise=player;
+  }
+  assert.deepEqual(beforeRise.position,initial.position);
+  assert.equal(beforeRise.mode,'walk');
+  assert.equal(earlyRise.mode,'fly');
+  assert.ok(earlyRise.position.y>initial.position.y&&earlyRise.position.y-initial.position.y<.04);
+  assert.equal(player.action,null);
+  assert.ok(player.position.z<initial.position.z-2);
+  assert.ok(Math.abs(player.position.y-initial.position.y-1.6)<1e-5);
+  const landing=epoch+1.70,approachZ=player.position.z;
+  player=startWorldAction(player,{kind:'broom'},landing,env).player;
+  let contact=null;
+  for(let i=1;i<=90;i++){
+    const time=landing+i*.02;
+    player=advanceWorldPlayer(player,input(84+i,{forward:1,sprint:true}),.02,time,env);
+    if(player.action?.groundContact){
+      contact??={...player.position};
+      assert.deepEqual(player.position,contact);
+      assert.equal(player.mode,'walk');
+      assert.ok(Math.abs(player.action.endAt-player.action.effectAt-.68)<1e-5);
+    }
+  }
+  assert.ok(contact.z<approachZ-.5);
+  assert.equal(contact.y,initial.position.y);
+  assert.equal(player.action,null);
+  assert.ok(player.position.z<contact.z-.5);
 });
 test('giant checks actual 3x avatar height and flight is blocked inside dry ocean city',()=>{
   const p=createWorldPlayer('g','G',epoch);assert.ok(startWorldAction(p,{kind:'giant'},epoch,{colliders:[{id:'ceiling',minX:-2,maxX:2,minZ:-82,maxZ:-78,minY:8,maxY:9}]}).error);

@@ -20,16 +20,26 @@ spec.loader.exec_module(parts)
 
 # Measured road-edge foundations, clear of the walkways in both day and night.
 SIGNS = [
-    ((-7, 4.06, 36), '主街游乐区', 'up', 12),
-    ((8, 4.06, -30), '幻夜旋转木马', 'right', -12),
-    ((-8, 4.06, -80), '中央 BOSS 擂台', 'left', 8),
-    ((8, 4.06, -76), '跳楼机 · 摩天轮', 'right', -8),
-    ((-34, 4.00, -81), '幽灵海盗船', 'left', 62),
-    ((-65, 4.00, -93), '暗林过山车', 'left', 46),
-    ((46, 4.00, -65), '月坠跳楼机', 'up', -26),
-    ((74, 4.00, -74), '月蚀摩天轮', 'up', -34),
+    ((-7, 4.06, 36), '入园 · 迎宾木马', 'up', 12),
+    ((-4, 4.06, 2), '幻夜旋转木马', 'left', 8),
+    ((-8, 4.06, -80), '中央 BOSS 擂台', 'up', 8),
+    ((-39, 4.00, -.5), '西区 · 幽灵海盗船', 'left', 20),
+    ((-99, 4.00, -36.5), '月坠跳楼机', 'left', 34),
+    ((-93, 4.00, -78), '暗林过山车', 'up', 18),
+    ((-7, 4.06, -113), '西区 · 过山车', 'left', 0),
+    ((11, 4.00, -201), '月湖栈桥 · 湖心剧场', 'right', -6),
+    ((15, 8.03, -323), '北岸摩天轮', 'up', -15),
 ]
-RESTS = [((-8, 4.06, -51), 78), ((8, 4.06, -54), -78), ((-66, 4.00, -101), 24), ((64, 4.00, -70), -44)]
+RESTS = [((-8, 4.06, -51), 78), ((8, 4.06, -54), -78), ((-56, 4.00, -10), 54), ((-120, 4.00, -64), 74)]
+
+# Tested walk lines from the gate across the west lawn to each ticket window.
+WEST_WALKS = {
+    'welcome': [(0,7),(-6,6),(-17,6),(-22,3),(-27,-4.208)],
+    'pirate': [(-27,-4.208),(-44,-4),(-52,-13),(-61,-24),(-75,-33),(-86.968,-40.404)],
+    'drop': [(-86.968,-40.404),(-101,-40),(-110,-45),(-115,-61),(-113,-72),(-108,-79.64)],
+    'coaster': [(-108,-79.64),(-97,-80),(-89,-86),(-87,-101),(-81,-110),(-76,-116),(-76,-120),(-80,-120)],
+    'avenue': [(-76,-120),(-48,-123),(-29,-123),(-19,-118.5),(-6,-118),(0,-120)],
+}
 
 
 def texture(material, name, colour):
@@ -132,6 +142,191 @@ def finish_group(collection, position, yaw, colliders, lights, name, is_sign):
         lights.append({'id':f'main-path:{name}','position':[x,y+2.51,z],'mode':'night','candela':17,'range':5.7,'color':'#ffb269'})
 
 
+def lake_promenade(materials, colliders, surfaces, lights, north=False):
+    """Build the deck and collision top from the same cross sections."""
+    stone, wood, metal, bronze, _, glass, _ = materials
+    prefix = 'wheel-walk' if north else 'moon-walk'
+    district = parts.make_collection('北岸星轮栈桥' if north else '月湖栈桥')
+    spans = 44
+    rows = []
+    route = []
+    for i in range(spans+1):
+        t = i/spans
+        rise = max(0,min(1,(t-.06)/.84))
+        lift = 4*rise**2*(3-2*rise)
+        if north:
+            # Cross behind the eastern end of the fountain fan, clear of the jets.
+            x,z,h = 8+78*t+17*math.sin(math.pi*t), -339-78*t, 8.025-lift
+            dx,dz = 78+17*math.pi*math.cos(math.pi*t), -78
+        else:
+            x,z,h = 34-24*t+11*math.sin(math.tau*t), -219-102*t, 4.025+lift
+            dx,dz = -24+11*math.tau*math.cos(math.tau*t), -102
+        length = math.hypot(dx,dz)
+        nx,nz = -dz/length,dx/length
+        # Bell-shaped outlooks provide places to stop clear of the travel lane.
+        half = 3.0+3.8*math.exp(-((t-.42)/.10)**2)+1.9*math.exp(-((t-.76)/.07)**2)
+        rows.append([(x+s*half*nx,h,z+s*half*nz) for s in [-1,1]])
+        route.append([round(v,4) for v in (x,h,z)])
+
+    def native(p):
+        return (p[0],-p[2],p[1])
+
+    def block(label, points, radius, bottom, top):
+        colliders.append({'id':prefix+':'+label,'gameBounds':{
+            'minX':min(p[0] for p in points)-radius,'maxX':max(p[0] for p in points)+radius,
+            'minY':bottom,'maxY':top,
+            'minZ':min(p[2] for p in points)-radius,'maxZ':max(p[2] for p in points)+radius}})
+
+    # Closed continuous slab: adjacent spans share vertices and no hidden end faces.
+    verts = []
+    faces = [(0,1,2,3)]
+    for i,(left,right) in enumerate(rows):
+        verts.extend([native(left),native(right),native((right[0],right[1]-.34,right[2])),native((left[0],left[1]-.34,left[2]))])
+        if i:
+            b=i*4
+            for edge in range(4):
+                following=(edge+1)%4
+                faces.append((b-4+edge,b-4+following,b+following,b+edge))
+            a,bpoint=rows[i-1]
+            surfaces.append({'id':f'{prefix}:deck-{i}','gameVertices':[list(p) for p in (a,bpoint,right,left)]})
+            # An inscribed soffit collider leaves no phantom corners in mid-air.
+            inside_x=[max(a[0],left[0])+.15,min(bpoint[0],right[0])-.15]
+            if inside_x[0]<inside_x[1]:
+                zlo=max(left[2],right[2])
+                zhi=min(a[2],bpoint[2])
+                if zlo<zhi:
+                    block(f'soffit-{i}',[(inside_x[0],0,zlo),(inside_x[1],0,zhi)],0,min(left[1],a[1])-.35,min(left[1],a[1])-.15)
+            # Slightly raised bronze expansion joints read as real construction.
+            if i%4==0 and i not in (spans,):
+                parts.tube(district,'Bronze deck joint',[(native((p[0],p[1]+.011,p[2])),.022) for p in (left,right)],bronze,6)
+    faces.append(tuple(range(len(verts)-4,len(verts))))
+    parts.mesh_object(district,'North wheel causeway' if north else 'Continuous limestone causeway',verts,faces,stone)
+
+    for side in (0,1):
+        for height,radius,material in [(.14,.075,stone),(.50,.035,metal),(1.06,.055,bronze)]:
+            points=[(native((p[0],p[1]+height,p[2])),radius) for row in rows for p in [row[side]]]
+            parts.tube(district,'Tide rail',points,material,8)
+        for i,row in enumerate(rows):
+            x,h,z=row[side]
+            if i:
+                prev=rows[i-1][side]
+                block(f'guard-{side}-{i}',[prev,row[side]],.065,min(h,prev[1]),max(h,prev[1])+1.1)
+            if i%2==0:
+                parts.turn(district,'Stone guard newel',[(.14,h-.02),(.16,h+.08),(.095,h+.20),(.085,h+.99),(.14,h+1.08)],stone,10,xy=(x,-z))
+            if i%8==4:
+                make_lantern(district,metal,glass,x,-z,h+1.08)
+                lights.append({'id':f'{prefix}-lantern-{side}-{i}','position':[x,h+1.3,z],'mode':'night','candela':12,'range':6.5,'color':'#ffbd79'})
+            if i%6==3:
+                parts.turn(district,'Water-darkened timber pile',[(.21,-12.1),(.22,h-.3),(.28,h-.23)],wood,12,xy=(x,-z))
+                block(f'pile-{side}-{i}',[row[side]],.22,-12.1,h-.23)
+    for obj in district.objects:
+        obj['lakeside_pack']=True
+    return route
+
+
+def round_walk(points):
+    """Round normal street corners while keeping exact ticket thresholds."""
+    vec = [Vector(p) for p in points]
+    nodes = [vec[0]]
+    for a, b, c in zip(vec, vec[1:], vec[2:]):
+        distance = min(2.2, (a-b).length*.23, (c-b).length*.23)
+        left, right = b+(a-b).normalized()*distance, b+(c-b).normalized()*distance
+        for k in range(5):
+            t = k/4
+            nodes.append(left*(1-t)**2 + b*(2*t*(1-t)) + right*t*t)
+    nodes.append(vec[-1])
+    route = [nodes[0]]
+    for a,b in zip(nodes,nodes[1:]):
+        pieces = max(1,math.ceil((b-a).length/1.8))
+        route.extend(a.lerp(b,i/pieces) for i in range(1,pieces+1))
+    return route
+
+
+def west_midway(materials, colliders, surfaces, lights):
+    stone, wood, iron, bronze, ivory, glass, leaf = materials
+    trim = parts.material('Warm stone path border',(.39,.30,.21),.77)
+    texture(trim,'Sandstone grain',(.39,.30,.21))
+    district = parts.make_collection('迎宾木马广场与西侧游乐步道')
+    results = {}
+    for label, controls in WEST_WALKS.items():
+        points=round_walk(controls)
+        length=[0.0]
+        for a,b in zip(points,points[1:]):
+            length.append(length[-1]+(b-a).length)
+        rows=[]
+        for i,p in enumerate(points):
+            tangent=(points[min(i+1,len(points)-1)]-points[max(0,i-1)]).normalized()
+            normal=Vector((-tangent.y,tangent.x))
+            # Flaring the paths at ticket windows gives bystanders room to pass.
+            widening=math.exp(-(length[i]/5)**2)+math.exp(-((length[-1]-length[i])/5)**2)
+            half=2.2+.85*widening
+            rows.append((p,normal,half))
+        def point(i,offset,h):
+            p,n,_=rows[i]
+            v=p+n*offset
+            return (v.x,-v.y,h)
+        height=4.165
+        # Inlaid returns are fractionally stepped where the shared plaza spans
+        # meet. They avoid coplanar shimmer at each change in bearing.
+        top=height+.004*list(WEST_WALKS).index(label)
+        strips=[(-1,-.88,trim),(-.88,.88,stone),(.88,1,trim)]
+        for lo,hi,material in strips:
+            vs,faces=[],[]
+            for i,(p,n,w) in enumerate(rows):
+                vs.extend([point(i,lo*w,top),point(i,hi*w,top),point(i,hi*w,3.86),point(i,lo*w,3.86)])
+                if i:
+                    j=i*4
+                    for edge in range(4):
+                        k=(edge+1)%4
+                        faces.append((j-4+edge,j-4+k,j+k,j+edge))
+            faces.extend([(0,1,2,3),tuple(range(len(vs)-4,len(vs)))])
+            parts.mesh_object(district,'Bound limestone walk '+label,vs,faces,material)
+        joint_verts,joints=[],[]
+        last_joint=0
+        last_lamp=4
+        for i,(p,n,w) in enumerate(rows):
+            if i:
+                rims=[point(row,sign*rows[row][2],top) for row,sign in [(i-1,-1),(i-1,1),(i,1),(i,-1)]]
+                surfaces.append({'id':f'west-walk:{label}:{i}','gameVertices':[[x,h,-yy] for x,yy,h in rims]})
+            if length[i]-last_joint>=2.7 and length[i]<length[-1]-3:
+                a,b=point(i,-w*.88,top+.004),point(i,w*.88,top+.004)
+                dx,dy=n.x*.017,-n.y*.017
+                start=len(joint_verts)
+                joint_verts.extend([(x+dy*side,y-dx*side,z) for (x,y,z),side in [(a,-1),(b,-1),(b,1),(a,1)]])
+                joints.append(tuple(range(start,start+4)));last_joint=length[i]
+            if label not in ('welcome','avenue') and length[i]-last_lamp>=13 and length[-1]-length[i]>8:
+                # Outside the walking strip, at handrail height rather than in the sight line.
+                side=(-1)**int(length[i]/13)
+                x,yy,_=point(i,side*(w+.45),top)
+                parts.turn(district,'Flared cast waylight base',[(.20,3.98),(.20,4.18),(.11,4.25),(.09,4.84),(.15,4.94)],iron,12,xy=(x,yy))
+                make_lantern(district,iron,glass,x,yy,4.92)
+                key=f'west-waylight:{label}:{i}'
+                colliders.append({'id':key,'gameBounds':{'minX':x-.20,'maxX':x+.20,
+                    'minY':3.98,'maxY':5.33,'minZ':-yy-.20,'maxZ':-yy+.20}})
+                lights.append({'id':key,'position':[x,5.07,-yy],'mode':'night','candela':21,'range':7,'color':'#ffc282'})
+                last_lamp=length[i]
+        if joints:parts.mesh_object(district,'Bronze paving expansion seams',joint_verts,joints,bronze)
+        results[label]=[[round(p.x,4),round(top,4),round(p.y,4)] for p in points]
+    # The first ride has its own flush stone forecourt with a sixteen-point
+    # radial inlay. The brass points face the door and both promenade branches.
+    x,z=-27,-2.1
+    top=4.199
+    parts.turn(district,'Welcome forecourt radial sandstone slab',[(4.64,3.96),(4.70,4.11),(4.66,top)],trim,64,xy=(x,-z))
+    parts.turn(district,'Welcome forecourt inner stone',[(4.28,top-.004),(4.28,top+.009)],stone,64,xy=(x,-z))
+    for r in (4.35,3.53):
+        parts.tube(district,'Laid bronze medallion ring',[((x+r*math.cos(j*math.tau/64),-z+r*math.sin(j*math.tau/64),top+.014),.026) for j in range(65)],bronze,6)
+    rays=[]
+    for j in range(32):
+        a=j*math.pi/16
+        r=3.12 if j%4==0 else 2.40 if j%2==0 else .83
+        rays.append((x+r*math.cos(a),-z+r*math.sin(a),top+.019))
+    parts.mesh_object(district,'Compass rose brass stone inlay',[(x,-z,top+.019),*rays],
+                      [(0,1+j,1+(j+1)%32) for j in range(32)],bronze)
+    surfaces.append({'id':'west-walk:welcome-forecourt','gameVertices':[
+        [x+4.66*math.cos(j*math.tau/48),top+.009,z+4.66*math.sin(j*math.tau/48)] for j in range(48)]})
+    return results
+
+
 def main():
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.object.delete()
@@ -142,7 +337,10 @@ def main():
     for mat,name,colour in [(materials[0],'Small limestone grain',(.21,.193,.158)),(materials[1],'Dark varnished grain',(.125,.068,.038))]:
         texture(mat,name,colour)
     font=bpy.data.fonts.load('C:/Windows/Fonts/msyh.ttc')
-    colliders,lights=[],[]
+    colliders,lights,surfaces=[],[],[]
+    promenade=lake_promenade(materials,colliders,surfaces,lights)
+    wheel_walk=lake_promenade(materials,colliders,surfaces,lights,north=True)
+    west_walks=west_midway(materials,colliders,surfaces,lights)
     for i,(position,label,direction,yaw) in enumerate(SIGNS):
         collection=parts.make_collection(label)
         sign(collection,font,label,direction,materials)
@@ -191,9 +389,10 @@ def main():
         transform=obj.matrix_world.copy()
         obj.parent=None
         obj.matrix_world=transform
-        key=obj.data.materials[0].name
+        key=bool(obj.get('lakeside_pack')),obj.data.materials[0].name
         meshes_by_material.setdefault(key,[]).append(obj)
-    for label,objects in meshes_by_material.items():
+    packs={True:[],False:[]}
+    for (lakeside,label),objects in meshes_by_material.items():
         bpy.ops.object.select_all(action='DESELECT')
         for obj in objects:
             obj.select_set(True)
@@ -201,15 +400,24 @@ def main():
         if len(objects)>1:
             bpy.ops.object.join()
         objects[0].name=label
+        packs[lakeside].append(objects[0])
     import_module('io_scene_gltf2.io.exp.meshopt').EXP_FILTER_BITS=22
-    output=RUNTIME/'paths.glb'
-    bpy.ops.export_scene.gltf(filepath=str(output),export_format='GLB',export_animations=False,export_extras=True,export_meshopt_compression_enable=True)
-    data=output.read_bytes()
-    asset={'id':'main-park-paths','kind':'architecture','url':'/assets/world-v1/main-park-paths/paths.glb','bytes':len(data),
-           'sha256':hashlib.sha256(data).hexdigest()}
-    paths={'lights':lights,'colliders':colliders}
-    (RUNTIME/'layout.json').write_text(json.dumps({'asset':asset,'paths':paths},ensure_ascii=False,indent=2),encoding='utf8')
-    print(json.dumps({'objects':len(bpy.context.scene.objects),'bytes':len(data),'signs':len(SIGNS),'restStops':len(RESTS)}))
+    for lakeside,objects in packs.items():
+        bpy.ops.object.select_all(action='DESELECT')
+        for obj in objects:
+            obj.select_set(True)
+        filename='promenade.glb' if lakeside else 'paths.glb'
+        output=RUNTIME/filename
+        bpy.ops.export_scene.gltf(filepath=str(output),use_selection=True,export_format='GLB',export_animations=False,export_extras=True,export_meshopt_compression_enable=True)
+        data=output.read_bytes()
+        asset={'id':'lake-promenade' if lakeside else 'main-park-paths','kind':'architecture',
+               'url':'/assets/world-v1/main-park-paths/'+filename,'bytes':len(data),'sha256':hashlib.sha256(data).hexdigest()}
+        layout={'asset':asset}
+        if not lakeside:
+            layout['paths']={'lights':lights,'colliders':colliders,'walkSurfaces':surfaces,
+                             'lakePromenade':promenade,'wheelPromenade':wheel_walk,'westWalks':west_walks}
+        layout_file='promenade.layout.json' if lakeside else 'layout.json'
+        (RUNTIME/layout_file).write_text(json.dumps(layout,ensure_ascii=False,indent=2),encoding='utf8')
 
 
 if __name__=='__main__':

@@ -468,7 +468,7 @@ def publish_layout(piers,lamp_points,approach,bollards):
             for label,markers in [('court',lamp_points),('approach',bollards)]
             for i,(x,y,z) in enumerate(markers)]
     layout={'units':'metres','coordinates':'game X/Y-up/Z','origin':point(0,0,0),'statueSocket':point(0,1.658,0),
-            'statueHeight':6,
+            'statueHeight':8,'statueAsset':'hero-court-8m.glb',
             'steward':point(0,.064,9.5),'arrival':point(0,.064,12.6),'reservedDeckRadius':7.62,
             'lights':lights,
             'walkSurfaces':[{'id':name,'gameVertices':vertices} for name,vertices in outlines],'colliders':blocks}

@@ -1,5 +1,32 @@
 # Game art production rules
 
+## 2026-12-03 最新接续任务
+制作人要求把507-004交DeepSeek继续本地精修，优先BOSS离台修复、v5地图接合及单入口实体围墙。见[本轮交接](PROJECT_CONTROL/DEEPSEEK_HANDOFF_20261203.md)和[任务清单](PROJECT_CONTROL/DEEPSEEK_TASKS_20261203.md)。R1门楼已锁定、主街现行11米；技能与100名NPC暂缓。当前R1同步已获授权，监督聊天接管接续；后续本地改动仍须制作人明确要求才发布。本段取代与当前任务冲突的旧阶段描述，历史原文保留。
+
+制作人随后确定 507-005 转入人物与穿戴。主园平面保留，本轮环境只做光影、雾、空中飞龙。旧 100 人批量名单退出主园，逐个启用已做过实机核验的人物，保留售票和换装服务。本轮人物候选及私人同学模型只在本地核验，验收状态记在项目控制文件。
+
+## 三方协同与阶段冻结
+
+自 2026 年 12 月 2 日起，项目采用三方协同。用户为项目制作人，作最终创意决策、批准范围及变更、验收成果。ChatGPT 为项目总监，负责整体策划、美术指导、技术路线、任务拆解与质量审核。Codex 为开发执行团队，负责技术实现、资产制作、实机自检与提交证据。
+
+开工前先读 [PROJECT_CONTROL](PROJECT_CONTROL/PROJECT_VISION.md) 下的七份控制文件。阶段任务、范围、验收标准和接棒人以 [TASK_LIST](PROJECT_CONTROL/TASK_LIST.md) 与 [HANDOFF](PROJECT_CONTROL/HANDOFF.md) 的有效记录为准。美术以 [ART_DIRECTION](PROJECT_CONTROL/ART_DIRECTION.md) 登记的最新确认基线为准。发生冲突时，保留旧记录，按制作人最新明确决定执行。其余适用的源文件、版权、测试、版本备份和正式发布规则继续适用。
+
+- 按制作人确认的美术方向和已授权的任务范围执行。改变美术方向、扩大范围或修改已验收成果前，提交影响与回退说明，经总监审核及制作人批准后再做。
+- 单独记录方案、占位或候选、已导出、已接入、已实测、总监审核和制作人验收。临时模型始终按占位或候选管理。功能通过、资产通过和制作人验收各自登记。
+- 每阶段依次完成任务下达、范围核对、开发、执行团队自检、总监审核和制作人验收。验收回填 [REVIEW_LOG](PROJECT_CONTROL/REVIEW_LOG.md) 后才可开下一阶段。修改要求返回当前阶段，交付复查证据后重新送审。
+- 若总监方案有技术问题，向总监提交可复现现象、测量或代码证据、对原目标影响、可达成相同标准的替代方案和回退路径。关键取舍等制作人决定。
+- 首轮交接已通过。目前授权精修 507-ART-001 门楼独立候选。入口广场、暮光大街和环湖区域可研究和登记资产，场景施工仍按后续阶段任务执行。
+
+### 第三方美术资产
+
+开工时同时读取根目录的 [第三方资产规范与候选清单](THIRD_PARTY_ASSETS.md)。优先复用能够达到定稿质量的成熟资产，在 Blender 作专业二次加工；承担项目识别度的核心造型按定稿定制。该规则取代一律从零建模或一律经过即梦／Tripo 的制作要求。
+
+- 获取前逐件核实具体商品的价格、作者、许可证、AI 输入限制、交付格式、复杂度和风格。需要登录、手动领取或付款时，将准确商品页交制作人操作。禁止自行购买。带 NoAI 或其他禁止生成式输入条款的文件及受限图像不得送入相应生成工具。
+- 优先采用 GLB、glTF、Blender、FBX 和可转为实时材质的完整 PBR 通道。在独立副本校准比例、材质、LOD、实例和纹理开销。UE 专用文件须先核实跨引擎授权及可转换数据，再在 Three.js 验证。
+- 第三方素材取得后登记来源、作者、许可凭证、取得日期、原格式、优化版本、使用位置和署名要求。推进至接入须提交昼夜同机位实拍与性能证据；批量替换、覆盖冻结版和正式发布按制作人授权执行。
+
+用户于 2026-11-30 明确调整发布流程。日常修改、修复、打包和试玩默认在本地进行。只有用户明确要求“发布”“上线”或“同步到网站”时，才推送 production 分支或切换 denghaonan.cn 的正式版本。问网址、反馈问题、完成本地验收及 GitHub 开发备份均不触发上线。
+
 The current asset review begins with first-year Harry in his Gryffindor uniform. Work on one asset through visual approval before the next. The user’s five production categories are characters, world environment assets, architecture, interactive models and effects. Keep network, server and district work for separate requests. Use the existing Nimbus only to fit Harry’s hands, legs and gown. Nimbus is second in the review queue. For each subject inspect two or three relevant works from threejs.cc, retain the agreed film reference, and deliver editable Blender work, textures, a tested runtime derivative, neutral and project-light views, and motion evidence where applicable. See the independent [Harry review](assets/production/player-harry-nimbus-k/harry-01/attempt20/README.md).
 
 On 2026-11-19 the user explicitly requested installing the Blender Lab MCP from https://www.blender.org/lab/mcp-server/ and using the connected live Blender for model refinement. The configured `blender` MCP is the official Lab v1.0.3 (`blmcp`), not the similarly named ahujasid community project. Its runtime is `C:/Users/ROG/Desktop/GPT SKILL LIST/_runtimes/blender-lab-mcp`, with standard MCP SDK caller `mcp_call.py` and root `Blender-MCP.ps1` start/status entry. Live authoring is authorized on new collections/scenes and saved working copies; preserve the user's open data and existing production masters. Keep the add-on on 127.0.0.1:9876. Use the installed Blender core/material/rig/QA skills, actual geometry and day/night views; a connected MCP is not art approval. Heavy independent checks may still use headless Blender. Preserve the current T3 skeleton player and public service unless a separately verified gameplay/asset update is requested.
@@ -14,7 +41,7 @@ The user's approved direction is a dark, eerie Halloween park with seven distinc
 
 For game UI work, also read the project `DESIGN.md`, which applies selected awesome-design reference principles to the park's own visual identity. It is a UI guide, not a replacement for Blender asset production or the pending overall scene review.
 
-- Author and refine every new or replacement visible 3D asset in Blender before integrating it: architecture, rides, terrain, plants, characters, furniture and props. Preserve editable `.blend` sources and export game-ready GLB. Reusable assets may be instanced throughout the park.
+- Prepare every new or replacement visible 3D asset in Blender before integration, whether licensed or custom-built. Preserve editable derivatives and export game-ready GLB within the asset's license. Reusable assets may be instanced throughout the park.
 - Existing runtime-generated art is legacy prototype content. Keep the playable prototype working during replacement; do not label it final Blender-authored art. Exporting an unchanged placeholder through Blender does not satisfy the requested art improvement.
 - Blender scripts may automate modeling and repetitive operations. Inspect actual geometry, UVs, materials and rendered views, then revise the result. A successful script, export or test is not visual approval.
 - Distinguish an authored draft, style review, visual approval, verified export and integrated runtime asset in the manifest. `integrated-legacy` assets need review against the new direction. Never mark an unreviewed item approved.

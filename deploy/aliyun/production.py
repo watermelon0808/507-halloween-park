@@ -115,8 +115,10 @@ def valid_path(name):
         return False
     if name in ('package.json', 'package-lock.json') or re.fullmatch(r'(world-v1-)?server\.mjs(\.(gz|br))?', name):
         return True
+    if re.fullmatch(r'assets/world-v1/visitor-photo/(face_landmarker\.task|(LICENSE|NOTICE)\.txt|wasm/vision_wasm_(nosimd_)?internal\.wasm)(\.(br|gz))?', name):
+        return True
     return bool((name.startswith(('public/', 'src/', 'assets/world-v1/', 'assets/park/')) or LAYOUT.fullmatch(name))
-                and re.search(r'\.(html|css|js|mjs|json|glb|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|mp3|ogg|wav|mp4|webm)(\.(br|gz))?$', name))
+                and re.search(r'\.(html|css|js|mjs|json|glb|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|mp3|ogg|m4a|wav|mp4|webm)(\.(br|gz))?$', name))
 
 
 def manifest(data):

@@ -1,9 +1,11 @@
 import {Mesh,Vector3} from 'three';
 import {freezeAuthoredMatrices} from './authored-transforms.js';
 import {createMainParkHighland} from './main-park-highland.js';
+import {createMainParkSkyDragon} from './main-park-sky-dragon.js';
 
 export async function createMainParkConstruction({world,scene,loader,renderer,compile,prepareCameraMaterials,cameraRaycasts,lights,occluders,parkStone}) {
   const asset=id=>world.assets.find(asset=>asset.id===id);
+  const dragonAsset=!world.constructionPreview&&!world.constructionDressing&&world.skyDragon&&asset(world.skyDragon.assetId);
   const moduleRequests=[];
   if(world.constructionEntrance)moduleRequests.push(import('./main-park-construction-entrance.js').then(module=>({
     controller:module.createMainParkConstructionEntrance({scene,loader,entrance:world.constructionEntrance}),
@@ -18,7 +20,7 @@ export async function createMainParkConstruction({world,scene,loader,renderer,co
   const runtimeRoots=[];
   const data={};
   const inFlight=new Map();
-  let state,disposed=false;
+  let state,skyDragon,disposed=false;
 
   // A landmark practical on the gate's west tower measured 78 cd at 9.3 m, eighteen
   // metres from the visitor's approach: it washed the jamb stone into a white bloom
@@ -103,6 +105,21 @@ export async function createMainParkConstruction({world,scene,loader,renderer,co
     update(frame){
       state=frame;
       for(const {controller} of seasonalPacks)controller.update(frame);
+      if(dragonAsset)loadNearby(dragonAsset.id,async()=>{
+        const {scene:root}=await loader.loadAsync(dragonAsset.url);
+        if(disposed){release(root);return;}
+        try{
+          const controller=createMainParkSkyDragon(root,world.skyDragon);
+          controller.update(state);
+          await prepare(root);
+          if(disposed){release(root);return;}
+          scene.add(root);
+          runtimeRoots.push(root);
+          skyDragon=controller;
+          data[dragonAsset.id]=true;
+        }catch(error){release(root);throw error;}
+      });
+      skyDragon?.update(frame);
       const z=frame.camera.position.z;
       if(z<32)loadNearby('construction-ground',()=>loadGeometry('construction-ground','MainParkConstructionGround',{paving:true}));
       if(z<-48)loadNearby('construction-routes',()=>loadGeometry('construction-routes','MainParkConstructionRoutes'));
@@ -114,7 +131,7 @@ export async function createMainParkConstruction({world,scene,loader,renderer,co
       });
       highland.update(frame);
     },
-    stats(){return {ready:true,loaded:{...data},details:seasonalPacks.map(({controller})=>controller.stats?.())};},
+    stats(){return {ready:true,loaded:{...data},details:seasonalPacks.map(({controller})=>controller.stats?.()),dragon:skyDragon?.stats()};},
     dispose(){disposed=true;for(const {controller} of seasonalPacks)controller.dispose();highland.dispose();for(const root of runtimeRoots)release(root);},
   };
 }

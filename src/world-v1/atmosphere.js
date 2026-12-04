@@ -27,8 +27,9 @@ export function createAuthoredAtmosphere(root,layout,{reducedMotion=false,hidden
  };
  const dayRoots=rootsFor(layout.dayNodes||[],entries.filter(e=>e.def.dayOnly).map(e=>e.def.node));
  const nightRoots=rootsFor(layout.nightNodes||[],entries.filter(e=>e.def.nightOnly).map(e=>e.def.node));
+ const exclusiveModes=layout.modeTransition==='exclusive';
  const materialStates=new Map();
- for(const [mode,roots]of [['day',dayRoots],['night',nightRoots]]){
+ for(const [mode,roots]of exclusiveModes?[]:[['day',dayRoots],['night',nightRoots]]){
   const clones=new Map();
   for(const target of roots)target.traverse(n=>{
    if(!n.isMesh)return;
@@ -50,14 +51,13 @@ export function createAuthoredAtmosphere(root,layout,{reducedMotion=false,hidden
  function update(time,nightBlend,cameraPosition){
   if(!Number.isFinite(time))return;
   lastTime=time;
-  const raw=THREE.MathUtils.clamp(nightBlend,0,1),blend=raw<.001?0:raw>.999?1:raw;
+  const raw=THREE.MathUtils.clamp(nightBlend,0,1);
+  const blend=exclusiveModes?Number(raw>=.5):raw<.001?0:raw>.999?1:raw;
   for(const [m,base]of materialStates){m.opacity=base.opacity*(base.mode==='day'?1-blend:blend);if(m.emissive)m.emissiveIntensity=base.emissive*(.15+(nightEmissionMultiplier-.15)*blend);}
-  visibleNightNodes=0;
-  visibleDayNodes=0;
-  for(const target of dayRoots){target.visible=blend<.999;if(target.visible)visibleDayNodes++;}
+  for(const target of dayRoots)target.visible=blend<.999;
   // Whole-world mode containers live at the origin. Do not distance-cull them:
   // that would hide every far-region decoration. Only individual actors cull.
-  for(const target of nightRoots){target.visible=blend>.001;if(target.visible)visibleNightNodes++;}
+  for(const target of nightRoots)target.visible=blend>.001;
   for(const {def,target,position,quaternion,wings}of entries){
    if(hiddenTypes.has(def.type)){target.visible=false;continue;}
    if(def.nightOnly||def.dayOnly){const nearby=!cameraPosition||target.getWorldPosition(point).distanceToSquared(cameraPosition)<400*400;target.visible=nearby&&(def.nightOnly?blend>.001:blend<.999);}
@@ -75,7 +75,10 @@ export function createAuthoredAtmosphere(root,layout,{reducedMotion=false,hidden
    }
    for(const wing of wings){const axis=AXES[wing.def.axis||'z']||AXES.z;wing.target.quaternion.copy(wing.quaternion).multiply(turn.setFromAxisAngle(axis,Math.sin(phase*7)*(wing.def.side??1)*.65));}
   }
-  visibleNightNodes=nightRoots.filter(target=>target.visible).length;visibleDayNodes=dayRoots.filter(target=>target.visible).length;
+  visibleNightNodes=0;
+  visibleDayNodes=0;
+  for(const target of nightRoots)if(target.visible)visibleNightNodes++;
+  for(const target of dayRoots)if(target.visible)visibleDayNodes++;
  }
  update(0,0);
  return {update,setReducedMotion:value=>{if(value&&!reducedMotion)reducedAt=lastTime;reducedMotion=!!value;},stats:()=>({animatedNodes:entries.length,nightNodes:nightRoots.length,visibleNightNodes,dayNodes:dayRoots.length,visibleDayNodes}),dispose:()=>{for(const m of materialStates.keys())m.dispose();}};

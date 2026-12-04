@@ -8,6 +8,20 @@ import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {createCameraRaycastAcceleration} from '../src/world-v1/camera-raycast.js';
 
 const base={target:new Vector3(0,1.65,0),direction:new Vector3(0,0,-1),distance:5.5,lift:.55,scale:1,side:0,dt:1/60,sampleFloor:()=>0};
+test('a fast half turn around a stationary player keeps the full third-person boom in open space',()=>{
+ for(const sign of [-1,1]){
+  const probe=createChaseCameraProbe(),head=base.target;
+  let position;
+  for(let frame=0;frame<65;frame++){
+   const yaw=sign*Math.PI*Math.min(1,frame/6);
+   const direction=new Vector3(-Math.sin(yaw),0,-Math.cos(yaw));
+   const target=head.clone().add(new Vector3(.82*Math.cos(yaw),0,-.82*Math.sin(yaw)));
+   position=probe.sample({...base,target,direction,anchor:head,continuous:true,occluders:[],reset:frame===0}).position;
+   assert.ok(position.distanceTo(head)>5.4,'the camera must orbit rather than cut through the face');
+  }
+  assert.ok(position.distanceTo(new Vector3(-.82,head.y+.55,-5.5))<.02,'the camera must settle behind the new view');
+ }
+});
 function box(x,y,z,width=1,height=3,depth=.2){const m=new Mesh(new BoxGeometry(width,height,depth),new MeshBasicMaterial({side:DoubleSide}));m.position.set(x,y,z);m.updateMatrixWorld(true);return m;}
 
 test('camera skips hidden ancestors and occupied vehicle before exact raycasts, retaining original proxy layer',()=>{

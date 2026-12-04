@@ -41,15 +41,16 @@ function moonTexture() {
 }
 
 // One opaque sky draw carries softly lit cloud layers and a faint aurora.
-export function createSky(scene) {
+export function createSky(scene, { parkNightSky } = {}) {
   const root = new THREE.Group(); root.name = 'park-sky'; scene.add(root);
-  const uniforms = { uNight: { value: 0 }, uTime: { value: 0 } };
+  const uniforms = { uNight: { value: 0 }, uTime: { value: 0 }, uHorizon: { value: new THREE.Color() },
+    uPark: { value: 0 }, uParkNightSky: { value: new THREE.Color(parkNightSky ?? '#000000') } };
   const skyMaterial = new THREE.ShaderMaterial({
     name: 'park-cloud-sky', side: THREE.BackSide, depthWrite: false, depthTest: false, uniforms,
     vertexShader: `varying vec3 vDirection;
       void main(){vDirection=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}`,
     fragmentShader: `
-      varying vec3 vDirection; uniform float uNight; uniform float uTime;
+      varying vec3 vDirection; uniform float uNight; uniform float uTime, uPark; uniform vec3 uHorizon, uParkNightSky;
       float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
       float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
         return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
@@ -59,18 +60,25 @@ export function createSky(scene) {
         vec3 day=mix(vec3(0.46,0.58,0.61),vec3(0.075,0.22,0.40),pow(h,0.55));
         vec3 dusk=mix(vec3(0.15,0.085,0.15),vec3(0.04,0.05,0.12),pow(h,0.6));
         vec3 dark=mix(vec3(0.023,0.021,0.052),vec3(0.004,0.007,0.025),pow(h,0.6));
+        vec3 parkBlue=mix(uHorizon,uParkNightSky,smoothstep(0.0,0.37,h));
+        dark=mix(dark,parkBlue,uPark);
         vec3 color=mix(mix(day,dusk,sin(night*3.14159265)*0.4),dark,night);
         float wave=0.37+sin(d.x*5.0+sin(uTime*0.002))*0.055+sin(d.x*11.0+uTime*0.004)*0.025;
         float aurora=exp(-abs(h-wave)*38.0)*smoothstep(0.1,0.35,-d.z)*smoothstep(0.13,0.28,h);
         aurora*=0.55+0.45*sin(d.x*39.0+sin(uTime*0.006)*2.0);
-        color+=night*aurora*vec3(0.018,0.008,0.032);
+        color+=night*aurora*(1.0-0.82*uPark)*vec3(0.018,0.008,0.032);
         vec2 p=d.xz/(h+0.24)*2.0+vec2(sin(uTime*0.002),cos(uTime*0.002))*0.45;
         float mass=clouds(p);float detail=noise(p*5.8+mass*2.0);
         float coverage=smoothstep(0.45,0.73,mass+detail*0.075)*smoothstep(0.035,0.16,h)*(1.0-smoothstep(0.7,0.98,h));
         float thickness=smoothstep(0.44,0.76,mass);float moonSide=max(0.0,dot(d,normalize(vec3(-135.0,176.0,-240.0))));
         vec3 cloudDay=mix(vec3(0.44,0.49,0.53),vec3(0.83,0.80,0.72),1.0-thickness*0.8);
         vec3 cloudNight=mix(vec3(0.018,0.02,0.046),vec3(0.07,0.073,0.12),moonSide*(1.0-thickness*0.65));
+        cloudNight=mix(cloudNight,parkBlue*(.64+.44*moonSide*(1.0-thickness)),uPark);
         color=mix(color,mix(cloudDay,cloudNight,night),coverage*0.87);
+        float haze=(1.0-smoothstep(-0.05,0.16,d.y))*uPark;
+        float distanceLight=pow(moonSide,12.0)*exp(-abs(d.y-.13)*6.0);
+        color+=uPark*night*distanceLight*vec3(.029,.039,.074);
+        color=mix(color,uHorizon*mix(.92,1.,night),haze*.76);
         gl_FragColor=vec4(color,1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
@@ -98,12 +106,14 @@ export function createSky(scene) {
   const haloMaterial = new THREE.SpriteMaterial({ map: glowTexture, color: '#a9baff', transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false, blending: THREE.AdditiveBlending });
   const halo = new THREE.Sprite(haloMaterial); halo.name = 'park-moon-halo'; halo.position.copy(moon.position); halo.scale.setScalar(58); halo.renderOrder = -18; root.add(halo);
   return {
-    update(camera, night, time, underwater) {
+    update(camera, night, time, underwater, horizon = null) {
       const blend = THREE.MathUtils.clamp(Number.isFinite(night) ? night : 0, 0, 1);
       root.position.copy(camera.position); root.visible = !underwater;
       uniforms.uNight.value = blend;
+      uniforms.uPark.value = horizon ? 1 : 0;
+      if (horizon) uniforms.uHorizon.value.copy(horizon);
       uniforms.uTime.value = ((time % (2000 * Math.PI)) + 2000 * Math.PI) % (2000 * Math.PI);
-      starMaterial.opacity = Math.max(0, (blend - 0.2) / 0.8) * 0.66;
+      starMaterial.opacity = Math.max(0, (blend - 0.2) / 0.8) * (horizon ? 0.21 : 0.66);
       moonMaterial.opacity = blend; haloMaterial.opacity = blend * 0.29;
       stars.rotation.y = 0.018 * Math.sin(time * 0.0001);
     },

@@ -4,9 +4,34 @@ import fs from 'node:fs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {createSpiritSystem} from '../src/world-v1/spirit-system.js';
+import {sampleCatchableGhost,GHOST_BODY_HEIGHT} from '../src/world-v1/ghost-capture.js';
 import {GHOST_TAIL_MORPHS,updateGhostTailMorph,transformAuthoredMorphs,prepareInstancedGhostMorph,makeRefinedGhostMaterial} from '../src/world-v1/ghost-tail-morph-k.js';
 const folder='assets/production/world-v1/ghost-refinement-k/pearl-04',layout=JSON.parse(fs.readFileSync(folder+'/layout.json'));
 const zero={x:0,y:0,z:0},pose=(speed=0,ax=0)=>({velocity:{x:0,y:0,z:-speed},acceleration:{x:ax,y:0,z:0},breath:.5});
+
+test('airborne capture centers the actual ghost mesh on the shared hit position, reels it in and preserves the guide',async()=>{
+ const scene=new THREE.Scene(),spirits=createSpiritSystem(scene),camera=new THREE.Vector3(0,5,5);
+ spirits.install(await load(layout.runtime),layout);spirits.installAmbient(await load(layout.guide.runtime),layout.guide);
+ spirits.setGuideTarget({x:6,y:4,z:3});
+ const ghost={id:'park-ghost-1',kind:'ghost',seed:12,position:{x:0,y:4,z:0},spawnAt:50,expiresAt:110};
+ spirits.update(54,1,camera,null,[ghost]);
+ assert.equal(spirits.hunt.visible(ghost.id),true);assert.equal(spirits.stats().guideVisible,true);
+ const template=layout.templates[ghost.seed%layout.templates.length];
+ const mesh=scene.getObjectByName('SPIRITS_'+template.id+'_'+template.bodyNode);
+ assert.equal(mesh.count,1);
+ const matrix=new THREE.Matrix4();mesh.getMatrixAt(0,matrix);
+ const visualCenter=new THREE.Vector3(0,.60*template.height,0).applyMatrix4(matrix);
+ const {center}=sampleCatchableGhost(ghost,54);
+ assert.ok(visualCenter.distanceTo(center)<.00001);
+ const event={ghost,startAt:54,target:center,palm:{x:0,y:5.35,z:3}};
+ spirits.hunt.capture(event);spirits.update(54.4,1,camera,null,[ghost]);mesh.getMatrixAt(0,matrix);
+ assert.equal(spirits.hunt.visible(ghost.id),false);assert.equal(mesh.count,1);
+ assert.ok(scene.getObjectByName('Spirit capture ring')?.visible);
+ assert.ok(new THREE.Vector3().setFromMatrixScale(matrix).x<GHOST_BODY_HEIGHT/template.height);
+ spirits.update(55,1,camera,null,[]);assert.equal(mesh.count,0);
+ assert.equal(scene.getObjectByName('Spirit capture ring'),undefined);assert.equal(spirits.stats().guideVisible,true);
+ spirits.dispose();
+});
 async function load(file){const bytes=fs.readFileSync(file);return new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');}
 
 test('actual K export keeps each independent native target bounded and every head vertex fixed',async()=>{

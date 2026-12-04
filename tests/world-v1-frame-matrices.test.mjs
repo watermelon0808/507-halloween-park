@@ -6,8 +6,8 @@ import * as THREE from 'three';
 // Run the actual scene render closure with a CPU stand-in for Three's render
 // entry. WebGL and image decoding are deliberately outside this check.
 const source=fs.readFileSync(new URL('../src/world-v1/scene.js',import.meta.url),'utf8');
-const body=source.slice(source.indexOf(' function render(dt){'),source.indexOf(' function setQuality(value)'));
-assert.match(body,/function render\(dt\)/);
+const body=source.slice(source.indexOf(' function render(dt,'),source.indexOf(' function setQuality(value)'));
+assert.match(body,/function render\(dt,/);
 const renderFor=new Function('scene','post','reflectionUpdate','world',
  'let auxiliaryFrame=0,viewRefreshTime=0;\n'+body+';return render;');
 

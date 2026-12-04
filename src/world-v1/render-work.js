@@ -24,6 +24,17 @@ export function createFrameReflectionUpdate(update){
  };
 }
 
+export const DENSE_CROWD_PEERS=24;
+function smoothUnit(value){const t=Math.max(0,Math.min(1,value));return t*t*(3-2*t);}
+
+// Conservatively estimate distance to the lake edge. Close water and elevated
+// views keep their real mirror, while distant slivers can use the horizon tint.
+export function denseLakeMirrorWeight(view,lake){
+ if(!lake)return 1;
+ const edge=Math.max(0,Math.hypot((view.x-lake.center.x)/lake.radii.x,(view.z-lake.center.z)/lake.radii.z)-1)*Math.min(lake.radii.x,lake.radii.z);
+ return 1-smoothUnit((edge-24)/12)*(1-smoothUnit((view.y-12)/10));
+}
+
 // Cache only exactly equal clip/gate poses. Running rides and animated boarding
 // gates still sample every changed pose, including time rewinds/restarts.
 export function shouldSampleRidePose(pack,time,gateOpen){

@@ -68,8 +68,8 @@ export function createNightLighting(scene,{surfaceAt,maxSpills=128,viewRadius=95
  const sources=new Map(),dummy=new THREE.Object3D(),color=new THREE.Color(),normal=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
  let disposed=false,visible=0,lastKey='',revision=0;
  const posOf=m=>m.game||m.position;
- function registerLayout(layout){
-  for(const m of layout.featureMarkers||[])if(m.kind==='ground-light-spill')register(m);
+ function registerLayout(layout,colorFor){
+  for(const m of layout.featureMarkers||[])if(m.kind==='ground-light-spill')register(colorFor?{...m,color:colorFor(m)}:m);
  }
  function register(marker){
   const raw=posOf(marker),p=Array.isArray(raw)?{x:raw[0],y:raw[1],z:raw[2]}:raw;

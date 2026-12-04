@@ -1,0 +1,30 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {Group, MeshStandardMaterial, Vector3} from 'three';
+import {createPlayerShadowReceiver} from '../src/world-v1/player-shadow-receiver.js';
+
+test('a reused sun map is sampled at the recorded pose and resets on refresh or teleport', () => {
+  const player = new Group(), material = new MeshStandardMaterial();
+  const receiver = createPlayerShadowReceiver(player);
+  receiver.prepare(material);
+  const shader = {uniforms:{}, vertexShader:'#include <shadowmap_vertex>'};
+  material.onBeforeCompile(shader, {});
+  const matrix = shader.uniforms.playerShadowFrame.value;
+  const shoulder = new Vector3(.18,1.43,-.12);
+  player.position.set(20,4,60);
+  player.updateMatrixWorld();
+  const captured = shoulder.clone().applyMatrix4(player.matrixWorld);
+  receiver.update(true);
+  player.position.z -= .3;
+  player.rotation.y = .27;
+  player.updateMatrixWorld();
+  const drawn = shoulder.clone().applyMatrix4(player.matrixWorld);
+  receiver.update(false);
+  assert.ok(drawn.clone().applyMatrix4(matrix).distanceTo(captured) < 1e-8);
+  receiver.update(true);
+  assert.ok(drawn.clone().applyMatrix4(matrix).distanceTo(drawn) < 1e-8);
+  player.position.z -= 100;
+  player.updateMatrixWorld();
+  receiver.update(false);
+  assert.ok(drawn.clone().applyMatrix4(matrix).distanceTo(drawn) < 1e-8);
+});

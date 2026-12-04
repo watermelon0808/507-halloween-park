@@ -21,7 +21,8 @@ export function cloudPayloadPath(file){
  if(typeof file!=='string'||!file||path.isAbsolute(file)||/[\\:\x00-\x1f\x7f]/.test(file)||/%(?:2e|2f|5c)/i.test(file)||file.split('/').some(p=>!p||p==='.'||p==='..'||/[. ]$/.test(p)||/^(?:\.git|\.runtime|node_modules|__pycache__|\.env(?:\..*)?)$/i.test(p)))throw Error('Unsafe publication payload path: '+file);
  if(!/^(?:package(?:-lock)?\.json|(?:world-v1-)?server\.mjs(?:\.(?:gz|br))?|(?:src|public|assets)\/.+)$/.test(file))throw Error('Non-runtime publication path: '+file);
  const plain=file.replace(/\.(?:gz|br)$/,'');
- if(!/\.(?:js|mjs|json|html|css|glb|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|mp3|ogg|wav|mp4|webm)$/i.test(plain))throw Error('Private or authoring file is not a runtime payload: '+file);
+ const photoDependency=/^assets\/world-v1\/visitor-photo\/(?:face_landmarker\.task|(?:LICENSE|NOTICE)\.txt|wasm\/vision_wasm_(?:nosimd_)?internal\.wasm)$/.test(plain);
+ if(!photoDependency&&!/\.(?:js|mjs|json|html|css|glb|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|mp3|ogg|m4a|wav|mp4|webm)$/i.test(plain))throw Error('Private or authoring file is not a runtime payload: '+file);
  return file;
 }
 

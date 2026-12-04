@@ -13,16 +13,16 @@ export function skillActionPhase(action,time){
  return end===undefined?null:{phase,remaining:remaining(end,time)};
 }
 
-export function getSkillHudState({player=null,time,dayMode='night',canCastByDay}={}){
- if(!Number.isFinite(time))return[];
+export function getSkillHudState({player=null,time,dayMode='night',mainParkOnly=false,canCastByDay}={}){
+ if(!Number.isFinite(time)||mainParkOnly&&dayMode!=='night')return[];
  const action=player?.action,phase=skillActionPhase(action,time),castRemaining=remaining(player?.cooldowns?.cast,time),giantRemaining=remaining(player?.giantUntil,time),giantCooldown=remaining(player?.cooldowns?.giant,time);
  const phaseText=(label='释放')=>phase?({pending:'即将开始',windup:'准备',active:label,recovery:'收招'})[phase.phase]+' '+seconds(phase.remaining):'';
- const available=kind=>!player?'入园后可用':player.ride?'乘坐中':phase?'动作尚未结束':kind==='cast'&&dayMode==='day'&&canCastByDay!==true?'白天限教学 / 试炼':kind==='giant'&&dayMode==='day'?'夜晚开放':kind==='giant'&&player.mode!=='walk'?'需在地面使用':'可释放';
+ const available=kind=>!player?'入园后可用':player.ride?'乘坐中':phase?'动作尚未结束':kind==='cast'&&dayMode==='day'&&canCastByDay!==true?'夜晚开放':kind==='giant'&&dayMode==='day'?'夜晚开放':kind==='giant'&&player.mode!=='walk'?'需在地面使用':'可释放';
  const rows=Object.entries(WORLD_ELEMENTS).map(([id,phases])=>{
   const cooldown=phases.windup+phases.active+phases.recovery+.1,own=action?.kind==='element-'+id&&phase,status=[];
   if(own)status.push(phaseText());else if(!castRemaining)status.push(available('cast'));
   if(castRemaining)status.push('共享冷却 '+seconds(castRemaining));
-  const title=`${names[id]}：准备${exact(phases.windup)}秒，释放${exact(phases.active)}秒，收招${exact(phases.recovery)}秒。五种元素共享冷却；此技能从开始施法到冷却结束共${exact(cooldown)}秒，动作结束后另有0.1秒间隔。白天仅教学点、当前试炼或对战中开放。`;
+  const title=`${names[id]}：准备${exact(phases.windup)}秒，释放${exact(phases.active)}秒，收招${exact(phases.recovery)}秒。五种元素共享冷却；此技能从开始施法到冷却结束共${exact(cooldown)}秒，动作结束后另有0.1秒间隔。`;
   return{id,selector:`[data-element="${id}"]`,name:names[id],key:keys[id],timing:`释放 ${exact(phases.active)}秒\n共享CD${exact(cooldown)}秒`,status:status.join('\n'),title,phase:own?phase.phase:castRemaining?'cooldown':'idle',cooldownRemaining:castRemaining,activeRemaining:own&&phase.phase==='active'?phase.remaining:0};
  });
  const giantStatus=[];if(action?.kind==='giant'&&phase)giantStatus.push(phaseText('变身'));if(giantRemaining)giantStatus.push('巨化 '+seconds(giantRemaining));if(giantCooldown)giantStatus.push('冷却 '+seconds(giantCooldown));if(!giantStatus.length)giantStatus.push(available('giant'));
@@ -35,11 +35,14 @@ export function getSkillHudState({player=null,time,dayMode='night',canCastByDay}
 export function createSkillHud(root){
  if(!root)return{update(){return false;}};
  const nodes=new Map([...root.querySelectorAll('button')].map(button=>[button.dataset.element||button.dataset.action,{button,cooldown:button.querySelector('.skill-cooldown')}])) ;
- const countdown=root.ownerDocument?.querySelector('#skill-countdown');
- let last=-Infinity;
+ const doc=root.ownerDocument,countdown=doc?.querySelector('#skill-countdown'),aimSetting=doc?.querySelector('#aim-setting'),dayBroomHint=doc?.querySelector('#day-broom-hint');
+ let last=-Infinity,lastDayMode;
  return{update(state){
-  if(!Number.isFinite(state?.time)||state.time>=last&&state.time-last<.1-1e-6)return false;last=state.time;
-  const rows=getSkillHudState(state);
+  if(!Number.isFinite(state?.time)||state.dayMode===lastDayMode&&state.time>=last&&state.time-last<.1-1e-6)return false;last=state.time;lastDayMode=state.dayMode;
+  const rows=getSkillHudState(state),hidden=rows.length===0;
+  if(root.hidden!==hidden)root.hidden=hidden;
+  if(aimSetting&&aimSetting.hidden!==hidden)aimSetting.hidden=hidden;
+  if(dayBroomHint&&dayBroomHint.hidden!==!hidden)dayBroomHint.hidden=!hidden;
   for(const row of rows){
    const node=nodes.get(row.id);if(!node)continue;
    if(node.cooldown){const value=row.cooldownRemaining>0?seconds(row.cooldownRemaining):'';if(node.cooldown.textContent!==value)node.cooldown.textContent=value;if(node.cooldown.hidden!==!value)node.cooldown.hidden=!value;}
@@ -54,7 +57,7 @@ export function createSkillHud(root){
 }
 
 export function getSkillCountdown(state,rows=getSkillHudState(state)){
- const {player,time}=state??{};if(!player||!Number.isFinite(time))return'';
+ const {player,time}=state??{};if(!player||!rows.length||!Number.isFinite(time))return'';
  const phase=skillActionPhase(player.action,time);
  if(phase){const id=player.action.kind.startsWith('element-')?player.action.kind.slice(8):player.action.kind.startsWith('broom-')?'broom':player.action.kind,row=rows.find(row=>row.id===id);if(row)return row.name+' · '+row.status.split('\n')[0];}
  return remaining(player.giantUntil,time)>0?'巨化剩余 '+seconds(player.giantUntil-time):'';

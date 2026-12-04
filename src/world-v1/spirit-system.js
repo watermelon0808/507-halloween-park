@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import {GHOST_TAIL_MORPHS,updateGhostTailMorph,transformAuthoredMorphs,prepareInstancedGhostMorph,makeRefinedGhostMaterial} from './ghost-tail-morph-k.js';
 import {sampleSpiritMotion,sampleParadeSpiritMotion,sampleAmbientSpiritMotion} from './spirit-motion.js';
+import {createGhostCaptureView} from './ghost-capture-view.js';
 import {getParadePose,sampleParadeRoute,PARADE_ROUTE_LENGTH,WORLD_PARADE} from './parade-rules.js';
 import {getGroundSurface} from './terrain-rules.js';
 
@@ -13,6 +14,7 @@ const seedFor=(text,index)=>{let value=2166136261;for(const char of String(text)
 export function createSpiritSystem(scene){
  const group=new THREE.Group();group.name='night-spirits-and-procession';group.visible=false;scene.add(group);
  const refinedMorphStates=new Map();
+ const hunt=createGhostCaptureView(group);
  const templates=[],anchors=[],leaders=new Map(),object=new THREE.Object3D(),origin=new THREE.Vector3(),matrix=new THREE.Matrix4(),translation=new THREE.Matrix4();
  const ambientOut={},paradeOut={},motionOptions={};let ready=false,reduced=false,reducedAt=0,lastTime=0,ambientVisible=0,paradeVisible=0,lastParadeId=null,whiteTemplate=null,guide=null,guideVisible=false;
  const guidePosition=new THREE.Vector3(),guidePose={tailWind:{x:0,y:0,z:.3},tailPhase:0,tailStrength:.6,breath:.5,tailLeft:0,tailRight:0};
@@ -90,13 +92,14 @@ export function createSpiritSystem(scene){
    if(part.morphObject?.morphTargetInfluences.length){const weights=part.morphObject.morphTargetInfluences;weights.fill(0);if(refinedWeights){for(const name of GHOST_TAIL_MORPHS){const at=part.morphNames[name];if(at!==undefined)weights[at]=THREE.MathUtils.clamp(refinedWeights[name],0,1);}}else for(const [name,value]of [['TailLeft',pose.tailLeft??0],['TailRight',pose.tailRight??0],['BreathAndHands',pose.breath??.5]]){const at=part.morphNames[name];if(at!==undefined)weights[at]=THREE.MathUtils.clamp(value,0,1);}part.mesh.setMorphAt(index,part.morphObject);}
   }
  }
- function update(time,nightBlend,camera,parade){
+ function update(time,nightBlend,camera,parade,huntItems=null){
   for(const binding of leaders.values())binding.group.visible=false;
   lastTime=time;group.visible=(ready||!!whiteTemplate)&&nightBlend>.001;ambientVisible=paradeVisible=0;guideVisible=false;if(!group.visible)return;
   for(const template of templates)template.count=0;
   if(whiteTemplate)whiteTemplate.count=0;
   const visible=(position)=>1-THREE.MathUtils.smoothstep(camera.distanceTo(position),FADE_DISTANCE-60,FADE_DISTANCE);
-  for(const anchor of anchors){
+  if(huntItems)ambientVisible=hunt.draw(time,nightBlend,huntItems,templates,whiteTemplate,put,visible,refinedMorphStates);
+  for(const anchor of huntItems?[]:anchors){
    if(camera.distanceToSquared(anchor.position)>(FADE_DISTANCE+30)**2||ambientVisible>=(whiteTemplate?CAPACITY-2:CAPACITY))continue;
    Object.assign(motionOptions,{seed:anchor.seed,index:anchor.index,style:['drift','swoop','heavy','wisp'][anchor.index%4],baseHeight:0,reducedMotion:reduced,freezeAt:reducedAt});
    motionOptions.baseHeight=3.8;
@@ -141,6 +144,6 @@ export function createSpiritSystem(scene){
  function registerLeader(npcId,binding){if(typeof npcId!=='string'||!binding?.group?.isObject3D)throw new TypeError('A parade leader needs an NPC id and a 3D group');binding.group.visible=false;group.add(binding.group);leaders.set(npcId,binding);}
  function setReducedMotion(value){if(value&&!reduced)reducedAt=lastTime;reduced=!!value;}
  function setGuideTarget(target,{waypoints=[]}={}){if(target==null){guide=null;return;}if(!['x','y','z'].every(k=>Number.isFinite(target[k]))||!Array.isArray(waypoints)||waypoints.some(p=>!p||!['x','y','z'].every(k=>Number.isFinite(p[k]))))throw new TypeError('Ghost guide target and route must contain finite world points');guide={target:{...target},waypoints:waypoints.map(p=>({...p})),startAt:lastTime};}
- function dispose(){refinedMorphStates.clear();for(const template of [...templates,...(whiteTemplate?[whiteTemplate]:[])])for(const part of template.parts){part.mesh.geometry.dispose();part.mesh.material.dispose();part.mesh.morphTexture?.dispose();}group.removeFromParent();}
- return{install,installAmbient,registerAmbient,registerLeader,update,setReducedMotion,setGuideTarget,guideTo:setGuideTarget,dispose,stats:()=>({ready,templates:templates.length,whiteAmbientReady:!!whiteTemplate,ambientAnchors:anchors.length,ambientVisible,paradeVisible,lastParadeId,reducedMotion:reduced,registeredLeaders:leaders.size,drawBatches:templates.reduce((sum,t)=>sum+t.parts.length,0)+(whiteTemplate?.parts.length||0),maxParticipants:WORLD_PARADE.participantCount,guideVisible,guideMode:guide?guide.waypoints.length>1?'public-path':'destination-beacon':null,guideTarget:guide?{...guide.target}:null,ambientRealtimeLights:0,refinedWhiteTemplates:templates.filter(t=>t.refined).length+(whiteTemplate?.refined?1:0),nativeMorphParts:[...templates,...(whiteTemplate?[whiteTemplate]:[])].reduce((sum,t)=>sum+t.parts.filter(p=>!!p.mesh.morphTexture).length,0)})};
+ function dispose(){hunt.dispose();refinedMorphStates.clear();for(const template of [...templates,...(whiteTemplate?[whiteTemplate]:[])])for(const part of template.parts){part.mesh.geometry.dispose();part.mesh.material.dispose();part.mesh.morphTexture?.dispose();}group.removeFromParent();}
+ return{hunt,install,installAmbient,registerAmbient,registerLeader,update,setReducedMotion,setGuideTarget,guideTo:setGuideTarget,dispose,stats:()=>({ready,templates:templates.length,whiteAmbientReady:!!whiteTemplate,ambientAnchors:anchors.length,ambientVisible,paradeVisible,lastParadeId,reducedMotion:reduced,registeredLeaders:leaders.size,drawBatches:templates.reduce((sum,t)=>sum+t.parts.length,0)+(whiteTemplate?.parts.length||0),maxParticipants:WORLD_PARADE.participantCount,guideVisible,guideMode:guide?guide.waypoints.length>1?'public-path':'destination-beacon':null,guideTarget:guide?{...guide.target}:null,ambientRealtimeLights:0,refinedWhiteTemplates:templates.filter(t=>t.refined).length+(whiteTemplate?.refined?1:0),nativeMorphParts:[...templates,...(whiteTemplate?[whiteTemplate]:[])].reduce((sum,t)=>sum+t.parts.filter(p=>!!p.mesh.morphTexture).length,0)})};
 }

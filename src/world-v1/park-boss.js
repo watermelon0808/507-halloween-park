@@ -10,12 +10,12 @@ import {
 export const PARK_BOSS_ENTRY_FEE = 100;
 export const PARK_BOSS_HOST_ID = 'park-boss:host';
 export const PARK_BOSS_GAMES = Object.freeze([
-  {id:'gomoku', name:'五子棋', players:1, available:true, description:'游客执黑，连成五子获胜。Boss 每局可发动一次双落。'},
-  {id:'blackjack', name:'21 点', players:2, available:true, description:'两名游客各与 Boss 比点。Boss 探视接下来的两张牌，可选择其中一张。'},
-  {id:'stud', name:'梭哈', players:2, available:true, description:'五张牌比牌型。每轮可过牌、跟注、加注或弃牌，加注只影响当前牌局。'},
-  {id:'holdem', name:'德州扑克', players:2, available:true, description:'用两张手牌和五张公共牌选出最佳五张。每轮最多加注一次。'},
-  {id:'landlord', name:'斗地主', players:2, available:true, description:'Boss 固定做地主，两名游客合力先出完手牌。支持常用牌型，Boss 可偷看一张牌。'},
-  {id:'mahjong', name:'麻将', players:3, available:true, description:'门清摸打，支持自摸、点炮、四组一对与七对。Boss 可选择接下来的两张牌之一。'},
+  {id:'gomoku', name:'五子棋', players:1, available:true, description:'游客执黑，连成五子获胜。技能局中可抢占预告的落点，封住 Boss 的额外一子。'},
+  {id:'blackjack', name:'21 点', players:2, available:true, description:'两名游客各与庄家比点。技能局中，庄家至多 11 点可从两张牌中选一张。'},
+  {id:'stud', name:'梭哈', players:2, available:true, description:'五张牌比牌型，每轮可过牌、跟注、加注或弃牌。技能局中 Boss 可盲换一张暗牌。'},
+  {id:'holdem', name:'德州扑克', players:2, available:true, description:'两张底牌加五张公共牌选最佳五张。每轮限一次加注。技能局中 Boss 可盲换一张底牌。'},
+  {id:'landlord', name:'斗地主', players:2, available:true, description:'两位农民合作对抗地主。技能局的残手警报会指出 Boss 要窥牌的座位，只窥一张。'},
+  {id:'mahjong', name:'麻将', players:3, available:true, description:'门清摸打，自摸或点炮获胜。技能局中 Boss 可探一次牌，额外探到的牌不能用来直接自摸。'},
 ].map(Object.freeze));
 
 const BOARD_SIZE = 15;
@@ -44,10 +44,23 @@ function setTurn(table, seat, time) {
 }
 
 function finish(table, time, winners, message, details={}) {
+  if(table.status==='finished')return;
+  const seats=table.seats.filter(seat=>!seat.boss&&!seat.left);
+  const outcomes=seats.map(seat=>{
+    let outcome='loss';
+    if(!seat.folded){
+      if(details.outcomes)outcome=details.outcomes.find(row=>row.id===seat.id)?.outcome??'loss';
+      else if(!winners.length)outcome='draw';
+      else if(winners.includes(seat))outcome=winners.some(winner=>winner.boss)?'draw':'win';
+    }
+    return {id:seat.id,outcome};
+  });
+  const payouts=table.settle?.(outcomes)??[];
+  table.settle=null;
   table.status = 'finished';
   table.turnId = null;
   table.deadline = time + RESULT_SECONDS;
-  table.result = {winners:winners.map(seat=>seat.id), message, ...details};
+  table.result = {winners:winners.map(seat=>seat.id), message, ...details,payouts};
   table.notice = message;
 }
 
@@ -105,12 +118,26 @@ function bestBossGomokuMove(board) {
 }
 
 function runBossGomoku(table, seat, time) {
-  const doubleMove=table.placed>=7&&!table.powerUsed;
-  placeGomoku(table,seat,bestBossGomokuMove(table.board),time);
-  if(doubleMove&&table.status==='playing'){
+  const mark=table.mark;
+  if(mark){
     table.powerUsed=true;
-    table.notice='Boss 发动暗影双落，追加一个白子。';
-    placeGomoku(table,seat,bestBossGomokuMove(table.board),time);
+    table.mark=null;
+    if(!table.board[mark.row][mark.col]&&gomokuLine(table.board,mark.row,mark.col,2)<=3){
+      placeGomoku(table,seat,mark,time);
+      table.notice='星位亮起，Boss 在标记处追加一子。';
+    }else table.notice='星位已被封住，Boss 失去了额外一子。';
+  }
+  if(table.status!=='playing')return;
+  placeGomoku(table,seat,bestBossGomokuMove(table.board),time);
+  if(table.status!=='playing'||!table.powerEnabled||table.powerUsed||table.placed<6)return;
+  // The target is fixed before black's entire turn; the bonus cannot complete a four or five.
+  const {row,col}=table.lastMove;
+  for(const [dy,dx] of [[1,0],[0,1],[-1,0],[0,-1],[1,1],[-1,-1]]){
+    const y=row+dy,x=col+dx;
+    if(inGomokuBoard(y,x)&&!table.board[y][x]&&gomokuLine(table.board,y,x,2)<=3){
+      table.mark={row:y,col:x};
+      break;
+    }
   }
 }
 
@@ -137,7 +164,7 @@ function naturalBlackjack(seat) {
 function bossBlackjack(table,dealer,time) {
   const tourists=liveHumans(table);
   if(tourists.some(seat=>blackjackTotal(seat.cards)<=21)&&blackjackTotal(dealer.cards)<17){
-    if(!table.powerUsed&&table.deck.length>=2){
+    if(table.powerEnabled&&!table.powerUsed&&blackjackTotal(dealer.cards)<=11&&table.deck.length>=2){
       const first=table.deck.pop(), second=table.deck.pop();
       const optionScore=card=>{
         const total=blackjackTotal([...dealer.cards,card]);
@@ -224,12 +251,14 @@ function pokerChoices(table) {
 }
 
 function runBossPoker(table,seat,time){
-  if(table.street>=2&&!table.powerUsed){
-    const old=seat.cards[0],fresh=table.deck.pop();
-    if(bossCardRank(fresh)>bossCardRank(old))seat.cards[0]=fresh;
-    table.deck.unshift(seat.cards[0]===fresh?old:fresh);
+  if(table.powerEnabled&&table.street===2&&!table.powerUsed){
+    const old=seat.cards[0];
+    if(bossCardRank(old)<=10){
+      seat.cards[0]=table.deck.pop();
+      table.deck.unshift(old);
+      table.notice='Boss 已盲换一张暗牌，原牌回到牌堆底。';
+    }else table.notice='Boss 保留了原牌，本局换牌机会结束。';
     table.powerUsed=true;
-    table.notice=seat.cards[0]===fresh?'Boss 发动换牌，替换了自己的一张暗牌。':'Boss 尝试换牌，保留了原先的暗牌。';
   }
   const rank=bestBossPokerRank([...seat.cards,...table.community]);
   const pair=seat.cards.length===2&&bossCardRank(seat.cards[0])===bossCardRank(seat.cards[1]);
@@ -279,12 +308,12 @@ function playLandlord(table,seat,cards,time){
   return null;
 }
 
-function runLandlordBot(table,seat,time){
+function runLandlordBot(table,seat,time,random){
   let peek;
-  if(seat.boss&&!table.powerUsed){
+  if(seat.boss&&table.powerEnabled&&!table.powerUsed){
     const close=liveHumans(table).find(player=>player.cards.length<=5);
     if(close){
-      peek=landlordCardRank(close.cards[0]);
+      peek=landlordCardRank(close.cards[Math.floor(random()*close.cards.length)]);
       table.powerUsed=true;
       table.notice='Boss 发动窥牌，偷看了一张农民的手牌。';
     }
@@ -300,9 +329,10 @@ function drawMahjong(table,seat,time){
   }
   const top=table.deck.pop();
   let picked=top;
-  if(seat.boss&&!table.powerUsed&&table.deck.length>0&&table.deck.length<70){
+  if(seat.boss&&table.powerEnabled&&!table.powerUsed&&table.deck.length>0&&table.deck.length<65){
     const second=table.deck.pop();
-    const keepTop=bossMahjongShape([...seat.cards,top])>=bossMahjongShape([...seat.cards,second]);
+    const keepTop=isBossMahjongWin([...seat.cards,top])||isBossMahjongWin([...seat.cards,second])||
+      bossMahjongShape([...seat.cards,top])>=bossMahjongShape([...seat.cards,second]);
     picked=keepTop?top:second;
     table.deck.unshift(keepTop?second:top);
     table.powerUsed=true;
@@ -370,6 +400,7 @@ function begin(table,state,time) {
   table.status='playing';
   table.notice='人数已齐，挑战开始。每名游客已支付 100 游园币。';
   table.powerUsed=false;
+  table.powerEnabled=state.random()<.5;
   if(table.id==='landlord')return beginLandlord(table,state,time);
   if(table.id==='mahjong')return beginMahjong(table,state,time);
   if(table.id==='gomoku'){
@@ -418,11 +449,13 @@ export function parkBossAction(state,playerId,message,{time,charge}={}) {
     }
     target.seats.push(newSeat(playerId));
     if(target.seats.length===game.players){
-      if(!charge?.(target.seats.map(seat=>seat.id),PARK_BOSS_ENTRY_FEE)){
+      const payment=charge?.(target.seats.map(seat=>seat.id),PARK_BOSS_ENTRY_FEE);
+      if(!payment){
         target.seats.pop();
         if(!target.seats.length)state.tables.delete(game.id);
         return {ok:false,error:'有游客的游园币不足 100，本局未扣费。'};
       }
+      target.settle=payment.settle;
       begin(target,state,time);
     }
     return {ok:true};
@@ -459,6 +492,7 @@ export function removeParkBossPlayer(state,playerId,time) {
   const table=activeTable(state,playerId);
   if(!table)return;
   const seat=table.seats.find(item=>item.id===playerId);
+  if(table.status==='playing')table.settle?.([{id:seat.id,outcome:'forfeit'}]);
   if(table.status==='waiting')table.seats=table.seats.filter(item=>item!==seat);
   else seat.left=true;
   if(!liveHumans(table).length){
@@ -492,7 +526,7 @@ export function advanceParkBoss(state,{time}={}) {
       continue;
     }
     const seat=table.seats.find(item=>item.id===table.turnId);
-    if(table.id==='landlord')runLandlordBot(table,seat,time);
+    if(table.id==='landlord')runLandlordBot(table,seat,time,state.random);
     else if(table.id==='mahjong')runMahjongBot(table,seat,time);
     else if(table.id==='gomoku'){
       if(seat.boss)runBossGomoku(table,seat,time);
@@ -520,6 +554,29 @@ function visibleCards(table,seat,viewerId) {
   return seat.cards.map((card,index)=>table.id==='stud'&&index>0?bossCardLabel(card):'背面');
 }
 
+function publicPowerCue(table){
+  if(table.status!=='playing')return null;
+  if(!table.powerEnabled)return '普通局 · 本局 Boss 按常规规则行动。';
+  if(table.powerUsed)return '本局的 Boss 技能机会已用完。';
+  switch(table.id){
+    case 'gomoku':
+      return table.mark?`星位预告 · 第 ${table.mark.row+1} 行、第 ${table.mark.col+1} 列。黑方现在落在标记处即可封住双落。`:'星位双落 · 第三手白棋起，Boss 会提前一回合标出额外棋位。';
+    case 'blackjack':
+      return '庄家探牌 · 游客全部停牌后，庄家在 11 点及以下可从接下来的两张牌中选一次。';
+    case 'landlord': {
+      const seat=table.seats.findIndex(seat=>!seat.boss&&!seat.left&&seat.cards.length<=5);
+      return seat<0?'窥牌 · 有农民剩五张或更少时，地主将在自己的回合看其一张随机手牌。':
+        `窥牌预告 · 地主下回合要看 ${seat+1} 号游客的一张随机手牌。`;
+    }
+    case 'mahjong':
+      return table.deck.length>70?'探牌 · 余牌降至 65 张时，Boss 有一次二选一摸牌机会。':
+        '探牌预告 · 余牌 65 张及以下时 Boss 可择牌一次；额外探到的牌不能直接自摸。';
+    default:
+      return table.street<1?'盲换 · 第三轮下注时，Boss 可盲换第一张暗牌一次。':
+        '盲换预告 · 第三轮下注时，Boss 会换掉点数在 10 及以下的第一张暗牌，新牌好坏都要留下。';
+  }
+}
+
 export function publicParkBoss(state,viewerId,time) {
   const table=activeTable(state,viewerId);
   const gameStatus=game=>{
@@ -531,7 +588,8 @@ export function publicParkBoss(state,viewerId,time) {
   const seat=table.seats.find(item=>item.id===viewerId);
   result.table={
     id:table.id,status:table.status,turnId:table.turnId,notice:table.notice,
-    availableActions:choices(table,seat),powerUsed:!!table.powerUsed,
+    availableActions:choices(table,seat),powerUsed:!!table.powerUsed,powerCue:publicPowerCue(table),
+    ...(table.mark&&table.status==='playing'?{powerMark:{...table.mark}}:{}),
     deadline:table.deadline,remaining:Math.max(0,table.deadline-time),result:table.result?structuredClone(table.result):null,
     seats:table.seats.map(item=>({id:item.id,boss:item.boss,left:item.left,folded:item.folded,done:item.done,count:item.cards.length,cards:visibleCards(table,item,viewerId)})),
     ...(table.board?{board:table.board.map(row=>row.slice()),lastMove:table.lastMove?{...table.lastMove}:null}:{}),

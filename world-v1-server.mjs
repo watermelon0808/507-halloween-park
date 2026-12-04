@@ -5,7 +5,7 @@ import {fileURLToPath,pathToFileURL} from 'node:url';
 import crypto from 'node:crypto';
 import {gzipSync,brotliCompressSync,constants as zlibConstants} from 'node:zlib';
 import {WebSocketServer,WebSocket} from 'ws';
-import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,getWorldInputLease,validateWorldInput,startWorldAction,createWorldAction,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,isWorldJumpRequestId,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
+import {WORLD_LIMITS,WORLD_SPAWN,createWorldPlayer,advanceWorldPlayerToTime,getWorldInputLease,validateWorldInput,startWorldAction,createWorldAction,changeWorldAppearance,forceWorldTravel,getWorldSurface,resolveWorldStep,worldDistance,isWorldPoint,isWorldJumpRequestId,getBeijingDayMode,getNightFireworkSlot,getRideSeatPose,worldPathLength,normalizeWorldDirection,worldLookDirection,traceWorldRay} from './src/world-v1/game-rules.js';
 import {createDistinctRegionChallenge,advanceDistinctRegionChallenge} from './src/world-v1/distinct-region-challenges.js';
 import {createAcademyAdventure,advanceAcademyAdventure,interactAcademyAdventure,publicAcademyAdventure} from './src/world-v1/academy-adventure.js';
 import {createForestAdventure,advanceForestAdventure,interactForestAdventure,publicForestAdventure} from './src/world-v1/forest-adventure.js';
@@ -26,11 +26,12 @@ import {createLakeShow,interactLakeShow,advanceLakeShow,publicLakeShow,lakeNight
 import {playerStateForViewer,remoteWorldPlayer,withinWorldView} from './src/world-v1/player-wire.js';
 import {buildParkCastConfig,createParkCast,advanceParkCast,publicParkCast,interactParkCast} from './src/world-v1/park-cast.js';
 import {createIndoorGames,advanceIndoorGames,interactIndoorGame,publicIndoorGames} from './src/world-v1/indoor-games.js';
-import {createIndoorGamesG,advanceIndoorGamesG,interactIndoorGameG,publicIndoorGamesG} from './src/world-v1/indoor-games-g.js';
+import {createIndoorGamesG,advanceIndoorGamesG,interactIndoorGameG,isInsideIndoorG,publicIndoorGamesG} from './src/world-v1/indoor-games-g.js';
 import {buildQuidditchFConfig,createQuidditchF,commandQuidditchF,advanceQuidditchF,publicQuidditchF,isInQuidditchF} from './src/world-v1/quidditch-f.js';
 import {applyMainParkScope,isClosedMainParkDestination,isMainParkPosition,MAIN_PARK_CLOSED_NOTICE} from './src/world-v1/main-park-scope.js';
 import {MAIN_PARK_PACK_FILES,MAIN_PARK_CONSTRUCTION_PREVIEW_FILES,registerMainParkPacks} from './src/world-v1/main-park-layout.js';
 import { WARDROBE_TAILOR, isInsideWardrobe, normalizeWardrobe } from './src/world-v1/wardrobe.js';
+import {isFairyAppearance} from './src/world-v1/wardrobe-guests.js';
 import {siteMainWardrobe} from './src/world-v1/wardrobe-placement.js';
 import {siteConstructionEntrance} from './src/world-v1/main-park-construction-entrance.js';
 import {sitePlayableMainStreet} from './src/world-v1/playable-main-street.js';
@@ -39,6 +40,7 @@ import {publicInviteOrigin} from './src/world-v1/invite.js';
 
 import {advanceParkEconomy,parkPickupSnapshot,parkBalance,parkRidePrice,spendParkCoins,creditParkCoins} from './src/world-v1/park-economy.js';
 import {advanceParkBoss,removeParkBossPlayer,PARK_BOSS_HOST_ID} from './src/world-v1/park-boss.js';
+import {installMainParkStaff} from './src/world-v1/main-park-staff.js';
 import {installMainParkMarket,installMainParkWall,installMainParkForum,installMainParkShore,installMainParkRideGlow,installMainParkStreetKerbs,installMainParkShopDressing,installMainParkWallRun,createMainParkRoom,openMainParkWallet,privateMainParkState,canUseBossCourt,handleMainParkBoss,collectMainParkPickup,MAIN_PARK_INDOOR_PRICE} from './src/world-v1/main-park-service.js';
 
 const ROOT=path.dirname(fileURLToPath(import.meta.url));
@@ -50,6 +52,8 @@ const flightPreviewManifest='assets/world-v1/main-park-construction/dressing/tri
 const flightPreviewVisual='assets/world-v1/main-park-construction/dressing/tripo-flight-ring-v02.glb';
 const constructionPreviewFiles=new Set([gatePreviewManifest,gatePreviewVisual,gatePreviewPhysics,flightPreviewManifest,flightPreviewVisual]);
 const MAX_STATE_BACKLOG=256*1024;
+const TRANSPORT_LIVENESS_MS=15000;
+const RIDE_TICKET_WINDOW=120;
 const json=p=>{try{return JSON.parse(fs.readFileSync(path.join(ROOT,p),'utf8').replace(/^\uFEFF/,''));}catch{return null;}};
 const sha256=bytes=>crypto.createHash('sha256').update(bytes).digest('hex');
 function checkedPreviewVisual(record,location){
@@ -83,7 +87,7 @@ const send=(ws,v)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(v))
 const zero=p=>({seq:p.lastSeq<0?0:p.lastSeq,forward:0,strafe:0,lift:0,yaw:p.yaw,pitch:p.pitch,sprint:false});
 const movingInput=v=>v&&Math.abs(v.forward)+Math.abs(v.strafe)+Math.abs(v.lift)>0;
 const inputLease=s=>getWorldInputLease(s.transportRttMs,s.heldInputGapSeconds);
-const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2'};
+const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json; charset=utf-8','.css':'text/css; charset=utf-8','.glb':'model/gltf-binary','.png':'image/png','.jpg':'image/jpeg','.jpeg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.woff2':'font/woff2','.ogg':'audio/ogg','.m4a':'audio/mp4','.wasm':'application/wasm'};
 const parkFiles=new Set(['skeleton-soldier.glb','broom-v1.glb','fishing-action-props.glb']);
 function encodingOrder(req){
   const qualities=new Map();
@@ -142,7 +146,7 @@ function loadWorld(mainParkOnly,constructionPreview){
   const ridePack=json('assets/world-v1/rides/layout.json'),rideDefs=ridePack?.rides??{};
   if(mainParkOnly){
     const files=constructionPreview?[...MAIN_PARK_PACK_FILES,...MAIN_PARK_CONSTRUCTION_PREVIEW_FILES]:MAIN_PARK_PACK_FILES;
-    registerMainParkPacks(world,rideDefs,files.map(json));
+    registerMainParkPacks(world,rideDefs,files.map(json),{openCarouselAccess:!constructionPreview});
     if(!constructionPreview)registerHighlandExhibits(world,worldColliders,walkSurfaces,
       json('assets/world-v1/main-park-construction/highland/layout.json'),json('assets/world-v1/highland-access-004/layout.json'));
     worldColliders.push(...(world.mainParkPaths?.colliders??[]),...(world.mainParkLandscape?.colliders??[]));
@@ -222,7 +226,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(entrance)siteConstructionEntrance(data,entrance,gatePreview,{gameEntrance:!constructionPreview});
     if(!constructionPreview){
       sitePlayableMainStreet(data);
-      data.world.mainParkBuild=data.world.publicGameOrigin?data.world.build:'20261203-507-004-B1';
+      data.world.mainParkBuild=data.world.publicGameOrigin?data.world.build:'20261204-507-006-10PLAY-R1';
       data.world.inviteConfigUrl='/api/classroom-invite';
     }
     const dressing=constructionPreview&&json('assets/world-v1/main-park-construction/dressing/layout.json');
@@ -253,10 +257,11 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const rideGlow=json('assets/world-v1/main-park-ride-glow/layout.json');
     if(rideGlow)installMainParkRideGlow(data,rideGlow);
     for(const [id,def] of Object.entries(data.rideDefs)){
-      const playback=id==='coaster'?withCoasterPlayback(def):withMainParkRidePlayback(id,def);
+      const playback=id==='coaster'?withCoasterPlayback(def,data.environment):withMainParkRidePlayback(id,def);
       data.rideDefs[id]={...playback,idleAtStation:true,emptyShow:id};
     }
     data.environment.rides=data.rideDefs;
+    if(!constructionPreview)installMainParkStaff(data);
   }
   data.environment.authoredBroom=usesAuthoredBroom(data.world.dayVisitorActionProfile);
   const walletStore=mainParkOnly?(await import('./src/world-v1/park-wallet-store.mjs')).createParkWalletStore(walletDb):null;
@@ -391,7 +396,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const match=publicQuidditchF(s.room.quidditch,p.id,time),joined=!!match.selfSlotId,choices=joined?[{id:'qf-start',label:'准备开赛 · 嘉宾补齐空位'},{id:'qf-claim',label:'降落后领取本场记录'},{id:'qf-role-seeker',label:'局间轮换为找球手'},{id:'qf-role-chaser',label:'局间轮换为攻守手'},{id:'qf-leave',label:'退出本场 · 自由飞回降落'}]:['amber','violet'].flatMap(team=>['seeker','chaser'].map(role=>({id:`qf-join-${team}-${role}`,label:`${team==='amber'?'金队':'紫队'} · ${role==='seeker'?'找球手':'攻守手'}`})));
     send(s.ws,{type:'dialogue',npcId:npc.id,name:npc.name,role:npc.role,line:npc.brief+' 按 F 真实起飞，沿西侧入口飞入场；B 投球、P 传球、E 接球或抢断、J 抓飞贼、Q 退出本场。球出手前可以移动转向。',choices});
   }
-  function leave(s){clearTimeout(s.joinTimer);const r=s.room;if(!r)return;if(r.boss){removeParkBossPlayer(r.boss,s.id,clock());r.walletSeats.delete(s.id);}leaveQuidditch(r,r.players.get(s.id),clock());const wasArena=r.arena.queue.includes(s.id);r.players.delete(s.id);r.roster=null;r.regionChallenges.delete(s.id);r.adventures.delete(s.id);for(const games of[r.indoor.games,r.indoorG.games])for(const[key,g]of games)if(g.playerId===s.id)games.delete(key);r.arena.queue=r.arena.queue.filter(id=>id!==s.id);if(wasArena&&r.arena.phase==='running'){r.arena.phase='waiting';for(const p of r.players.values())p.arena=null;emit(r,{type:'notice',message:'试炼成员离开，本轮结束。'});}for(const ride of Object.values(r.rides))for(const[key,id]of Object.entries(ride.seats??{}))if(id===s.id)delete ride.seats[key];if(r.hostId===s.id)r.hostId=r.players.keys().next().value??null;if(!r.players.size)rooms.delete(r.id);else emit(r,snapshot(r));s.room=null;}
+  function leave(s){clearTimeout(s.joinTimer);const r=s.room;if(!r)return;refundRideTicket(r,r.players.get(s.id),clock());leaveRideQueue(r,s.id);if(r.boss){removeParkBossPlayer(r.boss,s.id,clock());r.walletSeats.delete(s.id);}leaveQuidditch(r,r.players.get(s.id),clock());const wasArena=r.arena.queue.includes(s.id);r.players.delete(s.id);r.roster=null;r.regionChallenges.delete(s.id);r.adventures.delete(s.id);for(const games of[r.indoor.games,r.indoorG.games])for(const[key,g]of games)if(g.playerId===s.id)games.delete(key);r.arena.queue=r.arena.queue.filter(id=>id!==s.id);if(wasArena&&r.arena.phase==='running'){r.arena.phase='waiting';for(const p of r.players.values())p.arena=null;emit(r,{type:'notice',message:'试炼成员离开，本轮结束。'});}for(const ride of Object.values(r.rides))for(const[key,id]of Object.entries(ride.seats??{}))if(id===s.id)delete ride.seats[key];if(r.hostId===s.id)r.hostId=r.players.keys().next().value??null;if(!r.players.size)rooms.delete(r.id);else emit(r,snapshot(r));s.room=null;}
   function join(s,m){
     if(s.room){notice(s,'已经进入房间。');return;}if(typeof m.room!=='string'||!/^[a-zA-Z0-9_-]{1,32}$/.test(m.room)||typeof m.name!=='string'){notice(s,'房间名请用1–32位字母、数字、下划线或连字符。');return;}
     const name=m.name.replace(/[\u0000-\u001f\u007f]/g,'').trim().slice(0,24);if(!name){notice(s,'请填写昵称。');return;}let room=rooms.get(m.room);if(!room&&rooms.size>=32){notice(s,'房间数量已满。');return;}room??=newRoom(m.room);if(room.players.size>=WORLD_LIMITS.roomCapacity){notice(s,'本房间已满'+WORLD_LIMITS.roomCapacity+'人。');return;}
@@ -405,7 +410,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   }
   function safeWalkingLanding(target,environment,{skipExact=false,angle=Math.PI/2,radius=.35,bodyHeight=1.8,occupants=[],searchRadii=[1.8,1.6,2]}={}){
     if(!isWorldPoint(target))return null;
-    const check=point=>{const floor=getWorldSurface(point,environment);if(!floor||Math.abs(floor.height-target.y)>.7)return null;const q={...point,y:floor.height};if((mainParkOnly&&!isMainParkPosition(q))||getWaterVolume(q)||data.npcs.some(n=>n.visibleNPC!==false&&worldDistance(q,n.position)<1.2)||occupants.some(p=>{const other=p.position,height=bodyHeight*(p.giantUntil>clock()?3:1);return q.y<other.y+height&&other.y<q.y+bodyHeight&&Math.hypot(q.x-other.x,q.z-other.z)<1.6;})||resolveWorldStep(q,q,{...environment,radius,bodyHeight}).blocked)return null;return q;};
+    const check=point=>{const floor=getWorldSurface(point,environment);if(!floor||Math.abs(floor.height-target.y)>.7)return null;const q={...point,y:floor.height};if((mainParkOnly&&!isMainParkPosition(q))||getWaterVolume(q)||data.npcs.some(n=>n.visibleNPC!==false&&worldDistance(q,n.displayPosition??n.position)<1.2)||occupants.some(p=>{const other=p.position,height=bodyHeight*(p.giantUntil>clock()?3:1);return q.y<other.y+height&&other.y<q.y+bodyHeight&&Math.hypot(q.x-other.x,q.z-other.z)<1.6;})||resolveWorldStep(q,q,{...environment,radius,bodyHeight}).blocked)return null;return q;};
     let landing=skipExact?null:check(target);
     if(!landing)for(const searchRadius of searchRadii){for(let i=0;i<16&&!landing;i++){const a=angle+i*Math.PI/8;landing=check({x:target.x+Math.cos(a)*searchRadius,y:target.y,z:target.z+Math.sin(a)*searchRadius});}if(landing)break;}
     return landing;
@@ -426,7 +431,12 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const giant=p.giantUntil>time,landing=safeWalkingLanding(target,environment,{skipExact:!!rideId,angle,radius:giant?1.05:.35,bodyHeight:giant?5.4:1.8});
     if(!landing){notice(s,'目的地缺少安全步面。');return;}const safe=forceWorldTravel(p,landing,time);
     leaveQuidditch(s.room,p,time);
-    if(p.ride){const r=s.room.rides[p.ride.id];if(r)delete r.seats[p.ride.seatIndex];}if(p.arena){s.room.arena.queue=s.room.arena.queue.filter(id=>id!==p.id);s.room.arena.phase='waiting';for(const q of s.room.players.values())q.arena=null;}
+    leaveRideQueue(s.room,p.id);
+    if(p.ride){
+      refundRideTicket(s.room,p,time);
+      const r=s.room.rides[p.ride.id];
+      if(r?.seats[p.ride.seatIndex]===p.id)delete r.seats[p.ride.seatIndex];
+    }if(p.arena){s.room.arena.queue=s.room.arena.queue.filter(id=>id!==p.id);s.room.arena.phase='waiting';for(const q of s.room.players.values())q.arena=null;}
     const phases=mainParkOnly?{windup:.9,active:.65,recovery:.25}:{windup:3,active:2,recovery:.7};
     const q=structuredClone(p);q.fishing=null;q.ride=null;q.arena=null;q.action=createWorldAction('zone-transit',time,phases,{id:`${p.id}:travel:${time}`,actorId:p.id,origin:{...p.position},target:{...safe.position},zoneId:destination,...(Number.isFinite(parkDestination?.yaw)?{targetYaw:parkDestination.yaw}:Number.isFinite(regionYaw)?{targetYaw:regionYaw}:destination==='entry'?{targetYaw:0}:{})});s.room.players.set(s.id,q);actionEvent(s.room,q);notice(s,mainParkOnly?'传送中，马上抵达。':'传送准备中，五秒后抵达。');
   }
@@ -443,13 +453,28 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const queued=queuedRideFor(room.rides,playerId);
     if(queued)queued.ride.queue.splice(queued.index,1);
   }
+  function refundRideTicket(room,p,time){
+    const ticket=p?.ride,ride=room.rides[ticket?.id];
+    if(!ticket?.ticketCost||ride?.phase!=='boarding'||time>=ride.startAt)return 0;
+    const amount=ticket.ticketCost;
+    creditParkCoins(room.economy,room.walletSeats.get(p.id),amount);
+    ticket.ticketCost=0;
+    return amount;
+  }
+  function canBoardAtFloor(p,room,time,fast){
+    if(p.mode==='walk')return !fast||p.grounded;
+    if(p.mode!=='fly'||!isFairyAppearance(p.appearance))return false;
+    const floor=getWorldSurface(p.position,environmentFor(room,time));
+    return !!floor&&p.position.y-floor.height<.85;
+  }
   function boardRide(s,id,time,{queued=false}={}){
     const room=s.room,p=room.players.get(s.id),def=data.rideDefs[id],boarding=def?.boarding;
     if(!boarding||!Array.isArray(boarding.path)||boarding.path.length<2){notice(s,'本设施尚缺已验证的实际登乘路径，暂不开放。');return;}
     if(inQuidditch(room,p.id)){notice(s,'请先退出飞行赛，再排队乘坐。');return;}
     const fast=!!def.idleAtStation,walkSpeed=fast?4.8:3;
     const arrived=fast&&p.action?.kind==='zone-transit'&&p.action.applied;
-    if(p.mode!=='walk'||fast&&!p.grounded||p.giantUntil>time||p.ride||!arrived&&p.action&&time<p.action.endAt){notice(s,'请在地面停稳后再登乘。');return;}
+    if(p.ride){notice(s,'你已有座位，按 Q 可取消本班或提前离场。');return;}
+    if(!canBoardAtFloor(p,room,time,fast)||p.giantUntil>time||!arrived&&p.action&&time<p.action.endAt){notice(s,isFairyAppearance(p.appearance)?'按 T 降到站台附近，再登乘。':'请在地面停稳后再登乘。');return;}
     const ride=room.rides[id]??={id,phase:'idle',seats:{},startAt:null,departAt:null};
     const toPoint=v=>Array.isArray(v)?{x:v[0],y:v[1],z:v[2]}:v;
     const entrance=toPoint(boarding.path[0]);
@@ -460,14 +485,14 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       notice(s,'余额不足，本设施票价 '+price+' 游园币。');return;
     }
     function waitForNextRide(){
-      if(!fast){notice(s,'请等本轮结束并在地面排队。');return;}
       if(queued)return;
       if(ride.queue?.includes(p.id)){notice(s,'你已在下一班的队列中。');return;}
       leaveRideQueue(room,p.id);
       (ride.queue??=[]).push(p.id);
-      notice(s,'已排入下一班。留在售票口附近，轮到时自动登乘，按 Q 取消。');
+      notice(s,'已排入下一班。留在售票口附近，有空位时自动购票，按 Q 取消。');
     }
-    if(ride.phase==='running'||ride.phase==='exiting'||(!queued&&ride.queue?.length)){waitForNextRide();return;}
+    const bookingOpen=ride.phase==='idle'||(ride.phase==='boarding'&&time<ride.admissionClosesAt);
+    if(!bookingOpen||(!queued&&ride.queue?.length)){waitForNextRide();return;}
 
     const allowed=boarding.boardableSeatIndices??def.boardableSeatIndices??def.seats.map(x=>x.index);
     const openSeats=def.seats.filter(seat=>allowed.includes(seat.index)&&!ride.seats[seat.index]);
@@ -488,13 +513,10 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     // platform after the gate opens, even on the shortest boarding path.
     const boardAt=fast?Math.max(time+.12,(parkAt??time)+.8-candidate.length/walkSpeed):Math.max(time+.3,(parkAt??time)+.9);
     const sitAt=boardAt+Math.max(.35,candidate.length/walkSpeed),readyAt=sitAt+(fast?.55:.8);
-    const departAt=readyAt+(fast?.6:1);
-    // Early arrivals may share this trip. Later riders join the next one
-    // if fitting them aboard would delay the departure already announced.
-    if(fast&&ride.phase==='boarding'&&time>=ride.admissionClosesAt&&departAt>ride.departAt){waitForNextRide();return;}
-    if(room.economy){
-      if(!spendParkCoins(room.economy,key,price)){leaveRideQueue(room,p.id);notice(s,'余额不足，本设施票价 '+price+' 游园币。');return;}
-      notice(s,'已购票 · 花费 '+price+' 币，余额 '+parkBalance(room.economy,key)+' 币。');
+    if(room.economy&&!spendParkCoins(room.economy,key,price)){
+      leaveRideQueue(room,p.id);
+      notice(s,'余额不足，本设施票价 '+price+' 游园币。');
+      return;
     }
     leaveRideQueue(room,p.id);
     if(ride.phase==='idle'){
@@ -503,28 +525,41 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
         ride.emptyBrake={at:time,clip:emptyShow.clip,advance:emptyShow.advance};
         ride.stationOffset=emptyShow.dock;
       }
-      if(fast)ride.admissionClosesAt=time+.8;
+      ride.admissionClosesAt=time+RIDE_TICKET_WINDOW;
     }
-    ride.phase='boarding';ride.seats[candidate.seat.index]=p.id;
-    ride.departAt=Math.max(ride.departAt??0,departAt);ride.startAt=ride.departAt;
+    ride.phase='boarding';
+    ride.seats[candidate.seat.index]=p.id;
+    // Ticket sales end on a fixed clock. A last-second guest must still finish
+    // the real boarding path before the whole vehicle can depart.
+    ride.departAt=Math.max(ride.admissionClosesAt,ride.departAt??0,readyAt+(fast?.6:1));
+    ride.startAt=ride.departAt;
     p.fishing=null;
-    p.ride={id,seatIndex:candidate.seat.index,phase:'boarding',path:candidate.path,walkSpeed,boardAt,sitAt,readyAt,startAt:ride.startAt};
+    p.ride={
+      id,seatIndex:candidate.seat.index,phase:'boarding',path:candidate.path,walkSpeed,
+      boardAt,sitAt,readyAt,startAt:ride.startAt,...(room.economy?{ticketCost:price}:{})
+    };
     p.action=createWorldAction('ride-board',sitAt-(fast?.24:.3),{windup:fast?.24:.3,active:fast?.55:.8,recovery:fast?.1:.15},{id:`${p.id}:board:${time}`,actorId:p.id,origin:{...p.position}});
     for(const other of room.players.values())if(other.ride?.id===id)other.ride.startAt=ride.startAt;
+    const ticket=room.economy?'已购票，花费 '+price+' 币，余额 '+parkBalance(room.economy,key)+' 币。':'已预留座位。';
+    notice(s,ticket+' 本班预计 '+Math.ceil(ride.startAt-time)+' 秒后发车。');
     actionEvent(room,p);
   }
   function advanceRideQueue(room,ride,time){
     if(!ride.queue?.length)return;
-    const entrance=data.rideDefs[ride.id]?.boarding?.entrance;
+    const def=data.rideDefs[ride.id],entrance=def?.boarding?.entrance;
+    const capacity=(def?.boarding?.boardableSeatIndices??def?.boardableSeatIndices??def?.seats??[]).length;
+    const fast=!!def?.idleAtStation;
     for(const id of [...ride.queue]){
       const player=room.players.get(id);
       const session=[...sessions.values()].find(s=>s.room===room&&s.id===id);
-      if(!session||!player||player.ride||player.mode!=='walk'||!entrance||worldDistance(player.position,entrance)>5){
+      if(!session||!player||player.ride||!entrance||worldDistance(player.position,entrance)>5){
         leaveRideQueue(room,id);
         if(session)notice(session,'已离开售票口，排队已取消。');
         continue;
       }
-      if(ride.phase==='running'||ride.phase==='exiting'||!player.grounded||player.action&&time<player.action.endAt||player.giantUntil>time)continue;
+      const canSell=ride.phase==='idle'||(ride.phase==='boarding'&&time<ride.admissionClosesAt);
+      if(!canSell||Object.keys(ride.seats).length>=capacity||
+        !canBoardAtFloor(player,room,time,fast)||player.action&&time<player.action.endAt||player.giantUntil>time)continue;
       boardRide(session,ride.id,time,{queued:true});
     }
   }
@@ -538,7 +573,9 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     let target=null;for(const endpoint of endpoints){target=safeWalkingLanding(endpoint,environment);if(target)break;}
     if(!target){notice(s,'设施出口暂不可安全到达，请等待正常回站。');return;}
     p.action=createWorldAction('ride-recall',time,{windup:.35,active:.35,recovery:.4},{id:`${p.id}:ride-recall:${time}`,actorId:p.id,rideId:r.id,origin:{...p.position},target});
-    actionEvent(room,p);notice(s,'正在安全送回设施出口，同学可继续乘坐。');
+    const refund=refundRideTicket(room,p,time);
+    actionEvent(room,p);
+    notice(s,refund?'已取消本班并退回 '+refund+' 游园币，正在送回设施出口。':'正在安全送回设施出口，同学可继续乘坐。');
   }
   function arenaService(s,kind,time){
     const room=s.room,a=room.arena,p=room.players.get(s.id);if(kind==='arena-join'){
@@ -587,6 +624,10 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     const named=interactNamedNPC(room.namedNPCs,m.npcId,p,context),activity=named.handled?null:interactParkActivity(room.activities,m.npcId,p,context),special=named.handled?named:activity;
     if(special?.handled){if(special.error)notice(s,special.error);if(special.notice)notice(s,special.notice);if(special.event)actionEvent(room,p,special.event);return;}
     const npc=data.npcs.find(n=>n.id===m.npcId);
+    if(npc?.role==='room-host'){
+      const room=data.world.indoorGamesG?.rooms.find(item=>item.id===npc.roomId);
+      if(!room||!isInsideIndoorG(room,p,0)){notice(s,'请先走进房间，再和接待员交谈。');return;}
+    }
     if(m.choice==='ride-queue-cancel'&&npc?.role==='ride-ticket'){
       if(queuedRideFor(room.rides,p.id)?.ride.id===npc.rideId){
         leaveRideQueue(room,p.id);
@@ -603,7 +644,8 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     s.room.players.set(s.id,result.player);if(m.choice==='start')adventureFor(room,result.player,time);
     if(result.dialogue){
       const price=room.economy&&npc.role==='ride-ticket'?parkRidePrice(npc.rideId):null;
-      const line=price?result.dialogue.text+' 本设施票价 '+price+' 游园币。':result.dialogue.text;
+      const booking=npc.role==='ride-ticket'?' 首位购票后开放两分钟，同班到点一起发车。座满可排下一班。':'';
+      const line=result.dialogue.text+(price?' 本设施票价 '+price+' 游园币。':'')+booking;
       const choices=price?result.dialogue.choices.map(c=>c.id==='ride-board'?{...c,label:'购票登乘 · '+price+' 币'}:c):result.dialogue.choices;
       send(s.ws,{type:'dialogue',npcId:npc.id,name:npc.name,role:npc.role,line,choices});
     }if(result.notice)notice(s,result.notice);if(result.event)actionEvent(s.room,result.player,result.event);
@@ -613,7 +655,7 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
     if(!m||typeof m!=='object'||Array.isArray(m)||typeof m.type!=='string')return;if(m.type==='join'){join(s,m);return;}if(!s.room){notice(s,'请先加入房间。');return;}const room=s.room,p=room.players.get(s.id);
     if(m.type==='wardrobe'){
       if(!isInsideWardrobe(p.position,data.world.park?.wardrobe)){send(s.ws,{type:'wardrobe-result',error:'走进换装室后才能更衣。'});return;}
-      p.appearance=normalizeWardrobe(m.appearance);
+      changeWorldAppearance(p,normalizeWardrobe(m.appearance));
       send(s.ws,{type:'wardrobe-result',appearance:p.appearance});return;
     }
     if(m.type==='input'){const v=validateWorldInput(m);if(!v){notice(s,'无效移动输入。');return;}if(v.seq<=s.lastSeq)return;const schedule=scheduleInputEdge(s,m,time,p.updatedAt);if(!schedule){notice(s,'无效移动时序。');return;}const gap=time-s.inputAt;
@@ -681,14 +723,16 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
   }
   server.on('upgrade',(req,socket,head)=>{if(req.url!=='/ws'){socket.destroy();return;}wss.handleUpgrade(req,socket,head,ws=>wss.emit('connection',ws,req));});
   function probeTransport(s){
-    const at=performance.now();if(s.ws.readyState!==WebSocket.OPEN||s.transportProbe&&at-s.transportProbe.at<5000)return;
+    const at=performance.now();if(s.ws.readyState!==WebSocket.OPEN)return;
+    if(at-s.transportSeenAt>=TRANSPORT_LIVENESS_MS){s.ws.terminate();return;}
+    if(s.transportProbe&&at-s.transportProbe.at<5000)return;
     const probe={token:crypto.randomBytes(8),at};s.transportProbe=probe;
     s.ws.ping(probe.token,false,error=>{if(error&&s.transportProbe===probe)s.transportProbe=null;});
   }
   wss.on('connection',ws=>{
-    if(sessions.size>=640){ws.close(1013,'Server full');return;}const s={ws,room:null,id:null,tokens:80,tokenAt:clock(),lastSeq:-1};sessions.set(ws,s);s.joinTimer=setTimeout(()=>{if(!s.room)ws.close(1008,'Join required');},10000);s.joinTimer.unref();
-    ws.on('message',(raw,binary)=>{const time=clock();s.tokens=Math.min(80,s.tokens+Math.max(0,time-s.tokenAt)*50);s.tokenAt=time;if(binary||raw.length>8192||s.tokens<1){ws.close(1008,'Message limit');return;}s.tokens--;let m;try{m=JSON.parse(raw.toString());}catch{notice(s,'消息格式错误。');return;}try{handle(s,m,time);}catch(error){notice(s,'请求未能执行。');console.error('World v1 request failed:',error.message);}});
-    ws.on('pong',data=>{const probe=s.transportProbe;if(!probe||!data.equals(probe.token))return;const measured=Math.max(0,performance.now()-probe.at);s.transportRttMs=s.transportRttMs===undefined?measured:s.transportRttMs*.8+measured*.2;s.transportProbe=null;});
+    if(sessions.size>=640){ws.close(1013,'Server full');return;}const s={ws,room:null,id:null,tokens:80,tokenAt:clock(),lastSeq:-1,transportSeenAt:performance.now()};sessions.set(ws,s);s.joinTimer=setTimeout(()=>{if(!s.room)ws.close(1008,'Join required');},10000);s.joinTimer.unref();
+    ws.on('message',(raw,binary)=>{const time=clock();s.tokens=Math.min(80,s.tokens+Math.max(0,time-s.tokenAt)*50);s.tokenAt=time;if(binary||raw.length>8192||s.tokens<1){ws.close(1008,'Message limit');return;}s.tokens--;let m;try{m=JSON.parse(raw.toString());}catch{notice(s,'消息格式错误。');return;}s.transportSeenAt=performance.now();try{handle(s,m,time);}catch(error){notice(s,'请求未能执行。');console.error('World v1 request failed:',error.message);}});
+    ws.on('pong',data=>{const probe=s.transportProbe;if(!probe||!data.equals(probe.token))return;const at=performance.now(),measured=Math.max(0,at-probe.at);s.transportSeenAt=at;s.transportRttMs=s.transportRttMs===undefined?measured:s.transportRttMs*.8+measured*.2;s.transportProbe=null;});
     ws.on('close',()=>{leave(s);sessions.delete(ws);});ws.on('error',()=>{});
     probeTransport(s);
   });
@@ -778,14 +822,14 @@ export async function createWorldV1Server({port=8790,host='0.0.0.0',now=()=>Date
       for(const p of room.players.values()){const{rooms,...personal}=publicIndoorGamesG(room.indoorG,p.id,time);personal.interactions=personal.interactions.filter(i=>worldDistance(p.position,i.position)<55);p.indoorGamesG=personal;const h=personal.heldProp;p.indoorGHeld=h?{roomId:h.roomId,kind:h.kind,index:h.index,pickedAt:h.pickedAt}:null;}
       advanceParkCast(room.cast,{time,players:room.players,parade:room.parade});if(time-(room.castSentAt??0)>=.2){room.castSentAt=time;emit(room,{type:'cast-state',time,characters:publicParkCast(room.cast)});}
       for(const[id,r]of Object.entries(room.rides)){
-        const def=data.rideDefs[id],vacated=def.idleAtStation&&r.phase==='boarding'&&!Object.keys(r.seats).length;
+        const def=data.rideDefs[id],vacated=r.phase==='boarding'&&!Object.keys(r.seats).length;
         if(!vacated&&r.phase==='boarding'&&time>=r.departAt){r.phase='running';r.startAt=r.departAt;}
         if(r.phase==='running'&&time>=r.startAt+def.duration){
           r.phase='exiting';
           for(const p of room.players.values())if(p.ride?.id===id&&p.action?.kind!=='ride-recall')exitRide(room,p,time);
         }
         if(vacated&&time>=(r.emptyRunEndAt??0)||r.phase==='exiting'&&![...room.players.values()].some(p=>p.ride?.id===id)){
-          r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;r.idleSince=time;r.emptyRunEndAt=null;r.emptyBrake=null;
+          r.phase='idle';r.seats={};r.startAt=null;r.departAt=null;r.admissionClosesAt=null;r.idleSince=time;r.emptyRunEndAt=null;r.emptyBrake=null;
         }
         advanceRideQueue(room,r,time);
       }

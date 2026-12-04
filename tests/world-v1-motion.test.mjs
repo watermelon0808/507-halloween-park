@@ -26,6 +26,29 @@ test('network arrival jitter cannot move the action clock backwards or change it
  assert.equal(c.stats().bestRttMs,100);
 });
 
+test('authored landing takes up the rendering height error gradually before the planted-foot frame',()=>{
+ const env={quickParkActions:true,authoredBroom:true},prediction=createWorldPrediction(),at=1000;
+ const pilot=createWorldPlayer('pilot','Pilot',at,{x:0,y:4.97,z:-80});
+ pilot.mode='fly';pilot.grounded=false;
+ const descent=startWorldAction(pilot,{kind:'broom'},at,env).player;
+ prediction.receive(descent,env);
+ prediction.advance(controls(1,0),at+.18,.018,env);
+ const leading=advanceWorldPlayer(descent,controls(1,0),.10,at+.10,env);
+ leading.position.y-=.21; // A late authoritative snapshot is lower than the rendered path.
+ prediction.receive(leading,env);
+ let previous=prediction.presentation().y,contact=null;
+ for(let frame=12;frame<=42;frame++){
+  const state=prediction.advance(controls(frame,0),at+frame/60,1/60,env);
+  const visible=prediction.presentation().y;
+  assert.ok(previous-visible<.09,'descent correction should converge without a contact snap');
+  assert.ok(visible<=previous+1e-5,'descent should not recoil upward');
+  if(state.action?.groundContact&&!contact)contact={visible,physical:state.position.y};
+  previous=visible;
+ }
+ assert.ok(contact);
+ near(contact.visible,contact.physical);
+});
+
 test('20Hz delayed authoritative packets replay local inputs without backwards walking or frame-rate lost movement',()=>{
  const start=1790000000,prediction=createWorldPrediction(),initial=createWorldPlayer('a','A',start),events=[];let server=initial;
  prediction.receive(initial,{});

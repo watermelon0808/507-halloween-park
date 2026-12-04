@@ -21,10 +21,31 @@ test('main park scopes downloads, land/water/flight movement and destination ent
   assert.ok(api.world.indoorDestinations.length>0&&api.world.indoorDestinations.every(destination=>destination.regionId==='common'));
   assert.ok(api.world.indoorGamesG.rooms.some(room=>room.id==='main-street-books'));
   assert.ok(api.assets.some(asset=>asset.id==='ride-coaster'));
+  assert.equal(api.world.mainParkSkyline.assetId,'main-park-skyline');
+  assert.deepEqual(api.world.mainParkSkyline.offset,[-50,35,200]);
+  assert.ok(api.assets.some(asset=>asset.id==='main-park-skyline'));
+  assert.ok(!api.assets.some(asset=>asset.id==='sky-district-lod-H-08'));
   assert.ok(api.assets.every(asset=>!api.world.parkScope.closedRegionIds.includes(asset.id)));
+  assert.equal(api.world.photoProps,undefined);
+  assert.equal(api.world.paradeCast,undefined);
+  assert.equal(api.world.indoorResidents?.length??0,0);
+  const activeStaff=api.npcs.filter(npc=>npc.visibleNPC&&npc.serviceCastId);
+  const staffArt=new Map(api.world.parkServiceCast.characters.map(character=>[character.id,character.assetId]));
+  assert.deepEqual(new Set(activeStaff.map(npc=>npc.serviceCastId)),new Set(staffArt.keys()));
+  assert.deepEqual(new Set(api.assets.filter(asset=>asset.id.startsWith('parade-cast-')).map(asset=>asset.id)),new Set(staffArt.values()));
+  assert.equal(activeStaff.length,19);
+  assert.equal(activeStaff.filter(npc=>npc.role==='room-host').length,11);
+  assert.ok(activeStaff.some(npc=>npc.role==='guide')&&activeStaff.some(npc=>npc.role==='park-guide'));
+  assert.deepEqual(api.npcs.filter(npc=>npc.serviceAvatar).map(npc=>[npc.id,npc.serviceAvatar]),[['park-wardrobe-host','slime-alchemist']]);
+  assert.equal(activeStaff.filter(npc=>npc.role==='ride-ticket').length,5);
+  assert.ok(api.assets.every(asset=>!asset.id.startsWith('user-photo-')));
+  assert.ok(api.worldColliders.every(collider=>!collider.id?.startsWith('user-photo:')));
+  assert.ok(api.world.park.destinations.some(destination=>destination.id==='photo'));
   const closedUrl='/assets/world-v1/k-delivery-01/sky-island-H-08.glb';
   const closedAsset=await fetch(`http://127.0.0.1:${app.port}${closedUrl}`,{method:'HEAD'});
   assert.equal(closedAsset.status,404);
+  const activeStaffAsset=api.assets.find(asset=>asset.id===staffArt.get('halloween-mayor'));
+  assert.equal((await fetch(`http://127.0.0.1:${app.port}${activeStaffAsset.url}`,{method:'HEAD'})).status,200);
 
   const environment=getWorldEnvironment({colliders:api.worldColliders,walkSurfaces:api.walkSurfaces,
     dayColliders:api.dayColliders,dayWalkSurfaces:api.dayWalkSurfaces},'day');
@@ -93,4 +114,28 @@ test('main park scopes downloads, land/water/flight movement and destination ent
     assert.ok(!player().action,destination);
   }
   assert.equal(player().travelEpoch,openDestinations.length);
+  const roomStaff=activeStaff.find(npc=>npc.id==='room-host:main-street-clockwork');
+  assert.ok((await request({type:'interact',npcId:roomStaff.id})).some(reply=>reply.type==='notice'&&/走进房间/.test(reply.message)));
+  const afterTravel={...player().position};
+  player().position={...roomStaff.position};
+  assert.ok((await request({type:'interact',npcId:roomStaff.id})).some(reply=>reply.type==='dialogue'&&reply.npcId===roomStaff.id&&/工作台/.test(reply.line)));
+  player().position=afterTravel;
+  // An indoor target used to bypass the daytime lock in the main park.
+  await request({type:'host',action:'day'});
+  player().indoorGamesG={targets:[{position:{...player().position}}]};
+  for(const kind of ['cast','giant']){
+    const replies=await request({type:'action',kind,element:'lightning'});
+    assert.equal(replies.some(m=>m.type==='notice'||m.type==='action'),false);
+    assert.ok(!player().action);
+  }
+  delete player().indoorGamesG;
+  await request({type:'host',action:'night'});
+  for(const element of ['fire','water','lightning','ice','shadow']){
+    const replies=await request({type:'action',kind:'cast',element});
+    assert.ok(replies.some(m=>m.type==='action'&&m.action.kind==='element-'+element),element);
+    time+=4;app.tick();
+  }
+  await request({type:'host',action:'day'});
+  await request({type:'action',kind:'broom'});
+  assert.equal(player().action?.kind,'broom-takeoff');
 });

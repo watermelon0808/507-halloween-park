@@ -8,8 +8,8 @@ import {beatsBossLandlord, classifyBossLandlord, isBossMahjongWin, makeLandlordD
 
 const rankCard=(rank,suit=0)=>suit*13+rank-2;
 
-function fixture(initial=100) {
-  const table=createParkBoss({random:()=>.42});
+function fixture(initial=100,random=()=>.42) {
+  const table=createParkBoss({random});
   const accounts=new Map([['red',initial],['blue',initial],['green',initial]]);
   let time=1,charged=0;
   const charge=(ids,amount)=>{
@@ -46,6 +46,47 @@ test('Boss auto-starts with the required seats; validates all points together an
   assert.equal(f.join('green','blackjack').ok,false);
   assert.equal(f.chargeCount(),1);
   assert.deepEqual([...f.accounts.values()],[0,0,100]);
+});
+
+test('announced Gomoku bonus can be cancelled from the visitors normal turn',()=>{
+ const f=fixture();f.join('red','gomoku');
+ for(const [row,col] of [[0,0],[0,14],[14,0]]){
+  f.act('red','place',{row,col});f.next();
+ }
+ const before=f.view().table;
+ assert.equal(before.turnId,'red');
+ assert.ok(before.powerMark&&before.powerCue.includes('标记'));
+ assert.equal(f.act('red','place',before.powerMark).ok,true);
+ f.next();
+ const after=f.view().table;
+ assert.equal(after.powerUsed,true);
+ assert.equal(after.powerMark,undefined);
+ assert.equal(after.board.flat().filter(x=>x===2).length-before.board.flat().filter(x=>x===2).length,1);
+ assert.match(after.notice,/封住/);
+});
+
+test('ordinary tables never grant a bonus, and a Boss poker redraw must keep a weaker card',()=>{
+ const ordinary=fixture(100,()=>.7);
+ ordinary.join('red','gomoku');
+ for(const [row,col] of [[0,0],[0,14],[14,0],[14,14]]){
+  ordinary.act('red','place',{row,col});ordinary.next();
+ }
+ assert.equal(ordinary.view().table.powerMark,undefined);
+ assert.match(ordinary.view().table.powerCue,/普通局/);
+ assert.equal(ordinary.view().table.board.flat().filter(x=>x===2).length,4);
+ const f=fixture();f.join('red','holdem');f.join('blue','holdem');
+ const table=f.table.tables.get('holdem'),boss=table.seats.at(-1);
+ let guard=0;
+ while(table.street<2&&++guard<20){
+  if(table.turnId===boss.id)f.next();
+  else f.act(table.turnId,table.raised?'call':'check');
+ }
+ assert.match(f.view().table.powerCue,/盲换预告/);
+ boss.cards[0]=rankCard(9);table.deck[table.deck.length-1]=rankCard(2);
+ while(table.turnId!==boss.id)f.act(table.turnId,table.raised?'call':'check');
+ f.next();
+ assert.equal(table.powerUsed,true);assert.equal(boss.cards[0],rankCard(2));
+ assert.deepEqual(f.view().table.seats.at(-1).cards,['背面','背面']);
 });
 
 test('Gomoku rejects invalid positions and wrong turns, applies the Boss power, and cleans disconnected tables',()=>{
@@ -181,6 +222,20 @@ test('closed-hand Mahjong supports seven pairs and suited groups and never seque
   assert.equal(isBossMahjongWin([...regular.slice(0,9),27,28,29,32,32]),false);
   assert.equal(isBossMahjongWin([...regular.slice(0,9),7,8,9,32,32]),false);
   assert.equal(new Set(makeMahjongDeck(()=>.37)).size,34);
+});
+
+test('the special Mahjong draw cannot take an immediate win from the second tile',()=>{
+ const f=fixture();f.join('red','mahjong');f.join('blue','mahjong');f.join('green','mahjong');
+ const table=f.table.tables.get('mahjong'),boss=table.seats.at(-1);
+ boss.cards=[0,1,2,9,10,11,18,19,20,27,27,27,32];
+ table.turnId='green';table.deck=Array(60).fill(15);table.deck.push(32,24);
+ for(const seat of table.seats.slice(0,3))seat.cards=[0,1,4,5,8,10,12,15,17,19,21,23,25];
+ table.seats[2].cards.push(31);
+ assert.match(f.view().table.powerCue,/探牌预告/);
+ assert.ok(isBossMahjongWin([...boss.cards,32]));
+ assert.equal(f.act('green','discard',{index:13}).ok,true);
+ assert.equal(table.turnId,boss.id);assert.ok(table.powerUsed);
+ assert.equal(isBossMahjongWin(boss.cards),false);assert.ok(boss.cards.includes(24));assert.equal(table.deck[0],32);
 });
 
 test('Mahjong reserves three seats, hides other hands, validates discard and awards the right claim',()=>{

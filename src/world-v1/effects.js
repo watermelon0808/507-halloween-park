@@ -21,6 +21,13 @@ export const ELEMENT_TIMINGS = Object.freeze({
   shadow: Object.freeze({ windup: .9, active: 1.4, recovery: .5 }),
 });
 const PALETTE = { fire: [1, .23, .025], water: [.08, .58, .9], lightning: [.6, .74, 1], ice: [.32, .8, 1], shadow: [.34, .09, .65] };
+const IMPACT_STYLE = {
+  fire:      { decalLife:.82, radius:1.32, drag:1.0, gravity:-.85, life:1.15, speedScale:.70 },
+  water:     { decalLife:.86, radius:1.62, drag:.95, gravity:8.5, life:.85, speedScale:.90 },
+  lightning: { decalLife:.56, radius:1.45, drag:1.5, gravity:3, life:1.21, speedScale:1 },
+  ice:       { decalLife:1.08, radius:1.26, drag:1.35, gravity:7.6, life:.64, speedScale:.96 },
+  shadow:    { decalLife:.8, radius:1.42, drag:2.6, gravity:-.15, life:.73, speedScale:.55 },
+};
 export function vfxHash(value) {
   let n = 2166136261;
   for (const c of String(value)) n = Math.imul(n ^ c.charCodeAt(0), 16777619);
@@ -66,7 +73,29 @@ const particleVertex = `
     if(uKind==0.)p.y+=q*q*.8;
     if(uKind==1.)p.y-=q*q*.7;
     if(uKind==4.){p.x*=.6+.4*sin(q*18.-uAge*9.);p.y*=.6+.4*cos(q*17.-uAge*7.);}
-    if(uPhase<.5){radius=.12+(.6-aRandom.z*.4)*uWeight;p=vec3(cos(a)*radius,sin(a)*radius,.15+aRandom.z*.2);}
+    if(uPhase<.5){
+      float t=fract(aRandom.x+uAge*.95);
+      if(uKind==0.){
+        radius=(.06+.12*aRandom.z)*(1.-.72*t);
+        p=vec3(cos(a)*radius,sin(a)*radius+.20*t,.16+.08*t);
+      }else if(uKind==1.){
+        float curl=aRandom.y*6.283185+t*3.6;
+        radius=.045+.15*(1.-t);
+        p=vec3(cos(curl)*radius,sin(curl)*radius,-.06+.38*t);
+      }else if(uKind==3.){
+        float facet=floor(aRandom.y*6.)*1.047198;
+        radius=.045+.19*(1.-t);
+        p=vec3(cos(facet)*radius,sin(facet)*radius,.13+.18*t);
+      }else if(uKind==4.){
+        float vortex=aRandom.y*6.283185-t*4.;
+        radius=.035+.21*(1.-t)*(1.-t);
+        p=vec3(cos(vortex)*radius,sin(vortex)*radius,.12+.10*t);
+      }else{
+      float turn=fract(aRandom.x+uAge*1.25),coil=aRandom.y*6.283185+turn*2.9;
+      radius=mix(.32,.035,turn)*mix(1.,.38,uWeight);
+      p=vec3(cos(coil)*radius,sin(coil)*radius,.13+turn*.11);
+      }
+    }
     vAlpha=uWeight*(.3+.6*(1.-q));
     vColor=uKind==0.?mix(vec3(1.,.07,.005),vec3(1.,.65,.12),1.-q):uKind==1.?vec3(.08,.55,.86):uKind==2.?vec3(.65,.77,1.):uKind==3.?vec3(.3,.75,1.):vec3(.3,.06,.58);
     vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;
@@ -222,37 +251,103 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     if(!orient(slot,e.direction))return false;
     if(finite(e.position))slot.group.position.copy(e.position);if(e.seq!==undefined)slot.seq=e.seq;slot.hasHit=false;return true;
   }
+  function getCastOrigin(actionId,out) {
+    const slot=activeSlots.find(s=>s.id===actionId);
+    return slot?.getOrigin?slot.getOrigin(out):null;
+  }
   function fireworks(e) {
     if(disposed||!e||!String(e.id??'')||!Number.isFinite(e.startAt)||!finite(e.position)||seen.has('show:'+e.id))return false;
-    const started=performance.now();score=buildFireworkScore({seed:e.seed??e.id,duration:e.duration,span:e.span,quality},fwBuffers);cpu.scoreBuild=performance.now()-started;show={id:String(e.id),startAt:e.startAt};
+    const started=performance.now();score=buildFireworkScore({seed:e.seed??e.id,duration:e.duration,span:e.span,quality,continuous:e.continuous===true},fwBuffers);cpu.scoreBuild=performance.now()-started;show={id:String(e.id),startAt:e.startAt};
     const names={position:'position',velocity:'aVelocity',color:'color',timing:'aTiming',shape:'aShape'};
     for(const [key,name]of Object.entries(names)){const a=fwGeometry.attributes[name];a.clearUpdateRanges();a.addUpdateRange(0,score.count*a.itemSize);a.needsUpdate=true;}
     fwGeometry.setDrawRange(0,0);fw.position.copy(e.position);fireworkTrails.position.copy(e.position);trailGeometry.userData.windowStart=-1;trailGeometry.instanceCount=0;remember('show:'+e.id,e.startAt+score.duration+8);return true;
   }
   // A bounded impact pool also uses the ballistic GPU shader. It is only fed
   // confirmed hit events; no fabricated hit at the tip of a cosmetic stream.
+  const contactGeometry=own(new THREE.PlaneGeometry(2,2));
+  const contactFragment=`
+    uniform float uTime,uSeed,uGain,uKind;varying vec2 vGround;
+    void main(){
+      float r=length(vGround),a=atan(vGround.y,vGround.x+.00001);
+      float life=1.-smoothstep(.03,.56,uTime);
+      float grain=sin(13.*r+uSeed+a)*.7+sin(36.*r+a*2.)*.26;
+      float vein=pow(max(0.,cos(7.*a+uSeed+grain)),14.);
+      float edge=(1.-smoothstep(.45,.98,r))*smoothstep(0.,.09,r);
+      float spread=smoothstep(r-.08,r+.08,.23+uTime*4.);
+      vec3 color=vec3(.15,.32,.76)*exp(-r*r*6.)+
+        vec3(.44,.62,1.18)*vein*edge*spread+vec3(.62,.84,1.)*exp(-r*r*150.);
+      if(uKind==0.){
+        life=1.-smoothstep(.08,.82,uTime);
+        float ash=.55+.35*sin(a*4.+grain)+.1*sin(a*11.);
+        color=mix(vec3(.60,.045,.004),vec3(1.64,.58,.035),exp(-r*3.))
+          *ash*(1.-smoothstep(.18,.87,r))*exp(-uTime*.9);
+      }else if(uKind==1.){
+        life=1.-smoothstep(.12,.86,uTime);
+        float wave=r-(uTime*1.30+.06);
+        float ripple2=wave+.18;
+        float ripples=exp(-wave*wave*400.)+.45*exp(-ripple2*ripple2*520.);
+        color=vec3(.16,.63,.92)*ripples*(.82+.18*sin(a*6.+grain))+vec3(.01,.14,.22)*exp(-r*r*5.);
+      }else if(uKind==3.){
+        life=1.-smoothstep(.19,1.08,uTime);
+        float facet=pow(.5+.5*cos(6.*a+uSeed*.2),15.);
+        float needles=facet+pow(.5+.5*cos(12.*a+uSeed*.4+11.*r),20.)*.50;
+        color=(vec3(.035,.18,.27)*exp(-r*r*4.)+vec3(.48,.90,1.1)*needles)
+          *smoothstep(r-.09,r+.09,min(.93,.10+uTime*3.5));
+      }else if(uKind==4.){
+        life=1.-smoothstep(.12,.80,uTime);
+        float radius=max(.08,.80-uTime*.76),fold=.5+.5*cos(3.*a+r*19.+uTime*3.);
+        float rim=r-radius;
+        color=vec3(.45,.055,.72)*(exp(-rim*rim*130.)+.52*fold*exp(-r*r*4.));
+      }
+      gl_FragColor=vec4(color,life*life*uGain*(1.-smoothstep(.74,1.,r)));
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`;
   for(let i=0;i<12;i++){
     const g=own(new THREE.BufferGeometry()),count=128;
     for(const[name,size]of[['position',3],['aVelocity',3],['color',3],['aTiming',4],['aShape',3]])g.setAttribute(name,new THREE.BufferAttribute(new Float32Array(count*size),size).setUsage(THREE.DynamicDrawUsage));
     for(let j=0;j<count;j++)g.attributes.aShape.setXYZ(j,.075,.55,0);
-    g.attributes.position.setUsage(THREE.StaticDrawUsage);g.attributes.aShape.setUsage(THREE.StaticDrawUsage);g.setDrawRange(0,count);
-    const m=own(shader(sparkVertex,sparkFragment,{uTime:{value:0},uScale:{value:700},uMaxSize:{value:7},uGain:{value:.65}}));
-    const p=new THREE.Points(g,m);p.frustumCulled=false;p.visible=false;root.add(p);impacts.push({g,m,p,active:false,activeIndex:-1});
+    g.attributes.aShape.setUsage(THREE.StaticDrawUsage);g.setDrawRange(0,count);
+    const m=own(shader(sparkVertex,sparkFragment,{uTime:{value:0},uScale:{value:700},uMaxSize:{value:7},uGain:{value:reducedMotion?.35:.65}}));
+    const p=new THREE.Points(g,m);p.frustumCulled=false;p.visible=false;root.add(p);
+    const surface=own(new THREE.ShaderMaterial({
+      uniforms:{uTime:m.uniforms.uTime,uSeed:{value:0},uGain:{value:reducedMotion?.28:.66},uKind:{value:0}},
+      vertexShader:'varying vec2 vGround;void main(){vGround=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+      fragmentShader:contactFragment,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-1,
+      blending:THREE.AdditiveBlending
+    }));
+    const contact=new THREE.Mesh(contactGeometry,surface);contact.name='lightning-contact-spill';contact.visible=false;p.add(contact);
+    impacts.push({g,m,p,contact,hasContact:false,active:false,activeIndex:-1});
   }
   function impact(e) {
     if(disposed||!e||!String(e.id??'')||!finite(e.position)||!Number.isFinite(e.startAt)||!Object.hasOwn(PALETTE,e.element)||seen.has('hit:'+e.id))return false;
     const s=impacts.find(x=>!x.active||x.startAt+1.4<=clock);if(!s)return false;
     activate(activeImpacts,s);s.startAt=e.startAt;s.p.position.copy(e.position);const h=vfxHash(e.id),c=PALETTE[e.element];
     const normal=finite(e.normal)&&Math.hypot(e.normal.x,e.normal.y,e.normal.z)>1e-8?aimVector.copy(e.normal).normalize():null;
+    s.hasContact=!!normal&&!e.targetId;
+    const kind=ELEMENT_KIND[e.element];
+    s.contact.name=e.element+'-contact-spill';
+    const style=IMPACT_STYLE[e.element];s.contactLife=style.decalLife;
+    s.contact.material.uniforms.uKind.value=kind;
+    s.contact.visible=false;
+    if(s.hasContact){
+      s.contact.quaternion.setFromUnitVectors(forward,normal);s.contact.position.copy(normal).multiplyScalar(.022);
+      if(finite(e.contact))s.contact.position.add(e.contact).sub(e.position);
+      s.contact.scale.setScalar(style.radius);s.contact.material.uniforms.uSeed.value=rand(h,3)*TAU;
+    }
     const recolor=s.element!==e.element;s.element=e.element;
+    const {drag,gravity,life,speedScale}=style;
     for(let i=0;i<128;i++){
-      const yy=rand(h,i*3)*2-1,a=rand(h,i*3+1)*TAU,rr=Math.sqrt(1-yy*yy),speed=2+rand(h,i*3+2)*6;
+      const yy=rand(h,i*3)*2-1,a=rand(h,i*3+1)*TAU,rr=Math.sqrt(1-yy*yy),speed=(2+rand(h,i*3+2)*6)*speedScale;
       let vx=Math.cos(a)*rr*speed,vy=yy*speed,vz=Math.sin(a)*rr*speed;
       if(normal){const dot=vx*normal.x+vy*normal.y+vz*normal.z;if(dot<0){vx-=2*dot*normal.x;vy-=2*dot*normal.y;vz-=2*dot*normal.z;}}
-      s.g.attributes.aVelocity.setXYZ(i,vx,vy,vz);
-      if(recolor)s.g.attributes.color.setXYZ(i,c[0],c[1],c[2]);s.g.attributes.aTiming.setXYZW(i,0,1.1+rand(h,i)*.3,1.5,3);
+      // Shadow motes fold back towards the contact point from an outer shell.
+      const originRadius=kind===4?.22+.68*rand(h,i+33):0;
+      s.g.attributes.position.setXYZ(i,vx/speed*originRadius,vy/speed*originRadius,vz/speed*originRadius);
+      s.g.attributes.aVelocity.setXYZ(i,kind===4?-vx:vx,kind===4?-vy:vy,kind===4?-vz:vz);
+      if(recolor)s.g.attributes.color.setXYZ(i,c[0],c[1],c[2]);s.g.attributes.aTiming.setXYZW(i,0,life*(.78+.22*rand(h,i)),drag,gravity);
     }
-    s.g.attributes.aVelocity.needsUpdate=s.g.attributes.aTiming.needsUpdate=true;if(recolor)s.g.attributes.color.needsUpdate=true;
+    s.g.attributes.position.needsUpdate=s.g.attributes.aVelocity.needsUpdate=s.g.attributes.aTiming.needsUpdate=true;if(recolor)s.g.attributes.color.needsUpdate=true;
     const castSlot=slots.find(x=>x.active&&x.id===String(e.actionId));if(castSlot){castSlot.hit.copy(e.position);castSlot.hasHit=true;castSlot.hitAt=e.startAt;}
     remember('hit:'+e.id,e.startAt+1.4);return true;
   }
@@ -260,7 +355,7 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     if(disposed||!Number.isFinite(time))return;const started=profiling?performance.now():0;clock=time;
     const camera=context?.camera,viewportHeight=context?.viewportHeight??(globalThis.innerHeight||900);
     if(camera?.isPerspectiveCamera)scale=viewportHeight/(2*Math.tan(camera.fov*Math.PI/360));
-    fw.visible=!!show&&time>=show.startAt&&time<show.startAt+score.duration+6;
+    fw.visible=context?.night!==false&&!!show&&time>=show.startAt&&time<show.startAt+score.duration+6;
     if(show){const elapsed=time-show.startAt;fireworkDrawWindow(score,elapsed,fireworkWindow);fwGeometry.setDrawRange(fireworkWindow.start,fireworkWindow.count);fw.visible&&=fireworkWindow.count>0;fwMaterial.uniforms.uTime.value=elapsed;fwMaterial.uniforms.uScale.value=scale;updateFireworkTrailWindow(trailGeometry,score,fireworkWindow);trailMaterial.uniforms.uTime.value=elapsed;trailMaterial.uniforms.uScale.value=scale;trailMaterial.uniforms.uViewport.value.set(context?.viewportWidth??globalThis.innerWidth??1440,viewportHeight);}fireworkTrails.visible=fw.visible;
     for(let i=0;i<activeSlots.length;){
       const s=activeSlots[i];if(time>=s.endAt){s.group.visible=false;s.getOrigin=s.getDirection=null;release(activeSlots,s);continue;}i++;
@@ -284,7 +379,7 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
       s.ring.scale.setScalar(s.projectileDriven?(phase===0?.06+progress*.07:.13+.08*clamp(releaseAge/.22)):(phase===0?.16+progress*.26:.42+Math.sin(u.uAge.value*5)*.02));s.ring.rotation.z=u.uAge.value*(s.element==='shadow'?-1:1);s.ring.material.opacity=runeOpacity;
       s.group.userData.phase=PHASE_NAMES[phase];
     }
-    for(let i=0;i<activeImpacts.length;){const s=activeImpacts[i],age=time-s.startAt;if(age>=1.4){s.p.visible=false;release(activeImpacts,s);continue;}i++;s.p.visible=age>=0;if(s.p.visible){s.m.uniforms.uTime.value=age;s.m.uniforms.uScale.value=scale;}}
+    for(let i=0;i<activeImpacts.length;){const s=activeImpacts[i],age=time-s.startAt;if(age>=1.4){s.p.visible=false;release(activeImpacts,s);continue;}i++;s.p.visible=age>=0;s.contact.visible=s.hasContact&&age>=0&&age<s.contactLife;if(s.p.visible){s.m.uniforms.uTime.value=age;s.m.uniforms.uScale.value=scale;}}
     if(profiling){cpu.last=performance.now()-started;cpu.total+=cpu.last;cpu.max=Math.max(cpu.max,cpu.last);cpu.frames++;}
   }
   function cancelActor(actorId,actionId) { if(actionId!==undefined)remember('cast:'+actionId,Infinity);for(let i=activeSlots.length-1;i>=0;i--){const s=activeSlots[i];if((actorId!==undefined&&s.actorId===actorId)||(actionId!==undefined&&s.id===String(actionId))){s.group.visible=false;s.getOrigin=s.getDirection=null;release(activeSlots,s);}} }
@@ -322,8 +417,13 @@ export function createWorldEffects(scene, { quality = 'high', reducedMotion = gl
     try{await renderer.compileAsync(warm,camera,scene);prewarmed=true;}finally{warm.clear();}
   }
   function setProfiling(value){profiling=!!value;cpu.frames=0;cpu.last=cpu.total=cpu.max=0;}
-  function getStats(){let casts=0,hits=0;for(const s of activeSlots)if(s.group.visible)casts++;for(const s of activeImpacts)if(s.p.visible)hits++;return {quality,actorCapacity:q.actors,particleCapacity:q.actors*q.particles,fireworkCapacity:q.fireworks,fireworkParticles:score?.count||0,fireworkScoreParticles:score?.count||0,visibleFireworkParticles:fw.visible?fwGeometry.drawRange.count:0,fireworkDrawStart:fwGeometry.drawRange.start,shells:score?.shells.length||0,activeCasts:casts,activeImpacts:hits,queuedCasts:activeSlots.length,queuedImpacts:activeImpacts.length,drawCallCeiling:q.actors*4+14+launchers.length*3,dynamicLights:0,requestedLightLimit:maxLights,reducedMotion,blenderArtLoaded:!!art.fire,prewarmed,profilingEnabled:profiling,updateCpuMs:cpu.last,updateCpuMeanMs:cpu.frames?cpu.total/cpu.frames:0,updateCpuMaxMs:cpu.max,profiledUpdates:cpu.frames,fireworkScoreBuildCpuMs:cpu.scoreBuild};}
+  function setReducedMotion(value){
+    reducedMotion=!!value;
+    fwMaterial.uniforms.uGain.value=reducedMotion?.55:1.15;trailMaterial.uniforms.uGain.value=reducedMotion?.5:1.1;
+    for(const s of impacts){s.contact.material.uniforms.uGain.value=reducedMotion?.28:.66;s.m.uniforms.uGain.value=reducedMotion?.35:.65;}
+  }
+  function getStats(){let casts=0,hits=0;for(const s of activeSlots)if(s.group.visible)casts++;for(const s of activeImpacts)if(s.p.visible)hits++;return {quality,actorCapacity:q.actors,particleCapacity:q.actors*q.particles,fireworkCapacity:q.fireworks,fireworkParticles:score?.count||0,fireworkScoreParticles:score?.count||0,visibleFireworkParticles:fw.visible?fwGeometry.drawRange.count:0,fireworkDrawStart:fwGeometry.drawRange.start,shells:score?.shells.length||0,activeCasts:casts,activeImpacts:hits,queuedCasts:activeSlots.length,queuedImpacts:activeImpacts.length,drawCallCeiling:q.actors*4+26+launchers.length*3,dynamicLights:0,requestedLightLimit:maxLights,reducedMotion,blenderArtLoaded:!!art.fire,prewarmed,profilingEnabled:profiling,updateCpuMs:cpu.last,updateCpuMeanMs:cpu.frames?cpu.total/cpu.frames:0,updateCpuMaxMs:cpu.max,profiledUpdates:cpu.frames,fireworkScoreBuildCpuMs:cpu.scoreBuild};}
   function dispose(){if(disposed)return;reset();disposed=true;root.removeFromParent();for(const x of owned)x.dispose?.();root.clear();seen.clear();}
-  return {root,cast,aim,impact,fireworks,cancelActor,reset,update,loadArt,placeLauncher,getLaunchSites,getFireworkCues,prewarm,setProfiling,getStats,dispose};
+  return {root,cast,aim,impact,fireworks,cancelActor,reset,update,loadArt,placeLauncher,getLaunchSites,getFireworkCues,getCastOrigin,prewarm,setProfiling,setReducedMotion,getStats,dispose};
 }
 export const createWorldV1Effects = createWorldEffects;

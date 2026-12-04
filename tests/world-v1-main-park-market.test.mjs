@@ -1,18 +1,86 @@
 import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import test from 'node:test';
+import {mkdtemp,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {setImmediate as nextTurn} from 'node:timers/promises';
 import {WebSocket} from 'ws';
 import {createWorldV1Server} from '../world-v1-server.mjs';
 import {readWorldCatalog} from './world-v1-api-fixture.mjs';
+import {ghostReachOrigin,sampleCatchableGhost} from '../src/world-v1/ghost-capture.js';
+import {getWorldEnvironment} from '../src/world-v1/environment.js';
+import {traceWorldRay} from '../src/world-v1/game-rules.js';
 
-test('main park shares pickups, charges rides once, and starts a private Boss match for two visitors',async t=>{
+test('two real WebSockets receive a paid win once, can play again and recover it from a reopened wallet database',async t=>{
+ const directory=await mkdtemp(join(tmpdir(),'park-wallet-test-'));
  let time=1.79e9;
- const app=await createWorldV1Server({host:'127.0.0.1',port:0,parkScope:'main',now:()=>time});
- t.after(()=>app.close());
+ const options={host:'127.0.0.1',port:0,parkScope:'main',now:()=>time,walletDb:join(directory,'wallets.sqlite')};
+ let app=await createWorldV1Server(options);
+ t.after(async()=>{await app.close();await rm(directory,{recursive:true,force:true});});
  const api=await readWorldCatalog(app.port);
- const host=api.npcs.find(npc=>npc.id==='park-boss:host');
- const roomName='MARKET_TEST';
- async function enter(name,token){
+ const steward=api.npcs.find(n=>n.id==='park-boss:host');
+ const name='BOSS_PAYOUT_TEST';
+ const visitors=[await marketSocket(t,app,name,'Alice'),await marketSocket(t,app,name,'Bo')];
+ const room=app.rooms.get(name);
+ for(const visitor of visitors)room.players.get(visitor.welcome.id).position={...steward.position};
+ async function snapshot(){app.tick();await Promise.all(visitors.map(v=>v.send({type:'ping'})));}
+ async function blackjack(seed){
+  let n=seed;
+  room.boss.random=()=>((n=Math.imul(1664525,n)+1013904223>>>0)/2**32);
+  for(const v of visitors)await v.send({type:'park-boss',action:'join',gameId:'blackjack'});
+  await snapshot();
+  for(let i=0;i<12;i++){
+   const table=visitors[0].latest().parkBoss.table;
+   if(table.status==='finished')return;
+   const acting=visitors.find(v=>v.welcome.id===table.turnId);
+   if(acting)await acting.send({type:'park-boss',action:'stand'});
+   time+=1;await snapshot();
+  }
+  assert.fail('dealer did not finish its real hand');
+ }
+ await blackjack(3);
+ for(const v of visitors){
+  const state=v.latest();
+  assert.equal(state.parkBalance,200);
+  assert.deepEqual(state.parkBoss.lastReceipt,{gameId:'blackjack',fee:100,amount:200,outcome:'win'});
+  assert.ok(!JSON.stringify(state.parkBoss).includes(v.welcome.parkWalletToken));
+  await v.send({type:'park-boss',action:'stand'});
+ }
+ await snapshot();assert.deepEqual(visitors.map(v=>v.latest().parkBalance),[200,200]);
+ time+=20;await snapshot();
+ await blackjack(2); // The two separate dealer comparisons produce a push and a loss.
+ assert.deepEqual(visitors.map(v=>v.latest().parkBalance),[200,100]);
+ assert.deepEqual(visitors.map(v=>v.latest().parkBoss.lastReceipt.outcome),['draw','loss']);
+ for(const v of visitors){const closed=once(v.socket,'close');v.socket.close();await closed;}
+ for(let i=0;i<50&&app.rooms.has(name);i++)await nextTurn();
+ assert.equal(app.rooms.has(name),false);
+ const token=visitors[0].welcome.parkWalletToken;
+ const returning=await marketSocket(t,app,name,'Returning',token);
+ assert.equal(returning.welcome.parkBalance,200);
+ assert.equal(returning.welcome.parkBoss.lastReceipt.amount,100);
+ const closed=once(returning.socket,'close');returning.socket.close();await closed;
+ await app.close();
+ const storeUrl=new URL('../src/world-v1/park-wallet-store.mjs',import.meta.url).href;
+ const recoveredByNewProcess=execFileSync(process.execPath,['--input-type=module','-e',`
+  import {readFileSync} from 'node:fs';
+  import {createParkWalletStore} from ${JSON.stringify(storeUrl)};
+  const [filename,name,token]=JSON.parse(readFileSync(0,'utf8'));
+  const store=createParkWalletStore(filename),room=store.room(name);
+  console.log(JSON.stringify([room.balances.get(token),room.receipts.get(token).outcome]));
+  store.close();`],{input:JSON.stringify([options.walletDb,name,token]),encoding:'utf8'});
+ assert.deepEqual(JSON.parse(recoveredByNewProcess),[200,'draw']);
+ app=await createWorldV1Server(options);
+ const recovered=await marketSocket(t,app,name,'After restart',token);
+ assert.equal(recovered.welcome.parkBalance,200);
+ assert.equal(recovered.welcome.parkBoss.lastReceipt.outcome,'draw');
+ const otherRoom=await marketSocket(t,app,'OTHER_ROOM','Independent',token);
+ assert.equal(otherRoom.welcome.parkBalance,100);
+ assert.notEqual(otherRoom.welcome.parkWalletToken,token);
+});
+
+async function marketSocket(t,app,roomName,name,token){
   const socket=new WebSocket(`ws://127.0.0.1:${app.port}/ws`);
   t.after(()=>socket.terminate());
   const messages=[];
@@ -38,6 +106,15 @@ test('main park shares pickups, charges rides once, and starts a private Boss ma
   const welcome=replies.find(message=>message.type==='welcome');
   return {socket,send,welcome,latest:()=>messages.findLast(message=>message.type==='state')};
  }
+
+test('main park shares pickups, charges rides once, and starts a private Boss match for two visitors',async t=>{
+ let time=1.79e9;
+ const app=await createWorldV1Server({host:'127.0.0.1',port:0,parkScope:'main',now:()=>time});
+ t.after(()=>app.close());
+ const api=await readWorldCatalog(app.port);
+ const host=api.npcs.find(npc=>npc.id==='park-boss:host');
+ const roomName='MARKET_TEST';
+ const enter=(name,token)=>marketSocket(t,app,roomName,name,token);
  const a=await enter('Alice'),b=await enter('Bo'),room=app.rooms.get(roomName);
  const ap=()=>room.players.get(a.welcome.id),bp=()=>room.players.get(b.welcome.id);
  const refresh=async()=>{app.tick();await a.send({type:'ping'});if(b.socket.readyState===WebSocket.OPEN)await b.send({type:'ping'});};
@@ -72,6 +149,7 @@ test('main park shares pickups, charges rides once, and starts a private Boss ma
  await refresh();
  assert.equal(a.latest().parkBalance,102);
 
+ room.economy.random=()=>.37;
  await a.send({type:'host',action:'night'});
  await refresh();
  time=room.economy.nextGhostAt+.01;
@@ -79,7 +157,24 @@ test('main park shares pickups, charges rides once, and starts a private Boss ma
  const ghost=a.latest().parkPickups.find(item=>item.kind==='ghost');
  assert.ok(ghost);
  move(ap(),ghost.position);
- assert.ok((await a.send({type:'interact',npcId:'park-pickup:'+ghost.id})).some(reply=>reply.message?.includes('+1')));
+ const origin=ghostReachOrigin(ap().position),nightEnvironment=getWorldEnvironment(api.environment,'night');
+ let shot;
+ for(let step=0;step<120;step++){
+  const sampleAt=time+step*.15,{center}=sampleCatchableGhost(ghost,sampleAt);
+  const aim={x:center.x-origin.x,y:center.y-origin.y,z:center.z-origin.z};
+  if(!traceWorldRay(origin,aim,Math.hypot(aim.x,aim.y,aim.z),nightEnvironment)){
+   shot={type:'interact',npcId:'park-pickup:'+ghost.id,aim,sampleAt};break;
+  }
+ }
+ assert.ok(shot,'the real flight path must offer a visible capture window from the street');
+ time=shot.sampleAt;
+ assert.ok(!(await a.send({...shot,aim:{x:-shot.aim.x,y:-shot.aim.y,z:-shot.aim.z}})).some(reply=>reply.message?.includes('+1')));
+ const receipts=await a.send(shot);
+ assert.ok(receipts.some(reply=>reply.type==='ghost-captured'&&reply.ghost.id===ghost.id),receipts.map(reply=>reply.message||reply.type).join(', '));
+ assert.ok(receipts.some(reply=>reply.message?.includes('+1')));
+ assert.equal(ap().action.kind,'contact');
+ move(bp(),ap().position);
+ assert.ok(!(await b.send(shot)).some(reply=>reply.message?.includes('+1')));
  await a.send({type:'host',action:'day'});
  await refresh();
  assert.equal(a.latest().parkBalance,103);

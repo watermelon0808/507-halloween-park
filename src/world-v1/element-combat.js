@@ -7,10 +7,17 @@ function targetKey(t){return(t.ownerId||'shared')+':'+t.id;}
 function allowed(projectile,target){return target.combattable!==false&&isWorldPoint(target.position)&&(!target.ownerId||target.ownerId===projectile.actorId)&&target.playerId!==projectile.actorId&&(target.arenaTeam==null||projectile.team!=null&&String(target.arenaTeam)!==String(projectile.team));}
 function collision(p,distance,targets,environment){
  let world=traceWorldRay(p.position,p.direction,distance,environment),best=world?{distance:world.distance,position:world.position,normal:world.normal,worldId:world.id}:null;
+ let hitRayOrigin=p.position;
  // The visible orb has volume: edge rays keep it from clipping a wall while
  // its centre narrowly misses. Terrain and authored solids use the same trace.
- for(const axis of['x','y','z'])for(const sign of[-1,1]){const o={...p.position,[axis]:p.position[axis]+p.radius*sign},h=traceWorldRay(o,p.direction,distance,environment);if(h&&(!best||h.distance<best.distance))best={distance:h.distance,position:add(p.position,p.direction,h.distance),normal:h.normal,worldId:h.id};}
- for(const t of targets){if(!allowed(p,t))continue;const d=sphereRay(p.position,p.direction,distance,t.position,(t.radius||.7)+p.radius);if(d!==null&&(!best||d<best.distance))best={distance:d,position:add(p.position,p.direction,d),normal:sub(p.position,t.position),target:t};}return best;
+ for(const axis of['x','y','z'])for(const sign of[-1,1]){const o={...p.position,[axis]:p.position[axis]+p.radius*sign},h=traceWorldRay(o,p.direction,distance,environment);if(h&&(!best||h.distance<best.distance)){hitRayOrigin=o;best={distance:h.distance,position:add(p.position,p.direction,h.distance),normal:h.normal,worldId:h.id};}}
+ for(const t of targets){if(!allowed(p,t))continue;const d=sphereRay(p.position,p.direction,distance,t.position,(t.radius||.7)+p.radius);if(d!==null&&(!best||d<best.distance))best={distance:d,position:add(p.position,p.direction,d),normal:sub(p.position,t.position),target:t};}
+ // Sample a real contact plane once, only for the winning static collision.
+ if(best&&!best.target){
+   const surface=traceWorldRay(hitRayOrigin,p.direction,distance,environment,true);
+   if(surface){best.contact=surface.contact;best.normal=surface.normal;}
+ }
+ return best;
 }
 function reaction(state,type,position,time,extra={}){const r={id:'reaction-'+(++state.serial),type,position:{...position},startAt:time,endAt:time+(type==='steam'?2.4:1.1),...extra};state.reactions.push(r);if(state.reactions.length>32)state.reactions.shift();return r;}
 function applyHit(state,p,t,position,time,result,{chain=false}={}){
@@ -25,7 +32,7 @@ function applyHit(state,p,t,position,time,result,{chain=false}={}){
  result.events.push({type:'impact',id:p.id+':'+t.id,actionId:p.actionId,actorId:p.actorId,targetId:t.playerId||t.id,element:p.element,position:{...position},startAt:time,normal:{x:-p.direction.x,y:-p.direction.y,z:-p.direction.z},reaction:event?.type});
  if(kind==='conduct'&&!chain){const candidates=result.targets.filter(o=>o.id!==t.id&&allowed(p,o)&&worldDistance(o.position,t.position)<5&&(state.statuses.get(targetKey(o))?.wetUntil||0)>time).sort((a,b)=>worldDistance(a.position,t.position)-worldDistance(b.position,t.position)).slice(0,2);for(const other of candidates){const direction=normalizeWorldDirection(sub(other.position,t.position)),wall=traceWorldRay(t.position,direction,worldDistance(t.position,other.position),result.environment);if(!wall||wall.distance>=worldDistance(t.position,other.position)-other.radius){applyHit(state,p,other,other.position,time,result,{chain:true});state.flashes.push({id:p.id+':chain:'+other.id,element:'lightning',origin:{...t.position},position:{...other.position},startAt:time,endAt:time+.3});}}}
 }
-function worldHit(p,hit,time,result){result.events.push({type:'impact',id:p.id+':world',actionId:p.actionId,actorId:p.actorId,element:p.element,position:hit.position,startAt:time,normal:hit.normal||{x:0,y:1,z:0}});}
+function worldHit(p,hit,time,result){result.events.push({type:'impact',id:p.id+':world',actionId:p.actionId,actorId:p.actorId,element:p.element,position:p.element==='lightning'&&hit.contact?hit.contact:hit.position,contact:hit.contact,startAt:time,normal:hit.normal||{x:0,y:1,z:0}});}
 export function advanceElementCombat(state,{time,players=new Map(),targets=[],environment={}}={}){
  const result={hits:[],events:[],targets,environment};if(!Number.isFinite(time)||time<state.time)return{hits:[],events:[]};
  state.flashes=state.flashes.filter(f=>f.endAt>time);state.reactions=state.reactions.filter(r=>r.endAt>time);
@@ -36,7 +43,7 @@ export function advanceElementCombat(state,{time,players=new Map(),targets=[],en
   const a=p.action;if(!a||typeof a.id!=='string'||!a.id.trim()||a.id.length>256||!Object.hasOwn(ELEMENT_PROJECTILES,a.element)||!Number.isFinite(a.effectAt)||a.cancelled||p.ride||!isWorldPoint(p.position)||state.seen.has(a.id)||time<a.effectAt||time>a.effectAt+.4)continue;const def=ELEMENT_PROJECTILES[a.element];state.seen.set(a.id,time+8);
   const direction=normalizeWorldDirection(a.direction??worldLookDirection(p.aimYaw??p.yaw,p.aimPitch??p.pitch));if(!direction)continue;
   const scale=p.giantUntil>time?3:1,origin={x:p.position.x,y:p.position.y+1.3*scale,z:p.position.z},at=Math.max(a.effectAt,time-.12),projectile={id:a.id+':orb',actionId:a.id,actorId:p.id,team:p.arena?.team==null?null:String(p.arena.team),travelEpoch:p.travelEpoch??0,element:a.element,origin,direction,position:{...origin},startAt:at,updatedAt:at,speed:def.speed,range:def.range,radius:def.radius,travelled:0,endAt:at+(Number.isFinite(def.speed)?def.range/def.speed:.3)};
-  if(a.element==='lightning'){const hit=collision(projectile,def.range,targets,environment),tip=hit?.position||add(origin,direction,def.range);state.flashes.push({id:projectile.id,element:'lightning',origin,position:tip,startAt:at,endAt:at+.3});if(hit?.target)applyHit(state,projectile,hit.target,tip,at,result);else if(hit)worldHit(projectile,hit,at,result);}
+  if(a.element==='lightning'){const hit=collision(projectile,def.range,targets,environment),tip=hit?.position||add(origin,direction,def.range);state.flashes.push({id:projectile.id,element:'lightning',origin,position:tip,startAt:at,endAt:at+.3,...(hit?.contact?{contact:hit.contact,normal:hit.normal}:{})});if(hit?.target)applyHit(state,projectile,hit.target,tip,at,result);else if(hit)worldHit(projectile,hit,at,result);}
   else if(state.projectiles.length<64)state.projectiles.push(projectile);
  }
  let start=Math.min(time,Math.max(state.time,time-2));while(start<time-1e-8){const end=Math.min(time,start+.05),moves=[];

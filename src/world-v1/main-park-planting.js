@@ -24,7 +24,7 @@ function candidatePositions() {
   return points;
 }
 
-export function installMainParkPlanting(scene) {
+export function installMainParkPlanting(scene, wardrobeBounds) {
   const raycaster = new Raycaster();
   const down = new Vector3(0, -1, 0);
 
@@ -56,6 +56,8 @@ export function installMainParkPlanting(scene) {
     const rand2 = (rand * 9301 + 49297) % 233280 / 233280;
     const x = nominalX + (rand - 0.5) * 0.5;
     const z = nominalZ + (rand2 - 0.5) * 0.5;
+    if (wardrobeBounds && x >= wardrobeBounds.minX - .25 && x <= wardrobeBounds.maxX + .25 &&
+        z >= wardrobeBounds.minZ - .25 && z <= wardrobeBounds.maxZ + .25) continue;
     raycaster.set(new Vector3(x, 14, z), down);
     const hit = raycaster.intersectObjects(meshes, false)[0];
     if (!hit) continue;

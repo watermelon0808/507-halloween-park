@@ -102,8 +102,48 @@ export function createCoasterRoute(){
   return frames;
 }
 
-export const MAIN_COASTER_CARS = ['car-coaster-00-00','car-coaster-00-01'];
+export const MAIN_COASTER_CARS = ['car-coaster-00-00','car-coaster-00-01','car-coaster-01-00','car-coaster-01-01','car-coaster-00-04'];
+// The first two passenger IDs stay at the original station markers. The
+// other four coaches straddle them on the straight platform; each hull is
+// 2.82 m long. Signed offsets are measured along the track, including loops.
+const carOffset = [0,-4.05,-8.10,4.05,8.10];
+const platformLengthScale=1.5;
+const platformNames=['Real covered station platform','Real covered station platform.001'];
+export function extendCoasterStation(scene){
+  for(const name of platformNames){
+    const deck=scene.getObjectByName(name.replaceAll(' ','_').replace('.',''));
+    if(deck)deck.scale.z=platformLengthScale;
+  }
+}
+
+function lengthenPlatform(surface){
+  if(!platformNames.includes(surface.id))return surface;
+  const vertices=surface.gameVertices;
+  const middle=new Vector3();
+  for(const point of vertices)middle.add(new Vector3(...point));
+  middle.divideScalar(vertices.length);
+  const axis=new Vector3(...vertices[1]).sub(new Vector3(...vertices[0])).normalize();
+  const gameVertices=vertices.map(point=>{
+    const v=new Vector3(...point),along=v.clone().sub(middle).dot(axis);
+    return v.addScaledVector(axis,along*(platformLengthScale-1)).toArray();
+  });
+  return {...surface,gameVertices};
+}
 export function removeOriginalCoasterTrack(scene){
+  const train=scene.getObjectByName('train-coaster-00');
+  const spare=scene.getObjectByName('train-coaster-01');
+  if(train&&spare){
+    for(const car of [...spare.children])train.add(car);
+    const fifth=scene.getObjectByName(MAIN_COASTER_CARS[1]).clone(true);
+    fifth.name=MAIN_COASTER_CARS[4];
+    fifth.traverse(node=>{
+      if(node===fifth)return;
+      if(/^(seat|eye)-coaster-0[23]$/.test(node.name))node.name=node.name.slice(0,-1)+(Number(node.name.at(-1))+6);
+      else if(node.name.startsWith('lap_bar')&&node.parent===fifth)node.name='lap_bar004';
+      else node.name=node.name.replace('car-coaster-00-01','car-coaster-00-04')+'-extra';
+    });
+    train.add(fifth);
+  }
   const discard=[];
   scene.traverse(object=>{
     if(object.name.startsWith('W1_ride-coaster__E2_')||object.name==='train-coaster-01')discard.push(object);
@@ -115,17 +155,41 @@ let course=null;
 function mainCoasterCourse(){
   if(course)return course;
   const frames=createCoasterRoute(),end=frames.at(-1);
-  const {x,y,z}=MAIN_COASTER_OFFSET;
-  const rearPosition=[REAR_START[0]+x,REAR_START[1]+y,REAR_START[2]+z];
-  const rear=frames.find(frame=>frame.position.every((coordinate,index)=>coordinate===rearPosition[index]));
-  return course={frames,duration:end.seconds,length:end.distance,carSpacing:end.distance-rear.distance};
+  return course={frames,duration:end.seconds,length:end.distance};
 }
 
-export function withCoasterPlayback(def){
+export function withCoasterPlayback(def,environment){
   if(!def?.trackAssetId)return def;
   const {duration}=mainCoasterCourse();
-  const seats=def.seats.filter(seat=>seat.index<4).map(({samples,...seat})=>seat);
-  return {...def,coasterRoute:true,duration,period:duration,seats};
+  const seats=Array.from({length:MAIN_COASTER_CARS.length*2},(_,index)=>({id:'seat-coaster-'+String(index).padStart(2,'0'),index}));
+  const hinges=[...def.hinges,{...def.hinges[1],name:'lap_bar.004'}];
+  const boarding={...def.boarding,boardableSeatIndices:seats.map(s=>s.index),paths:{},exitPaths:{}};
+  const start=new Vector3(),orientation=new Quaternion();
+  sampleCoasterCarPose(0,0,start,orientation);
+  // Follow the native stair/bridge all the way onto the platform. Stay on
+  // the covered deck until the door of the assigned coach is alongside it.
+  const door=boarding.path.at(-1);
+  const platform=def.walkSurfaces.find(s=>s.id===platformNames[0]).gameVertices;
+  const deckCenter=new Vector3();
+  for(const point of platform)deckCenter.add(new Vector3(...point));
+  deckCenter.divideScalar(platform.length);
+  const deckAxis=new Vector3(...platform[1]).sub(new Vector3(...platform[0])).normalize();
+  const innerSide=new Vector3(...platform[3]).sub(new Vector3(...platform[0])).normalize();
+  const center=new Vector3(),heading=new Quaternion();
+  for(let car=0;car<MAIN_COASTER_CARS.length;car++){
+    sampleCoasterCarPose(0,car,center,heading);
+    const delta=center.clone().sub(start);
+    const landing={x:door.x+delta.x,y:door.y+delta.y,z:door.z+delta.z};
+    const along=new Vector3(landing.x,landing.y,landing.z).sub(deckCenter).dot(deckAxis);
+    const lane=deckCenter.clone().addScaledVector(deckAxis,Math.max(-8.7,Math.min(8.7,along)));
+    const edge=lane.clone().addScaledVector(innerSide,.92);
+    const path=[...boarding.path.slice(0,-2),xyz(lane),xyz(edge),landing];
+    boarding.paths[car*2]=path;boarding.paths[car*2+1]=path;
+    const exitPath=[...path.slice(1).reverse(),boarding.exit];
+    boarding.exitPaths[car*2]=exitPath;boarding.exitPaths[car*2+1]=exitPath;
+  }
+  if(environment?.walkSurfaces)environment.walkSurfaces=environment.walkSurfaces.map(lengthenPlatform);
+  return {...def,coasterRoute:true,duration,period:duration,seats,hinges,boarding,walkSurfaces:def.walkSurfaces.map(lengthenPlatform)};
 }
 
 function sampleBetween(frames,value,key){
@@ -141,10 +205,11 @@ function sampleBetween(frames,value,key){
 
 const nextPosition=new Vector3(),nextRotation=new Quaternion();
 export function sampleCoasterCarPose(elapsed,carIndex,position,rotation){
-  const {frames,carSpacing,length,duration}=mainCoasterCourse();
+  const {frames,length,duration}=mainCoasterCourse();
   const timed=sampleBetween(frames,Math.max(0,Math.min(duration,elapsed)),'seconds');
-  const distance=timed.a.distance+(timed.b.distance-timed.a.distance)*timed.t-carIndex*carSpacing;
-  const segment=sampleBetween(frames,distance<0?distance+length:distance,'distance');
+  const distance=timed.a.distance+(timed.b.distance-timed.a.distance)*timed.t+carOffset[carIndex];
+  const wrapped=distance<0?distance+length:distance>=length?distance-length:distance;
+  const segment=sampleBetween(frames,wrapped,'distance');
   position.fromArray(segment.a.position).lerp(nextPosition.fromArray(segment.b.position),segment.t);
   rotation.fromArray(segment.a.quaternion).slerp(nextRotation.fromArray(segment.b.quaternion),segment.t);
 }

@@ -7,13 +7,16 @@ import { Writable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip, gzipSync } from 'node:zlib';
 import QRCode from 'qrcode';
-import { applyMainParkScope } from '../../src/world-v1/main-park-scope.js';
 import { MAIN_PARK_PACK_FILES, registerMainParkPacks } from '../../src/world-v1/main-park-layout.js';
+import { DAY_VISITOR_ACTION_ASSETS } from '../../src/world-v1/day-visitor-profiles.js';
+import { WARDROBE_GUESTS } from '../../src/world-v1/wardrobe-guests.js';
 import { cloudPayloadPath } from '../../tools/package-world-v1-cloud.mjs';
+import {createWorldV1Server} from '../../world-v1-server.mjs';
 
 const root = path.resolve(import.meta.dirname, '../..');
 const publicOrigin = 'https://denghaonan.cn';
-const room = 'MAIN507';
+// Keep the release link and its QR in the same default room as the public homepage.
+const room = 'CLASS507';
 const worldFile = 'assets/world-v1/world.json';
 const accessFile = 'assets/world-v1/preview/access.json';
 const qrFile = 'assets/world-v1/preview/join.png';
@@ -150,8 +153,8 @@ async function addScriptClosure(files) {
     files.add(relative);
     const source = (await fs.readFile(await runtimeFile(relative), 'utf8'))
       .replace(/\/\*[\s\S]*?\*\//g, '').replace(/^[ \t]*\/\/.*$/gm, '');
-    for (const [, endpoint] of source.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)['"](\.\.?\/[^'"\s]+)['"]/g)) {
-      const dependency = path.posix.normalize(path.posix.join(path.posix.dirname(relative), endpoint));
+    for (const [, endpoint] of source.matchAll(/(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)['"]((?:\.\.?\/|\/src\/)[^'"\s]+)['"]/g)) {
+      const dependency = path.posix.normalize(endpoint.startsWith('/') ? endpoint.slice(1) : path.posix.join(path.posix.dirname(relative), endpoint));
       if (!dependency.startsWith('src/') || !/\.[cm]?js$/.test(dependency)) {
         throw new Error('Unexpected game script dependency: ' + endpoint + ' in ' + relative);
       }
@@ -188,28 +191,95 @@ async function buildPackage(build, extras) {
   }
   registerMainParkPacks(world, rideDefs, parkPacks);
   const newParkModels = new Set(parkPacks.map(({asset})=>assetPath(asset.url)));
-  const scoped = applyMainParkScope({ world, assets: world.assets, rideDefs, npcs: [], layouts: {}, environment: {} });
-  const openAssetIds = new Set(scoped.assets.map(entry => entry.id));
+  // Build the exact catalogue used by the normal entrance, including retirements
+  // and ride registrations. Keep canonical indoor coordinates in the disk manifest:
+  // the live process translates rooms, staff and colliders together on startup.
+  const game=await createWorldV1Server({host:'127.0.0.1',port:0,parkScope:'main',walletDb:':memory:'});
+  let assets, highlandAccess, bossStatueUrl;
+  try{
+    const response=await fetch('http://127.0.0.1:'+game.port+'/api/world');
+    if(!response.ok)throw new Error('Main park catalogue could not be read');
+    const live=await response.json();
+    assets=live.assets;
+    highlandAccess=live.world.highlandExhibits?.access;
+    bossStatueUrl=live.world.parkMarket.court.statueUrl;
+  }finally{await game.close();}
+  const openAssetIds = new Set(assets.map(entry => entry.id));
   world.mainParkArchivedAssetIds = world.assets.filter(entry => !openAssetIds.has(entry.id)).map(entry => entry.id);
-  world.assets = scoped.assets;
+  world.assets = assets;
+  world.publicGameOrigin = publicOrigin;
   world.build = build;
   world.mainParkBuild = build;
+  const actionAsset = Object.entries(DAY_VISITOR_ACTION_ASSETS).find(([, file]) => extras.includes(file));
+  if (actionAsset) world.dayVisitorActionProfile = actionAsset[0];
 
+  const femaleVisitorModel = 'assets/world-v1/day-visitor/female-player.glb';
+  newParkModels.add(femaleVisitorModel);
   const modelFiles = new Set([
     ...world.assets.map(entry => assetPath(entry.url)),
     'assets/world-v1/vfx.glb',
     'assets/world-v1/main-park-boss/court.glb',
+    assetPath(bossStatueUrl),
     'assets/world-v1/main-park-boss/pickups.glb',
     'assets/park/skeleton-soldier.glb',
     'assets/park/broom-v1.glb',
     'assets/park/fishing-action-props.glb',
+    world.dayVisitorActionProfile ? DAY_VISITOR_ACTION_ASSETS[world.dayVisitorActionProfile] : 'assets/world-v1/day-visitor/player.glb',
+    femaleVisitorModel,
   ]);
   const files = new Set([
     'package.json', 'package-lock.json', 'src/world-v1/world.css', ridesPath, ...packFiles,
     'assets/world-v1/terrain-extra-colliders.json', 'assets/world-v1/main-park-boss/layout.json',
+    'assets/world-v1/park-ambience/credits.json',
+    'assets/world-v1/day-visitor/female-layout.json',
+    ...['park-day-birds','park-night-insects','park-lakeshore'].flatMap(name=>
+      ['ogg','m4a'].map(extension=>`assets/world-v1/park-ambience/${name}.${extension}`)),
     'src/world-v1/vendor/three-mesh-bvh-0.9.18/license.json',
     ...regions.map(id => 'assets/production/world-v1/regions/' + id + '/layout.json'),
   ]);
+  const entranceLayout='assets/world-v1/main-park-construction/entrance/layout.json';
+  const highlandLayout='assets/world-v1/main-park-construction/highland/layout.json';
+  for(const relative of [entranceLayout,highlandLayout]){
+    files.add(relative);
+    const layout=await readJson(await runtimeFile(relative));
+    const model=assetPath(layout.asset.url);
+    modelFiles.add(model);
+    newParkModels.add(model);
+  }
+  // Include browser derivatives and credits selected dynamically by the scene.
+  for (const file of ['face_landmarker.task','vision_bundle.mjs','layout.json','NOTICE.txt','LICENSE.txt',
+    'wasm/vision_wasm_internal.js','wasm/vision_wasm_internal.wasm',
+    'wasm/vision_wasm_nosimd_internal.js','wasm/vision_wasm_nosimd_internal.wasm']) {
+    files.add(`assets/world-v1/visitor-photo/${file}`);
+  }
+  for(const directory of ['entrance-004','street-004','highland-access-004','wardrobe-halloween','slime-cast','festival-visitors']){
+    const relative='assets/world-v1/'+directory;
+    if(directory==='highland-access-004' && !highlandAccess) continue;
+    for(const entry of await fs.readdir(path.join(root,relative),{recursive:true,withFileTypes:true})){
+      if(!entry.isFile())continue;
+      const file=path.relative(root,path.join(entry.parentPath,entry.name)).split(path.sep).join('/');
+      if(!/\.(?:glb|png|jpe?g|webp|json)$/.test(file))continue;
+      if(file.endsWith('.glb')){modelFiles.add(file);newParkModels.add(file);}
+      else files.add(file);
+    }
+  }
+  const exhibitLayout = 'assets/world-v1/entrance-exhibits/layout.json';
+  for (const guest of Object.values(WARDROBE_GUESTS)){
+    modelFiles.add('assets/world-v1/entrance-exhibits/'+guest.file);
+    if(guest.firstPersonFile)modelFiles.add('assets/world-v1/entrance-exhibits/'+guest.firstPersonFile);
+  }
+  const {stands} = await readJson(await runtimeFile(exhibitLayout));
+  files.add(exhibitLayout);
+  for (const stand of stands) {
+    for (const item of [...stand.variants, ...stand.accessories]) {
+      for (const file of item.lodFile ? [item.file, item.lodFile] : [item.file]) {
+        if (!/^[a-z0-9-]+\.glb$/.test(file)) {
+          throw new Error('Invalid entrance exhibit asset: ' + file);
+        }
+        modelFiles.add(assetPath(file, '/' + exhibitLayout));
+      }
+    }
+  }
   for (const relative of extras) {
     // Only the reviewed runtime avatar or its runtime dependencies may be
     // added. Authoring models, personal inputs and private review files stay out.

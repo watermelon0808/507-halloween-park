@@ -42,29 +42,31 @@ test('the authored boss sign exports visible gold lettering and collision withou
   assert.ok(header.minY-layout.origin[1] > 2.5);
 });
 
-test('the central boss is the approved 6 m hero standing on the deck socket', () => {
+test('the central boss is the 8 m hero derivative standing on the deck socket', () => {
   const data = {world: {park: {destinations: []}}, environment: {colliders: [], walkSurfaces: []}, rideDefs: {}, npcs: []};
   installMainParkMarket(data, layout);
   const court = data.world.parkMarket.court;
   // The retired 13 m memorial statue and its off-stage monumentPosition must not
   // be reachable from the normal game any more.
-  assert.equal(court.statueUrl, '/assets/world-v1/main-park-boss/hero-court-6m.glb');
+  assert.equal(court.statueUrl, '/assets/world-v1/main-park-boss/hero-court-8m.glb');
   assert.equal(court.monumentPosition, undefined);
   assert.equal(court.statueYaw, 0);
   // Height is a layout record, so the runtime staging, the footprint and any
   // future collider stay in step instead of a number hidden in the loader.
-  assert.equal(layout.statueHeight, 6);
-  assert.equal(court.statueHeight, 6);
+  assert.equal(layout.statueHeight, 8);
+  assert.equal(court.statueHeight, 8);
   assert.deepEqual(court.statueSocket, point(layout.statueSocket));
 
-  const record = JSON.parse(readFileSync(asset('hero-court-6m-qa.json'), 'utf8'));
-  const bytes = readFileSync(asset('hero-court-6m.glb'));
+  const record = JSON.parse(readFileSync(asset('hero-court-8m-qa.json'), 'utf8'));
+  const bytes = readFileSync(asset('hero-court-8m.glb'));
   assert.equal(createHash('sha256').update(bytes).digest('hex'), record.sha256);
-  assert.equal(record.sha256, 'e40c64626f0380b649be4186e40cf3e5847b263258d4743e13a866def0c483b6');
+  assert.equal(record.sourceSha256, 'e40c64626f0380b649be4186e40cf3e5847b263258d4743e13a866def0c483b6');
+  const source = readFileSync(asset('hero-court-6m.glb'));
+  const bin = glb => glb.subarray(20 + glb.readUInt32LE(12));
+  assert.deepEqual(bin(bytes), bin(source), 'preserves source skin, geometry and textures');
   assert.equal(record.measured.triangles, 38797);
-  // Skinned height stays 6 m with the feet bound at local 0, so placing it at the
-  // socket puts the soles exactly on the deck top face.
-  assert.ok(Math.abs(record.measured.size[2] - 6) < 1e-3);
+  assert.ok(Math.abs(record.measured.size[2] - 8) < 1e-3);
   assert.ok(Math.abs(record.measured.min[2]) < 1e-3);
+  assert.ok(record.measured.footRadiusAt12cm < 1.95);
   assert.ok(/\+Z/.test(record.facing));
 });

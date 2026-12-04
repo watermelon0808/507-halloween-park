@@ -14,7 +14,15 @@ export function getBoundedRideSeat(def,seatIndex,elapsed){return getRideSeatPose
 export function createRideCamera(){
  let key=null,active=false,manual=false,automatic=false,yaw=0,pitch=0,heading=0,chaseOffset=0;
  const look=new Euler(0,0,0,'YXZ'),offset=new Quaternion(),up=new Vector3(0,1,0);
- function select(ride){const next=rideKey(ride);if(next!==key){key=next;manual=false;automatic=false;yaw=pitch=0;chaseOffset=ride?.id==='drop'?.98:0;}}
+ function select(ride){
+  const next=rideKey(ride);
+  if(next===key)return;
+  key=next;manual=false;automatic=false;yaw=0;
+  pitch=ride?.id==='ferris'?-.14:0;
+  // From the lake side, the rider's face and window remain in front of the
+  // wheel truss. The tower has a different shaft clearance angle.
+  chaseOffset=ride?.id==='drop'?.98:ride?.id==='ferris'?2.24:0;
+ }
  return {
   update(ride,seat,dt){const wasActive=active;select(ride);active=!!seat;
    if(active){if(!wasActive)heading=seat.yaw;else heading+=wrap(seat.yaw-heading)*(1-Math.exp(-Math.max(0,dt)*12));}

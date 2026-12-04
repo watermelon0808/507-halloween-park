@@ -11,14 +11,9 @@ export function installMainParkMarket(data,layout){
  const folder='/assets/world-v1/main-park-boss';
  const host=toPoint(layout.steward);
  data.world.parkMarket={
-  // The championship hero is the approved 6 m Hero_rigged derivative standing on
-  // the deck socket. The retired 13 m memorial statue (`hero-court.glb`) used to
-  // be pinned to a legacy monumentPosition 17 m off the stage; it is no longer
-  // referenced here, so the normal game cannot load it a second time.
-  // `statueHeight` is the staged height in metres, kept in the layout with the
-  // socket so height, footprint and collider stay one record.
+  // The hero asset is authored at its staged height, with the soles at local zero.
   court:{url:folder+'/court.glb',position:toPoint(layout.origin),statueSocket:toPoint(layout.statueSocket),
-    statueUrl:folder+'/hero-court-6m.glb',statueYaw:0,statueHeight:layout.statueHeight??6},
+    statueUrl:folder+'/'+(layout.statueAsset??'hero-court-6m.glb'),statueYaw:0,statueHeight:layout.statueHeight??6},
   pickups:folder+'/pickups.glb',
   lights:layout.lights??[],
   startCoins:PARK_START_COINS,
@@ -129,7 +124,7 @@ export function installMainParkShopDressing(data,dressing){
 
 // Main Street kerbs: a visual edge, no collision - the player steps over them.
 export function installMainParkStreetKerbs(data,kerbs){
- data.world.mainParkStreet={url:kerbs?.asset??'/assets/world-v1/main-park-street/kerbs.glb',lengthM:kerbs?.summary?.lengthM??null};
+ data.world.mainParkStreet={url:kerbs?.asset??'/assets/world-v1/main-park-street/kerbs.glb',lengthM:kerbs?.summary?.lengthM??null,openCarouselAccess:!!data.world.playableMainStreet};
 }
 
 // Ride fill lights join the same pool as the wall lanterns and braziers: they are

@@ -74,8 +74,8 @@ test('quick return on all four moving rides is delayed, owner-only and leaves ot
   const catalog = await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r => r.json()), base = baseEnvironment(catalog);
   for (const [id, def] of Object.entries(catalog.rideDefs)) {
     const roomName = 'recall-' + id, a = await connect(app.port, roomName, 'Leaving'), b = await connect(app.port, roomName, 'Continuing'), room = app.rooms.get(roomName);
-    // Ferris has exactly one artist-verified boardable seat. Keep its genuine
-    // capacity and put the second guest on the carousel in the same room.
+    // The legacy full-world Ferris has one boardable seat. Exercise the
+    // unaffected passenger on a separate ride when the first ride is full.
     const otherId = def.boarding.boardableSeatIndices.length > 1 ? id : 'carousel', otherDef = catalog.rideDefs[otherId];
     for (const [client, rideId, rideDef] of [[a, id, def], [b, otherId, otherDef]]) {
       const player = room.players.get(client.welcome.id); player.position = { ...rideDef.boarding.entrance };
@@ -143,28 +143,30 @@ test('main park allows immediate ticketing once transfer has landed',async t=>{
   }finally{guest.ws.close();}
 });
 
-test('main park boards stationed rides without an empty lap and follows the authored seat path', async t => {
+test('main park seats early arrivals promptly and starts each moving ride after the shared sales window', async t => {
   let time = 1.79e9;
   const app = await createWorldV1Server({ port: 0, host: '127.0.0.1', parkScope: 'main', now: () => time }); t.after(() => app.close());
   const {rideDefs} = await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r => r.json());
-  const departureBudget = {ferris:4,carousel:2.5,pirate:3.5,coaster:10.5,drop:4}, measurements = {};
+  // The enlarged wheel has a longer physically walked path to its cabin.
+  const seatingBudget = {ferris:9,carousel:8,pirate:6,coaster:11,drop:6}, measurements = {};
   for(const [id,def] of Object.entries(rideDefs)){
     const roomName = 'quick-station-' + id, guest = await connect(app.port, roomName, id);
     const room = app.rooms.get(roomName), player = () => room.players.get(guest.welcome.id);
     const entrance = def.boarding.entrance, clipStart = def.animation?.glTFStart??def.animation?.start??0;
-    const stationFrame = clipStart + getRideClipElapsed(def,0);
-    assert.deepEqual(rideDisplayPose(def,null,time),{clipTime:stationFrame,gateOpen:1,empty:true});
+    const beforePurchase = rideDisplayPose(def,null,time);
+    assert.notEqual(beforePurchase.clipTime,rideDisplayPose(def,null,time+.42).clipTime);
     player().position = {...entrance};
     const acceptedAt = time;
     guest.send({type:'interact',npcId:'ride:'+id,choice:'ride-board'});
     await guest.wait(m=>m.type==='action'&&m.action.kind==='ride-board');
     const {boardAt,sitAt,readyAt,startAt,seatIndex,path,walkSpeed} = player().ride;
-    assert.ok(Math.abs(boardAt-acceptedAt-.12)<1e-6);
-    assert.ok(startAt-acceptedAt<departureBudget[id],id);
-    measurements[id] = Math.round((startAt-acceptedAt)*100)/100;
+    assert.ok(boardAt>=acceptedAt+.119 && sitAt>=room.rides[id].emptyRunEndAt+.79);
+    assert.ok(readyAt-acceptedAt<seatingBudget[id],id);
+    assert.equal(startAt,acceptedAt+120);
+    measurements[id] = Math.round((readyAt-acceptedAt)*100)/100;
     assert.ok(walkSpeed< WORLD_LIMITS.sprintSpeed);
     assert.deepEqual(path.slice(1),def.boarding.paths?.[seatIndex]??def.boarding.path);
-    assert.deepEqual(rideDisplayPose(def,room.rides[id],acceptedAt),{clipTime:stationFrame,gateOpen:1,empty:false});
+    assert.ok(Math.abs(rideDisplayPose(def,room.rides[id],acceptedAt).clipTime-beforePurchase.clipTime)<1e-5,id+' purchase pose');
     time = boardAt+.15; app.tick();
     assert.ok(worldDistance(entrance,player().position)>.4,id+' already walking');
     time = sitAt; app.tick();
@@ -175,12 +177,16 @@ test('main park boards stationed rides without an empty lap and follows the auth
     time = startAt+.04; app.tick();
     assert.equal(room.rides[id].phase,'running');
     assert.equal(rideDisplayPose(def,room.rides[id],time).gateOpen,0);
-    assert.equal(rideDisplayPose(def,room.rides[id],time).clipTime,clipStart+getRideClipElapsed(def,time-startAt));
+    const offset=room.rides[id].stationOffset??0,raw=getRideClipElapsed(def,time-startAt);
+    // The carousel docks after a full turn. Ferris keeps the cabin that
+    // physically arrived at its door, even when that is another index.
+    const clip=id==='ferris'&&offset?(raw+offset)%def.animation.end:raw;
+    assert.ok(Math.abs(rideDisplayPose(def,room.rides[id],time).clipTime-clipStart-clip)<1e-5);
     const state = await guest.wait(m=>m.type==='state'&&m.time===time);
     assert.equal(state.parkBalance,100-({ferris:5,carousel:3,pirate:6,coaster:8,drop:6}[id]));
     guest.ws.close(); time += 1;
   }
-  t.diagnostic(JSON.stringify({secondsFromTicketToDepartureAtEntrance:measurements}));
+  t.diagnostic(JSON.stringify({secondsFromTicketToSeatAtEntrance:measurements}));
 });
 
 test('main park next-trip queue is owner-cancellable and collects the ticket only when seated capacity opens', async t => {

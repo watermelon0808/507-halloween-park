@@ -24,18 +24,19 @@ function ownedResources(scene) {
   return {materials,dispose(){geometries.forEach(item=>item.dispose());materials.forEach(item=>item.dispose());textures.forEach(item=>item.dispose());}};
 }
 
-export function attachExpandedRideArt({root,hooks,asset,renderer,cameraOccluders=[]}) {
+export function attachExpandedRideArt({root,hooks,asset,renderer,cameraOccluders=[],ids=EXPANDED_RIDE_IDS}) {
   if(!root?.isObject3D||!asset?.scene?.isObject3D)throw new Error('Expanded rides require world root and GLTF scene');
-  const resources=ownedResources(asset.scene),parts=new Map(partNames.map(key=>[key,asset.scene.getObjectByName(`expanded-${key}`)]));
-  const targets=bindings.map(binding=>targetFor(hooks,binding));
-  if(EXPANDED_RIDE_IDS.some(id=>!hooks?.[id]?.staticLegacy?.isObject3D)||targets.some(node=>!node?.isObject3D)||[...parts.values()].some(node=>!node?.children.length)){
+  const enabled=new Set(ids),selectedBindings=bindings.filter(([id])=>enabled.has(id));
+  const resources=ownedResources(asset.scene),parts=new Map(partNames.filter(key=>enabled.has(key.split('-')[0])).map(key=>[key,asset.scene.getObjectByName(`expanded-${key}`)]));
+  const targets=selectedBindings.map(binding=>targetFor(hooks,binding));
+  if(ids.some(id=>!hooks?.[id]?.staticLegacy?.isObject3D)||targets.some(node=>!node?.isObject3D)||[...parts.values()].some(node=>!node?.children.length)){
     resources.dispose();throw new Error('Expanded ride hooks or authored components incomplete; original models retained');
   }
   const hidden=new Map(),oldTree=new Set(),attached=[],occluders=[],meshTargets=new Map(),followers=[];
   const emptyGeometry=new THREE.BufferGeometry();emptyGeometry.setAttribute('position',new THREE.Float32BufferAttribute([],3));emptyGeometry.setDrawRange(0,0);
   const hide=node=>{if(hidden.has(node))return;hidden.set(node,node.visible);node.visible=false;node.traverse(child=>oldTree.add(child));};
   for(const target of targets)if(target.isMesh&&!meshTargets.has(target)){meshTargets.set(target,target.geometry);target.geometry=emptyGeometry;oldTree.add(target);}
-  for(const id of EXPANDED_RIDE_IDS)hide(hooks[id].staticLegacy);
+  for(const id of ids)hide(hooks[id].staticLegacy);
   // Keep every mechanical group and original seat Empty, including nested arms,
   // cabins and chairs. Only the former rendered surfaces are replaced.
   for(const target of targets)target.traverse(node=>{if((node.isMesh||node.isLine||node.isPoints)&&!meshTargets.has(node))hide(node);});
@@ -46,9 +47,9 @@ export function attachExpandedRideArt({root,hooks,asset,renderer,cameraOccluders
     clone.traverse(object=>{if(!object.isMesh)return;object.castShadow=object.receiveShadow=true;for(const material of[object.material].flat()){material.envMapIntensity=.85;for(const value of Object.values(material))if(value?.isTexture)value.anisotropy=Math.min(8,renderer?.capabilities?.getMaxAnisotropy?.()??1);}});
     parent.add(clone);attached.push(clone);cameraOccluders.push(clone);occluders.push(clone);return clone;
   }
-  EXPANDED_RIDE_IDS.forEach(id=>attach(`${id}-static`,root));
-  bindings.forEach((binding,i)=>{const[id,part,,index]=binding;attach(`${id}-${part}`,targets[i],index===undefined?'':`-${index}`);});
-  for(const node of hooks.glider.movers.gliders)followers.push({node,bogie:attach('glider-bogie',node),neck:attach('glider-neck',node)});
+  for(const id of ids)attach(`${id}-static`,root);
+  for(const [i,[id,part,,index]] of selectedBindings.entries())attach(`${id}-${part}`,targets[i],index===undefined?'':`-${index}`);
+  for(const node of enabled.has('glider')?hooks.glider.movers.gliders:[])followers.push({node,bogie:attach('glider-bogie',node),neck:attach('glider-neck',node)});
   const glow=[...resources.materials].filter(material=>material.name.startsWith('Expanded_Controlled_Amber'));
   const worldQ=new THREE.Quaternion(),inverseQ=new THREE.Quaternion(),bearingQ=new THREE.Quaternion(),matrix=new THREE.Matrix4();
   const up=new THREE.Vector3(0,1,0),forward=new THREE.Vector3(),origin=new THREE.Vector3(),delta=new THREE.Vector3();

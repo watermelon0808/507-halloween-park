@@ -107,7 +107,7 @@ export function createTwoBoneIK({ root, upper, lower, end, effector = end }) {
 
   return {
     reset() { hasBend = false; },
-    solve({ target, pole, endRotation, weight = 1 }) {
+    solve({ target, pole, endRotation, followForearm = false, weight = 1 }) {
       if (!finiteVector(target) || (pole !== undefined && !finiteVector(pole))
           || (endRotation !== undefined && !finiteQuaternion(endRotation))
           || !Number.isFinite(weight) || weight < 0 || weight > 1) throw new Error('Invalid IK target, pole, wrist rotation or weight');
@@ -120,11 +120,16 @@ export function createTwoBoneIK({ root, upper, lower, end, effector = end }) {
       read(lower, elbow, desired);
       first.subVectors(elbow, shoulder); upperAxis.copy(first).applyQuaternion(rotation.invert()).normalize();
       read(end, wrist, endWanted);
+      read(effector, grip, rotation);
+      // For free reaches, preserve the authored wrist angle and solve to the
+      // actual palm as the tip of the lower arm. Tools with a prescribed axis
+      // still compensate the palm offset for their specified wrist orientation.
+      const freeWrist = followForearm && !endRotation;
+      if (freeWrist) wrist.copy(grip);
       second.subVectors(wrist, elbow); lowerAxis.copy(second).applyQuaternion(desired.invert()).normalize();
       const l1 = first.length(), l2 = second.length();
       if (Math.min(l1, l2) < 1e-8) throw new Error('IK requires nonzero actual bone lengths');
       // Read the actual palm offset in model space before changing any joint.
-      read(effector, grip, rotation);
       offset.subVectors(grip, wrist).applyQuaternion(desired.copy(endWanted).invert());
       if (endRotation) endWanted.copy(endRotation).normalize();
       offset.applyQuaternion(endWanted);
@@ -163,7 +168,7 @@ export function createTwoBoneIK({ root, upper, lower, end, effector = end }) {
       if (weight > 0) {
         makeFrame(first, normal, desired).multiply(upperFrameInverse); write(upper, desired);
         makeFrame(second, normal, desired).multiply(lowerFrameInverse); write(lower, desired);
-        write(end, endWanted);
+        if (!freeWrist) write(end, endWanted);
         if (weight < 1) for (let i = 0; i < joints.length; i++) {
           // slerpQuaternions(a, this, t) overwrites its own target when it first
           // copies a. Start from the solved pose and interpolate back instead.

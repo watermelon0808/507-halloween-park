@@ -18,17 +18,9 @@ export async function loadParkMarketView(scene,{court,pickups},stage){
   let model;
   try{
    model=(await loader.loadAsync(court.statueUrl)).scene;
-   // The approved 6 m hero, not the retired 13 m memorial statue. Keeping the
-   // distinct name makes the scene audit unambiguous.
    model.name='main-park-boss-hero';
-   // Do not rescale the hero from a measured box. A skinned mesh reports its
-   // real height only after the skeleton has been evaluated; measuring it here
-   // gives a stale bind-pose box and turned the 6 m hero into a 42 m giant in
-   // this batch's first attempt. The approved derivative is authored at exactly
-   // 6.000 m with the soles bound at local 0 (see hero-court-6m-qa.json), so
-   // placing it at the socket puts the feet on the deck. `statueHeight` in the
-   // layout records the staged height for people and for the audit, not as a
-   // runtime scale factor.
+   // The staged derivative places the posed soles at local zero. Its measured
+   // height is recorded in the layout and baked into the asset's root transform.
    model.position.copy(statuePoint);
    model.rotation.y=court.statueYaw??0;
    model.traverse(n=>{

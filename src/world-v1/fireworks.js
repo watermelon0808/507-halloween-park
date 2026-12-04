@@ -7,20 +7,42 @@ const random=(seed,i)=>{let n=Math.imul(seed^Math.imul(i+1,374761393),668265263)
 const travel=(age,drag)=>(1-Math.exp(-drag*age))/drag;
 const colors=[[1,.27,.08],[.22,.59,1],[1,.10,.30],[.15,1,.51],[.72,.24,1],[1,.72,.25],[.66,.82,1]];
 const TYPES=['spherical-shell','willow','ring','palm','double-break'];
+const PARADE_SHELLS=['palm','spherical-shell','bat','willow','ring','pumpkin','double-break','crescent'];
+const outlines={
+ bat:[[-1,.26],[-.87,.43],[-.54,.53],[-.24,.24],[-.19,.46],[-.08,.35],[.08,.35],[.19,.46],[.24,.24],[.54,.53],[.87,.43],[1,.26],[.68,.08],[.53,-.23],[.35,-.18],[.18,-.40],[0,-.53],[-.18,-.40],[-.35,-.18],[-.53,-.23],[-.68,.08]],
+ crescent:[[.49,.84],[.16,1],[-.24,.97],[-.63,.75],[-.91,.38],[-.99,0],[-.86,-.48],[-.62,-.77],[-.26,-.94],[.12,-.94],[.48,-.79],[.72,-.49],[.35,-.62],[.02,-.52],[-.21,-.28],[-.30,.05],[-.25,.36],[-.06,.62],[.25,.78]],
+};
+function contour(points,q){
+ const t=q*points.length,i=Math.floor(t),a=points[i],b=points[(i+1)%points.length];
+ return [a[0]+(b[0]-a[0])*(t-i),a[1]+(b[1]-a[1])*(t-i)];
+}
+function figurePoint(type,q){
+ if(type!=='pumpkin')return contour(outlines[type],q);
+ if(q<.67){
+  const angle=q/.67*TAU,r=1+.07*Math.cos(angle*8);
+  return [r*Math.cos(angle),r*Math.sin(angle)*.74];
+ }
+ if(q<.78)return contour([[-.55,.07],[-.36,.35],[-.18,.07]],(q-.67)/.11);
+ if(q<.89)return contour([[.18,.07],[.36,.35],[.55,.07]],(q-.78)/.11);
+ if(q<.97)return contour([[-.43,-.16],[-.20,-.24],[.18,-.24],[.43,-.16],[.26,-.40],[-.23,-.40]],(q-.89)/.08);
+ return contour([[-.12,.71],[-.10,.94],[.19,1.02],[.14,.72]],(q-.97)/.03);
+}
 
 /** Fixed show-time ballistics and a reserved budget for EVERY shell, including
  * the finale. A point is one star; its curved luminous trail is drawn by the
  * GPU, rather than chains of delayed 3–6px point sprites. */
-export function buildFireworkScore({seed='twilight-v2',duration=65,span=270,quality='high'}={},target){
+export function buildFireworkScore({seed='twilight-v2',duration=65,span=270,quality='high',continuous=false}={},target){
  const capacity=FIREWORK_BUDGET[quality]??FIREWORK_BUDGET.medium;duration=clamp(Number.isFinite(duration)?duration:65,12,120);span=clamp(Number.isFinite(span)?span:270,150,300);
  const data=target||{};for(const name of['position','velocity','color','timing','shape']){const length=capacity*(name==='timing'?4:3);if(!(data[name]instanceof Float32Array)||data[name].length!==length)data[name]=new Float32Array(length);else data[name].fill(0);}
  data.count=0;data.duration=duration;data.span=span;data.seed=hash(seed);data.capacity=capacity;data.version='silken-shells-v2';data.shells??=[];data.shells.length=0;
  data.launchSites=Array.from({length:7},(_,i)=>[(i/6-.5)*span*.72,0,Math.sin(i*1.8)*span*.028]);
  const count=Math.min(56,Math.max(8,Math.floor(duration*.65))),budget=Math.floor(capacity/count),finaleCount=Math.max(3,Math.ceil(count*.25));
  for(let s=0;s<count;s++){
-  const r=i=>random(data.seed^Math.imul(s+1,4099),i),finale=s>=count-finaleCount,type=TYPES[s%TYPES.length],ground=data.launchSites[(s*3)%7],height=clamp(span*(.43+.14*r(1)),96,139),dragLaunch=.025;
-  let lo=3,hi=7;for(let i=0;i<20;i++){const t=(lo+hi)/2,h=9.8*t*(Math.exp(dragLaunch*t)-1)/dragLaunch-4.9*t*t;if(h<height)lo=t;else hi=t;}const flight=(lo+hi)/2,launchVy=9.8*flight*Math.exp(dragLaunch*flight);
-  const firstBurst=6.25,lastBurst=duration-1.35,mainEnd=Math.max(firstBurst,lastBurst-8);
+  const r=i=>random(data.seed^Math.imul(s+1,4099),i),finale=s>=count-finaleCount,type=continuous?PARADE_SHELLS[s%PARADE_SHELLS.length]:TYPES[s%TYPES.length],ground=data.launchSites[(s*3)%7],dragLaunch=.025;
+  const figure=type==='pumpkin'||Object.hasOwn(outlines,type);
+  const height=continuous?Math.min(s===0?34:86,span*(.30+.18*r(1))+(figure?7:0)):clamp(span*(.43+.14*r(1)),96,139);
+  let lo=2,hi=7;for(let i=0;i<20;i++){const t=(lo+hi)/2,h=9.8*t*(Math.exp(dragLaunch*t)-1)/dragLaunch-4.9*t*t;if(h<height)lo=t;else hi=t;}const flight=(lo+hi)/2,launchVy=9.8*flight*Math.exp(dragLaunch*flight);
+  const firstBurst=continuous?2.8:6.25,lastBurst=duration-(continuous?3.2:1.35),mainEnd=Math.max(firstBurst,lastBurst-8);
   const burstAt=duration<20?flight+.12+(s/(count-1))*(lastBurst-flight-.12):finale?mainEnd+(s-(count-finaleCount))/(finaleCount-1)*(lastBurst-mainEnd):firstBurst+s/Math.max(1,count-finaleCount-1)*(mainEnd-firstBurst-1.4);
   const launchAt=Math.max(.10,burstAt-flight),drift=[(r(4)-.5)*2,0,(r(5)-.5)*2],center=[ground[0]+drift[0]*travel(flight,dragLaunch)+.045*flight*flight,height+1.25,ground[2]+drift[2]*travel(flight,dragLaunch)];
   const shell={launchAt,burstAt:launchAt+flight,flight,center,ground,type,finale,phase:finale?'finale':s<count*.22?'opening':'theme',firstParticle:data.count,particleCount:0,firstBirth:Infinity,lastDeath:-Infinity,budget};data.shells.push(shell);
@@ -30,15 +52,18 @@ export function buildFireworkScore({seed='twilight-v2',duration=65,span=270,qual
   // A physically ascending comet reaches its apex at the shell break. Its
   // long, continuous trail samples earlier positions on that SAME trajectory.
   add([ground[0],1.25,ground[2]],[drift[0],launchVy,drift[2]],[1,.72,.32],launchAt,flight+.025,dragLaunch,9.8,.17,1.15,1);
-  const color=type==='willow'?[1,.63,.20]:colors[(s+(finale?2:0))%colors.length],stars=Math.floor((budget-1)*(type==='double-break'?.53:.78)),embers=Math.floor((budget-1)*.15),radius=span*(finale?.22:.19),drag=type==='willow'?.29:.55,speed=radius/travel(2.5,drag),life=type==='willow'?5.8:3.5+r(7)*1.0;
+  const color=type==='pumpkin'?[1,.34,.045]:type==='bat'?[.63,.19,1]:type==='crescent'?[.68,.90,1]:type==='willow'?[1,.63,.20]:colors[(s+(finale?2:0))%colors.length],stars=Math.floor((budget-1)*(type==='double-break'?.53:.78)),embers=Math.floor((budget-1)*.15),radius=span*(finale?.22:.19),drag=figure?.75:type==='willow'?.29:.55,speed=radius/travel(2.5,drag),life=figure?3.7:type==='willow'?5.8:3.5+r(7)*1.0;
   for(let j=0;j<stars;j++){
    let yy=1-2*(j+.5)/stars,rr=Math.sqrt(1-yy*yy),a=j*2.399963+r(9)*TAU,v;
-   if(type==='ring'){a=j/stars*TAU;v=[Math.cos(a)*speed,Math.sin(a)*speed*.85,Math.sin(a)*speed*.48];}
+   if(figure){
+    const [x,y]=figurePoint(type,j/stars);
+    v=[speed*(x+(r(j+33)-.5)*.046),speed*(y+(r(j+71)-.5)*.046),speed*(x*.26+(r(j+533)-.5)*.072)];
+   }else if(type==='ring'){a=j/stars*TAU;v=[Math.cos(a)*speed,Math.sin(a)*speed*.85,Math.sin(a)*speed*.48];}
    else if(type==='palm'){a=(j%11)/11*TAU+(Math.floor(j/11)%3)*.018;const spread=.72+.22*r(j+31);v=[Math.cos(a)*speed*spread,(.20+.58*r(j+19))*speed,Math.sin(a)*speed*spread];}
    else if(type==='double-break'&&j<7){a=j/7*TAU;v=[Math.cos(a)*speed*.75,Math.sin(a)*speed*.65,Math.sin(a*2)*speed*.45];}
    else v=[Math.cos(a)*rr*speed,yy*speed,Math.sin(a)*rr*speed];
    const tint=finale&&j%9===0?colors[(s+2)%colors.length]:color;
-   add(center,v,tint,shell.burstAt+(r(j+800)-.5)*.035,life*(.80+.20*r(j+300)),drag,type==='willow'?3.8:4.5,.075+(type==='willow'?.016:0),type==='willow'?.72:1.05,type==='willow'?3:type==='palm'?4:type==='ring'?5:0);
+   add(center,v,tint,shell.burstAt+(r(j+800)-.5)*.035,life*(.80+.20*r(j+300)),drag,figure?1.85:type==='willow'?3.8:4.5,figure?.105:.075+(type==='willow'?.016:0),figure?1.35:type==='willow'?.72:1.05,figure?7:type==='willow'?3:type==='palm'?4:type==='ring'?5:0);
   }
   for(let j=0;j<embers;j++){
    const yy=1-2*(j+.5)/embers,rr=Math.sqrt(1-yy*yy),a=j*2.399963;add(center,[Math.cos(a)*rr*speed*.75,yy*speed*.8,Math.sin(a)*rr*speed*.75],[1,.52,.13],shell.burstAt+.18,5.6*(.8+.2*r(j+91)),.48,4.1,.045,.35,2);
@@ -64,7 +89,7 @@ export const fireworkCoreVertex=`
  void main(){float age=uTime-aTiming.x,life=aTiming.y;vec4 mv=modelViewMatrix*vec4(ballistic(position,aVelocity,aTiming,age),1.);gl_Position=projectionMatrix*mv;
  float fade=smoothstep(0.,.025,age)*(1.-smoothstep(life*.64,life,age));float flicker=.88+.12*sin(age*26.+aVelocity.x*4.);
  vAlpha=fade*aShape.y*flicker*uGain;vColor=color;if(age<0.||age>=life||mv.z>=0.)vAlpha=0.;
- gl_PointSize=clamp(aShape.x*uScale*3.5/max(1.,-mv.z),.7,aShape.z==1.?3.2:2.2);}`;
+ gl_PointSize=clamp(aShape.x*uScale*3.8/max(1.,-mv.z),.82,aShape.z==1.?3.4:aShape.z==7.?3.1:2.5);}`;
 export const fireworkCoreFragment=`
  varying vec3 vColor;varying float vAlpha;
  void main(){vec2 q=gl_PointCoord*2.-1.;float d=dot(q,q);if(d>1.||vAlpha<.001)discard;float core=exp(-d*9.),halo=pow(max(0.,1.-d),2.);gl_FragColor=vec4(vColor*(2.0+core*2.8),vAlpha*(core*.8+halo*.26));

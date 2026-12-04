@@ -1,4 +1,4 @@
-import test from'node:test';import assert from'node:assert/strict';import{castAim,castPoseAim,getCastAimMode}from'../src/world-v1/aim-control.js';import{advanceWorldPlayerToTime,createWorldPlayer,startWorldAction}from'../src/world-v1/game-rules.js';import{locomotionFacing}from'../src/world-v1/motion.js';
+import test from'node:test';import assert from'node:assert/strict';import{castActionForPresentation,castAim,castPoseAim,castPresentationYaw,getCastAimMode}from'../src/world-v1/aim-control.js';import{advanceWorldPlayerToTime,createWorldPlayer,startWorldAction,worldLookDirection}from'../src/world-v1/game-rules.js';import{locomotionFacing}from'../src/world-v1/motion.js';
 import {getActionPose} from '../src/action-rules.js';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-8);
 test('third person casts follow eight intended travel headings with a stationary camera',()=>{const seen=new Set();for(const[f,s]of[[1,0],[1,1],[0,1],[-1,1],[-1,0],[-1,-1],[0,-1],[1,-1]]){const a=castAim({forward:f,strafe:s}),n=Math.hypot(f,s);near(a.direction.x,s/n);near(a.direction.z,-f/n);seen.add(a.yaw.toFixed(6));}assert.equal(seen.size,8);});
@@ -60,3 +60,27 @@ test('cast pose aims the hands relative to body yaw while preserving anticipatio
  assert.ok(side[1]>forward[1]+.05);
 });
 test('a vertical aimed cast preserves heading instead of inventing a180 degree turn',()=>{const p={...createWorldPlayer('a','A',1000),aimYaw:1.2};const r=startWorldAction(p,{kind:'cast',element:'water',direction:{x:0,y:1,z:0}},1000,{});near(r.player.aimYaw,1.2);near(r.player.aimPitch,Math.PI/2);});
+
+test('a visible character faces the accepted shot at release and returns to its independent travel heading',()=>{
+ for(const angle of [0,Math.PI/2,Math.PI,-Math.PI/2,-2.8,.88]){
+  const direction=worldLookDirection(angle,.33),travelYaw=angle-Math.PI/2;
+  const action={direction,startAt:1000,effectAt:1000.35,endAt:1002};
+  near(castPresentationYaw(action,action.startAt,travelYaw),travelYaw);
+  near(castPresentationYaw(action,1000.175,travelYaw),travelYaw+Math.PI/4);
+  const facing=castPresentationYaw(action,action.effectAt,travelYaw);
+  near(Math.sin(facing),Math.sin(angle));near(Math.cos(facing),Math.cos(angle));
+  near(castPresentationYaw(action,action.effectAt+.35,travelYaw),travelYaw);
+ }
+ near(castPresentationYaw({direction:{x:0,y:1,z:0},startAt:1,effectAt:2,endAt:4},2,1.2),1.2);
+});
+
+test('an acknowledged launch uses the frozen server direction despite newer local windup aim',()=>{
+ const base={id:'a',element:'fire',startAt:1,effectAt:1.35,endAt:3};
+ const preview={...base,direction:{x:1,y:0,z:0}},frozen={...base,direction:{x:0,y:0,z:1}};
+ const me={action:preview},server={action:frozen,updatedAt:1.38};
+ assert.equal(castActionForPresentation(me,server,1.32),preview);
+ assert.equal(castActionForPresentation(me,{...server,updatedAt:1.33},1.4),preview);
+ assert.equal(castActionForPresentation(me,{...server,action:{...frozen,id:'other'}},1.4),preview);
+ assert.equal(castActionForPresentation(me,server,1.4),frozen);
+ assert.equal(castActionForPresentation(me,undefined,1.4),preview);
+});

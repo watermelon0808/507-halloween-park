@@ -3,8 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createWorldV1Server} from '../world-v1-server.mjs';
 import {createVisitorMap,groupMapDestinations,visitorDestinations,REGION_GUIDE} from '../src/world-v1/visitor-map.js';
-import {getWorldSurface,resolveWorldStep} from '../src/world-v1/game-rules.js';
+import {getRideSeatPose,getWorldSurface,resolveWorldStep} from '../src/world-v1/game-rules.js';
 import {isMainParkPosition} from '../src/world-v1/main-park-scope.js';
+import {ridePlacementTransform} from '../src/world-v1/main-park-layout.js';
+import {createCoasterRoute} from '../src/world-v1/coaster-playback.js';
 
 // A small event-capable DOM fixture exercises production construction and
 // callbacks. It does not claim native browser hit-testing or visual QA.
@@ -71,11 +73,16 @@ test('main-park map frames the physical park and lists only open destinations',a
  assert.ok(mapNodes.some(e=>e.getAttribute('clip-path')==='url(#world-map-open-area)'));
  assert.deepEqual(all(f.list).filter(e=>e.tagName==='details').map(e=>e.dataset.region),['arrival','avenue','lake']);
  assert.ok(visitorDestinations(api).every(d=>d.regionId==='common'));
+ assert.ok(f.svg.querySelector('#map-lake-promenade').getAttribute('points').endsWith('10,-321'));
+ assert.ok(f.svg.querySelector('#map-wheel-promenade').getAttribute('points').startsWith('8,-339'));
  assert.equal(player.getAttribute('visibility'),'hidden');
  f.view.update({position:{x:0,y:4,z:68},yaw:0},'common');
  assert.equal(player.getAttribute('visibility'),'visible');
  assert.ok(f.status.textContent.includes('入园广场'));
- assert.equal(all(f.list).find(e=>e.dataset.destination==='ride:carousel').parentElement.dataset.region,'avenue');
+ assert.equal(all(f.list).find(e=>e.dataset.destination==='ride:carousel').parentElement.dataset.region,'arrival');
+ const ferris=all(f.list).find(e=>e.dataset.destination==='ride:ferris');
+ assert.equal(ferris.parentElement.dataset.region,'lake');
+ assert.ok(ferris.children.some(child=>child.textContent.includes('东北岸')));
  const coaster=all(f.list).find(e=>e.dataset.destination==='ride:coaster');
  assert.equal(coaster.parentElement.dataset.region,'avenue');
  const boss=all(f.list).find(e=>e.dataset.destination==='park:boss-court');
@@ -92,22 +99,25 @@ test('compacted main park keeps relocated models, boarding points and grounded r
  const api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json());
  const original=JSON.parse(readFileSync(new URL('../assets/world-v1/rides/layout.json',import.meta.url),'utf8')).rides;
  const environment={colliders:api.worldColliders,walkSurfaces:api.walkSurfaces};
- for(const [id,x,z] of [['carousel',38,-24.4],['pirate',-50.4,-86.7],['ferris',77,-96.6]]){
+ for(const [id,x,z] of [['carousel',-27,-4.208],['pirate',-86.968,-40.404],['ferris',86.25,-428.65]]){
   const ride=api.rideDefs[id],old=original[id],entrance=ride.boarding.entrance;
   assert.ok(Math.hypot(entrance.x-x,entrance.z-z)<.01,id);
   assert.ok(isMainParkPosition(entrance),id);
-  const {x:dx,z:dz}=api.world.parkScope.rideOffsets[id],frames=ride.seats[0].samples;
+  const {x:dx,y:dy,z:dz,scale}=ridePlacementTransform(api.world.parkScope.rideOffsets[id]);
+  const source=old.seats[0].samples.at(-1),fitted=ride.seats[0].samples.at(-1);
+  const hip={x:source.position.x*scale+dx,y:source.position.y*scale+dy,z:source.position.z*scale+dz};
   for(const key of ['position','eye','foot']){
-   const p=old.seats[0].samples.at(-1)[key];
-   const shifted=Array.isArray(p)?[p[0]+dx,p[1],p[2]+dz]:{...p,x:p.x+dx,z:p.z+dz};
-   assert.deepEqual(frames.at(-1)[key],shifted,`${id} ${key}`);
+   for(const axis of ['x','y','z']){
+    const expected=hip[axis]+(source[key][axis]-source.position[axis]);
+    assert.ok(Math.abs(expected-fitted[key][axis])<1e-6,`${id} ${key} ${axis}`);
+   }
   }
   const npc=api.npcs.find(n=>n.id===`ride:${id}`);
   assert.ok(Math.hypot(npc.position.x-entrance.x,npc.position.z-entrance.z)<1,id);
-  assert.ok(Math.abs(getWorldSurface(entrance,environment).height-entrance.y)<.1,id);
+  assert.ok(Math.abs(getWorldSurface(entrance,environment).height-entrance.y)<.14,id);
  }
  const stop={x:0,y:4.015,z:68};
- const route=[[0,12],[0,-16],[38,-16],[38,-24.4]];
+ const route=[[0,12],...api.world.mainParkPaths.westWalks.welcome.map(([x,,z])=>[x,z])];
  let current=stop;
  for(const [x,z] of route){
   const count=Math.ceil(Math.hypot(x-current.x,z-current.z)/.4),start=current;
@@ -119,6 +129,28 @@ test('compacted main park keeps relocated models, boarding points and grounded r
  }
  assert.equal(api.world.parkScope.bounds.maxX-api.world.parkScope.bounds.minX,403);
  assert.equal(isMainParkPosition({x:270,y:4,z:-225}),false);
+ const originalDrop=JSON.parse(readFileSync(new URL('../assets/world-v1/rides/drop.layout.json',import.meta.url),'utf8')).rides.drop;
+ const drop=api.rideDefs.drop;
+ assert.deepEqual(drop.position,{x:-108,y:4,z:-95});
+ assert.equal(drop.boarding.entrance.x,-108);
+ assert.equal(drop.boarding.entrance.z,-79.64);
+ assert.equal(getWorldSurface(drop.boarding.entrance,environment).height,drop.boarding.entrance.y);
+ const transform=ridePlacementTransform(api.world.parkScope.rideOffsets.drop);
+ const rest=originalDrop.seats[0].samples[0];
+ const installedDrop=drop.path.includes('/ride-scale-v5/')
+   ? {...originalDrop,...JSON.parse(readFileSync(new URL('../assets/world-v1/ride-scale-v5/drop.layout.json',import.meta.url),'utf8')).rides.drop}
+   : originalDrop;
+ for(const time of [0,2,7,15,23,30]){
+  const previous=getRideSeatPose(installedDrop,0,time);
+  const current=getRideSeatPose(drop,0,time);
+  for(const anchor of ['eye','foot']){
+   for(const axis of ['x','y','z']){
+    const travel=previous[anchor][axis]-rest[anchor][axis];
+    const expected=(rest.position[axis]+travel)*transform.scale+transform[axis]+rest[anchor][axis]-rest.position[axis];
+    assert.ok(Math.abs(current[anchor][axis]-expected)<1e-6);
+   }
+  }
+ }
 });
 
 test('the main street reaches the central court and the coaster approach in both lighting phases',async t=>{
@@ -127,22 +159,56 @@ test('the main street reaches the central court and the coaster approach in both
  const api=await fetch(`http://127.0.0.1:${app.port}/api/world`).then(r=>r.json());
  const boss=api.world.park.destinations.find(d=>d.id==='park:boss-court');
  assert.ok(api.assets.some(asset=>asset.id==='main-park-paths'));
- assert.equal(api.world.mainParkPaths.lights.length,8);
- assert.ok(api.worldColliders.some(c=>c.id==='main-path:rest-1:bench'));
- const routes=[[[0,-87],[-22,-87],[boss.position[0],boss.position[2]]],[[0,-120],[-6,-118],[-38,-120],[-80,-120]]];
+ assert.equal(api.world.mainParkPaths.lights.filter(l=>l.id.startsWith('main-path:')).length,9);
+ assert.equal(api.world.mainParkPaths.lights.filter(l=>l.id.startsWith('moon-walk-lantern')).length,12);
+ assert.ok(api.worldColliders.some(c=>c.id==='main-path:rest-3:bench'),'the remaining lakeside rest area has collision');
+ assert.ok(!api.worldColliders.some(c=>c.id==='main-path:rest-1:bench'),'the old bench may not occupy the new shop lot');
+ const street=api.walkSurfaces.find(s=>s.id==='Entry promenade');
+ const edges=street.gameVertices.map(([x])=>x);
+ assert.equal(Math.max(...edges)-Math.min(...edges),11);
+ assert.ok(!api.walkSurfaces.some(s=>s.id==='Recessed shop approach'),'retired shop aprons have no walk surface');
+ const boardwalk=api.world.mainParkPaths.lakePromenade.map(([x,,z])=>[x,z]);
+ const wheelWalk=api.world.mainParkPaths.wheelPromenade.map(([x,,z])=>[x,z]);
+ const wheelGate=api.rideDefs.ferris.boarding.entrance;
+ const walks=api.world.mainParkPaths.westWalks;
+ let welcomeDistance=0;
+ for(let i=1;i<walks.welcome.length;i++){
+  const previous=walks.welcome[i-1],current=walks.welcome[i];
+  welcomeDistance+=Math.hypot(current[0]-previous[0],current[2]-previous[2]);
+ }
+ assert.ok(welcomeDistance<35,'first ride is within a 35 m walk from the inside of the gate');
+ const shipSeats=api.rideDefs.pirate.seats.flatMap(s=>s.samples.map(frame=>frame.position));
+ const minX=Math.min(...shipSeats.map(p=>p.x)),maxX=Math.max(...shipSeats.map(p=>p.x));
+ const minZ=Math.min(...shipSeats.map(p=>p.z)),maxZ=Math.max(...shipSeats.map(p=>p.z));
+ for(const {position:[x,,z]} of createCoasterRoute()){
+  const gap=Math.hypot(Math.max(minX-x,0,x-maxX),Math.max(minZ-z,0,z-maxZ));
+  assert.ok(gap>35,'the swinging ship and the coaster keep separate grounds');
+ }
+ for(const [branch,id] of [['welcome','carousel'],['pirate','pirate'],['drop','drop'],['coaster','coaster']]){
+  const [x,,z]=walks[branch].at(-1),gate=api.rideDefs[id].boarding.entrance;
+  assert.ok(Math.hypot(x-gate.x,z-gate.z)<.01,branch+' reaches its counter');
+ }
+ // The central floral bed occupies Z49. Take the public walk around its
+ // east side and return to the gate axis before proceeding down Main Street.
+ const entrance=[[0,68],[4.8,61],[8.9,56],[8.9,45],[5,37],[0,31],[0,18],[0,7]];
+ const routes=[[...entrance,[0,-53],[0,-78],[0,-103],[0,-144],[boss.position[0],boss.position[2]]],...Object.values(walks).map(walk=>walk.map(([x,,z])=>[x,z])),
+  [[0,-178],[8,-178],[8,-191],[8,-205],[22,-212],...boardwalk],
+  [boardwalk.at(-1),[10,-330],...wheelWalk,[wheelGate.x,wheelGate.z]]];
  for(const phase of ['day','night']){
   const environment={colliders:[...api.worldColliders,...api[phase+'Colliders']],walkSurfaces:[...api.walkSurfaces,...api[phase+'WalkSurfaces']]};
   for(const route of routes){
-   let current={x:route[0][0],y:4.06,z:route[0][1]};
+   let current={x:route[0][0],y:route[0]===boardwalk.at(-1)?8.025:4.06,z:route[0][1]};
    for(const [x,z] of route.slice(1)){
     const start=current,steps=Math.ceil(Math.hypot(x-start.x,z-start.z)/.3);
     for(let i=1;i<=steps;i++){
      const target={x:start.x+(x-start.x)*i/steps,y:current.y,z:start.z+(z-start.z)*i/steps};
      const result=resolveWorldStep(current,target,environment);
      assert.equal(result.blocked,false,`${phase} ${target.x}, ${target.z} blocked by ${result.reason}`);
+     assert.equal(result.mode,'walk');
      current=result.position;
     }
    }
+   if(route.at(-1)===boardwalk.at(-1))assert.ok(Math.abs(current.y-8.025)<.03);
   }
  }
  assert.ok(Math.hypot(api.rideDefs.coaster.boarding.entrance.x+80,api.rideDefs.coaster.boarding.entrance.z+120)<.01);

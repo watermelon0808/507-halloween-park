@@ -1,0 +1,107 @@
+{
+  "origin": "http://127.0.0.1:9031",
+  "night": true,
+  "method": "On the same WebGL frame, draw its actual HDR fog field twice with identical scene depth, camera, radiance, time, sources and density. Second pass forces all volume bits in every tile. Compare every stored half-float channel and verify bilateral support in tiles classified empty.",
+  "samples": [
+    {
+      "site": "entrance",
+      "w": 320,
+      "h": 180,
+      "comparedChannels": 230400,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 15263,
+      "peakOpacity": 0.87744140625,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "low"
+    },
+    {
+      "site": "entrance",
+      "w": 480,
+      "h": 270,
+      "comparedChannels": 518400,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 34952,
+      "peakOpacity": 0.87744140625,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "medium"
+    },
+    {
+      "site": "entrance",
+      "w": 640,
+      "h": 360,
+      "comparedChannels": 921600,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 62319,
+      "peakOpacity": 0.87744140625,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "high"
+    },
+    {
+      "site": "street",
+      "w": 320,
+      "h": 180,
+      "comparedChannels": 230400,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 15274,
+      "peakOpacity": 0.72265625,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "low"
+    },
+    {
+      "site": "street",
+      "w": 480,
+      "h": 270,
+      "comparedChannels": 518400,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 36430,
+      "peakOpacity": 0.8505859375,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "medium"
+    },
+    {
+      "site": "street",
+      "w": 640,
+      "h": 360,
+      "comparedChannels": 921600,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 65218,
+      "peakOpacity": 0.85107421875,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "high"
+    },
+    {
+      "site": "lake",
+      "w": 320,
+      "h": 180,
+      "comparedChannels": 230400,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 12954,
+      "peakOpacity": 0.87744140625,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "low"
+    },
+    {
+      "site": "lake",
+      "w": 480,
+      "h": 270,
+      "comparedChannels": 518400,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 29309,
+      "peakOpacity": 0.82275390625,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "medium"
+    },
+    {
+      "site": "lake",
+      "w": 640,
+      "h": 360,
+      "comparedChannels": 921600,
+      "differentChannels": 0,
+      "nonzeroFogPixels": 52112,
+      "peakOpacity": 0.8212890625,
+      "emptyCompositeTileLeaks": 0,
+      "quality": "high"
+    }
+  ],
+  "errors": []
+}

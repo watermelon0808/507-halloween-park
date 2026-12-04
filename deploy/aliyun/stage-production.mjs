@@ -62,8 +62,7 @@ async function regularFile(root, relative) {
 function productionPath(file) {
   cloudPayloadPath(file);
   if (!/^[A-Za-z0-9_.-]+(?:\/[A-Za-z0-9_.-]+)*$/.test(file) ||
-      file.split('/').some(part => part.startsWith('.')) ||
-      !/\.(?:html|css|js|mjs|json|glb|png|jpe?g|webp|gif|svg|ico|woff2?|ttf|otf|mp3|ogg|wav|mp4|webm)(?:\.br|\.gz)?$/.test(file)) {
+      file.split('/').some(part => part.startsWith('.'))) {
     throw new Error(`Path is incompatible with production: ${file}`);
   }
   if (file.startsWith('assets/') &&
@@ -205,6 +204,23 @@ function rollbackRelease(revision) {
   return release;
 }
 
+function fastMirrorExclusions(baseline, commit) {
+  if (!commit) return baseline;
+  const tip = gitRef(`refs/heads/${branch}`) ?? gitRef(`refs/remotes/origin/${branch}`);
+  if (!tip || gitRef(`${commit}^{commit}`) !== commit) throw new Error('Fast base requires a known production commit');
+  try {
+    git(repository, ['merge-base', '--is-ancestor', commit, tip]);
+  } catch (error) {
+    if (error.status === 1) throw new Error('Fast base commit is outside the production history');
+    throw error;
+  }
+  const raw = git(repository, ['show', `${commit}:release.json`]);
+  const { build, files } = JSON.parse(raw);
+  const release = asRelease(build, files);
+  if (releaseBytes(release) !== raw) throw new Error('Fast base does not contain a canonical release manifest');
+  return new Map([...baseline, ...release.files.map(row => [row.sha256, row.bytes])]);
+}
+
 export function parseStageArgs(argv) {
   const options = { push: false, verifyOnly: false };
   for (let index = 0; index < argv.length; index += 1) {
@@ -212,6 +228,10 @@ export function parseStageArgs(argv) {
     if (value === '--push') options.push = true;
     else if (value === '--verify-only') options.verifyOnly = true;
     else if (value === '--fast-transport') options.fastTransport = true;
+    else if (value === '--fast-base' && !options.fastBase) {
+      options.fastBase = argv[++index] ?? '';
+      if (!/^[0-9a-f]{40}$/.test(options.fastBase)) throw new Error('Fast base requires a full 40-character commit SHA');
+    }
     else if (value === '--rollback' && !options.rollback) {
       options.rollback = argv[++index] ?? '';
       if (!/^[0-9a-f]{7,64}$/.test(options.rollback)) throw new Error('Rollback requires a production commit SHA');
@@ -220,8 +240,9 @@ export function parseStageArgs(argv) {
     else options.packagePath = value;
   }
   if (Boolean(options.packagePath) === Boolean(options.rollback) ||
-      (options.verifyOnly && (options.rollback || options.push)) || (options.rollback && options.fastTransport)) {
-    throw new Error('Usage: node deploy/aliyun/stage-production.mjs <cloud-package-directory> [--push | --verify-only] [--fast-transport]\n' +
+      (options.verifyOnly && (options.rollback || options.push || (options.fastBase && !options.fastTransport))) ||
+      (options.rollback && (options.fastTransport || options.fastBase))) {
+    throw new Error('Usage: node deploy/aliyun/stage-production.mjs <cloud-package-directory> [--push | --verify-only] [--fast-transport] [--fast-base <production-commit>]\n' +
       '   or: node deploy/aliyun/stage-production.mjs --rollback <production-commit> [--push]');
   }
   // Existing read-only checks need no baseline checkout unless the caller
@@ -240,11 +261,11 @@ function stagePaths(command, paths) {
   }
 }
 
-async function stage({ packagePath, rollback, push, verifyOnly, fastTransport }) {
+async function stage({ packagePath, rollback, push, verifyOnly, fastTransport, fastBase: fastBaseCommit }) {
   const staged = packagePath ? await readPackage(packagePath) : null;
   const fastBase = fastTransport ? await baselineHashes() : null;
   const { blobs, compressedBytes } = fastTransport
-    ? await planFastGitObjects(staged.release, staged.sources, fastBase)
+    ? await planFastGitObjects(staged.release, staged.sources, fastMirrorExclusions(fastBase, fastBaseCommit))
     : { blobs: new Map(), compressedBytes: 0 };
   const fastReport = fastTransport ? { fastObjects: blobs.size, fastCompressedBytes: compressedBytes } : {};
   if (verifyOnly) return { ...releaseReport(staged.release, releaseBytes(staged.release)), ...fastReport, verifiedOnly: true };

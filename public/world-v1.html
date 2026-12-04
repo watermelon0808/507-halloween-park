@@ -16,9 +16,65 @@
 <div id="notice" role="status" hidden></div><div id="parade-status" role="status" aria-live="polite" hidden></div>
 <section id="quidditch-hud" hidden aria-label="镜湖飞行赛"><strong id="quidditch-score"></strong><p id="quidditch-role"></p><div><button data-quidditch="start">准备开赛</button><button data-quidditch="throw">投球 B</button><button data-quidditch="pass">传球 P</button><button data-quidditch="reach">接球 / 抢断 E</button><button data-quidditch="catch-snitch">抓飞贼 J</button><button data-quidditch="leave">退出本场 Q</button></div></section>
 <div id="ride-recall-screen" aria-hidden="true"></div>
-<div id="loading" class="scrim"><div class="welcome"><small id="park-entry-scope">月蚀之夜 · 七域异景</small><h1>暮光乐园</h1><p>沿着水岸，走进同一个世界。</p><div class="load-bar"><i></i></div><p id="load-text">正在准备场景</p><label>你的名字 <input id="player-name" maxlength="18" value="游园同学" autocomplete="nickname"></label><button id="enter" class="primary" disabled>准备中</button><p class="hint">WASD 移动；按住鼠标拖动场景，或用方向键自由看向。<br>点击场景可开启鼠标跟随，Esc 释放；浏览器不支持时仍可拖动。<br>本场景为 1.0 制作试玩，画面与玩法仍在逐项验收。</p></div></div>
-<dialog id="dialogue"><button class="close" aria-label="关闭对话">×</button><small id="npc-role"></small><h2 id="npc-name"></h2><p id="npc-line"></p><div id="npc-choices"></div></dialog>
-<dialog id="wardrobe" aria-labelledby="wardrobe-title"><button class="close" aria-label="关闭换装室">×</button><h2 id="wardrobe-title">月影换装室</h2><div class="wardrobe-layout"><div class="wardrobe-mirror"><div data-preview aria-label="全身试穿预览"></div><button data-turn>转身看看</button></div><div><div class="wardrobe-modes" role="group" aria-label="试衣镜模式"><button type="button" data-mode="wear" aria-pressed="true">试穿</button><button type="button" data-mode="collection" aria-pressed="false">馆藏预览</button></div><fieldset data-parts aria-label="人物与服装"></fieldset><fieldset data-collection hidden aria-label="馆藏预览"><label>馆藏人物<select name="collection-character"></select></label><label>造型<select name="collection-variant"></select></label></fieldset><p role="status" aria-live="polite"></p><button data-wear class="primary" disabled>穿戴并返回</button></div></div></dialog>
+<div id="loading" class="scrim"><div class="welcome"><small id="park-entry-scope">月蚀之夜 · 七域异景</small><h1>暮光乐园</h1><p>沿着水岸，走进同一个世界。</p><div class="load-bar"><i></i></div><p id="load-text">正在准备场景</p><label>你的名字 <input id="player-name" maxlength="18" value="游园同学" autocomplete="nickname"></label><div class="welcome-actions"><button id="enter" class="primary" disabled>准备中</button><button id="entry-customize" type="button" disabled>定制人物</button></div><p id="entry-appearance" class="hint" role="status" hidden></p><p class="hint">WASD 移动；按住鼠标拖动场景，或用方向键自由看向。<br>点击场景可开启鼠标跟随，Esc 释放；浏览器不支持时仍可拖动。<br>本场景为 1.0 制作试玩，画面与玩法仍在逐项验收。</p></div></div>
+<dialog id="dialogue"><button class="close" aria-label="关闭对话">×</button><small id="npc-role"></small><h2 id="npc-name"></h2><p id="npc-line"></p><p id="ride-ticket-status" hidden></p><div id="npc-choices"></div></dialog>
+<dialog id="wardrobe" aria-labelledby="wardrobe-title">
+  <button class="close" aria-label="关闭角色工坊">×</button>
+  <h2 id="wardrobe-title">月影换装室</h2>
+  <div class="wardrobe-layout">
+    <div class="wardrobe-mirror">
+      <div data-preview aria-label="实时三维角色预览"></div>
+      <div class="wardrobe-mirror-controls">
+        <button type="button" data-turn>转身看看</button>
+        <button type="button" data-clay aria-pressed="false" hidden>看白模</button>
+      </div>
+    </div>
+    <div class="wardrobe-options">
+      <div class="wardrobe-modes" role="group" aria-label="选择编辑方式">
+        <button type="button" data-mode="sculpt" aria-pressed="false">捏脸</button>
+        <button type="button" data-mode="wear" aria-pressed="true">装扮</button>
+        <button type="button" data-mode="photo" aria-pressed="false">照片生成</button>
+        <button type="button" data-mode="collection" aria-pressed="false">馆藏</button>
+      </div>
+      <div class="wardrobe-base" data-base role="group" aria-label="基础体型" hidden>
+        <span>基础体型</span>
+        <button type="button" data-base-choice="visitor" aria-pressed="true">男生</button>
+        <button type="button" data-base-choice="visitor-female" aria-pressed="false">女生</button>
+      </div>
+      <fieldset data-sculpt hidden aria-label="调节基础人物五官">
+        <div data-face-sliders></div>
+        <div class="wardrobe-palette">
+          <label>肤色<select name="skin"></select></label>
+          <label>发色<select name="hair"></select></label>
+        </div>
+        <button type="button" data-reset-face>还原五官与配色</button>
+      </fieldset>
+      <fieldset data-parts aria-label="人物与服装"></fieldset>
+      <fieldset data-photo hidden aria-label="照片生成三维造型">
+        <p class="wardrobe-photo-note">先选基础体型，再用单人正面照生成五官。照片只在本机处理。</p>
+        <div class="wardrobe-photo-actions">
+          <button type="button" data-choose-photo>选择照片</button>
+          <button type="button" data-camera>用相机拍照</button>
+        </div>
+        <input type="file" accept="image/*" data-photo-file aria-label="选择一张正面照" hidden>
+        <div data-camera-panel hidden>
+          <video data-camera-preview playsinline muted aria-label="相机取景"></video>
+          <div class="wardrobe-photo-actions">
+            <button type="button" data-capture disabled>拍照生成</button>
+            <button type="button" data-camera-close>关闭相机</button>
+          </div>
+        </div>
+        <p data-photo-status aria-live="polite"></p>
+      </fieldset>
+      <fieldset data-collection hidden aria-label="馆藏预览">
+        <label>馆藏人物<select name="collection-character"></select></label>
+        <label>造型<select name="collection-variant"></select></label>
+      </fieldset>
+      <p data-wardrobe-status role="status" aria-live="polite"></p>
+      <button data-wear class="primary" disabled>穿戴并返回</button>
+    </div>
+  </div>
+</dialog>
 <dialog id="boss-table" aria-labelledby="boss-title"><button class="close" aria-label="关闭擂台">×</button><h2 id="boss-title">中央 Boss 擂台</h2><p id="boss-wallet"></p><p id="boss-notice" role="status"></p><div id="boss-games"></div><section id="boss-table-body" aria-label="当前对局"></section><div id="boss-actions"></div></dialog>
 <dialog id="invite" aria-labelledby="invite-title"><button class="close" aria-label="关闭邀请">×</button><small>一起游园</small><h2 id="invite-title">邀请同学</h2><p>把邀请链接发给同学，输入昵称后即可加入你的房间。</p><p class="invite-room">当前房间 <strong id="invite-room"></strong></p><label for="invite-link">同学加入链接</label><input id="invite-link" type="url" readonly spellcheck="false" autocomplete="off"><button id="invite-copy" class="primary" disabled>复制邀请链接</button><p id="invite-status" role="status" aria-live="polite"></p><div id="invite-qr-box" hidden><img id="invite-qr" alt="扫码加入当前房间" width="180" height="180"><p>扫码加入同一个房间</p></div><p class="hint">网站由云服务器运行。邀请同学使用同一房间链接加入。</p></dialog>
 <dialog id="map"><button class="close" aria-label="关闭地图">×</button><small id="map-scope">公共道路 · 水路 · 空中通道</small><h2 id="map-title">七域游园图</h2><p id="map-location">你的位置与各区游玩路线</p><div class="map-legend"><span>● 到达点</span><span>实线：步行道路</span><span id="map-vertical-legend">虚线：地下 / 飞行通道</span><span>蓝色：相连的湖河</span></div><div class="map-layout"><svg id="world-map" viewBox="-560 -970 1120 1100" role="img" aria-label="游园地图"></svg><div id="destinations"></div></div></dialog>

@@ -6,9 +6,9 @@ import {createWorldPrediction} from '../src/world-v1/motion.js';
 
 const epoch=1790000000;
 const control=(seq,forward=0,more={})=>({seq,forward,strafe:0,lift:0,yaw:0,pitch:0,sprint:false,...more});
-function simulate({rtt=.5,jitter=.08,fps=60,legacy=false,mode='walk',jump=false,wall=false,corner=false,stall=false,timedSteering=false,landing=false,stopAt=5.2}={}){
+function simulate({rtt=.5,jitter=.08,fps=60,legacy=false,mode='walk',jump=false,wall=false,corner=false,stall=false,timedSteering=false,landing=false,authoredBroom=false,stopAt=5.2}={}){
  const initial=createWorldPlayer('k3-motion','K3 motion',epoch,landing?{x:0,y:7,z:68}:mode==='fly'?{x:0,y:45,z:-80}:{x:0,y:4,z:-80});initial.mode=mode;
- const environment={quickParkActions:landing,colliders:wall?[{id:'actual-wall',minX:-10,maxX:10,minY:3,maxY:60,minZ:-90,maxZ:-89}]:corner?[{id:'shop-corner',minX:-3,maxX:2,minY:3,maxY:60,minZ:-94,maxZ:-89}]:[]},prediction=createWorldPrediction(),session={lastSeq:-1,inputHistory:[]},uploads=[],downloads=[];
+ const environment={quickParkActions:landing,authoredBroom,colliders:wall?[{id:'actual-wall',minX:-10,maxX:10,minY:3,maxY:60,minZ:-90,maxZ:-89}]:corner?[{id:'shop-corner',minX:-3,maxX:2,minY:3,maxY:60,minZ:-94,maxZ:-89}]:[]},prediction=createWorldPrediction(),session={lastSeq:-1,inputHistory:[]},uploads=[],downloads=[];
  let authority=initial,seq=0,edgeSeq=0,lastUpload=0,lastDownload=0,lastSend=-1,pending=null,forward=0,sprint=false,lift=0,yaw=0,lastFrameAt=0,lastShown=null,lastMode=mode,stopPoint=null,stopDrawn=null,maxStopDrift=0,maxDrawnStopDrift=0,maxReverse=0,maxBeyondSpeed=0,maxHeight=0,maxJumpRise=0,jumpOrigin=initial.position.y,jumpSerial=0,jumpRequests=0,jumpAccepted=0,maxPenetration=0,maxStep=0;
  prediction.receive(initial,environment);
  const up=(message,t)=>{lastUpload=Math.max(lastUpload,t,t+rtt/2+jitter*Math.sin(t*8.7));uploads.push({at:lastUpload,message});};
@@ -72,6 +72,29 @@ test('releasing boost during a turn and after a predicted broom landing avoids m
   assert.ok(landing.maxStopDrift<.7,landing.maxStopDrift);
   assert.ok(landing.maxReverse<.01);
  }
+});
+
+test('an input release between snapshots stops sprint and broom movement on the drawn position',()=>{
+ for(const options of [{mode:'walk',stopAt:4.66},{mode:'fly',stopAt:4.66},{mode:'fly',landing:true,stopAt:1.7}]){
+  const state=simulate({...options,rtt:.12,fps:60,timedSteering:true,authoredBroom:true});
+  assert.ok(state.maxStopDrift<.015,`${options.mode} release drift: ${state.maxStopDrift}m`);
+  assert.equal(state.stats.hardSnaps,0);
+ }
+});
+
+test('authored broom braking covers the same horizontal distance at server and display rates',()=>{
+ const initial=createWorldPlayer('descent','Descent',epoch,{x:0,y:6.7,z:68});
+ initial.mode='fly';
+ const environment={quickParkActions:true,authoredBroom:true};
+ const descend=fps=>{
+  let player=startWorldAction(initial,{kind:'broom'},epoch,environment).player;
+  for(let i=1;i<=fps*2&&!player.action.groundContact;i++){
+   player=advanceWorldPlayer(player,control(i,1,{sprint:true}),1/fps,epoch+i/fps,environment);
+  }
+  assert.ok(player.action.groundContact);
+  return player.position.z;
+ };
+ assert.ok(Math.abs(descend(20)-descend(60))<.005);
 });
 
 test('render-rate changes, repeated run-jumps, flight lift and 200ms suspended rendering preserve stable movement',t=>{
